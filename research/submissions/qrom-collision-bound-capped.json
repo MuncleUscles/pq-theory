@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "QROM collision bound (T1.1): a q-query program outputs a collision of the random oracle with probability at most 8 (q+2)^3 / |Y|",
+  "claim": "qrom_collision_bound_capped, the enrolled T1.1 statement verbatim (statement_hash 20d40d02...): there is C <= 64 (we take C = 8) such that for every program x : QuantumComp2 L (qromSpec X Y) A B (X x X) making at most q queries and every substate rho, Pr_H[a1 != a2 and H a1 = H a2] <= C (q+2)^3 / |Y| (qromEvalDistMap2 of the event {True}).\n\nProof. (1) Per leaf and per H, the weight of the run against H, divided by |Y|^|X|, is the diagonal block of H in the purified run (the function register starts in the uniform superposition; VCVio's simulation of the additive oracle by the purified one, with trace_amplifyLeft_conj_evalRow). Summing over the H with H a1 = H a2 gives tr((1 (x) Pi) J), Pi the diagonal projector [H a1 = H a2] on tables. (2) VCVio's simulation of the purified runtime by the compressed one says the compressed leaf is K = T J T* with T = 1 (x) compressAll . ofFun; and T* (1 (x) F P F) T = 1 (x) Pi, where F = compressAll and P is the diagonal projector onto databases with D a1 = D a2 != bottom (a1 != a2). So the leaf's probability is tr((1 (x) F P F) K). (3) Zhandry's two-cell comparison, as a Loewner inequality: F P F <= 4 P + (32/|Y|) 1. Write P as Sum_y E_y (x) E_y on cells a1, a2 (identity elsewhere); then F (E_y (x) E_y) F = K_y K_y* with K_y = (E_y + R_y) (x) (E_y + R_y), R_y the column e of S - 1 (e(bottom) = 1/sqrt|Y|, e(z) = -1/|Y|, ||e||^2 = 2/|Y|). Expanding K_y into four products and (Sum K_i)(Sum K_i)* <= 4 Sum K_i K_i* (a sum of Gram matrices), then e e* <= ||e||^2 1 (Cauchy-Schwarz) and Sum_y E_y <= 1, gives the bound. P is below the database collision projector Q. (4) VCVio's collision certificate (QuantumRuntime.eventWeight_le_of_collisionCertificate with posSemidef_compressedPopulationDrop and posSemidef_compressedPopulationLeak), applied directly to the compressed runtime with the population potential, bounds the weight of Q after t = q+1 queries from the empty database by (7t+5) t^2 / (4|Y|). (5) The leaves' total weight is at most 1, so Pr <= ((7t+5) t^2 + 32)/|Y| <= 8 (q+2)^3/|Y|.",
+  "novelty": "Closes the enrolled milestone a1-qrom-collision-bound-capped; no record or PR on pq-theory states an output collision bound (0 PRs on 2026-12-09). VCVio bounds the collision event of the compressed database (CollisionRuntime, for its emulated oracle) but not the probability that the program's output is a collision of the random function (VCVio issue 966). New here: the leaf-by-leaf bridge from qromEvalDistMap2 to the compressed database through the purified oracle; the two-cell operator inequality F P F <= 4 P + (32/|Y|) 1 for the compressed pair projector, proved with a two-cell tensor and Gram-sum positivity; the certificate applied to the compressed runtime itself; the assembly with C = 8.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionRuntime.lean",
+      "relationship": "Quang Dao (VCVio, pinned in Policy v7): eventWeight_le_of_collisionCertificate; used as stated, not modified."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionBlocks.lean",
+      "relationship": "Quang Dao (VCVio): the compressed population drop and leak inequalities (posSemidef_compressedPopulationDrop, posSemidef_compressedPopulationLeak) and populationMatrix; used as stated."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "Quang Dao (VCVio): the purified and compressed runtimes and their simulations (QuantumRuntime.simulation, trace_amplifyLeft_conj_evalRow, compressAll, cellCompress, piKron); used as stated."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-030-26951-7_9",
+      "relationship": "Zhandry, How to Record Quantum Queries, and Applications to Quantum Indifferentiability, CRYPTO 2019: the compressed oracle and the comparison of the output event with the database event, formalised here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Chiesa, Di, Hu, Zheng, Sec. 9.3: the database collision argument VCVio formalises."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/issues/966",
+      "relationship": "VCVio issue noting the output collision bound is not in the library."
+    }
+  ],
+  "research_direction": "T1.1: the QROM collision bound for the leanXMSS unforgeability ladder.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionRuntime.lean",
+        "title": "VCVio compressed-oracle collision certificate",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The database collision certificate and its inequalities, applied as stated.",
+        "priority_evidence": "In the Policy v7 VCVio pin de1c84d6."
+      },
+      {
+        "reference": "https://doi.org/10.1007/978-3-030-26951-7_9",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "M. Zhandry"
+        ],
+        "relationship": "The compressed oracle and the output-versus-database comparison.",
+        "priority_evidence": "CRYPTO 2019, LNCS 11693."
+      }
+    ],
+    "discovery_basis": "The milestone asks for the output collision probability; VCVio bounds the database collision event. The purified oracle reads the output event as a diagonal projector on tables, the compression maps it to F P F, and Zhandry's two-cell comparison reduces it to the database collision projector."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-collision-bound-capped.json",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/qrom-collision-bound-capped.json --lean (Policy v7 image; no dependencies; six-kernel check of qrom_collision_bound_capped, statement_hash 20d40d0284c0590e2369d4669613d940116087cb607ada2e77ea87c3d4deadd4)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb922EF713Eb02f449765Ef7fAc969AF8bB9E32F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "acastellana, with Claude Opus 5.5. The compressed oracle, the purified and compressed runtimes with their simulation, and the database collision certificate are Quang Dao's (VCVio); the bridge, the two-cell comparison and the assembly are ours."
+  },
+  "limitations": "(1) Upper bound only; C = 8 and the (q+2)^3 order are not shown tight (the known collision bound is Theta(q^3/|Y|)). (2) Idealised model: H is a uniformly random function X -> Y with Y an additive group (VCVio's qromSpec); nothing about a concrete hash. (3) The query bound is VCVio's IsQueryBound; local operations are arbitrary. (4) The T1.1 rung only, not leanXMSS unforgeability."
+}
