@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 QROM tweaked multi-target second-preimage bound: 8 m (q+1)^2 / |Y| with m = max targets per tweak",
+  "claim": "Proves `qrom_tweaked_second_preimage_bound` over pinned `VCVio@de1c84d6`: for finite `X`, finite additive group `Y`, any tweak map `τ : X → K` into a type with decidable equality, any interpretation `I`, any `q`-query program `x : QuantumComp₂ L (qromSpec X Y) A B X` with `x.IsQueryBound (fun _ => q)`, any `ρ : SubState A`, any finite target set `T : Finset X`, and any `m` with `(T.filter (fun t => τ t = τ a)).card <= m` for every `a`, `qromEvalDistMap₂ I x ρ (fun H a => a ∉ T ∧ ∃ t ∈ T, τ t = τ a ∧ H a = H t) {True} <= 8 * m * (q + 1)^2 / |Y|`. The event is a tweaked second preimage: a new input carrying the same tweak as some target and colliding with it. With pairwise distinct tweaks on `T` (the SPHINCS+/XMSS situation, one tweak per chain position or tree node) `m = 1` and the bound is `8 (q + 1)^2 / |Y|`, independent of the number of targets; with a constant tweak `m = |T|` it recovers the T1.3 bound `8 |T| (q + 1)^2 / |Y|` of #5, so this strictly generalizes T1.3. Standard axioms only; imports `VCVio.Quantum.Oracle.Model`; reuses the credited relation bound of #7 (and through it T1.2).",
+  "novelty": "New QROM theorem on the T1 ladder: the multi-target second-preimage bound for a tweakable hash, where the loss is the maximum number of targets sharing a tweak instead of the total number of targets. T1.3 (#5) proves only the untweaked form with factor |T|, and that statement does not yield this one (restricting to a single tweak class still needs the event to range over all classes at once). Technique: (1) split the uniform random function H into its values H_T on T and a fresh function G (`splitEquiv`, `sum_sum_patch`); (2) a new program translation `patchT` that replaces every oracle call by a masking gadget - prepare a uniform ancilla, conditionally swap it into the answer register when the query input lies in T, call the oracle of G, swap back, unprepare - and then adds the fixed function `ext0 T H_T`; `prep_mid_prep` proves the gadget is exactly the oracle of G with its values on T zeroed (`mask T G`), so `run_patchT` shows the translated program run against G equals the original run against `patch T H_T G`, with the query bound preserved; (3) for each H_T the event becomes `G a ∈ R a` with `R a` the H_T-values of the targets of tweak τ a (at most m of them), which is bounded by #7's `qrom_relation_preimage_bound`; (4) averaging over H_T. The gadget was implemented here from scratch on top of #7's public `queryStep_branch` / basis-matrix lemmas; #5's gadget is not imported.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #7 (PowerVANO, `qrom_relation_preimage_bound`, contribution pr-7-cfabf4c372a3-9d9e4ca41dbb)",
+      "relationship": "Used as a dependency: its relation bound `Pr[H a ∈ R a] <= 8 m (q+1)^2/|Y|` bounds the patched experiment for each fixed H_T, and its public lemmas `queryStep_branch`, `basisMatrix_kronecker`, `queryFun`, `branch_bind_punit'` and `qromEvalDistMap₂_true_eq` are reused in the run identity and the probability expansion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #5 (playfaculty, T1.3 `qrom_second_preimage_bound`, 8 |T| (q+1)^2/|Y|)",
+      "relationship": "Proves the untweaked multi-target second-preimage bound by oracle patching on T with an ancilla conditional-swap gadget. Its method was read and the same high-level idea (patch on T, then reduce to a preimage bound) is used here; the gadget, translation, run lemma and averaging here are an independent implementation, and the reduction targets #7's input-dependent relation bound instead of T1.2's fixed-set bound, which is what turns the factor |T| into m. Setting τ constant recovers #5's statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3 (playfaculty, T1.2 `qrom_preimage_bound`)",
+      "relationship": "Quantitative compressed-oracle core, used transitively through #7."
+    },
+    {
+      "reference": "A. Hülsing, J. Rijneveld, F. Song, 'Mitigating Multi-Target Attacks in Hash-Based Signatures', PKC 2016, ePrint 2015/1256",
+      "relationship": "Introduces tweaking/keying so that multi-target second-preimage attacks gain nothing from the number of targets; this is the QROM form of that statement for a random-oracle tweakable hash."
+    },
+    {
+      "reference": "D. J. Bernstein, A. Hülsing, S. Kölbl, R. Niederhagen, J. Rijneveld, P. Schwabe, 'The SPHINCS+ Signature Framework', CCS 2019, ePrint 2019/1086",
+      "relationship": "Defines tweakable hash functions and single-function multi-target second-preimage notions; the tweak map τ with distinct tweaks on the targets models that setting."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS QROM unforgeability): tweaked multi-target second-preimage resistance in the QROM, the form XMSS/WOTS chain and tree hashes need",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hülsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "Source of the tweaked multi-target second-preimage idea formalized here in the QROM.",
+        "priority_evidence": "PKC 2016, IACR ePrint 2015/1256."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/1086",
+        "title": "The SPHINCS+ Signature Framework",
+        "authors": [
+          "Daniel J. Bernstein",
+          "Andreas Hülsing",
+          "Stefan Kölbl",
+          "Ruben Niederhagen",
+          "Joost Rijneveld",
+          "Peter Schwabe"
+        ],
+        "relationship": "Tweakable hash abstraction modelled by the tweak map τ.",
+        "priority_evidence": "ACM CCS 2019, IACR ePrint 2019/1086."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-tweaked-second-preimage.json",
+    "reproduce": "Run `pnp check research/submissions/t1-qrom-tweaked-second-preimage.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack (VCVio@de1c84d6); the bundle depends on credited contribution pr-7-cfabf4c372a3-9d9e4ca41dbb (which depends on pr-3)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-7-cfabf4c372a3-9d9e4ca41dbb",
+      "use": "Applies `qrom_relation_preimage_bound` to the patch-translated program `patchT I T H_T x` (instruments interpretation, same query bound) with relation `R a` = H_T-values of the targets sharing a's tweak; reuses `queryStep_branch`, `basisMatrix_kronecker`, `queryFun`, `branch_bind_punit'` and `qromEvalDistMap₂_true_eq`.",
+      "importance": "Supplies the input-dependent preimage bound and the oracle-step basis-matrix lemma; this contribution adds the splitting of H on T, the masking gadget and patch translation with its run identity, and the averaging that turns them into the tweaked second-preimage bound."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Designed and formalized the split of the random function on T, the masking gadget (`prep`, `cswap`, `prep_mid_prep`), the patch translation `patchT` with query-bound preservation and run identity `run_patchT`, and the averaging argument giving the tweaked multi-target second-preimage bound. Written by Claude (claude-opus-5-5) for PowerVANO."
+  },
+  "limitations": "Idealized QROM only; says nothing about a concrete hash. The target set T and tweak map τ are fixed in advance (not chosen adaptively after seeing H), and the targets are inputs, so the adversary is given no extra information about H beyond oracle access. The bound inherits T1.2's constant 8 and the factor m from #7's union bound. The program outputs a single candidate; several candidates need a further union bound. A full WOTS+C/XMSS reduction still has to handle targets that are themselves hash outputs."
+}
