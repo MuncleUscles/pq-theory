@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: every nonzero three-round Keccak-f[1600] differential trail has weight at least 28 (formal; previous bound 26)",
+  "claim": "Proves Trail28S3.keccak_f1600_three_round_weight28 over pinned EthLib Keccak: every nonzero three-round difference trail a -> b -> d of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices) has exact restriction weight wt a + wt b + wt d at least 28, with the weight function of PRs 6, 19, 33 and 38 verbatim. The previous bound was 26 (PR 38). Every branch of the case split on whether b and d lie in the column-parity kernel now reaches 28.",
+  "novelty": "PR 38 reached 26 in three branches; this record raises each of them to 28 with new arguments. (1) k1_28 (b in the kernel inside one slice): a run lemma takes a slice of d whose predecessor is empty and one whose successor is empty. It yields two empty affected columns of d (10 bits of lambda d) plus the bottom bit of d's row pattern, which survives in an unaffected column (an 11th bit that never shares a slice with the first column), so 21 <= wD + col. With a third active slice of lambda b, wD >= 19 and wB >= 6 give 29. With two non-adjacent slices, col = 0 gives wD >= 21. With two adjacent slices a small table gives col <= 1, so wD >= 20. (2) k2_28 (b outside, d inside the kernel): if d spans two slices, kernel_six gives wD >= 6 on top of a re-proved slot count wA + wB >= 22. If d lies in one slice, so does lambda b, and theta b has at most one bit per slice of b; then wA >= 20 from the boundary slices (8 + 10 + 2). (3) k3_28 (both in the kernel): if d is covered on slices {s, w}, b has three active slices with two bits in one column each, and slice_separate sends one bit of each pair to s and one to w. Each of s and w then costs at least 5, so wB >= 10 and the total is 12 + 10 + 6 = 28.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/38",
+      "relationship": "Dependency: unconditional three-round bound 26, with k1_single, no_cover and kernel_six reused here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/33",
+      "relationship": "Dependency: 26 outside the kernel, with two_outside (28) and the slot lemmas of k2 reused here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Three-round bound 24 and the charging framework (via PRs 33 and 38)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Row restriction-weight definition used verbatim."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/1146",
+      "relationship": "Mella, Daemen, Van Assche (ToSC 2017) prove the exact three-round minimum 32 by computer search; 28 is a structural kernel-checked step toward it."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the six-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Brute force in Python over the one-slice kernel case: the true minimum of wD is 24 for |b| = 2 and 66 for the 2x2 four-bit case. A universal no-collision table for the two empty columns is false (12 collisions), and in the adjacent two-bit case one configuration collides (x=2, y1=4, y2=0, t=4), which is why the surviving bit is needed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-three-round-weight-28.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-three-round-weight-28.json --lean with the track-pinned tools (Policy v7, Lean 4.36, 6 kernels). Selected theorem Trail28S3.keccak_f1600_three_round_weight28. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-38-a424c0b70390-f595d60c15e7",
+      "use": "Uses Trail26S2.keccak_f1600_three_round_weight26 in the main theorem, plus k1_single's lemmas (B_lam_single, B_img_slice, B_lam_gap), no_cover and kernel_six in k1_28, k2_28 and k3_28.",
+      "importance": "Essential: the no-cover and kernel-six arguments of PR 38 carry the kernel branches."
+    },
+    {
+      "id": "pr-33-f5882b33e256-ad59fad95f32",
+      "use": "Uses Trail26S1.keccak_f1600_three_round_weight_by_kernel in the main theorem, two_outside for the out-of-kernel branch, and k2's slot lemmas (slot_a, slot_lam, slot_card, paired_slice, wB_ge, extra) in k2_28.",
+      "importance": "Essential: the out-of-kernel branch and the k2 slot framework come from PR 33."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "Found the case analysis, wrote and compiled the Lean proof and this record. Work done by AI coding agents (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "28 is still below the known exact three-round minimum 32. It bounds the weight of one trail, not a differential probability."
+}
