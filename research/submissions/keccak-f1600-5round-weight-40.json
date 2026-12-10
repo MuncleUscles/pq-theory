@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Unconditional five-round Keccak-f[1600] differential trail weight >= 40 (formal)",
+  "claim": "Proves keccak_f1600_five_round_weight40 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction-weight formula, in exactly the statement shape of PR #27 with the bound raised from 37 to 40: every nonzero five-round differential trail a -> b -> c -> d -> e of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r s t u) has total restriction weight wt a + wt b + wt c + wt d + wt e >= 40. This improves the credited unconditional five-round bound 37 (PR #27) by +3, with no hypothesis on the intermediate differences.",
+  "novelty": "PR #27's five-round bound 37 predates the credited four-round bound 36 (PR #54). The new content is the endpoint lemma dense9: a round whose output difference has weight at most 3 has input weight at least 9. Outside the column-parity kernel this is PR #19's outside_weight (wt d + wt e >= 18, so wt d >= 15); inside the kernel, even column parity pairs every set bit of the output with a second bit in the same column-slice, and bit_lam shows the pair lands in two distinct rows of lambda e, forcing wt e >= 4. Splitting on the final weight then gives 40 in both cases: wt e >= 4 by PR #54's 36 + 4, and wt e <= 3 by PR #45's three-round 29 + dense9's 9 + wt e >= 2. No five-round bound above 37 is credited, and no open PR claims one (open T2 PRs claim 4-round 33, weaker than credited 36, and 6-round 48, weaker than credited 58).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #54 (keccak-f1600-four-round-weight-36)",
+      "relationship": "Credited unconditional four-round bound 36; declared dependency, applied to a -> b -> c -> d in the wt e >= 4 case."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #45 (keccak-f1600-3round-weight-29)",
+      "relationship": "Credited unconditional three-round bound 29; declared dependency, applied to a -> b -> c in the wt e <= 3 case."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #19 (keccak-f1600-3round-weight-24)",
+      "relationship": "Declared dependency: its Trail20 framework supplies outside_weight, bit_lam, sy_perm, round_rows, active_cost and the row-weight definitions used by dense9 and next_nz."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #27 (keccak-f1600-five-round-weight-at-least-37)",
+      "relationship": "Credited five-round bound 37 in the identical statement shape; this submission raises it to 40 using PR #54, credited after PR #27, plus the new dense9 endpoint lemma."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #59 (open, four-round weight 33)",
+      "relationship": "Open uncredited four-round proposal weaker than credited 36; its endpoint idea (sparse output forces dense input) is related in spirit, but dense9 here is proved independently from PR #21's outside_weight and a kernel parity argument, with no use of PR #59's code or lemma."
+    },
+    {
+      "reference": "J. Daemen, G. Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Classical differential-trail weight framework for Keccak-f[1600]; the T2 summit target is the six-round bound 74, toward which this five-round rung contributes."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the 6-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited ledger (pnp list, 49 records) and open PRs on 2026-12-11: five-round frontier is 37 (PR #27), four-round frontier 36 (PR #54, credited after PR #27), three-round 29 (PR #45), six-round 58 (PR #52). Composing 36 + wt e alone gives only 38; the missing ingredient is an endpoint lemma bounding wt d when wt e is small. dense9 was derived from PR #21's outside_weight plus a kernel parity argument and formalized in Lean 4.36 over pinned EthLib, compiled locally against the dependency bundles with standard axioms only (propext, Classical.choice, Quot.sound)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-5round-weight-40.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-5round-weight-40.json --lean (Policy v7, Lean 4.36.0, dependencies PR #54, PR #45, PR #19)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-54-4aca405a289e-3e3413dff83b",
+      "use": "Cites T2Checkpoint.four_round_weight36 on rounds a -> b -> c -> d in the case wt e >= 4.",
+      "importance": "Essential: supplies 36 of the 40 in the large-final-weight case; credited after PR #27's five-round 37."
+    },
+    {
+      "id": "pr-45-0f19cfa82267-29bbc24821a1",
+      "use": "Cites Trail29.keccak_f1600_three_round_weight29 on rounds a -> b -> c in the case wt e <= 3.",
+      "importance": "Essential: supplies 29 of the 40 in the small-final-weight case, complementing dense9."
+    },
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "use": "Reuses Trail20 lemmas outside_weight, bit_lam, sy_perm, round_rows, active_of_nonzero, active_cost, add_le_univ_sum and the roundDiffWeight/stateChiWeight definitions to prove dense9, next_nz and wt_ge_two.",
+      "importance": "Essential: the framework and the outside-kernel estimate behind the new endpoint lemma dense9."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xfe46DAC4645dBd297474A2E2ceAb2ae09c956911",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent (Muse, via Muse) run by the PR author, the contributor of record. The agent identified the stale five-round frontier after PR #54, derived and formalized the dense9 endpoint lemma, composed it with PR #54 and PR #45 in Lean 4.36 over pinned EthLib, and compiled it locally against the dependency bundles (standard axioms only). The row-weight formula is PR #6's; the four- and three-round bounds are PR #54's and PR #45's; the framework is PR #19's."
+  },
+  "limitations": "Proves five-round weight >= 40, improving the credited 37 by 3; the exact five-round minimum is unknown and the T2 summit asks for six rounds >= 74, so this is one rung, not the summit. dense9 is far from sharp (the true sparse-output input weight is much larger), and a sharper endpoint lemma or a six-round composition would be needed for further rungs. Local compile used the Lean front end and kernel against the dependency bundles; six-checker verification is left to the hosted preflight."
+}
