@@ -1,0 +1,20 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Proofs.Hash.Keccak.Linear",
+    "Mathlib.SetTheory.Cardinal.Finite",
+    "Mathlib.Data.Fintype.BigOperators",
+    "Mathlib.Data.Fintype.Prod",
+    "Mathlib.Algebra.Order.BigOperators.Group.Finset",
+    "Mathlib.Algebra.BigOperators.Ring.Finset",
+    "Mathlib.Algebra.BigOperators.Fin"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n/-! First machine-checked six-round bound for Keccak-f[1600] differential trails (Summit T2).\nEvery nonzero six-round difference trail of pinned EthLib Keccak-f[1600] has restriction weight\nat least 48. The trail splits into two three-round windows; each window carries weight at least\n24 by the credited three-round theorem of pq-theory PR #19 (the dependency), and the second\nwindow starts from a nonzero difference because a round maps a nonzero difference to a nonzero\ndifference (the active rows of the chi input survive chi, PR #19's `round_rows`). The weight\nfunction and transition hypotheses are those of PRs #6, #19, #21 and #27, verbatim. -/\n\nnamespace SixRoundWeight\nopen EthLib.Cryptography.Hash.Keccak\nopen _root_.B_0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556\n\n/-- A round maps a nonzero difference to a nonzero difference. -/\ntheorem output_ne_zero {q : Fin ROUNDS} {x y : State} (hx : x ≠ State.zero)\n    (h : ∃ X, round q (X ^^^ x) ^^^ round q X = y) : y ≠ State.zero := by\n  obtain ⟨X, hX⟩ := h\n  obtain ⟨v, k, hv⟩ := Trail20.active_of_nonzero (Trail20.lambda_nz hx)\n  exact Trail20.nz_of_active ((Trail20.round_rows _ _ _ _ hX v k).mp hv)\n\ntheorem keccak_f1600_six_round_weight48 :\n  let wt : State → Nat := fun a => ∑ p : Fin 5 × Fin 64,\n    let d := fun x : Fin 5 => (lambda a).bit (bitIndex x p.1 p.2)\n    let n := ∑ x : Fin 5, (d x).toNat\n    if n = 0 then 0 else if n = 1 then 2 else if n = 2 then 3 else if n = 3 then\n      (if (d 0 && d 1 && d 2) || (d 1 && d 2 && d 3) || (d 2 && d 3 && d 4) ||\n          (d 3 && d 4 && d 0) || (d 4 && d 0 && d 1) then 4 else 3)\n    else 4\n  ∀ (r s t u v : Fin ROUNDS) (a b c d e f : State), a ≠ State.zero →\n    (∃ X, round r (X ^^^ a) ^^^ round r X = b) →\n    (∃ Y, round s (Y ^^^ b) ^^^ round s Y = c) →\n    (∃ Z, round t (Z ^^^ c) ^^^ round t Z = d) →\n    (∃ W, round u (W ^^^ d) ^^^ round u W = e) →\n    (∃ V, round v (V ^^^ e) ^^^ round v V = f) →\n    48 ≤ wt a + wt b + wt c + wt d + wt e + wt f := by\n  intro wt r s t u v a b c d e f ha hab hbc hcd hde hef\n  have h1 : 24 ≤ wt a + wt b + wt c := keccak_f1600_three_round_weight24 r s a b c ha hab hbc\n  have hd : d ≠ State.zero :=\n    output_ne_zero (output_ne_zero (output_ne_zero ha hab) hbc) hcd\n  have h2 : 24 ≤ wt d + wt e + wt f := keccak_f1600_three_round_weight24 u v d e f hd hde hef\n  omega\n\nend SixRoundWeight\n",
+  "theorem": "SixRoundWeight.keccak_f1600_six_round_weight48",
+  "dependencies": [
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "bundle_hash": "0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556"
+    }
+  ]
+}

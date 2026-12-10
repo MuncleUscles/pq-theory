@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: first six-round bound, every nonzero six-round Keccak-f[1600] differential trail has restriction weight at least 48",
+  "claim": "Proves SixRoundWeight.keccak_f1600_six_round_weight48 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear: for all round indices r s t u v and states a b c d e f with a nonzero and five real EthLib round-transition witnesses a->b->c->d->e->f, the exact restriction weight wt a + wt b + wt c + wt d + wt e + wt f is at least 48. The weight function and the transition hypotheses are verbatim those of PR 6, PR 19, PR 21 and PR 27. This is the first six-round statement on the ledger, the round count of the T2 summit (>= 74).",
+  "novelty": "No six-round bound exists on pq-theory: on 2026-12-10 I listed all 30 PRs of the track; T2 work stops at five rounds (PR 27, >= 37), with three rounds at >= 24 (PR 19) and four at >= 28 (PR 21). The six-round trail is split into the windows a,b,c and d,e,f; the second window starts from a nonzero difference because one round maps a nonzero difference to a nonzero one (output_ne_zero: the active rows of the chi input survive chi, from PR 19's round_rows). Each window carries at least 24 by PR 19. Other splits give less: five rounds plus one gives 37 + 2 = 39, four plus two gives 28 + 8 = 36.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/19",
+      "relationship": "Dependency: the three-round bound >= 24, applied to both windows; its round_rows, lambda_nz and active_of_nonzero give nonzero propagation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/27",
+      "relationship": "Five-round bound >= 37, the longest bound so far; the five-plus-one split from it gives only 39."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/21",
+      "relationship": "Four-round bound >= 28; the four-plus-two split gives only 36."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Exact row restriction-weight definition and two-round bound >= 8 used verbatim in the statement."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds toward the six-round >= 74 summit",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the T2 records merged on 2026-12-09 (PRs 6, 16, 19, 21, 27): bounds exist for two to five rounds but none for six, the summit's round count. Splitting six rounds into two three-round windows of PR 19 gives 48, more than any split through the four- or five-round bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-six-round-weight-48.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-six-round-weight-48.json --lean with the track-pinned tools (Policy v7, Lean 4.36, 6 kernels). Selected theorem SixRoundWeight.keccak_f1600_six_round_weight48; output_ne_zero is the nonzero propagation. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "use": "Applies keccak_f1600_three_round_weight24 to the windows a,b,c and d,e,f, and uses Trail20.round_rows, Trail20.lambda_nz, Trail20.active_of_nonzero and Trail20.nz_of_active to show d is nonzero.",
+      "importance": "Essential: both 24-weight windows come from this theorem; the new content is the six-round statement and the nonzero propagation across the middle transition."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x10Ed833630413e6cC0000D3C5573C9a9C57B5b7e",
+    "contributions": "Chose the target, wrote and compiled the Lean proof and this record. Work done by AI coding agents (Claude) operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "48 is far from the summit target 74 and from the best known paper bound (92, Mella-Daemen-Van Assche 2017); the proof is a composition of two three-round windows and adds no new three-round analysis, so every improvement of the three-round bound transfers doubled. It bounds one trail, not a differential (hull) probability, and says nothing about the sponge."
+}
