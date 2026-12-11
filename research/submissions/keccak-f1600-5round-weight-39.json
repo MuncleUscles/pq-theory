@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: five-round Keccak-f[1600] differential trail weight at least 39 (formal)",
+  "claim": "Proves keccak_f1600_five_round_weight39 over pinned EthLib.Cryptography.Proofs.Hash.Keccak.Linear with PR #6's exact row restriction weight formula, in the statement shape of the credited five-round bound (PR #27) with 37 replaced by 39: every nonzero five-round differential trail a -> b -> c -> d -> e of Keccak-f[1600] (real EthLib round-transition witnesses, any round indices r, s, t, u) has total restriction weight wt a + wt b + wt c + wt d + wt e >= 39. This raises the credited unconditional five-round bound from 37 (PR #27) by +2 toward the T2 summit (six-round >= 74).",
+  "novelty": "New composition not previously credited: the credited four-round bound 36 (PR #54, sole direct dependency) plus a case split on the fifth difference. If its weight is at least 3 the total reaches 39 directly; if at most 2, the dense lemma (reproduced in-bundle from credited PR #55, adapted to PR #19 Trail20 semantics, because PR #54 and PR #55 have overlapping dependency closures and cannot be simultaneous direct dependencies under Policy v7 isolated checking) forces the fourth difference to weight at least 28, and with the credited three-round bound 29 (PR #45, ancestor of PR #54) the total is at least 59. No open PR claims a five-round bound above 37 (checked open PRs against research on 2026-12-11).",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #27, credited five-round weight >= 37",
+      "relationship": "Previous best unconditional five-round bound in the same statement shape; this result improves it by +2."
+    },
+    {
+      "reference": "pq-theory PR #54, credited four-round weight >= 36",
+      "relationship": "Direct dependency: supplies the first-four-rounds bound used in the main case."
+    },
+    {
+      "reference": "pq-theory PR #55, credited four-round weight >= 32 (Trail32.dense28)",
+      "relationship": "Direct dependency: dense lemma handling the low-weight fifth-difference case, plus nonzero propagation and minimum weight 2."
+    },
+    {
+      "reference": "pq-theory PR #45, credited three-round weight >= 29; PR #21 four-round weight >= 28 (Trail20)",
+      "relationship": "Direct dependencies: three-round bound for the dense case and the exact row restriction weight / round_rows semantics."
+    }
+  ],
+  "research_direction": "Summit T2.4: incremental machine-checked Keccak-f[1600] differential trail weight bounds toward the six-round >= 74 summit.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory contributions via pnp list (49 items, 2026-12-11) and open PRs against research via GitHub API: credited five-round best is 37 (PR #27); open PRs claim four-round >= 33 (#59) and six-round >= 48 (#31), none claims five-round above 37. Composition derived from credited PRs #54, #55, #45, #21 in the same statement shape."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-5round-weight-39.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-f1600-5round-weight-39.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-54-4aca405a289e-3e3413dff83b",
+      "use": "four_round_weight36 bounds the first four differences by 36 in the identical weight formula and statement shape.",
+      "importance": "Main case of the proof; without it the five-round total cannot reach 39."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x25f7b5812ff069c1D7b4682004a7A68964d8CD40",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Composed the five-round >= 39 proof from credited PR #54 (direct dependency) and PR #45 (ancestor), reproduced PR #55's dense lemma in-bundle adapted to PR #19 Trail20 semantics, wrote the Lean bundle and submission record, and verified via hosted preflight before signing."
+  },
+  "limitations": "Bound is 39, still far from tight five-round values and from the six-round summit 74; it is a compositional improvement of credited rungs, not a new search or certificate. It says nothing about trails with a zero initial difference (excluded) or about actual Keccak security beyond this restriction-weight model."
+}
