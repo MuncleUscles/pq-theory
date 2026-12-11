@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact list-recovery dichotomy for Reed-Solomon codeword options, extremal mixer classification and stability",
+  "claim": "Theorem RSListRecovery.rs_list_recovery_codeword_options_dichotomy (Lean 4.36.0, Mathlib only, no dependency). Let F be any field, D a finite domain in F, k >= 2, l >= 1, option polynomials a_i (i : Fin l) of degree below k, a candidate f of degree below k, and S a subset of D such that at every x in S, f(x) equals a_i(x) for some i: list recovery where each coordinate's option set is presented by l codewords. Write S_i for the agreement part {x in S : f(x) = a_i(x)}. The theorem proves, in one statement: (1) dichotomy: either f = a_i for some i (collapse), or f differs from every option, |S| <= l*(k-1), every |S_i| <= k-1, and the S_i cover S; above threshold, |S| > l*(k-1) forces collapse, so list recovery from codeword options above l*(k-1) agreements is list decoding with the list contained in the options. (2) Extremal classification: a mixer (f not an option) with |S| = l*(k-1) has every |S_i| = k-1, the S_i pairwise disjoint (a partition of S, although a priori they overlap wherever options coincide), f - a_i vanishing exactly on S_i over all of F, and f - a_i = alpha_i * prod_{x in S_i} (X - x) with alpha_i nonzero. (3) Stability: a mixer with |S| >= l*(k-1) - r has every |S_i| >= k-1-r: near-extremal mixers are captured almost maximally by every option. (4) Sharpness: for any prescribed pairwise disjoint parts T_i of size k-1 inside D, f = X^(k-1) against a_i = f - prod_{x in T_i} (X - x) attains |S| = l*(k-1) with f not an option and agreement parts exactly T_i, so the threshold cannot drop and every extremal partition shape occurs.\n\nAxioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "This is the first list-recovery result in the track: the decoding model is per-coordinate option sets presented by codewords, not a received word, a row system, or a multiplier family. The non-routine content is the equality case holding simultaneously for all l differences: extremal mixers cannot have overlapping agreement parts at all, the parts partition S, each difference is exactly a constant times its nodal product, and near-extremal mixers are captured almost maximally by every option (stability), with every prescribed extremal partition realised (sharpness). No multiplier, target word, or Bezout certificate appears; this is not a widening or normalisation of credited PR #94 (joint agreement against multiplier rows) or of any Johnson/list-size record, which bound lists against one received word. Live searches 2026-12-11 on MuncleUscles/pq-theory (open and merged): 'list recovery', 'list-recovery', 'option sets Reed Solomon', 'codeword options agreement', 'options list decoding', 'extremal mixer Reed Solomon', 'partition agreement sets codewords', 'mixer codeword agreement', 'mixing two codewords agreement', 'list recovery Reed Solomon', 'option set polynomial agreement', 'extremal agreement partition polynomial' all return nothing; the credited ledger (77 records) has no list-recovery, option-set, mixer, partition or extremal slug, and no open PR is on this ground.",
+  "limitations": "The option sets are presented by l codewords a_i, so each coordinate offers at most l values with a global codeword behind each slot; arbitrary per-coordinate option sets with no presenting codewords are not treated, and there the threshold is different. The result is an exact dichotomy and extremal classification, not a list-size bound for list recovery at lower agreement, and it does not evaluate how many mixers exist below threshold. Degrees are below k for candidate and options alike; higher-degree candidates are outside the statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "Credited PR #94 (ours): exact joint list and mass for multiplier systems (p*u, u) and triangular multipliers. Different model: joint agreement of a tuple against multiplier rows of one word. Here a single candidate is recovered from per-coordinate option sets presented by codewords; nothing is imported from #94."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/99",
+      "relationship": "Open PR #99: intermediate multiplier window for a monic pair below threshold. Multiplier-row agreement, not option-set list recovery; cited as adjacent open work, not claimed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/100",
+      "relationship": "Open PR #100: quotient proximity and list descent over punctured domains. Different operation from the codeword-option dichotomy here; cited as adjacent open work."
+    }
+  ],
+  "research_direction": "Summit T5: exact list-recovery dichotomy for Reed-Solomon codeword options with extremal mixer classification",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+        "title": "Exact joint list and mass identity for Reed-Solomon multiplier systems (p*u, u) and triangular multipliers",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "Adjacent credited list-decoding structure in this track; the present result changes the decoding model to per-coordinate option sets presented by codewords, with extremal classification, stability and sharpness. Nothing is imported from it.",
+        "priority_evidence": "Merged and credited on pq-theory; live searches 2026-12-11 for list recovery / codeword options return nothing in this track."
+      }
+    ],
+    "discovery_basis": "Searched this track live for list-recovery, option-set, codeword-option, mixer and extremal-partition filings: none. The claim was first checked by brute-force enumeration independent of the proof: credited #94 anchor reproduced exactly (joint list 2, mass 30 = 30 at q=11, k=3, t=4), then exhaustive maxima over all candidates: GF(11) k=3, l=2 options (1, x): max mixer |S| = 4 = l(k-1), 160 extremal mixers all partitioning S at k-1 per part, 0 violations; GF(11) k=3, l=3: max 6 = 6, 12 extremal; GF(7) k=2, l=3: max 3 = 3, 16 extremal; GF(13) k=4, l=2: max 6 = 6, 90 extremal; sharpness construction verified at (p,k,l) = (11,3,2), (11,3,3), (13,4,3) with parts exact. The Lean proof then formalises the dichotomy, extremal classification with factor form, stability and sharpness in one statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-recovery-codeword-options-extremal-mixer.json",
+    "reproduce": "pnp check research/submissions/rs-list-recovery-codeword-options-extremal-mixer.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the codeword-option list-recovery dichotomy with extremal classification, stability and sharpness, verified it against credited anchors by independent enumeration, and wrote the Lean formalization. Nothing is imported from #94, #99 or #100."
+  }
+}
