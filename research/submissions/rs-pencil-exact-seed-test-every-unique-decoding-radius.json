@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the ceiling of n close seeds at unique decoding is attained at every radius t; exact seed test for Reed-Solomon pencils of monic polynomials",
+  "claim": "Theorem RSFiberPencil.result (Mathlib only, no dependency). At every unique-decoding radius t >= 1, over any field, the close seeds of an explicit Reed-Solomon pencil are determined exactly on every evaluation domain. On domains made of complete polynomial fibers, among them the N-th roots of unity with (t+1) | N, exactly n seeds are close although the generators have no common correction: the known ceiling of n close seeds is attained at every radius.\n\nSetting: n points D with 2t < n, the code of polynomials of degree below n - 2t, a monic polynomial φ of degree t+1, A = the polynomial quotient of the vanishing polynomial of D by φ, and the words w_z(x) = (x + z)·A(x) for seeds z in the field.\n1. Exact test, any D and φ. The direction A is at distance above t from the code, so x·A and A have no common correction on t positions. The word w_z is within distance t of the code if and only if the degree-t quotient (φ(X) - φ(-z))/(X + z) vanishes at t points of D.\n2. Attainment. If every a in D has t+1 points of D with the same value of φ, the close seeds are exactly the n seeds z with -z in D.\n3. Roots of unity. If D is the set of N distinct N-th roots of unity, (t+1) | N and 2t < N, the pencil x^(N-t) + z·x^(N-t-1) has close seeds exactly -D, and its direction x^(N-t-1) is far.\n4. Characteristic p. In a finite field of characteristic p other than the prime field, with D the whole field, φ = X^p - X and t = p - 1, every seed is close and the direction is far.\n\nSignificance for Summit T5: the proximity gap at unique decoding (BCIKS20, Theorem 4.1) says that more than n close seeds force a common correction, which gives the error term n/|F|. Parts 2 to 4 show that n cannot be lowered at any radius, in particular on the smooth domains FRI uses. Credited records had this at radii 2 and 3 only (#65, #69, #74).",
+  "novelty": "New on this track (no credited record or PR up to #79 has it):\n1. The exact seed test at every radius t, for every monic φ of degree t+1 and every domain, with the pencil words written out. #74 has t = 3 (its quartic test; words by an existence statement).\n2. Attainment of n close seeds at every radius on complete-fiber domains. #74 has t = 3 (four-point fibers), #69 has t = 2 (n when 3 | n).\n3. The family x^(N-t) + z·x^(N-t-1) on roots of unity, and the characteristic-p family, which at p = 3 attains the characteristic-three maximum q of #65.\n\nNot new: the ceiling n is BCIKS20's and is not proved here. Error supports on complete polynomial fibers occur on paper (see prior_art); novelty is claimed for the machine-checked statement at every radius. Nothing is imported from #65, #69 or #74: the proof is polynomial division and a degree comparison, not their weighted moments.\n\nReusable: `test_of_close` and `close_of_test` (the locator identity φ - φ(-z) = (X + z)·∏(X - e) on any domain) and `fib_of_comp` (complete fibers from a composition identity).",
+  "limitations": "The ceiling itself (more than n close seeds force a common correction) is not formalized here; on this track #26 has the weaker n + t. Part 1 determines the close seeds of one pencil per φ. It does not bound all pencils on a domain and does not say which domains attain n: complete fibers suffice and force (t+1) | n, and #69 shows that at radius 2 the value n needs 3 | n. The code has dimension exactly n - 2t; other rates, and radii beyond unique decoding, are not covered. Part 3 needs a field with N distinct N-th roots of unity. Cosets, and additive subgroups other than the whole field, are covered only through the fiber hypothesis of part 2. The radius t = 0 is excluded. Not stated over ArkLib's definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/74",
+      "relationship": "Credited PR #74 (another account): at radius 3 and n >= 7, an exact test for a quartic pencil (three roots in D of the cubic quotient) and n close seeds when D is a union of four-point fibers of the quartic, plus a reciprocal pencil that this result does not cover. Parts 1 and 2 here are that quartic statement at every radius t and degree t+1, with explicit words; the same notions (close, jointly close, far direction) are used with t as a parameter."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "Credited PRs #69 and #65 (another account): at radius 2, the maximum number of close seeds over all pencils without a common correction: n if 3 | n and n - 1 otherwise on punctured domains (#69); q - 1, or q in characteristic three, on the full field (#65). These bound every pencil at radius 2. Here one pencil family is treated at every radius; part 4 at p = 3 attains #65's characteristic-three value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/75",
+      "relationship": "Credited PR #75 (another account): the pencil x^(n+1) + z·x^n against the dimension-two code on a full finite field, with exact agreement n+1 for every degree n. A different regime: a code of dimension 2 and agreement counts far from the unique-decoding radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited PR #26 (another account): correlated agreement for affine spaces at k + 2e <= n with threshold n + e for lines. It is the formal ceiling on this track; the present result shows that n close seeds do occur without a common correction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Our credited PR #76: for k + 3t <= n the exact threshold is t+1 close points for lines. The present result is at the boundary k + 2t = n, where the number is n. The two results share no proof."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf, 'Proximity Gaps for Reed-Solomon Codes', FOCS 2020 and J. ACM 2023 (ePrint 2020/654), Theorem 4.1",
+      "relationship": "The ceiling: within the unique-decoding radius, more than n close seeds on a line force correlated agreement. This result proves that n is attained at every radius; the ceiling is cited, not proved."
+    },
+    {
+      "reference": "Diamond, Gruen, 'Proximity Gaps in Interleaved Codes', IACR Communications in Cryptology (doi 10.62056/a0ljbkrz), Example 1 and Remark 3, as cited by PR #74",
+      "relationship": "Attains the ceiling at dimension two (eight close seeds for an [8,2,7] code at radius 3) and sketches 2r+2 good seeds for odd-distance MDS codes. Here the dimension n - 2t grows with n at every radius. Cited from #74's record, not re-read."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Häböck, Kopparty, Saraf (ePrint 2025/2055, Theorems 1.15-1.16 and section 7) and Chojecki (ePrint 2026/1463, section 9), as cited by PRs #65 and #74",
+      "relationship": "Vanishing-distance examples and a per-support slope test with complete polynomial fibers. We could not read either paper from the working environment; the monomial family on roots of unity may be among their examples. We found no machine-checked statement at every radius."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon proximity gaps): tightness of the unique-decoding seed bound at every radius",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Theorem 4.1 gives the ceiling of n close seeds in the unique-decoding regime. This result shows that the ceiling is attained at every radius and gives an exact seed test for one pencil per monic polynomial. The proof here does not follow the paper.",
+        "priority_evidence": "Published at FOCS 2020 and in the Journal of the ACM, 2023 (IACR ePrint 2020/654)."
+      }
+    ],
+    "discovery_basis": "Read the claims of all credited records and the titles and texts of PRs 1 to 79 of this track for an all-radius statement of this form: none; #74 has radius 3 and #65, #69 radius 2. The statement was first tested by exhaustive search over fields of 7, 11, 13 and 17 elements (random domains and polynomials for part 1, roots of unity for part 3). The proof by polynomial division was worked out for this bundle. Limit of the search: the literature could not be consulted from the working environment, so novelty is claimed against this track's formal results only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-pencil-exact-seed-test-every-unique-decoding-radius.json",
+    "reproduce": "pnp check research/submissions/rs-pencil-exact-seed-test-every-unique-decoding-radius.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Fable 5.2 and Claude Opus subagents: the statement, the proof, the Lean formalization and the brute-force checks."
+  }
+}
