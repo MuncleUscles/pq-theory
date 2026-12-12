@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak round symmetry-breaking classification: iota alone breaks slice rotation (defect at least 2), chi alone breaks complementation",
+  "claim": "Summit T2 Keccak-f[1600] round structure. Self-contained core-only Lean 4.36 model (imports []): state A x y z (x,y<5, z<64), round rnd c = iot c (chi (pi (rho (th A)))) with the standard theta column-parity z-1 correction, the explicit rho offset table, pi in pullback form A'[x,y,z]=A[x+3y,x,z], the chi row map, iota xoring the round constant into lane (0,0), and the 24 round constants listed explicitly as rc r. Main theorem KSym.round_symmetry_breaking, quantified over all states A, all rotations s, all rounds r and all constants c with no hypotheses, proves jointly: (1) theta and rho commute with slice rotation rot s (pi and chi act pointwise in z and commute definitionally), so iota is the sole rotation breaker and conjugation is exact: rot s (rnd c A) = rnd (rw s c) (rot s A); (2) for every Keccak round r<24 and every 1<=s<64 the rotational defect wt (rc r xor rw s (rc r)) is at least 2 and no slide symmetry rot s (rnd (rc r) B) = rnd (rc r) (rot s B) holds for all B; the defect bound 2 is attained at r=0, s=1; (3) theta (odd row count) and iota commute with complementation (rho and pi commute definitionally), so chi is the sole complementation breaker, with exact defect chi (cp A) xor cp (chi A) at (x,y,z) equal to A (x+1) y z xor A (x+2) y z, the adjacent-difference pattern of the row. The rotational obstruction is antipodal: invariance of a lane word under shift s (1<=s<64) implies invariance under shift 32 because some multiple of s is 32 mod 64, every round constant has an antipodal witness rc r z != rc r (z+32), and the defect weight is even and nonzero because rotation preserves Hamming weight.",
+  "novelty": "Credited Keccak work on this track is differential trail weight bounds, the theta-kernel classification, the rho-pi orbit classification, and sponge distinguisher bounds; none treats symmetries of the round function. No credited or open pq-theory submission checked 2026-12-13 classifies which step breaks which round symmetry, states the exact conjugation law rot s o rnd c = rnd (rotC s c) o rot s, or quantifies the rotational defect of the actual round constants. The independent obstacle is the antipodal argument: a nontrivial rotation symmetry of any round constant would force shift-32 invariance (a multiple of s hits 32 mod 64), which every one of the 24 constants fails, and weight preservation forces the defect to be even, hence at least 2 with attainment. Complementation is classified in parallel with an exact adjacent-difference defect formula for chi, identifying chi (not iota) as its sole breaker; the two symmetries have different sole breakers, which is the classification content relevant to rotational cryptanalysis and slide attacks on reduced-round Keccak.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited: exact theta-kernel (D=0) classification via the column-parity orbit. Kernel of the theta correction, not round symmetries; no rotation or complementation equivariance, no iota or chi defect."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-three-round-trail-weight.json",
+      "relationship": "Credited: three-round differential trail weight at least 32 with attainment. Trail weights, not symmetry breaking of the round function."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited: sponge capacity birthday distinguisher advantage bound. Sponge-level query bound, not internal round symmetry structure."
+    }
+  ],
+  "research_direction": "Summit T2: exact symmetry-breaking classification of the Keccak-f[1600] round: slice rotation and complementation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (152 on research) and open PR titles (205) on 2026-12-13: no credited or open submission treats round-function symmetries, slide/rotational equivariance, iota defect, or complementation defect; nearest neighbours are the theta-kernel and rho-pi classifications and differential trail weights, cited above. Round constants, rho offsets and step definitions are the standard Keccak-f[1600] parameters, written out explicitly in the artifact; the antipodal obstruction, defect parity argument and adjacent-difference defect formula were derived and brute-force checked (all 24 constants, all 63 rotations: minimum defect 2) before formalization. Independent core-only construction, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-round-symmetry-breaking-classification.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KSym.round_symmetry_breaking (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Two named symmetries are classified (slice rotation by s bit positions and global complementation); no claim is made about the full automorphism group of the round or of Keccak-f[1600], and other candidate symmetries (lane translations, reflection) are not treated. The defect lower bound 2 is for one round constant against its own rotation; multi-round defect propagation through theta/chi is not quantified. States are total functions Nat->Nat->Nat->Bool with the Keccak index ranges x,y<5, z<64 understood; all step definitions use the standard mod-5/mod-64 index arithmetic, and the round constants and rho offsets are the standard tables listed in the artifact."
+}
