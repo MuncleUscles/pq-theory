@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact Welch-Berlekamp key-equation agreement budget: k+e agreements force N = E*f, k+e-1 do not, sharp at n = k+2e with e+1 errors",
+  "claim": "Summit T5 Reed-Solomon unique decoding, Welch-Berlekamp key-equation form, with the polynomial structure inside the theorem. Self-contained core-only Lean 4.36 model (imports []): polynomials are coefficient lists over Rat (low degree first), ev p x is evaluation, and length <= d is the degree bound deg < d. For a codeword polynomial f of length <= k, received values y at a nodup point list A, and a decoder pair (E,N) with E of length <= e+1 (error locator, deg <= e) and N of length <= k+e satisfying the key equation ev N a = y a * ev E a at every a in A, main theorem W.main, quantified over all k and e, proves jointly: (1) completeness: for every error set S of size <= e such that y agrees with f at every point of A outside S, the honest locator E = prod_{s in S} (x - s) and N = E*f meet the length bounds, satisfy the key equation at every point of A, and satisfy ev N a = ev E a * ev f a everywhere; (2) budget: if a key-equation pair has ev N a != ev E a * ev f a somewhere, then y agrees with f at at most k+e-1 points of A -- at agreement points H = N - E*f, of length <= k+e, vanishes, and the root bound proved in-file via the difference quotient caps its roots below k+e; (3) exact threshold and recovery: k+e agreements force ev N a = ev E a * ev f a for every a, hence ev f a = ev N a / ev E a wherever ev E a != 0; (4) sharpness for every k,e with k+e >= 1, at the maximal length n = k+2e for radius e: explicit A, f, E, N, y with A nodup of length k+2e, the length bounds and key equation holding, exactly k+e-1 agreements and e+1 errors, yet ev N a != ev E a * ev f a somewhere, so the k+e threshold cannot be lowered and e+1 errors can fool the key equation. The obstruction is genuinely polynomial: the locator degree budget e and codeword degree budget k add in the product E*f to set the length of H, and its root bound sets the agreement threshold; no agreement-cap hypothesis is imposed, since agreements are roots of an actual polynomial difference forced by the key equation.",
+  "novelty": "Credited T5 unique-decoding results treat correlated agreement and seed thresholds, the folding constant, disjoint error-support locator pencils, and two-decoder query-subset budgets; open items checked 2026-12-13 treat Johnson defect budgets, fault-tolerant identification, multi-decoder Bonferroni budgets, and FRI fold-consistency query budgets. None isolates the Welch-Berlekamp decoder's key equation itself: the exact agreement budget k+e at which every key-equation pair is forced to N = E*f, with honest-locator completeness, recovery as N/E off the locator roots, and attainment by a wrong pair at k+e-1 agreements with e+1 errors at n = k+2e. The new content is this exact threshold law for the key equation, driven by the degree addition in E*f and the root bound on N - E*f, not an agreement-cap or counting hypothesis.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-decoder-query-subset-budget.json",
+      "relationship": "Credited T5: exact two-decoder query-subset budget for RS proximity tests, sharp phase at s = k. Query-subset form; does not treat the Welch-Berlekamp key equation, its k+e agreement threshold, or locator completeness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-disjoint-support-locator-pencil.json",
+      "relationship": "Credited T5: characterization of disjoint RS error supports at distance 3r via locator pencils. Support geometry; no key-equation agreement budget or e+1-error sharpness at n = k+2e."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-unique-decoding-sharp-seed-threshold.json",
+      "relationship": "Credited T5: sharp unique-decoding correlated agreement, close seeds forcing a joint fit. Correlated-agreement form over seeds; the present law is the single-word decoder equation and its exact agreement count."
+    }
+  ],
+  "research_direction": "Summit T5: exact Welch-Berlekamp key-equation agreement budget for Reed-Solomon unique decoding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (research tree, 167 submissions) and open PR titles (209 open) on 2026-12-13: credited unique-decoding work is correlated agreement, folding constants, locator pencils and query subsets; open decoding items are Johnson defect, fault-tolerant identification, multi-decoder and fold-consistency budgets; none is the Welch-Berlekamp key-equation agreement budget. The k+e threshold and the sharpness family were verified by direct computation for small (k,e) before formalization; independent core-only construction (own coefficient-list polynomials, product, locator product, difference-quotient root bound), no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-welch-berlekamp-key-equation-agreement-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on W.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: polynomials are coefficient lists over Rat with length as the degree bound (trailing zero coefficients allowed, so length <= d means deg < d); the field is Rat, not a finite field, and the evaluation points are an abstract nodup list, not a multiplicative coset or full-field domain -- the budget is a deterministic worst-case agreement count, with no probability, proximity, correlated-agreement, or list-decoding-beyond-unique-radius claim. The theorem characterizes key-equation pairs: it proves the honest locator pair exists and every pair is forced at k+e agreements, but it does not formalize an algorithm (linear-system solve) for finding E and N from y, nor division of coefficient lists; recovery is the pointwise identity f = N/E wherever E does not vanish, and equality N = E*f is as functions, not coefficient lists. The sharpness family uses f = 0 and E = 1; it shows the threshold is sharp as a function of k and e at n = k+2e, not that every f admits a maximally-agreeing wrong pair."
+}
