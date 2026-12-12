@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact adaptive query budget for Reed-Solomon proximity tests: threshold acceptance and adaptivity cannot beat the subset budget",
+  "claim": "Summit T5 proximity-test query soundness, adaptive form. Self-contained core-only Lean 4.36 model (imports []): points 0..n-1, a candidate decoder agreement set of size a, and an adaptive tester as an exact depth-s decision tree T s (query point, agree subtree, disagree subtree) whose query at each node may depend on all previous agree/disagree answers, with distinct query points along every root-to-leaf path (freshness predicate F); it accepts at a leaf with at least k agreements. C is the binomial coefficient and B is the budget defined by B 0 k m b = if k=0 then C m b else 0 and B (s+1) k m b = (if b=0 then 0 else B s (k-1) m (b-1)) + B s k m b, i.e. B s k m b = sum_{k<=j<=s} C s j * C m (b-j). Main theorem Q.main, quantified over all n,a,s,k and every depth-s tree with no hypotheses, proves jointly: (1) exactly C(s,j) leaves have exactly j agreements for every j, so adaptivity cannot change the answer-pattern spectrum; (2) from any fresh path state with i points forced into the agreement set and e points forced out (disjoint masks, i<=a), the number P of accepting (leaf, agreement-set) pairs is exactly B s k (n-(i+e+s)) (a-i), in particular from the empty state sum_{k<=j<=s} C(s,j) C(n-s,a-j), independent of the adaptive query choices; (3) at k=0 and s<=n the budget is C(n,a), every agreement set consistent with exactly one leaf (Vandermonde); (4) at k=s it is C(n-s,a-s) if s<=a and 0 otherwise. The proof couples the Pascal recurrence for the leaf spectrum with the top-point split for agreement-set counting (a pattern forcing i points in and e points out is consistent with exactly C(n-(i+e),a-i) size-a agreement sets); freshness is what makes the per-pattern count depend only on (i,e), and the budget recurrence is where the agree and disagree branches recombine.",
+  "novelty": "The credited two-decoder query-subset budget counts s-subsets accepted by two competing decoders nonadaptively, with an overlap correction and a phase change at s=k. No credited or open pq-theory submission treats adaptive query choice: there is no decision-tree model, no threshold-acceptance budget, and no answer-pattern spectrum invariant in the credited T5 list or open PR titles checked 2026-12-12. The new obstacle is adaptivity under a distinct-query constraint: query points are arbitrary functions of previous answers, yet the exact accepting-pair count is forced to the nonadaptive subset budget. This is not the subset formula restated, because the proof must show every fresh path state has a pattern count depending only on the numbers of forced-in and forced-out points, then recombine agree/disagree branches through the budget-sum recurrence; the t=0 Vandermonde endpoint and the t=s all-agree endpoint are included as exact boundary cases.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-decoder-query-subset-budget.json",
+      "relationship": "Credited: exact nonadaptive two-decoder s-query subset budget with overlap correction C(i,s) and sharp phase at s=k. No adaptivity, no decision tree, no threshold acceptance; this submission is the adaptive threshold budget for one candidate decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fold-occupancy-exact-survival.json",
+      "relationship": "Credited: exact surviving challenge pairs after two honest RS folds. Fold-challenge counting, not adaptive query trees or agreement-set pattern counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-hit-sharp-budget.json",
+      "relationship": "Credited: sharp two-hit erasure budget on square-linked RS grids. A budget-law form in a grid/erasure setting; no adaptive query choice or threshold acceptance spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json",
+      "relationship": "Credited: multi-round RS-IOPP query soundness background. This submission isolates the exact adaptive threshold query count that such soundness analyses estimate, including the proof that adaptivity gives no gain over the subset budget."
+    }
+  ],
+  "research_direction": "Summit T5: exact adaptive threshold query budget for Reed-Solomon proximity tests.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions and open PR titles on 2026-12-12: query-subset counting appears only in the credited nonadaptive two-decoder budget; no credited or open submission uses an adaptive decision-tree query model or threshold acceptance. Formula verified by brute force over small parameters (all agreement sets against explicit adaptive path patterns) before formalization; independent core-only construction, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-adaptive-query-threshold-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Q.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Agreement sets are counted as size-a subsets of the point set; the Reed-Solomon structure enters through the agreement size a, and no polynomial model is derived. The tester is a deterministic exact-depth decision tree with distinct queries on each path; randomized query-point selection is represented by counting agreement sets consistent with each leaf pattern, so the budget is an exact pair count (acceptance numerator over C(n,a) agreement sets), not a probability statement. One candidate decoder only; competing-decoder overlap is the credited nonadaptive budget cited above."
+}
