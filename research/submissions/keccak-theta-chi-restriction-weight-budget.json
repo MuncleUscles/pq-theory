@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2 exact Keccak theta-chi restriction-weight budget: w(a) + w(theta a) >= 8 on 64 slices, fan-out gap to 10, equality only in the theta kernel, sharp",
+  "claim": "Summit T2 Keccak-f[1600] differential trail weight, theta-stage budget form, with the actual chi and theta formulas inside the theorem. Self-contained core-only Lean 4.36 model (imports []): a state is a list of 64 slices, each slice 5 rows (y=0..4) of 5-bit patterns over x; chi is the Keccak row map b_i = a_i xor ((not a_{i+1}) and a_{i+2}); cnt d e counts row values a with chi(a) xor chi(a xor d) = e; rw d is the chi row restriction weight; W sums rw over all 320 rows; theta is the exact Keccak theta step: column parity cp of a slice is the xor of its 5 rows, the correction pattern for slice z has bit x equal to C_{x-1,z} xor C_{x+1,z-1} (indices mod 5, previous slice cyclically, the rotation by 1), and every row of the slice is xored with that pattern. Main theorem TC.main proves jointly: (1) chi row weight is exact: for every row difference d<32 and output difference e<32, cnt d e is 0 or 2^(5-rw d), the value 2^(5-rw d) is attained, rw d = 0 iff d = 0, and d nonzero gives 2 <= rw d <= 4 -- so W is the restriction weight of credited trail-weight work, not an imposed cost function. (2) theta budget: for every valid 64-slice state a with W a > 0, W a + W (theta a) >= 8; equality forces W a = 4 and theta a = a (a in the theta kernel); and if theta a != a then W a + W (theta a) >= 10 (fan-out gap). The mechanism is a dichotomy: if some slice has nonzero theta correction D, each of its 5 rows contributes rw r + rw (r xor D) >= 2, so that slice alone contributes at least 10; otherwise theta a = a, the correction equations give cp of each slice as a pattern shift of the previous slice's parity, iterating around the 64-cycle (shift^64 = shift^4 since shift^5 = id, and gcd(64,5)=1) forces every column parity to be one common constant bit 0 or 31, and a nonzero slice with constant parity weighs at least 4. (3) Sharpness: an explicit 64-slice state (two rows of pattern 1 in slice 0, all other slices zero) has W = 4, theta a = a, and W a + W (theta a) = 8, so the constant 8 and the kernel equality case cannot be improved.",
+  "novelty": "Credited T2 trail-weight results bound sums of restriction weights over rounds (2-round >= 8, 3-round = 32, and the longer chains) and classify the theta kernel (all column parities equal, 2^1281 states); open items checked 2026-12-13 treat the chi layer alone (differential uniformity, boomerang spectrum, impossible differentials) and full-round weight increments. None isolates the theta stage itself as an exact budget: that theta cannot reduce the restriction-weight sum W a + W (theta a) below 8, that leaving the theta kernel costs a fan-out gap to at least 10 from a single slice, and that equality holds only inside the kernel at weight exactly 4, with attainment on a full 64-slice state. The new content is the kernel-versus-fan-out dichotomy at the theta stage, driven by the exact chi row weight (proved from the derivative counts, not imposed) and the 64-cycle parity-shift orbit; it is the theta-stage obstacle that the rho/pi regrouping in credited round bounds then has to overcome, stated and proved on its own.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-2round-diff-weight.json",
+      "relationship": "Credited T2.1+T2.2: exact restriction-weight semantics over EthLib and tight 2-round trail weight >= 8. That bounds w(a0)+w(a1) over two full rounds including rho/pi regrouping and chi output compatibility; the present law bounds W a + W (theta a) at the theta stage alone, with the fan-out gap to 10 and kernel equality rigidity, which the 2-round statement does not isolate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited T2: exact theta-kernel classification (all column parities equal, 2^1281 states, weight-2 minimizers). Classification of the kernel set; the present result uses the kernel only as the equality case of a weight budget and adds the non-kernel fan-out lower bound >= 10 and the exact chi row weight spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-three-round-trail-weight.json",
+      "relationship": "Credited T2.3: exact 3-round trail weight 32. Full-round trail accounting; does not state a theta-stage budget or equality case."
+    }
+  ],
+  "research_direction": "Summit T2: exact theta-stage restriction-weight budget, kernel-versus-fan-out dichotomy.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (research tree, 164 submissions) and open PR titles on 2026-12-13: credited Keccak work is full-round trail-weight bounds and the theta-kernel classification; open chi items are uniformity/boomerang/impossible-differential laws for the chi layer alone; none is a theta-stage restriction-weight budget with fan-out gap and kernel equality rigidity. The dichotomy (nonzero correction slice contributes >= 10; kernel state on 64 slices weighs >= 4) was verified by direct computation on examples before formalization; independent core-only construction (own slice/row patterns, chi derivative counts, theta correction formula, parity-shift cycle argument), no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-chi-restriction-weight-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on TC.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Scope, stated plainly: this is the theta stage only. The state is formalized as 64 slices of 5 rows of 5-bit patterns with the exact chi row formula and the exact theta correction D_x = C_{x-1,z} xor C_{x+1,z-1}; rho and pi are NOT formalized here, and W (theta a) is the restriction weight before rho/pi regroups bits into new rows, so this budget does not by itself prove any full-round trail-weight bound (credited 2-round and longer bounds handle the regrouping and chi output compatibility). Iota is absent because it cancels in differences. The chi row weight rw is defined by an explicit 32-entry table, but part (1) proves it is exactly the restriction weight: every derivative count is 0 or 2^(5-rw d) and that value is attained, so no cost is imposed by fiat. The budget is stated for exactly 64 slices (Keccak-f[1600]); the kernel step uses gcd(64,5)=1 through shift^64=shift^4, and the statement does not claim the same equality rigidity for slice counts divisible by 5. Validity means every row pattern is < 32; nonzero means W a > 0, equivalent to a nonzero state under validity since rw d = 0 iff d = 0."
+}
