@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak rho-pi orbit classification: 8 invariant classes of 192 positions, order 192, gcd splitting law",
+  "claim": "Summit T2.3/T2.4 Keccak diffusion infrastructure: the exact orbit structure of rho-pi, the permutation part of the Keccak linear layer. Self-contained core-only Lean 4.36 model (imports []): a position is a lane index i on a cycle of length L plus a bit position z modulo m; one step sends (i,z) to (i+1 mod L, z+o(i) mod m) for offsets o with prefix sums pref and total S=pref(L). Main theorem RhoPi.rho_pi_exact packages, for all o, L, m with L,m>=1: (1) the class cls(i,z)=(z+(S-pref(i))) mod gcd(S,m) is invariant under every iterate; (2) exact period law: iterate t returns (i,z) to itself iff L*(m/gcd(S,m)) divides t, for every i<L, z<m; (3) each of the gcd(S,m) classes contains exactly L*(m/gcd(S,m)) positions; (4) phase law: the period is the full L*m (single orbit) iff gcd(S,m)=1. Keccak-f[1600] specialisation, also in the selected theorem: pi fixes lane (0,0) (rho offset 0) and cycles the other 24 lanes (standard Keccak background); the rho offsets along that cycle are the triangular numbers (t+1)(t+2)/2 mod 64, formalised as koff, with total S=680 and gcd(680,64)=8. Hence rho-pi preserves an explicit mod-8 class on the 1536 positions of the 24-lane cycle: 8 classes of exactly 192 positions each, every orbit has exact period 192, so each class is a single orbit; together with the 64 fixed positions of lane (0,0) the permutation has 72 orbits and order 192. The obstruction is arithmetic: the offset total 680 is 40 mod 64, not coprime to 64, so rho-pi alone never mixes the 8 classes. Also formalised: chi output at (x,y,z) depends only on the row at fixed (y,z) (chi preserves slices), and the theta correction D[x,z] depends only on columns (x-1,z) and (x+1,z-1); the z-1 term is the sole dependency in a round that can move influence across the rho-pi classes.",
+  "novelty": "Credited and open Keccak work on this track is differential/linear trail-weight bounds, kernel case splits for those bounds, integral saturation and chi-layer uniformity/boomerang laws. None of it classifies the orbits of rho-pi, computes its order, or exhibits an invariant of the permutation part of the linear layer. The pi lane cycle and the triangular rho offsets are standard Keccak background and are not claimed as new in isolation; the packaged content is the all-parameter gcd splitting law (invariant class, exact period L*(m/gcd(S,m)) for every starting position, exact class sizes, and the coprime phase boundary), its Keccak evaluation S=680, gcd=8, 8 classes of 192, order 192, and the formalised chi-slice/theta-column dependence facts that identify theta's z-1 term as the only class-crossing dependency in a round.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-3round-outside-kernel-weight-26.json",
+      "relationship": "Credited: three-round trail weight at least 26 outside the column-parity kernel. Trail-weight bound using theta/kernel structure; it does not analyse rho-pi orbits, invariants or order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-five-round-weight-46.json",
+      "relationship": "Credited: five-round trail weight at least 46 via theta slice-density and kernel lemmas. A weight bound, not a permutation orbit classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-seven-state-weight-71.json",
+      "relationship": "Credited: seven trail states weigh at least 71 by a parity-kernel return bound. Kernel-return weight argument; no rho-pi invariant class or period law."
+    }
+  ],
+  "research_direction": "Summit T2.3/T2.4: exact Keccak rho-pi orbit classification, invariant classes and diffusion obstruction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the pq-theory evidence index (185 entries: 148 credited, 34 rejected, 3 invalid) and 202 open PR titles on 2026-12-12: Keccak entries are trail-weight bounds, kernel case splits, integral saturation, chi uniformity/boomerang and theta-kernel classification; keyword searches for rho, lane, invariant, cycle, orbit, permutation returned no rho-pi orbit result. The lane cycle, offset table and sum 680 were verified by brute force in Python against the standard Keccak offset table before formalisation, and the general period/class formulas were checked on small L, m, offsets by enumeration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rho-pi-orbit-classification.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RhoPi.rho_pi_exact (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Scope is the rho-pi permutation and the stated chi/theta dependence facts; no trail-weight bound is derived. The general law models one lane cycle with arbitrary offsets o (Keccak: L=24, m=64, triangular offsets); the pi 24-lane cycle and triangular offset sequence are standard Keccak background taken as the definition of koff; lane (0,0) has offset 0 and is fixed by pi, giving the 64 fixed positions. That each mod-8 class is a single orbit, the 72-orbit total, order 192 and 2^72 rho-pi-invariant states are direct consequences of the formalised invariance, exact period and exact class-size components. Class counting is over the position enumeration (range L flatMap range m)."
+}
