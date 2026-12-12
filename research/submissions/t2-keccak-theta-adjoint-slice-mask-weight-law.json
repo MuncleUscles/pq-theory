@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact theta-adjoint weight law for slice-supported Keccak masks, column-parity dichotomy",
+  "claim": "Summit T2 Keccak linear-trail infrastructure, core-only Lean 4.36 (imports []): a mask supported on one Keccak slice is given by five 5-bit columns c0..c4 over the rows. Masks propagate through theta by its transpose: in-slice column i is xored with the full column iff column i+1 has odd parity (adjIn), and the adjacent slice receives the full column at i iff column i-1 has odd parity (adjNext). Main theorem KeccakThetaAdjointSlice.theta_adjoint_slice_mask_weight_law proves for all columns c0..c4<32, with P the number of odd-parity columns: (1) the adjacent slice carries weight exactly 5*P; (2) total adjoint weight is never below the mask weight; (3) equality holds iff P=0 (every column even, mask preserved in-slice) or the mask is the full slice c0=..=c4=31; (4) for 1<=P<=4 total weight is at least 5*P+2; (5) for P=5 total weight is at least 25. In particular a slice-supported linear mask with any odd column strictly gains weight through theta unless it is the full slice, with exactly five forced active bits in the neighbouring slice per odd column.",
+  "novelty": "Credited theta work on this track classifies the theta kernel on the state/difference side and charges theta-chi restriction weight for differential trails; the linear side - how a mask's weight moves through the theta transpose - has no exact law. The non-routine content is the equality dichotomy: weight preservation through theta for a slice-supported mask happens only in the column-even case or for the full slice, every other odd-column mask strictly expands, and the expansion is quantified exactly (adjacent slice exactly 5 per odd column, total at least 5P+2 for 1<=P<=4). This is the mask-propagation counterpart linear-trail accounting needs alongside per-row Walsh correlations. Collision searches (theta transpose, adjoint theta, column parity mask, slice mask, mask propagation, linear mask Keccak, theta weight, odd column mask, theta mask, mask weight) over open/closed/merged pq-theory PRs on 2026-12-13 returned no theta-adjoint mask paper.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Merged: exact theta-kernel classification on the state side (column parities all equal). This submission is the adjoint/mask side: weight of a slice-supported mask after theta transpose, with equality dichotomy; no kernel count is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Open: theta-chi restriction-weight budget for differential trails. Different observable (differences and chi restriction weight); this submission charges linear mask weight through theta alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Open: exact Walsh spectrum of the chi row. Per-row linear correlations; this submission is the theta mask-propagation law between chi layers, with no Walsh value restated."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak theta-adjoint mask weight law for linear trail accounting.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and open PRs on 2026-12-13 with collision searches by operation name and title concept (theta transpose, adjoint theta, column parity mask, slice mask, mask propagation, linear mask Keccak, theta weight, odd column mask, theta mask, mask weight, algebraic immunity, covering radius): no theta-adjoint mask-weight paper exists; theta-kernel and theta-chi differential papers are neighbours only. Independent construction; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-adjoint-slice-mask-weight-law.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakThetaAdjointSlice.theta_adjoint_slice_mask_weight_law (core-only, imports []); local Lean 4.36.0 compile is clean and axioms are propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Slice-supported masks only: the law is exact for masks concentrated on one slice, which is the case after a chi layer before rho/pi spread; arbitrary multi-slice masks can lose weight through theta and are not classified here. Single theta step only, no multi-round linear trail or hull bound. Self-contained column definitions rather than EthLib Keccak state machinery, so downstream use needs a bridge lemma."
+}
