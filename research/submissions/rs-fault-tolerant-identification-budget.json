@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact fault-tolerant identification budget for Reed-Solomon proximity tests: sharp query threshold s >= k + 2e and exact ambiguity count",
+  "claim": "Summit T5 proximity-test query soundness, fault-tolerant identification form. Self-contained core-only Lean 4.36 model (imports []): s query positions with binary answers, a decoder is its answer pattern P : Nat -> Bool, dist is Hamming distance on the s positions, acnt P Q s e1 e2 counts received patterns within e1 faults of P and e2 faults of Q, and amb s d e1 e2 = sum_{i<=e1, d-i<=e2} C(d,i) * vol (s-d) (min (e1-i) (e2-(d-i))) with vol m t = sum_{j<=t} C(m,j) is the exact ambiguity budget. Main theorem RSFault.rs_fault_tolerant_identification_budget proves jointly for all parameters: (1) acnt P Q s e1 e2 = amb s (dist P Q s) e1 e2 exactly, for asymmetric fault budgets; (2) amb s d e1 e2 = 0 iff e1+e2 < d (d<=s): identification under faults is possible exactly below the pattern-distance budget; (3) at the boundary d = e1+e2 the ambiguous count is exactly C(e1+e2, e1), independent of s; (4) inside the threshold, e<=d<=2e gives C(d,e) <= amb s d e e; (5) list packing: L decoder patterns with pairwise disjoint e-fault balls satisfy L * vol s e <= 2^s; (6) Reed-Solomon form: two distinct decoders of an RS code of dimension k agree on at most k-1 positions, so their answer patterns on any s query positions are at distance at least s-(k-1), and s >= k+2e queries identify the decoder despite e faulty answers (acnt = 0); (7) sharpness: at s = k+2e-1 there are patterns at distance exactly 2e with exactly C(2e,e) ambiguous received patterns, so the threshold k+2e cannot be lowered. The proof splits received patterns by the top query coordinate: agreeing coordinates recombine through the volume recurrence, disagreeing coordinates through Pascal splitting of the budget sum; the packing bound is a double count of (decoder, received pattern) pairs.",
+  "novelty": "The credited two-decoder query-subset budget counts query subsets contained in an agreement set (overlap correction, phase at s=k); the adaptive threshold budget counts accepting leaves of a decision tree for one candidate decoder. Neither treats faulty answers: there is no fault budget, no ambiguity count between two decoder patterns, and no identification threshold in the credited T5 list or the open PR titles checked 2026-12-13. The new obstacle is ball overlap under a fault budget: a received pattern can be consistent with two competing decoders, and the exact number of such patterns is governed by the pattern distance d against e1+e2, with an s-independent boundary count C(e1+e2,e1). Combined with the RS agreement cap k-1 this gives the sharp identification query threshold s >= k+2e, a different budget object (faults) and a different phase transition than the subset budget (s=k) or the adaptive threshold budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-decoder-query-subset-budget.json",
+      "relationship": "Credited: exact nonadaptive two-decoder s-query subset budget with overlap correction C(i,s) and sharp phase at s=k. Counts query subsets accepted by a decoder; no faulty answers, no ambiguity between decoder patterns, no identification threshold. This submission counts received patterns within fault budgets of two patterns."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-noisy-ood-list-three-region.json",
+      "relationship": "Credited: exact list-three ambiguity region with noisy out-of-domain samples. OOD sampling ambiguity for a specific list size; no general fault-budget formula, no s >= k+2e identification threshold, no packing bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-hit-sharp-budget.json",
+      "relationship": "Credited: sharp two-hit erasure budget on square-linked RS grids. Erasure budget in a grid setting; faults here are wrong answers on query positions, counted exactly against pattern distance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "Credited: OOD list disambiguation and end-to-end RS-IOPP soundness background. This submission isolates the exact fault-tolerant identification count and threshold that such soundness analyses bound."
+    }
+  ],
+  "research_direction": "Summit T5: exact fault-tolerant decoder identification budget and sharp query threshold for Reed-Solomon proximity tests.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (evidence index) and open PR titles on 2026-12-13: query budgets appear as subset acceptance and adaptive threshold acceptance; no credited or open submission counts ambiguous received patterns under a fault budget or states an identification threshold s >= k+2e. Budget formula and threshold verified by brute force over all binary patterns for s<=7, all distances and fault budgets e1,e2<=4, before formalization; independent core-only construction, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-fault-tolerant-identification-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RSFault.rs_fault_tolerant_identification_budget (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Answers are binary: decoder answer patterns are Bool-valued, so the exact ambiguity count is the binary-alphabet count; over a larger alphabet the threshold s >= k+2e and the packing form persist but the boundary count gains alphabet factors and is not formalized here. The Reed-Solomon structure enters through the pairwise agreement cap k-1, taken as the hypothesis s-(k-1) <= dist P Q s in part (6); no polynomial model is derived, and the sharpness patterns in part (7) are exhibited at pattern level (distance exactly 2e), realized for RS by the zero decoder against a product of k-1 linear factors queried on a set containing its roots, which is stated but not formalized. Queries are a fixed set of s positions; adaptive query choice under faults is not treated."
+}
