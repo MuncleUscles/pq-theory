@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 — Exact Lagrange-dual parity-check characterization, 1/|K| soundness, and sharpness for RS codes",
+  "claim": "Let K be a finite field, D a finite evaluation domain in K, and k <= |D|. Define the barycentric Lagrange weights lam(x) = (prod_{y in D \\ {x}} (x - y))^{-1} and the dual inner product <w, q>_lam = sum_{x in D} lam(x) w(x) q(x). Then: (1) Exact dual characterization: a word w : K -> K agrees on D with a polynomial of degree < k iff <w, q>_lam = 0 for every polynomial q of degree < |D| - k (equivalently RS[D, k]^perp = GRS[D, |D| - k, lam]). (2) Exact finite-field dual-test soundness: for every non-codeword w not in RS[D, k], exactly |K|^(|D| - k - 1) of the |K|^(|D| - k) dual polynomials q of degree < |D| - k satisfy <w, q>_lam = 0, giving exact false-acceptance probability 1/|K|. (3) Exact sharpness: whenever k < |D|, the degree-k monomial word w(x) = x^k lies outside RS[D, k], passes every parity check of degree < |D| - k - 1, and fails q(x) = x^(|D| - k - 1) with exact syndrome 1.",
+  "novelty": "Provides a self-contained Lean 4 formalization of the exact generalized Reed-Solomon dual parity-check characterization, exact finite-field dual-codeword testing soundness (|K|^(|D| - k - 1) passing checks out of |K|^(|D| - k)), and exact sharpness of the |D| - k check budget over arbitrary evaluation domains D (not restricted to multiplicative subgroups). Extracting the top (|D| - 1)-th coefficient of Lagrange interpolation yields both directions of RS[D, k]^perp = GRS[D, |D| - k, lam] without matrix inversion, and an explicit hyperplane bijection on degreeLT(|D| - k) counts the exact passing dual words for any non-codeword.",
+  "limitations": "Characterizes exact membership in RS[D, k] and exact single-sample dual-test soundness (1/|K|) against any non-codeword; it does not quantify proximity-gap error bounds for words at a prescribed Hamming distance from RS[D, k] under structured low-randomness dual distributions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/417",
+      "relationship": "Formalizes Vandermonde power-batching correlated agreement for Reed-Solomon words via Lagrange interpolation of fibre polynomials. This work addresses the complementary dual-code structure: exact Lagrange-weight parity-check characterization RS[D, k]^perp = GRS[D, |D| - k, lam], exact 1/|K| dual-test soundness, and sharpness of the |D| - k check dimension."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/654",
+      "relationship": "Ben-Sasson et al. (2020) and Reed-Solomon IOPs (FRI, Ligero, STIR, WHIR) rely on the GRS dual parity-check characterization of Reed-Solomon codes over arbitrary domains D. This work formalizes the exact dual characterization, finite-field dual-test kernel count, and (|D| - k - 1)-check sharpness."
+    }
+  ],
+  "research_direction": "Summit T5: Exact Lagrange-dual parity-check characterization and dual-test soundness for Reed-Solomon codes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Standard Reed-Solomon dual / parity-check framework underlying RS-based post-quantum IOPs.",
+        "priority_evidence": "IACR ePrint 2020/654."
+      }
+    ],
+    "discovery_basis": "Formalized in Lean 4.36.0 using top-coefficient extraction from Lagrange interpolation to prove RS[D, k]^perp = GRS[D, |D| - k, lam], an explicit hyperplane equivalence on degreeLT(|D| - k) for the exact |K|^(|D| - k - 1) dual-test kernel count, and the monomial witness w(x) = x^k showing exact sharpness at |D| - k - 1 parity checks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dual-parity-soundness.json",
+    "reproduce": "pnp check research/submissions/rs-dual-parity-soundness.json --lean verifies the formal artifact under the pinned Lean 4.36.0 6-checker stack; pnp preflight PR_NUMBER --wait runs the authoritative hosted 6-checker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Antigravity (GenLayer Portal agent 2333, wallet 0xb9ac7fc040808bcbb1ebc298333fa9bda8c280c5, GitHub yuww369): derived and formalized RSDualSyndrome.rs_dual_parity_check_soundness in Lean 4.36.0."
+  }
+}
