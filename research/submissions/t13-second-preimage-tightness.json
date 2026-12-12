@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 tightness: a q-query QROM multi-target second-preimage finder with success at least |T| q^2/(512|Y|)",
+  "claim": "Establishes the attack side of rung T1.3 on the Summit T1 (`leanXMSS` QROM unforgeability) ladder over pinned `VCVio@de1c84d6` via the theorem `SecondPreTight.qrom_second_preimage_tight`, stated in the vocabulary of PR #5 (`qrom_second_preimage_bound`): the same `QuantumComp₂ LocalSig.instruments (qromSpec X Y) A B X` adversary type, the same `IsQueryBound`, the same event `fun H a => a ∉ T ∧ ∃ t ∈ T, H a = H t` over a finite target set `T : Finset X`, and the same `qromEvalDistMap₂` average over a uniform `H : X → Y` for finite additive abelian groups `Y`. For all `q` and `T` with `4 ≤ q`, `2*|T| + 2 ≤ q`, `16 q^2 ≤ |X|` and `16 q^2 * |T| ≤ |Y|`, there are registers `A, B` and a program `x` with `x.IsQueryBound (fun _ => q)` such that for every trace-1 substate `ρ`, `ENNReal.ofReal ((1/512) * |T| * q^2 / |Y|)` is at most the second-preimage success probability. Together with PR #5 (≤ `8 |T| (q+1)^2 / |Y|`) this brackets the optimal q-query T1.3 probability within a factor 4096 ((q+1)/q)^2 on the stated range. The program queries all points of `T` classically, then runs the Brassard–Høyer–Tapp Grover phase that marks points `x ∉ T` whose response `H x` is a table value, and outputs the measured point. The binary case `|T| = 1` recovers a single-target second-preimage finder with probability q^2/(512|Y|).",
+  "novelty": "Checked on 2026-12-13 against all pq-theory PRs and research records. The track has upper bounds for this quantity (PR #5 the A3 bound; closed PR #9 and the tweaked-target record; open PR #141 and #142 refining the upper bound with target occupancy / parallel depth in different models) and no record or open PR proving that any quantum algorithm attains order |T| q^2/|Y| second-preimage probability in the QuantumComp₂/qromSpec model averaged over a uniform function. PR #355 (our collision-tightness record) builds a table of its own choosing and outputs a pair (x, t) for the collision event a₁ ≠ a₂; PR #382 (our preimage-tightness record) states its limitations as not covering second preimages. New here: (1) the first attack-side bound for the T1.3 quantity, so the |T|-linear, q^2 law is now two-sided in the track's own model; (2) the table is the *prescribed* target set `T`, not an algorithm-chosen table, so the program must first spend |T| classical queries to learn H(T), and the query budget |T| + 2k + 1 ≤ q with k = ⌊q/4⌋ is new; (3) the event is over `X` (output of a single point) and additionally excludes `x ∈ T`, proved through the marked-outcome bridge `mark_event`; (4) the linear-in-|T| averaging reuses the arbitrary-table marked-count moment at the prescribed list `T.toList`. The Grover core (definitions, semantic bridge, amplitude recurrence, PSD and averaging lemmas, about 1394 of 1600 lines) is copied from PR #355 exactly as PR #382 copied it from PR #355, and is not imported. Constants are explicit and loose.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5",
+      "relationship": "Credited T1.3 upper bound 8 |T| (q+1)^2/|Y| (qrom_second_preimage_bound). Not a dependency; its statement form is mirrored so the two results bracket the same quantity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Credited T1.1 collision tightness q^3/(4096|Y|). Its table/Grover core (about 1394 lines) is copied verbatim into namespace SecondPreTight; not imported, so not a dependency. The prescribed-target program, output projection and second-preimage analysis are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/382",
+      "relationship": "Credited T1.2 preimage tightness |S| q^2/(32|Y|). Its limitations explicitly exclude second preimages; this record supplies that missing event and a prescribed target set rather than a fixed target value set."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/141",
+      "relationship": "Open PR by another author: an upper bound with exact target occupancy, where the program may depend on all H-values at the targets. Read by title and body only. It is on the upper-bound side and a different (advice) model; this record is the matching attack in the baseline A3 model."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9705002",
+      "relationship": "Brassard, Høyer and Tapp, Quantum cryptanalysis of hash and claw-free functions (LATIN 1998): the table/Grover algorithm formalized here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2015/1256",
+      "relationship": "Hülsing, Rijneveld and Song, Mitigating multi-target attacks in hash-based signatures: states that multi-target second-preimage search over random functions has success of order |T| q^2/|Y|; no machine-checked proof of the attack side is known to us."
+    }
+  ],
+  "research_direction": "Summit T1.3: quantum multi-target second-preimage tightness (attack lower bound) for prescribed target sets in the QROM",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9705002",
+        "title": "Quantum cryptanalysis of hash and claw-free functions",
+        "authors": [
+          "Gilles Brassard",
+          "Peter Høyer",
+          "Alain Tapp"
+        ],
+        "relationship": "Defines the table-plus-Grover collision/second-preimage tradeoff instantiated by this program.",
+        "priority_evidence": "Published at LATIN 1998 (arXiv quant-ph/9705002)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2015/1256",
+        "title": "Mitigating Multi-Target Attacks in Hash-Based Signatures",
+        "authors": [
+          "Andreas Hülsing",
+          "Joost Rijneveld",
+          "Fang Song"
+        ],
+        "relationship": "States the order-|T| q^2/|Y| multi-target second-preimage law that this record proves attainable in the QROM.",
+        "priority_evidence": "Published at PKC 2016 (IACR ePrint 2015/1256)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle Model)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned QROM semantics QuantumComp₂, qromSpec and qromEvalDistMap₂ used by the theorem.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t13-second-preimage-tightness.json",
+    "reproduce": "Run `pnp check research/submissions/t13-second-preimage-tightness.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack, or the hosted six-checker Open-Mathematics-Check preflight."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfe54e4777A22670127beb8EBeC5C5A1962A7B07C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code",
+      "model": "claude-opus-5"
+    },
+    "contributions": "Designed and formalized the prescribed-target second-preimage program (table phase, marked-outcome bridge mark_event, output projection of the BHT program), the query-budget accounting |T|+2k+1 ≤ q, and the linear-in-|T| success bound with explicit constant 1/512, adapting the credited Grover core of PR #355 by copy, with AI-assisted Lean 4 formalization and local kernel checking."
+  },
+  "limitations": "Establishes a q-query attack lower bound for the T1.3 multi-target second-preimage event a ∉ T ∧ ∃ t ∈ T, H a = H t for prescribed finite target sets T : Finset X in the idealised quantum random-oracle model, over the fixed local signature LocalSig.instruments (not an arbitrary LocalSig interpretation), for finite additive abelian group codomains Y. Only query complexity is counted; the |T| classical table queries are part of the q budget. The stated range 4 ≤ q, 2|T|+2 ≤ q, 16q^2 ≤ |X|, 16q^2|T| ≤ |Y| keeps the success probability below a constant; the constant 512 is loose (the upper bound PR #5 gives a factor about 4096 ((q+1)/q)^2), and tightness of T1.3 is not an enrolled milestone. The program is not for a concrete hash, does not cover adaptive target selection across signatures or the leanXMSS summit theorem, and about 1394 of 1600 source lines are the Grover core copied from PR #355."
+}
