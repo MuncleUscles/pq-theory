@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Stateless FORS openings under a WOTS+C hypertree with one bidirectional quantum permutation",
+  "claim": "qrpm_stateless_fors_hypertree proves correctness and adaptive fresh-message unforgeability of a single-user stateless signature construction. All spaces are finite; Y and Z are additive abelian groups, M and A each contain at least two elements, and J and the selector tail are nonempty. The parameters m, d and s are positive. Fixed routing and slot functions satisfy common-top and role-consistency conditions at every possible selector value. The query bound holds for every selector book, directory and reply function. Sample a uniform permutation P on Y × Z and independent uniform Y-valued chain starts. Every chain step and binary gate takes the Y projection after an injectively tagged one-block call. A disjoint header per message uses the same P, split bijectively into k forest indices and a tail. The adversary gets the entire selector table and node directory, including chain tips. It has s classical adaptive signing stages with a persistent quantum register. A global worst-case bound q covers the assembled VCVio program, with a direction bit allowing coherent evaluation of P and its exact inverse at arbitrary full states.\n\nThere are d positive-depth WOTS+C certification stages followed by a FORS-style opening stage. Each tagged binary tree has height h. A fixed message route starts at the common top; the k chain positions at each upper stage certify the next root by an incomparable code into 0..m. At the bottom, each of the k selected positions opens from zero. A reply discloses all upper certified suffixes plus those bottom openings. Verification checks the selected chains and Merkle paths using the submitted labels and the honest top root. A win requires a verifying message absent from the log.\n\nLet N=|Y|, z=|Z|, u=|M|, a=|A| indices per forest tree, T=|V|·2^h chain positions, E=Tm, G=Th and D=EN+GN². If 2E(D+u+E) ≤ zN then the win probability is at most\n2u^(s+1)(s/a)^k + [4(E+G+4skE)+16(1+4sk)q²]/N + 16q²(D+4skEN)/(zN).\nThe terms account for adaptive subset cover, blind guesses and forward search, and the inverse-side finite-width cost. The leading q²/N coefficient is 16(1+4sk), independent of m and T. The separate finite-width query term retains both dependencies.\n\nFor N=2^256, z=2^1344, h=19, m=15, k=128, a=2^12, u≤2^256, T≤2^80, 1≤s≤3 and q≤2^56, the selected theorem proves probability strictly below 2^-128 for every admissible positive-depth layout meeting the size constraints, including the width check. The accompanying auxiliary parameters lemma constructs four-layer feasibility witnesses with 12-bit branching, 128 groups of 2^12 bottom positions in a height-19 binary tree (contiguous height-12 subtrees can be obtained by choosing the appropriate bit-ordering bijection), a 64-bit selector tail, disjoint encodings and a hexadecimal digit/complement code.",
+  "novelty": "A separate inversion estimate for each chain would charge the whole tree against the query budget. Instead the proof moves every honest chain edge to a distinct unused block in one injection. It keeps the tips as variables, computes the directory and the upper cuts from those tips and the remaining permutation, and erases all concealed prefixes simultaneously. Hidden input words and hidden output tails are refreshed separately. This lets the proof charge a single total forward/inverse query mass even when many inverse targets share their projected digest. A second joint switch handles divergent path or chain equations across every layer.\n\nFor a fresh message outside the cover event, at least one required bottom coordinate was never released. A random coloring separates it from the adaptive log with probability at least one half. Censoring replies preserves event probability on the unaffected branches without measuring the residual register. Backward path extraction then forces either a hidden earlier digit at a changed child root or the fresh forest start. The cover calculation switches a fresh header while fixing the donors; it does not assume independent random functions or condition on a transcript as if it were independent of P.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/369",
+      "relationship": "Closest architectural comparison: adaptive stateless forest signatures under XMSS^MT in the QROM. This proof instead derives all selectors and hashes from one permutation with inverse queries. It proves single-user EUF, not that submission's multi-user SUF result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+      "relationship": "Adapts the two-direction loads and switch estimates of the binary single-signature QRPM proof. Here a single hidden set spans multi-step chains, the whole hypertree and unreleased forest coordinates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/359",
+      "relationship": "Disclosed upper certificates and adaptive QROM hypertrees. Here repeated stateless use of a forest is allowed and security is reduced directly to a bidirectional permutation experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "The deterministic-table hybrid and event summation toolkit is adapted from acastellana's QROM proof. Its one-signature theorem is not invoked."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/390",
+      "relationship": "Two-sided trace programming and online Merkle extraction. This proof uses no online extractor, commutator or imported QRPM security theorem; it analyzes a signing experiment over a complete finite permutation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+      "relationship": "Related single-tree, stateful multi-step WOTS+C/XMSS QRPM proof by the same author. Shares the tagged-list switch and chain-trace counting framework. Here the simultaneous hidden set spans all layers, with adaptive forest reuse, coloring, censorship and without-replacement header coverage. The resulting EUF game is different from its SUF game."
+    },
+    {
+      "reference": "https://github.com/ethereum/lean-sphincs/issues/10",
+      "relationship": "Motivates the QRPM direction. The model here is a separate idealized architecture, not the upstream scheme or a resolution of the upstream issue."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+      "relationship": "The FORS and hypertree architecture motivates the construction. The trace representation, disclosure, deterministic addressing, chain-based forest commitments and permutation interfaces differ from SLH-DSA."
+    }
+  ],
+  "research_direction": "Summit T1 and T1.5: multi-target chain and Merkle security for stateless forest signatures with bidirectional quantum permutation access.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+        "title": "One WOTS+C signature is unforgeable in the QROM",
+        "authors": [
+          "acastellana (GitHub)"
+        ],
+        "relationship": "Source of the CC0 deterministic-table hybrid and event arguments used as local support for the new permutation proof.",
+        "priority_evidence": "pq-theory contribution pr-32-d333c95e01f0-a4d565012d0f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+        "title": "Adaptive strong unforgeability of binary WOTS+C with a single-round sponge in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Source for the paired forward/inverse loads and transposition estimates generalized here to simultaneous list and hidden-set bounds.",
+        "priority_evidence": "pq-theory contribution pr-364-ac58e38004b3-3553d037bb86."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/359",
+        "title": "Adaptive multi-user XMSS^MT strong unforgeability in the QROM with every upper certificate disclosed",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Motivates public upper disclosures and the complementary hexadecimal encoding witness. No random-function security theorem is imported.",
+        "priority_evidence": "pq-theory contribution pr-359-f3f05bb5cc4a-38ebccf5afeb."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+        "title": "T1: Adaptive strong unforgeability of multi-step WOTS+C and Merkle signatures in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Parallel same-author single-tree stateful QRPM work sharing the tagged-list switch and chain-trace counting framework. No external proof bundle is invoked (dependencies remain empty).",
+        "priority_evidence": "pq-theory open PR #412, head 05125e61ca26db404ee874dd4a7da4f21b5862bc."
+      }
+    ],
+    "discovery_basis": "Combines a simultaneous hidden-prefix counting argument, adaptive log separation, and a joint verifier charge with a without-replacement public header bound. The contribution is the checked integration for this explicit idealized scheme, not priority for the signature architecture or quantum hybrid method."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-hypertree-fors-stateless.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrpm-hypertree-fors-stateless.json --lean in the pinned Policy v7 environment. The selected theorem is qrpm_stateless_fors_hypertree."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the simultaneous hidden-set, adaptive coloring and permutation-header reductions and their signature application with AI assistance. Adapted earlier deterministic-table and paired-load arguments as cited."
+  },
+  "limitations": "Ideal permutation, one user, classical signing queries, fixed register and fresh-message EUF only. Unchecked off-path fields mean this is not strong unforgeability. The experiment gives the adversary the full selector and Merkle tables. Responses are redundant traces represented by functions, with all upper suffixes, not short serialized signatures. Forest leaves use m-step commitments, not a single standardized FORS hash. Keys are independent chain starts; there is no PRF, grinding or seed expansion. Routes are fixed functions of messages, not freshly randomized per call. Repetition is allowed; the conservative cover union counts all fresh-message and donor tuples even across unrelated routes. The blind term grows with the full table, and the finite-width term depends on the padded domain. The 1600-bit example uses a full-block split for the 1536-bit selector and 256-bit projections for chains and nodes; z is the unobserved suffix size of the latter, not a claim about standardized sponge capacity. No multi-block padding, Keccak-f, Poseidon2, deployed Ethereum parameters, upstream byte equivalence or production security is proved. The general estimate can exceed one, including for degenerate digest groups or large signing budgets. The concrete specialization excludes singleton digests. The game has exactly s signing stages without an explicit early-stop operation. General layouts need not have distinct vertices at every depth."
+}
