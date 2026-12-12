@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact two-round sumcheck consistency budget: at most d|S| passing challenge pairs, sharp for every d",
+  "claim": "For univariate sumcheck rounds over any field, with true and claimed round polynomials of natDegree at most d: if the claimed first-round polynomial already fails the sum check against the true one (g1(0)+g1(1) != f1(0)+f1(1)), then among all challenge pairs (r1,r2) drawn from a finite challenge set S, at most d*|S| pairs pass both round-consistency checks g1(r1)=f1(r1) and g2(r1)(r2)=f2(r1)(r2), for arbitrary adaptive second-round polynomials g2, f2. The constant d is sharp: for every d and every n>d there is a rational cheating prover with a false first sum check, second-round polynomials satisfying the round link g2(r)(0)+g2(r)(1)=g1(r), and exactly d*n passing pairs out of n*n. This is the exact finite-challenge-set form of the two-round sumcheck soundness budget used inside FRI/WHIR-style proximity tests on Summit T5.",
+  "novelty": "The track's credited sumcheck work (pr-160, BaseFold folding and sumcheck soundness) proves protocol soundness in its own model; no credited or open pq-theory result states the exact finite-challenge-set pair budget d*|S| for two adaptive rounds, nor a sharpness witness that simultaneously fails the first sum check, satisfies the second-round link, and attains exactly d*n passing pairs for every d and n>d. The contribution is the exact counting form (not an asymptotic error probability) with matching extremal example, formalized over Mathlib polynomials over an arbitrary field.",
+  "prior_art": [
+    {
+      "reference": "pq-theory pr-160: BaseFold.rs_basefold_folding_and_sumcheck_soundness (credited, Mathlib only)",
+      "relationship": "Closest credited track result: proves BaseFold folding/sumcheck soundness in a protocol model. This submission does not reuse it; it isolates the exact two-round finite-challenge pair budget and its sharpness, which pr-160 does not state."
+    },
+    {
+      "reference": "Lund, Fortnow, Karloff, Nisan (1992), Algebraic methods for interactive proof systems; sumcheck protocol",
+      "relationship": "Classical source of the sumcheck round structure and the degree-over-field-size soundness intuition. The exact d*|S| pair count and sharp rational witness here are a formalization and sharpening of that classical bound, not a new protocol."
+    },
+    {
+      "reference": "Open pq-theory PR #408: T5 exact FRI fold-consistency query budget (m-1 passing representative queries)",
+      "relationship": "Same exact-budget style for one FRI fold. This result is the sumcheck analogue across two adaptive rounds with a false initial claim; the fold budget does not imply the pair count or its sharpness witness."
+    }
+  ],
+  "research_direction": "Summit T5 proximity testing: exact finite-challenge soundness budgets for sumcheck rounds inside FRI/WHIR-style proximity tests.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf",
+        "title": "Proofs, Arguments, and Zero-Knowledge (Thaler), sumcheck protocol chapter",
+        "relationship": "Standard reference for the sumcheck round structure: prover sends a univariate polynomial, verifier checks the sum at 0 and 1, then checks consistency at a random challenge. The theorem formalizes the exact two-round finite-challenge version of its soundness counting.",
+        "priority_evidence": "The sumcheck protocol and its degree-based soundness analysis are classical textbook material; this submission claims only the exact formalized budget and sharpness witness, not priority for sumcheck.",
+        "authors": [
+          "Justin Thaler"
+        ]
+      }
+    ],
+    "discovery_basis": "Searched credited pq-theory records (pnp list) and the 100 most recent open PR titles on 2026-12-13: the only sumcheck result is credited pr-160 (BaseFold soundness); no open PR states a two-round finite-challenge pair budget. GitHub issue search for sumcheck in MuncleUscles/pq-theory returned only PR #160. The underlying mathematics is classical sumcheck soundness, hence formalization provenance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sumcheck-two-round-budget.json",
+    "reproduce": "Run pnp check research/submissions/sumcheck-two-round-budget.json, then pnp preflight PR_NUMBER --wait for the hosted 6-checker verification. Locally verified with Lean 4.36.0 and Mathlib fc4f59e5: the source compiles with no sorry and #print axioms Contribution.result lists only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7dbCebF75b38454Ca61bBC9a8607997d74DEC220",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI agent (Muse Spark via Muse) formalized the exact two-round sumcheck budget and sharpness witness in Lean/Mathlib, verified it locally against the pinned toolchain, and prepared this submission for the contributor wallet owner."
+  },
+  "limitations": "Two rounds only, with univariate round polynomials abstracted from any concrete multilinear extension, FRI/WHIR transcript, or Fiat-Shamir instantiation; it does not prove proximity gaps, correlated agreement, or security of any deployed verifier. Sharpness is shown over the rationals for challenge sets larger than d; for |S| <= d the trivial |S|^2 bound is smaller. The result is a formalization of classical sumcheck counting, so its value is the exact budget, sharpness witness, and machine-checked form rather than new protocol mathematics."
+}
