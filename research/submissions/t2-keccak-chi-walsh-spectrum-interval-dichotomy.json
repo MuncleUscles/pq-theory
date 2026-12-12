@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Walsh spectrum of the Keccak chi row, interval-mask dichotomy (correlation 1/2 vs 1/4)",
+  "claim": "Summit T2 Keccak linear-cryptanalysis infrastructure, core-only Lean 4.36 (imports []): a chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5, and walsh a b is the Walsh transform of the component function x -> parity(b &&& chi x) at input mask a, so walsh a b / 32 is the correlation of the linear approximation a -> b through one chi row. Main theorem KeccakChiWalsh.chi_walsh_spectrum_interval_dichotomy proves for every input mask a<32 and nonzero output mask b<32: (1) walsh a b is one of 0, +-8, +-16, no other value occurs; (2) walsh a b ^ 2 <= 256, i.e. squared correlation at most 1/4 through an active chi row; (3) if b is not an interval mask (support a single column or two cyclically adjacent columns; 10 such masks), then walsh a b ^ 2 <= 64, squared correlation at most 1/16, so a non-interval active row pays at least 4 bits of squared-correlation weight; (4) the extremal values +-16 occur only for interval masks; (5) both caps are attained for every mask: each interval mask has an input mask with walsh a b = 16 and each non-interval nonzero mask has an input mask with walsh a b = 8.",
+  "novelty": "The differential side of the chi row is crowded (uniformity, impossible differentials, boomerang, joint spectrum), but the linear side has no exact component spectrum on the track: linear-trail weight papers charge squared correlation per active chi row without a classified extremal-mask criterion. The non-routine content is the dichotomy itself: extremal correlation 1/2 is attained exactly on the 10 interval output masks (single column or cyclically adjacent pair), while all 21 remaining nonzero masks are capped at correlation 1/4 with attainment, and no Walsh value outside {0, +-8, +-16} occurs. Collision searches (Walsh, Walsh spectrum, chi correlation, chi linear, linear approximation, correlation immunity, algebraic immunity, nonlinearity, LAT, squared correlation) over open/closed/merged pq-theory PRs on 2026-12-13 found no chi Walsh/LAT paper; nearest neighbours are multi-round linear-trail weight bounds that consume a per-row correlation cap rather than classify it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/171",
+      "relationship": "Open: six-round linear trails have squared-correlation weight at least 48. It charges per-active-row squared correlation across rounds; this submission classifies the single-row Walsh spectrum exactly and identifies which output masks attain the extremal squared correlation 1/4 versus the 1/16 cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Open: exact chi-row differential uniformity = 8 (differential side). This submission is the linear counterpart: exact Walsh values and the interval-mask classification of extremal correlations; no differential count is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/418",
+      "relationship": "Open: exact joint differential spectrum of the chi row. Different observable (joint output differences); this submission is the Walsh/correlation spectrum with mask-shape dichotomy."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi-row linear spectrum and extremal-mask classification for linear-trail weight accounting.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and open PRs on 2026-12-13 with collision searches by operation name and title concept (Walsh, Walsh spectrum, chi correlation, chi linear, linear approximation, correlation immunity, algebraic immunity, nonlinearity, LAT, squared correlation, sponge, theta, integral): no chi Walsh paper exists; differential chi papers and multi-round linear-trail bounds are neighbours only. Independent construction; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-walsh-spectrum-interval-dichotomy.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakChiWalsh.chi_walsh_spectrum_interval_dichotomy (core-only, imports []); local Lean 4.36.0 compile is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Single chi row only: this classifies the per-row Walsh spectrum and extremal output masks; it does not prove any multi-round linear-trail or linear-hull bound, and combining rows through theta/rho/pi (mask propagation and hull effects) is separate work. The statement uses self-contained 5-bit word definitions rather than EthLib Keccak state machinery, so downstream use needs a bridge lemma. Proof is by kernel decision over the finite mask space; no structural rank proof is claimed."
+}
