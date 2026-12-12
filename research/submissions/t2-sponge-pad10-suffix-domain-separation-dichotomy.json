@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge pad10*1 suffix domain-separation dichotomy, collision iff suffixes comparable",
+  "claim": "Summit T2.5 sponge companion infrastructure, core-only Lean 4.36 (imports []): messages and domain-separation suffixes are bit lists, and pad r s m appends suffix s, then 1, then the least number of 0 bits, then a final 1, at rate r. Main theorem SpongePad.sponge_pad_suffix_dichotomy proves for every r>0 jointly: (1) padded length is a multiple of r, at least |m|+|s|+2 and less than |m|+|s|+2+r, and the explicit decoder unpad recovers m++s exactly; (2) padding is injective in the message for every fixed suffix; (3) two suffix domains collide, i.e. some messages m,m' satisfy pad r s m = pad r t m', if and only if s and t are suffix-comparable (one is a suffix of the other), so incomparable suffixes give disjoint sponge input domains and comparability is the exact first failure of suffix domain separation; (4) the zero run vanishes iff |m|+|s|+2 is already a multiple of r, the exact boundary case; (5) concretely the suffixes [0,1] and [1,1,1,1] never collide at any rate. Mechanism: reverse decoding strips the final 1, the zero run and the opening 1, reducing any collision to m++s=m'++t, and suffix comparability is exactly the solvability condition for that equation.",
+  "novelty": "Credited sponge distinguisher work on this track takes messages after padding: the all-pairs birthday advantage record states this limitation explicitly, and the first-block and multi-block distinguisher papers quantify over padded block strings. This submission closes the encoding gap underneath them with an exact criterion, not a parameter variant: suffix domain separation for pad10*1 holds exactly for suffix-incomparable suffix pairs, and every comparable pair has an explicit colliding message pair, so the condition is sharp in both directions. It is not a chi-row table, not an RS agreement statistic, and not a theta diffusion law. Collision searches (padding, pad10, suffix, domain separation, injective padding, sponge encoding, sponge) over open/closed/merged pq-theory PRs on 2026-12-13 returned only the RS padding close-seed paper and sponge distinguisher neighbours; neighbours read at statement level (all-pairs birthday advantage, first-block distinguisher, multi-block query-pair budget, capacity birthday distinguisher) state none of this encoding dichotomy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Credited exact all-pairs sponge birthday distinguisher advantage; its record states messages are taken after padding. This submission proves the padding-plus-suffix encoding underneath is injective with disjoint suffix domains exactly under suffix incomparability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/130",
+      "relationship": "Open exact optimal first-block sponge distinguisher over one-block queries. It quantifies over padded blocks; this submission gives the exact criterion for when two suffix domains can produce the same padded block string at all."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/397",
+      "relationship": "Open multi-block sponge distinguisher query-pair budget in terms of block count L. This submission bounds padded length sharply (multiple of r, within one block of |m|+|s|+2) and settles suffix-domain disjointness, the encoding facts such budgets presuppose."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/431",
+      "relationship": "Merged Reed-Solomon padding lemma on close-seed counts at every length. Different padding notion (curve/line seed counts); no sponge pad10*1 encoding or suffix domain separation is stated there."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact sponge encoding frontier underpinning companion sponge distinguishers for Keccak-f[1600].",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and open/closed/merged PR titles on 2026-12-13; collision double search by operation name and title concept (padding, pad10, suffix, domain separation, injective padding, sponge encoding, sponge) returned only the RS padding paper and sponge distinguisher neighbours, read at statement level. The dichotomy was derived from the reverse-decoding identity unpad (pad r s m) = m++s; local Lean 4.36.0 compile clean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-pad10-suffix-domain-separation-dichotomy.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongePad.sponge_pad_suffix_dichotomy (core-only, imports []); local Lean 4.36.0 compile is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Bit-list model of pad10*1 with abstract suffixes: byte alignment, delimited-suffix bit order conventions of concrete SHA3/SHAKE instances, and any bridge to EthLib Keccak state machinery are not formalized here. This is the encoding layer only; it does not by itself bound sponge distinguishing advantage, which additionally needs the ideal-permutation analysis of the credited distinguisher papers. The concrete suffix pair [0,1] versus [1,1,1,1] is illustrative of incomparability, not a claim about a specific standard's bit ordering."
+}
