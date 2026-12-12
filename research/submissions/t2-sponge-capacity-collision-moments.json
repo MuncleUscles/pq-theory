@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 sponge capacity collision-count moments: exact first and second factorial moments",
+  "claim": "Summit T2.5 sponge distinguisher tightness, count-statistic side. Self-contained core-only Lean 4.36 model (imports []): capacity traces are lists of q capacity values in an alphabet of size m, X=coll counts collision pairs i<j with equal capacity, S1=sum of X and S2=sum of X*(X-1) over all m^q traces (random-function model for the capacity projection). Main theorem SpongeMoments.sponge_capacity_collision_moments: total traces m^q; aggregate recursions S1(q+1)=m*S1(q)+q*m^q and S2(q+1)=m*S2(q)+(2q+2)*S1(q); closed forms 2*S1=q*(q-1)*m^(q-1) and 4*m^2*S2=m^q*(q*(q-1))*(q*(q-1)-2). Hence E[X]=C(q,2)/m and E[X*(X-1)]=C(q,2)*(C(q,2)-1)/m^2 exactly, so the variance of the collision count is determined. The (2q+2) coefficient is the shared-index overlap term: appending a query of capacity a adds countVal a cs new pairs, and sum_a countVal a cs*(countVal a cs-1)=2*coll cs is the triple-collision contribution that existence/no-collision analyses avoid. A count-threshold distinguisher budgets against this variance, not only against the mean.",
+  "novelty": "Credited t2-sponge-capacity-birthday-distinguisher gives an existence-probability lower bound for a capacity collision, and t2-sponge-all-pairs-exact-birthday-advantage computes the no-collision probability exactly; neither computes the collision count's moments. This submission adds the exact first and second factorial moments (hence variance) of the count statistic in the random-function model, with the aggregate recursion exposing the shared-index/triple-collision overlap term (2q+2)*S1. Open sponge PRs treat optimal first-block distinguishers and quantum recording, not collision-count moments.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited: T2.5 capacity birthday distinguisher with advantage lower bound from collision existence. This submission computes the exact moments of the collision count itself, the variance side of the same distinguisher."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-all-pairs-exact-birthday-advantage.json",
+      "relationship": "Credited: exact all-pairs birthday advantage via no-collision probability. It does not compute E[X] or E[X*(X-1)] for the collision count X; those exact moments are proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-joint-recording.json",
+      "relationship": "Credited: joint rate and capacity collision bound for recorded quantum sponge paths. Quantum recording model, not the classical count-statistic moments formalized here."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge capacity distinguisher tightness via exact collision-count moments.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory T2 submissions and open PR titles on 2026-12-12: credited sponge work covers existence probability, no-collision probability, and quantum recording; no collision-count moments. Moment formulas verified by brute-force enumeration for small (m,q) before formalization; independent core-only aggregate-recursion construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-capacity-collision-moments.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongeMoments.sponge_capacity_collision_moments (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Random-function model for the capacity projection only: traces are all m^q capacity lists. The random-permutation moments (where the mean is C(q,2)*(r-1)/(r*c-1) for rate size r and capacity size c) are not formalized here, and no distinguisher advantage bound is derived from the variance; the contribution is the exact moment computation and its overlap recursion."
+}
