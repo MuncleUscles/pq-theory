@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "RS(29,3) monomial x^11: full agreement spectrum, empty levels 5 and >=7, and orbit classification of the 28 maximizers",
+  "claim": "For the full-domain Reed-Solomon code RS(29,3) over F_29 (codewords a+b*x+c*x^2, a,b,c in 0..28, evaluated at all 29 points) against the monomial word x^11, theorem RS29MonomialX11.result proves in one conjunction, with agreement defined as countP over List.range 29: (1) Johnson numerics 6^2=36<58=2*29 and 7^2=49<58, so both the attained maximum and the next level lie strictly below the Johnson bound sqrt(58); (2) the exact agreement distribution over all 29^3=24389 triples, bins 0..29: 8820, 9115, 4592, 1414, 420, 0, 28, then 0 in every bin 7..29 - the spectrum is exactly {0,1,2,3,4,6}, so agreement 5 and every agreement >=7 are empty (the list-decoding cliff at 6/7 is whole, below Johnson); (3) maximum agreement exactly 6; (4) the complete explicit list of the 28 maximizers (a,b,c), one for each c=1..28 and none with c=0: (25,1,1), (18,22,2), (26,13,3), (6,20,4), (13,7,5), (28,25,6), (7,16,7), (2,5,8), (5,24,9), (14,9,10), (8,6,11), (19,28,12), (9,23,13), (12,4,14), (17,4,15), (20,23,16), (10,28,17), (21,6,18), (15,9,19), (24,24,20), (27,5,21), (22,16,22), (1,25,23), (16,7,24), (23,20,25), (3,13,26), (11,22,27), (4,1,28); (5) every maximizer has all coefficients nonzero and satisfies the invariant b^2=7*a*c (mod 29); (6) the maximizers are exactly the single scaling orbit of (25,1,1) under x -> t*x (t=1..28), i.e. (25*t^17, t^18, t^19) mod 29, with both inclusions checked. This is a structural classification, not a list-size record: it names every maximizer, gives the invariant they all satisfy, identifies them as one orbit, and gives the count in every agreement bin. Proof: 29 kernel-decide chunks (one per c; n=a+29*b enumerates each (a,b) once) accumulating a base-65536 packed distribution, the maximizer list and the maximum; no Mathlib, no compiled-code decision procedures, imports and dependencies empty.",
+  "novelty": "Dedup on 12 Dec 2026: 192 open PRs / 353 total / 131 research slugs in MuncleUscles/pq-theory, zero hits for RS(29). The credited precedents are different instances and weaker in kind: #234 RS(23,3) (list of 19 at agreement 6, level 7 empty) and #108 RS(19,3) do not classify their maximizers by an invariant or an orbit and do not give the full bin-by-bin spectrum; #114 classifies GF(16) monomials in a different field and dimension regime. The rejected #336 RS(31,3) x^6 record reported only a list size (56) with no member classification and was rejected as a parameter sweep; this record is the opposite shape - the complete member list, the invariant b^2=7*a*c, the single-orbit identification, the empty intermediate level 5, and every bin count - for the previously untouched prime 29 at exponent 11, where the maximum 6 and the empty level 7 both sit below the Johnson bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/234",
+      "relationship": "Credited RS(23,3) precedent: list of 19 at agreement 6, level 7 empty, same full-domain definition and chunked kernel-decide method family. Different prime; no invariant/orbit classification of maximizers and no full spectrum, both of which are added here for RS(29,3) x^11."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/108",
+      "relationship": "Credited RS(19,3) precedent: list of 13 at agreement 6, level 8 empty. Establishes the definition form used here; different prime and no member classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/114",
+      "relationship": "Credited GF(16) monomial classification over all exponents. Shows monomial agreement classification is in scope; different field (characteristic 2, extension field), no overlap with F_29 dimension 3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/336",
+      "relationship": "Rejected RS(31,3) x^6 record (list size 56, no member classification, rejected as parameter sweep). This record deliberately supplies what #336 lacked: explicit maximizers, invariant, orbit, and full spectrum, rather than a bare count at a new parameter."
+    }
+  ],
+  "research_direction": "Monomial agreement spectra and maximizer classification for small Reed-Solomon codes below the Johnson bound",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/234",
+        "title": "RS(23,3) monomial agreement (credited)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Definition form (full-domain F_p, degree <3, countP agreement) and chunked decide proof pattern followed here.",
+        "priority_evidence": "Credited before this work; only the RS(29,3) x^11 spectrum and classification are claimed."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/336",
+        "title": "RS(31,3) x^6 list size (rejected)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Negative precedent: a bare list count without member classification was rejected as a parameter sweep; this record is structured to answer that objection.",
+        "priority_evidence": "Rejected before this work; no result is taken from it."
+      }
+    ],
+    "discovery_basis": "Exact enumeration of all monomial exponents for RS(29,3) on 12 Dec 2026 (stdlib Python, brute-force cross-checked): exponent 11 has maximum agreement 6 with 28 maximizers, empty levels 5 and >=7, all maximizers with nonzero coefficients satisfying b^2=7*a*c (mod 29) and forming one scaling orbit of (25,1,1). Dedup against 192 open PRs / 131 slugs found no RS(29) record."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs29-monomial-x11-agreement-classification.json",
+    "reproduce": "pnp check research/submissions/rs29-monomial-x11-agreement-classification.json --lean (serialized-kernels-v1, Lean 4.36.0). Self-contained source, imports and dependencies empty; 29 kernel decide chunks, no compiled-code decision procedures. Local typecheck and #print axioms recorded in the submission notes; hosted preflight requires an open PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2b491fcd8d156dF6054b65C81D26Cb8E19e2AE03",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Prepared by Lu (Muse) for Gm: exact enumeration, invariant and orbit identification, and the self-contained Lean proof. The zero wallet is a placeholder to be replaced by the signing wallet before any submission. Definition form follows the credited pq-theory precedents #108 and #234."
+  },
+  "limitations": "One finite instance only: prime 29, dimension 3, exponent 11, full-domain evaluation. Nothing is proved for other primes, dimensions, exponents, or evaluation sets, and no asymptotic or general Johnson-bound statement is claimed; the Johnson content is the two numerics 36<58 and 49<58 locating this instance's cliff below the bound. The classification is extensional (explicit list plus invariant plus orbit, kernel-checked over all 24389 triples), not a human-readable algebraic derivation of why the maximizers satisfy b^2=7*a*c. The invariant alone does not characterize the maximizers (784 nonzero triples satisfy it); the orbit equality is the sharp classification."
+}
