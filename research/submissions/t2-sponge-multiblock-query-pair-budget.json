@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 exact multi-block sponge distinguisher query-pair budget: C((Q+2-L)/2,2) tested pairs, L-2 overhead, capacity threshold Q = L + 2c",
+  "claim": "Summit T2.5 sponge distinguisher tightness, query-budget form. Self-contained core-only Lean 4.36 model (imports []): a capacity-collision distinguisher making Q permutation calls on L-block messages (L>=2) tests a pair of distinct penultimate inner states by one rate-aligned final-block call on each state (final block chosen after seeing the rate output so the rate parts agree; final outputs then agree iff the capacity parts collide). A schedule is the list as of penultimate states extended by the final-block calls; g = states as is the number of distinct such states, b = as.length the number of final calls, and the query-trie node budget is (L-2)+g+b<=Q (L-2 shallow path nodes, g penultimate nodes, b final nodes are pairwise distinct trie nodes). Main theorem SpongeBudget.sponge_query_pair_budget, quantified over all L,Q,c, schedules as and capacity assignments cap with no further hypotheses, proves jointly: (1) tested pairs are exactly C2 g = C(g,2): prefix sharing and extra final blocks on one state create no tested pair, and the sharing waste as.length-g appears exactly in the node budget; (2) g <= opt Q L = (Q+2-L)/2 and tested pairs <= C(opt Q L,2), and opt is the exact maximum feasible state count; (3) attainment by the balanced schedule (common L-2 block prefix, opt distinct penultimate states, one final call each), with equality rigidity: attaining the pair bound forces g = opt and at most one wasted final call; (4) exact thresholds: one tested pair forces Q>=L+2 and Q=L+2 attains exactly one; a k-state distinguisher (C(k,2) tested pairs, k>=2) forces (L-2)+2k<=Q; (5) longer messages never help: opt Q (L+1)<=opt Q L and L=2 is optimal with opt Q 2 = Q/2, recovering the credited 2q-query form as the L=2 case of an exact law; (6) exact capacity threshold: opt Q L >= c+1 iff Q>=L+2c, so at Q>=L+2c every capacity assignment to the attained schedule's states (values in a capacity space of size c) repeats a capacity, i.e. a tested collision is forced, while below Q<L+2c every schedule has g<=c and the all-distinct assignment shows no collision is forced. The obstruction is the coupling of the three budgets: each tested state costs one penultimate node and one final call, sharing cannot amortize either, and message length enters only as the unavoidable L-2 common-prefix overhead.",
+  "novelty": "The credited T2.5 sponge results fix the two-block 2q-query distinguisher and compute its advantage (capacity birthday lower bound, all-pairs exact advantage) or bound joint rate/capacity recording; none treats the query budget itself as the variable. No credited or open pq-theory submission checked 2026-12-13 gives a multi-block (L>2) sponge distinguisher budget, an exact maximum number of tested pairs as a function of (Q,L), a prefix-sharing impossibility, or the exact forced-collision threshold Q=L+2c. The new content is the structural budget law: the balanced split between penultimate states and final calls is forced optimal, sharing/adaptivity in final blocks cannot beat it (exact sharing-waste accounting and equality rigidity), longer messages are provably never better than L=2 beyond the L-2 overhead, and the capacity size enters through an exact iff threshold rather than an asymptotic birthday estimate. This is not the advantage formula restated: no probability is computed; the theorem bounds what any schedule in this distinguisher family can test before probability enters, and shows the bound and threshold are attained/sharp.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited T2.5: explicit 2q-query capacity distinguisher with advantage lower bound. Fixed two-block form and probabilistic advantage; no query-budget optimization over (Q,L), no sharing impossibility, no exact forced-collision threshold. The present law recovers its 2q shape as the optimal L=2 case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-all-pairs-exact-birthday-advantage.json",
+      "relationship": "Credited T2.5: exact advantage of the all-pairs birthday distinguisher at fixed query count. Computes a probability for one schedule; does not bound tested pairs over all schedules, message lengths, or sharing patterns."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-joint-recording.json",
+      "relationship": "Credited: joint rate and capacity collision bound for recorded quantum sponge paths. Quantum recording model; the present result is the classical query-trie budget for the capacity-collision distinguisher family."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact query-pair budget and forced-collision threshold for multi-block sponge capacity distinguishers.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (evidence index and research tree) and open PR titles on 2026-12-13: credited sponge work is the capacity-birthday distinguisher, all-pairs exact advantage, and joint recording; open sponge items concern one-block optimal distinguishing and quantum recording/simulation, none the classical multi-block query-pair budget. Budget formula and threshold verified by brute force over small (L,Q,c) before formalization; independent core-only construction, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-multiblock-query-pair-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongeBudget.sponge_query_pair_budget (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Schedule model scope: the theorem formalizes the query-trie node accounting (L-2)+g+b<=Q for the rate-aligned final-block capacity-collision distinguisher family; it does not formalize the Keccak permutation, the sponge construction, or the equality of final outputs under capacity collision, which enter as the modeled testing mechanism described in the claim. No probability/advantage is computed: below the forced threshold the result gives the exact tested-pair count that probabilistic analyses (such as the credited all-pairs advantage) take as input, and at/above Q=L+2c it gives a forced repeated capacity, not a distinguishing advantage against a random oracle. Quantum/query-superposition distinguishers and distinguishers outside this family (e.g. exploiting rate collisions or multi-collisions with different testing mechanisms) are outside the model. Capacity assignments are lists of values < c; the all-distinct sharpness assignment is exhibited at the assignment level."
+}
