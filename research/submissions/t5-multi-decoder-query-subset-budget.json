@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact multi-decoder query-subset budget for Reed-Solomon proximity tests: Bonferroni sandwich and disjoint phase at s>=k",
+  "claim": "Summit T5 proximity-test query soundness, list-decoding form. Self-contained core-only Lean 4.36 model (imports []): points 0..n-1, a list D of competing decoders with agreement masks, qcount the number of s-query subsets contained in at least one agreement set, singleSum the sum of C(|A|,s) over decoders, and pairSum the sum of C(|A cap B|,s) over unordered decoder pairs. Main theorem RSMulti.rs_multi_decoder_query_subset_budget proves jointly for all D, s, n: (1) qcount <= singleSum (union bound); (2) singleSum <= qcount + pairSum, i.e. the first two Bonferroni terms sandwich the exact accepted count with both correction terms themselves exact counts; (3) if D is duplicate-free and every pairwise intersection has size < s, then qcount = singleSum exactly (no query subset is accepted twice); (4) Reed-Solomon corollary: L distinct decoders of agreement size a with pairwise intersections < k accept exactly L*C(a,s) query subsets whenever s >= k, the multi-decoder disjoint phase transition at query size equal to the dimension.",
+  "novelty": "The credited two-decoder query-subset budget (merged #363) proves the exact count C(a,s)+C(b,s)-C(i,s) for two decoders and states in its limitations that the L-decoder disjointness at s>=k is not formalized. This submission closes exactly that gap: for an arbitrary list of competing decoders it proves the exact Bonferroni sandwich singleSum-pairSum <= qcount <= singleSum, characterizes the disjoint phase where the union bound is an equality, and derives the L*C(a,s) count at s>=k. Open #389 is the adaptive single-decoder decision-tree budget (threshold acceptance), a different object: adaptivity for one decoder, not overlap accounting across a decoder list. No credited or open pq-theory submission treats multi-decoder query-subset overlap (searched query-subset, multi-decoder, L-decoder, competing decoders, inclusion-exclusion decoder on 2026-12-13: only #363 merged and #389/#57 open neighbours).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/363",
+      "relationship": "Credited two-decoder exact query-subset budget C(a,s)+C(b,s)-C(i,s) with sharp phase at s=k; its limitations explicitly leave the L-decoder disjointness at s>=k unformalized, which this submission proves together with the general Bonferroni sandwich."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/389",
+      "relationship": "Open: adaptive single-decoder decision-tree query budget with threshold acceptance. Different object: adaptivity cannot beat the subset budget for one decoder; this submission is non-adaptive overlap accounting across a list of competing decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-hit-sharp-budget.json",
+      "relationship": "Credited sharp two-hit erasure budget on square-linked RS grids. A budget-law form in a grid/erasure setting; this submission is the multi-decoder s-query subset budget with exact pairwise overlap corrections."
+    }
+  ],
+  "research_direction": "Summit T5: exact multi-decoder query-subset acceptance budget for Reed-Solomon proximity tests in the list-decoding regime.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (151 records on research) and open PRs on 2026-12-13 with collision searches by operation name and title concept (query-subset, multi-decoder, L-decoder, competing decoders, inclusion-exclusion decoder): only the credited two-decoder budget #363 and open adaptive single-decoder #389 are neighbours, and #363 limitations name the L-decoder case as unformalized. Independent core-only construction; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-multi-decoder-query-subset-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RSMulti.rs_multi_decoder_query_subset_budget (core-only, imports []); local Lean 4.36.0 compile is clean with no warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Agreement sets are masks on points 0..n-1; the Reed-Solomon intersection bound (pairwise intersections < k for distinct dimension-k decoders) enters as a hypothesis, not derived from a polynomial model. The sandwich uses the first two Bonferroni terms only; the full alternating inclusion-exclusion series over decoder sublists and the adaptive multi-decoder decision-tree budget are not formalized. Duplicate decoder masks are excluded in the equality phase (duplicate-free list hypothesis), since duplicates would double-count the single sum."
+}
