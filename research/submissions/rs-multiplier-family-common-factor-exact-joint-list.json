@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact joint list for arbitrary Reed-Solomon multiplier families with a common factor, dimension loss e = D - deg d, family invariance",
+  "claim": "Theorem RSMultiplierFamily.rs_multiplier_family_common_factor_exact (Lean 4.36.0, Mathlib only, no dependency). Let F be any field, D a finite domain in F, u : F -> F an arbitrary word, k a dimension, and a finite family of multipliers p_i = d*q_i indexed by Fin s, where d is nonzero, the q_i carry a Bezout certificate sum_i a_i q_i = 1 (so d is the gcd of the p_i up to a unit), deg p_i <= Dd for all i with equality somewhere, deg q_i <= e for all i with equality at a nonzero q_i, and e < k. Joint agreement of a tuple (f_i) is the number of x in D where every row matches p_i*u. The theorem proves, for every threshold t >= k+Dd, an exact bijection between tuples (f_i) of degree below k with joint agreement at least t against (p_i*u) and h of degree below k-e agreeing with the target word d*u on at least t points, via f_i = q_i*h; the dimension-loss identity e = Dd - deg d, and list invariance (any second family with the same (d, Dd, e) has the same joint list size at every t >= k+Dd): a common factor of the multipliers is free, only the coprime part costs dimension. No row need be constant and no row need be u itself: for example (x^2*u, x(x+1)*u) has d = x, Dd = 2, e = 1, and its joint list above threshold is h of degree below k-1 against x*u.\n\nProved in the same artifact as named lemmas: fam_mass, the incidence-mass identity at every t >= k+Dd (joint mass, the sum over the list of C(joint agreement, t), equals the h-mass against d*u, stated as equality of incidence counts of pairs (list element, t-subset of its agreement set)); fam_invariance, two multiplier families with the same (d, Dd, e) have equal joint mass at every t >= k+Dd, so above threshold the list and mass depend only on (d, Dd, e), not on the family; and sharpS, the threshold cannot be lowered in general even with no constant row and no row equal to u: over F_11 with u = x^5, k = 4 and the coprime pair (x^2+1, x^2+x) (d = 1, Dd = e = 2), at t = 5 = k+Dd-1 the tuple f = 4x^3+9x, g = x^2+x has joint agreement at least 5 (on {0,1,4,9,10}) but is not of the form ((x^2+1)h, (x^2+x)h) for any h of degree below 2; enumeration before building gave joint mass 5 against h-mass 2 at t = 5 and 0 = 0 at t = 6.\n\nAxioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Differentiators first: this removes both structural restrictions of credited PR #94 at once. #94's two-row part needs the second row exactly u and its triangular part needs a constant row (deg p_0 = 0); here the family is arbitrary finite, no row need be constant and no row need be u, the multipliers may share a common factor d, and the target word is d*u with dimension k-e where e = Dd - deg d, a target and dimension #94 cannot state. The reconstruction mechanism is new: pairwise cross-multiplication p_j f_i = p_i f_j above threshold, then h = sum_i a_i f_i from the Bezout certificate, with agreement-set equality because at any joint point some q_i(x) is nonzero. The invariance corollary (list/mass above threshold depends only on (d, Dd, e)) has no predecessor: e.g. (x*u, x^2*u), (x^2*u, x(x+1)*u) and (2x*u, x(x+1)*u, 3x^2*u) all have identical joint mass 252 at the planted test point below. This covers rational multipliers p/q and interleaved rows sharing a factor, the form quotient, pole and interleaved work presents. Live searches 2026-12-11: 'gcd multiplier joint agreement', 'common factor multiplier Reed Solomon', 'arbitrary multiplier family joint list', 'rational multiplier joint agreement Reed Solomon', 'Bezout multiplier interleaved Reed Solomon', 'multiplier system gcd', 'coprime multipliers Reed Solomon', 'common divisor multiplier joint', 'family of multipliers Reed Solomon list', 'invariance multiplier joint list' all return nothing; 'two multipliers joint agreement' returns only our credited #94; '\"k+D\" multiplier' returns only open #99 and #94; figure searches '252 joint', '210 joint' return nothing; the credited ledger has no gcd/family/Bezout multiplier slug and no open PR is on this ground. Open PR #99 is the complementary intermediate window |S| < k+d for a monic pair (h, ph), pair only, no common factor, no family; open PR #100 is punctured-domain quotient descent for prescribed values, a different operation. Neither is claimed here.",
+  "limitations": "The identity needs t >= k+Dd and is false below in general (sharpS); the intermediate window below k+Dd is not characterised here. The Bezout certificate sum_i a_i q_i = 1 is carried as a hypothesis, which is exactly gcd(q_i) = 1 with its certificate, so no gcd machinery is formalised. The mass identity is equality of incidence counts, i.e. the sum of C(agreement, t) by double counting; the finite-field coefficient-vector sum form is not separately formalised. The h-side list against d*u is identified, not evaluated in closed form for general u. This is an exact structural identity for multiplier families on the T5 ladder, not a proximity-gap theorem for general interleaved words with unrelated rows.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+      "relationship": "Credited PR #94 (ours): two-row (p*u, u) and triangular deg p_i = i multiplier systems, exact joint list and mass at every threshold, sharp below. The present family theorem removes its constant-row and second-row-exactly-u restrictions, allows a common factor d with target word d*u and dimension loss e = Dd - deg d, and adds family invariance. Nothing is imported from #94; the vanishing core is reproved in family form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/41",
+      "relationship": "Credited PR #41 (Lord-Bogdanoff): dimension descent for interleaved Reed-Solomon, monomial shifted rows support-wise. Arbitrary multiplier families with a common factor, the Bezout reconstruction, mass identity and invariance are not in #41."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/99",
+      "relationship": "Open PR #99 (amzar1st): intermediate multiplier window, monic pair (h, ph) on prescribed domains below k+d, explicitly extending #90/#94. Complementary regime, pair only, no common factor and no family; cited as adjacent open work, its window is not claimed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/100",
+      "relationship": "Open PR #100 (YousufAziz1): quotient proximity and list descent over punctured domains with prescribed values. Different operation from the common-factor family identification here; cited as adjacent open work."
+    }
+  ],
+  "research_direction": "Summit T5: exact joint list identities for arbitrary multiplier families with a common factor above k+Dd",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/94",
+        "title": "Exact joint list and mass identity for Reed-Solomon multiplier systems (p*u, u) and triangular multipliers",
+        "authors": [
+          "PASdeco"
+        ],
+        "relationship": "The predecessor whose two structural restrictions (constant row; second row exactly u) this family theorem removes, via Bezout reconstruction and the common-factor target word d*u. Nothing is imported from it.",
+        "priority_evidence": "Merged and credited on pq-theory (475 points); sole hit for 'two multipliers joint agreement' in live searches 2026-12-11."
+      }
+    ],
+    "discovery_basis": "Searched this track live for gcd/common-factor/family/rational/Bezout multiplier joint-list filings: none (only #94 ours, open #99 intermediate window, open #100 quotient descent). The identity was first checked by subset linear-algebra mass counting independent of the proof: credited #94 anchors reproduce exactly (mass 30 = 30 at q=11, p=x, k=3, t=4; sharpness 10 vs 0 at t=4 with 0 = 0 at t=5; q=7 anchor 2 = 2; triangular falling-factorial 12 = 12), then new common-factor cases: planted (x^2, x(x+1)) mass 252 = 252 at t=5, 210 = 210 at t=6, 45 = 45 at t=8; invariance families (x, x^2) and (2x, x(x+1), 3x^2) both mass 252 at t=5; three-row gcd x+1 family 7 = 7 and 1 = 1; coprime pair (x^2+1, x^2+x) sharpness 5 vs 2 at t = k+Dd-1 with 0 = 0 at threshold. The Lean proof then formalises the bijection, dimension loss, mass identity, invariance and sharpness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-multiplier-family-common-factor-exact-joint-list.json",
+    "reproduce": "pnp check research/submissions/rs-multiplier-family-common-factor-exact-joint-list.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the arbitrary-family common-factor generalisation of credited PR #94, verified the identity, invariance and sharpness against credited anchors by independent enumeration, and wrote the Lean formalization. Nothing is imported from #94, #99 or #100."
+  }
+}
