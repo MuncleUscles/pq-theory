@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact differential-linear connectivity table of the Keccak chi row, perfect-or-zero dichotomy with interval-mask counts",
+  "claim": "Summit T2 Keccak differential-linear infrastructure, core-only Lean 4.36 (imports []): a chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5, and dlct a b is the differential-linear connectivity table entry at input difference a and output mask b: the number of row values x with parity(b &&& (chi(x xor a) xor chi x)) = 0, minus 16, so dlct a b / 16 is the correlation of the differential-linear distinguisher through one chi row. Main theorem KeccakChiDlct.chi_dlct_perfect_or_zero_interval_dichotomy proves for every input difference a<32 and nonzero output mask b<32: (1) dlct a b is one of -16, 0, 16 - a differential-linear approximation through one chi row is either perfect (correlation +-1, masked derivative constant) or exactly balanced (correlation 0), never partially biased; (2) if b is an interval mask (support a single column or two cyclically adjacent columns; 10 such masks), exactly 8 input differences are perfect, 4 with dlct = 16 and 4 with dlct = -16; (3) if b is any other nonzero mask (21 masks), exactly 2 input differences are perfect, one of each sign, the +16 entry being the trivial zero difference, so exactly one nontrivial perfect input difference exists and it has sign -16; (4) dlct 0 b = 16 for every mask.",
+  "novelty": "The chi row's differential table (uniformity, impossible differentials, boomerang, joint spectrum) and its Walsh/correlation spectrum are the standard single-row observables on this track, but the differential-linear connectivity table - the observable differential-linear cryptanalysis actually charges, mixing an input difference with an output mask - has no exact classification. The non-routine content is the perfect-or-zero dichotomy: no partially biased entry exists at all, so every differential-linear approximation through one chi row is either a perfect distinguisher or exactly useless, and the perfect entries are counted exactly by mask shape (8 for the 10 interval masks, 2 for the 21 remaining nonzero masks, split evenly by sign). Collision searches (DLCT, differential-linear connectivity, differential linear chi, balanced derivative, constant derivative chi, linear structures Keccak, autocorrelation Keccak chi, branch number) over open/closed/merged pq-theory PRs on 2026-12-13 returned no differential-linear chi paper.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Open: exact Walsh spectrum of the chi row (linear side, mask-to-mask correlation). This submission is the differential-linear observable (difference-to-mask): perfect-or-zero entries and exact perfect-entry counts by mask shape; no Walsh value is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/418",
+      "relationship": "Open: exact joint differential spectrum of the chi row (difference-to-difference). Different observable; this submission mixes an input difference with an output mask."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/372",
+      "relationship": "Open: exact chi boomerang law (BCT spectrum). Different table; the DLCT perfect-or-zero dichotomy is not a boomerang count."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi-row differential-linear table and extremal-mask classification for differential-linear trail accounting.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and open PRs on 2026-12-13 with collision searches by operation name and title concept (DLCT, differential-linear connectivity, differential linear chi, balanced derivative, constant derivative chi, linear structures Keccak, autocorrelation Keccak chi, branch number, cube attack, integral Keccak): no differential-linear chi paper exists; differential chi papers and the open Walsh spectrum paper are neighbours only. Independent construction; no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-dlct-perfect-or-zero-dichotomy.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakChiDlct.chi_dlct_perfect_or_zero_interval_dichotomy (core-only, imports []); local Lean 4.36.0 compile is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Single chi row only: this classifies the per-row differential-linear table and perfect-entry counts; it does not prove any multi-round differential-linear trail or hull bound, and combining rows through theta/rho/pi is separate work. The statement uses self-contained 5-bit word definitions rather than EthLib Keccak state machinery, so downstream use needs a bridge lemma. Proof is by kernel decision over the finite difference/mask space; no structural rank proof is claimed."
+}
