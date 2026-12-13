@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1/Q2: Bidirectional QRPM quantum state-restoration for m-call chained permutation squeezes under capacity absorption or bounded active steps",
+  "claim": "qrpm_chained_squeeze_state_restoration proves quantum state-restoration (QSR) bounds for m-call chained permutation squeezes (m >= 1) in the bidirectional QRPM. Let Y, Z be finite additive abelian groups (N = |Y|, C = |Z|), M a finite message-block type, and P a uniform permutation of Y x Z. For any injective step-tagged padding pad : Fin m x Y x M -> Y x Z, define the m-call chained squeeze s_{i+1} = (P(pad(i, s_i, msg_i))).1 evaluated on the final classical output (s_0, msg_0,...,msg_{m-1}) of any VCVio quantum algorithm alg with coherent forward/inverse access to (P, P^{-1}) and total query bound q (IsTotalQueryBound q):\n\n(A0) Disjoint-cell paired query-mass telescoping: for every P, summed forward-plus-inverse VCVio indexMass over all m*N*|M| padded addresses is <= q.\n(A1)-(A4) Under 2*m*|M| <= C, for step/state/message-dependent bad sets Bad(i, s, a) subset Y of sizes <= B_i <= Bmax with <= r active steps (B_i > 0): unmarked any-step QSR <= (4*sum(B_i) + 16*Bmax*q^2)/N + 16*r*|M|*q^2/C, collapsing to (4*sum(B_i) + 32*Bmax*q^2)/N when r*N*|M| <= Bmax*C (zero m-factor in q^2). For k-marked output-dependent steps, an alternative blind bound gives 4*k*Bmax/N (at k=1 under r*N*|M| <= Bmax*C, m-free: (4 + 32*q^2)*Bmax/N). For a terminal-challenge group (only step m-1 active, bad count <= B0, r=1), QSR <= (4*B0 + 16*B0*q^2)/N + 16*|M|*q^2/C, collapsing to (4 + 32*q^2)*B0/N when N*|M| <= B0*C. Round-by-round (RBR) soundness for step-indexed state-only Doomed : Nat -> Finset Y (s in Doomed i -> |(Doomed (i+1))^c| <= B_i) bounds the joint event Pr[s_0 in Doomed 0 and s_m not in Doomed m].\n\n(B1)-(B4) Exact algebraic saving naive = jointAny + 32*(m-1)*B*q^2/N for naive = m*jointTerm (strict for m >= 2, q >= 1, B >= 1); explicit 1-query VCVio program showing non-injective padding gives summed paired indexMass >= m; 0-query converse under the lower bound B <= |Bad(i,s,a)| for all i,s,a: m*(B*C - m*N*|M|)*(T - H) <= N*C*H, yielding H/T > 16*B/N at m=17 under 0 < B, 1024*B <= N, and 17408*N*|M| <= B*C; and the exact permutation-fiber inverse-hit identity C*Hinv = m*|M|*T for P^{-1}(tz) in pad(Fin m x Y x M).\n\n(C) Concrete leanVM instantiations for m in {17, 38, 45}: under 2*m*|M| <= C and density B0*2^125 <= N, terminal QSR <= (4 + 32*q^2)/2^125 (when N*|M| <= B0*C) and any-step QSR <= (4*m + 32*q^2)/2^125 (when m*N*|M| <= B0*C), both < 2^-60 for q <= 2^29; at 256-bit rate (N=2^256, C=2^1344, |M|<=2^1000, B=1, q<=2^60), both < 2^-128; at 128-bit rate (N=2^128, C=2^1472, |M|<=2^1024), both < 2^-60 at B=8 (q<=2^29) and < 2^-62 at B=1 (q<=2^30).",
+  "novelty": "Addresses EF-watched priority Q2 in the bidirectional QRPM with a single self-contained, self_defs=0 theorem spanning arbitrary chain lengths m >= 1. Prior pq-theory QRPM results treat Winternitz chain inversion from a uniform honest seed with disclosed positive digits (#456, which already uses joint chain charging and length-free query accounting), adaptive WOTS+C/XMSS signatures (#364, #412), or measured-prefix Merkle extraction (#390); none analyzes quantum state-restoration where the oracle-adaptive algorithm chooses the initial state and all m absorbed message blocks against arbitrary per-step bad-challenge predicates or step-indexed Round-by-Round doomed-state transitions.\n\nThe core technical step is a unified bad-set rectangle and joint-switching lemma (DuplexQSR.bad_rect and joint_qsr) over arbitrary Finset-valued bad predicates T(i, s, a) with active-step tracking. Prefix invariance under fresh-partner transpositions outside the step-tagged domain decouples the forward query charge (telescoping globally to Bmax*q^2/N across all m steps via injective step-tagging) from the inverse-search charge (restricted to active steps: r*|M|*q^2/C). For terminal-challenge groups such as leanVM's 17-call bus-fingerprint group and 38-/45-call shapes, r=1 removes m from both the blind term and the capacity absorption condition. Three companion boundary results complement the upper bounds: a 1-query VCVio telescoping blowup without injective step-tagging, a 0-query reverse-switch lower bound for the unmarked blind term, and the exact permutation-fiber inverse-hit count C*Hinv = m*|M|*T.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/456",
+      "relationship": "Same-author tagged Winternitz chain inversion in the bidirectional QRPM from a uniform honest seed (already featuring joint chain charging and length-free query accounting). Explicitly excludes state-restoration, arbitrary per-step bad predicates, absorbed messages, RBR soundness, and leanVM challenge-group instantiations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/412",
+      "relationship": "Same-author adaptive multi-step WOTS+C and XMSS SUF-CMA in the bidirectional QRPM. Analyzes stateful signature forgery rather than state-restoration for chained permutation squeezes or RBR challenge predicates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/390",
+      "relationship": "Same-author two-sided trace programming, commutator, and measured-prefix Merkle extraction in the QRPM. Does not address chained-squeeze state-restoration or multi-call Fiat-Shamir challenge groups."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+      "relationship": "Same-author single-round binary WOTS+C in the bidirectional QRPM. Supplies the paired forward/inverse load and transposition framework adapted here to general bad-set state-restoration."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/156",
+      "relationship": "Random-function QROM tagged Winternitz chain inversion. Works in the unidirectional random-function QROM without inverse queries, absorbed message blocks, or state-restoration predicates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "QROM one-signature WOTS+C security (acastellana). General deterministic-table hybrid and event lemmas are adapted under CC0-1.0 via #364; the QROM signature theorem is not invoked."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Post-quantum security for succinct non-interactive reductions motivating query-mass accounting and state-restoration bounds for multi-round protocols."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio",
+      "relationship": "Pinned VCVio quantum oracle model (sampledEvalDistMap2, indexMass, IsTotalQueryBound, Hybrid) used directly in the self_defs=0 theorem statement."
+    }
+  ],
+  "research_direction": "Summit T1 / EF Priority Q2: bidirectional QRPM quantum state-restoration bounds for m-call chained permutation squeezes without chain-length query degradation.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/364",
+        "title": "Adaptive strong unforgeability of binary WOTS+C with a single-round sponge in the bidirectional QRPM",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Adapts the bidirectional permutation runtime, paired forward/inverse load, and swap_bound switching lemma.",
+        "priority_evidence": "Credited pq-theory contribution pr-364-ac58e38004b3-3553d037bb86."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+        "title": "One WOTS+C signature is unforgeable in the QROM",
+        "authors": [
+          "acastellana (GitHub)"
+        ],
+        "relationship": "Reuses the CC0-1.0 deterministic-table CellHybrid lemmas via #364; the selected QROM WOTS+C theorem is not used.",
+        "priority_evidence": "Credited pq-theory contribution pr-32-d333c95e01f0-a4d565012d0f."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/456",
+        "title": "T1.5: Tagged Winternitz chain inversion in the bidirectional QRPM: one query budget and an unavoidable blind term",
+        "authors": [
+          "playfaculty (GitHub)"
+        ],
+        "relationship": "Same-author prior QRPM chain work informing the list-mass, indexMass telescoping, and reverse-count converse techniques; no code is imported and the state-restoration game, bad-set rectangle, RBR reduction, non-injective 1-query VCVio counterexample, and inverse-search identity are new.",
+        "priority_evidence": "Merged pq-theory PR #456, commit e114db2."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Alessandro Chiesa",
+          "Zijing Di",
+          "Zihan Hu",
+          "Yuxi Zheng"
+        ],
+        "relationship": "Theoretical framework for post-quantum state-restoration and query-mass accounting formalized in pinned VCVio.",
+        "priority_evidence": "IACR Cryptology ePrint Archive report 2025/2166."
+      }
+    ],
+    "discovery_basis": "Generalized bidirectional QRPM permutation switching from uniform-seed Winternitz chain inversion (#456) to oracle-adaptive final-output state-restoration over arbitrary step-indexed Finset bad-challenge predicates with active-step inverse tracking, RBR doomed-state transitions, 1-query non-injective telescoping separation, 0-query blind converse, and exact permutation-fiber inverse-hit counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-chained-squeeze-state-restoration.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-chained-squeeze-state-restoration.json --lean with the pinned Policy v7 environment. Selected theorem: qrpm_chained_squeeze_state_restoration."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the bidirectional QRPM m-call chained-squeeze state-restoration bounds, active-step bad-set rectangle lemma, RBR reduction, 1-query VCVio non-injective telescoping separation, 0-query blind converse, exact inverse-search identity, and leanVM parameter instantiations with AI assistance. Adapted CellHybrid from acastellana (#32) and bidirectional paired-load switching from playfaculty (#364, #456)."
+  },
+  "limitations": "Holds in the idealized bidirectional quantum random permutation model (QRPM), not for concrete instantiations such as Poseidon2 or Keccak-f[1600]. The chain is evaluated on the algorithm's final classical output (s_0, msg) with unconditioned success probability (oracle-adaptive final-output selection, not an interactive sponge-challenge interface or postselection-conditioned probability). Chaining uses an injective step-tagged padding pad : Fin m x Y x M -> Y x Z satisfying 2*m*|M| <= C (and r*N*|M| <= Bmax*C to absorb the inverse-search term, which otherwise scales with active steps r <= m); a full-capacity-carrying sponge without sparse padding is not modeled. Bad(i, s_i, a_i) depends on step/state/block and RBR Doomed(i) is step-indexed and state-only (joint event Pr[s_0 in Doomed 0 and s_m not in Doomed m]). B4 counts exact permutation fibers with P^{-1}(tz) in usedPad; it is not a QSR-winning algorithm or matching r*|M|*q^2/C QSR lower bound. The leanVM instantiations are idealized cardinality specializations, not an end-to-end leanVM codebase soundness proof."
+}
