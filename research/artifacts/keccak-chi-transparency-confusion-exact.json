@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Data.Rat.Defs",
+    "Mathlib.Tactic.NormNum"
+  ],
+  "source": "namespace ChiTO\ndef h(x:Nat):Nat:=Nat.xor x (Nat.land (Nat.xor (Nat.land (Nat.lor (Nat.shiftRight x 1) (Nat.shiftLeft x 4)) 31) 31) (Nat.land (Nat.lor (Nat.shiftRight x 2) (Nat.shiftLeft x 3)) 31))\ndef c(v:Nat):Nat:=Nat.xor (if v.testBit 0 then 0x9a9a9a9a else 0) (Nat.xor (if v.testBit 1 then 0xc3ccc3cc else 0) (Nat.xor (if v.testBit 2 then 0xf00ff0f0 else 0) (Nat.xor (if v.testBit 3 then 0xff0055aa else 0) (if v.testBit 4 then 0xbbbb4444 else 0))))\ndef s(f:Nat→Nat):Nat:=(List.range 32).foldl (fun a i=>Nat.add a (f i)) 0\ndef n(v a:Nat):Nat:=s fun x=>if xor ((c v).testBit x) ((c v).testBit (Nat.xor x a)) then 1 else 0\ndef r(v a:Nat):Int:=32-2*(n v a:Int)\ndef m(v:Nat):Nat:=s fun a=>(r v a).natAbs\ndef d(a:Nat):Nat:=Nat.sub (s fun x=>s fun y=>if Nat.xor (h x) (h (Nat.xor x a))=Nat.xor (h y) (h (Nat.xor y a)) then 1 else 0) 32\ndef p(t:Nat):Bool:=xor (t.testBit 0) (xor (t.testBit 1) (xor (t.testBit 2) (xor (t.testBit 3) (t.testBit 4))))\ntheorem result:(∀v x:Fin 32,(c v.1).testBit x.1=p (Nat.land v.1 (h x.1)))∧(∀v a:Fin 32,r v.1 a.1=32∨r v.1 a.1=0∨r v.1 a.1=-32)∧(s fun v=>if v=0 then 0 else m v)=3904∧(5:Rat)-3904/992=33/31∧(s fun a=>if a=0 then 0 else d a)=2912∧(2912:Rat)/992=91/31:=by\n  refine ⟨by decide+kernel,by decide+kernel,by decide+kernel,by norm_num,by decide+kernel,by norm_num⟩\nend ChiTO\n",
+  "theorem": "ChiTO.result",
+  "dependencies": []
+}
