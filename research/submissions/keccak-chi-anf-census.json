@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact ANF census of Keccak chi components, degree exactly 2, 3-7 monomials per row, layer count 3s-7s sharp",
+  "claim": "Establishes the exact algebraic normal form census of Keccak chi components in Lean 4.36.0, core-only, no imports. For a 5-bit chi row chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) and any output mask c, the component parity(c &&& chi x) equals parity((c xor rotl c 2) &&& x) xor parity(c &&& rotl x 4 &&& rotl x 3): the linear coefficient of x_j is c_j xor c_{j-2} and the quadratic monomials are the distinct products x_{i+1}x_{i+2} for i in the support of c. Hence every nonzero component has algebraic degree exactly 2, with popcount c quadratic monomials (1 to 5) and popcount(c xor rotl c 2) linear monomials. Total monomial count over the 31 nonzero masks is exactly distributed as 3,4,5,6,7 monomials for 5,5,6,10,5 masks; the linear part vanishes only for the all-ones mask, whose component is the pure quadratic 5-cycle; the maximum 7 is attained exactly by the five rotations of 00111 (masks 7,14,19,25,28) and the minimum 3 exactly by the five weight-1 masks. The expansion and bounds lift by induction to a chi layer of any number of independent rows: a mask with s active rows has total ANF monomial count between 3s and 7s and at least s quadratic monomials, and both bounds are sharp for every s (weight-1 masks attain 3s, rotations of 00111 attain 7s). For Keccak-f[1600] this is the 320-row chi layer.",
+  "novelty": "No credited or open pq-theory contribution gives the ANF monomial census of chi components. Credited/open chi results cover the joint differential spectrum, Walsh spectrum, boomerang/BCT law, impossible differentials, order and fixed rows, and integral census; none counts ANF monomials or classifies the extremal masks. The per-row expansion is elementary GF(2) algebra, but the exact distribution 5/5/6/10/5, the extremal-mask classification, the unique pure-quadratic component, and the sharp 3s-7s layer bounds for arbitrary row count are formalized here for the first time on this ledger, as a companion to the T2 differential-trail ladder: algebraic degree exactly 2 per chi layer with exact monomial budget is the input quantity for algebraic/integral cryptanalysis of Keccak rounds.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #418: Keccak chi joint differential spectrum (credited)",
+      "relationship": "Exact finite census of chi row differentials; different invariant (differential kernel sizes), no ANF monomial counts."
+    },
+    {
+      "reference": "pq-theory PR #423: exact Walsh spectrum of the Keccak chi row (open)",
+      "relationship": "Fourier/Walsh census of chi components; related component analysis but counts correlations, not ANF monomials or extremal masks."
+    },
+    {
+      "reference": "pq-theory PR #522: exact integral census of the Keccak chi row (open)",
+      "relationship": "Integral-property census of the chi row; complementary to the ANF degree/monomial budget proved here."
+    },
+    {
+      "reference": "FIPS 202, SHA-3 Standard: chi step definition",
+      "relationship": "Defines chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}); this submission formalizes the ANF consequences of that definition, it does not reprove the standard."
+    },
+    {
+      "reference": "Daemen and Van Assche, Keccak reference / The Keccak sponge function family",
+      "relationship": "Classical source for chi algebraic degree 2; the exact monomial census, extremal classification and sharp layer bounds are the formalized increment here."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak trail bounds: exact ANF degree and monomial budget of the chi layer",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search on 2026-12-13: enumerated all 528 pq-theory PR titles (open, merged, closed) via gh and searched ANF, algebraic, monomial, nonlinearity, Walsh, integral, chi; found joint differential spectrum (credited #418), Walsh spectrum (open #423), integral census (open #522), boomerang and impossible-differential laws, but no ANF monomial census. The distribution and extremal masks were first computed by exhaustive enumeration outside Lean, then formalized core-only and kernel-checked locally with Lean 4.36.0; the enumeration is not part of the evidence. Literature beyond this ledger was not exhaustively searched, so priority over published chi ANF tables is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-anf-census.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-anf-census.json --lean. The artifact is a self-contained Lean 4.36.0 source with no imports; row facts are kernel decide checks over all 32 masks and inputs, layer facts are induction over the row list."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xebd9B0FBDE894F1aA0061C645F7109dFaE0EDD73",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exhaustive enumeration of chi component ANF counts, derivation of the linear-mask formula c xor rotl c 2 and extremal classification, Lean 4.36.0 core-only formalization (row census by kernel decide, layer bounds and sharpness by induction), local compile verification, and submission preparation."
+  },
+  "limitations": "This is one chi layer only: it does not bound ANF growth through theta/rho/pi composition or multiple rounds, and it does not by itself prove any differential trail weight bound on the T2 ladder. The row census is a finite check over 32 masks; the general content is the layer lift to arbitrary row count with sharp 3s-7s bounds. Algebraic degree exactly 2 for chi components is classical; the increment is the exact monomial census, extremal classification, and machine-checked layer budget."
+}
