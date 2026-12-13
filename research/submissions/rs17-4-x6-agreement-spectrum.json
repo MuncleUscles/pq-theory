@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "RS(17,4) centre x^6: exact agreement spectrum, list 48 at agreement 6, cliff to 0 at agreement 7 below Johnson",
+  "claim": "Contribution.result computes the exact agreement spectrum of the full-domain Reed-Solomon code RS(17,4) over F_17 against the monomial centre word x^6, over all 17^4 = 83521 codewords. Agreements 0 to 7 occur 29784, 31725, 15744, 4960, 1160, 100, 48, and 0 times. Exactly 48 codewords agree with x^6 in exactly 6 points, no codeword agrees in 7 or more points, and the counts sum to 83521, so the 48-to-0 cliff from agreement 6 to agreement 7 is exact and no higher agreement level exists. Both cliff levels sit below the Johnson bound: 6^2 = 36 < 51 = 17 * (4 - 1) and 7^2 = 49 < 51, so this list of 48 lives in the regime the Johnson bound does not control. The centre is x^(k+2) for dimension k = 4, so agreement 6 is the s = 2 symmetric obstruction level: a codeword agreeing with x^6 on a 6-subset S of F_17 forces the two top locator coefficients e_1(S) and e_2(S) to vanish in F_17, and the list size 48 is the exact finite-field count of that obstruction at (q, k, s) = (17, 4, 2). The claim is bounded to this instance: no maximality over all centre words and no general (q, k, s) formula is asserted.",
+  "novelty": "Exact monomial-centre spectra below Johnson are credited on this track at dimension 3, for example RS(23,3) list 19 at agreement 6 and RS(19,3) list 13 at agreement 6, and the degree-(d+1) centre list size C(q,d+1)/q is merged in general. For RS(17,4) that merged formula covers the centre x^5, with list 364 at agreement 5. The centre here is one degree further, x^6 = x^(k+2), the s = 2 obstruction, at dimension 4, where no exact spectrum was found: searches over open, closed, and merged pull requests for RS(17,4) return nothing, and the nearest neighbours are RS(17,3) at dimension 3, RS(23,3) monomial x^6 at a different field and dimension, and the general monomial frontier over the rationals, which states the locator obstruction without any finite-field list count. This record supplies that count at (17, 4, 2), with the full spectrum rather than only the top level, so every agreement level can be checked against the moment identities. The computation folds the constant term through multiplicity profiles of difference words, which is what makes the 83521-codeword census a single kernel decide.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #419 (merged): exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d]",
+      "relationship": "Covers the s = 1 centre x^5 for RS(17,4), list 364 at agreement 5. Here the centre is x^6, s = 2, one degree beyond that formula, with exact list 48 at agreement 6 and the full spectrum."
+    },
+    {
+      "reference": "pq-theory PR #375 and #387 (open): RS(17,3) exact lists 20 and 24 at agreement 5 below Johnson, agreement-6 list empty",
+      "relationship": "Same field q = 17, dimension 3 instead of 4, agreement level 5 instead of 6. Here dimension 4 gives a nonempty agreement-6 list of 48 with cliff at 7, still below Johnson."
+    },
+    {
+      "reference": "pq-theory PR #469 (open): RS(23,3) monomial x^6 exact spectrum, list 11 at agreement 6",
+      "relationship": "Same centre degree 6, different field and dimension, where x^6 is x^(k+3). Here x^6 is x^(k+2) at (17,4), the s = 2 level, with list 48."
+    },
+    {
+      "reference": "pq-theory PR #464 (open): monomial deep-hole frontier, x^(k+s) agreement budget k+s, top level iff locator top s coefficients vanish",
+      "relationship": "States the general locator obstruction, over the rationals, without finite-field classification or list counts. Here the s = 2 obstruction is counted exactly in F_17 at dimension 4: 48 codewords, full spectrum."
+    },
+    {
+      "reference": "pq-theory PR #234 and #108 (merged): RS(23,3) list 19 and RS(19,3) list 13 at agreement 6 below Johnson, with cliffs",
+      "relationship": "The credited dimension-3 pattern this instance extends to dimension 4 at q = 17, where the Johnson margin at the cliff is 49 < 51, the tightest of the three."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact monomial-centre agreement spectra below the Johnson bound, s = 2 symmetric obstruction counts in finite fields",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory research brief, T5 Reed-Solomon proximity gap ladder",
+        "authors": [
+          "ETHPQ pq-theory track"
+        ],
+        "relationship": "Source of the T5 ladder framing: monomial centres, Johnson regime, and exact finite-field list counts as frontier data.",
+        "priority_evidence": "Track README on the main branch, read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "The centre x^6 at dimension 4 is the first monomial level past the merged degree-(d+1) formula, and q = 17 keeps both cliff levels below Johnson with margin 49 < 51. The spectrum was computed by brute force over all 83521 coefficient tuples, cross-checked by enumerating all 12376 six-subsets of F_17 and filtering e_1 = e_2 = 0, which also gives 48, and by the first five moment identities sum_i C(i,j) N_i = C(17,j) 17^(4-j) for j = 0 to 4. Formalized in core Lean 4.36.0 with no imports, no sorry, and no native_decide: the census is one kernel decide over a 15-bit-field packed histogram, with the constant term folded through 5-bit-field multiplicity profiles of difference words so the kernel sweeps 4913 triples instead of 83521 tuples, summed via explicit Nat.rec so kernel recursion depth stays shallow. Local compile with the pinned toolchain takes about 1.8 minutes. Duplication was checked against all 576 pull request titles on the research branch and by repository search; RS(17,4) does not occur, and the nearest neighbours are listed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs17-4-x6-agreement-spectrum.json",
+    "reproduce": "pnp check research/submissions/rs17-4-x6-agreement-spectrum.json --lean; locally compiled with Lean 4.36.0, core Lean only, no imports, theorem Contribution.result, one kernel decide, no sorry or native_decide, about 1.8 minutes local compile."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5e952cA180d4F90473b87f0BD1e422e800086157",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of credited submissions and pull requests, brute-force spectrum computation with subset and moment cross-checks, Lean formalization, and submission record drafting."
+  },
+  "limitations": "One finite instance only: (q, k, centre) = (17, 4, x^6). No general formula for s = 2 list sizes, no maximality over centre words, and no proximity-gap consequence beyond the exact spectrum and the Johnson comparisons stated in the theorem. The e_1 = e_2 = 0 subset characterization is used in prose and in the independent brute-force cross-check; the machine-checked statement is the packed histogram equality, its digit extraction, the total 83521, and the two Johnson inequalities. Kernel decide compile time is about 1.8 minutes locally."
+}
