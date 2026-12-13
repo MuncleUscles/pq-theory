@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: quadratic-curve correlated-agreement seed budget on resampled RS domains, exact (m-1)(n-k-s) < m(r+r1+r2)",
+  "claim": "ResamplingCurveCA.result is the quadratic-curve companion of the affine-line correlated-agreement seed budget derived from credited pr-479 (random RS capacity by coordinate resampling, whose limitations state it is list decoding, not correlated agreement). The hypothesis AvgRadius n k s x is verbatim the average-radius conclusion pr-479 proves outside its exceptional set: every received word and m >= 2 distinct polynomials of degree < k have total Hamming distance strictly greater than (m-1)(n-k-s). Under that hypothesis, for any quadratic curve f0 + z*f1 + z^2*f2 over the domain, any direction codewords c1, c2 of degree < k within distances r1, r2 of f1, f2, and any seed set S of m >= 2 challenges z each making the curve word agree with a degree-<k polynomial p z outside r coordinates, with the shifted polynomials p z - z*c1 - z^2*c2 pairwise distinct, the seed count satisfies the exact budget (m-1)(n-k-s) < m(r+r1+r2). In particular r+r1+r2 < n-k-s forces m*(n-k-s-(r+r1+r2)) < n-k-s, an explicit finite seed bound; at the pr-479 parameters (n=1048576, k=262144, s=66000) this bounds curve seeds whenever r+r1+r2 < 720432, beyond the Johnson radius 524288. The quadratic direction row is priced exactly once at its own radius r2, with no extra factor in the seed count. Sharpness: over Q with k=1, s=0 the hypothesis holds and n seeds given by constant polynomials at distance exactly n-1 from the identity word attain (m-1)(n-k-s) = (n-1)^2 against m(r+r1+r2) = n(n-1), relative gap 1/n.",
+  "novelty": "Credited pr-479 proves list decoding by coordinate resampling and explicitly disclaims correlated agreement; the credited affine-line seed budget (#559) prices line seeds f0 + z*f1 on resampled domains. No open or credited work prices quadratic-curve seeds f0 + z*f1 + z^2*f2 on resampled domains (searched 2026-12-13: curve correlated agreement 0, curve resampling 0, quadratic correlated only fixed-domain #20, resampling seed budget only #559; credited curve work #380 is fixed-domain close-seed rigidity past k+(d+2)t<=n, a different regime with no resampling or average-radius input). The mechanism is the two-direction shift p z - z*c1 - z^2*c2: each seed polynomial, shifted by both direction codewords, lies within r+r1+r2 of the single received word f0 (three agreement sets intersect), so distinct seeds become a list for one centre priced exactly by the average-radius bound. Seeds whose shifts collide lie on one quadratic pencil c0 + z*c1 + z^2*c2, so the budget counts precisely the seeds not explained by a single joint curve fit. The sharp witness shows the shift estimate and average radius are simultaneously tight up to relative gap 1/n. The average-radius hypothesis is stated, not reproved, with no dependency pinned.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/479",
+      "relationship": "Credited random RS capacity by coordinate resampling; its average-radius conclusion outside the exceptional set is the AvgRadius hypothesis here, and its limitations state it is list decoding, not correlated agreement. Hypothesis stated verbatim, no dependency pinned."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/559",
+      "relationship": "Credited affine-line correlated-agreement seed budget on resampled domains, exact (m-1)(n-k-s) < m(r+r1). This result is the quadratic-curve companion: a second direction row f2 with its own radius r2, priced exactly once, budget (m-1)(n-k-s) < m(r+r1+r2)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/380",
+      "relationship": "Credited Reed-Solomon curves at (d,t)=(2,1) two steps past k+(d+2)t<=n on fixed domains: at most 2n close seeds with two-per-coordinate rigidity. Fixed-domain exact-fit regime; no resampling, no average-radius input, no beyond-Johnson radius budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/20",
+      "relationship": "Credited quadratic RS(11,3) gap-2 cross-Johnson counterexample and sharp two-pencil threshold at fixed small parameters. No resampled domain or general seed budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/463",
+      "relationship": "Credited folded RS mutual correlated agreement and exact beyond-Johnson seed maximum for folded blocks. Folded evaluation blocks, not scalar RS curves on resampled domains."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement, quadratic curves in the random-domain resampling regime.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/479",
+        "title": "Random Reed-Solomon capacity by coordinate resampling",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited average-radius list bound outside an exceptional set, stated here as the AvgRadius hypothesis; its limitations explicitly exclude correlated agreement.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/559",
+        "title": "Correlated-agreement seed budget on resampled Reed-Solomon domains",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited affine-line seed budget; this submission extends the shift-to-one-centre mechanism to quadratic curves with two direction rows.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Curve companion of the resampled affine-line seed budget: seed polynomials shifted by both direction codewords form a list for f0, priced by the average-radius bound; sharpness by constant polynomials over Q at distance n-1 from the identity word, where the hypothesis is verified directly by per-coordinate counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-resampling-curve-correlated-agreement-seed-budget.json",
+    "reproduce": "pnp check research/submissions/t5-resampling-curve-correlated-agreement-seed-budget.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Tactic, Mathlib.Data.Fintype.EquivFin. Selected theorem ResamplingCurveCA.result; dist_shift_curve_le (three agreement sets intersect), seed_budget_curve (shift list priced by AvgRadius), sharp_witness (hypothesis verified for k=1 over Q by coordinate counting, n constant seeds at exact distance n-1). Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the quadratic-curve gap between credited resampled line seed budget and fixed-domain curve rigidity, designed the two-direction shift reduction and constant-polynomial sharp witness, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The average-radius bound is assumed as a hypothesis matching pr-479's conclusion outside its exceptional set; the exceptional-set probability bound itself is not reproved and no dependency is pinned, so the seed budget applies exactly where pr-479's conclusion holds. Seeds whose shifted polynomials collide (a single quadratic-pencil joint fit) are excluded by the distinctness hypothesis and are not counted; both direction rows must be within r1, r2 of codewords. This is a seed-count budget, not a joint-agreement reconstruction theorem, an efficient decoder, or FRI/WHIR soundness. Sharpness is asymptotic in n (relative gap 1/n) at k=1, s=0 with zero direction rows; no finite-parameter equality case is claimed."
+}
