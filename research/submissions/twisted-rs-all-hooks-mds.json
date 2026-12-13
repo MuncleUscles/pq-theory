@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: twisted RS every hook, every field: dimension k and MDS iff no bad k-subset",
+  "claim": "Summit T5 twisted Reed-Solomon codes, all hooks, all fields. Selected theorem TwistedRS.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F any field, x : Fin n -> F injective evaluation points, 1 <= k < n, hook 0 <= h < k, eta != 0, twisted family Fam = {p : natDegree p <= k and coeff_k(p) = eta * coeff_h(p)}, wt(p) = number of i with p(x_i) != 0, and a k-subset R is bad when eta * (-1)^(k-h) * e_{k-h}(x_R) = 1, e_j the elementary symmetric sum over R. Theorem, jointly: (1) Dimension exactly k, as an explicit parametrization: for every a : Fin k -> F there is a unique p in Fam with coeff_i(p) = a_i for all i < k (the hook constraint then forces coeff_k). (2) Every p in Fam with a nonzero evaluation has wt(p) >= n - k, and wt(p) = n - k iff p = c * prod_{i in R} (X - x_i) for a bad k-subset R and a scalar c != 0: the minimizers are exactly the scalar multiples of bad locators. (3) A bad k-subset exists iff some p in Fam attains wt(p) = n - k. (4) If no bad k-subset exists, every nonzero-evaluation p in Fam has wt(p) >= n - k + 1 and the bound is attained: minimum weight exactly n - k + 1, the Singleton bound for dimension k, i.e. the twisted code is MDS iff no bad k-subset exists. The range k < n is essential: at k = n a bad locator vanishes on the whole domain and the evaluation image drops dimension (verified in Python over F_5). Proof: a p with k roots in the domain is its leading coefficient times the locator (coprime linear factors), Vieta gives coeff_h of the locator as (-1)^(k-h) e_{k-h}, so the hook constraint collapses to the bad-subset equation; the MDS-phase attainment multiplies a (k-1)-locator by a linear factor chosen to satisfy the hook, or uses the locator itself when its h-th coefficient vanishes. Python-verified exhaustively over F_5/F_7/F_11, all 1 <= k < n <= 6, all hooks h < k, all eta != 0: parametrization count q^k, minimum weight in both phases, and minimizer count (q-1) * #{bad R}; 1,921 checks, TOTAL FAILS: 0.",
+  "novelty": "Open #498 (halihalibt) treats only the constant hook h = 0 over Rat in a coefficient-list model and states explicitly in its scope: 'dimension of the twisted family not formalised'. This submission closes that stated gap and the implicit hook/field restriction together: every hook 0 <= h < k, every field, the dimension-k parametrization, the exact minimizer classification (scalar multiples of bad locators, hence (q-1) * #{bad R} minimizers over F_q), and the MDS-iff criterion with attainment in the Singleton phase, which #498 states only as a lower bound. Differentiator in one sentence: #498 is one hook over Rat without dimension; here all hooks over all fields with dimension, minimizers and MDS-iff, a different class of result, not a new parameter value. Collision searches 2026-12-13 over open+merged pq-theory PRs ('twisted hook', 'twisted MDS') returned only #498 itself; the gap was still unclaimed at build time.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/498",
+      "relationship": "Open: constant-hook (h = 0) twisted RS over Rat, coefficient-list model, product condition eta * prod(-r) = 1 for k roots and Singleton-type phase otherwise; its scope states the dimension of the twisted family is not formalised. This submission generalises to every hook and every field, adds the dimension-k parametrization, exact minimizer classification and MDS-iff with attainment. No code or dependency is taken from it; the proof is independent (Mathlib polynomials, Vieta, coprime linear factors)."
+    }
+  ],
+  "research_direction": "Summit T5: twisted Reed-Solomon codes, dimension and MDS criteria for general hooks.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/498",
+        "title": "Summit T5 twisted Reed-Solomon constant-hook exact distance budget: k roots iff product condition, Singleton phase otherwise",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "Stated-gap source: #498 proves the constant-hook product criterion over Rat and explicitly leaves the dimension of the twisted family unformalised, with other hooks and general fields outside its scope. This submission extends the twisted family to every hook over every field and adds dimension, minimizer classification and the MDS-iff criterion; the proof (locator divisibility via coprime factors, Vieta coefficient formula, hook-satisfying linear factor for attainment) is new and dependency-free.",
+        "priority_evidence": "Open pq-theory PR #498 on research, read 2026-12-13; scope limitation quoted verbatim in novelty."
+      }
+    ],
+    "discovery_basis": "HUNT69 stated-gap mining of pq-theory PRs found #498's explicit scope limitation (dimension not formalised, constant hook over Rat only) unclaimed, collision searches returning only #498. Verified in Python first: exhaustive enumeration over F_5/F_7/F_11 of all twisted families (1 <= k < n <= 6, all hooks, all eta != 0) confirms dimension q^k, both minimum-weight phases and the (q-1) * #{bad R} minimizer count, 1,921 checks FAILS 0; the k = n boundary was checked separately and excluded as dimension-dropping. Then proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/twisted-rs-all-hooks-mds.json",
+    "reproduce": "Run pnp check research/submissions/twisted-rs-all-hooks-mds.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): all-hook all-field twisted RS dimension, minimizer classification and MDS-iff criterion closing the gap stated in #498."
+  },
+  "limitations": "Range 1 <= k < n and eta != 0: at k = n a bad locator vanishes on the whole domain and the evaluation image drops dimension, so the two-phase minimum-weight statement does not extend verbatim; eta = 0 degenerates to the ordinary Reed-Solomon code of dimension k, which is always MDS and is not reproved here. Evaluation points are distinct. The minimizer count (q-1) * #{bad R} over finite fields is verified in Python and follows from the formal minimizer classification, but is not itself a separate Lean counting statement. No list-decoding consequence is claimed."
+}
