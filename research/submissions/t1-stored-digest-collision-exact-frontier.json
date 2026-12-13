@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact stored-digest collision frontier, memory plus queries budget is sharp",
+  "claim": "StoredDigestCollision.result: let Y be a finite digest type of size M and S a stored digest set of size m. For every adaptive strategy choosing each next query input from the history, with fresh uniform answers, the number of length-q collision-free transcripts (every answer avoids S and all earlier answers) is exactly the descending factorial product over i<q of (M-m-i), independent of the strategy. It lies between (M-m+1-q)^q and (M-m)^q, the collision-transcript count M^q minus it lies between the corresponding complements, and if q > M-m the failure count is zero: a collision is forced, so m stored digests plus q queries can avoid collision only if m+q <= M.",
+  "novelty": "Credited QROM collision work gives the quantum cubic bound and BHT tightness, and credited multicollision work prices adaptive multicollisions in the quantum recording model; neither gives the exact classical memory-query frontier for collision search against a stored digest set. The adjacent open memoryless-iteration dichotomy is a single iterated chain with no stored set and no query budget. This result is the complementary exact budget law: adaptivity buys nothing, the collision-free count is exactly the descending factorial in M-m, and the threshold m+q <= M is forced by pigeonhole with the exact count on both sides. The mechanism is a history-indexed recursion whose branching factor at depth i is M-m-i regardless of strategy or seen digests. No open or credited stored-digest, birthday-with-memory, or memory-query collision frontier result was found in pq-theory on 2026-12-14.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Credited QROM collision tightness: q-query quantum finder success at least q^3/(4096|Y|). Quantum regime; it does not give the exact classical stored-set transcript count or the m+q budget threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/638",
+      "relationship": "Adjacent open memoryless iteration collision dichotomy: first repeat in one iterated chain. No stored digest set, no adaptive query choice, no exact descending-factorial count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/674",
+      "relationship": "Adjacent adaptive multi-target grinding failure frontier: answers must hit a target set, geometric counts. Here answers must avoid a stored set and each other, descending-factorial counts with a forced-collision threshold."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS QROM strong unforgeability, exact classical collision budgets complementing the quantum collision rungs.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+        "title": "Summit T1.1 tightness: q-query QROM collision finder",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited quantum collision rung whose classical stored-set counterpart this exact frontier supplies.",
+        "priority_evidence": "Credited on research before this submission; checked 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/638",
+        "title": "Memoryless iteration collision dichotomy",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Adjacent open single-chain iteration result; different model, no stored set.",
+        "priority_evidence": "Open on pq-theory before this submission; title and scope checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "History-indexed failure recursion: at depth i the answers avoiding the stored set and the i earlier answers number exactly M-m-i for every adaptive strategy, so the collision-free transcript count is the descending factorial, with pigeonhole forcing at q > M-m."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-stored-digest-collision-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-stored-digest-collision-exact-frontier.json with the track-pinned tools (Policy v7, pin e204198e). No dependencies. Imports: Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Algebra.BigOperators.GroupWithZero.Finset, Mathlib.Data.Fintype.Card, Mathlib.Algebra.GroupWithZero.Nat. Selected theorem StoredDigestCollision.result; failCount_exact shows the count depends only on the number of earlier answers, result packages the exact product, both sandwiches and forced collision. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the stored-digest memory-query collision gap beside the credited quantum collision rungs, designed the history-indexed failure recursion and descending-factorial frontier, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Classical fresh uniform answers: each query answer is uniform over Y independent of history, as for fresh random-oracle inputs. This is not the QROM collision bound or BHT quantum memory tradeoff, does not model quantum queries, distinguished-point chain merging, or precomputation cost of building the stored set. The stored set is fixed during the q queries; enlarging it mid-run only shrinks the branching factors. Counts are exact transcript counts, stated without dividing by M^q."
+}
