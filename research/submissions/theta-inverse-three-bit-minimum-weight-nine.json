@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: theta-inverse three-bit minimum weight is exactly 9",
+  "claim": "SELECTED THEOREM `T3.result` (self-contained, Mathlib only, no submission dependencies), in the same column-mask model as credited pr-557: A z x is the 5-bit column mask at slice z (0<=z<64) and lane x (0<=x<5), thetaCol A z x is the Keccak theta step at column level (the column is complemented exactly when the parity of column x-1 xor the parity of column x+1 in the previous slice is odd), target z0 x0 y0 is the single-bit mask at (z0,x0,y0), and wt A is the total Hamming weight over all 320 columns. The theorem proves: (1) for any three distinct bit positions, every A with thetaCol A equal to the xor of the three single-bit targets has wt A >= 9; (2) the bound is attained, e.g. target bits (0,0,0), (0,1,0), (1,4,0) in (z,x,y) coordinates have a preimage of weight exactly 9. Hence the minimum theta-inverse weight over all three-bit targets is exactly 9, completing the one-bit (851), two-bit (minimum 58 off-column, 2 on-column) and three-bit rungs of the theta-inverse weight ladder.",
+  "novelty": "Credited pr-448 determines the theta-inverse weight of a single-bit target (851 at the stated position) and credited pr-557 extends it to every position and to two-bit targets (exact spectrum, minimum 58 at resonant displacement (3,3), weight 2 for same-column pairs). Neither states any three-bit value, and the two-bit spectrum does not determine it: three-bit targets can resonate so that the inverse weight collapses far below the two-bit minimum. This submission proves the three-bit minimum is exactly 9, with an explicit attaining triple. The proof route is new relative to pr-557's spectrum computation: a column-parity reduction identity wt + 2*s1 = 3 + 5*|Dsupp| (s1 = number of weight-1 target columns flipped by the theta correction, Dsupp = support of the correction pattern), after which only the configurations |Dsupp| <= 1 and (|Dsupp| = 2 with s1 = 3) could beat 9 and both are excluded by the propagation structure of the correction. Open pr-491 (theta correction image is the even-parity hyperplane) characterises attainable corrections but gives no inverse-weight value; open pr-437 (theta-adjoint slice-mask law) and pr-413 (theta-chi restriction budget) concern forward/adjoint propagation, not theta-inverse weights of sparse targets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/557",
+      "relationship": "Credited theta-inverse weight 851 at every position and exact two-bit spectrum with minimum 58 at displacement (3,3), in the same column-mask model (thetaCol/target/wt) reused here so the jury can compare directly. It states no three-bit result; this submission adds the exact three-bit minimum 9 and an attaining example."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/448",
+      "relationship": "Credited exact theta-inverse single-bit weight 851 with period-15 parity dichotomy. The one-bit rung only; the three-bit minimum proved here is not a consequence of the single-bit value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/491",
+      "relationship": "Open: theta correction image is the even-parity hyperplane, 2^319 patterns, two preimages each. Characterises which correction patterns occur, but states no inverse weight for any sparse target, let alone the three-bit minimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/437",
+      "relationship": "Open: exact theta-adjoint weight law for slice-supported masks. Forward adjoint propagation of masks through theta, a different direction from inverting theta on three-bit targets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Credited theta-kernel classification: all column parities equal, 2^1281 kernel states, weight-2 minimizers. Explains why same-column pairs invert cheaply, but gives no three-bit inverse weight."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trail weight: exact theta-inverse weights for sparse targets.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap check on 2026-12-14 against the credited set of pq-theory (local bricks index generated 2026-12-13T13:51Z, refreshed by merged-PR title search: the only credited theta-inverse results are pr-448 single-bit and pr-557 one/two-bit) and all 211 open research-base PR titles read live via gh. Theta-titled open PRs are pr-491 (correction image), pr-437 (adjoint slice law), pr-413 (theta-chi budget) and pr-620 (rotational symmetry); none states a three-bit inverse weight. The value 9 was first verified numerically by GF(2) Gaussian elimination over all 1600 single-bit inverse columns (all weight 851, matching pr-557) and exhaustive search over the 1,277,601 pairs completing a fixed bit (minimum exactly 9, 75 minimizers), then proved analytically by the column-parity reduction identity formalised here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/theta-inverse-three-bit-minimum-weight-nine.json",
+    "reproduce": "Run pnp check research/submissions/theta-inverse-three-bit-minimum-weight-nine.json for static diagnostics; hosted Lean verification runs after the signed claim is submitted. The source also compiles standalone under Lean 4.36.0 with the five listed Mathlib imports, and #print axioms gives only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the three-bit gap in the credited theta-inverse weight ladder, verified the minimum 9 and its minimizers by exhaustive GF(2) search, derived the column-parity reduction identity wt + 2*s1 = 3 + 5*|Dsupp| with exclusion of the two sub-9 configurations, and wrote the complete self-contained Lean 4.36.0 + Mathlib proof in the pr-557 column-mask model."
+  },
+  "limitations": "Only the minimum over three-bit targets is determined (lower bound 9 for every triple plus one attaining triple); the full three-bit weight spectrum and minimizer census (75 minimizers numerically) are not formalised. The model is the column-mask form of theta from pr-557, not the EthLib BitVec state model, and no differential-trail consequence beyond the theta-inverse rung itself is claimed."
+}
