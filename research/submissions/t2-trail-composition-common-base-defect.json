@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact common-base defect of trail composition, independent witnesses overcount by exactly the inconsistent-pair weight",
+  "claim": "TrailDefect.result quantifies the composition gap credited pr-426 states in its limitations ('The product form charges each round independently with its own witness set... it does not model a single common base message propagated through all rounds'). For two transition blocks u : A -> B -> Nat and v : B -> C -> Nat over finite state sets, let indep = (sum over a,b of u a b) * (sum over b,c of v b c) be the independent-witness product, common = sum over a,b,c of u a b * v b c the common-base composition where one intermediate state propagates through both blocks (true trail semantics), and defect = sum over a, b, b' != b, c of u a b * v b' c the total weight of inconsistent witness pairs. The result proves: (1) indep = common + defect exactly, so the independent-witness product overcounts the common-base trail weight by precisely the inconsistent-pair weight, no more and no less; (2) common <= indep; (3) equality holds iff every inconsistent pair has weight zero, i.e. iff the two blocks' supports are consistent on the shared state set; (4) the defect is sharp at full loss: for every m >= 2 there are blocks on Fin m with indep = 1, common = 0 and defect = 1, so without a consistency hypothesis witness-set composition can lose the entire product. Mechanism: expanding the product and splitting the shared-state sum into the diagonal b' = b (common) and off-diagonal b' != b (defect) terms.",
+  "novelty": "Credited pr-426 composes seven- and eight-round Keccak trail bounds in product-of-counts form and states plainly that each round is charged independently with its own witness set, not one common base message propagated through all rounds; open pr-450 races eight-state state-sum constants, a different quantity. No open or credited work (searched 2026-12-13: common-base / trail-composition / witness-set / common-message titles, none) gives the exact price of that independence: the identity indep = common + defect with the equality criterion (support consistency on the shared state) and a full-loss sharpness family showing the defect can equal the whole product. This is the exact budget law a common-base trail composition must pay, and it identifies consistency of block supports, not block weights, as the exact condition under which the credited product form is lossless.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/426",
+      "relationship": "Credited: seven- and eight-round Keccak-f[1600] differential trail product bounds 2^-71 / 2^-74. Its limitations state the product form charges each round independently with its own witness set and does not model a single common base message propagated through all rounds; this result gives the exact defect of that independence, its equality criterion, and full-loss sharpness. No dependency pinned; the counting is self-contained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/450",
+      "relationship": "Open neighbour: eight Keccak differential trail states weigh at least 78 in state-sum form. Different statement: a per-state weight constant, not the composition defect between independent-witness and common-base semantics."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak differential trail composition, exact common-base defect of the independent-witness product form.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/426",
+        "title": "Summit T2: seven- and eight-round Keccak-f[1600] differential trails have probability at most 2^-71 and 2^-74 (general 3m+7 and 3m+8 product laws)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited product-form trail composition whose limitations (independent witness sets, no common base message) are the gap this submission quantifies exactly.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Closing the limitation stated in credited pr-426 (product form charges each round independently with its own witness set, no single common base message): expanding the independent product over the shared intermediate state and splitting diagonal from off-diagonal terms gives indep = common + defect exactly, with equality iff supports are consistent, and concentrated-support blocks on Fin m (m >= 2) attain full loss indep = defect = 1, common = 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-trail-composition-common-base-defect.json",
+    "reproduce": "pnp check research/submissions/t2-trail-composition-common-base-defect.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Tactic. Selected theorem TrailDefect.result; product expansion, diagonal/off-diagonal split of the shared-state sum, equality via vanishing of the defect sum, concentrated-support sharpness family. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the target from credited pr-426's stated limitations, designed the exact defect identity with equality criterion and full-loss sharpness family, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This is the exact two-block composition law at the counting level for arbitrary finite state sets and Nat weights; it does not by itself improve any Keccak round constant, and iterating it over many rounds requires the consistency hypothesis at each shared state, which for the pinned Keccak round is a separate formalization. Weights are counts, not probabilities; the probabilistic reading divides by the state-space sizes as in pr-426. Sharpness is attained by concentrated supports, not by Keccak-realizable transition blocks."
+}
