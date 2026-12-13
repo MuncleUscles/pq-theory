@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact adaptive multi-target grinding failure frontier, best single target is optimal",
+  "claim": "AdaptiveMultiTargetGrinding.result: let Y be a finite digest type of size M, T i the successful-digest set for target i (for example the target-sum codewords for one leaf/message pair in leanXMSS grinding), with smallest target size attained at i0 and largest at i1. For every adaptive strategy choosing the next target from the whole digest history, the number of length-q failure transcripts over fresh uniform digests lies between (M-|T i1|)^q and (M-|T i0|)^q inclusive. Both bounds are attained by constant strategies: always grinding the largest target attains the lower failure count and always grinding the smallest attains the upper count, so adaptive target selection cannot beat the best single target and cannot do worse than the worst single target, with no adaptivity factor and no union-bound loss. The success-transcript count M^q minus the failure count lies between the two corresponding single-target values M^q-(M-|T i0|)^q and M^q-(M-|T i1|)^q.",
+  "novelty": "Credited leanXMSS grinding work proves strong unforgeability with target-sum grinding and seed-derived keys but gives no exact trial-count law, and its limitations note the randomizer schedule is fixed and non-adaptive in the grinding model. Credited randomized-hash adaptive QROM work explicitly does not model grinding. The adjacent adaptive grinding failure law in the QRPM is a single target set under a uniform permutation, where answers are sampled without replacement and the failure law is hypergeometric. This result is the complementary fresh-digest regime with several targets: the grinder may adaptively switch leaf/message target after every digest, and the exact failure-transcript count is sandwiched between the best and worst single-target geometric counts, both attained. The mechanism is a history-indexed recursion: at every node the failure branching factor is M-|T (choose hist)|, trapped between the extremal target sizes, so induction traps the whole adaptive tree between the two constant-strategy trees. No open or credited multi-target grinding, adaptive target selection, or grinding failure transcript result was found in pq-theory on 2026-12-14.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "Credited leanXMSS with target-sum grinding and seed-derived keys, QROM strong unforgeability. It prices grinding inside a full SUF bound with a fixed trial schedule; it does not give an exact failure-transcript count or adaptive target selection between several targets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/617",
+      "relationship": "Adjacent adaptive grinding failure law in the QRPM: one codeword set, uniform permutation, answers without replacement, hypergeometric failure ratio independent of strategy. This result is fresh uniform digests with replacement and adaptive choice among several target sets; the frontier is geometric and extremal-target, not hypergeometric."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/523",
+      "relationship": "Adjacent exact FORS subset-cover frontier: q signatures forge exactly the product of disclosed leaf sets. That counts forgeable tuples after disclosure; this counts grinding failure transcripts before a target digest is hit, with adaptive target choice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/555",
+      "relationship": "Credited tagged WOTS+C multi-chain forgery extraction and target-sum necessity. It establishes why target-sum codewords are the successful digest set; it does not price the number of grinding trials or adaptive switching between targets."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS QROM strong unforgeability, exact grinding budgets for target-sum digest search.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+        "title": "leanXMSS with target-sum grinding and seed-derived keys, QROM SUF",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited grinding model whose fixed-schedule limitation this exact adaptive multi-target trial law complements.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/617",
+        "title": "Exact adaptive grinding failure law in the QRPM",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Adjacent without-replacement single-target grinding law; this submission is the with-replacement multi-target counterpart.",
+        "priority_evidence": "Open on pq-theory before this submission; title and scope checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "History-indexed failure-transcript recursion: every adaptive node branches over the complement of the selected target set, so the branching factor is trapped between the extremal target complements and induction traps the adaptive tree between the two constant-strategy geometric counts, both attained."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-adaptive-multi-target-grinding-failure-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-adaptive-multi-target-grinding-failure-frontier.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Data.Fintype.Card. Selected theorem AdaptiveMultiTargetGrinding.result; failCount is the history-indexed failure-transcript recursion, failCount_bounds traps every adaptive strategy between the extremal geometric counts by induction on trials, failCount_const attains both bounds. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the adaptive multi-target grinding gap beside credited fixed-schedule target-sum grinding and the adjacent QRPM hypergeometric law, designed the history-indexed failure-transcript recursion and extremal-target sandwich, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh uniform digests with replacement: each trial digest is uniform over Y independent of history, as for fresh random-oracle inputs. This is not the QRPM without-replacement law, where the failure count is hypergeometric, and it does not model seed-derived randomizers, repeated trial inputs, quantum grinding, or a full strong-unforgeability composition. Target sets are abstract successful-digest sets; the target-sum codeword count itself is not computed here. The strategy chooses among the given targets only; enlarging the target family can only move the extremal sizes. Counts are exact transcript counts, stated without dividing by M^q."
+}
