@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact optimal test and advantage for a keyed sponge absorb under public permutation probes and a truncated digest",
+  "claim": "Selected theorem Probe.optimal (with Probe.exact_test and Probe.observable). Model: finite full state space X (N = |X|), a public permutation transcript (forward answers p on a probed set S), Omega = all permutations agreeing with it (uniform), a secret initial state drawn with nonnegative integer weights w (W = sum; e.g. a fixed public rate block and a weighted secret capacity), and an output projection out : X -> Y (e.g. a truncated rate digest). Real reveals out(r(i)) for r uniform in Omega and i ~ w; ideal reveals out of a uniform full state. With U = max(1, N - |S|), for each digest y let L(y) = N (U A + B (H - J)) and R(y) = W U H, where A is the weight of probed inputs whose known answer maps to y, B the unprobed weight, H the output fibre size of y and J the number of probed answers in that fibre. Then every test D : Y -> Bool has real-minus-ideal acceptance at most sum_y max(L(y) - R(y), 0) / (U N W) (cleared-denominator natural-number form), the test 'L(y) > R(y)' attains it, a test attains it iff it accepts every y with L > R and rejects every y with L < R (exact_test), and the optimal test does not depend on which agreeing permutation is used as representative (observable). Example: r rate values, c equally likely capacities, q probed candidate keys at the absorbed rate, full rate revealed: the test reduces to rJ > q, since L - R = c^2 (r-1)(rJ - q). Proof: swapping two unprobed inputs is a bijection on Omega, so each unprobed input has the same hit count; this gives the exact conditional real mass with no independence assumption; each test's deficit equals the sum of its wrong-side margins. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against pq-theory PRs through #583 mentioning sponge, capacity, distinguisher, probe or keyed. #130 and #566 give the exact optimal distinguisher for unkeyed first-block rate transcripts (no secret state, no public primitive probes); #499 studies fibre sizes; #578 separates collision mechanisms; #127 and #397 birthday probes; #500, #503, #513 other observation laws. None conditions on public permutation answers with a secret weighted initial state and a truncated digest.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/566",
+      "relationship": "Exact optimal first-block distinguisher for an unkeyed sponge; no secret initial state and no conditioning on public probes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/130",
+      "relationship": "Earlier version of the unkeyed first-block optimal distinguisher."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Exact sponge fibre sizes; not an optimal test."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/578",
+      "relationship": "Collision dichotomy; no optimal-test value."
+    }
+  ],
+  "research_direction": "Summit T2.5: explicit sponge distinguishers, exact optimal test for keyed absorption given the public permutation transcript",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Conditioning on the public transcript and swapping unprobed inputs reduces the real digest law to closed-form counts, giving the exact optimum and all optimal tests."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-keyed-probe-optimal-test.json",
+    "reproduce": "Run pnp check research/submissions/sponge-keyed-probe-optimal-test.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 3e136388). Selected theorem: Probe.optimal."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the keyed probe experiment, proved the exact optimal test, its value and its uniqueness up to ties, and wrote all Lean in the artifact. Work done by AI agents operated by the account holder."
+  },
+  "limitations": "Fixed-transcript result: the probe set is given, and the theorem does not optimise which primitive queries to make, nor allow adaptive probes after the digest. One absorbed block and one digest; forward probes only (no inverse queries). Counts are exact cleared-denominator naturals; probabilities follow by dividing by |Omega| U N W. No quantum advantage is claimed."
+}
