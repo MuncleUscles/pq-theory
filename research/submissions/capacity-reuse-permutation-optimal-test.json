@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 capacity reuse for one uniform random permutation: exact optimal advantage 1-(N)_{2q-s}/(N)_q^2, positive even for disjoint inputs",
+  "claim": "Exact optimal advantage for detecting capacity reuse between two users of one uniform random permutation, closing the limitation stated in merged #598 (\"The model uses a random function, not a random permutation\"). Theorem PermReuse.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: each user sees q distinct inputs, s of them shared; a transcript is an embedding Fin s + Fin (q-s) -> Fin N (the permutation values on shared plus own inputs). A transcript pair is feasible for one shared permutation iff the users agree on the s shared inputs and no own-input value of one user collides with an own-input value of the other. Jointly, for s<=q<=N and 2q-s<=N: (1) the feasible pairs are exactly (N)_{2q-s} in number, by an explicit bijection with embeddings of the 2q-s distinct inputs, out of (N)_q^2 transcript pairs under two independent permutations; (2) every Boolean test D has advantage |P_shared(D)-P_independent(D)| at most 1-(N)_{2q-s}/(N)_q^2; (3) the feasibility test attains this bound exactly, so it is the optimal test and the bound is the total variation distance; (4) for disjoint inputs (s=0, q>=1) the advantage 1-(N)_{2q}/(N)_q^2 is strictly positive: cross-collisions between the two users' outputs detect reuse even with no shared input, a phenomenon absent for a random function, where disjoint inputs give advantage 0. Python-verified exhaustively over all transcript pairs for N<=7, q<=4, all s, all tests on small pair spaces, plus formula checks to N<300: 54,332 checks, FAILS 0.",
+  "novelty": "Collision searches 2026-12-14 over open+merged pq-theory PRs: 'capacity reuse' returns only merged #598 (PowerVANO, +225), whose title and limitation restrict it to one uniform random function; 'permutation reuse' returns zero hits. Differentiator in one sentence: this is the permutation model #598 explicitly excludes, with exact TV 1-(N)_{2q-s}/(N)_q^2 for q inputs per user with overlap s, optimal feasibility test, and strictly positive advantage for disjoint inputs where the function model has advantage 0 -- not a new parameter value of #598.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/598",
+      "relationship": "Merged capacity-reuse optimal test for one uniform random function, with stated limitation that the model uses a random function, not a random permutation. This submission proves the permutation version: feasible-pair census (N)_{2q-s}, exact optimal advantage 1-(N)_{2q-s}/(N)_q^2 attained by the feasibility test, and positivity for disjoint inputs. No code or dependency is taken from it."
+    }
+  ],
+  "research_direction": "T2.5 capacity reuse: exact optimal test and advantage for two users of one uniform random permutation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/598",
+        "title": "T2.5: exact optimal test and advantage for detecting capacity reuse between two users of one uniform random function",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Stated-gap source: #598 proves the random-function optimal advantage and explicitly states the model uses a random function, not a random permutation. This submission proves the permutation analogue with a different phenomenon (positive advantage for disjoint inputs via cross-collisions); the counting bijection and test bound are new and dependency-free.",
+        "priority_evidence": "Merged pq-theory PR #598 (+225) on research, read 2026-12-14; limitation quoted verbatim in claim and novelty."
+      }
+    ],
+    "discovery_basis": "HUNT81 gap mining across pq-theory (2026-12-14) found merged #598 stating the random-function limitation; novelty rechecked 2026-12-14: 'capacity reuse' returns only #598 and 'permutation reuse' zero hits, so the permutation version was open. The statement was derived by counting: feasible transcript pairs biject with embeddings of the 2q-s distinct inputs, giving (N)_{2q-s} of (N)_q^2 pairs; the feasibility test attains TV and every test is bounded by splitting its acceptance count over feasible and infeasible pairs. Verified in Python exhaustively for N<=7, q<=4, all overlaps s, 54,332 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-14."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/capacity-reuse-permutation-optimal-test.json",
+    "reproduce": "Run pnp check research/submissions/capacity-reuse-permutation-optimal-test.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): permutation capacity-reuse feasible census, exact optimal advantage and disjoint-input positivity."
+  },
+  "limitations": "Two users with q distinct inputs each and overlap s, s<=q<=N and 2q-s<=N; transcripts are permutation values on shared plus own inputs and the test sees only the two transcripts, with no primitive oracle and no adaptivity. The random-function feedback experiment of #598, multi-user reuse, and sponge/duplex corollaries are not claimed."
+}
