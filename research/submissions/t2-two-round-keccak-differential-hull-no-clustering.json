@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.2: exact differential-hull clustering at the two-round Keccak-f[1600] optimum, hull = best trail (formal)",
+  "claim": "Summit T2 rung T2.2 hull gap: HullK.result proves in core Lean 4.36.0 with imports [] the exact differential-hull (multi-trail) statement at the two-round Keccak-f[1600] optimum for the kernel-minimizer input family, closing the gap credited T2 trail results explicitly leave open (trails, not differentials/hulls). Setting: bit-plane packing, lam = theta->rho->pi, restriction weight = sum over 320 chi rows of rowW with |DDT[p]| = 2^rowW p proved (rowW_eq_log2_ddt); compat is row-wise DDT compatibility through one chi layer. For lam a0 = two singleton bits (x,y1,0),(x,y2,0), x<5, y1!=y2 (weight 2+2=4), the 16 compatible intermediates interK x y1 y2 k have exact weight table wtab=[[4,26,18,36],[26,8,36,22],[18,36,8,22],[36,22,22,12]], spectrum 4,8,8,12,18,18,22,22,22,22,26,26,36,36,36,36, independent of x,y1,y2; exactly one intermediate (k=0) has weight 4, so exactly one two-round trail attains the T2.2 optimum 4+4=8 and the next trails weigh 12. Their 16 active-row supports are pairwise distinct, and no two distinct intermediates are compatible with a common endpoint b (compatibility forces support = nonzero-row mask of b, since 0 in DDT[p] iff p=0). Hence the scaled hull hullScaled x y1 y2 b <= 2^32 for every endpoint b, i.e. two-round differential probability through this a0 at most 2^-8: clustering factor exactly 1, hull equals the best single trail, no endpoint collects two trails.",
+  "novelty": "Rechecked 2026-12-13: PR title/body search across pq-theory, keccak-proving and post-quantum-signatures for clustering, trail clustering, differential hull, share endpoints, hull probability and no clustering gives no clustering result (differential hull only merged pq-theory #68, which explicitly proves no hull bound); code search empty; open pq-theory titles scanned. Nearest work is distinct: merged #6 proves the tight two-round single-trail bound >=8 and states it does not prove multi-trail differential clustering; open #260 classifies weight-eight kernel minimizers and a three-step weight split with no hull/clustering claim; open #286 is a linear-hull support bound (Walsh masks), a different object from differential hulls; #92/seven-state trail results likewise limit to trails, not sums over trails sharing endpoints. This submission is the hull statement over the T2.2 minimizer family: exact 16-intermediate weight table, support rigidity, no endpoint sharing, and hull <=2^-8 with clustering factor 1. Chi DDT is used only via singleton-row supports and the weight table, avoiding chi-census territory.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #6 (merged): T2.1+T2.2 Keccak-f[1600] exact differential trail weight law and tight 2-round lower bound >= 8",
+      "relationship": "Proves the single-trail two-round optimum 8 and explicitly does not prove multi-trail differential clustering beyond single-trail weight. This submission proves exactly that hull/clustering statement at the optimum for the kernel-minimizer family."
+    },
+    {
+      "reference": "pq-theory PR #260 (open): Keccak-f[1600] kernel differential trails, all weight-eight minimizers and a three-step weight split",
+      "relationship": "Classifies the weight-eight minimizer family this hull statement ranges over, but makes no hull, clustering, support-rigidity or endpoint-sharing claim; the exact weight table and no-clustering bound here are not a reclassification."
+    },
+    {
+      "reference": "pq-theory PR #286 (open): T2.4 sharp 7^64 two-layer Keccak-f[1600] linear hull support for a column output and even middle masks",
+      "relationship": "Linear hull (Walsh/mask support) bound, a different object from the differential hull (sum of trail probabilities sharing endpoints) bounded here; no overlap in statement or method."
+    },
+    {
+      "reference": "pq-theory PR #68 (merged): Classify the six-round Keccak successor core below weight 62",
+      "relationship": "Trail-core classification whose text explicitly does not prove a differential-hull bound; named here as prior art delimiting the hull gap this T2.2 result addresses at two rounds."
+    },
+    {
+      "reference": "Daemen and Van Assche, Differential propagation analysis of Keccak, FSE 2012; Keccak reference v3.0 (2011) Sections 2.4 and 5",
+      "relationship": "Classical source for Keccak differential trail weight, chi restriction weight and kernel trails. The exact minimizer-family weight table, support rigidity and clustering factor 1 formalized here are not stated there."
+    }
+  ],
+  "research_direction": "Summit T2.2 hull gap: exact two-round Keccak differential hull / trail clustering at the weight-8 optimum",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Classical differential-propagation theory for Keccak-f[1600]: restriction weight, kernel trails and minimum trail weights, on which the T2.2 hull statement builds.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549, pp. 422-441; IACR ePrint 2012/163)."
+      },
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak reference (Version 3.0)",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michael Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines Keccak-f[1600] (theta, rho, pi, chi, iota) and differential trail weight formalized in the self-contained bit-plane model here.",
+        "priority_evidence": "Published January 2011 by the Keccak team (Sections 2.4 and 5)."
+      }
+    ],
+    "discovery_basis": "Exact computation newly carried out for this submission: 16-intermediate weight table via disjoint bit-planes, support-rigidity kernel checks, no-sharing from 0 in DDT[p] iff p=0, scaled hull bound. Prior-art search 2026-12-13 across pq-theory/keccak-proving/post-quantum-signatures PR titles and bodies plus code search (clustering/differential hull/share endpoints/hull probability): no differential-hull clustering result; nearest #6 (trail optimum, hull excluded), #260 (minimizer classification), #286 (linear hull), #68 (no hull bound). Independent Python brute force over 400 positions confirmed table, distinct supports, 48000 pairs with 0 endpoint sharing, hull max 2^-8."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-two-round-keccak-differential-hull-no-clustering.json",
+    "reproduce": "pnp check research/submissions/t2-two-round-keccak-differential-hull-no-clustering.json (hosted 6-checker preflight via pnp preflight PR --wait); locally artifact source compiles with lean 4.36.0 -j1 --trust=0 -DwarningAsError=true, imports [], no sorry/native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x77062f55ab6b685f79145bd3c3e8b2a43c723c6a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted research and formalization: identified the T2.2 hull gap named in credited trail limitations, designed the bit-plane model (theta/rho/pi packing, chi DDT row weight, compatibility, supports), proved the exact weight table via disjoint-planes, support rigidity and no-sharing, derived the scaled hull bound, and verified by Lean kernel checks plus independent brute force over 400 positions."
+  },
+  "limitations": "Honest scope, strictly T2.2 hull gap: this is the hull statement for the kernel-minimizer input family only (lam a0 = two singleton bits at slice 0, weight 4), not a bound over all input differences and not a three-or-more-round statement; global no-clustering is false in general. Lean enumerates intermediates at slice 0; other slices follow by slice translation and were brute-force checked (z in {0,1,13,63}, 400 positions) but are not separate Lean theorems. That the compatible intermediates of a0 are exactly the 16 enumerated states, and endpoint attainment via k=0, are mathematical/brute-force parts; Lean formalizes the weight table, support rigidity, no-sharing and scaled hull bound for the enumerated intermediates in a self-contained bit-plane model of theta/rho/pi and the chi DDT (rowW = log2|DDT| proved), not over EthLib types. It does not reprove the T2.2 trail bound >=8 over all inputs, nor T2.3-T2.5 or the 6-round summit."
+}
