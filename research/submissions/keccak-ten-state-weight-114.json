@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: ten Keccak-f[1600] differential trail states weigh at least 114 (up from 103)",
+  "claim": "For any nine round indices r s t u v w x y z and ten Keccak-f[1600] state differences a b c d e f g h i j with a nonzero, assume each of the nine transitions is realized by its own witness, e.g. round r (X xor a) xor round r X = b. Let wt be the explicit chi-row restriction weight after lambda (row weights 0/2/3/3-or-4/4 by active-bit count and three-run pattern, as in credited PR #493/#542). Then wt a + wt b + wt c + wt d + wt e + wt f + wt g + wt h + wt i + wt j is at least 114. This raises the credited ten-state Summit T2 differential-trail bound from 103 (the m = 1 case of PR #351 general 3m+7 >= 32m+71 family) to 114: the first four states contribute at least 40 by the credited four-state bound (PR #542), nonzeroness propagates across the junction transition d -> e, and the last six states contribute at least 74 by the credited six-state bound (PR #493). Equivalently every nine-transition Keccak-f[1600] differential trail has probability at most 2^-114 in restriction-weight terms, eleven bits beyond the previous ten-state frontier.",
+  "novelty": "The credited ten-state bound is 103, from PR #351 general 3m+7 >= 32m+71 family at m = 1; fresh ledger and open-PR searches on 2026-12-13 found no credited or open ten-state bound above 103 (open eight-state work targets 78 in PR #450 and 82 in PR #582; the seven-state 76 claim is PR #531). The step here is to replace the older three-state-block decomposition behind 103 with the later credited block bounds 40 (four states, PR #542) and 74 (six states, PR #493), whose disjoint blocks exactly partition ten states. The result is a direct numerical improvement of the T2 trail-weight frontier at ten states, 103 -> 114, in the same explicit weight formula and independent-witness statement shape as #351/#493/#542 so the bounds are directly comparable.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #542 (credited): four Keccak-f[1600] differential trail states weigh at least 40",
+      "relationship": "Direct dependency and first numerical block: applied to states a b c d for 40 of the 114."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #493 (credited): six Keccak-f[1600] differential trail states weigh at least 74",
+      "relationship": "Direct dependency and second numerical block: applied to states e f g h i j for 74 of the 114; its closure also supplies Four37.nz for junction nonzeroness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #351 (credited): 3m+7 consecutive states weigh at least 32m+71",
+      "relationship": "Previous ten-state frontier at m = 1: 103, improved here to 114 in the identical explicit weight formula and witness shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #140 (credited): four-round weight 37 and Trail20/Four37 row-weight infrastructure",
+      "relationship": "Transitive dependency through #493/#542: Four37.nz propagates nonzeroness across the junction, and its rowWeight formula is the wt used here."
+    },
+    {
+      "reference": "Daemen and Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Origin of the restriction-weight trail-bound method formalized by the credited T2 ladder; cited as in PR #493."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trail weight bounds: raise the ten-state frontier by composing the latest credited four-state and six-state block bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared credited T2 bounds in the pq-theory ledger (fresh pnp list, 359 records, 2026-12-13) and all 178 open research PRs: ten states sat at 103 from PR #351 family, while later credited blocks give four states 40 (PR #542) and six states 74 (PR #493). Searches for ten-state, nine-state, eleven-state and twelve-state weight bounds found no competing credited or open claim. The junction step is nonzeroness propagation (PR #140 Four37.nz, via the #493 closure)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-ten-state-weight-114.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-ten-state-weight-114.json --lean, or hosted preflight on the PR."
+  },
+  "dependencies": [
+    {
+      "id": "pr-542-7124460df057-71a81b25b88b",
+      "use": "Apply keccak_f1600_four_round_weight40 to first four states a b c d.",
+      "importance": "Numerical core first block: 40 of 114."
+    },
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "Apply KNBench.keccak_f1600_six_round_weight74 to last six states e f g h i j; Four37.nz propagates nonzeroness to e.",
+      "importance": "Numerical core second block: 74 of 114, plus nonzero propagation."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the ten-state frontier gap (103 credited family bound versus 40 + 74 credited block bounds), selected the disjoint-block composition with junction nonzeroness propagation, wrote the Lean proof combining credited dependencies #542 and #493, and prepared the submission record. AI-assisted (Muse) under the contributor account."
+  },
+  "limitations": "Individual differential trails only; does not bound a differential summed over trails (hull), and does not improve the four-state 40, six-state 74, or the general 3m+7 family constant beyond the ten-state case. Tightness of 114 is not claimed: no trail attaining 114 is exhibited. The bound inherits the independent-witness formulation of #351/#493/#542 (round indices and witnesses need not come from one message)."
+}
