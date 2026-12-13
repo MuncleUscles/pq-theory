@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact wise-uniformity threshold of the polynomial family, value tuples at d+1 points are exactly one hyperplane",
+  "claim": "KWiseThreshold.result is the sharpness companion to credited pr-401 (a q-query QROM program cannot tell a random oracle from any (2q+k)-wise uniform family; random polynomials of degree < k are k-wise uniform), whose limitations state 'no optimality of 2q is proved'. For any field F, any d, and any d+1 distinct points x i, with Lagrange weights w x i = (prod over j != i of (x i - x j))^(-1), the result proves: every weight is nonzero; every polynomial p of degree < d satisfies sum_i w x i * p(x i) = 0; conversely every value tuple y with sum_i w x i * y i = 0 is realized by a degree-<d polynomial, so the value tuples of the degree-<d family at d+1 points are exactly that hyperplane; the degree-d monomial escapes with sum_i w x i * (x i)^d = 1 exactly; and some tuple attains weighted sum 1. Hence the explicit family pr-401 uses is d-wise uniform but not (d+1)-wise uniform, and the failure is a single explicit linear event reading d+1 points that holds for every family member, with no coordinate irrelevant since all weights are nonzero. At d = 2q+k-1 this shows the wise-uniformity parameter in pr-401's hypothesis cannot be lowered for its own explicit family against (2q+k)-point events.",
+  "novelty": "pr-401 proves indistinguishability from (2q+k)-wise uniformity and that degree-<k polynomials are k-wise uniform, and explicitly disclaims optimality. No open or credited work characterizes the failure at d+1 points (searched 2026-12-13: k-wise / wise-uniform / polynomial-family titles appear only in credited pr-401 among open and merged PRs). The content here is the exact image characterization, not merely non-uniformity: the value set is precisely one hyperplane with explicit nonzero Lagrange weights, the interpolant's degree-d coefficient is the weighted sum (so annihilation and realization are the same coefficient computation), and the degree-d monomial's weighted sum is exactly 1, showing the threshold is crossed by the very next degree with a unit gap. This is the family-level converse direction pr-401 lacks; the quantum-program converse (a q-query program plus k-point event distinguishing a (2q+k-1)-wise family) is not claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/401",
+      "relationship": "Credited: q-query QROM indistinguishability from (2q+k)-wise uniform families, and degree-<k polynomials are k-wise uniform. Its limitations state no optimality of 2q is proved. This result is the sharpness companion for its explicit family: exact hyperplane image at d+1 points, all weights nonzero, degree-d monomial weighted sum exactly 1. No dependency pinned; the family is characterized directly."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS QROM strong unforgeability, k-wise independence simulation budget sharpness.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/401",
+        "title": "Summit T1: a q-query QROM program cannot tell a random oracle from any (2q+k)-wise uniform family; random polynomials of degree < k are k-wise uniform",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited indistinguishability lemma and explicit polynomial family; its stated limitation (no optimality of 2q) is the gap this submission closes at the family/event level with the exact hyperplane characterization.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Closing the limitation stated in credited pr-401 (no optimality of 2q) for its explicit polynomial family: the degree-d coefficient of the Lagrange interpolant at d+1 nodes equals the weighted sum of values with weights prod_{j!=i}(x i - x j)^{-1}, which simultaneously gives annihilation for degree < d, realization of exactly the hyperplane, and unit escape for the degree-d monomial (whose interpolant differs from X^d by a degree-<=d polynomial with d+1 roots, hence zero)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-kwise-polynomial-family-threshold.json",
+    "reproduce": "pnp check research/submissions/t1-kwise-polynomial-family-threshold.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Tactic, Mathlib.LinearAlgebra.Lagrange. Selected theorem KWiseThreshold.result; coeff_interpolate (degree-d coefficient of interpolant equals weighted sum via Lagrange.interpolate_eq_sum and monic node products), w_ne_zero, exact hyperplane image, monomial escape by root counting. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the target from credited pr-401's stated limitation, designed the exact hyperplane characterization with explicit Lagrange weights and unit monomial escape, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This is sharpness at the level of the explicit polynomial family and (d+1)-point linear events, not the full quantum converse: no q-query QROM program plus k-point event distinguishing an arbitrary (2q+k-1)-wise uniform family is constructed, and no distinguishing advantage against the uniform oracle is computed in the QROM model. The field and point set are arbitrary but fixed; sampling/evaluation cost of the family is not addressed, matching pr-401's own limitation. The hyperplane characterization is exact for every d including d = 0 (single point, weight 1, only the zero tuple)."
+}
