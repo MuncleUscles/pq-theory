@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T2 exact adaptive multi-target permutation-inversion query budget: failure fall(N-t,q+1)(N-q-1)!, adaptivity useless, sharp q=N-t",
+  "claim": "Summit T1/T2 classical query budget for inverting a uniform random permutation, with the adaptive strategy inside the theorem. Core-only Lean 4.36 (imports []): a strategy Q.S is a decision tree making q forward queries (each next query may depend on all previous answers, queries distinct along every path, Q.V) followed by one final guess; positions ps and values vs are nodup lists of equal length N, the target set Y is a nodup sublist of vs of length t, q + 1 <= N, and permutations are the injective assignments Q.A ps vs. Q.main proves jointly for every valid adaptive strategy: (1) exact failure count: the number of permutations on which no queried position and not the guess is sent into Y is exactly Q.F (N - t) (q + 1) * Q.T (N - (q + 1)), fall the falling factorial -- adaptivity is exactly useless, every valid strategy has the same failure count and is therefore optimal, none beats the budget; (2) sharp threshold: failure count is zero iff N - t <= q, exactly when the q queries plus the guess outnumber the non-target values; (3) single target t = 1: success count is exactly (q + 1) * fact (N - 1), a fraction (q + 1) / N of all permutations. This is the classical baseline against which quantum preimage search (T1.2/T1.3) gains its quadratic advantage, and the forward-query inversion budget for an ideal permutation (T2 sponge permutation). The proof counts assignments by decomposing on the value at the first queried position: target answers kill the branch, each of the N - t non-target answers depletes the value list by one, and the falling factorial is exactly that without-replacement depletion.",
+  "novelty": "Credited T1 preimage work is quantum: the multi-target QROM preimage bound (#3), target/second-preimage bounds (#5), and tight QROM preimage statements over the pinned library. No credited or open item counts the classical adaptive decision-tree budget. The qualitative intuition that q classical queries invert a random permutation with probability about q/N is standard and is disclosed as such. The new content claimed here is the exact finite law for arbitrary adaptive strategies and arbitrary target-set size: failure count fall(N-t,q+1) * (N-q-1)! with equality for every valid strategy (not merely an upper bound for a restricted strategy class), the sharp zero-failure threshold q = N - t, and the single-target exact count (q+1)(N-1)!, formalized core-only with the decision tree, validity, assignment enumeration, and the value-at-a-position decomposition all inside the statement. That adaptivity cannot help is proved as an exact identity, so the budget is simultaneously the optimum and attained by every strategy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3",
+      "relationship": "Credited T1.2: quantum multi-target preimage bound in the QROM over the pinned library. Quantum query model and an upper bound; no classical adaptive decision-tree exact count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5",
+      "relationship": "Credited T1.3: quantum target and multi-target second-preimage bounds in the QROM. The present budget is the classical exact counterpart that those quantum bounds improve on."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Credited T2.5: sponge capacity birthday distinguisher for a random permutation sponge. Probabilistic distinguishing advantage; no permutation-inversion query budget or adaptive strategy counting."
+    }
+  ],
+  "research_direction": "Summit T1/T2: exact classical adaptive query budget for multi-target permutation inversion, baseline for QROM preimage.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory index (211 credited entries) and open PR titles (259 open) on 2026-12-13: credited preimage items are quantum QROM bounds (multi-target preimage, second-preimage, tight library statements) and credited sponge items are distinguisher/recording results; open multi-target items are coherent recording thresholds. No credited or open item states the classical adaptive decision-tree inversion budget, the falling-factorial failure count, or the sharp threshold q = N - t. The qualitative q/N intuition is standard and disclosed in the novelty field; the exact multi-target identity, threshold, and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/permutation-multitarget-adaptive-inversion-query-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Q.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: classical forward queries only, deterministic adaptive strategies (randomized strategies follow by averaging but are not formalized), uniform random permutation represented as injective assignments between equal-length nodup position/value lists, target set a sublist of the values, q + 1 <= N. No quantum queries, no inverse-oracle access, no partial-information leakage beyond exact answers, and no concrete Keccak-f[1600] parameter claim: the permutation is ideal/uniform, so the result is the classical baseline for T1 preimage search and the ideal-permutation inversion budget relevant to T2, not a bound on any fixed permutation. Counts are exact numbers of permutations, stated without dividing by fact N; the single-target fraction (q+1)/N is the quotient of the proved success count in (3) by fact N."
+}
