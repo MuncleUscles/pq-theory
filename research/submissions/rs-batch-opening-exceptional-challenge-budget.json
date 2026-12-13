@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 batched Reed-Solomon opening exceptional-challenge budget: at most k-1 bad challenges for k claimed words, sharp",
+  "claim": "Summit T5 exact exceptional-challenge budget for batched Reed-Solomon openings, with the polynomial structure inside the theorem. Core-only Lean 4.36 (imports []): claimed difference words are coefficient lists over Rat, BO.C hs alpha is the random linear combination h0 + alpha*h1 + ... + alpha^(k-1)*h_{k-1} of the k difference words hs (recursive coefficientwise addition and scaling), BO.cf is coefficient extraction, and S is a duplicate-free list of challenges. BO.main proves jointly for every k >= 1: (1) if some coefficient column of hs is a nonzero challenge polynomial (e (hs.map (fun h => cf h j)) y != 0 for some coefficient index j and point y) and the combination is coefficientwise zero at every challenge in S, then |S| <= k-1, and the combination also evaluates to zero at every point for those challenges; the obstruction is that each coefficient of the combination is a challenge polynomial of length at most k, so a nonzero column has at most k-1 roots. (2) The budget is sharp for every k: constant difference words built from the coefficients of the locator (alpha)(alpha-1)...(alpha-(k-2)) give exactly k-1 bad challenges 0, 1, ..., k-2, the coefficient column is nonzero at alpha = k-1, and the combination is not coefficientwise zero there. This is the exact challenge budget a batched opening / batched proximity seed must respect: k claimed words can be simultaneously cancelled by at most k-1 exceptional challenges unless every coefficient column vanishes.",
+  "novelty": "Checked the credited pq-theory submissions on the research branch (261 entries) and open PR titles (202 open, base research) on 2026-12-14: batching items are the credited power-batching seed counts, random polynomial batching and tensor batching thresholds, and open quadratic-batch correlated agreement and distinct-challenge batching items; no credited or open item gives the exact exceptional-challenge count for a batched opening combination to cancel coefficientwise. That a nonzero degree-(k-1) challenge polynomial has at most k-1 roots is standard Schwartz-Zippel intuition and is disclosed as such. The new content claimed here is the exact finite budget k-1 for arbitrary k claimed difference words of arbitrary degree, with the coefficient-column obstruction, evaluation vanishing at bad challenges, and sharpness for every k via the locator coefficient construction, formalized core-only with the combination operator, coefficient extraction, root bound and extremal family all inside the statement. This is an exact-cancellation budget, distinct from proximity seed counts where the combination is merely close to a codeword.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-random-rs-polynomial-batching.json",
+      "relationship": "Credited: random Reed-Solomon polynomial batching. Proximity/batching soundness for combinations close to the code; no exact exceptional-challenge count for coefficientwise cancellation of k claimed words."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-power-batch-sharpness.json",
+      "relationship": "Credited: power-batching sharpness for Reed-Solomon seeds. Counts seeds where a power combination is close to a decoder; exact opening cancellation and the k-1 budget are not given."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/326",
+      "relationship": "Open: sharp distinct challenge count and square-sum criterion for Reed-Solomon batching and binary folding with one seed. Distinct-seed counting for folding/batching proximity; no batched-opening cancellation budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/652",
+      "relationship": "Open: exact correlated-agreement threshold for quadratic batches u + t v + t^2 w with disjoint direction supports. Correlated agreement of a quadratic batch; no exact exceptional-challenge budget for arbitrary k."
+    }
+  ],
+  "research_direction": "Summit T5: exact exceptional-challenge budget for batched Reed-Solomon openings, k-1 bad challenges and locator sharpness.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (261 on the research branch) and open PR titles (202, base research) on 2026-12-14: keyword checks for batch/challenge/exceptional give credited power-batching and random polynomial batching, open quadratic-batch correlated agreement and distinct-challenge batching; no batched-opening exceptional-challenge budget. The root bound for a challenge polynomial is standard and disclosed in the novelty field; the exact k-1 budget, coefficient-column formulation and locator sharpness for every k were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-batch-opening-exceptional-challenge-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on BO.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: coefficient lists over Rat, not a finite field; the combination is coefficientwise, so leading zero coefficients are part of the model and bad means coefficientwise zero, which implies evaluation zero everywhere (the converse is not claimed). The non-vanishing hypothesis is exactly that some coefficient column is a nonzero challenge polynomial; if every column vanishes as a function the budget does not apply. Challenges form an arbitrary duplicate-free list of rationals, not a finite challenge space, so no probability or Fiat-Shamir grinding claim is made. The claimed words have arbitrary length; only their number k enters the budget. No proximity, correlated-agreement, or list-decoding claim is made; the result is the exact cancellation budget for batched openings."
+}
