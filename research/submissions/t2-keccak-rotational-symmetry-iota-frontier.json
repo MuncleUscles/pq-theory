@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak rotational symmetry: theta/rho/pi/chi commute with lane rotation, full round iff constant rotation-invariant, iota sole breaker",
+  "claim": "Summit T2 (Keccak-f[1600] differential trail companion) rotational-symmetry frontier, Lean 4.36 with Mathlib imports. The state is ZMod 5 -> ZMod 5 -> ZMod 64 -> ZMod 2 (lane coordinates x, y and bit position z), theta, pi and chi are the exact Keccak-f[1600] step formulas over ZMod 2, rho is lane rotation by an arbitrary offset table t (the Keccak rho offsets are the instance), iota adds an arbitrary round-constant lane c at (0,0), and rot r rotates every lane by r bit positions. Jointly: (1) rot r commutes with theta, with rho for every offset table t, with pi, and with chi, for every r; (2) rot r (round t c A) = round t c' (rot r A) where c' is c rotated by r, so a rotational pair propagates through a full round exactly up to rotating the round constant; (3) the full round commutes with rot r on every state iff c is invariant under rotation by r; (4) sharpness: some nonzero rotation and round constant break the symmetry (explicit witness: single-bit constant, r = 1, zero state), so iota is the sole symmetry breaker in the round; (5) the number of active chi rows of a state difference is invariant under rot r, so rotational images of differential trails through the linear and chi layers have identical active-row support, and only the round constants obstruct extending this through full rounds.",
+  "novelty": "No credited or open pq-theory submission treats lane-rotation symmetry of the Keccak round. Neighbours classify chi dynamics in isolation (order four, fixed rows), the theta correction image, chi differential spectra, and differential trail weight bounds and hulls. None proves that theta/rho/pi/chi all commute with lane rotation for arbitrary rho offsets, the exact iff frontier for the full round in terms of rotation-invariance of the round constant, an explicit symmetry-breaking witness, or active chi-row invariance under rotation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/481",
+      "relationship": "Open chi-layer dynamics: order four, fixed rows exactly the constants. Chi in isolation; no lane rotation, no theta/rho/pi/iota, no full-round symmetry frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/491",
+      "relationship": "Open theta correction image is the even-parity hyperplane with two preimages each. Theta image structure only; no rotation commutation or round-constant obstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/511",
+      "relationship": "Open two-round differential-hull clustering at the optimum. Trail weight clustering for a specific input family; it does not address rotational symmetry of trails or the iota obstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/542",
+      "relationship": "Credited four-round differential trail weight at least 40. A weight lower bound; rotational images of trails and the exact symmetry frontier of the round are not treated."
+    }
+  ],
+  "research_direction": "Summit T2: exact rotational-symmetry frontier of the Keccak-f[1600] round; iota round constants as sole breaker, active chi-row invariance.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keccak_specs_summary.html",
+        "title": "Keccak specifications summary",
+        "authors": [
+          "Keccak team"
+        ],
+        "relationship": "Defines the Keccak-f[1600] step mappings theta, rho, pi, chi, iota formalized here over ZMod 2; this submission proves the exact lane-rotation symmetry frontier of the round built from them.",
+        "priority_evidence": "Classical Keccak specification; no discovery claimed for the permutation or its step mappings."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-13: operation and title-concept searches (rotational Keccak, lane rotation, rotation symmetry, complement symmetry Keccak, slide attack) returned zero pq-theory hits; near neighbours #481/#491/#511/#542 read at statement level, none stating rotation commutation, the round-constant invariance iff, or active-row invariance. Classical Keccak step definitions formalized as an exact joint symmetry frontier; no discovery claimed for the underlying permutation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-rotational-symmetry-iota-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KeccakRot.main; local Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Rho is quantified over an arbitrary lane-offset table t and iota over an arbitrary round-constant lane c, which strengthens the frontier but means the specific Keccak rho offsets and round constants enter only as instances; the iff is exact at that generality. Active chi-row count is the support quantity underlying trail weight, not the full DDT weight of a trail, and no new trail-weight lower bound is claimed."
+}
