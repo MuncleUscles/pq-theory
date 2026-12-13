@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Merkle multiproof size exact: ancestor-count formula, sharp min/max and levelwise extremal characterization",
+  "claim": "Exact size of a Merkle multiproof (batch opening) in a complete binary tree of height h >= 1 with 2^h leaves. Selected theorem Multiproof.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: S a nonempty set of k leaves below 2^h, anc S i the set of level-i ancestors {x / 2^i : x in S}, and proofSize S h = sum over i < h of (2|anc S (i+1)| - |anc S i|), the number of sibling nodes a multiproof for S must carry. Theorem, jointly: (1) proofSize S h = 2 - k + sum_{1 <= i < h} |anc S i| exactly; (2) sharp bounds 2 - k + sum_{1 <= i < h} ceil(k / 2^i) <= proofSize S h <= 2 - k + sum_{1 <= i < h} min(k, 2^(h-i)); (3) the lower bound is attained iff |anc S i| = ceil(k / 2^i) at every level 1 <= i < h, and the upper bound iff |anc S i| = min(k, 2^(h-i)) at every such level; (4) both bounds are attained for every 1 <= k <= 2^h: the interval {0, ..., k-1} attains the minimum, and a recursively split leaf set (balanced halves) attains the maximum. In particular k = 2^h gives proofSize 0 and k = 1 gives proofSize h. Python-verified: all subsets for h <= 4, sampled subsets plus both constructions for h <= 6, 624,100 checks, TOTAL FAILS: 0.",
+  "novelty": "No multiproof result exists on the track: collision searches 2026-12-13 over open+merged pq-theory PRs ('multiproof', 'multi-proof') returned zero hits; existing Merkle work is single-path binding / QROM (e.g. #529 domain-separation binding), which says nothing about how many sibling nodes a batch opening of k leaves needs. Differentiator in one sentence: this is the exact batch-opening size law -- ancestor-count formula, both sharp extremes with attaining constructions, and levelwise extremal iff characterizations for every h and k at once -- a different object from single-path binding, not a new parameter value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/529",
+      "relationship": "Merkle binding with domain separation for a single authentication path. Binding soundness of one path does not count sibling nodes for opening k leaves at once, nor give min/max batch sizes or extremal leaf sets. No code or dependency is taken from it; the proof here is independent ancestor counting (fiber bound, telescoping sum, interval and balanced-split constructions)."
+    }
+  ],
+  "research_direction": "Exact Merkle multiproof (batch opening) size: ancestor-count formula with sharp extremes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "HUNT71 gap mining across pq-theory found multiproof entirely absent (searches 'multiproof', 'multi-proof' zero hits; Merkle hits only single-path binding/QROM). The ancestor-count formula and both extremes were derived from per-level ancestor bounds ceil(k/2^i) <= |anc S i| <= min(k, 2^(h-i)) and verified in Python over all subsets h <= 4 plus sampled subsets and both constructions h <= 6, 624,100 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-multiproof-size-exact.json",
+    "reproduce": "Run pnp check research/submissions/merkle-multiproof-size-exact.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact Merkle multiproof size formula with sharp min/max bounds, attaining constructions and levelwise extremal characterizations."
+  },
+  "limitations": "Complete binary tree with exactly 2^h leaves and the standard sibling-node multiproof count; leaf values and hash collisions are not modelled, so this is the exact combinatorial proof size, not a binding or soundness claim. Extremal characterizations are levelwise ancestor counts; the attaining leaf sets are exhibited (interval for the minimum, balanced recursive split for the maximum) but not classified up to symmetry."
+}
