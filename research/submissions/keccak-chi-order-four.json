@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak chi-layer order four, fixed rows are exactly the two constant rows, 2^320 fixed states",
+  "claim": "KeccakChiOrder.chi_order_four_classification. Model one Keccak-f[1600] chi row as five bits with chi(x)[i] = x[i] xor ((not x[i+1]) and x[i+2]), indices mod 5; the full chi layer is 320 independent rows. The theorem proves, in one conjunction: chi^4 is the identity on every row while chi^2 is not, so chi has order exactly 4; a row is fixed by chi iff it is constant, i.e. exactly the all-zero and all-one rows (the fixed condition forbids a cyclic 01 adjacency, forcing constancy); exactly 2 of the 32 rows are fixed, exactly 12 have period dividing 2 (so 10 rows form 5 two-cycles), and the remaining 20 rows form 5 four-cycles; consequently the full 1600-bit chi layer has exactly 2^320 fixed states and exactly 12^320 states of period dividing 2. This pins down the exact cycle structure of the only nonlinear Keccak step, the layer whose differential behaviour the T2 trail-weight ladder bounds.",
+  "novelty": "Credited T2 work bounds differential trail weights and classifies the theta kernel and theta-inverse weights; the chi layer's own dynamics (order, fixed points, cycle census) do not appear in credited artifacts or open PR titles. The fixed-point dichotomy is sharp and complete: no nonconstant row is fixed, with the exact full-layer counts 2^320 and 12^320 as corollaries of row independence. The formalization is self-contained over Fin 5 -> Bool with exact cardinalities, not a sampled or parameter-restricted check.",
+  "prior_art": [
+    {
+      "reference": "Keccak team, The Keccak reference, https://keccak.team/keccak_specs_summary.html",
+      "relationship": "Defines the chi step chi(x)[i] = x[i] xor ((not x[i+1]) and x[i+2]) on five-bit rows. The order-four and fixed-point classification proved here is not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381 (keccak-theta-kernel-exact-classification)",
+      "relationship": "Credited exact classification of the linear theta step kernel. This submission classifies the nonlinear chi step instead; no result or source is reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/418 (keccak-chi-joint-differential-spectrum)",
+      "relationship": "Credited chi differential spectrum. Differential behaviour and iteration dynamics are different questions; the cycle structure here is independent."
+    }
+  ],
+  "research_direction": "T2: exact dynamics of the Keccak chi layer (order, fixed points, cycle census) supporting trail-weight analysis",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited artifact list on the research branch, merged and open PR titles for chi/theta/iota/fixed-point/order topics, and the track README ladder description. No chi order or fixed-point classification found. Search is not exhaustive and no worldwide priority is claimed; the row dynamics are elementary once stated, the contribution is the exact machine-checked classification with full-layer counts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-order-four.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi-order-four.json --lean under Policy v7. Select KeccakChiOrder.chi_order_four_classification; order, fixed-point iff, row census and full-layer counts are conjuncts of that theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the fixed-point dichotomy and cycle census, wrote the self-contained Lean formalization over Fin 5 -> Bool rows and the 320-row layer counting, and checked it locally with AI assistance."
+  },
+  "limitations": "This classifies chi in isolation; it does not bound differential trail weights, does not compose chi with theta/rho/pi/iota, and says nothing about the full Keccak permutation's cycle structure or security. Row counts are exact for the five-bit Keccak row; other row lengths are not treated."
+}
