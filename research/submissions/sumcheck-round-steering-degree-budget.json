@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 sumcheck round steering budget: degree at most 1 forces the next claim, degree at least 2 steers it arbitrarily, sharp",
+  "claim": "Summit T5 exact steering budget for one sumcheck round, with the polynomial structure inside the theorem. Core-only Lean 4.36 (imports []): the round polynomial g is a coefficient list over Rat, SM.e is evaluation, g has length at most d+1 (degree at most d), C is the current claim, the verifier consistency check is e g 0 + e g 1 = C, and e g r is the next claim at challenge r. SM.main proves jointly for every d: (1) if d <= 1 and the endpoint e g 0 = a is fixed, the next claim is forced: e g r = a + r*(C - 2a) for every r; (2) if d >= 2, then for every endpoint a, claim C, target t and challenge r outside {0,1} there is a round polynomial of length at most d+1 with e g 0 = a, passing the consistency check, and next claim exactly t, so the check plus a fixed endpoint impose no constraint at all on the next claim; (3) with no endpoint fixed, a degree-at-most-1 round polynomial has e g (1/2) = C/2 forced, while for every r != 1/2, claim C and target t some length-at-most-2 round polynomial passes the check with next claim t. Hence degree 2 is the exact threshold where one sumcheck round check stops constraining the next claim, and r = 1/2 is the exact degenerate challenge at degree 1; soundness at degree at least 2 must come from later rounds, not from the round check itself.",
+  "novelty": "Checked the credited pq-theory submissions on the research branch (279 entries), the evidence ledger (420 entries) and open PR titles (219 open, base research) on 2026-12-14: sumcheck items are the credited BaseFold folding and coupled sumcheck soundness result and an open two-round finite-challenge pair budget; no credited or open item gives the steering dichotomy for one round check. That a quadratic can interpolate three prescribed values is standard interpolation intuition and is disclosed as such. The new content claimed here is the exact threshold statement formalized core-only: degree at most 1 with a fixed endpoint forces the next claim by an explicit formula, degree at least 2 allows arbitrary steering of the next claim for every endpoint, claim, target and non-endpoint challenge, and at degree 1 without a fixed endpoint the half challenge is forced while every other challenge is steerable. This is a constraint budget for the round check itself, distinct from counting challenge pairs on which a cheating prover passes consistency checks.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-basefold-folding-sumcheck-soundness.json",
+      "relationship": "Credited: BaseFold 2-to-1 RS folding correlated agreement, multilinear encoding equivalence and coupled sumcheck soundness. Protocol soundness for the coupled system; no one-round steering dichotomy or degree-2 threshold for the consistency check."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/485",
+      "relationship": "Open: sumcheck two-round finite-challenge pair budget, at most d*|S| passing challenge pairs for a prover failing the first sum check, sharp. Counts passing challenge pairs across two rounds; no exact steering budget for the next claim in one round."
+    }
+  ],
+  "research_direction": "Summit T5: exact sumcheck round steering budget, degree-2 threshold and half-challenge degeneracy.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (279 on the research branch), the evidence ledger (420 entries) and open PR titles (219, base research) on 2026-12-14: keyword checks for sumcheck/steering/round polynomial give the credited BaseFold coupled sumcheck soundness result and an open two-round challenge pair budget; no one-round steering budget. Quadratic interpolation is standard and disclosed in the novelty field; the exact degree threshold, half-challenge degeneracy and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sumcheck-round-steering-degree-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SM.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: coefficient lists over Rat, not a finite field; degree is length-1 of the coefficient list, so leading zero coefficients are allowed and d is an upper degree bound. One round only: the statement prices exactly what the consistency check e g 0 + e g 1 = C and a fixed endpoint constrain, and makes no claim about later rounds, the final evaluation check, probability over a finite challenge set, or Fiat-Shamir grinding. The steering witnesses at degree at least 2 are already quadratic, independent of d. No proximity, correlated-agreement, or list-decoding claim is made; the result is the exact constraint budget of a single sumcheck round check."
+}
