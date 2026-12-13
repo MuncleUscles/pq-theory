@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5 exact sponge capacity fiber budget: squeeze fibers are capacity-sized, absorb fibers r^k full-state vs c*r^k rate-only",
+  "claim": "Summit T2.5 sponge capacity tightness, with the sponge structure inside the theorem. Core-only Lean 4.36 (imports []): the state is Fin r x Fin c (rate alphabet size r, capacity alphabet size c), pi is an injective round permutation on states, ab absorbs a list of rate blocks (add the block into the rate part, apply pi), and sq squeezes rate blocks (output the rate part, apply pi between blocks). S.main proves jointly for all r, c: (1) state squeeze fibers: any nodup list of states with pairwise equal squeeze output of any positive length t+1 has length at most c, for every round function pi -- squeezing more blocks never shrinks the fiber below the capacity budget; (2) message absorb fibers, rate-only observation: for injective pi, any nodup list of (k+1)-block messages whose squeezed outputs (any positive length) pairwise agree has length at most c * r^k; (3) message absorb fibers, full-state observation: for injective pi, any nodup list of (k+1)-block messages reaching pairwise equal final states has length at most r^k; (4) attainment of (1): for r >= 2 there is an injective permutation (swap rate values 0 and 1, capacity untouched) and a nodup list of c states whose squeeze outputs agree at every length; (5) attainment of (3): for the identity permutation and every prescribed final rate value, there is a nodup list of r^k messages of length k+1 reaching exactly that final state. So the capacity factor c is exactly the information hidden by rate-only observation: it is present in (2), absent in (3), and sharp in (1) and (3). Only injectivity of pi and cancellation in the rate group are used.",
+  "novelty": "Credited T2.5 sponge work is probabilistic or recorded: the capacity distinguisher advantage (#11), the exact all-pairs birthday advantage (#127), joint rate/capacity recording (#208), and the first capacity repeat (#439). None gives the deterministic fiber budget. The new content claimed here is the exact fiber package for the formalized absorb/squeeze construction: squeeze fibers are exactly capacity-sized at every output length (upper bound for every round function, attainment by an injective permutation), and absorb message fibers split as r^k under full-state observation (attained) versus c * r^k under rate-only observation, isolating the capacity factor as precisely the hidden information. That capacity limits sponge security is classical sponge theory and is disclosed as such; the exact fiber formulation, the full-state/rate-only dichotomy, the attainment constructions, and the core-only formalization (own absorb/squeeze recursion, prefix enumeration, last-block recovery by injectivity and rate cancellation) are the contribution.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Credited T2.5: tightness of the sponge capacity bound via an explicit 2q-query distinguisher with a probabilistic advantage bound. No deterministic fiber count for absorb/squeeze, and no full-state versus rate-only dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Credited T2.5: exact advantage of the all-pairs sponge birthday distinguisher. A collision-probability computation over random permutations; this submission counts fibers for a fixed injective permutation, with attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/208",
+      "relationship": "Credited: joint rate and capacity collision bound for recorded quantum sponge paths. Quantum recording model; the present budget is classical, deterministic, and about observation fibers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/439",
+      "relationship": "Credited: sharp first capacity repeat for adaptive sponge absorption with compressed records. Adaptive recorded setting; no squeeze-fiber exactness or absorb-fiber dichotomy."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge capacity tightness, exact deterministic fiber budget for absorb/squeeze observation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory index (199 credited entries) and open PR titles (246 open) on 2026-12-13: credited sponge items are the capacity distinguisher, all-pairs birthday advantage, joint recording, and first capacity repeat; open sponge items are pad10*1 domain separation, collision-count moments, inner-state recording, quantum sponge simulation/preimage, and the optimal first-block distinguisher. No credited or open item counts absorb/squeeze fibers or states the full-state versus rate-only dichotomy. The qualitative fact that capacity bounds sponge security is classical and is disclosed in the novelty field; the exact fiber statements, attainment constructions, and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-capacity-fiber-exact-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on S.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: a generic sponge over rate alphabet Fin r with addition as the rate group operation and capacity alphabet Fin c; the proof uses only injectivity of the round permutation and cancellation/solvability in the rate group, so it applies to any group rate operation (for Keccak the rate operation is xor on rate-bit strings), but the formalized statement is the additive Fin r model, not EthLib Keccak-f[1600] itself, and no differential trail or concrete Keccak parameter claim is made. The rate-only message bound c * r^k is not claimed sharp for k >= 1 (attainment is proved for the state squeeze fiber c and the full-state message fiber r^k); no probabilistic distinguisher advantage, quantum recording, padding, or multi-block output-length security claim is made. Fibers are stated as nodup lists with pairwise equal observation, which is the fiber size without fixing an enumeration of all states or messages."
+}
