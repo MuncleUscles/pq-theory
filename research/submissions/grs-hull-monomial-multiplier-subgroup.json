@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: GRS hull on mu_n with monomial multiplier x^s: exact hull size, LCD and self-orthogonal criteria",
+  "claim": "Summit T5 hulls of generalized Reed-Solomon codes on a roots-of-unity subgroup with a monomial multiplier. Selected theorem GRSHull.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F a finite field, zeta of multiplicative order n >= 1 with (n : F) != 0 (automatic when n divides |F|-1, as it does for a primitive n-th root), 1 <= k <= n, multiplier exponent s, codewords code(a)_m = zeta^(m*s) * sum_{i<k} a_i zeta^(m*i) for m < n, i.e. x^s f(x) evaluated on mu_n for deg f < k, partner(i) = (-2s-i) mod n, hull = coefficient vectors orthogonal to every codeword. Theorem, jointly: (1) the evaluation map a |-> code(a) is injective; (2) the Gram pairing is exactly pair(a,b) = n * sum_{i<k} [partner(i)<k] a_i b_{partner(i)}; (3) a is in the hull iff a_i = 0 for every i<k with partner(i)<k; (4) the hull has exactly |F|^(#{i<k : partner(i)>=k}) words, so hull dimension is the number of unpaired indices; (5) LCD (hull = {0}) iff every i<k is paired inside [0,k); (6) self-orthogonal iff no i<k is paired inside [0,k); (7) at s = 0 the hull has exactly |F|^min(k-1,n-k) words, LCD iff k = 1 or k = n, and the code is never self-orthogonal. Proof: power sums over mu_n (geometric sum, zeta^t != 1 unless n | t), the Gram matrix is a scaled partial permutation matrix indexed by partner, and injectivity is the polynomial root bound at the n distinct points zeta^m. Python-verified by brute Gram rank over F_7/F_11/F_13/F_17/F_31, every n | q-1, every s <= 2n, every 1 <= k <= n: hull dimension, LCD and self-orthogonal criteria and the s = 0 formula; 13,152 checks, TOTAL FAILS: 0.",
+  "novelty": "Open #502 (PowerVANO) computes RS hulls only for the two extreme domains: cyclic F* (n = q-1) and full F (n = q), with multiplier 1, and states it 'does not use the general GRS dual result'. This submission covers every roots-of-unity subgroup mu_n (every n | q-1) and every monomial multiplier x^s at once: exact hull size |F|^(#unpaired partner indices), LCD iff all indices pair inside [0,k), self-orthogonal iff none do, recovering #502's cyclic formula min(k-1,n-k) at s = 0, n = q-1 as a special case. Differentiator in one sentence: #502 is two extreme domains with trivial multiplier; here all subgroups and all monomial multipliers with the pairing classification, a different class of result, not a new parameter value. Collision searches 2026-12-13 over open+merged pq-theory PRs ('hull', 'self-orthogonal Reed-Solomon', 'GRS hull multiplier') returned only #502 itself; the gap was still unclaimed at build time.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/502",
+      "relationship": "Open: exact hulls of cyclic RS on F* (hull dim min(k,q-k)-1, LCD iff k in {1,q-1}, never self-orthogonal) and full-length RS on F, multiplier 1, via power sums, explicitly not using the general GRS dual. This submission generalises to every subgroup mu_n and every monomial multiplier x^s with the partner-pairing classification of hull size, LCD and self-orthogonality. No code or dependency is taken from it; the proof is independent (geometric power sums over mu_n, Gram partial permutation, polynomial root bound)."
+    }
+  ],
+  "research_direction": "Summit T5: hulls of generalized Reed-Solomon codes on roots-of-unity subgroups with monomial multipliers.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/502",
+        "title": "Summit T5: exact hulls of Reed-Solomon codes: cyclic RS on F* has hull dim min(k,q-k)-1, LCD iff k in {1,q-1}, never self-orthogonal",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Stated-gap source: #502 proves hulls only for the extreme domains F* and F with trivial multiplier and does not use the general GRS dual result, leaving intermediate subgroups mu_n and nontrivial multipliers uncovered. This submission extends to every mu_n and every monomial multiplier x^s, adding the partner-pairing hull-size formula and LCD/self-orthogonal criteria; the proof (geometric power sums, Gram partial permutation, root bound) is new and dependency-free.",
+        "priority_evidence": "Open pq-theory PR #502 on research, read 2026-12-13; scope limitation quoted verbatim in novelty."
+      }
+    ],
+    "discovery_basis": "HUNT69 stated-gap mining of pq-theory PRs found #502's restriction to the extreme domains F* and F with trivial multiplier unclaimed for intermediate subgroups and monomial multipliers, collision searches returning only #502. Verified in Python first: brute Gram rank over F_7/F_11/F_13/F_17/F_31, every n | q-1, every s <= 2n, every 1 <= k <= n confirms hull dimension = #unpaired partner indices, LCD/self-orthogonal criteria and the s = 0 min(k-1,n-k) formula, 13,152 checks FAILS 0. Then proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grs-hull-monomial-multiplier-subgroup.json",
+    "reproduce": "Run pnp check research/submissions/grs-hull-monomial-multiplier-subgroup.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): GRS hull on mu_n with monomial multiplier, exact hull size and LCD/self-orthogonal criteria extending #502."
+  },
+  "limitations": "Multiplier is monomial x^s and evaluation points are the roots-of-unity subgroup mu_n (zeta of order n); arbitrary GRS multipliers and arbitrary point sets are not claimed, and the general GRS dual is not formalised. Hypothesis (n : F) != 0 is automatic for n | |F|-1. Hull is stated as a word count |F|^(#unpaired), equivalently hull dimension #unpaired since evaluation is injective; no hull minimum-distance claim is made."
+}
