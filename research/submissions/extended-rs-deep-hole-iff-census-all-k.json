@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: extended RS(n+1,k) deep holes iff divided differences, census C(n+1,k), all k",
+  "claim": "Summit T5 exact deep-hole theory of the extended Reed-Solomon code RS(n+1,k) for every dimension k at once. Selected theorem ExtRS.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F any field, D a finset of n evaluation points, 1 <= k <= n+1, codewords are polynomials p of natDegree < k, the finite coordinates are p(x) for x in D and the infinity coordinate is the coefficient of X^(k-1); a received word is w on D plus w_inf, and deep means some codeword agrees on exactly k coordinates and none agrees on more (covering radius attained). Theorem, jointly: (1) deep iff both divided-difference conditions hold: for every (k+1)-subset S of D the degree-k coefficient of the Lagrange interpolant of w on S is nonzero, and for every k-subset S of D the coefficient of X^(k-1) in the interpolant of w on S (the divided difference w[S]) differs from w_inf; (2) when deep, the nearest codewords are exactly C(n+1,k) in number, one for each k-subset of the n+1 coordinates, finite or including infinity; (3) the monomial word w(x)=x^k is deep iff w_inf is not a sum of k distinct points of D, since its divided difference on S is exactly the sum of S. Proof: interpolation on any k coordinates (subtracting w_inf X^(k-1) when infinity is used), uniqueness from roots of the difference, and a bijection between nearest codewords and k-subsets of coordinates. Python-verified by brute force over F_2/F_3/F_4/F_5/F_7, all received words, k=1,2,3: 317,678 checks, TOTAL FAILS: 0.",
+  "novelty": "Collision searches 2026-12-13 over open+merged pq-theory PRs: 'extended deep hole' and 'divided difference deep' return zero hits; 'deep hole census' returns only open #520, the non-extended RS(n,k) covering radius. Merged #549 (+1,200) is the extended code only in dimension 2 over Rat, with slope/collinearity criteria, and states that scope explicitly. Differentiator in one sentence: this is the extended code for all k over any field, with the deep-hole iff stated through divided differences at both orders k and k+1, the exact nearest-codeword census C(n+1,k), and the monomial deep-hole criterion w_inf not a k-subset-sum -- not the k=2 line geometry of #549, not the non-extended code of #520, and not a new parameter value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/549",
+      "relationship": "Merged extended RS(n,2) deep holes over Rat: distinct shifted values, no collinear triple, census n(n+1)/2, with stated scope dimension 2, characteristic 0, no finite-field claim. This record is the general-k, any-field theory: divided-difference iff at orders k and k+1, census C(n+1,k), monomial subset-sum criterion. No code or dependency is taken from it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/520",
+      "relationship": "Open non-extended RS(n,k) covering radius, deep-hole census C(n,k) and sharp list maximum, without the infinity coordinate. The extended code changes both the iff (an extra divided-difference condition at infinity) and the census (C(n+1,k)); neither is stated there. No result, code or dependency is taken from it."
+    }
+  ],
+  "research_direction": "Summit T5: extended RS(n+1,k) deep-hole iff, nearest census and monomial criterion for all k.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "HUNT73 gap mining across pq-theory (2026-12-13) found merged #549 stating extended RS deep holes only for dimension 2 over Rat and open #520 covering only the non-extended code; searches 'extended deep hole' and 'divided difference deep' returned zero hits, so the general-k extended theory was open. The statement was derived from interpolation: a codeword agreeing on k+1 coordinates is exactly a vanishing divided difference (order k on k+1 finite points, or w[S]=w_inf on k finite points plus infinity), every k-subset of coordinates determines a unique nearest codeword when deep, and for w=x^k the interpolant X^k - prod_{a in S}(X-a) has X^(k-1) coefficient the subset sum. Verified in Python by brute force over F_2/F_3/F_4/F_5/F_7, all received words, 317,678 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/extended-rs-deep-hole-iff-census-all-k.json",
+    "reproduce": "Run pnp check research/submissions/extended-rs-deep-hole-iff-census-all-k.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): extended RS(n+1,k) deep-hole divided-difference iff, census C(n+1,k) and monomial subset-sum criterion for all k."
+  },
+  "limitations": "Any field F, 1 <= k <= n+1, codewords of natDegree < k with infinity coordinate the X^(k-1) coefficient; deep is stated as maximum agreement exactly k. Existence of deep holes in small fields is not claimed universally: the monomial criterion shows it depends on whether w_inf avoids all k-subset-sums of D. List-decoding beyond the nearest census, proximity gaps and FRI soundness corollaries are not claimed."
+}
