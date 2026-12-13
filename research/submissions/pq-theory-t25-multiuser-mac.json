@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Multi-user keyed sponge MAC: copy-most-frequent tag always optimal for fresh-user forgery, fresh guesses strictly worse",
+  "claim": "Summit T2.5 companion game, multi-user keyed sponge MAC forgery against a fresh user. U users hold independent uniform capacity keys K u : C, all absorb the same public rate block m0 : R into a uniform permutation pi of R x C, and the tags (pi (m0, K u)).1 are observed as a transcript t. The adversary must forge the tag of a fresh user with independent uniform key kappa, target (pi (m0, kappa)).1. With r=|R|, c=|C|, counts are uniform over the sample space (Fin U -> C) x Perm (R x C) x C of size c^(U+1)*(r*c)!; scount t g is the number of sample points with transcript t where guessing g succeeds. Theorem MultiUserMac.result proves for all U, r, c at once: (1) pointwise optimality -- if tag b occurs no more often in t than tag a then scount t b <= scount t a, so copy-most-frequent is an optimal guessing strategy and the exact optimal success count is sum_t scount t (G t) for any copy-most-frequent G; (2) a fresh unseen guess is strictly worse than copying any observed tag on every realizable transcript; (3) the exact law scount t g = sum_pi prod_a (thits pi a)^(tmult t a + delta_{a,g}) as exponent-weighted permutation mass, posterior normalization sum_g scount t g = c * tcount t, and the key-collision lower bound tcount t <= scount t a for observed a (posterior at least 1/c: the fresh key collides with an observed user's key). Key step: a Schur-convexity shift lemma pairing each permutation with its rate-label swap, giving 2*(F(m+delta_a)-F(m+delta_b)) as a sum of nonnegative terms R_pi (h_a h_b)^(m b) (h_a-h_b)(h_a^k-h_b^k), plus an explicit permutation with positive term for strictness. Self-contained, dependencies [].",
+  "novelty": "Credited and open sponge steps on this track split into distinguishing games and single-user forgery. PR #658 (open, ours) is the multi-user distinguishing game: transcript-versus-ideal advantage and a collision-test iff threshold; the observable there is a test on the whole transcript. Here the observable is posterior prediction of a fresh user's tag -- a forgery game, not distinguishing -- and the optimal strategy is copy-most-frequent with no threshold regime. PR #644 (open) is single-user, new-message forgery with exact success c/(r*c-d), of order 1/r, where no key-collision term exists. Here the message is fixed and the key is fresh: copying succeeds with posterior at least 1/c on every realizable transcript because the fresh key can collide with an observed key, an attack surface the single-user game does not have, and fresh unseen guesses are always strictly worse. The Bayes-optimal posterior-maximization form is classical and disclosed as such; the new content is the exact success law for this game, the shift-pairing optimality proof for all parameters at once, and the strict separation of copy versus fresh guesses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/658",
+      "relationship": "Open PR (ours): multi-user keyed sponge distinguishing -- exact optimal advantage and collision-test iff threshold. Different game and observable: transcript-versus-ideal test advantage, not posterior prediction of a fresh user's tag; no guessing strategy, no key-collision term, and its threshold regime does not appear here (copy-most-frequent is optimal unconditionally)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "Open PR: single-user keyed one-call sponge MAC forgery, exact optimal success c/(r*c-d) after q tags of distinct messages under one key. Orthogonal game: one key, new message, success of order 1/r and no key-collision attack. Here the message is common and fixed, keys are per-user, and the forged tag is for a fresh key, giving a 1/c key-collision floor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited (475 pts): single-user aligned random-function sponge distinguishing, collision test optimal iff c^q<=(c)_q+r*(c)_(q-1). Random function, one user, distinguishing; no keys, no forgery, no fresh-user prediction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/598",
+      "relationship": "Credited (225 pts): two users sharing one capacity under a random function, exact optimal distinguishing advantage. Shared capacity and distinguishing observable; not independent keys, not forgery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/647",
+      "relationship": "Open PR: two-user permutation capacity reuse with full-state transcripts, distinguishing advantage 1-(N)_(2q-s)/(N)_q^2. Full-state leakage and distinguishing; here only squeezed tags leak and the goal is forging a fresh tag."
+    },
+    {
+      "reference": "Bayes-optimal posterior maximization (classical decision theory)",
+      "relationship": "That an optimal guess maximizes posterior success count per transcript is classical; novelty is claimed only for the exact success law of this game, the unconditional copy-most-frequent optimality via the shift-pairing argument, and the strict copy-versus-fresh separation with the key-collision floor."
+    }
+  ],
+  "research_direction": "T2.5 companion sponge games: tightness of the sponge bound in the multi-user keyed setting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "pq-theory research brief (Summit Roadmap T2.5)",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "T2.5 plans tightness of the sponge bound via an explicit distinguisher (B3, 1000 pts planned); T2 territory owns companion sponge distinguishers. This submission is a companion-game step on that ladder: the forgery counterpart of the multi-user distinguishing step.",
+        "priority_evidence": "Track README as cloned 2026-12-14; T2.5 listed as planned, not yet enrolled, so no enrolled statement_hash is claimed."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14 via GitHub API on MuncleUscles/pq-theory: open PR search 'multi-user forgery', 'multiuser MAC', 'copy tag sponge', 'fresh user forgery', 'multi-user MAC' returns only our distinguishing PR #658; closest neighbors #658 (distinguishing) and #644 (single-user new-message forgery, open, unmerged) read and differentiated in prior_art. Exact-enumeration probe over small (U,r,c) confirmed copy-most-frequent always optimal with no threshold regime before formalization. Search limits: titles/full text only; unmerged branches outside PRs not visible."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-t25-multiuser-mac.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: prepend the three imports to the artifact source and compile; kernel check passes and #print axioms MultiUserMac.result gives [propext, Classical.choice, Quot.sound]. Locally: pnp format both JSON files, then pnp check research/submissions/pq-theory-t25-multiuser-mac.json (static)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Game design (independent capacity keys, common absorbed block, fresh-key forgery observable), exact success law, shift-pairing optimality lemma, strictness construction, key-collision lower bound, and the full Lean formalization were produced for this submission. Transcript-law counting infrastructure is adapted from our open companion submission #658 (not credited, hence dependencies [] and no bundle import). The Bayes-optimal form is classical prior art and is disclosed as such."
+  },
+  "limitations": "Ideal-permutation model with a single absorbed block and rate-only tag leakage: no multi-block absorb, no capacity leakage, no duplexing, and no claim about concrete Keccak-f[1600] rounds. Keys are independent and uniform, the absorbed block is common to all users, and the fresh key is independent of the observed keys; adversarially chosen distinct blocks, related keys, adaptive tag queries, and quantum adversaries are outside scope. Success is stated as exact counts over the finite sample space, not real-valued probabilities; no closed-form pattern sum over multiplicity partitions is claimed. This is a companion-game step toward T2.5 tightness, not the enrolled T1.1 milestone."
+}
