@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact differential right-pair budget, cap 2^-71 forces over 2^69 pairs for success above 1/4",
+  "claim": "Exact query budget for a differential right-pair distinguisher, converting a differential cap into an explicit pair threshold at the credited Keccak trail-frontier scales. For any function F on N states, input difference Δ and output difference Γ, let H count the right pairs x < N with F(x xor Δ) xor F(x) = Γ. A distinguisher testing q independent uniform pairs (x, x xor Δ) succeeds iff at least one pair is right; the selected theorem RightPair.result (core Lean 4.36, imports []) proves the succeeding q-tuples are counted exactly: good tuples = (N-H)^q and bad tuples = N^q - (N-H)^q. Two-sided budget: (q+1)*H*(N-H)^q <= badCount(q+1) and, under any differential cap H*2^w <= N, badCount(q)*2^w <= q*N^q, so the success probability is at most q/2^w and the bound is tight up to the (1-H/N)^(q-1) factor. Numeric thresholds: a cap at the seven-round frontier scale 2^-71 (credited product-form trail bound, PR #426) forces q > 2^69 independent pairs for success probability above 1/4; a cap at the six-round scale 2^-64 (PR #110) forces q > 2^62 pairs. This is the missing conversion from T2 trail-weight numbers to a B3-style distinguisher query budget: weight 71 becomes an explicit 2^69-pair threshold, weight 64 becomes 2^62 pairs.",
+  "novelty": "No credited or open pq-theory result states a right-pair query budget: searches over all PRs for right pair, pair budget and differential distinguisher return no such theorem, and the credited ledger (300 records, pnp list 2026-12-13) contains trail caps (#426 seven-round product 2^-71, #110 six-round 2^-64, #493 six-state weight 74) and sponge capacity distinguishers (#11 birthday advantage, #127 exact reset advantage) but no conversion of a differential cap into an exact success count or pair threshold. The count is exact, not an asymptotic union bound: bad = N^q - (N-H)^q with matching lower bound q*H*(N-H)^(q-1), so the threshold q = 2^(w-2) for success 1/4 is pinned from both sides up to the explicit (1-H/N)^(q-1) factor. It directly answers the jury objection on PR #522 (no connection to a distinguisher experiment) by turning T2 weight numbers into distinguisher query numbers.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #426 (credited): seven-round Keccak differential trail product bound, trail probability at most 2^-71",
+      "relationship": "Supplies the 2^-71 frontier scale used in the numeric threshold. It bounds individual trail products; it does not state any distinguisher success count or pair budget, which is what this theorem adds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #110 (credited): six-round Keccak differential trail product bound 2^-64",
+      "relationship": "Supplies the 2^-64 scale for the second threshold (2^62 pairs). Same gap: no query-budget conversion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #493 (credited): six Keccak differential trail states weigh at least 74",
+      "relationship": "Weight-form frontier on the same ladder; explicitly does not bound a differential summed over trails (hull) or any distinguisher experiment."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #11 (credited): sponge capacity birthday distinguisher, advantage at least 1/3 at q^2 ~ 2|C|",
+      "relationship": "Capacity-collision sponge distinguisher in a rate/capacity model; different experiment from full-state differential right pairs and no exact success count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #127 (credited): exact signed advantage of the sponge rate-reset distinguisher",
+      "relationship": "Exact advantage for a specific sponge reset test; does not convert a differential cap into a pair threshold."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #397 (open): multi-block sponge distinguisher query-pair budget, capacity threshold Q = L + 2c",
+      "relationship": "Open sponge pair-budget in the capacity model; disjoint from the differential right-pair budget proved here."
+    }
+  ],
+  "research_direction": "Summit T2.5 companion sponge distinguishers: convert T2 differential trail caps into exact distinguisher query budgets with explicit thresholds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared credited T2 caps in the pq-theory ledger (pnp list, 300 records, 2026-12-13: #426 2^-71, #110 2^-64, #493 weight 74) with the jury rejection of PR #522 for lacking a distinguisher connection; gh searches for right pair / pair budget / differential distinguisher over all pq-theory PRs returned no query-budget conversion. Exact tuple counting designed and proved core-only in Lean 4.36."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-differential-right-pair-budget.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-differential-right-pair-budget.json --lean; source also compiles standalone with core Lean 4.36.0 (imports [], lean -DwarningAsError=true)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing cap-to-query-budget conversion on the T2 ladder after the PR #522 jury feedback, designed the exact independent-pair counting model, proved the exact good/bad tuple counts with two-sided bounds and the 2^69 / 2^62 numeric thresholds in core Lean, and checked novelty against the credited ledger and open PRs."
+  },
+  "limitations": "The cap H*2^w <= N is a hypothesis on the differential count H (the hull quantity for the chosen Δ, Γ); credited trail-product bounds (#426, #110) bound individual trails and do not by themselves imply the hull cap, so the Keccak numeric thresholds are conditional on a differential cap at those scales, not a derived Keccak security claim. Pairs are independent and non-adaptive with full-state chosen input difference Δ; sponge capacity parts that an attacker cannot control, adaptive pair choice, and without-replacement sampling are not modeled. No security claim for Keccak-f[1600] or any sponge construction is made."
+}
