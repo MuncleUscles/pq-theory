@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: exact Winternitz checksum incomparability frontier, antichain iff L(w-1) < w^ell",
+  "claim": "Summit T1.5 Winternitz one-time signature encoding frontier, Lean 4.36 with Mathlib imports. A digit vector a : Fin L -> Nat with digits a i < w reveals chain position a i on each of L hash chains of length w; a second digit vector b is reachable by walking chains forward exactly when a i <= b i for all i, so one-time unforgeability needs the encoding to be an antichain, the incomparability hypothesis consumed by the credited T1.5 WOTS+C QROM bound. The checksum is C(a) = L*(w-1) - sum a i, proved equal to sum i, (w-1-a i), and digit w c j is the j-th base-w digit of c. Main theorem WotsChecksum.winternitz_checksum_frontier proves jointly for w >= 2 and every L and ell: (1) appending ell base-w checksum chains makes the encoding an antichain -- a <= b coordinatewise together with digitwise comparison of the low ell checksum digits forces a = b -- if and only if L*(w-1) < w^ell, so the minimal number of checksum chains is determined exactly; (2) the checksum is at most L*(w-1); (3) every value in [0, L*(w-1)] is attained as a checksum, so the bound is tight and ell = 0 (no checksum) fails whenever L*(w-1) >= 1. Sufficiency resolves the digit-carry obstacle by value reconstruction: below w^ell a number is the weighted sum of its low ell digits, so digitwise comparison forces C(a) <= C(b), while a <= b forces C(b) <= C(a), and equality propagates to every coordinate. Necessity is an explicit truncated-checksum forgery: if w^ell <= L*(w-1), the all-zero digit vector and a digit vector of total weight exactly w^ell have identical low ell checksum digits, because subtracting w^ell does not touch them, yet the second is reachable from the first.",
+  "novelty": "The checksum incomparability frontier is the exact combinatorial core that the credited T1.5 WOTS+C work assumes but does not determine: the credited bound takes an incomparable (antichain) message encoding as a hypothesis and the target-sum grinding work assumes a constant-sum codebook, but no record on this track states how many checksum chains are necessary and sufficient for the classical Winternitz checksum encoding to be an antichain, nor the explicit truncated-checksum forgery when one chain too few is used. Collision searches on 2026-12-13 by operation name and title concept (checksum, Winternitz, incomparable, antichain, digit sum, chain forgery, constant-sum, codebook) over open/closed/merged pq-theory PRs returned only the credited WOTS+C QROM bound, the grinding-signer and target-sum variants, and tagged chain-inversion bounds, read at statement level; none states a checksum-digit frontier. This is not a parameter variant of a credited bound and not a quantum query bound: it is the exact iff for the encoding property those bounds consume, with both directions sharp -- value reconstruction against the carry obstacle in one direction, an explicit reachable forgery with identical truncated checksum digits in the other.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/8",
+      "relationship": "Credited T1.5 WOTS+C QROM one-time unforgeability bound, stated for an incomparable message encoding taken as a hypothesis. This submission determines exactly when the Winternitz checksum encoding satisfies that incomparability, with minimal checksum length; it proves no quantum query bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "Credited T1.5 grinding-signer WOTS+C bound with constant digit-sum codewords. That is the target-sum alternative to checksum chains; it states no checksum-digit frontier and no truncated-checksum forgery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/456",
+      "relationship": "Credited tagged Winternitz chain inversion bound in the bidirectional QRPM: a query budget for inverting one chain step. This submission is about the encoding antichain property across all chains, not chain inversion."
+    }
+  ],
+  "research_direction": "Summit T1.5: exact encoding frontier underneath leanXMSS/WOTS+C one-time unforgeability -- minimal checksum length for incomparability.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions on research and all open/closed/merged PR titles on 2026-12-13; collision double search by operation name and title concept (checksum, Winternitz, incomparable, antichain, digit sum, chain forgery, constant-sum, codebook) returned only the credited WOTS+C bound, grinding/target-sum variants and chain inversion neighbours, read at statement level. Proof route: base-w value reconstruction for sufficiency, explicit weight-w^ell forgery vector for necessity, greedy digit realization for range attainment; local Lean 4.36.0 compile clean, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-winternitz-checksum-incomparability-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on WotsChecksum.winternitz_checksum_frontier; local Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Classical Winternitz checksum theory formalized as an exact frontier, not new mathematics and not by itself a QROM unforgeability bound: it determines the incomparability property and minimal checksum length that such bounds consume. The model is digit vectors and coordinatewise chain reachability; hash-chain cryptography, grinding cost and codebook size are not formalized here, and the constant-sum WOTS+C encoding is treated only through the shared incomparability hypothesis."
+}
