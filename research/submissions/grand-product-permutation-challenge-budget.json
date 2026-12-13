@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 grand-product permutation challenge budget: m distinct challenges force the product identity, m-1 never suffice, zero-factor masking exact",
+  "claim": "Summit T5 exact challenge budget for the grand-product permutation argument used with polynomial commitments, with the polynomial structure inside the theorem. Core-only Lean 4.36 (imports []): a and b are value lists over Rat of length m, and GP.P a x = prod_i (x + a_i) is the grand product at challenge x, so a permutation/copy-constraint check compares P a r with P b r at a verifier challenge r. GP.main proves jointly for every m >= 1: (1) m distinct challenges suffice: if P a and P b agree on a duplicate-free challenge list of length m, they agree at every x -- the budget is m, not m+1, because the leading coefficients cancel and the difference is a polynomial of length at most m, formalized by the recursive difference operator GP.D with e (D a b) x = P a x - P b x and length (D a b) <= m; (2) m-1 challenges never suffice: for every duplicate-free list of m-1 challenges there are value lists a, b of length m whose grand products agree on all of them yet differ somewhere, by planting a masking zero factor -r for each challenge r in both lists and differing in the last entry; (3) masking is exact: P a r = 0 iff r = -v for some entry v of a; (4) a masked challenge carries no information at all: P (-r :: as) r = P (-r :: bs) r for arbitrary tails as, bs. Hence exactly m distinct unmasked-or-masked challenges are necessary and sufficient to pin down the grand-product identity, and any challenge equal to the negative of a listed value is completely blind to the remaining entries.",
+  "novelty": "Checked the credited pq-theory submissions on the research branch (290 entries) and open PR titles (226 open, base research) on 2026-12-14: keyword checks for lookup, grand product, copy constraint and permutation argument give no credited or open item -- permutation items are the credited Reed-Solomon permutation-automorphism classification and quantum random-permutation sponge items. That a nonzero polynomial of degree at most m-1 has at most m-1 roots, and that a zero factor annihilates a product, are standard algebra and are disclosed as such. The new content claimed here is the exact necessary-and-sufficient challenge budget m for the grand-product identity formalized core-only: sufficiency via the recursive difference operator whose length bound m records the leading-coefficient cancellation, necessity for every prescribed set of m-1 challenges via the masking construction, and the exact masking characterization showing a challenge at the negative of a listed value is blind to all remaining entries. This is a challenge-count budget for the permutation argument itself, distinct from counting exceptional challenges for batched openings, where a random linear combination cancels a claimed difference.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/661",
+      "relationship": "Open: batched Reed-Solomon opening exceptional-challenge budget, at most k-1 bad challenges for k claimed words. Counts challenges where a linear combination cancels; no grand-product identity, masking zero factors, or necessary-and-sufficient challenge count for a permutation argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-permutation-automorphisms-affine.json",
+      "relationship": "Credited: Reed-Solomon permutation automorphisms are affine. Classifies domain permutations preserving the code; no grand-product permutation argument or challenge budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-basefold-folding-sumcheck-soundness.json",
+      "relationship": "Credited: BaseFold folding, multilinear encoding equivalence and coupled sumcheck soundness. Protocol soundness for the coupled system; no grand-product permutation challenge budget or masking law."
+    }
+  ],
+  "research_direction": "Summit T5: exact grand-product permutation challenge budget, m challenges force the identity, m-1 masked challenges never suffice.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (290 on the research branch) and open PR titles (226, base research) on 2026-12-14: keyword checks for lookup/grand product/copy constraint/permutation argument give no credited or open item; permutation items are the credited RS permutation-automorphism classification and quantum random-permutation sponge items. The root bound and zero-factor annihilation are standard and disclosed in the novelty field; the exact m versus m-1 budget, masking construction for arbitrary prescribed challenges, and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grand-product-permutation-challenge-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on GP.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: value lists over Rat, not a finite field; the grand product is prod_i (x + a_i) with the challenge added to each listed value, matching the usual permutation-argument factor form up to sign conventions. The conclusion of the sufficiency clause is equality of the two grand products as functions, not equality of the value lists as multisets, and no probability over a finite challenge set, Fiat-Shamir grinding, or commitment-binding claim is made. Challenges in the necessity clause are arbitrary prescribed rationals, and the masking witnesses plant one zero factor per challenge, which is exactly the blindness the masking clauses characterize."
+}
