@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: thirteen Keccak-f[1600] differential trail states weigh at least 150 (up from 135)",
+  "claim": "For any twelve round indices and thirteen Keccak-f[1600] state differences a, b, c, d, e, f, g, h, i, j, k, l, m with a nonzero, assume each of the twelve transitions is realized by its own witness, e.g. round r (X xor a) xor round r X = b. Let wt be the explicit chi-row restriction weight after lambda (row weights 0/2/3/3-or-4/4 by active-bit count and three-run pattern, as in credited PR #140/#493). Then wt a + wt b + wt c + wt d + wt e + wt f + wt g + wt h + wt i + wt j + wt k + wt l + wt m is at least 150: two disjoint credited six-state blocks of 74 (PR #493) plus the terminal state's minimum nonzero weight 2. This advances the Summit T2 thirteen-state differential-trail bound from the credited 135 (PR #351) to 150, fifteen bits higher; the best open thirteen-state value is 130 (PR #190).",
+  "novelty": "The credited general T2 family is PR #351: 3m+7 consecutive states weigh at least 32m+71, so thirteen states (m = 2) sit at 135. Fresh ledger search on 2026-12-14 (390 records, 259 credited) found no credited eleven-, twelve-, thirteen-, fourteen-, fifteen- or sixteen-state trail bound above the #351 family values, and open-PR search found no thirteen-state claim; the open residue family PR #190 (3k+1 >= 32k+2) gives only 130 at thirteen states. The later credited six-state block of 74 (PR #493, per-state slope above the #351 family) composed twice plus the terminal minimum 2 gives 150 at thirteen states, a residue class (1 mod 6) not covered by our submitted 6m+4 family (PR #629) or the invalid ten-state claim (PR #615).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #351 (credited): 3m+7 consecutive states weigh at least 32m+71",
+      "relationship": "Previous thirteen-state frontier: 135 at m = 2; improved here to 150."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #493 (credited): six states weigh at least 74",
+      "relationship": "Sole dependency, applied to both disjoint six-state blocks; its closure also supplies Four37.nz/two_of_nz (PR #140) for junction nonzeroness and the terminal charge."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #531 (credited, ours): seven states weigh at least 76",
+      "relationship": "Same block-plus-terminal composition pattern and dependency wiring; different length (seven vs thirteen states)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #190 (open): 3k+1 states weigh at least 32k+2",
+      "relationship": "Best open thirteen-state value is 130 at k = 4, twenty below 150."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #629 (open, ours): 6m+4 states weigh at least 74m+40",
+      "relationship": "Covers lengths 4, 10, 16, ... only; thirteen states is not an instance and is not implied (ten states 114 plus three terminal charges gives only 120)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #615 (invalid, ours): ten states weigh at least 114",
+      "relationship": "Different length; died on hosted checker timeout, so this candidate deliberately uses a single lean dependency (3-bundle, 8.8 KB closure) instead of two."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail bounds: thirteen-state rung 135 -> 150 via disjoint credited six-state blocks.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared credited T2 bounds in the pq-theory ledger (fresh pnp list, 390 records, 2026-12-14) and open research PRs: the thirteen-state frontier was 135 from PR #351's family, while the credited six-state block 74 (PR #493) has a per-state slope above that family, so two blocks plus the terminal minimum 2 give 150. Search limits: ledger claims and open-PR titles searched for eleven-to-sixteen-state trail bounds; no competing thirteen-state bound found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-thirteen-state-weight-150.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-thirteen-state-weight-150.json --lean, or hosted preflight on the PR."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "Apply KNBench.keccak_f1600_six_round_weight74 twice: to states a..f and to states g..l (junction nonzeroness of g propagated by Four37.nz through the pr-493 closure, same pattern as credited PR #531); terminal state m charged its minimum nonzero weight 2 via Four37.two_of_nz.",
+      "importance": "Sole dependency: supplies both six-state 74 blocks (74+74) and, through its closure, the nz/two_of_nz lemmas for the terminal charge; total 150."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the thirteen-state gap between the credited #351 family value 135 and the composition 74+74+2 from the credited six-state block, formulated the theorem in the identical explicit wt formula and independent-witness shape as PR #493/#531, and wired the single pr-493 dependency with junction/terminal nonzeroness through its closure."
+  },
+  "limitations": "Individual differential trails only; does not bound a differential summed over trails (hull). Fixed length thirteen only: this does not by itself improve other lengths or the six-state 74 block bound, and the general 6m+1 family is not claimed. Tightness is not claimed: no trail attaining 150 is exhibited, and the true thirteen-state minimum may be higher. The proof is a composition of credited blocks, disclosed as such; the advancement is the frontier number 135 -> 150."
+}
