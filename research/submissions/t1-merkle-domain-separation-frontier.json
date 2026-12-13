@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Merkle root binding iff leaf/node domain separation; unseparated height-h tree has exactly a_h root-sharing prunings, a_{h+1}=1+a_h^2",
+  "claim": "Summit T1 (leanXMSS Merkle tree) domain-separation frontier, Lean 4.36 with Mathlib imports. For finite binary Merkle trees with injective leaf hash and injective node hash, jointly: (1) if the leaf-hash and node-hash ranges are disjoint, the root map is injective on all finite trees of every height; (2) separation at reachable values is necessary: if the root map is injective then no leaf hash equals the node hash of two subtree roots; (3) without separation (leaf hash = identity), every tree T has exactly pruneCard T distinct prunings (subtrees collapsed to leaves carrying their root values) all sharing the root of T, where pruneCard(leaf)=1 and pruneCard(node l r)=1+pruneCard l * pruneCard r; (4) a complete tree of height h therefore has exactly a_h distinct trees with its root, a_0=1, a_{h+1}=1+a_h^2 (2, 5, 26, 677, ...), with no hypothesis on the node hash at all; (5) for a fixed authentication path, the leaf value is uniquely determined whenever the node hash is injective; (6) without separation any authentication path truncates: every opening with a nonempty first path segment has a strictly shorter opening of the internal node value as a leaf verifying to the same root. Domain separation and height binding are thus exactly the hypotheses that make a Merkle root bind the tree; dropping separation creates doubly-exponentially many root-sharing trees in the height, not a single ambiguity.",
+  "novelty": "No credited or open pq-theory submission states the deterministic domain-separation frontier for Merkle roots: neighbours give QROM authentication-path binding assuming within-tag injectivity, counts of leaf histories by fresh-level profile, and second-preimage recording bounds, none of which proves root injectivity on all trees from range disjointness, its necessity at reachable values, the exact pruning fibre count a_{h+1}=1+a_h^2 in the unseparated model, or the path-truncation opening. This isolates the exact deterministic hypothesis the QROM path-binding bound assumes and quantifies the failure mode when it is dropped.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/25",
+      "relationship": "Credited QROM two-opening Merkle authentication-path binding assuming within-tag injectivity of node serialization; it does not state deterministic root injectivity on all trees, necessity of leaf/node range separation, or the unseparated pruning fibre count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/512",
+      "relationship": "Open exact count of ordered Merkle leaf histories by fresh authentication-level profile; a history-counting result, not root binding, domain separation, or root-sharing prunings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/441",
+      "relationship": "Credited adaptive Merkle root second-preimage recording bound in the compressed-oracle model; a quantum recording bound, not the deterministic separation dichotomy or exact pruning count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/219",
+      "relationship": "Credited quantum recording direct product for adaptive double openings in a tagged Merkle forest; assumes tagged hashing and bounds recording, without the exact necessity/sufficiency frontier for the tags themselves."
+    }
+  ],
+  "research_direction": "Summit T1: deterministic Merkle root binding frontier for leanXMSS trees, exact domain-separation dichotomy and unseparated pruning fibre count.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc6962",
+        "title": "Certificate Transparency",
+        "authors": [
+          "Ben Laurie",
+          "Adam Langley",
+          "Emilia Kasper"
+        ],
+        "relationship": "Specifies Merkle tree hashing with domain separation between leaf hashes (0x00 prefix) and node hashes (0x01 prefix) to prevent second-preimage attacks; this submission formalizes the exact necessity and sufficiency of that separation for root binding and counts the root-sharing prunings when it is dropped.",
+        "priority_evidence": "RFC 6962, published June 2013, Section 2.1."
+      }
+    ],
+    "discovery_basis": "Checked all 524 open/closed/merged pq-theory PR titles on 2026-12-13 plus title-concept searches (domain separation Merkle, Merkle root binding, Merkle pruning, tree injectivity hash, leaf node confusion, height ambiguity Merkle), all with zero hits; near neighbours #25/#512/#441/#219 read at statement level, none stating the separation dichotomy or pruning count. Classical Merkle domain-separation practice formalized as an exact joint frontier; no discovery claimed for the underlying concept."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-domain-separation-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MerkleSep.merkle_domain_separation_frontier; local Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Deterministic frontier only: no QROM probability bound, no concrete hash function, and the unseparated pruning count is the exact number of prunings, a lower bound on the full root fibre for a specific node hash. Trees are finite binary trees; complete-tree leaves may all carry the same value."
+}
