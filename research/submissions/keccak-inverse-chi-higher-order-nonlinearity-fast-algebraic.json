@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: inverse Keccak chi component higher-order nonlinearity 4, algebraic immunity 2, fast algebraic immunity 3 (formal)",
+  "claim": "Exact higher-order nonlinearity and fast-algebraic frontier for component 0 of the inverse Keccak chi row, g(a,b,c,d,e) = a + c + bc + e + be + de + bde over GF(2), with the packed inverse table verified against the FIPS 202 chi row and g identified as its zeroth component mask, the cubic monomial bde being the unique cubic term (g is the quadratic mask 43090 xor the bde mask). (1) Higher-order nonlinearity nl_2(g) = 4: every quadratic function differs from g in at least 4 of 32 points, and 4 is attained by g with its cubic term dropped. (2) Ordinary nonlinearity nl_1(g) = 8, attained by the affine function a. (3) Algebraic immunity AI(g) = 2: b + ab annihilates g and ab annihilates 1 + g, and no nonzero affine function annihilates either side. (4) Fast algebraic immunity FAI(g) = 3: the linear multiplier b gives g*b = ab and (1+g)*b = b + ab, both quadratic, while every nonzero affine multiplier makes both products non-affine, so no degree-1 multiplier gives a product of degree at most 1 on either side. The distance lower bound is the third finite derivative in directions b,d,e, which is the constant 1 for g plus any quadratic.",
+  "novelty": "Higher-order nonlinearity and fast algebraic immunity are absent from this track: live search on 14 Dec 2026 for higher-order nonlinearity, fast algebraic immunity and algebraic immunity inverse over pq-theory returned no result, and a title sweep of 653 research PRs (208 open, 445 closed) found none. Nearest records are inverse chi ANF census #660 (degree 3, monomial counts, no distance to quadratics or multiplier degrees), forward chi algebraic immunity #651 (annihilators of the forward component, no inverse component, no fast algebraic bound), chi transparency/confusion #664, linear structures #655, second-derivative census #625/#626 and DDT spectrum #613. The new content is the exact joint frontier for the inverse component: nl_2 = 4 with attaining quadratics, nl_1 = 8, AI = 2 with explicit annihilators and no affine annihilator, and FAI = 3 with the unique-direction linear multiplier b and a proof that no affine multiplier does better on either side. Disjoint from our active #626 second derivative and queued #637 invariant subspaces, #651 forward algebraic immunity, #655 linear structures and #664 transparency.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/3-540-45661-9_19",
+      "relationship": "Courtois and Meier introduce algebraic attacks and fast algebraic attacks on stream ciphers, motivating algebraic and fast algebraic immunity. The exact values for inverse Keccak chi here are proved in the artifact; no theorem is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/660",
+      "relationship": "Nearest inverse record: ANF census of inverse Keccak chi components, degree exactly 3. Monomial counts only; no higher-order nonlinearity, annihilator or multiplier frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/651",
+      "relationship": "Forward Keccak chi component algebraic immunity exactly 2. Forward component annihilators; no inverse component and no fast algebraic immunity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/664",
+      "relationship": "Keccak chi transparency order and confusion coefficient. Autocorrelation/DDT variance criteria, not distance to quadratics or algebraic multipliers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/626",
+      "relationship": "One-round second-derivative census. Direction-pair vanishing counts for the full round, not component higher-order nonlinearity or fast algebraic immunity."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak chi criteria: inverse component higher-order nonlinearity, algebraic immunity and fast algebraic immunity exact values.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/3-540-45661-9_19",
+        "title": "Algebraic Attacks on Stream Ciphers with Linear Feedback",
+        "authors": [
+          "Nicolas Courtois",
+          "Willi Meier"
+        ],
+        "relationship": "Introduces algebraic and fast algebraic attacks whose immunity criteria are evaluated exactly for inverse Keccak chi here.",
+        "priority_evidence": "EUROCRYPT 2003; algebraic immunity criteria predate this formalization."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over pq-theory: title sweep of 653 research PRs plus body searches for higher-order nonlinearity, fast algebraic immunity and algebraic immunity inverse (all zero). The criteria are classical; the exact joint frontier (nl_2 = 4 via the constant third derivative, nl_1 = 8, AI = 2, FAI = 3 with multiplier b optimal) formalized in Lean with Mathlib imports is the contribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-inverse-chi-higher-order-nonlinearity-fast-algebraic.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-inverse-chi-higher-order-nonlinearity-fast-algebraic.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact), sorry count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Verified the packed inverse chi table against the FIPS 202 chi row, proved the quadratic-distance lower bound 4 by the constant third finite derivative in directions b,d,e over the four (a,c) fibers, exhibited the attaining quadratic and the affine distance 8, proved algebraic immunity 2 via explicit quadratic annihilators and absence of affine annihilators, and fast algebraic immunity 3 via multiplier b and exclusion of every nonzero affine multiplier on both sides. Quadratic and affine function masks are extracted from packed monomial tables and distances are popcounts of mask xors, keeping the rendered statement small. Prepared with AI assistance."
+  },
+  "limitations": "This is component 0 of the inverse chi row; the other four components follow by cyclic rotation but are not separately formalized, and masked components with several output bits can have different values (the full mask spectrum is not claimed). Higher-order nonlinearity here is distance to quadratic functions on 32 points, and fast algebraic immunity is stated through the degree-1 multiplier frontier on both sides g and 1+g. No claim is made about full-round Keccak algebraic attacks, which compose 24 rounds."
+}
