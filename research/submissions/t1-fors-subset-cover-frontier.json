@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact FORS subset-cover frontier: q signatures forge exactly the product of disclosed leaf sets, q^k cap with equality rigidity",
+  "claim": "Summit T1 FORS/leanXMSS forest subset-cover frontier, Lean 4.36 with Mathlib imports. A FORS signature opens one leaf in each of k trees; after q signatures the disclosure matrix d : Fin q -> Fin k -> alpha records the opened leaf per signature and tree, where alpha is the leaf index type of one tree. Main theorem ForsCover.fors_subset_cover_frontier proves jointly, for every disclosure matrix d (so adaptive choice of signed messages cannot beat it): (1) an index tuple is forgeable from the disclosed leaves iff every coordinate was disclosed in some signature, possibly a different one per tree -- cross-signature mixing is exactly characterized; (2) the number of forgeable tuples is exactly the product over trees of the per-tree disclosed-leaf counts; (3) hence at most q^k forgeable tuples and at most |alpha|^k; (4) equality q^k holds iff in every tree the q disclosed leaves are pairwise distinct, so the exponential blowup from q signed tuples to q^k forgeable tuples is attained exactly under coordinatewise distinctness and under no other disclosure pattern; (5) if q < |alpha| and k >= 1 an unforged tuple always exists, while at q = |alpha| diagonal disclosure covers every tuple, so the subset-cover threshold is sharp; (6) at equality with q, k >= 2 there is an explicit mixed tuple, forgeable but never signed, and the signed tuples are strictly fewer than the forgeable ones. This is the exact deterministic frontier underneath FORS+C-style forest subset-resilience QROM bounds, whose product expectation over disclosed sets is the quantity computed here exactly, with its equality case and threshold.",
+  "novelty": "No credited or open pq-theory submission states the exact deterministic FORS subset-cover frontier: the earlier forest subset-resilience attempt bounds a QROM success probability by an expectation of a product of disclosed-set sizes, without determining the forgeable set itself, when the q^k cap is attained, or the exact q versus |alpha| threshold. This submission proves that frontier in one joint statement, including equality rigidity, threshold sharpness by diagonal disclosure, and an explicit never-signed mixed tuple at equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/36",
+      "relationship": "Earlier FORS+C-style forest subset resilience in the QROM: probability bound via expectation of the product of disclosed-set sizes; does not state the exact forgeable set, its q^k frontier, equality rigidity, or threshold sharpness proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/422",
+      "relationship": "Closed stateless FORS openings under a WOTS+C hypertree in the bidirectional quantum permutation model; end-to-end QROM unforgeability, not the deterministic subset-cover frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/512",
+      "relationship": "Open count of ordered Merkle leaf histories with prescribed fresh authentication levels; Merkle authentication structure, not FORS cross-signature subset cover."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/219",
+      "relationship": "Credited quantum recording direct product for adaptive double openings in a tagged Merkle forest; compressed-oracle recording bound, not the exact classical forgeable-tuple frontier."
+    }
+  ],
+  "research_direction": "Summit T1: exact FORS forest subset-cover frontier underneath leanXMSS/FORS QROM unforgeability.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://sphincs.org/data/sphincs+-round3-specification.pdf",
+        "title": "The SPHINCS+ Signature Framework (introducing FORS); specification: SPHINCS+ round-3 NIST submission",
+        "authors": [
+          "Daniel J. Bernstein",
+          "Andreas Hülsing",
+          "Stefan Kölbl",
+          "Ruben Niederhagen",
+          "Joost Rijneveld",
+          "Peter Schwabe"
+        ],
+        "relationship": "Defines FORS (Forest of Random Subsets), the few-time signature scheme whose per-tree leaf disclosures are modelled here; the exact deterministic subset-cover frontier, equality rigidity and threshold sharpness formalized here are the combinatorial quantity underlying its subset-resilience analysis.",
+        "priority_evidence": "Published at ACM CCS 2019 (pp. 2129-2146); FORS defined in Section 3.4; round-3 specification published October 1, 2020."
+      }
+    ],
+    "discovery_basis": "Checked all 518 open/closed/merged pq-theory PR titles on 2026-12-13 plus title-concept searches (FORS subset, forest subset cover, forgeable tuples, cross-signature mixing); neighbours #36/#422/#512/#219 read at statement level, none stating the exact subset-cover frontier. Classical FORS subset-cover analysis formalized as an exact joint frontier; no discovery claimed for the underlying mathematics."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fors-subset-cover-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on ForsCover.fors_subset_cover_frontier; local Lean 4.36.0 compile against the pinned Mathlib is clean with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Deterministic subset-cover frontier only: no QROM probability bound, no hash-function or Merkle authentication-path modelling, and leaf indices are abstract elements of a finite type alpha. The frontier is exact for every disclosure matrix, including adaptively chosen ones, but says nothing about how likely a random-oracle digest lands in the forgeable set."
+}
