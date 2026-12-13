@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact error-tolerant FRI fold query budget: wrong fold passes at most m-1+e1+e2, honest at least |X|-e1-e2, sharp",
+  "claim": "Summit T5 Reed-Solomon proximity / FRI folding, verifier query-budget form with erroneous oracles, polynomial structure inside the theorem. Self-contained core-only Lean 4.36 model (imports []): polynomials are coefficient lists over Rat (low degree first), e p x is evaluation, length <= d means degree < d, F a p = E + a*O is the FRI fold of the even/odd split p(x) = E(x^2) + x*O(x^2), w and u are the verifier oracles for p and for the claimed fold g, A and B are error lists (outside A the oracle w agrees with p at x and -x on the representative query list X; outside B the oracle u agrees with g at x*x), and ps w u a x is the fold-consistency check x*u(x*x) = (x/2)(w x + w (-x)) + (a/2)(w x - w (-x)). Theorem EF.main proves jointly for every m: (1) budget: if p has length <= 2m, g has length <= m, X is duplicate-free with distinct squares and no zero, and g differs from the fold F a p somewhere, then at most (m-1) + |A| + |B| representative queries pass -- good passing queries have squares among the roots of the nonzero difference F a p - g of length <= m, and every other passing query is charged to an oracle error in A or B (hence m + |A| + |B| passing queries force g to equal F a p as a function); (2) completeness: if g equals F a p as a function then at least |X| - |A| - |B| queries pass, in the form |X| <= passing + |A| + |B|; (3) attainment: for every m >= 1 and every prescribed error counts e1, e2 there are X, A, B, w, u, p, g satisfying all hypotheses with |X| = (m-1)+e1+e2, |A| = e1, |B| = e2, g different from F a p for every challenge a at once, and every query passing, so the budget (m-1)+e1+e2 is attained simultaneously for all challenges. The single obstacle is the interaction of the even/odd degree halving with two-sided oracle error accounting: each error list contributes exactly its length to the passing budget, no more (1) and no less (2)-(3).",
+  "novelty": "The exact-oracle fold-consistency budget m-1 is credited (rs-fri-fold-consistency-query-budget) and is disclosed as the e1=e2=0 special case of (1); the new content is the error-tolerant two-sided law. Credited folding work treats correlated agreement / proximity of folded words, challenge-pair survival after honest folds, punctured-grid gluing and the exact-oracle consistency check; open items checked 2026-12-13 treat two-round exact-oracle fold queries, cumulative adaptive history budgets, proximity loss under binary folding and mask-sensitive exception sets after an honest fold. None gives the verifier-side budget when both oracles are erroneous: a wrong claimed fold passes at most m-1+e1+e2 representative queries where e1, e2 are the two oracle error counts, an honest fold passes at least |X|-e1-e2, the forcing threshold is m+e1+e2, and the bound is attained for every prescribed pair (e1,e2) and every challenge simultaneously, with the attainment construction splitting the query list into good points (roots of the claimed fold), w-error points (symmetric oracle values) and u-error points (zeroed fold oracle). Keyword checks over the credited index (211 entries) and open PR titles (254) on 2026-12-13 give no error-tolerant fold-consistency query budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fri-fold-consistency-query-budget.json",
+      "relationship": "Credited: exact FRI fold-consistency query budget with exact oracles, wrong fold passes at most m-1 representative queries, sharp. This submission is the erroneous-oracle form: both oracle error counts enter the budget exactly, with completeness lower bound and attainment at prescribed error counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fold-occupancy-exact-survival.json",
+      "relationship": "Credited: exact surviving challenge pairs after two honest Reed-Solomon folds. Honest-fold challenge survival; no erroneous oracles or verifier query budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/162",
+      "relationship": "Open: exact proximity loss and boundary list mass under binary FRI folding. Distance/list-mass form of proximity preservation; not a passing-query count with two oracle error lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/159",
+      "relationship": "Open: exact mask-sensitive exception sets after an honest Reed-Solomon fold. Exceptional challenges after an honest fold; the present budget counts passing queries for a wrong fold under oracle errors."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity / FRI folding, exact error-tolerant fold-consistency query budget.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory index (211 credited entries) and open PR titles (254 open) on 2026-12-13: credited folding items are correlated agreement, coset-folding IOPP soundness, challenge-pair occupancy, punctured-grid gluing and the exact-oracle fold-consistency query budget; open folding items are two-round exact-oracle fold queries, cumulative adaptive history budgets, proximity loss, mask-sensitive honest-fold exceptions and simultaneous fold challenge sets. No credited or open item states a passing-query budget with erroneous oracles on both sides. The exact-oracle budget m-1 is credited prior art and is disclosed as the zero-error case; the two-sided error accounting, completeness bound, forcing threshold and prescribed-error attainment were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-fri-fold-error-query-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on EF.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: polynomials are coefficient lists over Rat with length as the degree bound (trailing zeros allowed, so length <= d means degree < d); the domain is an abstract duplicate-free representative list X with distinct squares and no zero, not a finite-field coset, and the oracles w, u are arbitrary functions whose errors on X are charged to the lists A, B (A and B need not be duplicate-free or subsets of X, so overcounted error lists only weaken the budget). One fold round only: no multi-round composition, no Merkle opening, no Fiat-Shamir challenge derivation and no probabilistic soundness claim is made; the budget is a deterministic passing-query count. The exact-oracle case e1=e2=0 recovers the credited m-1 budget and is not claimed as new."
+}
