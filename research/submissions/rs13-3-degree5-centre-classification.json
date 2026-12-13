@@ -1,0 +1,62 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted: duplication scan of credited submissions and pull requests, brute-force classification over all normalized degree-five centres, depressed invariant identification, Lean formalization, and submission record drafting.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5e952cA180d4F90473b87f0BD1e422e800086157"
+  },
+  "claim": "Contribution.result classifies every degree-five polynomial centre of the full-domain Reed-Solomon code RS(13,3) over F_13. Modulo codewords and value scaling a centre is x^5 + c4 x^4 + c3 x^3, with depressed invariant d = c3 - 3 c4^2 in F_13, obtained by shifting x to kill the x^4 coefficient. The agreement spectrum depends only on the square class of d. Over all 13^3 = 2197 codewords, agreements 0 to 7 occur: for d = 0 (13 of the 169 normalized centres), 768, 870, 384, 144, 28, 3, 0, 0; for d a nonzero square (78 centres), 778, 836, 420, 140, 14, 9, 0, 0; for d a nonsquare (78 centres), 774, 850, 404, 144, 18, 7, 0, 0. So the largest agreement-5 list among degree-five polynomial centres is 9, attained exactly by the nonzero-square class, the monomial centre x^5 has the smallest such list at 3, and no degree-five polynomial centre has any codeword agreeing in 6 or more points. Agreement 5 is below the Johnson bound, 5^2 = 25 < 26 = 13 * (3 - 1), so the 9-to-0 cliff from agreement 5 to agreement 6 starts below Johnson. The machine-checked statement includes the three packed representative spectra, their level sums 2197, the class tally over all 169 normalized centres, and the shift and scale identities for all 2197 and 2028 parameter triples that reduce every centre to its square-class representative. No claim is made about non-polynomial centre words.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs13-3-degree5-centre-classification.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/rs13-3-degree5-centre-classification.json --lean; locally compiled with Lean 4.36.0, core Lean only, no imports, theorem Contribution.result, one kernel decide, no sorry or native_decide, about 36 seconds local compile, axioms propext only."
+  },
+  "kind": "lemma",
+  "limitations": "One finite instance only: RS(13,3) and degree-five polynomial centres. No general (q,k) classification formula is asserted, although the shift and scale reduction is stated for this instance in full. Non-polynomial centre words are excluded and can do better, as the explicit list-12 word in PR #370 shows. The machine-checked statement is the three representative packed spectra, their level sums, the 169-centre class tally, and the shift and scale identities for all parameter triples; the step from those identities to spectrum equality for every centre is the domain permutation and value scaling argument stated in the claim. Kernel decide compile time is about 36 seconds locally.",
+  "novelty": "Exact monomial-centre spectra below Johnson are credited on this track at dimension 3, and the degree-(d+1) centre list size C(q,d+1)/q is merged in general, which for RS(13,3) covers the centre x^4. The centre family here is one degree further, degree 5 = k+2, and the result is not one centre but the complete classification of all 169 normalized degree-five centres: the spectrum is determined exactly by the square class of the depressed invariant d = c3 - 3 c4^2, with three explicit spectra and class counts 13, 78, 78. In particular the monomial centre is extremal in the unexpected direction, with agreement-5 list 3 against 9 and 7 for the other classes, and no degree-five polynomial centre exceeds list 9 at agreement 5. That bound is specific to polynomial centres: an explicit non-polynomial word on this track reaches list 12 at agreement 5 for the same code, so the classification separates polynomial centres from arbitrary centres at the tightest Johnson margin, 25 < 26. Searches over open, closed, and merged pull requests for RS(13,3) centres, degree-five centres, polynomial centres, and depressed invariants return no such classification; the nearest neighbours are listed in prior_art.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #370 (open): RS(13,3) exact list 12 at agreement 5 below Johnson, 12-to-0 cliff, for an explicit non-polynomial word",
+      "relationship": "Same code and Johnson margin 25 < 26, but the centre is an explicit arbitrary word with list 12. Here all degree-five polynomial centres are classified and none exceeds list 9 at agreement 5, so polynomial centres are strictly weaker than that word."
+    },
+    {
+      "reference": "pq-theory PR #600 (open): RS(17,4) centre x^6 exact agreement spectrum, list 48 at agreement 6, cliff to 0 at 7 below Johnson",
+      "relationship": "One monomial centre at dimension 4, the s = 2 level. Here dimension 3 and the whole degree-five centre family is classified by depressed invariant square class, with the monomial class smallest rather than largest."
+    },
+    {
+      "reference": "pq-theory PR #419 (merged): exact list size C(q,d+1)/q for degree-(d+1) centres of RS[q,d]",
+      "relationship": "Covers the s = 1 centre x^4 for RS(13,3). Here centres have degree 5 = k+2, one degree beyond that formula, and all of them are classified, not only the monomial."
+    },
+    {
+      "reference": "pq-theory PR #669 (open): quartic centre x^4 vs RS(q,2) exact agreement spectrum by -2 squareness",
+      "relationship": "Squareness dichotomy for one centre family at dimension 2 in general q. Here dimension 3 at q = 13, the invariant is the depressed cubic coefficient of an arbitrary degree-five centre, and the full spectra and class counts are exact."
+    },
+    {
+      "reference": "pq-theory PR #464 (open): monomial deep-hole frontier, x^(k+s) agreement budget k+s, top level iff locator top s coefficients vanish",
+      "relationship": "States the general monomial locator obstruction without finite-field classification of non-monomial centres. Here non-monomial degree-five centres are classified exactly at (13,3), including classes with larger lists than the monomial."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "For RS(13,3) agreement 5 is below Johnson by the tightest margin, 25 < 26. Brute force over all 169 normalized degree-five centres and all 2197 codewords gives exactly three spectra, and fitting the class boundary gives the depressed invariant d = c3 - 3 c4^2: d = 0 for 13 centres, nonzero square for 78, nonsquare for 78, with agreement-5 lists 3, 9, 7. The reduction is the shift x -> x + a with a = c4/5, which turns the centre into x^5 + d x^3 plus a codeword, followed by domain scaling x -> t x, which sends d to d/t^2 and so preserves exactly the square class. Both identities are machine-checked for every parameter triple, the three representative spectra are kernel decide censuses with the constant term folded through multiplicity profiles, and the class tally over all 169 centres is kernel decide. Independent Python brute force over all centres and codewords, the moment identities sum_i C(i,j) N_i = C(13,j) 13^(3-j) for j = 0 to 2, and the shift and scale identities all agree. Formalized in core Lean 4.36.0 with no imports, no sorry, and no native_decide; local compile about 19 seconds, axioms propext only. Duplication was checked by pull request search over all states shortly before writing; no degree-five centre classification for RS(13,3) was found.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ETHPQ pq-theory track"
+        ],
+        "priority_evidence": "Track README on the main branch, read 2026-12-13.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "relationship": "Source of the T5 ladder framing: monomial centres, Johnson regime, and exact finite-field list counts as frontier data.",
+        "title": "pq-theory research brief, T5 Reed-Solomon proximity gap ladder"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact classification of polynomial centres below the Johnson bound by depressed invariant square class",
+  "schema_version": 3,
+  "title": "RS(13,3) degree-five centres classified by depressed invariant square class: exact spectra, agreement-5 lists 3, 9, 7, cliff to 0 at 6 below Johnson"
+}
