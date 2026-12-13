@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 two-round FRI fold query budget: wrong final fold passes at most 2m-1 queries, m-1 if intermediate honest, sharp",
+  "claim": "Summit T5 Reed-Solomon proximity / FRI folding, two-round query-budget form, with the polynomial structure inside the theorem. Self-contained core-only Lean 4.36 model (imports []): polynomials are coefficient lists over Rat (low degree first), e p x is evaluation, length <= d is the degree bound deg < d, fd a f is the FRI fold E + a*O of the even/odd split f(x) = E(x^2) + x*O(x^2), ps f g a x is the verifier fold-consistency check x*g(x^2) = (x/2)(f(x)+f(-x)) + (a/2)(f(x)-f(-x)), and p2 f g1 g2 a b x checks both rounds at representative x: round one at x and round two at x^2. Theorem F2.main proves jointly for every m: (1) budget: if f has length <= 4m, the claimed intermediate fold g1 length <= 2m and the claimed final fold g2 length <= m, and g2 is not the true double fold fd b (fd a f) as a function, then among representative queries X with distinct nonzero squares at most 2m-1 pass both rounds; (2) honest-intermediate refinement: if g1 is the true first fold as a function, at most m-1 representative queries pass, so the doubling of the budget is exactly the price of a dishonest intermediate fold; (3) sharpness: for every m >= 1 and every challenge pair (a,b) there are f, g1, g2 and 2m-1 representative queries with distinct nonzero squares passing both rounds while g2 is not the true double fold. The proof formalises the even/odd split, a synthetic-division root budget (a nonzero coefficient list has fewer roots than its length), the agreement of the two second-round folds at fourth powers of queries when the intermediate fold is honest, and a locator-polynomial attainment family whose query squares are shifted past the second challenge.",
+  "novelty": "The credited one-round fold-consistency budget (rs-fri-fold-consistency-query-budget) bounds a wrong fold by m-1 representative queries and states in its limitations that iterating the budget over rounds is outside its model. Credited coset-folding and chordal-fold results treat correlated agreement and proximity of folded words, and fold-occupancy counts surviving challenge pairs after honest folds; none gives the verifier-side two-round consistency budget. This submission closes the stated multi-round gap for two rounds with the exact budget 2m-1, identifies the mechanism (a dishonest intermediate fold of length 2m can pass 2m-1 first-round checks and then fold honestly), proves the budget drops back to m-1 when the intermediate fold is honest, and shows 2m-1 is attained for every challenge pair, not only generically. Keyword checks over credited submission slugs and open PR titles on 2026-12-13 give no two-round fold-consistency query budget; open fold items treat exceptional challenges, distinct challenge counts for batching, and folded list decoding, which are different objects.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fri-fold-consistency-query-budget.json",
+      "relationship": "Credited: one-round fold-consistency query budget, a wrong fold passes at most m-1 representative queries; limitations explicitly exclude iterating over rounds. This is the two-round iteration with exact budget 2m-1 and the honest-intermediate refinement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json",
+      "relationship": "Credited: multi-round coset-folding proximity gaps and RS-IOPP soundness. Proximity/correlated-agreement form; no deterministic representative-query consistency count for a wrong final fold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fold-occupancy-exact-survival.json",
+      "relationship": "Credited: exact surviving challenge pairs after two honest folds. Challenge-pair survival for honest folds; it does not bound queries passing a dishonest intermediate and final fold."
+    }
+  ],
+  "research_direction": "Summit T5: exact two-round FRI fold-consistency query budget, dishonest-intermediate doubling mechanism, sharp for every challenge pair.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap identified from the limitations of the credited one-round fold-consistency budget, which excludes iterating over rounds. Checked credited pq-theory submission slugs (196 on the research branch) and open PR titles (239) on 2026-12-13: fold items are correlated agreement, proximity, exceptional challenges, challenge counts and folded lists; no two-round consistency query budget. Independent core-only construction; the one-round root budget is reused as a mechanism inside the artifact, and the new content is the two-round budget, the honest/dishonest intermediate dichotomy and attainment for every challenge pair."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-round-fri-fold-query-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on F2.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: coefficient lists over Rat with length as degree bound (trailing zeros allowed); the field is Rat, not a finite field, and queries are abstract representatives with distinct nonzero squares, not samples from a multiplicative coset FRI domain. The budget is a deterministic worst-case count over two rounds only: no probability, proximity preservation, correlated agreement, domain shrinkage or longer-round composition is claimed. Equality of folds is as functions (evaluation at every point), not as coefficient lists. Sharpness uses f = 0 with a locator intermediate fold; it shows the threshold is sharp as a function of m and both challenges, not that every f admits a maximally passing pair of wrong folds."
+}
