@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: exact WOTS+C two-signature reuse leakage, at least variation+1 forgeable target-sum encodings",
+  "claim": "WotsCReuse.wots_c_two_signature_reuse. For L Winternitz chains with digits below w and two disclosed target-sum encodings a and b of equal digit sum, the encodings computable by forward hashing from the earlier disclosed position on each chain are exactly the digit-bounded equal-sum encodings x with min (a i) (b i) <= x i for every chain i. Their number is at least variation a b + 1, where variation a b is the sum of positive coordinate differences a i - b i; the variation is symmetric for equal-sum encodings, so it is half the L1 distance. Distinct disclosures therefore leak at least two forgeable target-sum encodings. The bound is attained for two chains, for example a=(t,0) and b=(0,t), so it cannot be improved as a function of variation alone.",
+  "novelty": "Checked open PRs 478 (checksum antichain frontier), 508 (optimal extra exposures from one signature), 547 (single-chain endpoint trichotomy), 562 (blind term for a digit pair), 569 (QROM tagged-chain inversion), merged PR 555 (multi-chain extraction dichotomy and target-sum necessity), and all 18 pq-theory PR titles matching T1.5 plus Winternitz/WOTS searches on 2026-12-13. None states the two-disclosure reuse characterization: forgeable encodings are exactly those above the coordinatewise minimum, with a sharp variation+1 lower bound proved by a unit-transfer induction that removes one forgeable encoding per unit of variation. This quantifies exactly how one-time-key reuse leaks forgeable WOTS+C encodings, the failure mode the T1.5 one-time unforgeability bound excludes.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #555, tagged WOTS+C multi-chain forgery extraction (merged 2026-12-13)",
+      "relationship": "Proves one-signature extraction: a distinct target-sum forgery forces a collision or a strict chain inversion. The present result is the complementary two-disclosure statement, counting encodings reachable by forward hashing alone with no collision or inversion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #508, optimal extra chain exposures for a target-sum Winternitz signature (open)",
+      "relationship": "Optimizes how many target-sum words extra exposed steps from one signature make forgeable. Here both disclosures are honest signatures and the exact reachable set above their coordinatewise minimum is characterized with a sharp variation bound."
+    },
+    {
+      "reference": "D. Khovratovich, M. Kudinov, B. Wagner, Hash-Based Multi-Signatures for Post-Quantum Ethereum (WOTS+C target-sum encoding), 2025",
+      "relationship": "Defines the target-sum WOTS+C encoding whose one-time use this lemma shows is necessary, by counting forgeable encodings after a second disclosure."
+    }
+  ],
+  "research_direction": "Summit T1.5: WOTS+C one-time unforgeability for leanXMSS; exact key-reuse leakage under target-sum encoding",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://datatracker.ietf.org/doc/html/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Winternitz chain positions and forward hashing from a disclosed position; the reuse counting lemma is formalized from first principles.",
+        "priority_evidence": "Published IETF RFC 8391 (2018)."
+      }
+    ],
+    "discovery_basis": "GitHub API search on 2026-12-13 for pq-theory PRs matching T1.5 (18 titles), Winternitz (9) and WOTS (18), including open 478, 508, 547, 562, 569 and merged 555; no two-signature reuse or coordinatewise-minimum characterization found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-two-signature-reuse.json",
+    "reproduce": "Run pnp check research/submissions/wots-c-two-signature-reuse.json --lean under Policy v7. Select WotsCReuse.wots_c_two_signature_reuse; Mathlib-only imports, dependencies [], no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBDCa07e802cb8ce635CCe01a8b2C0F98E7387b94",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact WOTS+C two-signature reuse characterization and sharp variation+1 forgeable-encoding bound by unit-transfer induction in Lean 4 with Mathlib only."
+  },
+  "limitations": "Classical encoding-level counting only: no QROM/QRPM query bound, no hash-function assumption, and no Merkle authentication path analysis. The count is a sharp lower bound as a function of variation, not an exact count for every number of chains."
+}
