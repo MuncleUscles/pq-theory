@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact hulls of Reed-Solomon codes: cyclic RS on F* has hull dimension min(k,q-k)-1, is LCD iff k in {1,q-1}, never self-orthogonal",
+  "claim": "Selected theorem RSHull.rs_hull. Let F be a finite field with q elements, RS_k(nu) = {(f(nu_i))_i : deg f < k} the Reed-Solomon code on evaluation points nu, and C^perp its dual under the standard dot product. (1) Cyclic RS on the multiplicative group (coordinates indexed by F^x, n = q - 1), for 1 <= k <= q - 1: (a) the dual is exactly {(a g(a))_a : deg g < q - 1 - k}; (b) the hull RS_k cap RS_k^perp has exactly q^(min(k, q-k) - 1) words, i.e. dimension min(k, q-k) - 1; (c) the hull is trivial (LCD) iff k = 1 or k = q - 1; (d) RS_k is never self-orthogonal. (2) Full-length RS on all of F (n = q), for k <= q: RS_k^perp = RS_(q-k), the hull is RS_(min(k, q-k)) with q^min(k, q-k) words, and RS_k is self-dual iff 2k = q. Proof (self-contained, no use of a general GRS dual theorem): power sums over F^x are -1 when (q-1) | t and 0 otherwise (Mathlib FiniteField.sum_pow_units), so over F they are -[t = q-1] - [t = 2(q-1)] for t <= 2(q-1); pairing an interpolating polynomial p of degree < n against the monomials a^m (m < k) reads off single coefficients of p (-p_0 [m = 0] - p_(q-1-m) [m > 0] on F^x; -p_(q-1-m) - [m = q-1] p_(q-1) on F), which pins the dual; the hull follows from uniqueness of interpolation below n, and the counts from the degree-< M polynomial space (degreeLTEquiv) injecting into words. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against all pq-theory PR titles (open, closed, merged) for hull, self-dual, self-orthogonal, LCD and dual. Nearest records: #449 (open) identifies the dual of an RS code as a GRS code with explicit multipliers, and #454 (open) the dual distance; neither states the intersection of a code with its dual. No record gives the hull of any Reed-Solomon code, its exact size, or the LCD / self-orthogonality / self-duality classification. The proof here is independent of #449: it computes the dual directly from power sums over F and F^x. The cyclic case is the interesting one: the dual is the shifted code x RS_(q-1-k), so the hull is x RS_(min(k,q-k)-1), giving hull dimension exactly min(k, q-k) - 1, LCD exactly at the extreme dimensions, and no self-orthogonal member, all exactly. The hull dimension governs the entanglement cost of the entanglement-assisted quantum codes built from these classical codes and the complexity of code-equivalence attacks on code-based schemes.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1016/S0924-6509(08)70530-0",
+      "relationship": "MacWilliams-Sloane: Reed-Solomon codes and duality of cyclic codes. This record gives self-contained Lean proofs of the exact duals and hulls of cyclic and full-length RS codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/449",
+      "relationship": "Open: dual of RS is GRS with explicit multipliers. This record does not use it; it computes the duals from power sums and adds the hulls, their exact sizes and the LCD / self-orthogonal / self-dual classifications."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/454",
+      "relationship": "Open: RS dual distance. Disjoint statement (distance, not the code-dual intersection)."
+    }
+  ],
+  "research_direction": "Summit T5: exact dual structure of Reed-Solomon codes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1016/S0924-6509(08)70530-0",
+        "title": "The Theory of Error-Correcting Codes, Chapters 7, 10",
+        "authors": [
+          "F. J. MacWilliams",
+          "N. J. A. Sloane"
+        ],
+        "relationship": "Reed-Solomon codes as cyclic codes and their duals; this record formalizes the duals of cyclic and full-length RS codes and derives their hulls exactly.",
+        "priority_evidence": "North-Holland Mathematical Library 16, 1977."
+      }
+    ],
+    "discovery_basis": "Power sums over F^x vanish unless (q-1) | t, so pairing an interpolant against a^m isolates one coefficient; the cyclic dual is then the shifted code x RS_(q-1-k) and the hull is read off by unique interpolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-exact-hulls.json",
+    "reproduce": "Run pnp check research/submissions/rs-exact-hulls.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: RSHull.rs_hull."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target, derived the power-sum formulas over F and F^x, the coefficient-extraction pairing, the cyclic and full-length duals, the hulls with exact counts and the LCD / self-orthogonal / self-dual classifications, and wrote all Lean in the artifact. Work done by AI coding agents (Claude) operated by the account holder.",
+    "agent": {
+      "model": "claude",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Covers the two classical evaluation sets (all of F, and F^x); hulls of RS codes on other evaluation sets (and of GRS codes with general multipliers) are not covered. Euclidean dot product only (no Hermitian hulls)."
+}
