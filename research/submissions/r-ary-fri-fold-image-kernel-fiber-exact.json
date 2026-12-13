@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: r-ary FRI fold image, kernel and fibers exact for every challenge, including zero",
+  "claim": "Summit T5 exact image, kernel and fiber structure of the r-ary FRI fold map. Selected theorem FriFold.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F a finite field, q = |F|, 1 <= k, 1 <= r, m = (k-1)/r + 1 = ceil(k/r), a : Fin k -> F the coefficients of a degree < k polynomial, coeff a i = a_i for i < k and 0 else, and the r-ary fold fold r alpha a : Fin m -> F, (fold r alpha a)_t = sum_{j<r} alpha^j * coeff a (t*r+j), the coefficient form of sum_j alpha^j g_j for f(X) = sum_j X^j g_j(X^r). Theorem, jointly, for every challenge alpha including alpha = 0: (1) fold r alpha is surjective onto Fin m -> F (section: embed y at the multiples of r); (2) every fiber has exactly q^(k-m) elements; (3) the kernel of the associated linear map has finrank exactly k - m = k - ceil(k/r) (stated via the proof-free span form kerOf, proved equal to the linear-map kernel internally); (4) fold r alpha a = 0 iff every folded coefficient sum_{j<r} alpha^j * coeff a (t*r+j) vanishes; (5) at alpha = 0 the fold is exactly decimation, (fold r 0 a)_t = coeff a (t*r), yet by (1)-(3) its image is still full and its kernel still has dimension k-m; (6) m <= k <= m*r. Proof: explicit section, fibers are kernel translates so all fibers share one cardinality, counting q^k = q^m * fiber, and kernel cardinality q^(k-m) gives the finrank. Python-verified by brute force over F_2/F_3/F_5/F_7, 1 <= r <= 5, 1 <= k <= 7, every alpha: surjectivity, fiber sizes, kernel characterization, alpha = 0 decimation, section and fiber-translate identities; 542,305 checks, TOTAL FAILS: 0.",
+  "novelty": "Collision searches 2026-12-13 over open+merged pq-theory PRs: 'friFold', 'folding surjective fiber', 'r-ary FRI' and 'fold image kernel' return zero hits; 'FRI fold fiber' returns only #162 (binary proximity loss), #408 (fold-consistency query budget) and #28 (coset-folding proximity gaps). Those ask how many queries force a correct fold or how proximity degrades under folding; none describes the fold map itself. Differentiator in one sentence: this is the exact linear algebra of the r-ary fold map for all r, k and alpha at once -- full image, kernel dimension k - ceil(k/r), every fiber exactly q^(k-m), and the degenerate alpha = 0 case still surjective with the same kernel dimension -- the foundation object under FRI/STIR/WHIR folding, not a query-budget or proximity result and not a new parameter value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/408",
+      "relationship": "Exact FRI fold-consistency query budget: a wrong fold passes at most m-1 representative queries and m passing queries force the fold. It prices checking a claimed fold; it does not compute the image, kernel dimension or fiber sizes of the fold map, nor treat r-ary folds or alpha = 0. No code or dependency is taken from it; the proof here is an explicit section plus fiber counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/162",
+      "relationship": "Exact proximity loss and boundary list mass under binary FRI folding. Proximity of a word to the folded code is a different question from the exact image/kernel/fiber structure of the fold map itself, and it is binary-only. No result, code or dependency is taken from it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Exact m-to-1 Reed-Solomon coset-folding proximity gaps and multi-round adaptive RS-IOPP soundness. Soundness/proximity of the protocol built on folding does not state that the fold map is surjective for every challenge with kernel dimension k - ceil(k/r) and uniform fibers q^(k-m). No result, code or dependency is taken from it."
+    }
+  ],
+  "research_direction": "Summit T5: exact image, kernel dimension and fiber sizes of the r-ary FRI fold map for every challenge.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "HUNT72 gap mining across pq-theory (2026-12-13) found FRI folding represented only by query-budget (#408) and proximity/soundness results (#162, #28); searches 'friFold', 'folding surjective fiber', 'r-ary FRI' and 'fold image kernel' returned zero hits, so the fold map's own image/kernel/fiber structure was open. The statement was derived from the coefficient decomposition f(X) = sum_j X^j g_j(X^r): the g_0 coefficients give a section for every alpha, fibers are kernel translates, and counting q^k = q^m * fiber forces fiber size q^(k-m) and kernel dimension k-m, including the degenerate alpha = 0 decimation. Verified in Python by brute force over F_2/F_3/F_5/F_7, 1 <= r <= 5, 1 <= k <= 7, every alpha, 542,305 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/r-ary-fri-fold-image-kernel-fiber-exact.json",
+    "reproduce": "Run pnp check research/submissions/r-ary-fri-fold-image-kernel-fiber-exact.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact image, kernel dimension and fiber sizes of the r-ary FRI fold map for every challenge including zero."
+  },
+  "limitations": "Coefficient form of the fold for degree < k polynomials over a finite field, 1 <= k and 1 <= r, m = ceil(k/r); evaluation-domain (Reed-Solomon) corollaries, proximity, list-decoding and query soundness are not claimed. The kernel is characterized by its defining folded-coefficient equations together with its exact dimension k-m; no basis is exhibited. Alpha ranges over the field F itself; extension-field challenges are the same proof but not stated."
+}
