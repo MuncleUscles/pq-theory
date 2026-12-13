@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Gabidulin minimum-weight codewords enumerated exactly: kernel classification and subspace count",
+  "claim": "Summit T5 exact enumeration of the minimum-weight codewords of a Gabidulin rank-metric code. Selected theorem GabidulinMin.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F, K finite fields with an F-algebra structure on K, q = |F|, evaluation points g : Fin n -> K linearly independent over F, 1 <= k <= n, linearized evaluation ev a x = sum_{i<k} a_i x^(q^i), rank weight wt a = F-dimension of the span of {ev a (g_j)}, G = F-span of the g_j, kerOf a = F-span of the zero set of ev a, i.e. the kernel of ev a as an F-linear map. Theorem, jointly: (1) a is a minimizer, wt a = n-k+1, iff a != 0 and kerOf a <= G with F-dimension exactly k-1; (2) the number of minimizers is exactly (number of F-subspaces V <= G of F-dimension k-1) * (|K|-1). Proof: rank-nullity for ev a restricted to G gives wt a = n - dim(ker a cap G); a nonzero linearized polynomial of q-degree < k has kernel of F-dimension at most k-1 (root bound for the ordinary polynomial sum a_i X^(q^i) of degree <= q^(k-1)); for every (k-1)-dimensional V <= G a nonzero a vanishing on V exists (k-1 homogeneous K-linear equations in k unknowns) and then ker a = V; the fiber over V is exactly the |K|-1 nonzero K-scalar multiples of any one such a (kill the top coefficient: a difference vanishing on V with zero top coefficient has kernel dimension at most k-2, contradiction). Python-verified by brute force over GF(4)/GF(8)/GF(16)/GF(9)/GF(27) with F the prime field, all 1 <= k <= n, two evaluation sets per n: minimizer iff, exact count and every fiber count; 66,532 checks, TOTAL FAILS: 0.",
+  "novelty": "Collision searches 2026-12-13 over open+merged pq-theory PRs: 'Gabidulin' returns only #233 (half-distance lists for arbitrary centers) and #544 (exact distance n-k+1, attained, unique decoding); 'Gabidulin minimizer' and 'minimum weight Gabidulin' return zero hits. #544 proves the minimum distance and that it is attained; it does not count the codewords attaining it or classify their kernels. Differentiator in one sentence: this is the exact enumeration of minimum-weight Gabidulin codewords -- minimizer iff kernel is a (k-1)-dimensional F-subspace of G, total count (# such subspaces) * (|K|-1), each fiber a single K^* orbit -- an enumeration result, not the distance or decoding result of #544 and not a new parameter value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/544",
+      "relationship": "Open Summit T5 Gabidulin exact distance n-k+1 for linearized-polynomial evaluations, attained, with unique decoding at 2e <= n-k. It establishes the minimum distance; it does not enumerate the minimum-weight codewords, classify their kernels, or count the scalar fibers. No code or dependency is taken from it; the proof here is independent (rank-nullity on G, polynomial root bound, top-coefficient killing)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/233",
+      "relationship": "Open Summit T5 half-distance Gabidulin lists for arbitrary centers. List decoding around arbitrary centers is a different question from enumerating minimum-weight codewords of the code itself; no result, code or dependency is taken from it."
+    }
+  ],
+  "research_direction": "Summit T5: exact enumeration and kernel classification of minimum-weight Gabidulin (rank-metric) codewords.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "HUNT71 gap mining across pq-theory (2026-12-13) found Gabidulin represented only by #233 (half-distance lists) and the then-new #544 (exact distance + unique decoding); searches 'Gabidulin minimizer' and 'minimum weight Gabidulin' returned zero hits, so the minimum-weight enumeration was open. The count formula was derived from rank-nullity on G plus the linearized-polynomial kernel bound and verified in Python by brute force over GF(4)/GF(8)/GF(16)/GF(9)/GF(27), all 1 <= k <= n, two evaluation sets per n (minimizer iff, exact count, every fiber), 66,532 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gabidulin-minimizer-enumeration-exact.json",
+    "reproduce": "Run pnp check research/submissions/gabidulin-minimizer-enumeration-exact.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact enumeration of minimum-weight Gabidulin codewords with kernel classification and scalar-fiber count."
+  },
+  "limitations": "Evaluation points must be F-linearly independent and 1 <= k <= n (the standard Gabidulin regime; outside it the distance formula and the count both change). The count is stated as (# (k-1)-dimensional F-subspaces of G) * (|K|-1); the Gaussian-binomial closed form for the subspace count is not claimed. F and K are finite fields with an F-algebra structure on K; no list-decoding or beyond-half-distance claim is made."
+}
