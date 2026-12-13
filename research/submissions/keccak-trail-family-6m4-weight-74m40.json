@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: 6m+4 Keccak-f[1600] differential trail states weigh at least 74m+40 (16 states: 188, up from 167)",
+  "claim": "For every natural m, any sequence of Keccak-f[1600] state differences a 0, a 1, ... with a 0 nonzero and each of the first 6m+3 transitions realized by its own witness, e.g. round (r i) (X xor a i) xor round (r i) X = a (i+1) for arbitrary round indices r i, the sum of the explicit chi-row restriction weights after lambda (row weights 0/2/3/3-or-4/4 by active-bit count and three-run pattern, as in credited PR #493/#542) over the first 6m+4 states is at least 74m+40. This is a general family bound with slope 74 restriction-weight bits per six states, improving the credited general family of PR #351 (3m+7 states weigh at least 32m+71, slope 32 bits per three states) at every length where both apply: sixteen states weigh at least 188 against the credited frontier 167, twenty-two states at least 262 against 231, and twenty-eight states at least 336 against 295, with the gap growing by 10 bits per six additional states. The proof is induction on m: the base is the credited four-state bound 40 (PR #542), and each step appends a six-state block contributing at least 74 by the credited six-state bound (PR #493), with nonzeroness propagated across the junction transition. Equivalently, every fifteen-transition Keccak-f[1600] differential trail has probability at most 2^-188 in restriction-weight terms, twenty-one bits beyond the previous sixteen-state frontier.",
+  "novelty": "The credited general T2 family is PR #351: 3m+7 consecutive states weigh at least 32m+71, giving sixteen states at least 167 and twenty-two at least 199. Fresh ledger search on 2026-12-13 (369 records, 246 credited) found no credited nine-, eleven-, twelve-, thirteen-, fourteen-, fifteen- or sixteen-state weight bound and no general family with slope above 32 bits per three states; open-PR searches found no competing sixteen-state or general-family claim (open eight-state work targets 78 in PR #450 and 82 in PR #582, and the open residue families 3k+2 >= 32k+14 in PR #450 and 3k+1 >= 32k+2 in PR #190 both sit below this bound at every common length). The step here is to turn the later credited block bounds, 40 for four states (PR #542) and 74 for six states (PR #493), into a general induction family 6m+4 >= 74m+40 whose slope, 74 bits per six states, strictly exceeds the credited family slope at all lengths, in the identical explicit weight formula and independent-witness statement shape as #351/#493/#542 so the bounds are directly comparable.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #351 (credited): 3m+7 consecutive states weigh at least 32m+71",
+      "relationship": "Previous general family and frontier: sixteen states 167, twenty-two states 231; improved here to 188 and 262 respectively, with a strictly larger slope."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #542 (credited): four Keccak-f[1600] differential trail states weigh at least 40",
+      "relationship": "Direct dependency and induction base: applied to states a 0..a 3 for the constant 40."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #493 (credited): six Keccak-f[1600] differential trail states weigh at least 74",
+      "relationship": "Direct dependency and induction step: applied to each appended six-state block for +74 per six states; its closure also supplies Four37.nz for junction nonzeroness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #140 (credited): four-round weight 37 and Trail20/Four37 row-weight infrastructure",
+      "relationship": "Transitive dependency through #493/#542: Four37.nz propagates nonzeroness across junctions, and its rowWeight formula is the wt used here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #531 (credited): seven states weigh at least 76; PR #615 (submitted): ten states weigh at least 114",
+      "relationship": "Same contributor's fixed-length instances of this block composition; this submission is the general family for all m, strictly stronger than any single fixed length."
+    },
+    {
+      "reference": "Daemen and Van Assche, Differential propagation analysis of Keccak, FSE 2012",
+      "relationship": "Origin of the restriction-weight trail-bound method formalized by the credited T2 ladder; cited as in PR #493."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail bounds: general family 6m+4 states >= 74m+40, slope above PR #351.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared credited T2 bounds in the pq-theory ledger (fresh pnp list, 369 records, 2026-12-13) and open research PRs: the general family sat at 3m+7 >= 32m+71 (PR #351), while later credited blocks give four states 40 (PR #542) and six states 74 (PR #493), a per-state slope above the family slope. Searches for nine- through sixteen-state weight bounds and general families found no competing credited or open claim. The junction step is nonzeroness propagation (PR #140 Four37.nz, via the #493 closure); the family is proved by induction on the number of appended six-state blocks."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-trail-family-6m4-weight-74m40.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-trail-family-6m4-weight-74m40.json --lean, or hosted preflight on the PR."
+  },
+  "dependencies": [
+    {
+      "id": "pr-542-7124460df057-71a81b25b88b",
+      "use": "Base case m = 0: apply keccak_f1600_four_round_weight40 to the first four states a 0, a 1, a 2, a 3.",
+      "importance": "Numerical base of the induction: the constant 40 in 74m + 40."
+    },
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "Induction step: apply KNBench.keccak_f1600_six_round_weight74 to each appended six-state block; Four37.nz from its closure propagates nonzeroness to the block start.",
+      "importance": "Numerical step of the induction: +74 per six states, the slope of 74m + 40, plus nonzero propagation."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that the credited block bounds 40 (four states) and 74 (six states) have a per-state slope above the credited general family 3m+7 >= 32m+71, formulated the induction family 6m+4 >= 74m+40, and formalized the induction with junction nonzeroness propagation in Lean."
+  },
+  "limitations": "Individual differential trails only; does not bound a differential summed over trails (hull). The family covers lengths 6m+4 only and does not by itself improve other residue classes or the four-state 40 / six-state 74 block bounds. Tightness is not claimed: no trail attaining 74m+40 is exhibited, and the true frontier may be higher. The bound inherits the independent-witness hypothesis shape of PR #351/#493/#542: each transition is witnessed separately, with no common-message or parity/sparsity hypothesis. The m = 1 instance (ten states, 114) coincides with the contributor's submitted PR #615; the new content is the general family for all m, in particular sixteen states at 188 and beyond."
+}
