@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: optimal extra chain exposures for a target-sum Winternitz signature, all maximizers characterised by a one-step balance rule",
+  "claim": "Selected theorem ChainBudget.optimal_exposure. Fix a target-sum Winternitz (WOTS+C) signature with chain length B and reversed digits d_i = B - a_i (d i <= B), total T = sum d_i. Exposing extra earlier chain steps raises the known reverse position of chain i to c_i with d_i <= c_i <= B; a budget b of extra steps means sum c_i = T + b (b at most the total headroom). A target-sum word with reversed digits x is then computable by forward hashing iff x <= c coordinatewise and sum x_i = T, so the reachable count is the size of the layer {x : x <= c, sum x = T}. The theorem proves (1) an optimal allocation exists, and (2) a feasible allocation c maximises the count iff for all i, j with d i < c i: c i <= c j + 1 or min b T <= c j. So the optimum is exactly the balanced allocations (every coordinate that received extra exposure is within one of the minimum), plus the saturated ones where every coordinate covers min(b, T). Proof: a unit transfer from a capacity A to a smaller C injects the old layer into the new one (map saturated pairs (A, y) to (A + y - C - 1, C + 1)); if A >= C + 2 and b, T > C the new face gains a word, giving strict improvement; competitors are moved toward a balanced candidate by excess/deficit transfers; the involution x -> c - x swaps layers T and b, settling the saturated case. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked on 2026-12-13 against pq-theory PRs 1-504 (open, closed, merged) mentioning Winternitz, WOTS, checksum, target-sum, chain or XMSS, and the closest bodies. #478 proves an antichain threshold for appended checksums; #78 and #32 treat target-sum grinding and signing games; #156 and #456 bound chain inversion; #12, #58, #364, #412, #424 give unforgeability bounds or attacks; #211 concerns Merkle checkpoints. None optimises the number of target-sum words reachable after extra chain exposures or characterises all maximisers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/478",
+      "relationship": "Antichain threshold for appended Winternitz checksums; here the code is a fixed-sum layer and the question is the size of its reachable part after extra exposures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "leanXMSS with target-sum grinding, a security game; no exposure allocation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/156",
+      "relationship": "QROM inversion of a tagged Winternitz chain; bounds inversion, not the combinatorics of reachable target-sum words."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/456",
+      "relationship": "Tagged chain inversion budget in the bidirectional QRPM; different object."
+    }
+  ],
+  "research_direction": "Summit T1.5: one WOTS+C signature, exact worst-case combinatorics of forgeable target-sum words under partial chain exposure",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Exhaustive enumeration at B = 4 suggested that balanced allocations are optimal with ties at saturation; the transfer injection and reflection arguments prove it for every size."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-target-sum-optimal-exposure.json",
+    "reproduce": "Run pnp check research/submissions/wots-target-sum-optimal-exposure.json and pnp preflight PR_NUMBER --wait on the pinned verifier (protocol 3e136388). Selected theorem: ChainBudget.optimal_exposure."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the exposure allocation problem, proved the balance and saturation criterion and wrote all Lean in the artifact. Work done by AI agents operated by the account holder."
+  },
+  "limitations": "Purely combinatorial. It does not claim that an adversary can choose such exposures, that every reachable word is realised by hashing a message, or any forgery probability; it is an exact worst-case input to a leakage or partial-inversion analysis."
+}
