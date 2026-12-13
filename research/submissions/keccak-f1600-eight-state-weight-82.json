@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: every Keccak-f[1600] differential trail over eight states (seven witnessed transitions) has weight at least 82",
+  "claim": "Selected theorem keccak_f1600_eight_round_weight82: PR #420's keccak_f1600_five_round_weight49 statement form (pinned EthLib Keccak round and lambda, the exact row restriction weight written out) extended to eight states: for all round indices p q r s t u v and all states a b c d e f g h with a nonzero and real round-transition witnesses a -> b -> ... -> h, 82 <= wt a + ... + wt h. Write A..H for the eight weights. (1) h outside theta's column-parity kernel: PR #140's outside_weight on the last transition gives G+H >= 18, and PR #140's tri32 on a..d and on d..g gives A+B+C >= 32 and D+E+F >= 32, so the total is at least 82. (2) h in the kernel: PR #420 gives A+B+C+D+E >= 49, and the new lemma lastThree gives F+G+H >= 33. Proof of lastThree: assume F+G+H <= 32. PR #92's sixteen_le_rows on g -> h forces every active row of lambda(g) and lambda(h) to cost exactly 2, so these rows are singletons. If h lies in one slice, PR #140's oneSlice32 gives F >= 32 (g in the kernel is impossible there), contradiction since H >= 2; otherwise PR #420's kern6 gives H >= 6. If g is outside the kernel, PR #92's no_single_of_kernel and c4_14 give F+G >= 28, contradiction. If g is in the kernel, R(g)+R(lambda g) <= 13, so PR #92's c2_shape applies; its two s=2 shapes are excluded by fb and c2B, and the rest give R(g) >= 6 by R_ge_A. Bit count is preserved by lambda on kernel states, and with singleton rows R(lambda g) = bits(g) >= R(g) and R(lambda h) = bits(h) >= R(h) = R(lambda g), forcing at least 18 active rows, contradiction.",
+  "novelty": "Checked on 2026-12-13 against all 576 pq-theory PRs and the live bricks list: no open or credited PR states 81 or 82 for eight states. The closest precedents are PR #450 (pending), whose middle conjunct states the same eight-weight sum with the same weight and independent-witness model and gives 78; PR #177 (credited), a general 3k+2 restriction-weight law whose eight-term specialization gives 72; PR #426 (credited), a distinct product-of-counts result with exponent 74 and no compatibility hypothesis; and PR #348 (80), closed after timeouts. The value 82 is also implied, by adding PR #140's two-state bound 8, by the credited six-state bound 74 (PR #493, same account), and Mella, Daemen and Van Assche (ToSC 2017) report at least 92 over six rounds, which extends to eight states. So this is a formalization of an explicit eight-state statement, not a new cryptanalytic fact. The new content is the three-round tail lemma lastThree for a last state in the kernel, which gives a route depending only on PR #420 (and its own dependencies), not on PR #493's heavy closure.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Dependency: credited five-state bound 49. Its theorem appears in the final proof term and gives A+..+E >= 49 in the kernel case; its kern6, nrows, rows_weight and rows_same are called, never copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/140",
+      "relationship": "Dependency: credited four-round bound 37; tri32, outside_weight, oneSlice32, forward_slices, kernel_pair, on_transport and the Trail20 framework are reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Dependency: exact three-round bound 32; sixteen_le_rows, c2_shape, c2B, fb, R_ge_A, no_single_of_kernel and c4_14 carry the lastThree argument."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Credited six-state bound 74 (same account). Together with PR #140's two8 it already implies 82 for eight states; this record does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/177",
+      "relationship": "Credited general 3k+2 restriction-weight law; its eight-term specialization gives 72, improved here to 82."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/450",
+      "relationship": "Pending: same eight-weight sum, same weight function and witness model, bound 78. This record does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/426",
+      "relationship": "Credited product-of-counts (trail probability) form with exponent 74 over eight transition counts; a distinct statement."
+    },
+    {
+      "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf#page=3",
+      "relationship": "Mella, Daemen and Van Assche (ToSC 2017): computer-assisted bounds, at least 92 over six rounds, which by nonnegative extension exceeds 82 for eight states. This record formalizes a weaker bound in Lean and claims no discovery."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports by computer search at least 92 over six rounds, which implies the present value for eight states.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "No discovery is claimed. The value is implied by published computer searches and, inside this repository, by PR #493 plus PR #140's two8. The new block contains no decide tables; every case is proved in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-eight-state-weight-82.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-eight-state-weight-82.json --lean with the track-pinned tools (Policy v7, six kernels). Selected theorem keccak_f1600_eight_round_weight82; dependencies pr-92-c3036d38492c-226234d37f41, pr-140-d777f971c78a-0b5b5824db6b, pr-292-f2a764b4411f-9484c355db23, pr-420-5984b990184c-d4a9bf0ebea4. Locally, Lean 4.36.0 compiles the new block against cached dependencies in 43 s; the monolithic assembly of all four dependencies plus this bundle compiles in 643 s on 2 CPUs, versus 614 s and the same peak memory for PR #420's own assembly (hosted: 1640 s). Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "KeccakTrail.keccak_three_round_trail_weight appears in the final proof term; sixteen_le_rows, c2_shape, c2B, fb, R_ge_A, no_single_of_kernel and c4_14 are applied in lastThree.",
+      "importance": "Essential: it saturates the rows of the last two rounds and excludes every kernel shape in lastThree."
+    },
+    {
+      "id": "pr-140-d777f971c78a-0b5b5824db6b",
+      "use": "keccak_f1600_four_round_weight37 appears in the final proof term; tri32 (twice), outside_weight, oneSlice32, forward_slices, kernel_pair, on_transport and the Trail20 framework are reused.",
+      "importance": "Essential: the whole outside-kernel case and the one-slice case come from it."
+    },
+    {
+      "id": "pr-292-f2a764b4411f-9484c355db23",
+      "use": "keccak_f1600_four_round_weight38 appears in the final proof term; it is transitive support through PR #420.",
+      "importance": "Supporting: transitive dependency of PR #420, whose five-state bound carries the kernel case."
+    },
+    {
+      "id": "pr-420-5984b990184c-d4a9bf0ebea4",
+      "use": "keccak_f1600_five_round_weight49 appears in the final proof term and is applied to a..e in the kernel case; kern6, nrows, rows_weight and rows_same are called in lastThree.",
+      "importance": "Essential: the five-state prefix bound 49 in the kernel case."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x184de39FC02616D4A1e4e8E56A37F838eD42aD29",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder coordinated Codex and Claude on this formalization. Codex found the eight-state case split and wrote lastThree, kerGrowth and eight82. Claude wrote the selected-theorem wrapper, the dependency setup, assembly, timing and this record. The five-state bound is PowerVANO's (PR #420); the earlier bounds come from PRs #292, #140 and #92."
+  },
+  "limitations": "Proves 82 for eight states, which already follows from the credited six-state bound 74 plus two8. We do not determine the exact minimum or bound a full differential obtained by summing trails. Hosted cost is dominated by re-checking PR #420's closure."
+}
