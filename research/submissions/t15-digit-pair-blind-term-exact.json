@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: exact blind term for an arbitrary Winternitz digit pair, success at most 1/(C-2) with equality iff the guess avoids both disclosures",
+  "claim": "DigitPairBlind.result closes the arbitrary digit-pair gap stated in credited pr-456's limitations ('the forgery target here is digit zero. No adaptive full-signature, arbitrary digit-pair, multi-chain or XMSS theorem... The width condition is sufficient, not shown necessary') at the exact counting level of the tagged chain. Positions i (target digit), j (disclosed digit) and k (disclosed tip) are arbitrary distinct positions of an injective chain tuple f : Fin n -> alpha, C = |alpha|; a zero-query adversary seeing f j and f k outputs G (f j) (f k) and succeeds iff it equals f i. The result proves: (1) (C-2) * #{successful chains} <= #{chains} for every digit pair (i,j), so the blind success probability is at most 1/(C-2) independent of the digit gap, the chain length and which digit was disclosed; (2) equality holds iff G (f j) (f k) never repeats either disclosed value, so the bound is attained exactly by guesses avoiding the disclosed pair and every guess that sometimes repeats a disclosure is strictly worse; (3) #{chains} = C.descFactorial n; (4) if C < n there are no injective chains at all, so the width condition is necessary, not merely sufficient. Mechanism: swapping the target value f i with any of the C-2 fresh values outside the disclosed pair injects successful chains times fresh values into all chains, because success determines f i from the disclosures, so the swap is reversible.",
+  "novelty": "Credited pr-456 proves the bidirectional QRPM bound for the digit-zero target with disclosed positive digit and tip, plus a reverse-count converse for ordinary tip verification; its limitations explicitly exclude arbitrary digit pairs and necessity of the width condition. Open neighbours are different objects: pr-547 is the classical endpoint-binding extraction trichotomy, pr-156 the QROM length-factor-free inversion bound, pr-555 multi-chain extraction, pr-508 target-sum exposures (searched 2026-12-13: blind / digit-pair titles appear only in credited pr-456 and pr-547). No open or credited work gives the exact blind term as a function of an arbitrary digit pair. The content here is the exact constant 1/(C-2) with its equality characterization (attained iff the guess never repeats a disclosure) and width necessity, obtained by a reversible target-value swap injection rather than a union bound over steps, which is why no chain-length or digit-gap factor appears.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/456",
+      "relationship": "Credited: tagged Winternitz chain inversion in the bidirectional QRPM, digit-zero target, unavoidable blind term for ordinary verification. Its limitations state no arbitrary digit-pair theorem and width condition sufficient not shown necessary; this result closes exactly those two points at the counting level for every digit pair, with equality characterization. No dependency pinned; the counting is self-contained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/547",
+      "relationship": "Open neighbour: classical endpoint-binding trichotomy (honest position, hash collision, backward extension). Different statement: extraction from an endpoint-reaching value, no blind-term counting and no digit-pair success probability."
+    }
+  ],
+  "research_direction": "Summit T1.5: leanXMSS WOTS+C tagged chain inversion, exact blind term for arbitrary digit pairs.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/456",
+        "title": "T1.5: Tagged Winternitz chain inversion in the bidirectional QRPM: one query budget and an unavoidable blind term",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited QRPM inversion bound whose limitations (arbitrary digit-pair excluded, width condition not shown necessary) are the gap this submission closes at the exact counting level.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Closing the limitation stated in credited pr-456 (no arbitrary digit-pair theorem; width condition sufficient, not shown necessary): for a successful chain the target value is determined by the two disclosures, so postcomposing with the transposition of the target value and any fresh value outside the disclosed pair is an injection from successful chains times C-2 fresh values into all injective chains, giving the exact 1/(C-2) blind term with equality iff the guess never repeats a disclosure; descFactorial counting gives width necessity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t15-digit-pair-blind-term-exact.json",
+    "reproduce": "pnp check research/submissions/t15-digit-pair-blind-term-exact.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Imports: Mathlib.Tactic, Mathlib.Data.Fintype.CardEmbedding. Selected theorem DigitPairBlind.result; swapVal transposition injection, fiber count C-2 fresh values per successful chain, equality via surjectivity of the swap map, descFactorial chain count. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the target from credited pr-456's stated limitations, designed the reversible target-value swap injection giving the exact digit-pair blind term and equality characterization, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This is the exact zero-query counting core for an arbitrary digit pair in the injective tagged-chain model, not a QRPM/QROM query bound: no coherent queries, no adaptive full-signature or multi-chain theorem, and no statement about guesses that use oracle access are claimed. The two disclosures are the digit value and the tip; disclosing further chain values changes the constant by the same swap argument but is not stated here. Equality is characterized over realized disclosed pairs of injective chains."
+}
