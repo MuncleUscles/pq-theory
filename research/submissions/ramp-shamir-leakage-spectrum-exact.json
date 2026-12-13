@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ramp Shamir leakage spectrum exact: image, fibers, compatible secrets, privacy and reconstruction thresholds",
+  "claim": "Summit T5 exact leakage spectrum of ramp Shamir secret sharing, i.e. of the Reed-Solomon evaluation map with the secret in the low coefficients. Selected theorem RampShamir.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F a finite field, q = |F|, secret size s >= 1, randomness r, threshold k = s + r, dealer coefficients a : Fin (s+r) -> F, secret = first s coefficients, t shares ev(a)_j = sum_i a_i x_j^i at distinct nonzero points x_j. Theorem, jointly: (1) the joint map a |-> (secret, shares) has image of size exactly q^min(s+r, s+t); (2) every nonempty fiber has size exactly q^(r-t) (truncated subtraction); (3) for every attainable share vector y, the number of compatible secrets is exactly q^min(s, s+r-t), uniformly in y; (4) the leaked dimension s - min(s, s+r-t) equals min(s, t-r): zero leakage up to r shares, then one secret dimension per extra share, saturating at s; (5) perfect privacy (every secret compatible with every attainable y) holds iff t <= r = k - s; (6) shares determine the secret iff s + r = k <= t. Proof: fibers are translates of the kernel; the kernel is the vanishing space of degree < r polynomials at the t points (the x^s factor is nonzero), counted by the polynomial root bound and Lagrange interpolation surjectivity; compatible secrets are counted by partitioning a share fiber by secret value. Python-verified by brute force over F_2/F_3/F_5/F_7/F_11, all 1 <= k <= 5, 0 <= s <= k, t <= 5: image size, fiber size, compatible-secret count, privacy and reconstruction thresholds; 1,408 checks, TOTAL FAILS: 0.",
+  "novelty": "No secret-sharing result exists on the track: collision searches 2026-12-13 over open+merged pq-theory PRs ('secret sharing', 'ramp secret', 'leakage spectrum', 'privacy threshold Reed', 'Shamir' returning only Fiat-Shamir) all returned zero relevant hits. Credited Summit T5 work covers RS hulls, agreement maxima, GRS coincidence and twisted-RS MDS criteria; none counts the fibers of the joint (secret, shares) evaluation map or the compatible-secret spectrum. Differentiator in one sentence: this is the exact privacy/leakage tradeoff curve of ramp Shamir for every s, r, t at once -- image, fiber and compatible-secret counts plus both threshold iffs -- a different class of result from hull/agreement/MDS criteria, not a new parameter value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/502",
+      "relationship": "Open Summit T5 RS hulls for cyclic F* and full F with trivial multiplier. Hull dimension is a self-duality invariant of the code; it does not count evaluation-map fibers, compatible secrets, or privacy/reconstruction thresholds. No code or dependency is taken from it; the proof here is independent (kernel translation, root bound, Lagrange surjectivity)."
+    }
+  ],
+  "research_direction": "Summit T5: exact fiber and leakage counts for the Reed-Solomon evaluation map (ramp Shamir privacy spectrum).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "HUNT70 gap mining across pq-theory found secret sharing entirely absent (searches 'secret sharing', 'ramp secret', 'leakage spectrum' zero hits; 'Shamir' only Fiat-Shamir). The spectrum formulas were derived from kernel dimension of the joint (secret, shares) map and verified in Python by brute force over F_2/F_3/F_5/F_7/F_11, all k <= 5, s <= k, t <= 5 (image, fibers, compatible secrets, privacy/reconstruction thresholds), 1,408 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ramp-shamir-leakage-spectrum-exact.json",
+    "reproduce": "Run pnp check research/submissions/ramp-shamir-leakage-spectrum-exact.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact ramp Shamir leakage spectrum -- image, fiber and compatible-secret counts with privacy and reconstruction threshold iffs."
+  },
+  "limitations": "Share points must be distinct and nonzero (standard Shamir; a share at 0 would expose the constant coefficient and change the spectrum), and the secret is the first s coefficients with threshold k = s + r. Counts are exact cardinalities, equivalently dimensions since all fibers are kernel translates; no computational or quantum adversary model is claimed, and t shares are a fixed set, not adaptive share selection."
+}
