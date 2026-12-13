@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4/T2.5: adaptive PRP/PRF switching lemma exact, collision test optimal, advantage 1-fall(N,q)/N^q",
+  "claim": "Switching.switching_exact_optimal. For every adaptive decision-tree strategy making q<=N distinct queries to an oracle alpha->alpha with |alpha|=N: (1) every Bool test P on the answer transcript satisfies |#{H:P(run H)}*N! - #{pi bijective:P(run pi)}*N^N| <= (N^N-fall(N,q)*N^(N-q))*N!, i.e. random-function vs random-permutation advantage at most 1-fall(N,q)/N^q; (2) the nodup-answer count is exactly fall(N,q)*N^(N-q) for every strategy, so adaptivity is useless; (3) bijective oracles always give nodup answers; (4) the collision test attains the bound exactly (#{H:collision}=N^N-fall(N,q)*N^(N-q), #{pi:collision}=0); (5) birthday bound 2N*#{collision}<=q(q-1)N^N. Key scaling identity: (N-q)!*#{H:nodup and P}=N^(N-q)*#{pi:P}, proved by induction on the strategy with a swap-fiber count on the permutation side.",
+  "novelty": "The PRP/PRF switching lemma is classical and disclosed as such. The content is the exact adaptive form: optimality over ALL transcript tests (not just the collision test), the exact advantage 1-fall(N,q)/N^q with equality for the collision test, and adaptivity-uselessness for arbitrary decision trees, formalized from first principles. This is the exact bridge between the permutation-based sponge of T2.5 (Keccak-f is a permutation) and the random-oracle model of T1. Neighbours are sponge-probe optimal distinguishers, sponge transcript laws and the classical collision count; none compares random permutation against random function or proves test optimality.",
+  "prior_art": [
+    {
+      "reference": "Sponge capacity birthday distinguisher (credited on this track, rung T2.5)",
+      "relationship": "Capacity collisions detectable at birthday scale; this paper gives the exact permutation-vs-function switching advantage that underlies sponge/RO modelling."
+    },
+    {
+      "reference": "Exact threshold for the output-collision test as optimal distinguisher for aligned sponge probes (credited on this track, T2.5)",
+      "relationship": "Optimality of a collision test for sponge probes against a random function; here optimality is over all tests for a random permutation against a random function, with exact advantage."
+    },
+    {
+      "reference": "Bellare-Rogaway / Maurer, PRP/PRF switching lemma (classical)",
+      "relationship": "Classical source of the switching bound q(q-1)/(2N); the exact adaptive advantage, test optimality and equality case are formalized here."
+    }
+  ],
+  "research_direction": "T1.4/T2.5: reusable oracle-model library; exact bridge between permutation-based sponge and random-oracle model",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2004/331",
+        "title": "On the (in)security of the Davies-Meyer mode / PRP-PRF switching background",
+        "authors": [
+          "Mihir Bellare",
+          "Phillip Rogaway"
+        ],
+        "relationship": "Classical background for the PRP/PRF switching lemma; exact adaptive optimality proved here from first principles.",
+        "priority_evidence": "Classical background; no priority claimed for the switching lemma concept."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs (open+closed+merged) for switching lemma, PRP PRF, permutation versus function, collision test, optimal distinguisher, adaptive distinguisher, transcript collision, indifferentiability: only hit is the credited sponge-probe optimal distinguisher, which compares sponge probes to a random function, not a random permutation to a random function; no prior merit rejection of this result found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/adaptive-prp-prf-switching-exact-optimal.json",
+    "reproduce": "Run pnp check research/submissions/adaptive-prp-prf-switching-exact-optimal.json --lean under Policy v7. Select Switching.switching_exact_optimal; its five conjuncts are test optimality, exact nodup count, bijective nodup, collision-test equality, and the birthday bound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the adaptive switching lemma: decision-tree strategy model, scaling identity by strategy induction, swap-fiber permutation count, test optimality, collision-test equality and birthday bound."
+  },
+  "limitations": "Classical (non-quantum) queries with distinct query points and q<=N; test sees only the answer transcript (queries are determined by it and the strategy). No concrete Keccak-f[1600] instantiation; quantum switching is the compressed-oracle rung work."
+}
