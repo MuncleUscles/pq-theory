@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact adaptive grinding failure law in the QRPM -- hypergeometric ratio, independent of the adaptive strategy",
+  "claim": "AdaptiveGrinding.adaptive_grinding_failure_exact (Lean 4.36.0): let alpha be a finite type of N digest cells, S a finset of target-sum codeword digests, G a grinding budget, and sigma : List alpha -> alpha any adaptive grinding strategy whose trial cells are always distinct (queries sigma a is nodup for every answer history a; the strategy sees the whole digest history before choosing the next message/randomizer cell, as in randomized-message-hash signing with adaptive requests). Digests are values of a uniform permutation pi of alpha -- sampling without replacement, as in the bidirectional QRPM of the credited multi-step WOTS+C/Merkle result, whose limitations state 'No randomized message hash, grinding ... is proved'. Then exactly: #{pi : every one of the G grinding answers avoids S} * N.descFactorial G = (N - |S|).descFactorial G * N!, i.e. the grinding failure probability is exactly the hypergeometric ratio (N-|S|).descFactorial G / N.descFactorial G, for every adaptive strategy sigma. In particular there is no factor for adaptivity, no slots factor, and no union-bound loss over the G trials; the without-replacement (QRPM) law replaces the independent-trials (QROM) law (1 - |S|/N)^G, and is strictly smaller when G >= 2 and 0 < |S| < N. This is the exact grinding-window term that the credited adaptive upstream leanXMSS QROM bound leaves as an untight artifact (its limitations: the additive grinding term 'is an artifact incurred by this reduction (not shown tight; no matching lower bound is proved)'), here proved exact in the permutation model where grinding is not yet modelled at all.",
+  "novelty": "Credited neighbours leave exactly this gap: the QRPM adaptive WOTS+C/Merkle SUF result explicitly excludes randomized message hash and grinding; the QROM grinding result (target-sum grinding + seed keys) is non-adaptive ('Signing is non-adaptive: S and the messages m0 are fixed'); the randomized-hash adaptive QROM result does not model grinding ('Grinding is not modelled'); the adaptive upstream leanXMSS QROM result models grinding but its grinding term is an untight reduction artifact with no matching lower bound. New here: (1) the first exact grinding failure law under fully adaptive trial-cell choice in the permutation (QRPM) model, with equality, not a bound; (2) the mechanism -- every injective answer tuple has exactly the same number of realizing permutations, proved by conjugation transport answers_conj: if rho carries one tuple's adaptive trial inputs to another's and tau carries its answers to the other's, then tau * pi * rho^-1 realizes the second tuple whenever pi realizes the first, even though the adaptive query points themselves depend on the answer history; (3) the resulting hypergeometric closed form via descFactorial counting of injective tuples and of bad tuples. Searched 2026-12-13: open pq-theory PRs matching hypergeometric / without replacement / grinding failure: none; open grinding matches are the target-sum Winternitz exposure items (#508/#478, chain exposures, not a grinding-window law); credited research contains the four neighbours above and no adaptive grinding failure law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-qrpm-adaptive-wotsc-xmss.json",
+      "relationship": "Credited bidirectional-QRPM adaptive multi-step WOTS+C/Merkle SUF. Its limitations explicitly exclude randomized message hash and grinding; this result supplies the exact grinding-window law in that permutation model. No dependency pinned; the permutation/digest-cell abstraction is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability.json",
+      "relationship": "Credited QROM target-sum grinding + seed-derived keys SUF, non-adaptive signing, independent-trials digest model. Different model (QROM vs QRPM without replacement) and no adaptivity; its bound has no G factor but is an upper bound, not an exact failure law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-mu-xmss-randomized-hash-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "Credited randomized-message-hash adaptive QROM SUF; limitations state grinding is not modelled. This result adds the grinding window with adaptive trial choice, in the QRPM."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "Credited adaptive upstream leanXMSS QROM SUF with grinding window; limitations state its additive grinding term is a reduction artifact, not shown tight, no matching lower bound. This result proves the grinding failure probability exactly (equality) in the permutation model."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS concrete budgets -- exact grinding/randomized-hash window law in the QRPM.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-qrpm-adaptive-wotsc-xmss.json",
+        "title": "T1: Adaptive strong unforgeability of multi-step WOTS+C and Merkle signatures in the bidirectional QRPM",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited QRPM model and the explicit 'no randomized message hash, grinding' limitation this result addresses.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+        "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS with zero slots loss",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited adaptive grinding bound whose grinding term is stated untight with no matching lower bound; motivates the exact law.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-13."
+      }
+    ],
+    "discovery_basis": "The four credited neighbours (QRPM adaptive SUF without grinding; QROM grinding non-adaptive; randomized-hash adaptive without grinding; adaptive upstream with untight grinding term) leave the exact adaptive grinding failure probability open in every model. Key observation: although adaptive trial inputs depend on the answer history, conjugation by permutations carrying trial inputs and answers separately transports realizations between any two injective answer tuples, so all fibres are equinumerous and the failure count is hypergeometric exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrpm-adaptive-grinding-failure-exact.json",
+    "reproduce": "pnp check research/submissions/t1-qrpm-adaptive-grinding-failure-exact.json with the track-pinned tools (Policy v7, pin 3e136388). No dependencies. Selected theorem AdaptiveGrinding.adaptive_grinding_failure_exact; queries/answers (adaptive strategy and its digest history), answers_conj (conjugation transport between answer tuples), fiber_card_eq (all fibres equinumerous), ansEmb (answer tuple as embedding). Local Lean 4.36.0 compile with --trust=0 against Mathlib (pin fc4f59e): exit 0, axioms propext, Classical.choice, Quot.sound only (axiom audit via #print axioms on the selected theorem)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Identified the exact adaptive grinding failure law as the common gap of the four credited neighbours, designed the conjugation-transport fibre argument (trial inputs and answers carried by separate permutations, which is what makes adaptivity free), formalized the strategy/history model and the descFactorial counting, compiled and packaged the proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This is the grinding-window law, not a full SUF theorem: it counts permutations whose G adaptive grinding answers all miss the codeword set S, in the digest-cell abstraction of the QRPM (uniform permutation on cells), not the byte-level Keccak-f sponge or the full chain/Merkle forgery game; composing it with the credited QRPM adaptive SUF bound is not done here. Trial cells must be distinct (the strategy hypothesis); a signer that repeats a trial cell wastes budget and is not modelled. The strategy is classical (digest history is classical, as in signing); quantum superposition grinding queries are not modelled. The equality is exact for every G, including G > N - |S| (failure count zero) and G > N (no such strategy exists, both sides zero)."
+}
