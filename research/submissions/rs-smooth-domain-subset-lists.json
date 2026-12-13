@@ -1,0 +1,103 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: on every smooth (FRI) domain of h*s points the Reed-Solomon code of dimension h*m has C(s-1,m+1)/s codewords at agreement h*m+2h-1, any field",
+  "claim": "One Lean theorem, `RSSmoothList.result`, Mathlib only, no dependencies. F is any field, D a finite set of evaluation points, n = |D|. HasList D k L r, the only definition in the statement: some word y : F -> F has L+1 distinct polynomials of degree < k, each differing from y on at most r points of D. A smooth domain is n points that are all roots of X^n - a (a coset of the n-th roots of unity), as in FRI, STIR and WHIR.\n\n(1) Folding. If phi of degree m >= 1 maps D into G and |D| = m|G|, then HasList G k' L r' gives HasList D (m(k'-1)+1) L (m r').\n(2) Subset lists. D smooth, n = h s, h >= 1, 1 <= m <= s-2, L s < C(s-1,m+1). Then HasList D (h m) L (h(s-m-2)+1): the code of dimension k = h m has at least ceil(C(s-1,m+1)/s) codewords at agreement k+2h-1. This is the finite theorem of IACR ePrint 2026/2245, here for every coset, every h >= 1 and every field.\n(3) Rate 1/2, every h >= 1. n = 8h: three codewords within 2h+1, one step past the unique decoding radius 2h. n = 16h: 313 codewords within 3n/8+1. n = 32h: 8,286,954 codewords within 7n/16+1.\n(4) Near capacity at rate 1/2. n = 2mh, m >= 2, 24 m^2 L < 4^m: HasList D (m h) L (h(m-2)+1). At least 4^m/(24 m^2) codewords at agreement fraction 1/2 + 1/m - 1/n; with eta = 1/m this is 2^((2-o(1))/eta), the ePrint's exponent at rate 1/2.\n(5) Any fold. phi as in (1), k' >= 2, k'+3t+1 <= |G|, u <= m t: three codewords of dimension k = 3u+m(k'-1)+1 within r = m(|G|-k'-t)-2u. If |G| = k'+3t+1 then 3r = 2(n-k)-(m-2).\n\nWhat it settles here. The credited #85 and #91 prove that generic points have at most L codewords when (L+1)r <= L(n-k), and state that the smooth domains of FRI and WHIR are not shown to be good. They are not. By (3), for n = 8h, h >= 2, k = n/2 there are three codewords at r = 2h+1 with 3r <= 2(n-k); generic points have at most two up to 8h/3. List size 2 fails one step past unique decoding (below the Johnson radius 0.293 n once n >= 24); the 313 and 8,286,954 codewords are beyond Johnson. In general the radius of (2) satisfies (L+1)r <= L(n-k) once h(2L-(s-m-2)) >= L+1. By (5) list size 2 also fails on every domain with a polynomial fold of degree m >= 2; #85's bad tuple (1,-1,2,-2,3,-3) is phi = x^2, |G| = 3, k' = 2, t = u = 0.\n\nProof of (2). G = {x^h : x in D} has s points, all roots of X^s - a. Fix t0 in G. For the (m+1)-subsets T of G without t0, prod_{t in T}(-t) is a root of X^s - ((-1)^s a)^(m+1), so by pigeonhole L+1 of them share one value c. Then prod_{t in T}(X - t) = X^(m+1) + X R_T + c with deg R_T < m, so R_T(t) = (-t^(m+1) - c)/t on T: one word on G, L+1 polynomials, m+1 agreements each. Pull back by x -> x^h and multiply by B, which vanishes on h-1 points over t0: B R_T(X^h) has degree < h m and agrees with one word on the h(m+1) points over T and the roots of B. (4) is (2) with s = 2m and 4^m <= 2m C(2m,m).\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes; standard axioms only; no sorry.",
+  "novelty": "On this track. No credited record and no PR up to #590 proves a list-size lower bound on smooth domains. #85 (475 points) and #91 (900) give the upper bounds on generic points and name smooth domains as open. #447 and our open #581 concern radii above L(n-k)/(L+1), where lists exist on every domain. #551 (225) studies one antipodal fold over the rationals below Johnson. Records that mention the near-capacity papers (for example #30) cite them as background.\n\nIn the literature. Part (2) is the finite theorem of Al Kindi, An improved near-capacity lower bound for Reed-Solomon lists on multiplicative subgroups (IACR ePrint 2026/2245, September 2026). Its abstract says it improves the antipodal bound of Arnon, Boneh and Fenzi and builds on Krachun, Kazanin and Haboeck (ePrint 2026/782). No priority is claimed for (2) or for the exponent in (4). I could read only the ePrint's abstract page (the PDF was not reachable from my environment). The proof here was written from the statement; it may coincide with the paper's.\n\nWhat this record adds: a kernel-checked proof; the statement for cosets, for h = 1 and over every field; the folding lemma (1) for any polynomial map; the explicit rate-1/2 bound (4); part (5), my own elementary construction, which reaches additive domains and may be folklore (I know no reference); and the link to this track's generic-point theorems. I do not know whether the instance 'three codewords one step past unique decoding' is written down in the literature; it is the case s = 8, m = 4 of the ePrint's theorem.\n\nSearch, 2026-12-13 13:23 UTC: records and artifacts on research at 2d707d700321, titles of PRs up to #590, the evidence index, web search and the ePrint abstract pages named.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2026/2245",
+      "relationship": "Al Kindi (Miden), An improved near-capacity lower bound for Reed-Solomon lists on multiplicative subgroups, received 2026-09-28. Finite theorem (from the abstract): for n = h s, h >= 2, 1 <= m <= s-2, the code of dimension mh on a multiplicative subgroup of order n has a word with at least C(s-1,m+1)/s codewords at agreement mh+2h-1, over every field with the needed roots of unity; asymptotically 2^((2-o(1))H(rho)/eta) codewords at agreement rho+eta. Part (2) is this theorem, formalized and stated for cosets and h >= 1; part (4) is its exponent at rate 1/2. Only the abstract page was read."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/782",
+      "relationship": "D. Krachun, S. Kazanin, U. Haboeck, Failure of proximity gaps close to capacity, received 2026-04-20. Reed-Solomon codes over multiplicative subgroups of prime fields: a line with 2^(Omega(1/eta)) close points at distance 1-rho-eta, and a list-decoding lower bound from the same construction. The ePrint above builds on it. Background; only the abstract page was read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/85",
+      "relationship": "Credited (475 points), pyggie. Generic points have at most two codewords within r when 3r <= 2(n-k); its limitations say that the smooth domains of FRI and WHIR (cosets of multiplicative subgroups) are not shown to be good, and its part 5 gives one bad tuple (1, -1, 2, -2, 3, -3). Part (2) shows that every smooth domain with n = 8h, h >= 2, is bad at rate 1/2. Not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+      "relationship": "Credited (900 points), pyggie. Generic points have at most L codewords when (L+1)r <= L(n-k), every L. Its limitations repeat that smooth domains are not shown to be good. Parts (2) to (4) give lists on smooth domains at such radii for many L. Not a formal dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/581",
+      "relationship": "Our own open PR (submitted 2026-12-13, not adjudicated when this record was written): on every domain, lists of L+1 exist when L(n-k) < (L+1)r. Different radii: there the generic bound is passed by one unit on all domains; here smooth domains fall far below it. The definition HasList is the same text. Not a dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/551",
+      "relationship": "Credited (225 points), ptc123456. One word and its 2-to-1 fold on the antipodal domain {-m..m} without 0 over the rationals, below Johnson. A different domain and question; no general list bound on smooth domains."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/2056",
+      "relationship": "Q. Dao, S. D. Kominers, J. Thaler, Reed-Solomon Codes Beyond Johnson, received 2026-09-16. Upper bounds: on arbitrary evaluation domains in large characteristic the list size is O(n/eta^2) at agreement a_1(rho)+eta, with a_1(rho) below the Johnson bound. The lower bounds here are consistent with it (they are constants for fixed s) and show what such bounds cannot give on smooth domains. Only the abstract page was read."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1911.01502",
+      "relationship": "C. Shangguan, I. Tamo, Combinatorial list-decoding of Reed-Solomon codes beyond the Johnson radius. Source of the generalized Singleton bound (L+1)r <= L(n-k) that #85 and #91 prove for generic points and that smooth domains violate by parts (2) to (4)."
+    }
+  ],
+  "research_direction": "Summit T5, rung T5.2: list sizes of Reed-Solomon codes on smooth (FRI) domains, lower bounds from unique decoding to near capacity",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2026/2245",
+        "title": "An improved near-capacity lower bound for Reed-Solomon lists on multiplicative subgroups",
+        "authors": [
+          "Al Kindi"
+        ],
+        "relationship": "Source of part (2) and of the exponent in part (4). The finite theorem was taken from the abstract; the proof was written from the statement without access to the paper's text. Extended here to cosets, to h = 1 and to every field.",
+        "priority_evidence": "IACR ePrint 2026/2245, received 2026-09-28 and approved 2026-09-30 according to its ePrint page. Predates this bundle by eleven weeks."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/85",
+        "title": "Summit T5.2: Reed-Solomon codes on generic evaluation points have list size at most 2 up to radius 2(n-k)/3, beyond the Johnson radius",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Stated-gap source. Its limitations read: 'no explicit good tuple is given, and the smooth domains of FRI and WHIR (cosets of multiplicative subgroups) are not shown to be good'. Part (3) answers it: they are not good at rate 1/2 when 8 divides n and n >= 16.",
+        "priority_evidence": "Merged on MuncleUscles/pq-theory:research and credited as PR 85 (evidence index, 2026-12-11 05:44 UTC)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/91",
+        "title": "Summit T5.2: Reed-Solomon codes on generic evaluation points reach the generalized Singleton bound at every list size, up to list-decoding capacity",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Stated-gap source. Its limitations read: 'No explicit good tuple is given, and the smooth domains of FRI and WHIR are not shown to be good'. Parts (2) to (4) show that they fail its bound at many list sizes.",
+        "priority_evidence": "Merged on MuncleUscles/pq-theory:research and credited as PR 91 (evidence index, 2026-12-11 10:22 UTC)."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/782",
+        "title": "Failure of proximity gaps close to capacity",
+        "authors": [
+          "Dmitry Krachun",
+          "Stepan Kazanin",
+          "Ulrich Haboeck"
+        ],
+        "relationship": "Earlier near-capacity construction on multiplicative subgroups that the main source builds on. Background for parts (2) and (4); nothing of it is formalized here.",
+        "priority_evidence": "IACR ePrint 2026/782, received 2026-04-20 according to its ePrint page."
+      }
+    ],
+    "discovery_basis": "Found on 2026-12-13 while working on the limitation that #85 and #91 state about smooth domains. I first proved a weaker folding result of my own (three codewords within 21n/64 at rate 1/2). A web search then found ePrint 2026/2245, whose finite theorem is much stronger, so I made that theorem the main part, kept the folding lemma as part (1) and my three-codeword construction as part (5). The Lean proof of (2) follows my own reconstruction from the statement: subsets of the folded set with one value of the product, the identity prod (X - t) = X^(m+1) + X R_T + c, and one fibre used for the extra h-1 agreement points. After the Lean proof compiled, the constructions of (2) and (5) were also run numerically over small prime fields (cosets included) and matched. Search limits: dated 13:23 UTC; track records, PR titles and the evidence index; abstract pages only for the ePrints named; the papers of Arnon, Boneh and Fenzi and the S-two whitepaper were not read."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-smooth-domain-subset-lists.json",
+    "reproduce": "pnp check research/submissions/rs-smooth-domain-subset-lists.json --lean, or pnp preflight PR_NUMBER --wait, on the pinned Policy v7 verifier (image ba418ed1). Selected theorem RSSmoothList.result, no dependencies. A local run of scripts/verify_full_lean.py at protocol 3e136388 passed all six checkers in 132 s on 4 CPUs: axioms propext, Classical.choice, Quot.sound; rendered statement 22211 bytes; one definition in the statement (HasList)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Formalized and checked by an AI coding agent (Claude Code, model claude-fable-5-2) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the limitation stated by #85 and #91, the literature search, the Lean statements and proofs, the numeric runs and the local six-checker run. The theorem in part (2) is due to Al Kindi (ePrint 2026/2245), after Krachun, Kazanin and Haboeck and after Arnon, Boneh and Fenzi; the generic-point bounds are #85 and #91 (pyggie), after Shangguan and Tamo and Brakensiek, Gopi and Makam."
+  },
+  "limitations": "A formalization. Part (2) is a published theorem (ePrint 2026/2245) and part (4) its rate-1/2 exponent; a jury may weigh the record as a formalization with small extensions (cosets, h = 1, all fields, part (1)). Only the abstract page of the source was read. Its asymptotic theorem for every rate and its conclusion on the S-two list-size conjecture are not formalized; (4) covers rate 1/2 only, with the constant 24 m^2, which is not optimised.\nLower bounds only. No upper bound on the lists of smooth domains, no correlated-agreement or proximity-gap statement, and no claim about the soundness of FRI, STIR or WHIR. The three codewords at radius (n-k)/2+1 lie below the Johnson radius, where a constant list size is allowed; the theorem shows that this constant is at least 3 on smooth domains and that the list-size-2 bound of generic points fails there. It does not contradict any Johnson-regime security bound.\nSpecial form. The dimension is h m and the radius h(s-m-2)+1; other dimensions and radii follow only by monotonicity. The count C(s-1,m+1)/s comes from the pigeonhole principle and is not shown to be optimal.\nIn (2) to (4) the domain must be a full coset: n points with x^n = a. Additive (binary-field) domains are reached by (1) and (5) only: list size 2, and the fold with full fibres is a hypothesis; no instance with a subspace polynomial is formalized.\nPart (3) lists three examples at rate 1/2; other rates follow from (2) and are not stated (for example rate 1/4, n = 8h: five codewords within n/2+1).\nNot stated over ArkLib definitions, which the track does not pin. The literature search is dated and not exhaustive.\nThe rendered statement uses 22211 of the 32,768 bytes allowed."
+}
