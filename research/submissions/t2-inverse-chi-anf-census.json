@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact ANF census of inverse Keccak chi components, degree exactly 3, 7-15 monomials, sharp layer bounds",
+  "claim": "K.result proves, in core Lean 4.36.0 with imports [] and no dependencies, the exact algebraic-normal-form census of every masked component of the inverse Keccak chi row. Rows are 5-bit words; chi_i(x)=x_i xor ((not x_{i+1}) and x_{i+2}), and the inverse coordinate is inv_i(y)=y_i xor ((not y_{i+1}) and y_{i+2}) xor ((not y_{i+1}) and (not y_{i+3}) and y_{i+4}), indices mod 5. Jointly: (1) inv and chi are two-sided inverses on all 32 rows; (2) the stated coefficient function a is the genuine ANF coefficient function, by the Mobius representation c(mask,y)=xor over coeff submask y of a(mask,coeff) for all masks and inputs, where c is the masked inverse component; (3) every nonzero mask has no constant term, cubic-monomial count exactly its weight (hence at least one cubic), and total monomial count exactly the sum of its linear, quadratic and cubic counts, so there are no degree-4 or degree-5 monomials and the algebraic degree is exactly 3; (4) exact monomial count by mask weight and cyclic adjacency: weight 1 gives 7, adjacent weight-2 gives 12, nonadjacent weight-2 gives 8, weight 3 gives 11, weight 4 gives 12, and weight 5 gives 15; (5) exact linear/quadratic/cubic profiles: weight1 (3,3,1), adjacent weight2 (4,6,2), nonadjacent weight2 (2,4,2), consecutive weight3 (1,7,3), nonconsecutive weight3 (3,5,3), weight4 (2,6,4), weight5 (5,5,5); and (6) for any list of s nonzero row masks, total monomial count lies between 7s and 15s, both bounds sharp for every s (all weight-1 masks, respectively all all-ones masks).",
+  "novelty": "Prior-art sweep on 2026-12-14 covered the pq-theory ledger (393 records, 260 credited), all 201 open base-research PR titles, pnp bricks queries, and GitHub keyword searches. Forward chi ANF is open PR #530 (degree exactly 2, 3-7 monomials), inverse chi second differences are open PR #586, and credited PR #418 is the joint differential spectrum; none gives the inverse component ANF degree, monomial counts, degree profiles, or layer bounds. The increment is the complete inverse-side counterpart: degree rises from 2 to exactly 3 for every nonzero mask, counts are 7/8/11/12/15 with the adjacency split at weight 2, full linear/quadratic/cubic profiles are classified, and the s-row total is sharply trapped between 7s and 15s.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #530, exact ANF census of Keccak chi components",
+      "relationship": "Forward chi masked components: degree exactly 2, 3-7 monomials per row, layer count 3s-7s. This submission is the inverse permutation, where every nonzero component has degree exactly 3 and 7-15 monomials with sharp 7s-15s layer bounds."
+    },
+    {
+      "reference": "pq-theory open PR #586, inverse Keccak chi second-difference supports",
+      "relationship": "Checks inverse identities and counts distinct second differences on direction planes. It does not compute ANF coefficients, algebraic degree, monomial counts, or degree profiles of inverse components."
+    },
+    {
+      "reference": "pq-theory credited PR #418, exact joint differential spectrum of the Keccak chi row",
+      "relationship": "Differential transition/kernel census for forward chi. Different invariant: this result is the algebraic normal form of inverse chi components, including Mobius representation and exact degree profiles."
+    },
+    {
+      "reference": "pq-theory open PR #481, exact Keccak chi-layer order four",
+      "relationship": "Dynamics of iterating chi: order, fixed rows, period census. No ANF or monomial-count information for inverse components is given there."
+    },
+    {
+      "reference": "pq-theory open PR #651 algebraic immunity and PR #522 integral census of the chi row",
+      "relationship": "Forward chi component annihilators and cube integrals. Neither determines inverse component ANF degree or monomial census."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential/algebraic infrastructure: exact inverse-chi ANF census companion to forward chi component analysis",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-14: pnp list over the full pq-theory ledger (393 records, 260 credited at search time); all 201 open base-research PR titles via GitHub API; pnp bricks queries for inverse chi, inverse Keccak, ANF census, algebraic degree, monomial count, chi differential, differential trail, correlated agreement, list size, Johnson, deep hole and covering radius; GitHub searches for inverse chi ANF, inverse Keccak ANF, algebraic degree chi, monomial inverse chi and degree exactly 3 chi. Closest items are open forward-ANF PR #530 and open inverse-second-difference PR #586; no inverse ANF census was found. Independent Python Mobius-transform enumeration over all 32 masks produced the degree/count/profile table before formalization; the Lean artifact then proves the inverse identities, Mobius representation, census and layer bounds in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-inverse-chi-anf-census.json",
+    "reproduce": "Run pnp check research/submissions/t2-inverse-chi-anf-census.json --lean under Policy v7, or hosted pnp preflight PR_NUMBER --wait. Locally the artifact source compiles with Lean 4.36.0 core only (imports []), lean --trust=0 exit 0 in about 60 seconds, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): selected the inverse-chi ANF gap after ledger/bricks/GitHub duplicate sweeps, derived the inverse coordinate formula and exact degree/count/profile table by independent Python Mobius enumeration, wrote the core-Lean proof (inverse identities, Mobius representation, finite census, s-row layer bounds and sharpness), verified it locally with Lean 4.36.0 --trust=0, and prepared this record."
+  },
+  "limitations": "Honest scope: this is the 5-bit chi row and its inverse in isolation, plus the immediate s-row layer monomial total. It does not prove a differential trail-weight bound, a full Keccak-f[1600] round/permutation ANF bound, or algebraic immunity of inverse components. The row census is a finite 32-mask classification formalized in core Lean; the claimed increment is the complete inverse-side degree/count/profile table and sharp layer bounds, not a new trail-weight rung."
+}
