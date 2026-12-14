@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact regenerating-code repair frontier for Reed-Solomon/MDS storage: alpha/beta minima, MSR-MBR endpoints",
+  "claim": "Summit T5 Reed-Solomon/MDS erasure-repair form. A file of B symbols sits on nodes of alpha symbols, any k nodes reconstruct it, and a failed node is regenerated from d helpers sending beta symbols each; with l=d-k+1 the cut-set capacity is cap=sum_{j<k} min(alpha,(l+j)*beta). Lean proves RegenFrontier.regen_repair_frontier (core-only, imports []): (1) B<=cap iff all k+1 frontier inequalities B<=m*alpha+beta*tail(k,l,m) hold for m<=k, where tail sums the k-m smallest helper coefficients l..l+k-1; (2) at fixed beta, feasibility (when B<=beta*tail(k,l,0)) holds iff alpha>=alphaMin, the exact maximum of the ceilings ceil((B-beta*tail)/m), so alphaMin-1 is infeasible; (3) symmetrically at fixed alpha, feasibility (when B<=k*alpha) holds iff beta>=betaMin, the exact maximum of ceil((B-m*alpha)/tail); (4) MSR endpoint: file k*a0 at storage a0 is feasible iff a0<=l*beta; (5) MBR endpoint: file b0*tail(k,l,0) at bandwidth b0 is feasible iff (l+k-1)*b0<=alpha, i.e. alpha>=d*beta; (6) capacity is monotone in alpha and beta, and feasibility forces alpha>=ceil(B/k), beta>=ceil(B/tail(k,l,0)); (7) sharp example k=2,d=3,B=6: beta=1 infeasible at every alpha (cap<=5), beta=2 needs alpha exactly 3 (alphaMin=3, betaMin=2).",
+  "novelty": "First regenerating-code repair-bandwidth frontier on this track, a different structure family from soft-decision list decoding: node regeneration from d helpers, not multiplicity assignment. The contribution is the exact integer frontier of the cut-set capacity region in one package: the k+1-inequality characterization, closed-form alphaMin/betaMin as maxima of ceilings with one-symbol sharpness, MSR and MBR endpoint iff classifications in integer symbols, monotonicity, and the k=2,d=3,B=6 infeasibility witness. Credited/open track work covers RS erasure reconstruction, Shamir leakage, error-and-erasure decoding radius and locally repairable availability; none treats the storage-versus-repair-bandwidth tradeoff or its exact integer minima.",
+  "prior_art": [
+    {
+      "reference": "Dimakis, Godfrey, Wu, Wainwright, Ramchandran, Network coding for distributed storage systems, IEEE Trans. Inf. Theory 56 (2010)",
+      "relationship": "Defines regenerating codes, the cut-set capacity sum_i min(alpha,(d-i)*beta), and the real-valued MSR/MBR tradeoff. It gives no exact integer alphaMin/betaMin ceiling formulas, one-symbol sharpness, or integer endpoint iff classification; those exact frontier facts are the present claim."
+    },
+    {
+      "reference": "Rashmi, Shah, Kumar, Optimal exact-repairing regenerating codes via layered erasure codes / product-matrix constructions (2011)",
+      "relationship": "Constructs exact-repair codes at MSR/MBR points. Construction existence at endpoints, not the exact integer capacity frontier, its inequality characterization, or minima at every intermediate beta/alpha."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/799",
+      "relationship": "Open locally repairable availability budget: symbol repair from a repair group and erasure blocking. Locality/availability of one symbol, no node regeneration from d helpers and no alpha-beta tradeoff frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/536",
+      "relationship": "Open exact RS erasure threshold, fibre size and perfect privacy: reconstruction from k symbols. No repair helpers, repair bandwidth beta, or storage-bandwidth tradeoff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1099",
+      "relationship": "Open joint error-and-erasure unique-decoding frontier 2e+s<d for MDS/RS codes. Decoding radius, not distributed storage repair; no alpha/beta resources."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/537",
+      "relationship": "Open ramp Shamir leakage spectrum: privacy and reconstruction thresholds of shares. Secret-sharing leakage, no regeneration bandwidth or MSR/MBR endpoints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1141",
+      "relationship": "Open Koetter-Vardy soft-decision multiplicity frontier (same author, judging claim on this track). Reliability-weighted list-decoding assignment; a different family from regenerating-code repair, cited to distinguish the reserve."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon/MDS proximity and erasure repair, regenerating-code storage-bandwidth frontier form.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked 2026-12-14 fresh: 354 credited research-branch slugs, 1148 PRs against base research (575 open, 354 merged, 219 closed-unmerged), and the bricks index (generated 2026-12-11, 71 pq-theory bricks); searches for regenerating, repair bandwidth, Dimakis, cut-set, distributed storage, minimum-storage, minimum-bandwidth and MBR returned no hits in any gate (MSR hit only sum-rank MSRD #969). Closest open work is locally repairable availability (#799), RS erasure threshold (#536) and error-and-erasure decoding (#1099). The inequality characterization was derived by peeling the smallest helper coefficient l=d-k+1: cap<=m*alpha+beta*tail for every m, and the inequalities jointly imply B<=cap by induction on k splitting at alpha<=l*beta. Independent core-only construction; the cut-set capacity model itself is cited prior art and is not claimed in isolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-regenerating-repair-bandwidth-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RegenFrontier.regen_repair_frontier (core-only, imports []). Locally checked with Lean 4.36.0 --trust=0, exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3E42F3e39e73766D716687257B9dED93774649b7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Exact integer frontier of the cut-set (functional-repair) capacity region for regenerating codes with parameters k<=d, l=d-k+1, in integer symbols. It does not claim every integer frontier point is attained by an exact-repair code (intermediate exact-repair existence is a separate construction question; MSR/MBR endpoint constructions are cited prior art), and it does not reprove the cut-set bound itself. Feasibility means B<=cap in the capacity model; alphaMin is stated under B<=beta*tail(k,l,0) and betaMin under B<=k*alpha, outside which no finite alpha/beta respectively is feasible."
+}
