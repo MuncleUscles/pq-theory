@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ML-DSA hint budget: one hint bit plus low-part sign recovers the high part iff |z| <= gamma2, sharp both ways",
+  "claim": "Exact ML-DSA MakeHint/UseHint budget, with the decomposition structure inside the theorem. Core-only Lean 4.36 (imports []): write alpha = 2*g with g = gamma2 > 0; a value decomposes as 2*g*R + r0 with -g < r0 <= g (R the high part, r0 the low part), and a perturbation z with -g <= z <= g gives 2*g*S + s0 with -g < s0 <= g. MH.main proves jointly: (1) within budget the high part moves by at most one step, S in {R-1, R, R+1}; (2) exact carry-up frontier S = R+1 iff g < r0 + z; (3) exact carry-down frontier S = R-1 iff r0 + z <= -g, the excluded endpoint of the low-part range; (4) exact no-carry frontier S = R iff -g < r0 + z <= g; (5) UseHint correctness: the one-bit hint (whether S != R) together with the sign of r0 recovers S exactly -- move R up if 0 < r0, down otherwise; (6) sharpness above budget: z = g+1 can carry up from a nonpositive low part, so the sign rule points the wrong way; (7) sharpness below budget: z = -(g+1) can carry down from a positive low part; (8) a perturbation of 2*g+1 escapes by two steps, S = R+2; (9) the hint is necessary: within budget the same decomposition can stay or carry up, and another low part can carry down, so the unperturbed value alone does not determine S; (10) the decomposition in the stated low-part range is unique. The budget |z| <= gamma2 is exactly the frontier at which one hint bit is sufficient, and the hint bit is necessary.",
+  "novelty": "Checked the credited pq-theory entries (341 credited) and open PR titles (459 open, base research) on 2026-12-14 with keyword checks for dilithium, hint, highbits, lowbits, ml-dsa, decompose, makehint, usehint and gamma2: no credited or open ML-DSA/Dilithium hint, HighBits or decomposition budget; the nearest neighbours are ML-DSA z unpacking and ML-KEM compression, distinguished in prior_art. That the ML-DSA hint mechanism (Decompose, MakeHint, UseHint) is standard is disclosed as such. The new content claimed here is the exact joint frontier formalized core-only with the decomposition ontology inside the statement: one-step movement, the three exact carry frontiers including the excluded -g endpoint, UseHint recovery from hint bit plus low-part sign, failure of the sign rule one step beyond budget in both directions, two-step escape, necessity of the hint bit, and uniqueness of the decomposition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/802",
+      "relationship": "Open: ML-DSA 18-bit z unpacking, three-limb pack/unpack round-trip and injectivity. Coefficient packing; no hint, HighBits or decomposition carry budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/751",
+      "relationship": "Open: ML-KEM Compress/Decompress exact frontier. Kyber coefficient compression error; no ML-DSA hint recovery or carry frontier."
+    },
+    {
+      "reference": "FIPS 204, Module-Lattice-Based Digital Signature Standard (ML-DSA), Algorithms 35-40 (Decompose, HighBits, LowBits, MakeHint, UseHint)",
+      "relationship": "Standard background: alpha = 2*gamma2, low part in (-gamma2, gamma2], hint bit from differing high parts, UseHint adjusts by the sign of the low part. Disclosed; the exact iff frontier, sharpness counterexamples and core-only formalization here are the claimed content."
+    },
+    {
+      "reference": "L. Ducas et al., CRYSTALS-Dilithium, IACR Trans. Cryptogr. Hardw. Embed. Syst. 2018",
+      "relationship": "Standard background: hints let the verifier recover the high bits of w - c*s2 from the high bits of w - c*s2 + c*t0 under a gamma2 perturbation bound. Disclosed; no security, rejection-sampling or distribution claim is made here."
+    }
+  ],
+  "research_direction": "Exact ML-DSA hint budget: |z| <= gamma2 makes one hint bit sufficient and necessary; one step beyond breaks the sign rule.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory entries (341) and open PR titles (459, base research) on 2026-12-14: keyword checks for dilithium/hint/highbits/lowbits/ml-dsa/decompose/makehint/usehint/gamma2 give no ML-DSA hint budget; near neighbours are ML-DSA z unpacking and ML-KEM compression. The hint mechanism is standard and disclosed in novelty/prior_art; the exact frontier and sharpness formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ml-dsa-makehint-usehint-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MH.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: the integer decomposition layer with alpha = 2*g for an abstract g > 0 (g = gamma2), low part in (-g, g] exactly as in ML-DSA Decompose. This is not arithmetic modulo q = 8380417: the wraparound special case of Decompose (when r - r0 = q - 1, the high part is set to 0 and r0 decreased by 1) and the reduction of the recovered high part modulo (q-1)/alpha in UseHint are not modelled, and no claim is made about hint packing, the bound on the number of hints (omega), rejection sampling, or signature security. Within that scope the result is exact: |z| <= gamma2 is precisely the budget at which the high part moves at most one step and one hint bit plus the low-part sign recovers it, the sign rule fails one step beyond budget in both directions, and without the hint bit the perturbed high part is not determined."
+}
