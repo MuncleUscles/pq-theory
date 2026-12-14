@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.5 exact WOTS+ checksum two-signature reuse frontier: minima sufficient statistic, dead full meet (formal)",
+  "claim": "Contribution.wots_checksum_reuse_minima_exact (core Lean, imports []). Checksum-encoded Winternitz/WOTS+ digit vectors: W >= 2, a a' b equal length l, digits < W, and the classical no-truncation regime l*(W-1) < W^l2. Reach2 is defined by per-chain source choice: every message chain and every checksum chain may be advanced independently from either of the two disclosed signatures (hash chains only move forward). With m the componentwise message meet and e the componentwise meet of the base-W checksum digit expansions, one conjunction proves: (1) exact frontier iff: Reach2 a a' b iff m <= b componentwise and e <= digits(checksum b) digitwise. (2) Sufficient statistic: the reachable set depends only on the pair of minima (m, e); two signature pairs with equal minima have identical reachable sets. (3) The checksum is strictly antitone in the componentwise order; if a != a' then val e <= min (C a) (C a') < C m, so the full meet (m, e) is never a valid checksum encoding, while the message meet m itself is reachable iff e <= digits (C m) digitwise, a carry phenomenon invisible from checksum values alone; and the set of checksum values realised by reachable forgeries is exactly {t | val e <= t, t <= C m, e <= digits t digitwise}, every such t realised by greedy digit increments from m. (4) Single-signature dichotomy: a' = a gives Reach2 iff b = a, the checksum antichain as the degenerate boundary. This is the complete forgeable frontier after two disclosures under the checksum encoding.",
+  "novelty": "Classical WOTS+ analysis gives single-signature incomparability and the qualitative warning that reuse is insecure; the exact forgeable set after two disclosures under the checksum encoding was uncharacterised. The new step: reachable set equals the upper set of the message meet intersected with the digitwise lower bound from the checksum-digit meet, the minima pair is an exact sufficient statistic for everything two signatures leak, the full meet is always dead while meet reachability is an exact digitwise carry criterion, and realised checksum values form an exact set. The antitone checksum makes this structurally different from target-sum reuse, where the meet is invalid by a digit-sum deficit and forgeries restore a fixed sum; here every message vector is valid, raising digits lowers the checksum, and the constraint is a digitwise expansion lower bound. No theorem of another record is used.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/619",
+      "relationship": "Open PR on WOTS+C two-signature reuse under the target-sum encoding only: equal digit sum, reachable set {x : sum = S, min(a,b) <= x}, sharp variation+1 count. No checksum chains, no antitone checksum value, no digitwise expansion constraint; disjoint from this checksum-encoding frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/478",
+      "relationship": "Open PR: checksum incomparability antichain iff L(w-1) < w^l for a single encoding. This submission works in that regime but concerns two disclosures: mixing, sufficient statistic, dead full meet and exact realised-checksum set are not in #478; the single-signature dichotomy is only the degenerate boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/508",
+      "relationship": "Open PR: optimal extra chain exposures for one target-sum signature (balance rule for maximisers). Different encoding and different question (exposure allocation, not two-signature mixing or reachable-set structure)."
+    }
+  ],
+  "research_direction": "T1.5 WOTS+C/WOTS+ one-time security boundary: exact forgeable frontier when a checksum-encoded key is reused twice.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory T1 leanXMSS QROM strong unforgeability ladder",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "T1 territory includes WOTS+C one-time unforgeability; the checksum reuse model, minima frontier and proof are new.",
+        "priority_evidence": "Ledger/bricks/open+merged scans 2026-12-14: checksum-encoding reuse absent; closest open #619 is target-sum only and #478 is single-encoding antichain."
+      }
+    ],
+    "discovery_basis": "Three-gate dedupe 2026-12-14 (ResearchV6 credited slugs, bricks index, open 527 + merged 369 PR titles/bodies) plus statement-level inspection of closest open PRs #619/#478/#508; the checksum reuse frontier is the unoccupied gap between target-sum reuse and single-encoding incomparability."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-checksum-reuse-minima-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (imports: []) and audit Contribution.wots_checksum_reuse_minima_exact; locally lean --trust=0 exits 0, axioms exactly propext, Classical.choice, Quot.sound. Estimated statement 3196 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalisation: per-chain mixing model, minima frontier iff, sufficient statistic, dead full meet, exact realised-checksum set and single-signature dichotomy in core Lean.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Deterministic combinatorial frontier only: no QROM/QRPM probability bound, no hash-function assumption and no Merkle path. Assumes the standard no-truncation regime l*(W-1) < W^l2, equal-length digit vectors and digits < W; two disclosures (the minima formulation extends to q disclosures but is not claimed here)."
+}
