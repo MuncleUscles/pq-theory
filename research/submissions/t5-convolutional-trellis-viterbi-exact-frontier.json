@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: convolutional trellis Viterbi exact frontier - DP optimum attained, state merging safe iff same state (formal)",
+  "claim": "Core-only Lean 4.36 formalization (imports []) of the exact Viterbi maximum-likelihood frontier for a convolutional-code trellis. States are shift-register contents, pred s lists the predecessor states that can move into s in one stage (two for a binary-input convolutional code), V is the survivor metric, and each stage cost c p s is a branch metric. Contribution.result proves four conjuncts: (1) for every final state s, when every state has a predecessor, the iterated add-compare-select value dp equals the total metric pc of an explicit legal predecessor path ending at s, and is at most the metric of every legal path ending at s - the DP value is exactly the optimum path metric, attained. (2) Minimizing over a nonempty final-state list likewise attains the metric of a legal path and lower-bounds every legal path ending in the list: exact maximum-likelihood trellis decoding. (3) State merging is safe for all futures iff the two partial paths end in the same state: if s = t the cheaper survivor dominates for every future cost function, and if s != t some future cost function reverses any cost gap. (4) At a fixed state, strict and non-strict dominance after any common future are exactly strict and non-strict dominance before it, so ties are preserved exactly and never created or destroyed by merging.",
+  "novelty": "First convolutional-code / Viterbi / trellis result on this track: credited slugs, open and closed PR titles and the bricks index contain no convolutional, Viterbi, trellis or survivor item (screened 2026-12-15: 353 credited slugs; local open (509) and closed (590) PR title lists plus fresh GitHub searches repo:MuncleUscles/pq-theory type:pr for convolutional, Viterbi, trellis, survivor path and dynamic programming decoding all zero; bricks queries convolutional code and Viterbi trellis zero matches among 353 indexed bricks). Nearest decoding items are Reed-Solomon peeling, GRAND noise guessing and Lee-Brickell information-set decoding, none of which has a trellis state, survivor merging, or an add-compare-select recursion. This result gives the exact frontier of survivor merging (safe for all futures iff same state, with a reversing future otherwise) together with attainment and optimality of the DP value over all legal paths, the two facts that make Viterbi decoding exact rather than heuristic.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: exact Reed-Solomon peeling frontier - stopping pair iff equal parity supports (open PR #1148, pq-theory)",
+      "relationship": "Erasure peeling on Reed-Solomon parity supports. No trellis states, branch metrics, survivor paths or add-compare-select dynamic programming."
+    },
+    {
+      "reference": "T5 GRAND noise-guessing decoding query frontier exact (open PR #1300, pq-theory)",
+      "relationship": "Guessing noise patterns in Hamming-weight order with a query-volume frontier. No convolutional trellis, state merging, or DP optimum over legal paths."
+    },
+    {
+      "reference": "Summit T5: exact Lee-Brickell ISD work frontier, Prange optimal iff 2w <= r+1 (open PR #1101, pq-theory)",
+      "relationship": "Information-set decoding work factor for linear codes. Search over information sets, not sequential trellis survivor merging or branch-metric path optimality."
+    },
+    {
+      "reference": "Summit T5: expander mixing lemma - spectral gap bounds edge discrepancy sharply (open PR #1066, pq-theory)",
+      "relationship": "Spectral expansion discrepancy bound. No code trellis, decoding recursion, or survivor-dominance frontier."
+    }
+  ],
+  "research_direction": "Summit T5 coding proximity: convolutional-code trellis Viterbi maximum-likelihood decoding exact frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Three-gate collision screen 2026-12-15: all 353 credited submission slugs on the research branch (no convolutional/Viterbi/trellis/survivor slug); local open (509) and closed (590) PR title lists plus fresh GitHub searches repo:MuncleUscles/pq-theory type:pr for convolutional, Viterbi, trellis, survivor path and dynamic programming decoding (all zero results; maximum likelihood decoding only the Reed-Solomon peeling PR #1148); bricks index queries convolutional code and Viterbi trellis (zero matches, 353 indexed bricks). Candidate families screened and rejected as occupied include polar codes (PR #1254), information-set decoding (PR #1101), cyclic codes (PR #1257), multiplicity codes and algebraic-degree Keccak results. Nearest items distinguished in prior_art.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.1967.1054010",
+        "title": "Error bounds for convolutional codes and an asymptotically optimum decoding algorithm",
+        "authors": [
+          "Andrew J. Viterbi"
+        ],
+        "relationship": "Originating source for convolutional-code trellis decoding by survivor-path dynamic programming, whose exact optimality and state-merging frontier are formalized here.",
+        "priority_evidence": "Published IEEE Transactions on Information Theory, 1967; predates this submission."
+      },
+      {
+        "reference": "https://doi.org/10.1109/PROC.1973.9030",
+        "title": "The Viterbi algorithm",
+        "authors": [
+          "G. David Forney Jr."
+        ],
+        "relationship": "Canonical exposition of the add-compare-select survivor recursion on a trellis and its maximum-likelihood optimality, formalized here in exact attained-optimum and merging-iff form.",
+        "priority_evidence": "Published Proceedings of the IEEE, 1973; predates this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory summit roadmap: T5 Reed-Solomon proximity gaps and correlated agreement bounds",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Track territory source: T5 coding proximity ladder this convolutional-trellis decoding frontier serves as the sequential-decoding rung.",
+        "priority_evidence": "README roadmap predates this submission; T5 listed as a summit ladder."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-convolutional-trellis-viterbi-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-convolutional-trellis-viterbi-exact-frontier.json with track-pinned tools (Policy v7); hosted Lean verification after signed claim. Theorem Contribution.result; core Lean 4.36, imports [], lean --trust=0 exit 0 locally, axioms exactly propext/Classical.choice/Quot.sound. Source 9984 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE45819947B9888B023696C915321B9370bc695e2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target after credited/open/merged/bricks collision screens, wrote the Lean proof and this record. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Model-level result: the trellis is abstract - states are natural numbers, legality is the predecessor list pred (two predecessors per state for a binary-input convolutional code, but the theorem holds for any predecessor lists with every state reachable), and branch metrics are arbitrary natural numbers rather than a specific encoder polynomial or channel law. No free-distance, error-probability, traceback-depth or soft-decision quantization bound is claimed; the theorem is the exact dynamic-programming frontier (attained optimum over legal paths, maximum-likelihood final-state minimization, and state merging safe for all futures iff same state) that any concrete convolutional code and branch metric must respect."
+}
