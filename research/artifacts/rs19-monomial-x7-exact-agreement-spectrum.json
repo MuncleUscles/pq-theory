@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "namespace Rs19\n\ndef cnt : Nat → Nat → Nat → Nat → Nat → Nat\n  | 0, _, _, _, _ => 0\n  | n + 1, p, v, d, c =>\n      (if v == p % 19 then 1 else 0) +\n        cnt n (p / 19) ((v + d) % 19) ((d + 2 * c) % 19) c\n\ndef term (a b c : Nat) : Nat :=\n  let shp := a == 0 && c == 0 && b ^ 3 % 19 == 1\n  match cnt 19 1906797943817827472742453 a ((b + c) % 19) c with\n  | 7 => 10000 ^ 7 + (if shp then 0 else 10000 ^ 8)\n  | n => 10000 ^ n + (if shp then 10000 ^ 8 else 0)\n\ndef hist : Nat :=\n  (List.range 19).foldl (fun acc a => acc +\n    (List.range 19).foldl (fun acc b => acc +\n      (List.range 19).foldl (fun acc c => acc + term a b c) 0) 0) 0\n\nset_option maxRecDepth 16384 in\nset_option maxHeartbeats 10000000 in\ntheorem result : hist = 30000000000900504113426982430 := by\n  decide +kernel\n\nend Rs19\n\n",
+  "theorem": "Rs19.result",
+  "dependencies": []
+}
