@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: duplex AEAD nonce-reuse frontier - exact plaintext-XOR leak and malleability, keystream+tag repeat iff prefix repeats, sharp fibres",
+  "claim": "Selected theorem DuplexAead.duplex_aead_nonce_reuse_frontier (core Lean, imports []). For a duplex AEAD whose absorbed prefix (nonce + associated data) determines an injective prefix state F pre = (keystream, tag) in Fin r x Fin c, encryption XORs the keystream word into the plaintext and outputs the tag. The theorem proves: reusing a prefix leaks the exact plaintext XOR (ciphertext XOR equals plaintext XOR, and ciphertext equality iff plaintext equality); a delta flip of a reused-prefix ciphertext decrypts to the plaintext flipped by exactly delta with the tag unchanged (exact malleability forgery); keystream and tag repeat together if and only if the prefix repeats, so the reuse condition is sharp; a tag fibre contains at most r prefixes and a keystream fibre at most c prefixes, and both bounds are attained (identity prefix map), so the fibre frontier is exact. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Searched 2026-12-14 all 353 credited pq-theory submission slugs, all 507 open and 570 closed research PR titles, and the bricks index: AEAD and nonce-reuse have zero hits. Closest work is different: open PR #771 computes the optimal success probability of a duplex replay tag-guessing forgery against a random permutation with hidden key capacity; the credited duplex inverse-probe result is a distinguishing advantage. Neither treats encryption under prefix reuse, plaintext-XOR leakage, ciphertext malleability with unchanged tag, or the exact iff reuse condition with sharp tag/keystream fibres proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/771",
+      "relationship": "Open duplex replay forgery: exact optimal tag-guessing success probability (r+c-2)/(rc-1) against a random permutation. Probabilistic forgery game; no encryption, no nonce/prefix reuse leakage or malleability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-duplex-inverse-probe-optimal-advantage.json",
+      "relationship": "Credited optimal advantage of a duplex inverse probe distinguisher. No AEAD encryption semantics and no reuse frontier."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge companion: duplex AEAD security, nonce/prefix reuse limits and exact forgery frontiers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision search 2026-12-14: 353 credited slugs, 507 open + 570 closed PR titles and bricks index queried for AEAD/nonce/duplex terms; AEAD and nonce-reuse zero hits, closest is the open replay-forgery probability result. The deterministic reuse frontier was derived from injectivity of the prefix state and XOR keystream algebra, and proved directly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/duplex-aead-nonce-reuse-frontier.json",
+    "reproduce": "Run pnp check research/submissions/duplex-aead-nonce-reuse-frontier.json on the pinned verifier; locally compiled with Lean 4.36.0 core only (imports [], lean --trust=0, exit 0); #print axioms gives only propext, Classical.choice, Quot.sound. Selected theorem: DuplexAead.duplex_aead_nonce_reuse_frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E80A00d477c835aCD918B49B170F5e9De055b56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the duplex AEAD nonce-reuse family after the three-way collision search, derived the exact leakage/malleability/iff-reuse frontier with sharp fibres, wrote the core-only Lean proof, and verified it locally with lean --trust=0 and axiom check. AI-assisted (Muse Spark agent) under the wallet owner's direction."
+  },
+  "limitations": "Single-block duplex AEAD abstraction: prefix state is an arbitrary injective map to (keystream, tag), plaintext is one XOR word, and the tag is the capacity part of the prefix state. Multi-block messages, associated-data encoding details, probabilistic forgery bounds for fresh prefixes, and quantum adversaries are not treated."
+}
