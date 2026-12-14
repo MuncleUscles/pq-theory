@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact hash-combiner frontier - concatenation robust, XOR collapses for every component, cascade dichotomy (formal)",
+  "claim": "Theorem Contribution.result proves in core Lean (imports []) the exact extraction frontier for combining two hash functions, the instantiation question behind the hash functions used in leanXMSS and sponge schemes: (1) concatenation is robust with exact extraction both ways: concatHash f g x = concatHash f g y iff f x = f y and g x = g y, so a combiner collision or second preimage breaks each component; (2) XOR is not robust for any first component: for every f and constant c there exists g with xorHash f g identically c, so every input pair collides, and in general xorHash f g x = xorHash f g y iff f x xor f y = g x xor g y, an equality of differences implying neither component collision; (3) cascade extraction is an exact dichotomy: a cascadeHash f g collision either already collides in the inner g, or is an f-collision at two distinct inner values, and if f is injective cascade collisions are exactly inner collisions. Together these classify which two-component combiners can transfer collision resistance and which collapse unconditionally.",
+  "novelty": "Checked 2026-12-14: all 353 credited pq-theory research slugs, 537 open and 572 closed PR titles, and the bricks index contain no hash-combiner result (the only combiner hit is an affine Reed-Solomon combiner seed-fiber result, open #538, a different object); GitHub code search in the repo for combiner returns 0. Credited T1 work proves QROM unforgeability of leanXMSS for a fixed hash instantiation and sponge distinguisher bounds on T2.5; none classifies how collision resistance transfers through concatenation, XOR and cascade combiners, or proves the unconditional XOR collapse for every first component. The classification is exact in both directions (iff extraction, iff difference equality, exhaustive cascade dichotomy), self-contained with no imports and axiom-clean.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #538 (affine Reed-Solomon combiner seed fibers)",
+      "relationship": "Only combiner-titled work on the track; it concerns Reed-Solomon line combiners and bad seeds, not hash-function combiners or collision-resistance transfer."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR #13/#58 (leanXMSS QROM strong unforgeability)",
+      "relationship": "Credited T1 summit work for a fixed hash instantiation. This submission addresses the prior instantiation question: which combiners of two hash functions preserve the collision resistance those proofs assume."
+    },
+    {
+      "reference": "Robust hash combiners literature (e.g. concatenation combiner for collision resistance)",
+      "relationship": "Classical background that concatenation is the robust combiner; the formal content here is the exact iff extraction, the unconditional XOR collapse construction for every f, the difference-equality characterization, and the cascade dichotomy in one core-Lean theorem."
+    }
+  ],
+  "research_direction": "Summit T1 hash instantiation for leanXMSS: exact robustness frontiers for combining hash functions used in WOTS+C, Merkle trees and sponge schemes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2007/286",
+        "title": "Robust combiners for collision-resistant hash functions (background)",
+        "relationship": "Classical combiner background; statements here are proved from first principles for concat/XOR/cascade.",
+        "priority_evidence": "Public literature; no code or text copied.",
+        "authors": [
+          "Fischlin, Lehmann, Wagner"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: scanned all 353 credited research slugs, 537 open + 572 closed PR titles and the bricks index for combiner; only the RS combiner #538 appears. GitHub code search in MuncleUscles/pq-theory for combiner returned 0."
+  },
+  "limitations": "Scope is collision/second-preimage extraction for two-component combiners in the standard model; QROM query bounds for combiners, salted/permutation combiners and output-length tradeoffs are separate questions not claimed here.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hash-combiner-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t1-hash-combiner-exact-frontier.json with --lean; the artifact source also compiles standalone with Lean 4.36.0 and no imports, and #print axioms Contribution.result reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x98a965C9a2390C075C9D130CbFDa4e9688b0a594",
+    "contributions": "Formulated concat/XOR/cascade combiners abstractly, proved exact iff extraction for concatenation, the constant-XOR collapse construction for every first component, the difference-equality characterization of XOR collisions, and the cascade extraction dichotomy with the injective-outer classification, in core Lean with no imports.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
