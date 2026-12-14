@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 HORS few-time exact forgery frontier: union at most qk, exactly u^k forgeable digests, cover threshold qk<t sharp",
+  "claim": "Exact subset-cover forgery frontier for HORS-style few-time hash signatures (Hors.result, core Lean, imports []): for every t q k with 0<k and every transcript of q signatures, each revealing k distinct secret indices below t, (1) the revealed union has at most q*k indices; (2) the number of forgeable digest tuples (length-k tuples over the revealed union) is exactly u^k where u is the union size, with membership characterized exactly as length k and every entry revealed; (3) below the cover threshold q*k<t some secret index stays hidden and its constant digest is unforgeable; (4) the q*k bound is attained by pairwise-disjoint interval signatures whenever q*k<=t. Together these pin the exact disclosure budget at which few-time reuse becomes total cover, with no hypotheses beyond distinct revealed indices.",
+  "novelty": "First HORS subset-cover result on this ledger: searched all 354 credited pq-theory slugs, the bricks index, and 580 open plus 573 closed research PR titles/theorem names on 2026-12-14; no HORS or few-time subset-cover entry exists. The mechanism is structurally different from coordinate-mixing one-time reuse: forgery is governed by union cover of revealed index sets, giving the exact u^k digest count and the sharp q*k versus t cover dichotomy in one statement, rather than a per-coordinate mixed-bit count or a chain/checksum incomparability condition.",
+  "prior_art": [
+    {
+      "reference": "Leonid Reyzin and Natan Reyzin, Better than BiBa: Short One-Time Signatures with Fast Signing and Verifying, ACISP 2002 (HORS)",
+      "relationship": "Defines HORS few-time signatures where a signature reveals k of t secret elements selected by the message digest. This submission formalizes the exact disclosure/cover frontier of that mechanism; it does not restate the scheme definition as the result."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs #1157 and #1168, Lamport one-time-signature reuse exact forgery frontiers",
+      "relationship": "Closest ledger neighbours, but Lamport reuse forges by mixing revealed coordinates (2^mixed messages). HORS forgery is subset cover of a shared secret pool: union size u, exactly u^k forgeable digest tuples, and a q*k<t hidden-secret threshold. Different structure, different frontier."
+    },
+    {
+      "reference": "Credited FORS/PORS hypertree bricks on post-quantum-signatures (e.g. PorsClipped, HypertreeMixture)",
+      "relationship": "Those model tree openings and hypertree instance selection probabilistically. This is the deterministic single-pool HORS disclosure frontier with exact counts and sharp cover threshold, no tree, no probability."
+    },
+    {
+      "reference": "Credited WOTS+C checksum incomparability frontier on pq-theory (rs/wots family)",
+      "relationship": "Winternitz security rests on chain position and checksum antichain conditions. HORS has no chains or checksum; the exact obstruction is purely whether the revealed union covers the digest tuple."
+    }
+  ],
+  "research_direction": "Summit T1 hash-based signature unforgeability: exact few-time (HORS) disclosure frontier complementing WOTS+C/leanXMSS one-time analysis",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/3-540-45667-2_11",
+        "title": "Better than BiBa: Short One-Time Signatures with Fast Signing and Verifying",
+        "authors": [
+          "Leonid Reyzin",
+          "Natan Reyzin"
+        ],
+        "relationship": "Defines HORS few-time signatures revealing k of t secret elements per signature; this submission formalizes its exact disclosure cover frontier.",
+        "priority_evidence": "Published at ACISP 2002."
+      }
+    ],
+    "discovery_basis": "Searched credited pq-theory research slugs (354), bricks.json, and open/closed research PR titles and theorem names for hors/few-time/subset-cover on 2026-12-14; no matching entry. Known scheme, new exact frontier formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hors-few-time-exact-forgery-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-hors-few-time-exact-forgery-frontier.json --lean; locally verified with Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x84E033762a0386dF7F2434aA27ad071Bb03ba708",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-way collision search, wrote the core-Lean proof (own dedup and tuple enumeration, imports []), and verified locally with lean --trust=0."
+  },
+  "limitations": "Combinatorial disclosure model only: it counts forgeable digest tuples given revealed indices and does not model hash-function security, digest distribution, or QROM query bounds. Each signature is assumed to reveal k distinct indices; repeated indices inside one signature only shrink the union and are covered by the same bound with smaller effective k."
+}
