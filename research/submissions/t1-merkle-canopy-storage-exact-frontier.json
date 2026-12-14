@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Merkle canopy storage exact frontier, balanced canopy optimal in worst-case and total recomputation",
+  "claim": "Summit T1 Merkle canopy storage frontier for stateful hash-based signing (leanXMSS signer state). Self-contained core-only Lean 4.36 model (imports []): a height-H Merkle tree has 2^H leaves and the signer stores a canopy, a maximal antichain of nodes meeting every root-to-leaf path; the stored nodes partition the leaves into dyadic blocks whose sizes form a list bs with every block a power of two, bs.sum = 2^H and bs.length = s stored nodes. A leaf in a block of size b costs b leaf-hash units of subtree recomputation to produce its authentication path, so worst-case cost is the largest block and total cost over all leaves is Q bs = sum b*b (average Q bs / 2^H). Main theorem Cn.result proves for d < H and 2^d <= s < 2^(d+1): every canopy has a block of size at least 2^(H-d); total cost satisfies 3*2^(2*H-d) <= 2*Q bs + s*2^(2*(H-d)), with equality only when every block has size 2^(H-d-1) or 2^(H-d); and the balanced canopy (2^(d+1)-s blocks of size 2^(H-d), 2*s-2^(d+1) blocks of size 2^(H-d-1)) attains both bounds, so balanced canopies are simultaneously worst-case and average optimal and one more canopy level exactly halves worst-case recomputation.",
+  "novelty": "Credited and open T1 work treats QROM recording of XMSS authentication paths and interior checkpoints as adversary oracle-database events, Merkle multiproof ancestor counts, and hash-chain checkpoint placement for WOTS chain traversal. None treats the honest signer's Merkle-tree state tradeoff: how many canopy nodes must be stored to bound the subtree recomputation per signature. The exact frontier here is two-sided in both objectives at once for every storage count s between consecutive powers of two: worst-case block at least 2^(H-d) and total cost at least the balanced-canopy value (via a tangent-line bound for the convex block cost b*b that is exact exactly at the two balanced dyadic sizes), with equality classification and a matching balanced construction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/xmss-canopy.json",
+      "relationship": "Credited: simultaneous leanXMSS path recording with selectable interior checkpoints in the QROM (adversary recording bound). Here the honest signer's canopy storage vs recomputation frontier, no oracle recording."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/889",
+      "relationship": "Open: hash-chain checkpoint pebbling exact frontier for decreasing WOTS chain traversal. Linear chain blocks; here dyadic Merkle-tree canopy blocks, worst-case and total subtree recomputation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/554",
+      "relationship": "Open: Merkle multiproof size exact ancestor-count formula. Batch authentication node count; here stored canopy size vs per-signature recomputation cost."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS stateful signing, exact storage/recomputation frontiers for Merkle-tree canopy state.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions in the research worktree at 936ff50 (317 slugs; no Merkle traversal/canopy-storage/BDS result, closest xmss-canopy QROM recording), pnp bricks queries (Merkle traversal storage, canopy storage authentication path, BDS traversal, stored nodes auth path: 0 matches), and GitHub open+merged PR searches for traversal/BDS/tree traversal/storage authentication path (0 matches; canopy only QROM recording results) on 2026-12-14. Frontier formulas verified by direct small-case reasoning before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-canopy-storage-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Cn.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "The model prices a static canopy cut: stored nodes form a maximal antichain covering all leaves, placed before signing and not updated between signatures, and recomputation is counted in leaf-hash units proportional to block size (constant factors for internal hashes suppressed). Dynamic BDS-style traversal schedules that update stored nodes after each signature, non-cut storage (which leaves some leaf at full-tree recomputation), and QROM security of the underlying signature are not claimed; the result is the exact static storage/recomputation frontier for canopy state."
+}
