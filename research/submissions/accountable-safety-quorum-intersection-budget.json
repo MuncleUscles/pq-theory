@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact accountable-safety quorum budget: overlap 2q-n attained, honest intersection iff n+f<2q, safe-and-live quorum iff 3f<n",
+  "claim": "Exact accountable-safety quorum budget for a Byzantine fault tolerant finality gadget over n validators with quorum size q and at most f Byzantine validators, with the membership vectors inside the theorem. Core-only Lean 4.36 (imports []): QS.cnt counts members of a Bool membership vector, QS.inter counts validators in both vectors, and QS.honest A B Z counts validators in both quorums A and B but outside the Byzantine set Z. QS.main proves jointly: (1) any two membership vectors satisfy cnt A + cnt B <= length + inter A B, so two q-quorums share at least 2q-n validators, the slashable equivocators if the two quorum certificates conflict; (2) this overlap bound is attained for every q <= n by explicit front-loaded/back-loaded quorums (QS.mk) with overlap exactly q+q-n; (3) honest common members satisfy cnt A + cnt B <= length + cnt Z + honest A B Z, so n+f < 2q forces at least 2q-n-f honest validators in every quorum intersection; (4) the safety threshold is sharp: if 2q <= n+f there are two q-quorums and a Byzantine set of size at most f covering their whole intersection, with honest common count zero; (5) liveness is sharp: a set disjoint from an f-sized Byzantine set has at most n-f members, and n-f is attained disjoint from some f-sized set; (6) a quorum size that is simultaneously safe (n+f < 2q) and live (q+f <= n) exists iff 3f < n, attained at q = n-f. Hence 2q-n is the exact slashable-overlap budget, n+f = 2q the exact boundary at which an honest common validator stops being forced, and 3f < n the exact safety-liveness frontier.",
+  "novelty": "Checked the credited pq-theory entries (313 credited in the evidence index) and open PR titles (320 open, up to #866) on 2026-12-14: keyword checks for quorum, Byzantine, consensus, finality, slashing, accountable, equivocation, validator and Casper give no credited or open quorum-intersection or accountable-safety budget; the nearest neighbours are a ramp Shamir threshold spectrum, a locally repairable availability budget and a commitment hiding-binding tradeoff, cited in prior_art. That quorum intersection forces the classical n > 3f Byzantine threshold is standard BFT background and is disclosed as such. The content claimed here is the exact budget formalized core-only with membership vectors inside the statement: the attained overlap exactly q+q-n for every q <= n, the honest-common budget q+q <= n+f+honest with a covering Byzantine set of size at most f and zero honest common members exactly at and below the boundary 2q <= n+f, the sharp liveness size n-f attained disjoint from an f-set, and the iff frontier 3f < n with the attaining quorum size q = n-f, all in one joint statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/537",
+      "relationship": "Open: ramp Shamir leakage spectrum with privacy and reconstruction thresholds. Secret-sharing share thresholds; no quorum certificates, equivocation overlap or Byzantine safety-liveness frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/799",
+      "relationship": "Open: locally repairable availability budget, downloads determine a symbol iff a full repair group is present. Storage repair sets; no quorum intersection, slashable overlap or honest-common budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/759",
+      "relationship": "Open: commitment hiding-binding exact tradeoff with perfect extremes attained. Commitment equivocation in the hiding sense; no validator quorums or Byzantine intersection budget."
+    }
+  ],
+  "research_direction": "Exact quorum-intersection budget for Byzantine finality: slashable overlap, honest-common threshold and the 3f<n safety-liveness frontier.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory entries (313 credited in the evidence index) and open PR titles (320 open) on 2026-12-14: keyword checks for quorum/Byzantine/consensus/finality/slashing/accountable/equivocation/validator give no quorum-intersection budget; near neighbours are ramp Shamir thresholds, LRC availability and commitment tradeoff, cited in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/accountable-safety-quorum-intersection-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QS.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: membership vectors over a fixed validator set with quorum size and Byzantine set size as counts only. No signature scheme, network synchrony, view-change or fork-choice modeling, and no claim about a specific finality gadget beyond the exact overlap, honest-common, liveness and safety-liveness budgets for quorum certificates."
+}
