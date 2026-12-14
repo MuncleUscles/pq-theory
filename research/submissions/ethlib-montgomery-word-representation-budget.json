@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "EthLib Montgomery word budget: fitting limbs represent exactly [0, 2^(32n)), uniquely, and Fits is necessary",
+  "claim": "Anchored to the pinned EthLib Montgomery word layer (EthLib.Cryptography.Montgomery.num and .Fits, 32-bit limbs held in UInt64). MW.main proves jointly for every limb count n: (1) fitting words write a value below 2^(32n); (2) the bound is sharp, the all-maximal limb word attains 2^(32n)-1 and fits; (3) every value below 2^(32n) has a fitting representation, given by its base-2^32 digits; (4) the fitting representation is unique on the window; (5) the Fits hypothesis cannot be dropped: two non-fitting/fitting word streams of length 2 write the same num with different first limbs (a limb of 2^32 collides with a carry into the next limb). So [0, 2^(32n)) is exactly the range of num on fitting words, with uniqueness exactly under Fits.",
+  "novelty": "Live search of pq-theory on 2026-12-15 for Montgomery finds only the open Montgomery reduction budget #1081 (coprime-radix digit and conditional subtraction over Int, a different obstacle); limb representation finds only ML-DSA z unpacking. EthLib upstream proves num_lt and eq_of_num_eq separately; the joint exact frontier here adds digit existence for every value in range, the attained maximum, and the necessity of Fits by an explicit carry collision, packaged as one statement about the pinned num/Fits definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1081",
+      "relationship": "Open: Montgomery reduction conditional-subtraction budget over Int. Reduction digit/quotient frontier; no limb representation range, digit existence or Fits necessity for EthLib num/Fits."
+    }
+  ],
+  "research_direction": "Exact representation frontier for EthLib Montgomery num/Fits: range, sharp maximum, existence, uniqueness, Fits necessity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Live pq-theory search on 2026-12-15 for the anchor names found no same-topic entry (near neighbours distinguished in prior_art). The statement is anchored to the pinned upstream definitions named in the claim; the exact joint frontier and proof were worked out independently with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-montgomery-word-representation-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MW.main with imports ['EthLib.Cryptography.Montgomery.Words', 'Mathlib.Tactic.NormNum', 'Mathlib.Tactic.Ring']."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local full compile check against the pinned upstream libraries, with AI assistance."
+  },
+  "limitations": "Scope is the EthLib Montgomery word layer at offset 0: num and Fits for n 32-bit limbs. The CIOS product, modulus structure, pinv condition and conversion into/out of Montgomery form are not modelled; the statement is the representation budget those operations rely on, namely exact range, existence, uniqueness under Fits, and failure of uniqueness without it."
+}
