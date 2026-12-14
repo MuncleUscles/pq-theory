@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact BEC polar polarization frontier and strict binEntropy drop, extremal synthetic channels eps^(2^m) and 1-(1-eps)^(2^m)",
+  "claim": "Summit T5 channel polarization for the binary erasure channel, anchored to pinned Mathlib Real.binEntropy (fc4f59e5): BEC(eps), eps=a/d, 0<=a<=d, Arikan plus z^2 / minus 2z-z^2 as exact Nat numerator pairs PB.P a d bs over plus/minus paths, PB.T m a d the triple of sums over all 2^m length-m synthetic channels of numerators, num*(D-num), (num*(D-num))^2 at D=d^(2^m). PB.result proves: (1) every synthetic channel has denominator d^(2^|bs|) and lies in the exact frontier eps^(2^|bs|)<=z_bs<=1-(1-eps)^(2^|bs|), cross-multiplied a^k<=num, num+(d-a)^k<=d^k, k=2^|bs| (so interior channels are never perfect or useless at finite length); (2) both extremes are attained, all-plus (a^(2^m),d^(2^m)) and all-minus (d^(2^m)-(d-a)^(2^m),d^(2^m)), frontier sharp at every level; (3) exact erasure-mass conservation (T m a d).1*d=2^m*a*d^(2^m) (average synthetic erasure probability exactly eps) and exact potential drop (T (m+1) a d).2.1+2*(T m a d).2.2=D^2*(2*(T m a d).2.1), i.e. Phi_{m+1}=2*Phi_m-2*sum_i(z_i(1-z_i))^2, strict in the interior; (4) entropy form over Real.binEntropy: for E defined by E 0=Real.binEntropy and the Arikan recursion E (m+1) x=(E m (x*x)+E m (2*x-x*x))/2 (average binary entropy of the synthetic erasure indicators), E m eps<=Real.binEntropy eps for all m and E (m+1) eps<E m eps whenever 0<a<d, via strict concavity Real.strictConcave_binEntropy since the plus/minus erasure probabilities average to eps. Instance eps=1/4,m=2: extremal synthetic channels 1/256 and 175/256, numerator sum 256 (average 1/4).",
+  "novelty": "Dedupe on 2026-12-14: all 352 credited pq-theory submission slugs, the live bricks index (336 pq-theory bricks; zero matches for polar, Arikan, synthetic, Bhattacharyya; BEC/erasure matches are hash-substring and Reed-Solomon erasure-budget false positives), and all 638 open plus 593 closed pq-theory PR titles contain no polar-code, Arikan, channel-polarization, synthetic-channel or BEC result. Nearest credited/open work is Reed-Solomon list decoding, agreement spectra and erasure budgets for algebraic codes, and the open Gabidulin rank-metric PRs #544/#552/#951/#1224: those classify codewords of a fixed algebraic code, whereas this is the exact finite-blocklength polarization frontier of the Arikan recursion itself - sharp extremal synthetic channels at every level, exact erasure-mass conservation, exact potential-drop identity, and the strict Real.binEntropy drop of the average synthetic erasure-indicator entropy. Structurally distinct from the contributor's Lee-Brickell ISD frontier (binomial work optimization over information sets): no information sets, no syndrome decoding, a recursive channel transform with doubly-exponential extremal exponents 2^m, root statement anchored to the upstream Mathlib declaration Real.binEntropy.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TIT.2009.2021379",
+      "relationship": "E. Arikan, Channel polarization, IEEE Trans. Inf. Theory 55(7), 2009. Defines the plus/minus synthetic-channel transform formalized here for the BEC case z+=z^2, z-=2z-z^2; this artifact adds the exact finite-level extremal frontier with attainment, conservation, potential-drop identity and strict binEntropy drop."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0807.3917",
+      "relationship": "Arikan's channel polarization preprint, source of the synthetic-channel recursion; no finite exact frontier classification is claimed from that source."
+    },
+    {
+      "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/SpecialFunctions/BinaryEntropy.html",
+      "relationship": "Pinned Mathlib (fc4f59e5) Real.binEntropy and Real.strictConcave_binEntropy: the upstream entropy declaration anchoring the root statement; strict concavity on Icc 0 1 gives the midpoint entropy step for the plus/minus synthetic erasure probabilities."
+    }
+  ],
+  "research_direction": "Summit T5: exact finite-blocklength BEC channel-polarization frontier and binEntropy drop for the Arikan recursion",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Erdal Arikan"
+        ],
+        "title": "Channel polarization: a method for constructing capacity-achieving codes for symmetric binary-input memoryless channels",
+        "reference": "https://doi.org/10.1109/TIT.2009.2021379",
+        "relationship": "Source of the plus/minus synthetic-channel transform formalized here in the BEC case.",
+        "priority_evidence": "Published 2009, long predating this submission."
+      }
+    ],
+    "discovery_basis": "Formalization and exact finite-level analysis of the Arikan BEC recursion, anchored to pinned Mathlib Real.binEntropy. Prior-art search: 352 credited pq-theory submissions, live bricks index (336 pq-theory bricks), and 638 open + 593 closed pq-theory PR titles searched for polar, Arikan, BEC, synthetic channel, Bhattacharyya and channel polarization terms with zero relevant matches. Frontier, attainment, conservation and potential-drop identities derived from z- - z+ = 2z(1-z) and proved in core Lean (Nat numerator pairs); entropy drop from Real.strictConcave_binEntropy midpoint concavity. Local verification: pinned transcription (Prod componentwise Add; entropy recursion/induction over Rat with h(x)=x*(1-x)) lean --trust=0 exits 0, axioms exactly propext, Classical.choice, Quot.sound; hosted verifier compiles against pinned Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polar-bec-exact-polarization-frontier.json",
+    "reproduce": "Extract the artifact source with imports Mathlib.Analysis.SpecialFunctions.BinaryEntropy, Mathlib.Analysis.Convex.Function, Mathlib.Algebra.Notation.Prod, Mathlib.Tactic on pinned Lean 4.36.0 / Mathlib fc4f59e5; #print axioms PB.result reports exactly propext, Classical.choice, Quot.sound. Locally (no Mathlib): pinned transcription local_check.lean (Prod Add instance; Rat entropy model h(x)=x*(1-x)) runs lean --trust=0 exit 0 with the same three axioms. Then pnp check the submission JSON."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b46395482D22F5CDAF0E033D561BD9883F7eeef",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement selection, proof and local transcription verification by the contributor's agent (Muse Spark, Meta AI) on Lean 4.36.0; entropy step uses pinned Mathlib Real.binEntropy strict concavity."
+  },
+  "limitations": "BEC special case of channel polarization (exact scalar recursion z+=z^2, z-=2z-z^2); does not formalize general binary-input channels, Bhattacharyya recursions for non-erasure channels, the asymptotic polarization theorem, or a polar code construction/decoder. The entropy quantity is Real.binEntropy of the synthetic erasure indicators averaged over all 2^m synthetic channels (E quantified by its Arikan recursion from E 0=Real.binEntropy), not conditional entropy H(U_i|Y,U^{i-1}). Eps is rational a/d with a<=d (d=0 gives eps=0); Nat comparisons are cross-multiplied. Frontier bounds every synthetic channel and is attained at all-plus/all-minus paths; uniqueness of extremal paths is not claimed."
+}
