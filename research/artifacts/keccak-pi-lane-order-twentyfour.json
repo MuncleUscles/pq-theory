@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-!\nKeccak pi lane permutation frontier (Summit T2): lanes are encoded by\ni = x + 5y with coordinates x, y modulo 5, and the pi step mapping sends\nlane (x, y) to (y, 2x + 3y mod 5).  As a permutation of the 25 lanes pi has\nexact order 24: lane 0 is its only fixed lane, every other lane has exact\nperiod 24, so the cycle structure is one fixed lane and one 24-cycle, and\nthe inverse is the 23rd iterate.  No nonzero lane returns to itself in\nfewer than 24 pi-only steps.\n-/\n\nnamespace KeccakPiLane\n\n/-- Iteration of a lane permutation. -/\ndef iter (f : Fin 25 → Fin 25) : Nat → Fin 25 → Fin 25\n  | 0, p => p\n  | k + 1, p => f (iter f k p)\n\n/-- One Keccak pi step on the lane index i = x + 5y, sending (x, y) to\n(y, 2x + 3y mod 5). -/\ndef pi (i : Fin 25) : Fin 25 :=\n  ⟨i.val / 5 + 5 * ((2 * (i.val % 5) + 3 * (i.val / 5)) % 5), by\n    have h1 : i.val / 5 < 5 := by omega\n    have h2 : (2 * (i.val % 5) + 3 * (i.val / 5)) % 5 < 5 :=\n      Nat.mod_lt _ (by decide)\n    omega⟩\n\ntheorem result :\n    (∀ p : Fin 25, iter pi 24 p = p) ∧\n    (∀ p : Fin 25, pi p = p ↔ p = 0) ∧\n    (∀ p : Fin 25, p ≠ 0 → ∀ k : Fin 24, k ≠ 0 → iter pi k.val p ≠ p) ∧\n    (∀ p : Fin 25, iter pi 23 (pi p) = p) ∧\n    (∀ a b : Fin 25, pi a = pi b → a = b) ∧\n    (∀ q : Fin 25, ∃ p : Fin 25, pi p = q) :=\n  ⟨by decide, by decide, by decide, by decide, by decide, by decide⟩\n\nend KeccakPiLane\n",
+  "theorem": "KeccakPiLane.result",
+  "dependencies": []
+}
