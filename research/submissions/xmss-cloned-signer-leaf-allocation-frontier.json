@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: cloned/crashing XMSS leaf-allocation frontier exact - naive collapse to max, partition iff total<=leaves, rollback c(B-1) sharp, wrap iff t<=2^w",
+  "claim": "Contribution.result proves in core Lean 4.36.0 with imports [] the exact leaf-allocation frontier that the non-reused-leaf hypothesis of the credited leanXMSS QROM strong-unforgeability theorems requires when the stateful signer is cloned, crashes, or has a finite monotonic counter. Naive clones starting at the same counter with demands ds use exactly the initial leaf interval below max ds: every used leaf is below the maximum and every leaf below it is used, so distinct leaves equal the maximum demand, not the total; any two clones signing a and b times waste at least min a b events on reused leaves whatever the rest do. A collision-free allocation of a signing events into N leaves exists iff a<=N, and the block partition leaf i*a+j for clone i at offset j is an explicit injective witness staying below N whenever m*a<=N for m uniform clones. Block reservation with block size B wastes at most c*(B-1) leaves over c crashes, this is attained, and equality forces every crash to waste the full B-1. A w-bit counter is wrap-free on t signings iff t<=2^w. Census: four naive clones signing 256 times each use 256 distinct leaves of 1024 (768 wasted), partition fits exactly 4*256=1024 and not 4*257, an 8-bit counter wraps at signing 257, and block size 16 with 2 crashes fits exactly at 994 signings.",
+  "novelty": "Checked 2026-12-14 against all 354 credited pq-theory research-branch slugs, the live bricks index (336 pq-theory bricks, pin 05a99f5), and all 574 open plus 354 merged research PR titles and head branches: zero hits for clone, crash, desync, stateful, leaf-reuse or block-reservation. Closest are credited QROM SUF records #13/#58/#576/#670, which assume non-reused leaves and do not classify when cloned or crashing signers can maintain that assumption; open #1104 forward-secure key-evolution compromise (past-leaf reachability, no allocation); open #1089 authpath refresh and #905 canopy storage (path storage, not index allocation); and open #1157 Lamport reuse (forgeable message set for one key, not XMSS leaf collision/waste counts). The naive-collapse interval, two-clone min-waste law, partition iff with explicit block witness, sharp rollback waste with equality rigidity, and counter-wrap iff as one frontier are new.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #13: xmss_qrom_strong_unforgeability (height-h Merkle WOTS+C QROM SUF)",
+      "relationship": "Proves SUF under the non-reused-leaf hypothesis; this result classifies exactly when cloned, crashing, or finite-counter signers can maintain that hypothesis, a prerequisite the SUF proof does not address."
+    },
+    {
+      "reference": "pq-theory credited PR #670: duty-lifted (leaf,message) leanXMSS QROM SUF and leaf-coordinate width boundary",
+      "relationship": "Leaf-coordinate width inside the SUF bound; here the operational allocation of leaves among cloned signers, rollback waste and counter wrap, with exact iff thresholds."
+    },
+    {
+      "reference": "pq-theory open PR #1104: forward-secure hash-chain key evolution compromise frontier",
+      "relationship": "Past-leaf reachability after key compromise under key evolution; here multi-clone allocation collapse, block partition, crash rollback waste and counter wrap, with no key evolution."
+    },
+    {
+      "reference": "pq-theory open PR #1157: exact Lamport one-time-signature reuse frontier",
+      "relationship": "Counts messages forgeable after reusing one Lamport key; here counts distinct/wasted XMSS leaves under cloned counters and the exact allocation capacity, a different layer."
+    },
+    {
+      "reference": "pq-theory open PR #905: Merkle canopy storage exact frontier",
+      "relationship": "Authentication-path storage/recomputation optimum; here leaf-index allocation safety, not path storage."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: stateful signer leaf allocation under cloning, crashes and finite counters",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-14 over 354 credited slugs, 336 live pq-theory bricks, 574 open and 354 merged PR titles/heads; clone/crash/desync/stateful absent. Proof is original core-Lean formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-cloned-signer-leaf-allocation-frontier.json",
+    "reproduce": "Lean 4.36.0 core check of the bundle source (imports []): lean --trust=0 on the source exits 0 and #print axioms Contribution.result gives exactly propext, Classical.choice, Quot.sound. Then pnp check the submission record before signing."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x341f6401c5cfdacd2c446f0f6951079422b18f6e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: formulated the exact frontier, searched prior art across credited slugs, bricks and open/merged PRs, and proved it in core Lean."
+  },
+  "limitations": "Allocation model only: leaves are abstract indices and WOTS+C chain/hash structure, tweak and address binding are not modelled, so this does not reprove QROM unforgeability; it classifies the non-reused-leaf prerequisite. Rollback waste is modelled per crash as at most B-1 reserved-but-unused leaves for block reservation; other persistence protocols and Byzantine signers that deliberately reuse leaves are outside the model."
+}
