@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: XMSS auth-path direction-binding frontier exact - index flip transplants iff flipped layers symmetric (formal)",
+  "claim": "For a layer-indexed Merkle node combiner g and the authentication-path fold over leaf-index bits, siblings and a leaf value, Contribution.result proves four clauses with no hypotheses beyond those stated. (1) If g is swap-only (equal outputs only from the same ordered pair or its swap), the path fold is injective in the leaf value: same bits and siblings give equal roots iff the leaf values are equal. (2) Under swap-only, flipping the index bits by a mask reaches the same root iff every flipped layer is symmetric on the encountered accumulator/sibling pair (MaskOk); this is the exact transplant set of a signature to a different leaf index at zero oracle queries. (3) If g is commutative at every layer, every mask transplants: index binding collapses completely. (4) If g is swap-only and direction-separating (a != s implies g l a s != g l s a) and the path is generic (accumulator differs from the sibling at every layer), the only transplanting mask is the zero mask. The commutative collapse is attained, e.g. g l a b = a + b; sorted-pair hashing is the swap-only extremal form of the same collapse. Direction separation of the node combiner is therefore exactly the necessary and sufficient condition for leaf-index binding on generic paths, quantifying the path-side binding that QROM strong-unforgeability bounds for leanXMSS must assume.",
+  "novelty": "New structural family for T1: combiner-symmetry classification of leaf-index transplantability. Credited leanXMSS QROM SUF bounds assume a direction-sensitive node hash and bound forgery probability; none classifies which index flips preserve the root as a function of combiner symmetry, and none states the swap-only injectivity frontier or the commutative-collapse / separating-rigidity dichotomy. The exact iff is per-layer on encountered pairs, not a census, parameter variant, or readout combination.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited t1-leanxmss-duty-lifted-leaf-binding-qrom-suf (PR #670)",
+      "relationship": "Binds the leaf into the lifted message and proves a QROM SUF bound with a leaf-binding consequence. This bundle is the path-side counterpart: it classifies root-preserving index flips by node-combiner symmetry, with no oracle, probability, or message lifting."
+    },
+    {
+      "reference": "pq-theory credited t1-xmss-qrom-strong-unforgeability (PR #13) and adaptive/multi-user variants (PR #58, #412, #576)",
+      "relationship": "QROM strong-unforgeability bounds for Merkle WOTS+C under a direction-sensitive hash. This bundle proves the exact combinatorial frontier those bounds rely on: commutative combiners admit zero-query index transplants, separating combiners admit none on generic paths."
+    },
+    {
+      "reference": "pq-theory open PR #618 address-tagged Merkle full leaf-and-path binding; open PR #529 leaf/node domain separation",
+      "relationship": "Forward binding extraction from address tags and leaf/node domain separation with pruning counts. Neither treats combiner commutativity, mask transplants, or the swap-only collision class; the mechanism here is symmetry of the ordered pair, not tagging or domain separation."
+    },
+    {
+      "reference": "pq-theory open PR #1089 XMSS authpath refresh; open PR #1172/#1188 XMSS index reuse/clone allocation",
+      "relationship": "Signer-side path refresh cost and stateful index allocation/rollback. This bundle is verifier-side: which flipped indices verify against the same root for a fixed signature, classified exactly by encountered-pair symmetry."
+    },
+    {
+      "reference": "pq-theory credited merkle-joint-decoder-sharp / merkle-root-fresh-separation / qrom-adaptive-merkle-path-binding",
+      "relationship": "Recording-oracle Merkle binding and decoder sharpness in the QROM. This bundle is oracle-free and exact: swap-only injectivity of the path fold plus the mask iff, with commutative collapse and separating rigidity as the two extremes."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: exact leaf-index binding frontier of the Merkle authentication path",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scouted T1/T5 credited slugs (355), bricks index (336 pq-theory bricks) and open PR titles (606) on 2026-12-14: WOTS/Lamport/HORS reuse, index clone/rollback, canopy, authpath refresh and QROM SUF bounds are occupied, while combiner commutativity / mask transplant classification is absent (phrase searches for commutative combiner, sorted pair, mask transplant, direction binding all zero). Derived the swap-only injectivity and per-layer symmetry iff; proof is original core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-authpath-direction-binding-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []: compile the bundle source with lean --trust=0 (exit 0, no warnings) and check Contribution.result; #print axioms gives exactly propext, Classical.choice, Quot.sound. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x99255315c896BA10e8537359c91daD9C93b81a2f",
+    "contributions": "Selected the T1 direction-binding target after credited/bricks/open-PR collision scouting, derived the swap-only injectivity frontier and exact mask-transplant iff with commutative-collapse and separating-rigidity extremes, proved it in core Lean with only the three allowed axioms, and prepared the submission record and bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Combinatorial frontier, not a QROM probability bound: the combiner is an abstract layer-indexed function on Nat values with swap-only collision resistance as an explicit hypothesis, siblings and bits are given, and the rigidity clause needs a generic path (accumulator != sibling at every layer; equal pairs flip harmlessly under any combiner). It does not reprove any credited SUF bound and does not claim the upstream leanXMSS combiner is commutative; it proves direction separation is exactly what index binding costs."
+}
