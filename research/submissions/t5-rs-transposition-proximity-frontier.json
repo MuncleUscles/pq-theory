@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon transposition proximity frontier exact: nontrivial coordinate swap lands in code only if n<=k+1, equality iff locator point condition",
+  "claim": "RSTransposition.result: Reed-Solomon evaluation of degree-<k polynomials over a field F at a finite evaluation set S, with two distinct points i,j in S. If a degree-<k polynomial g agrees on S with the codeword of a degree-<k polynomial f after swapping the values at i and j, then either f(i)=f(j) (the swap is invisible) or #S<=k+1: a nontrivial transposition of a codeword can land back in the code only at redundancy at most 1. At the boundary #S=k+1 with f(i)!=f(j), the difference is forced to be f-g = C c * prod_{t in S\\{i,j}} (X-C t) with c!=0, c*prod_{t}(i-t)=f(i)-f(j), and the point-geometry condition prod_{t in S\\{i,j}}(i-t) + prod_{t in S\\{i,j}}(j-t) = 0. Conversely, for k>=2 and #S=k+1, that point condition is sufficient: explicit degree-<k f,g exist with f(i)!=f(j) and g equal to the i,j-transposition of f on all of S. So the transposition proximity frontier is exact, with the boundary classified by the locator point condition.",
+  "novelty": "T5 synchronization-error proximity in pq-theory prices bursts (#903: unknown burst locations double the budget) and indels (#908: known erasures iff s<=n-k, one unknown indel gives d+1 disjoint codewords), and the shuffle spectrum is computed only for RS(q,3) over the full field (#528). None prices a single coordinate transposition at arbitrary evaluation set and dimension: here the exact threshold is #S<=k+1 for a nontrivial swap to land back in the code, and at the boundary the swap is possible exactly under the locator point condition prod(i-t)+prod(j-t)=0 over the untouched points, with the difference polynomial classified as a scalar multiple of the untouched-point locator. No open or credited Reed-Solomon transposition / coordinate-swap proximity frontier was found in pq-theory on 2026-12-14 (swap/transposition/shuffle searches; nearest are #528, #903, #908).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/528",
+      "relationship": "Open shuffle list spectrum of RS(q,3) over the full field. That is a dimension-3 full-field spectrum; here arbitrary evaluation set and dimension, single transposition, with boundary point-geometry classification and sharp converse."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/903",
+      "relationship": "Open RS burst-proximity frontier: unknown burst locations double the budget. Bursts delete/corrupt intervals; a transposition permutes two values and the frontier is #S<=k+1 with a locator condition, a different synchronization mechanism."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/908",
+      "relationship": "Open RS indel proximity: known erasures iff s<=n-k, one unknown indel gives d+1 disjoint codewords. Indels shift coordinates; here coordinates are fixed and two values are swapped."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity and correlated agreement, synchronization-error frontiers.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/528",
+        "title": "Summit T5.2/T5.4: exact shuffle list spectrum of RS(q,3) is {0, 1, q(q-1)/2, q(q-1)}",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Nearest shuffle/permutation proximity model; distinguished as dimension-3 full-field spectrum versus arbitrary-set single-transposition frontier.",
+        "priority_evidence": "Open on pq-theory before this submission; title checked 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/903",
+        "title": "Summit T5: RS burst-proximity frontier is exact: unknown burst locations double the budget, s+2bL vs s+bL (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Nearest synchronization-error frontier; distinguished because bursts are interval corruptions, not value transpositions.",
+        "priority_evidence": "Open on pq-theory before this submission; title checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "If g is the i,j-transposition of f on S, then f-g vanishes at every untouched point of S. If f(i)!=f(j) then f-g is nonzero of degree <k with #S-2 roots, so #S-2<=k-1. At #S=k+1 the root count equals the degree bound, forcing f-g to be a scalar multiple of the untouched-point locator prod_{t in S\\{i,j}}(X-t); evaluating at i and j gives c*prod(i-t)=f(i)-f(j) and c*prod(j-t)=f(j)-f(i), hence prod(i-t)+prod(j-t)=0. Conversely under that condition, f = (a/(i-j)) X with a=prod(i-t) and g=f-prod_{t}(X-t) realize a nontrivial transposition at the boundary."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-transposition-proximity-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-rs-transposition-proximity-frontier.json with the track-pinned tools (Policy v7, pin e204198e). No dependencies. Imports: VCVio.Foundations, Mathlib.Algebra.Polynomial.Roots, Mathlib.Tactic. Selected theorem RSTransposition.result packages the #S<=k+1 transposition frontier, boundary locator classification with point condition, and sharp converse. Local Lean 4.36.0 compile against real VCVio+Mathlib of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the Reed-Solomon transposition proximity frontier as a non-resampling T5 synchronization mechanism, designed the untouched-point locator argument, boundary point condition and sharpness witness, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Single transposition of two values at fixed evaluation points only; arbitrary permutations, multiple disjoint transpositions, and transpositions combined with errors/erasures are not priced. Sharp converse is stated for k>=2 at the boundary #S=k+1 under the locator point condition; the classification direction needs no lower bound on k. Evaluation set is an arbitrary finite subset of the field."
+}
