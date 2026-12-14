@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 Farfalle rolling-mask exact frontier: invisibility iff rolling kernel, pair cancellation",
+  "claim": "Abstract Farfalle accumulator over blocks Block n = Fin n -> Bool: acc [m0,m1,...] = P(m0 xor K) xor R(P(m1 xor K)) xor R^2(P(m2 xor K)) xor ..., for an injective permutation P, an xor-linear rolling function R (the Farfalle roll_a) and key K, with tag Q(acc xor K) for injective Q. For every n, P, R, K with P injective and R xor-linear: (1) concatenation law acc (ms ++ ns) = acc ms xor R^|ms| (acc ns); (2) position frontier: changing one block after a prefix of length i, acc (pre ++ a :: post) = acc (pre ++ b :: post) iff R^i (P(a xor K) xor P(b xor K)) = 0; (3) adjacent-swap frontier: acc [a,b] = acc [b,a] iff R fixes the permuted difference d = P(a xor K) xor P(b xor K), and d is nonzero whenever a != b; (4) extension frontier: acc (ms ++ [m]) = acc ms iff R^|ms| (P(m xor K)) = 0; (5) pair cancellation: acc [a,a] = 0 iff R fixes P(a xor K); (6) tag equality holds iff accumulator equality. The frontier is sharp across rolling regimes: R = id makes every adjacent swap invisible and every duplicated pair cancel; R = 0 makes the accumulator depend only on the first block (whole tail invisible); if R has no nonzero fixed point then every head swap of distinct blocks is visible; and the explicit two-bit rolling function rot2 (x0,x1) |-> (x1, x0 xor x1) exhibits a visible swap acc [e0,0] != acc [0,e0] in the identity-permutation, zero-key specialization.",
+  "novelty": "Three-gate search on 2026-12-14, refreshed against the live repo the same evening: (i) credited ledger: all 355 research-branch slugs of MuncleUscles/pq-theory (research tree at 8eba26ba8139, 719 paths, fetched via GitHub API) contain no farfalle, kravatte, xoofff, rolling or kmac slug; the only duplex slug is the merged distinguisher pq-duplex-inverse-probe-optimal-advantage and the only parallel slug is qrom-parallel-second-preimage. (ii) Bricks index (pnp.fun public/open/bricks.json, generated 2026-12-11, 71 pq-theory bricks): zero titles/theorems mention Farfalle, Kravatte, Xoofff or rolling. (iii) GitHub PRs: all 1106 PR titles in the local index (515 open, 369 merged, 222 closed unmerged) plus the 100 newest PRs up to #1211 contain no Farfalle, Kravatte, Xoofff, rolling or parallel-mode title, and GitHub issue search for farfalle/kravatte/xoofff/rolling in the repo returned total_count 0 for each. The closest cards are sponge/duplex distinguisher, forgery and advantage results (merged pq-duplex-inverse-probe-optimal-advantage; open #644/#677/#986 keyed sponge MAC forgery, #771 duplex replay forgery, #1145 overwriting-duplex history erasure, #1206 fixed-input duplex rate-repeat advantage), none of which states a Farfalle parallel accumulator, a rolling-mask position/swap/extension invisibility iff, a pair-cancellation fixed-point law, or the id/zero/fixed-point-free rolling regime classification. Adjacent families checked and rejected as occupied: Lamport reuse (open #1157/#1168), Keccak slice-rotation symmetry (open #394/#620), sponge pad10*1 domain separation (open #459), Winternitz checksum frontier (open #478), FORS subset cover (open #523). The new structure family is the Farfalle parallel permutation-based mode (T2.5 companion sponge territory), distinct from the sequential duplex mode: invisibility is governed by kernels and fixed points of the rolling iterates, not by state merging.",
+  "prior_art": [
+    {
+      "reference": "research/artifacts/pq-duplex-inverse-probe-optimal-advantage.json",
+      "relationship": "Merged T2.5 two-call duplex distinguisher with exact optimal advantage; sequential duplex mode, no parallel Farfalle accumulator, rolling function, swap/extension invisibility or pair cancellation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "Open PR: exact optimal forgery against a keyed one-call sponge MAC after q tags. Sponge MAC forgery counting, not Farfalle rolling-mask structure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/771",
+      "relationship": "Open PR: duplex replay forgery exact frontier. Sequential duplex replay, not parallel accumulation or rolling fixed points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1145",
+      "relationship": "Open PR: overwriting-duplex history-erasure frontier, merging iff equal input and inner part. Duplex state merging, not Farfalle swap/cancellation invisibility."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1206",
+      "relationship": "Open PR: fixed-input duplex rate-repeat exact advantage. Distinguisher advantage for duplex, no rolling-mask classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1157",
+      "relationship": "Open PR: Lamport one-time-signature reuse frontier (checked and rejected as occupied T1 family); hash-based signature reuse, unrelated to Farfalle accumulation."
+    }
+  ],
+  "research_direction": "Summit T2.5 companion sponge territory: exact structural frontier of the Farfalle parallel permutation-based mode (Kravatte family), complementing",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2016/1188",
+        "title": "Farfalle: parallel permutation-based cryptography",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the Farfalle mode: message blocks are xored with the key, permuted, rolled by iterates of the linear rolling function roll_a and xor-accumulated in parallel; output blocks are produced by a second rolling roll_b in the expansion phase. This bundle formalizes the accumulator over an abstract injective permutation and xor-linear rolling function and proves its exact invisibility frontier.",
+        "priority_evidence": "Farfalle/Kravatte is the Keccak team's parallel companion mode to the sponge/duplex constructions; pq-theory README assigns T2 the Keccak differential ladder and companion sponge distinguishers (T2.5), and no credited or open pq-theory card treats Farfalle or rolling masks (three-gate search in novelty)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory README: Summit T2 Keccak differential trails and companion sponge distinguishers",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Track territory definition placing sponge-mode results on T2/T2.5 of pq-theory.",
+        "priority_evidence": "README territory block and T2 ladder read 2026-12-14; .open-math/open-policy.json objective item (2) includes sponge distinguishers (B3)."
+      }
+    ],
+    "discovery_basis": "Full three-gate collision search, refreshed live on 2026-12-14: research-branch slug list (355 slugs at research HEAD 8eba26ba8139 via GitHub API git tree); bricks index pq-theory subset (71 bricks, 2026-12-11 generation); 1106 indexed GitHub PR titles plus the 100 newest PRs to #1211, and repo issue search total_count 0 for farfalle/kravatte/xoofff/rolling. Adjacent families checked and rejected as occupied: Lamport reuse (open #1157/#1168), Keccak slice-rotation symmetry (open #394/#620), sponge pad10*1 domain separation (open #459), Winternitz checksum (open #478), FORS subset cover (open #523), WOTS+C two-signature reuse (open #619), Sakura tree sponge (open #1093/#1094)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/farfalle-rolling-mask-swap-cancellation-frontier.json",
+    "reproduce": "pnp check research/submissions/farfalle-rolling-mask-swap-cancellation-frontier.json --lean with the pinned Policy v7 verifier image (protocol commit 05a99f553d7919ce0cb8f4b60ce76d6614269d97, Lean 4.36.0). Core Lean only: imports [], no dependencies, no sorry/native_decide/bv_decide; finite Bool case splits are by cases on generalized Bool values, and the two-bit sharpness values are rfl computations."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x020b7adDD03cB13Fee5EE2C8Fe900D2963b02701",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse Spark (Meta AI) ran the three-gate collision search over the refreshed research ledger, bricks index and PR titles (including the newest PRs to #1211), rejected occupied Lamport/symmetry/padding families, selected the Farfalle rolling-mask frontier as an unoccupied T2.5 structure family, verified the iff laws by exhaustive Python checks on 1-3 bit blocks, and wrote the core-Lean proof (imports []) with explicit rolling-regime sharpness."
+  },
+  "limitations": "Abstract Farfalle accumulator defined in the artifact over an arbitrary injective permutation and xor-linear rolling function; it is not an instantiation to Keccak-p/Kravatte, omits the position-dependent constants c_i of the full Farfalle compression (set to zero, key xor retained), models the tag as the first expansion block Q(acc xor K) rather than the full roll_b expansion, and proves no PRF/indifferentiability bound. Message padding and length encoding are external to the model: the extension and pair-cancellation arms show exactly which rolling regimes would make unpadded length extension or duplicated-pair insertion invisible, which is why the deployed mode needs its padding and constants. Sharpness regimes R = id and R = 0 are degenerate rolling functions exhibited to delimit the frontier, not proposed instantiations."
+}
