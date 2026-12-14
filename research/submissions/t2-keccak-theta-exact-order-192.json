@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact order of the Keccak theta step is 192, inverse theta^191, parity Frobenius closed forms (formal)",
+  "claim": "Theorem Contribution.result proves in core Lean (imports []) for the Keccak-f[1600] theta step of FIPS 202 on the 5x5x64 state (theta A x y z = A x y z xor D[x,z], D[x,z] = C[x-1,z] xor C[x+1,z-1], C the column parity), with T the induced map on column parities: (1) theta^192 is the identity on every state bit and theta^191 is the two-sided inverse of theta; (2) the order is exactly 192: theta^64 and theta^96 are not the identity, witnessed by the single-bit state at (0,0,0) moving at (4,0,0), so no proper divisor of 192 = 2^6*3 is a period; (3) exact parity closed forms T^64 C = C xor shift(1,0)C xor shift(4,0)C and T^192 C = C on the 5x64 parity grid, proved by the characteristic-two Frobenius identity for the three commuting shifts in T; (4) the exact iterate formula theta^n A x y z = A x y z xor (T^n(parity A) x z xor parity A x z) for every n, independent of the row y except through A x y z itself. This pins the exact period of the diffusion step that every Keccak differential/linear trail passes through, and gives theta's inverse as an explicit iterate.",
+  "novelty": "Checked 2026-12-14: all 353 credited pq-theory research slugs, 537 open and 572 closed PR titles (353 merged), and the bricks index (71 pq-theory bricks) contain no theta-order/theta-period result; GitHub code search in the repo for theta order 192 and theta^192 returns 0. Neighbours are distinct operators or questions: rho-pi orbit classification (open #385) computes order 192 for the rho-pi permutation part, not for theta; theta-kernel classification (merged #381) classifies D=0 fixed states, not iterates; theta-inverse weight results (merged #448/#557) weigh single-bit preimages, not the period; theta branch/restriction budgets (#786/#413/#848) price one application. Externally, a 2026 ethresear.ch post reports theta^192 = id as a bijectivity step for permutation combiners; it does not prove exactness of the order, the theta^64/theta^96 sharpness witnesses, the T^64 closed form, or the all-n iterate formula proved here. The proof is self-contained, no imports, axiom-clean.",
+  "prior_art": [
+    {
+      "reference": "NIST FIPS 202, SHA-3 Standard, Section 3.2.1 (theta step mapping)",
+      "relationship": "Specification of the theta step formalized here: column parities C[x,z], correction D[x,z] = C[x-1,z] xor rot(C[x+1],1)[z], A[x,y,z] xor D[x,z]."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #385 (Keccak rho-pi orbit classification, order 192)",
+      "relationship": "Closest numerical neighbour: order 192 for the rho-pi bit permutation. Theta is a different operator (parity diffusion, not a bit permutation); its exact order, inverse iterate and parity closed forms are not stated there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR #381 (theta-kernel exact classification) and #448/#557 (theta-inverse weights)",
+      "relationship": "Credited theta structure: D=0 fixed states and preimage weights. Neither computes iterates of theta, its period, or its inverse as theta^191."
+    },
+    {
+      "reference": "ethresear.ch, Sequential Unwrapped Permutation Combiners vs Salted XOR (2026), keccakThetaM_192",
+      "relationship": "External Lean work reporting theta^192 = id via Frobenius as a bijectivity obligation. This submission adds exact order (64/96 sharpness), the explicit inverse, T^64/T^192 closed forms and the all-n iterate formula on this track."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] diffusion structure: exact periods, inverses and closed forms for the linear layer steps theta, rho-pi and lambda.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 SHA-3 Standard (theta step, Section 3.2.1)",
+        "relationship": "Source of the theta definition formalized verbatim on the 5x5x64 state.",
+        "priority_evidence": "Public standard; definition transcribed with indices modulo 5,5,64.",
+        "authors": [
+          "NIST"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: scanned all 353 credited research slugs, 537 open + 572 closed PR titles and the bricks index for theta order/period/192/combiner; only rho-pi order 192 (#385), theta kernel (#381) and theta-inverse weights (#448/#557) are neighbours, none states theta's period. GitHub code search in MuncleUscles/pq-theory for theta order 192 returned 0."
+  },
+  "limitations": "Scope is the theta step alone: the full linear layer lambda = rho o pi o theta (whose order is a separate question), chi, iota and trail-weight bounds are not reproved here. States are functions on Nat indices read modulo 5,5,64, with conclusions stated on the 5x5x64 grid.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-exact-order-192.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t2-keccak-theta-exact-order-192.json with --lean; the artifact source also compiles standalone with Lean 4.36.0 and no imports, and #print axioms Contribution.result reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x98a965C9a2390C075C9D130CbFDa4e9688b0a594",
+    "contributions": "Identified the parity-map Frobenius structure T = 1 + shift(4,0) + shift(1,63), proved T^64/T^128/T^192 closed forms, the telescoping iterate formula theta^n A = A xor (T^n C xor C), exact order 192 with single-bit sharpness witnesses at 64 and 96, and the inverse theta^191, all in core Lean with no imports.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
