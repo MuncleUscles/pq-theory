@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge squeeze next-block prediction exact frontier, least-frequent rate optimal, certainty iff length=(r-1)c+count",
+  "claim": "Summit T2.5 sponge squeeze prediction frontier. Self-contained core-only Lean 4.36 model (imports []): rate alphabet size r, capacity alphabet size c, and an observed squeeze rate transcript xs with every value < r and every value occurring at most c times (feasibility). Consecutive squeeze states form a permutation orbit, hence are distinct, so the transcript is consistent exactly with injective state sequences of those rates; N r c xs counts the capacity assignments with pairwise distinct capacities inside each rate class, and S r c xs counts all one-block extensions summed over the next rate value. Main theorem Sq.result proves: the extension count for next rate v is exactly (c - count v xs) * N r c xs; the total is exactly (r*c - |xs|) * N r c xs; N r c xs > 0. Therefore the posterior probability that the next squeezed rate equals v is exactly (c - count v xs)/(r*c - |xs|). Guessing a least-frequent observed rate value is optimal, and strictly beats every more-frequent guess; a guess v beats or matches blind guessing 1/r iff r * count v xs <= |xs|; prediction of v is certain iff |xs| = (r-1)*c + count v xs, i.e. every other rate class is exhausted. The least count m in a feasible transcript satisfies r*m <= |xs| <= m + (r-1)*c, bounding the optimal success between the balanced and exhausted extremes.",
+  "novelty": "Credited and open squeeze work treats distinguishing advantage and support thresholds for two- or three-block squeezes, delayed XOF release, and squeeze fiber budgets. None treats next-block prediction from an arbitrary-length squeeze transcript: the exact posterior (c - count v)/(rc - |xs|) for every transcript, the least-frequent-rate optimality with strict separation from more-frequent guesses, the exact blind-guessing threshold r*count v <= |xs|, and the certainty threshold |xs| = (r-1)c + count v where all other rate classes are exhausted. The mechanism is orbit injectivity depleting each rate class at its observed frequency, so frequent values become less likely next, inverting the usual copy-most-frequent heuristic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-hidden-start-two-block-squeeze-optimal.json",
+      "relationship": "Credited: exact optimal advantage of a two-block squeeze from a hidden start state. Two-block distinguishing; here arbitrary-length transcript next-block prediction posterior and optimal guessing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-squeeze-support-threshold.json",
+      "relationship": "Credited: sharp support-test threshold for long sponge squeezes. Support/distinguishing test; here exact per-value posterior, least-frequent optimality and certainty threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/792",
+      "relationship": "Open: exact optimal advantage of a three-block sponge squeeze with r=2 sign dichotomy. Fixed three blocks, distinguishing advantage; here every transcript length and prediction success."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/656",
+      "relationship": "Open: exact optimal advantage for delayed XOF release after q permutation iterations. Delayed release distinguishing; here online squeeze prediction from observed rates only."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact sponge/duplex distinguisher, forgery and prediction frontiers with sharp thresholds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions in the research worktree (310 slugs), pnp bricks queries (prediction/predict 0 matches; squeeze matches are support/fiber results), and GitHub open+merged PR title searches for prediction/squeeze/xof on 2026-12-14; closest are the credited two-block squeeze and support threshold and open #792/#656 distinguished above. Posterior formula verified by direct counting for small r,c before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-squeeze-prediction-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Sq.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "The formal theorem is an exact count of injective state sequences consistent with the observed rate transcript; the uniform-permutation posterior enters through the claim's orbit argument (consecutive squeeze states are a uniform injective sequence, so each consistent extension is equally likely), not a formal permutation model. The transcript is assumed feasible (each rate value occurs at most c times); infeasible transcripts have probability zero and are excluded. No absorb phase, inverse queries, or quantum access are claimed."
+}
