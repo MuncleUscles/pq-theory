@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: logUp lookup over a finite field has exact characteristic masking: p forbidden copies invisible to every challenge, other fraud passes at most d-1",
+  "claim": "LogUpMasking.logup_masking. For a finite field F, witness count function n : F -> Nat, table T (finset) and claimed multiplicities u : F -> F, with coeff v = (n v : F) - (u v if v in T else 0), vals the distinct values in witness or table, good challenge x hitting no pole, and ident the logUp identity sum_v (n v)*(x+v)^-1 = sum_{t in T} u t*(x+t)^-1: (1) if every coeff vanishes in F the identity holds at every good challenge; (2) if some coeff is nonzero, any finset S of good challenges where the identity holds has |S| <= |vals|-1; (3) if some coeff is nonzero and 2|vals| <= |F| some good challenge detects the fraud; (4) if (p:F)=0, p>=2 and a not in T, p copies of the forbidden value a pass at every good challenge with zero multiplicities while p-1 copies pass at none; (5) adding p copies of any value to any witness never changes whether the identity holds at a good challenge.",
+  "novelty": "Partial fractions are classical and disclosed. The content is the exact finite-field witness-side dichotomy for the logUp identity: multiplicity fraud is invisible to every challenge iff it vanishes coefficientwise in F, the characteristic p is the exact masking threshold (p copies of a forbidden value pass everywhere, p-1 copies pass nowhere), and every other fraud passes at most d-1 good challenges with a guaranteed detecting challenge once 2d <= |F|. This closes the two stated limitations of the rational table-side multiplicity-pinning budget on this track (rationals, not a finite field; witness side not modeled) and gives the concrete soundness consequence for lookup arguments over small-characteristic fields.",
+  "prior_art": [
+    {
+      "reference": "logUp lookup multiplicity challenge budget (open on this track, Summit T5)",
+      "relationship": "Rational table-side result: m good challenges pin table multiplicities, pole masking; stated limitations are rationals not a finite field and the witness side not modeled. Here: finite field, witness side, characteristic masking dichotomy."
+    },
+    {
+      "reference": "Grand-product permutation challenge budget (open on this track, Summit T5)",
+      "relationship": "Challenge budget for the grand-product permutation argument over the rationals; different identity (product vs inverse sum) and no characteristic phenomenon."
+    },
+    {
+      "reference": "logUp lookup argument (Habock 2022), classical lookup-argument literature",
+      "relationship": "Source of the inverse-sum identity; exact finite-field masking dichotomy and bad-challenge budget formalized here."
+    }
+  ],
+  "research_direction": "T5: polynomial-identity lookup arguments (logUp) behind Reed-Solomon proximity proofs, finite-field soundness",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/1530",
+        "title": "Multivariate lookups based on logarithmic derivatives",
+        "authors": [
+          "Ulrich Habock"
+        ],
+        "relationship": "Background: the logUp inverse-sum lookup identity whose finite-field witness-side soundness is analyzed here.",
+        "priority_evidence": "Classical background; no priority claimed for the identity."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs (open+closed+merged) for logUp, lookup, inverse sum, partial fraction, multiplicity fraud, characteristic masking, witness side, subset-sum, Vieta, sumcheck, Delsarte, lattice: only neighbour is the open rational table-side logUp budget; characteristic-divides subset-sum list already merged and sumcheck exact soundness closed, both killed at gate. No prior merit rejection of this result found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/logup-characteristic-masking-dichotomy.json",
+    "reproduce": "Run pnp check research/submissions/logup-characteristic-masking-dichotomy.json --lean under Policy v7. Select LogUpMasking.logup_masking; its conjuncts are the dichotomy, the d-1 bad-challenge budget, detection, the exact p-1/p masking threshold, and p-copy invisibility."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization of the logUp characteristic-masking package: coefficient-sum reformulation of the identity, cleared-denominator numerator polynomial with exact degree and nonvanishing at a nonzero coefficient, root-count bad-challenge budget, detection counting, masking threshold and p-copy invisibility."
+  },
+  "limitations": "The witness is presented by its count function and claimed multiplicities are field elements; commitment binding, Fiat-Shamir challenge derivation and the probability over a uniformly random challenge are not modeled (the bad-challenge count is the exact input to that probability). The d-1 budget is not claimed attained for every parameter choice; tightness is at the characteristic threshold p-1 versus p."
+}
