@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T2: exact Merkle-Damgard collision frontier - collision iff reachable compression collision or IV cycle, equal-length iff compression collision",
+  "claim": "For an arbitrary compression function f : S -> B -> S, arbitrary IV v and Merkle-Damgard iteration H m = foldl f v m over block lists, with no hypotheses: (1) a collision between distinct messages exists iff either a reachable compression collision exists (prefixes a,b and blocks x,y with (H a,x) != (H b,y) but f (H a) x = f (H b) y) or an IV cycle exists (a nonempty message m with H m = v); (2) an equal-length collision between distinct messages exists iff an equal-length reachable compression collision exists (a.length = b.length), so the IV-cycle branch is exactly the unequal-length escape and never explains an equal-length collision; extraction preserves the message length difference (a.length + n.length = b.length + m.length). Both branches are sharp alone: constant compression to a non-IV state has collisions and no IV cycle, while injective compression s |-> !s over a singleton block type has an IV cycle and no compression collision. This is the exact collision-extraction boundary for iterated hashing underlying XMSS hash chains (T1) and the sponge companion theory (T2.5).",
+  "novelty": "Authenticated scan 2026-12-14: 556 open PR titles, 355 credited research/submissions slugs on research, and the bricks index (336 pq-theory bricks) searched for Damgard/compression/iterated/Simon/combiner. 'Damgard' occurs in exactly 3 PRs in the whole repo: credited #332, open #543 (below), and open #934 (BLAKE3 flag/layout injectivity, unrelated iteration classification). No credited, open or brick result states the classical deterministic iff classification proved here: MD collision existence is exactly reachable-compression-collision or IV-cycle, with the equal-length refinement showing IV cycles explain only unequal-length collisions, plus both-branch sharpness. The extraction invariant (length-difference preservation) is what separates the two branches exactly.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #332 (credited, brick pr-332-26506504951c-ff3df8baee4a): exact reachable-collision instability and adaptive recording for domain-separated Merkle-Damgard",
+      "relationship": "Quantum compressed-oracle recording instability for domain-separated MD in VCVio: probabilistic database instability bounds. It does not state the classical deterministic existence classification, the IV-cycle branch, or the equal-length iff proved here; no oracle, probability or domain separation is used here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #543: Joux multicollision for iterated hash chains, exact iff for permutation compression",
+      "relationship": "Multicollision amplification: stage collisions yield 2^r colliding messages, assuming per-stage collisions exist. It does not classify when a single MD collision exists, has no IV-cycle branch and no equal-length characterization; here existence itself is the exact frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PRs on sponge herding diamond and sponge expandable-message length frontier (T2.5)",
+      "relationship": "Sponge-specific constructions (diamond merging, expandable messages at fixed capacity state). This result is about Merkle-Damgard iteration of an arbitrary compression function, with an iff over all f and IV, not a sponge construction or length census."
+    },
+    {
+      "reference": "Merkle 1989 / Damgard 1989 iterated hashing (classical background)",
+      "relationship": "The classical same-length extraction argument is background. The formalized contribution is the complete iff frontier including the IV-cycle branch for unequal lengths, length-difference preservation, equal-length iff, and sharpness of each branch alone, machine-checked in core Lean with no imports."
+    }
+  ],
+  "research_direction": "Summit T1/T2.5: exact collision-extraction frontier for iterated hashing (XMSS hash chains and sponge companion theory)",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Merkle%E2%80%93Damg%C3%A5rd_construction",
+        "title": "Merkle-Damgard iterated hashing",
+        "authors": [
+          "Ralph C. Merkle",
+          "Ivan B. Damgard"
+        ],
+        "relationship": "Classical iterated-hash construction and same-length collision extraction background; the iff classification with IV-cycle branch and equal-length refinement is formalized here from scratch in core Lean.",
+        "priority_evidence": "1989 publications long predate this submission and define the Merkle-Damgard iteration H m = foldl f v m formalized here."
+      }
+    ],
+    "discovery_basis": "Authenticated GitHub scan 2026-12-14 via read-only API: 556 open PR titles, research-branch tree with 355 credited submission slugs, bricks index query (336 pq-theory bricks; 'compression' 0 matches, 'Damgard' 1 brick = #332), and repo-wide PR search for 'damgard' returning exactly 3 PRs (#332 credited, #543 open Joux, plus this family absent). Nearest results read and distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/md-collision-iv-cycle-frontier.json",
+    "reproduce": "Run pnp check research/submissions/md-collision-iv-cycle-frontier.json for static diagnostics (pq-theory pin 05a99f553d7919ce0cb8f4b60ce76d6614269d97, Policy v7). The artifact source is core Lean 4.36.0 with imports []; it elaborates locally with lean --trust=0 exit 0 and #print axioms md_collision_frontier showing only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xde283297b5bD45c3b49E8b9Cbdd2C23BC3cE54b7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Design, Lean proof and local verification by Muse Spark (Meta AI) for the account holder; Merkle-Damgard iteration is classical (Merkle/Damgard 1989)."
+  },
+  "limitations": "Deterministic classical existence classification for arbitrary compression function and IV; it gives no query, time or probability bound, no quantum (QROM) statement, and does not model padding/length encoding (with injective length padding the IV-cycle branch is excluded by the equal-length clause, which is exactly the boundary proved). It does not prove collision resistance of any concrete hash function. Static check validates format only; proof checking is by the isolated Policy v7 verifier."
+}
