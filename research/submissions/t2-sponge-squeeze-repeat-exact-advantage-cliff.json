@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge squeeze-repeat advantage for every length - blind at l<=2, positive iff 3<=l<=R, pigeonhole cliff past R, antitone in capacity (formal)",
+  "claim": "For a sponge with rate alphabet size R, capacity alphabet size C, fixed start state s, and a uniformly random permutation of the R*C states, squeeze l rate blocks and apply the repeat test (report random function iff two squeezed blocks agree). The signed advantage, permutation no-repeat mass minus random-function no-repeat mass as exact counting ratios, equals descFactorial (R-1) (l-1) / R^(l-1) * (prod_{i=1}^{l-2} R*C/(R*C-i) - 1) whenever l <= R*C. Hence the advantage is positive iff 3 <= l <= R: the test is exactly blind at l <= 2, and past the rate pigeonhole cliff l > R both models repeat with certainty. The advantage is antitone in the capacity size C, and at l = 3 it is (R-1)(R-2) / (R^2 (R*C-1)).",
+  "novelty": "No credited record or open PR on pq-theory states the squeeze repeat-test advantage: all 1334 PR titles (731 open, 379 merged) and 364 research-branch records checked 2026-12-15, keyword searches for squeeze repeat returned 0 hits and the slug is free (404/404). The obstruction is cycle closure of the permutation orbit through the fixed start state: squeezed states are distinct unless the cycle closes early, and early closure exactly cancels the capacity-collision suppression of repeats at l = 2, only stopping cancelling from l = 3 on. This contrasts with the duplex rate-repeat test, whose advantage is already positive from q = 2, and with absorb-side birthday distinguishers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1206",
+      "relationship": "Open: fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r. Duplex absorb/squeeze interleaving, not a pure squeeze transcript from a fixed start; its repeat advantage is positive already at q=2, whereas the squeeze repeat test is exactly blind at l=2 by cycle closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/896",
+      "relationship": "Merged: exact optimal advantage of a three-block sponge squeeze for every rate and capacity, with r=2 sign dichotomy. Optimal test at l=3 only; ours is the repeat test at every length l with the exact positivity frontier 3<=l<=R, capacity antitonicity, and the l=3 repeat closed form (R-1)(R-2)/(R^2(R*C-1))."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/634",
+      "relationship": "Merged: exact transcript law and optimal advantage of a two-block squeeze from a hidden start state. Hidden start and l=2 optimal test; ours fixes the start state and shows the repeat test is blind at l<=2 for every R and C."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Merged: exact advantage of the all-pairs sponge birthday distinguisher on absorb answers. Absorb-side birthday test with a different exact formula; ours is a single squeeze transcript where permutation cycle closure changes the sign frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/503",
+      "relationship": "Merged: sharp support-test threshold for long sponge squeezes. Support test for q>=R*C; ours is the repeat test at every length with positivity iff 3<=l<=R."
+    }
+  ],
+  "research_direction": "Summit T2.5 - sponge distinguishers: exact advantage frontiers for squeeze transcript tests",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory PR titles (1334 total, 731 open, 379 merged) and research-branch submission records (364) via the GitHub API on 2026-12-15; squeeze/repeat/duplex/birthday keyword searches found no squeeze repeat-test result, closest being duplex rate-repeat #1206 and three-block optimal squeeze #896. Formula, positivity frontier, capacity antitonicity and l=3 closed form validated by exhaustive Python enumeration over all permutations for R<=4, C<=3, l<=7 plus formula checks for R<=8, C<=11 (validate_squeeze_repeat.py) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-squeeze-repeat-exact-advantage-cliff.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongeSqueezeRepeat.sponge_squeeze_repeat_frontier (selective Mathlib imports listed in the artifact, 15 modules, no import Mathlib). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 via lake env lean --trust=0 -DwarningAsError=true -j 1, exit 0; #print axioms gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python exhaustive validation over small rate/capacity/length parameters, and the Lean proof (valid squeezed-sequence count with early cycle closure excluded, permutation fiber factorial, exact advantage algebra, positivity frontier and capacity antitonicity), with AI assistance."
+  },
+  "limitations": "Fixed start state and a single squeeze transcript; the repeat test only, not the optimal distinguisher (optimal advantage at l=2,3 is prior work #634/#896). The closed-form product formula is stated for l <= R*C; positivity iff 3<=l<=R and capacity antitonicity hold for every l. Rate and capacity are alphabet sizes R and C, not bit lengths."
+}
