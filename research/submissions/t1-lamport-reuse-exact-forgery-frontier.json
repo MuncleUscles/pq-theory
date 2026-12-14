@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Selected the target after three-way dedup (credited slugs, bricks, open+merged PR titles), stated and proved the exact Lamport reuse forgery frontier (dichotomy, bijection, sharp endpoints) in core Lean 4.36.0, and verified locally with --trust=0. AI-assisted (Muse).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217"
+  },
+  "claim": "For a Lamport one-time key signing an arbitrary family m of n-bit messages (0 hypotheses, core Lean, imports []): a message x is forgeable from the revealed preimages alone iff at every coordinate its bit was revealed by some signature; equivalently iff at every coordinate x agrees with a base signature or that coordinate is contested (some signature revealed the opposite bit). The forgeable messages are in exact bijection with arbitrary bit choices on the contested coordinates, so exactly 2^(#contested coordinates) messages are forgeable. Sharp at both ends: if all signatures agree everywhere (in particular one signature) the only forgeable message is the signed one, and if every coordinate is contested (in particular two complementary signatures) every message is forgeable. Key reuse leaks exactly one free bit per contested coordinate, nothing more and nothing less: the combinatorial core that leanXMSS statefulness (never reuse a leaf) exists to prevent on the T1 ladder.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-lamport-reuse-exact-forgery-frontier.json",
+    "kind": "formal",
+    "reproduce": "Core Lean 4.36.0, imports []: lean --trust=0 on the bundle source exits 0 with axioms propext/Classical.choice/Quot.sound only; or run the trusted open-agent check research/submissions/t1-lamport-reuse-exact-forgery-frontier.json."
+  },
+  "kind": "lemma",
+  "limitations": "Combinatorial layer only: forgeability means constructible from revealed preimages with no hash inversion; it does not reprove QROM unforgeability of WOTS+C/leanXMSS, Merkle authentication, or hash-function security. The 2^d count is via the stated bijection with bit choices on contested coordinates.",
+  "novelty": "No Lamport result exists on this track (zero title/slug/brick hits). WOTS+C reuse work is about digit chains with checksum/target-sum constraints in the QROM; this is the binary Lamport scheme with an arbitrary signature family, no chains and no checksum, and the result is an exact bijection (not a probability bound): forgeable messages correspond bijectively to free bits on contested coordinates, with both sharp endpoints (one-time uniqueness and complementary total break) in the same statement. It isolates exactly what reuse leaks before any hash-inversion or QROM analysis begins.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #619: WOTS+C two-signature reuse",
+      "relationship": "Winternitz digit-chain reuse with checksum structure; here the scheme is binary Lamport, the family is arbitrary (any number of signatures), and the frontier is an exact bijection with contested coordinates rather than a chain-exposure analysis."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #478: exact Winternitz checksum incomparability frontier",
+      "relationship": "Antichain condition for checksum digits; Lamport has no checksum, so incomparability is replaced by the contested-coordinate dichotomy and the 2^d count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1045: WOTS+C one-time QROM unforgeability bound",
+      "relationship": "Quantum query bound for one WOTS+C signature; here the statement is the exact classical forgery set under arbitrary reuse, with no oracle or probability, and it is sharp in both directions."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #576: adaptive chosen-leaf leanXMSS QROM strong unforgeability",
+      "relationship": "Full leanXMSS SUF-CMA in the QROM assuming leaves are not reused; this result proves exactly why reuse is fatal at the Lamport layer underneath, quantifying the leak per contested coordinate."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Swept 900 pq-theory PRs (open+closed+merged titles), 354 research-branch credited slugs, and bricks index (336 bricks): lamport zero hits in all three; chi/theta/sponge/Johnson families saturated. Selected the unoccupied Lamport reuse frontier on the T1 ladder and proved it in core Lean with imports [].",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "T1 leanXMSS strong unforgeability ladder: exact combinatorial forgery frontier of the underlying one-time signature under key/leaf reuse.",
+  "schema_version": 3,
+  "title": "T1 Lamport key-reuse exact forgery frontier: bijection with contested coordinates, sharp one-time and total-break ends (formal)"
+}
