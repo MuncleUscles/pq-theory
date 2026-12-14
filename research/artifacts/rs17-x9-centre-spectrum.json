@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^9` against\nthe Reed-Solomon code RS(17, 2) (lines `a + b*x` over `F_17`, full domain).\nCensus over 289 codewords: 0:80, 1:143, 2:64, 9:2; exact gaps at agreements [3, 4, 5, 6, 7, 8], list size exactly 2 at agreement 9.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs17X9Centre\n\ndef agree (a b : Nat) : Nat :=\n  ((List.range 17).filter\n    (fun x => (x ^ 9) % 17 == (a + b * x) % 17)).length\n\ndef agrees : List Nat :=\n  (List.range 17).flatMap (fun a =>\n    (List.range 17).map (fun b => agree a b))\n\ndef census (t : Nat) : Nat :=\n  (agrees.filter (fun n => n == t)).length\n\ntheorem rs17_x9_centre_spectrum_spectrum :\n    [0, 1, 2, 9].map census = [80, 143, 64, 2] := by\n  decide\n\ntheorem rs17_x9_centre_spectrum_gap :\n    agrees.all (fun n => [0, 1, 2, 9].contains n) = true := by\n  decide\n\nend Rs17X9Centre\n\n#print axioms Rs17X9Centre.rs17_x9_centre_spectrum_spectrum\n#print axioms Rs17X9Centre.rs17_x9_centre_spectrum_gap\n",
+  "theorem": "Rs17X9Centre.rs17_x9_centre_spectrum_spectrum",
+  "dependencies": []
+}
