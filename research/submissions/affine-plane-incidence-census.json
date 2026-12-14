@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Affine plane AG(2,F) incidence census: q^2 points, q^2+q lines, q+1 directions, parallel-class partition and two-line intersection law for every finite field",
+  "claim": "Complete incidence census of the affine plane AG(2, F) over an arbitrary finite field F with q = |F| (theorem AffinePlane.result). Self-contained model: Point F := F x F; Line F := (F x F) + F with Sum.inl (m, b) the graph y = m*x + b and Sum.inr a the vertical line x = a; direction (inl (m, b)) = some m, direction (inr a) = none; Incident p (inl (m, b)) iff p.2 = m*p.1 + b, Incident p (inr a) iff p.1 = a; Incidence F := {x : Point F x Line F // Incident x.1 x.2}. Exact laws: q^2 points, q^2 + q lines, q + 1 directions; every line contains exactly q points and every point lies on exactly q + 1 lines; total incidences q^2*(q+1) = (q^2+q)*q counted both ways; two distinct points lie on exactly one common line; each direction class has exactly q lines and through every point there is exactly one line of each direction (parallel classes partition the point set); two distinct lines of the same direction are disjoint and lines of different directions meet in exactly one point. Verbatim Lean statement (variables {F : Type*} [Field F] [Fintype F] [DecidableEq F], inside namespace AffinePlane):\ntheorem result :\n    Fintype.card (Point F) = Fintype.card F ^ 2 ∧\n    Fintype.card (Line F) = Fintype.card F ^ 2 + Fintype.card F ∧\n    Fintype.card (Option F) = Fintype.card F + 1 ∧\n    (∀ l : Line F, Fintype.card {p : Point F // Incident p l} = Fintype.card F) ∧\n    (∀ p : Point F,\n      Fintype.card {l : Line F // Incident p l} = Fintype.card F + 1) ∧\n    Fintype.card (Incidence F) = Fintype.card F ^ 2 * (Fintype.card F + 1) ∧\n    Fintype.card (Incidence F)\n      = (Fintype.card F ^ 2 + Fintype.card F) * Fintype.card F ∧\n    (∀ p r : Point F, p ≠ r → ∃! l : Line F, Incident p l ∧ Incident r l) ∧\n    (∀ d : Option F,\n      Fintype.card {l : Line F // direction l = d} = Fintype.card F) ∧\n    (∀ (p : Point F) (d : Option F),\n      ∃! l : Line F, direction l = d ∧ Incident p l) ∧\n    (∀ l k : Line F, l ≠ k → direction l = direction k →\n      ¬ ∃ p : Point F, Incident p l ∧ Incident p k) ∧\n    (∀ l k : Line F, direction l ≠ direction k →\n      ∃! p : Point F, Incident p l ∧ Incident p k) :=",
+  "novelty": "We give the complete incidence census of the affine plane AG(2, F) over an arbitrary finite field F with q = |F|: q^2 points, q^2 + q lines and q + 1 directions; every line contains exactly q points and every point lies on exactly q + 1 lines, so the total number of incidences is q^2 (q + 1) = (q^2 + q) q counted both ways; two distinct points lie on exactly one common line; each direction class has exactly q lines and through every point there is exactly one line of each direction, i.e. the parallel classes partition the point set; and two distinct lines of the same direction are disjoint while lines of different directions meet in exactly one point. The model is self-contained (points F x F, lines (F x F) + F with vertical lines as the second summand) and the statement holds for every finite field, not a fixed parameter instance. This is distinct from the Reed-Solomon 'affine plane' seed geometry of #349/#198 and the Keccak affine subspaces of #637: none of those contains the point-line incidence counts, the parallel-class partition, or the two-line intersection law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/349",
+      "relationship": "Open RS(13,4) 'full affine plane' seed set below the Johnson bound; Reed-Solomon decoding seed geometry at fixed parameters, not the AG(2,F) point-line incidence census (no q^2/q^2+q/q+1 counts, parallel classes, or two-line intersection law)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/198",
+      "relationship": "Closed sharp weighted Reed-Solomon lists via affine-plane saturation; RS list-decoding, not finite-geometry incidence counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/637",
+      "relationship": "Open Keccak chi row invariant affine subspaces classification; affine subspaces of a Boolean row space, unrelated to AG(2,F) incidence."
+    }
+  ],
+  "research_direction": "Finite geometry foundations for coding theory: exact incidence structure of the affine plane over an arbitrary finite field, uniform in q.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/349",
+        "title": "Summit T5.3/T5.4: RS(13,4) full affine plane 169/169 seeds 6-close below Johnson (36<39), four decoders per seed, joint exactly 4, plane gap 2",
+        "authors": [
+          "Evernode1"
+        ],
+        "relationship": "Nearest 'affine plane' result in track; RS seed geometry, complementary to this incidence census.",
+        "priority_evidence": "Open pull request #349 in MuncleUscles/pq-theory (checked 2026-12-14)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/637",
+        "title": "Summit T2: Keccak chi row invariant affine subspaces classified exactly: five planes, six lines, no 3-space or hyperplane (formal)",
+        "authors": [
+          "younggalxe-dot"
+        ],
+        "relationship": "Nearest affine-subspace classification; different object (Keccak chi row space).",
+        "priority_evidence": "Open pull request #637 in MuncleUscles/pq-theory (checked 2026-12-14)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-14 via GitHub search (user:MuncleUscles type:pr, open+closed): 'affine plane incidence' 0 hits; 'finite geometry incidence' 0 hits; earlier 'affine plane' nearest neighbours #637/#349/#432/#115/#198 are RS seed geometry / Keccak affine subspaces with none of the incidence counts. Slug affine-plane-incidence-census absent from upstream pq-theory research branch (submissions and artifacts both 404). Census verified by exhaustive enumeration over prime fields q = 2, 3, 5, 7 (4,417 checks) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/affine-plane-incidence-census.json",
+    "reproduce": "Run the pinned verifier on AffinePlane.result. Local Lean 4.36.0 compile against pinned Mathlib exits 0; #print axioms AffinePlane.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Independent exhaustive enumeration over prime fields q = 2, 3, 5, 7 (4,417 checks: point/line/direction counts, per-line and per-point counts, incidence total both ways, two points one line, direction classes partition points, same-direction disjoint / different-direction one point) agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Self-contained model of AG(2,F) only: no EthLib dependency, no projective completion, no higher-dimensional affine spaces AG(n,F) for n != 2, and no application to a specific Reed-Solomon or Keccak parameter set. F is an arbitrary finite field (q >= 2 automatic); uniqueness laws in the artifact in fact need only [Field F]."
+}
