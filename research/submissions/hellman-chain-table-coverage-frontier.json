@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T1.2: Hellman chain-table coverage frontier exact: m stored endpoints of chain length t cover at most m*t targets, equality iff no merges",
+  "claim": "HellmanFrontier.result proves the exact coverage frontier of a Hellman time-memory tradeoff table, for an arbitrary function f on a finite digest space (no injectivity or randomness assumption). With m chains of length t from starts s i, the covered targets are the chain points f^[j+1] (s i) for j < t, exactly the targets whose preimage f^[j] (s i) is recoverable from the stored start/endpoint pairs. The package proves: (1) coverage is at most m*t targets; (2) equality holds iff all m*t chain points are pairwise distinct, i.e. iff no two chains merge and no chain cycles back onto itself inside the window, so every merge or short cycle is a strict coverage loss; (3) exact multiplicity accounting, the fiber sizes of the chain-point map over the covered set sum to exactly m*t, so the coverage deficit is precisely the total merge multiplicity; (4) every covered target iterates forward in fewer than t steps to its stored endpoint f^[t] (s i) and its preimage is the corresponding chain point, so the online phase costs at most t-1 forward steps plus one chain recomputation; (5) if m*t is below the digest-space size some target is uncovered, so full coverage forces m*t >= N, the exact storage-times-online-budget tradeoff curve of the family; (6) the frontier is attained for every m and t > 0, on Fin m x ZMod t with g (i,x) = (i, x+1) and starts (i,-1), where m chains cover the whole m*t-element space with no loss.",
+  "novelty": "Time-memory tradeoff / precomputation coverage is a new structural family on this track: searches of all pq-theory PRs on 2026-12-14 return no Hellman, rainbow-table, precomputation, or time-memory-tradeoff result (the single time-memory hit is the credited BHT tightness result, whose limitations explicitly state that only query complexity is counted, the table is classical control of size about q/4, and the memory-efficient variants are not addressed). The nearest records are different statements: the open stored-digest collision frontier counts collision-free transcripts against a stored set with no chains and no precomputation amplification (m stored digests cover only m targets there, against m*t here); the open hash-chain checkpoint pebbling result partitions one signing chain for stateful WOTS/XMSS output, not inversion coverage of a digest space; credited QROM chain-coverage results measure compressed-oracle recording mass for prescribed paths, not classical table coverage, merge loss, or the storage-times-online-budget curve. This bundle supplies the exact classical frontier those results leave open, with equality classification and an attained extremal table, as the concrete-cost companion to the T1.2 preimage rung.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Credited BHT tightness for the T1.1 QROM collision bound. Its limitations explicitly leave memory-efficient variants unpriced and count only query complexity; the present result prices the classical memory axis exactly, in the chain-table model, with merge-loss classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/712",
+      "relationship": "Open stored-digest collision frontier: m stored digests plus q adaptive queries avoid collision only if m+q <= M, via a descending-factorial transcript count. No precomputation chains, no coverage amplification, no merge accounting; here m stored endpoint pairs cover up to m*t inversion targets and equality is classified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/889",
+      "relationship": "Open hash-chain checkpoint pebbling frontier for stateful hash-based signing: checkpoints partition one chain output in decreasing order. That is signing-state recomputation cost, not digest-space inversion coverage; the present frontier bounds covered targets, merge deficit, and the m*t >= N full-coverage curve."
+    }
+  ],
+  "research_direction": "Summit T1/T1.2 preimage concrete cost: exact Hellman time-memory tradeoff chain-table coverage frontier with merge-loss classification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.1980.1056220",
+        "title": "A cryptanalytic time-memory trade-off",
+        "authors": [
+          "Martin E. Hellman"
+        ],
+        "relationship": "Source of the chain-table time-memory tradeoff attack family. The exact single-table coverage frontier, equality/merge classification, multiplicity accounting, and attained extremal table formalized here are stated and proved in the artifact; no text or code is copied.",
+        "priority_evidence": "Hellman's 1980 paper is the classical source; no prior formalization on this track."
+      }
+    ],
+    "discovery_basis": "Searched all pq-theory PRs and merged submissions on 2026-12-14 for Hellman, rainbow-table, precomputation and time-memory-tradeoff results; none found (the single time-memory hit is the credited BHT tightness result). The exact single-table coverage frontier, equality/merge classification, multiplicity accounting and attained extremal table formalized here are this work, building on Hellman's 1980 tradeoff family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hellman-chain-table-coverage-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and Mathlib v4.36.0 (imports Mathlib.Data.Fintype.Card, Mathlib.Data.Finset.Card, Mathlib.Data.ZMod.Basic) and audit HellmanFrontier.result (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8e12FC3c54456B2a17aa7c015960173eEF1FE3FD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact Hellman chain-table coverage frontier: m chains of length t cover at most m*t inversion targets for an arbitrary function, equality iff all chain points are distinct, fiber multiplicities sum to exactly m*t, covered targets reach a stored endpoint in fewer than t forward steps with preimage in-chain, full coverage forces m*t >= N, and the bound is attained on Fin m x ZMod t."
+  },
+  "limitations": "Single-table chain model only: this is the exact coverage frontier of one Hellman table, not the multi-table matrix stopping rule, distinguished-point or rainbow variants, or a success-probability analysis over a random function, where merges make the expected coverage smaller than m*t. Arbitrary-advice precomputation (Fiat-Naor style) and quantum memory-efficient collision search are not bounded here; the statement is deterministic and function-by-function, so it prices the best possible table for each f rather than the average table. Storage is counted in stored start/endpoint pairs and online cost in forward iterations plus one chain recomputation; bit-level encoding costs are not modelled."
+}
