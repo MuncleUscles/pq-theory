@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Boolean hypercube Q_n distance census: C(n,k) shells, ordered pairs, balls, parity bipartition, common neighbours, distance sum",
+  "claim": "Complete distance census of the Boolean hypercube Q_n for arbitrary n (theorem Hypercube.result, 0 < n, arbitrary vertices x z). Self-contained model: vertices Fin n -> Bool; dist x y = #{i | x i != y i} (Hamming distance); flip x i = Function.update x i (!x i); parity x = #{i | x i = true} % 2. Exact laws: 2^n vertices; every distance-k shell around any vertex has exactly Nat.choose n k vertices (choose = 0 for k > n); exactly 2^n * Nat.choose n k ordered pairs at distance k; ball of radius r has sum_{k<=r} Nat.choose n k vertices; degree n; unique antipode at distance n, namely the coordinatewise complement; parity bipartition with 2^(n-1) vertices on each side and every edge flipping parity; common-neighbour census #{y // dist x y = 1 and dist z y = 1} = n if dist x z = 0, 2 if dist x z = 2, else 0 (so Q_n is triangle-free and distance-2 pairs share exactly two neighbours); distance sum from any vertex n * 2^(n-1). Verbatim Lean statement (variable {n : Nat}, inside namespace Hypercube):\ntheorem result (hn : 0 < n) (x z : Fin n → Bool) :\n    Fintype.card (Fin n → Bool) = 2 ^ n\n    ∧ (∀ k, Fintype.card {y : Fin n → Bool // dist x y = k} = Nat.choose n k)\n    ∧ (∀ k, Fintype.card {p : (Fin n → Bool) × (Fin n → Bool) // dist p.1 p.2 = k}\n        = 2 ^ n * Nat.choose n k)\n    ∧ (∀ r, Fintype.card {y : Fin n → Bool // dist x y ≤ r}\n        = ∑ k ∈ range (r + 1), Nat.choose n k)\n    ∧ Fintype.card {y : Fin n → Bool // dist x y = 1} = n\n    ∧ (∃! y : Fin n → Bool, dist x y = n ∧ y = fun i => !x i)\n    ∧ Fintype.card {w : Fin n → Bool // parity w = 0} = 2 ^ (n - 1)\n    ∧ Fintype.card {w : Fin n → Bool // parity w = 1} = 2 ^ (n - 1)\n    ∧ (∀ y : Fin n → Bool, dist x y = 1 → parity y ≠ parity x)\n    ∧ Fintype.card {y : Fin n → Bool // dist x y = 1 ∧ dist z y = 1}\n        = (if dist x z = 0 then n else if dist x z = 2 then 2 else 0)\n    ∧ ∑ y : Fin n → Bool, dist x y = n * 2 ^ (n - 1) :=",
+  "novelty": "We give the complete distance census of the Boolean hypercube Q_n for arbitrary n, with vertices Fin n -> Bool and Hamming distance: 2^n vertices; exactly C(n,k) vertices in each distance-k shell around any vertex and 2^n*C(n,k) ordered pairs at distance k; ball sizes sum_{k<=r} C(n,k); degree n and a unique antipode; the parity bipartition with 2^(n-1) vertices per side and every edge flipping parity; the exact common-neighbour census (n at distance 0, 2 at distance 2, 0 otherwise, so Q_n is triangle-free with the distance-2 pairs sharing exactly two neighbours); and distance sum n*2^(n-1) from any vertex. The model is self-contained and the statement is for every n, not a fixed parameter instance. This is distinct from hypercube results about multilinear extensions / eq-tables (e.g. keccak-proving #1179 partition of unity) and Harper edge-isoperimetry on Q_d (p-vs-np #164): none of those contains the shell/pair/ball counts, the parity bipartition sizes, or the common-neighbour census.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1179",
+      "relationship": "Open eq-table hypercube partition of unity (weights sum to one in every dimension); multilinear-extension weights on {0,1}^n, not the Q_n Hamming-distance shell/pair/ball/common-neighbour census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/p-vs-np/pull/164",
+      "relationship": "Closed Harper exact edge-isoperimetric inequality on the hypercube Q_d; edge boundary of subsets, not distance shells, ordered pairs, balls, bipartition sizes or common neighbours."
+    }
+  ],
+  "research_direction": "Coding/Boolean-function foundations: exact distance structure of the Boolean hypercube Q_n, uniform in n.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1179",
+        "title": "Exact eq-table hypercube partition of unity: weights sum to one in every dimension (formal)",
+        "authors": [
+          "andjelkamarasovic820-prog"
+        ],
+        "relationship": "Nearest open hypercube result; eq-table weights, complementary to this distance census.",
+        "priority_evidence": "Open pull request #1179 in MuncleUscles/keccak-proving (checked 2026-12-14)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/p-vs-np/pull/164",
+        "title": "Harper's exact edge-isoperimetric inequality on the hypercube, tight on subcubes, with Tseitin resolution width n/2 on Q_d",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Nearest Q_n graph result; edge-isoperimetry, different counts from this census.",
+        "priority_evidence": "Closed pull request #164 in MuncleUscles/p-vs-np (checked 2026-12-14)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-14 via GitHub search (user:MuncleUscles type:pr, open+closed, searches >=3s apart): 'hypercube distance census' only hit was verified-ethereum #1933 (WHIR multilinear weight census, no Q_n distance census); 'hypercube common neighbours' 0 hits; 'hypercube' 38 hits are multilinear/eq-table/Walsh/Harper results with none of the shell/pair/ball/bipartition/common-neighbour counts. Slug hypercube-distance-census absent from upstream pq-theory research branch (submissions and artifacts both 404). Census verified by exhaustive enumeration n=0..6 (8,450 checks) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hypercube-distance-census.json",
+    "reproduce": "Run the pinned verifier on Hypercube.result. Local Lean 4.36.0 compile against pinned Mathlib exits 0; #print axioms Hypercube.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Independent exhaustive enumeration n=0..6 (8,450 checks: shells incl. k>n, balls, degree, unique antipode, ordered pairs, bipartition, edge parity flip, common-neighbour three branches, distance sum) agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Self-contained model of Q_n only: no EthLib dependency, no weighted/Johnson-graph variants, no spectral or isoperimetric claims. Statement assumes 0 < n (needed for bipartition halves and distance sum in the stated form); shell/pair/ball counts in the artifact hold for all n."
+}
