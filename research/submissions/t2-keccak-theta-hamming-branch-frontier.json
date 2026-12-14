@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak theta Hamming branch frontier, branch 4 with fan-out gap to 10 off the kernel",
+  "claim": "KeccakThetaBranch.result: for the Keccak-f[1600] theta step on a 1600-bit state A (columns indexed by x in Z/5, rows y in Z/5, slices z in Z/64; C[x,z] the column parity, D[x,z] = C[x-1,z] xor C[x+1,z-1], theta flips exactly the columns with D = 1), the Hamming branch frontier is exact. Every nonzero state has wt A + wt (theta A) >= 4. Off the theta kernel, when D is not identically zero, the fan-out gap jumps: wt A + wt (theta A) >= 10, because the flipped-column pattern D has even weight, so a nonzero correction flips at least two whole columns and each flipped column contributes 5 - 2*(column weight). Equality wt A + wt (theta A) = 4 holds if and only if wt A = 2 and D is identically zero, and such a state exists (two bits in one column), so the branch number 4 is sharp and its minimizers are exactly the weight-two kernel states.",
+  "novelty": "Open theta work prices other quantities: the theta-chi restriction-weight budget W(a) + W(theta a) >= 8 with gap to 10 in chi row restriction weight, not Hamming weight; the theta correction image as the even-parity hyperplane with two preimages each, without the branch consequence; and the theta-adjoint weight law for slice-supported masks. Credited theta work classifies the kernel (all column parities equal) and computes theta-inverse single- and two-bit weights, the inverse diffusion direction. No open or credited Hamming branch number for the forward theta step, with the off-kernel fan-out gap to 10 and the exact equality classification, was found in pq-theory on 2026-12-14.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Open theta-chi restriction-weight budget W(a) + W(theta a) >= 8, gap to 10, in chi row restriction weight over 64 slices. This is the Hamming-weight branch frontier of theta alone: branch 4, gap to 10 off the kernel, equality iff weight-two kernel state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/491",
+      "relationship": "Open exact theta correction image: even-parity hyperplane, 2^319 patterns, two preimages each. The even parity of D is the mechanism here, but the correction-image census does not state the Hamming branch number, fan-out gap, or minimizer classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited exact theta-kernel classification: D = 0 iff all column parities equal, 2^1281 kernel states, 3200 weight-two minimizers. This prices Hamming weight through theta, including off-kernel states, which the kernel classification alone does not bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-keccak-theta-inverse-two-bit-spectrum.json",
+      "relationship": "Credited theta-inverse two-bit weight spectrum (inverse diffusion). This is the forward theta step Hamming branch frontier."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak-f[1600] differential trail weight infrastructure, theta-stage diffusion budgets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+        "title": "Summit T2 exact Keccak theta-chi restriction-weight budget: w(a) + w(theta a) >= 8 on 64 slices, fan-out gap to 10, equality only in the theta kernel, sharp",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Restriction-weight theta budget; the Hamming-weight branch frontier is the complementary theta-stage budget not stated there.",
+        "priority_evidence": "Open on pq-theory before this submission; title and body checked 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/491",
+        "title": "Summit T2: exact Keccak theta correction image is the even-parity hyperplane, 2^319 patterns, two preimages each",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Even parity of the correction pattern D, used here as the flipped-column parity mechanism.",
+        "priority_evidence": "Open on pq-theory before this submission; title checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Column decomposition: theta flips whole columns, a flipped column of weight c contributes 5 - c, so wt(theta A) + 2*(weight in flipped columns) = wt A + 5*(number of flipped columns). The correction pattern D has even weight since each column parity enters D twice, so off the kernel at least two columns flip and the branch sum is at least 10; on the kernel theta is the identity and the weight is even (slice parity counts are all equal over the 64-cycle), giving branch at least 4 with equality exactly at weight two."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-hamming-branch-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-keccak-theta-hamming-branch-frontier.json with the track-pinned tools (Policy v7, pin e204198e). No dependencies. Imports: Mathlib.Data.ZMod.Basic, Mathlib.Data.Finset.Card, Mathlib.Tactic. Selected theorem KeccakThetaBranch.result packages the branch bound, off-kernel fan-out gap, equality classification, and sharpness witness. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the forward theta Hamming branch frontier as the complement of the open restriction-weight budget and credited kernel/inverse results, designed the flipped-column parity proof with the fan-out gap and equality classification, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Theta stage only: rho and pi regroup bits into new rows after theta, so this Hamming branch budget does not by itself prove a full-round trail-weight bound; the restriction-weight budget and credited multi-round trail bounds handle that regrouping. Equality is classified as weight-two kernel states without a separate census of those states. The state model is the exact Keccak-f[1600] theta formula on Z/5 x Z/5 x Z/64; other Keccak widths are not priced."
+}
