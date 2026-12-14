@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge (c+1)-collision capacity-cutoff exact three-phase frontier",
+  "claim": "Summit T2.5 sponge distinguisher frontier. Self-contained core-only Lean 4.36 model (imports []): rate alphabet size r>=1, capacity alphabet size c, q one-block answers modelled as sequences over the r rate values; A q r c counts the answer sequences in which every rate value occurs at most c times, out of r^q ideal-function answer sequences. Main theorem S.result proves the exact three-phase frontier: (1) A q r c = r^q iff q <= c; (2) 0 < A q r c < r^q iff c < q <= r*c; (3) A q r c = 0 iff r*c < q. For the (c+1)-collision test (some rate value occurs at least c+1 times), an ideal-permutation sponge can never pass it, since q distinct states sharing one rate value need distinct capacity values, so each rate fiber has size at most c; the ideal-function pass probability is exactly 1 - A q r c / r^q. Hence the exact advantage of this test is 0 for q <= c, strictly between 0 and 1 for c < q <= r*c, and exactly 1 for q > r*c: a sharp capacity cutoff with an exact middle phase, not only an asymptotic birthday bound. The upper phase is attained by the block sequence taking each rate value c times; the lower phase is the constant sequence, which already passes the test as soon as q > c.",
+  "novelty": "Credited sponge results treat pair collisions and birthday advantage (t2-sponge-all-pairs-exact-birthday-advantage, t2-sponge-capacity-birthday-distinguisher), joint rate/capacity recording, and transcript laws; open #397 gives a multi-block query-pair budget with capacity threshold Q = L + 2c for pair collisions, and open #366 gives capacity collision-count moments. None treats the (c+1)-collision (multi-collision above capacity) test or its exact advantage phases. The new content is the exact count A q r c of capacity-respecting answer sequences and the iff three-phase frontier q<=c / c<q<=r*c / q>r*c, including exact advantage 1 beyond r*c queries and a strictly intermediate exact advantage in the middle phase, proved by explicit sequence counting (sum of fiber counts, block-sequence attainment) in core Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-all-pairs-exact-birthday-advantage.json",
+      "relationship": "Credited: exact advantage of the all-pairs sponge birthday distinguisher. Pair-collision test; this submission is the (c+1)-collision test above capacity with exact three-phase advantage frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited: tightness of the sponge capacity bound via a 2q-query pair-collision distinguisher with advantage at least 1-exp(-q(q-1)/2c). Asymptotic pair-collision bound; here the multi-collision advantage is exact in every phase."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/397",
+      "relationship": "Open: exact multi-block sponge distinguisher query-pair budget with capacity threshold Q = L + 2c. Pair-collision budget; different test and different threshold (r*c, exact advantage 1 beyond it)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/366",
+      "relationship": "Open: sponge capacity collision-count exact first and second factorial moments. Moments of pair-collision counts, not the (c+1)-collision pass probability or its phase frontier."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact sponge distinguisher advantage frontiers beyond pair collisions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (244 merged records), the ResearchV6 ledger (449 entries: 294 credited, 151 rejected, 2 provisional, 2 expired; no sponge multi/full-collision or capacity-cutoff claim), and open PRs (247; sponge multi-collision search empty, closest open #397 pair budget and #366 moments) on 2026-12-14. Phase frontier verified by brute force over small r,c,q before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-capacity-cutoff-multicollision-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on S.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "The formal theorem counts ideal-function answer sequences with every rate fiber at most c; the ideal-permutation side enters through the fiber argument in the claim (distinct states with one rate value have distinct capacity values), not a formal permutation model. One-block answers with distinct inputs only; adaptive and multi-block queries, and optimality among all tests, are not claimed. The exact advantage is for the (c+1)-collision test specifically."
+}
