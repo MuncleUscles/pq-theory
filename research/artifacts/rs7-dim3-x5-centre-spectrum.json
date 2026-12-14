@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^5` against\nthe Reed-Solomon code RS(7, 3) (quadratics `a + b*x + c*x^2` over `F_7`, full domain).\nCensus over 343 codewords: 0:114, 1:146, 2:54, 3:27, 4:2; exact gaps at agreements [5], list size exactly 0 at agreement 5.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs7Dim3X5Centre\n\ndef agree (a b c : Nat) : Nat :=\n  ((List.range 7).filter\n    (fun x => (x ^ 5) % 7 == (a + b * x + c * x ^ 2) % 7)).length\n\ndef agrees : List Nat :=\n  (List.range 7).flatMap (fun a =>\n    (List.range 7).flatMap (fun b =>\n      (List.range 7).map (fun c => agree a b c)))\n\ndef census (t : Nat) : Nat :=\n  (agrees.filter (fun n => n == t)).length\n\ntheorem rs7_dim3_x5_centre_spectrum_spectrum :\n    (List.range 6).map census = [114, 146, 54, 27, 2, 0] := by\n  decide\n\ntheorem rs7_dim3_x5_centre_spectrum_gap :\n    agrees.all (fun n => [0, 1, 2, 3, 4].contains n) = true := by\n  decide\n\nend Rs7Dim3X5Centre\n\n#print axioms Rs7Dim3X5Centre.rs7_dim3_x5_centre_spectrum_spectrum\n#print axioms Rs7Dim3X5Centre.rs7_dim3_x5_centre_spectrum_gap\n",
+  "theorem": "Rs7Dim3X5Centre.rs7_dim3_x5_centre_spectrum_spectrum",
+  "dependencies": []
+}
