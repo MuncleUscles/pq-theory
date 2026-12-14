@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.3: Hartmann-Tzeng grid alternant bound - A x B parity-check grid forces weight at least A+B (formal)",
+  "claim": "Hartmann-Tzeng designed-distance bound for alternant codes, strengthening the consecutive-check BCH bound of merged #765 to a two-dimensional parity-check grid. Theorem HartmannTzeng.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F any field, T a finset of nonzero locators with x^s distinct on T, a nonzero coefficients on T, and grid checks sum_{x in T} a(x) x^(u+i+j*s) = 0 for all i<A, j<B with A,B>=1. Theorem, jointly: (1) |T| >= A+B, with no hypothesis on s or u; for A=B=3, s=5 the exponent grid {0,1,2,5,6,7,10,11,12} forces weight at least 6 where the longest consecutive run (3) only gives 4 via #765; (2) sharpness at s>1: over F_13, A=B=3, s=5, u=0, support {1,3,4,9,10,12} with coefficients (12,12,1,12,1,1) meets all nine grid checks at weight exactly 6=A+B; (3) the distinctness of x^s is essential: over F_7, A=B=2, s=3, u=0, support {1,2,4} (all cubes equal 1, so x^s not distinct) with coefficients (2,4,1) meets all four grid checks at weight 3 < A+B=4. Mechanism: tensor induction - replacing a(x) by a(x)(x-x0) drops A by one, replacing a(x) by a(x)(x^s-x0^s) drops B by one, base case a single nonzero term cannot vanish. Python-verified: exhaustive support scans over F_7/F_11/F_13/F_17 grids plus direct brute force over all supports and coefficients for small grids, 127,215 checks, FAILS 0.",
+  "novelty": "Collision searches 2026-12-14 over open+merged pq-theory PRs: 'Hartmann', 'Tzeng' and 'Roos bound' each return zero hits; merged #765 (+1,200, alternant/BCH consecutive checks) itself records the Hartmann-Tzeng search as empty. Nearest neighbour #765 proves only the one-dimensional consecutive-run bound (A checks force weight >= A+1); this submission proves the two-dimensional grid bound |T| >= A+B, which is strictly stronger whenever the grid's longest consecutive run is shorter than A+B-1 (e.g. A=B=3, s=5: 6 versus 4), with a sharpness example at s>1 and a counterexample showing the x^s-distinctness hypothesis cannot be dropped. The proof mechanism (tensor induction in both grid directions) is new to the track. No code or dependency is taken from #765.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/765",
+      "relationship": "Merged alternant/BCH designed-distance bound (+1,200): A consecutive parity checks force subfield weight at least A+1. This submission proves the Hartmann-Tzeng two-dimensional grid strengthening: an A x B grid of checks with step s forces weight at least A+B under x^s-distinctness, strictly stronger than any consecutive-run consequence when s>1, plus sharpness and essentiality-of-hypothesis examples. Different statement, different proof mechanism (tensor induction); no code or dependency taken from it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+      "relationship": "Merged Delsarte trace duality for alternant dimension bounds. Dimension, not designed distance; no grid parity-check weight bound. Cited only as the other credited alternant result on the track; nothing is taken from it."
+    }
+  ],
+  "research_direction": "Summit T5.3 alternant designed distance: Hartmann-Tzeng grid bound beyond consecutive BCH checks.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/765",
+        "title": "Summit T5.3: alternant/BCH designed-distance bound - consecutive parity checks force subfield weight at least delta",
+        "authors": [
+          "herrerajonhatan656-wq"
+        ],
+        "relationship": "Gap source: #765 credits the consecutive-check BCH bound and its novelty search records Hartmann-Tzeng as absent from the track. This submission closes that gap with the two-dimensional grid bound |T| >= A+B, sharpness at s>1 over F_13, and a counterexample without x^s-distinctness over F_7. The proof is elementary tensor induction, dependency-free.",
+        "priority_evidence": "Merged pq-theory PR #765 (+1,200) on research, read 2026-12-14; Hartmann/Tzeng/Roos searches zero hits same day."
+      }
+    ],
+    "discovery_basis": "HUNT84 gap mining across pq-theory (2026-12-14) found merged #765 crediting only the consecutive-run alternant bound with Hartmann-Tzeng explicitly absent; novelty rechecked 2026-12-14: 'Hartmann', 'Tzeng', 'Roos bound' zero hits over open+merged pq-theory PRs, so the grid bound was open. Statement derived from the classical Hartmann-Tzeng bound, formalised as tensor induction: a(x)(x-x0) reduces A, a(x)(x^s-x0^s) reduces B. Verified in Python by exhaustive support scans (F_7/F_11/F_13/F_17) and direct brute force, 127,215 checks FAILS 0, before formalising in Lean. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-14."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hartmann-tzeng-grid-alternant-bound.json",
+    "reproduce": "Run pnp check research/submissions/hartmann-tzeng-grid-alternant-bound.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): Hartmann-Tzeng grid alternant bound by tensor induction, F_13 sharpness example, F_7 essentiality counterexample."
+  },
+  "limitations": "Weight bound only: no dimension bound, no decoding radius, and sharpness is shown by one s>1 example (A=B=3, s=5 over F_13) rather than a general attaining family; for some parameters no weight-(A+B) word exists in a given small field. Locators are required nonzero and x^s distinct; the counterexample shows distinctness cannot be removed."
+}
