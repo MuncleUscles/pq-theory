@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: proactive-refresh RS/Shamir epoch frontier exact: mixed-epoch shares leak nothing iff every epoch below k (formal)",
+  "claim": "For any field F, dimension bound k>=1, finitely many epochs i, share-point sets A i not containing 0, and arbitrary observed share values u i, consider secrets s for which some degree-<k polynomial p with p(0)=s and refresh polynomials Z i of degree <k with Z i(0)=0 satisfy (p+Z i)(a)=u i(a) at every observed share point a in A i. This is the proactive-refresh model of a Reed-Solomon/Shamir word: each epoch observes evaluations of a refreshed codeword p+Z i with the same secret. The compatible-secret set is the whole field iff every epoch contributes fewer than k shares, and it is a subsingleton iff some single epoch contributes at least k shares. The total number of shares accumulated across epochs is irrelevant: arbitrarily many mixed-epoch shares leak nothing until one epoch alone reaches k.",
+  "novelty": "Track Shamir neighbours are single-epoch: ramp Shamir leakage spectrum (open PR 537) and Shamir product threshold (open PR 961) price shares of one polynomial; erasure/error frontiers price one received word. No credited slug or open/merged PR title or body hit for proactive, resharing, share-refresh, epoch shares, or mixed shares (searched 2026-12-14). New here is the multi-epoch structural family: refresh polynomials vanishing at 0 decouple epochs exactly, giving a per-epoch iff frontier for the compatible-secret fiber (whole field vs subsingleton) with no dependence on the cross-epoch total, proved for arbitrary field, k, epoch count, share sets and observed values.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR 537 (open): ramp Shamir leakage spectrum exact",
+      "relationship": "Single-polynomial ramp leakage fibers and privacy/reconstruction thresholds; no refresh polynomials, no multiple epochs, no mixed-epoch compatibility."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 961 (open): Shamir product threshold sharp",
+      "relationship": "Shares of two secrets in one epoch fixing their product; not refreshed shares of one secret across epochs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 1099 (open): joint error-and-erasure unique-decoding frontier 2e+s<d",
+      "relationship": "One received MDS/RS word with errors and erasures; does not model per-epoch refreshed codewords or secret fibers."
+    },
+    {
+      "reference": "Herzberg, Jarecki, Krawczyk, Yung, Proactive secret sharing (1995)",
+      "relationship": "Classical proactive secret sharing concept: periodic share refresh by zero-secret polynomials. This submission formalizes the exact mixed-epoch compatible-secret frontier iff in Lean; no prior track formalization found."
+    },
+    {
+      "reference": "Shamir, How to share a secret (1979); Reed-Solomon evaluation codes",
+      "relationship": "Shares are evaluations of a degree-<k polynomial, i.e. an RS codeword with secret at 0; classical background, the epoch frontier is the new formal content."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: proactive-refresh mixed-epoch secret fiber frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/3-540-47721-7_15",
+        "title": "Proactive secret sharing",
+        "authors": [
+          "Amir Herzberg",
+          "Stanislaw Jarecki",
+          "Hugo Krawczyk",
+          "Moti Yung"
+        ],
+        "relationship": "Defines periodic share refresh with zero-secret polynomials, the model formalized here.",
+        "priority_evidence": "Classical literature; track search found no proactive/resharing submission."
+      },
+      {
+        "reference": "https://doi.org/10.1145/359168.359176",
+        "title": "How to share a secret",
+        "authors": [
+          "Adi Shamir"
+        ],
+        "relationship": "Polynomial share evaluation underlying the RS/Shamir word model.",
+        "priority_evidence": "Classical literature."
+      }
+    ],
+    "discovery_basis": "Triple dedup 2026-12-14: 353 research-branch slugs scanned (no proactive/refresh/epoch slug); GitHub open+closed PR titles swept (526 open) and body search for proactive, share-refresh, resharing, epoch shares, mixed shares returned 0; nearest Shamir PRs 537/961 are single-epoch. Keyword search may miss differently-worded work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-proactive-refresh-epoch-frontier.json",
+    "reproduce": "Run pnp check research/submissions/rs-proactive-refresh-epoch-frontier.json --lean; locally Lean 4.36.0 with Mathlib Lagrange/Roots imports compiles the bundle source (--trust=0, exit 0), axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xadF9aa1e77337fD7D255a592cCbFf7450dADAf95",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization: exact mixed-epoch frontier statement, Lagrange interpolation witness absorbing each epoch into a zero-at-0 refresh polynomial, root-count uniqueness, and both iff directions; compiled locally with Lean 4.36.0."
+  },
+  "limitations": "Information-theoretic compatibility only: no computational adversary, no verifiable secret sharing, no corrupted-share/error correction within an epoch, and share points must avoid 0. Refresh polynomials are arbitrary degree-<k zero-at-0 polynomials per epoch (independent refresh); correlated refresh across epochs is not modelled. Subsingleton allows the empty set when observed shares in a >=k epoch are inconsistent."
+}
