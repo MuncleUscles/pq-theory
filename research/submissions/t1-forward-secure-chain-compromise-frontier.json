@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: forward-secure hash-chain key evolution compromise frontier - past leaf reachable iff periodic, within p-1 steps, acyclic window exact (formal)",
+  "claim": "Exact compromise frontier for forward-secure hash-chain key evolution, the one-time-leaf key schedule underlying leanXMSS/WOTS-style signing with past leaf secrets deleted. Leaf keys are iter f i x for a public evolution function f; compromise at time t reveals iter f t x and the adversary iterates f forward. One theorem proves: (1) every future key is exactly the forward iterate of the compromised key; (2) a past key i<t is reachable by forward iteration if and only if it is periodic - forward security fails exactly on cycles of f and never on its tail; (3) a past key of period p is reachable within p-1 iterations; (4) inside an acyclic window of N distinct keys, compromise at t<N reaches no past key within q<N-t iterations; (5) both extremes occur: identity evolution exposes every past key immediately and successor evolution exposes no past key ever.",
+  "novelty": "Forward-secure / key-evolution / compromise / leaf-expiry themes have zero hits among pq-theory credited slugs, bricks, and all open+merged PR titles (searched 2026-12-14). The new step is the compromise-reachability classification for the XMSS one-time-leaf schedule: past-key exposure is equivalent to periodicity of that key, with an exact p-1 iteration budget on cycles and an exact N-t budget inside acyclic windows. This is not collision search in an iterated oracle, not checkpoint storage/pebbling, and not authentication-path refresh.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#638 memoryless iteration collision dichotomy, first repeat within N steps",
+      "relationship": "First-repeat cycle/tail dichotomy for collision extraction (Pollard rho endpoint); here the question is compromise at time t and reachability of specific past leaf keys, classified by periodicity with iteration budgets."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#889 hash-chain checkpoint pebbling exact frontier",
+      "relationship": "Storage/recomputation tradeoff for traversing a hash chain; no compromise model and no past-key reachability classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1089 t1-xmss-authpath-refresh-exact-frontier",
+      "relationship": "Authentication-path refresh frontier for XMSS; this result concerns deletion of past one-time leaf secrets under key evolution, not path maintenance."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited salted-revocation-recording (PR #311)",
+      "relationship": "QROM recording under one salt revocation; revocation there is a salt/oracle event, whereas here compromise exposes a chain state and past keys are classified by cycle structure."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: forward-secure one-time-leaf key evolution under compromise",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Post-Quantum Cryptographic Theory track territory and T1 summit ladder",
+        "authors": [
+          "MuncleUscles/pq-theory contributors"
+        ],
+        "relationship": "Defines the T1 territory: leanXMSS/WOTS one-time-leaf signing whose key schedule this compromise frontier analyzes.",
+        "priority_evidence": "Track README on main, read 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-14: pq-theory research-branch submission slugs (353), bricks index pq-theory entries (336), and all 1095 open+merged PR titles via GitHub API. Keyword families for this result returned zero hits; closest prior cards are listed in prior_art and distinguished there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-forward-secure-chain-compromise-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/t1-forward-secure-chain-compromise-frontier.json --lean` on the pinned Policy v7 verifier; selected theorem is `ForwardSecureChain.result`, core Lean only (imports []), locally verified with lean --trust=0, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Abstract evolution-function model: reachability means forward iteration of the compromised state; no QROM query lower bound, hash preimage hardness, or concrete leanXMSS parameter claim is formalized. On a finite state space every orbit eventually cycles, so the acyclic-window statement is the finite-budget form of the guarantee."
+}
