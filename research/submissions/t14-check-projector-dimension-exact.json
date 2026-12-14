@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: transcript-consistent dimension is exactly (|Y|+1)^(|X|-d) if consistent, else 0 (257 per frozen byte)",
+  "claim": "Establishes the exact dimension of the transcript-consistent database space for Summit T1.4 reusable compressed-oracle library theorems over pinned VCVio@de1c84d6, with root theorem CheckProjectorTrace.result stated directly over the upstream declarations Quantum.checkProjector, Quantum.compressedCheckProjector and Quantum.loggedCells: for a query log prescribing answers on d distinct inputs, the trace of the consistency projector is exactly (|Y| + 1)^(|X| - d) when the log is consistent and exactly 0 when it is inconsistent, and the compressed projector has the same trace. The empty log keeps the full dimension (|Y| + 1)^|X|, the trace is nonzero exactly when the log is consistent, and for byte-valued answers each frozen input costs a factor 257. Consequence: freezing a classical transcript on d distinct inputs in the T1 extraction argument leaves a residual database space of exact dimension (|Y| + 1)^(|X| - d), while a contradictory transcript branch has dimension exactly 0.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Compressed.Consistency (pinned de1c84d6) defines Quantum.checkProjector / Quantum.compressedCheckProjector and computes their exact angle for consistent logs and vanishing for inconsistent logs, but never their trace or dimension. Credited T1.4 transcript-freezing work uses these projectors for extraction without recording the residual dimension. This paper computes it exactly: (|Y|+1)^(|X|-d) if consistent, 0 if inconsistent, same for the compressed projector, full dimension for the empty log, nonzero iff consistent, factor 257 per frozen byte input, as a reusable T1.4 library theorem directly over Quantum.checkProjector.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio.Quantum.Oracle.Compressed.Consistency: Quantum.checkProjector, Quantum.compressedCheckProjector, Quantum.loggedCells, l2_opNorm_compressedCheckProjector_sub_sq",
+      "relationship": "Upstream consistency projectors and their exact angle; dimension/trace not computed upstream. Here: exact trace dichotomy and compressed-trace equality."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited T1.4 exact incremental freezing of classical QROM transcripts",
+      "relationship": "Transcript freezing/extraction identities using consistency projectors. Here: exact dimension of the space a frozen transcript leaves, which freezing identities do not imply."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact transcript-consistent dimension over Quantum.checkProjector",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Compressed Oracle Consistency)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned Quantum.checkProjector / Quantum.compressedCheckProjector / Quantum.loggedCells definitions whose trace is computed exactly.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "Compressed-oracle / QROM framework behind the Summit T1 ladder whose exact base quantities are computed here.",
+        "priority_evidence": "ePrint 2025/2166, cited by the pinned upstream module."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-check-projector-dimension-exact.json",
+    "reproduce": "Run pnp check research/submissions/t14-check-projector-dimension-exact.json --lean under Policy v7. Select CheckProjectorTrace.result; conjuncts are the exact trace dichotomy, compressed-trace equality, empty-log full dimension, nonzero iff consistent, and the |Y| = 256 value."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: counting databases satisfying a log (forced on logged cells by consistency, free elsewhere; none if inconsistent), trace of the diagonal consistency projector, compressed trace via the compression involution, and the empty-log/nonzero/byte conjuncts, packaged as CheckProjectorTrace.result over Quantum.checkProjector."
+  },
+  "limitations": "Dimension of the consistent space for a fixed log only; not an extraction probability or adversary bound, and nothing about mass a particular adversary puts on a transcript branch."
+}
