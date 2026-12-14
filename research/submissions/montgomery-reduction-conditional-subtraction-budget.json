@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Montgomery reduction budget: coprime radix digit is unique, quotient below 2p, one conditional subtraction exact and sharp",
+  "claim": "Exact Montgomery reduction budget, with the reduction structure inside the theorem. Core-only Lean 4.36 (imports []): modulus p, radix R > p, input T with 0 <= T < R * p, Montgomery digit m with 0 <= m < R and T + m * p = R * t, and a coprimality witness p * u - R * v = 1, all in Int. MR.main proves jointly: (1) the quotient before correction lies in [0, 2p); (2) the exact subtraction frontier p <= t iff R * p <= T + m * p, equivalently t < p iff T + m * p < R * p; (3) one conditional subtraction (t - p if p <= t, else t) lands in [0, p) and represents T / R modulo p, encoded as R * s = T + k * p for some integer k; (4) that corrected residue is the unique representative in [0, p) of the class R * s = T + k * p; (5) the Montgomery digit m and quotient t are unique; (6) a digit in [0, R) always exists under coprimality; (7) a product of two residues in [0, p) is within the input budget, a * b < R * p, so modular multiplication of residues feeds the reduction directly; (8) the conditional subtraction is sometimes needed and sometimes not, with concrete in-budget witnesses for both; (9) the input bound is sharp: at T in [R * p, 2 * R * p) the quotient can be exactly 2p, where one subtraction leaves p, outside [0, p); (10) coprimality cannot be dropped: without it an in-budget input can have no Montgomery digit at all. Coprime radix, the T < R * p input budget and one conditional subtraction are each exactly necessary and jointly sufficient.",
+  "novelty": "Checked the credited pq-theory entries (349 credited) and open PR titles (493 open, base research) on 2026-12-14 with keyword checks for montgomery, barrett, reduction, modmul, conditional subtraction and radix: no credited or open Montgomery or Barrett reduction budget; the nearest neighbours are ML-DSA limb unpacking, ML-KEM compression and the ML-DSA hint budget, distinguished in prior_art. That Montgomery multiplication is standard is disclosed as such. The new content claimed here is the exact joint frontier formalized core-only with the reduction ontology inside the statement: digit existence and uniqueness from the coprimality witness, the quotient range [0, 2p), the necessary-and-sufficient subtraction frontier, uniqueness of the corrected residue, the residue-product input budget, and sharpness in both directions (subtraction sometimes needed, the T < R * p bound cannot be relaxed to 2 * R * p, and coprimality cannot be dropped). This is the arithmetic budget underlying modular multiplication in lattice and field implementations, distinct from hint recovery, compression and packing budgets.",
+  "prior_art": [
+    {
+      "reference": "P. L. Montgomery, Modular multiplication without trial division, Mathematics of Computation 44 (1985), 519-521",
+      "relationship": "Standard background: Montgomery reduction with radix coprime to the modulus and a final conditional subtraction. Disclosed; the exact joint frontier and core-only formalization here are the claimed content."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/802",
+      "relationship": "Open: ML-DSA 18-bit z unpacking, three-limb pack/unpack round-trip and injectivity. Limb packing; no reduction digit, quotient range or conditional-subtraction frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/751",
+      "relationship": "Open: ML-KEM compression budget. Coefficient compression rounding; no Montgomery digit uniqueness or input-budget sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1039",
+      "relationship": "Open: ML-DSA MakeHint/UseHint budget, one hint bit plus low-part sign recovers the high part. Hint recovery; no coprime-radix reduction."
+    }
+  ],
+  "research_direction": "Exact Montgomery reduction frontier: coprime radix gives a unique digit, quotient in [0,2p), one conditional subtraction suffices.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory entries (349) and open PR titles (493, base research) on 2026-12-14: keyword checks for montgomery/barrett/reduction/modmul/conditional subtraction/radix give no Montgomery reduction budget; near neighbours are ML-DSA limb unpacking, ML-KEM compression and the ML-DSA hint budget. Montgomery multiplication is standard and disclosed in novelty/prior_art; the exact iff frontier, digit uniqueness, sharpness witnesses and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/montgomery-reduction-conditional-subtraction-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MR.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: the integer arithmetic layer of Montgomery reduction, where the radix R is an abstract integer greater than the modulus p with an explicit coprimality witness p * u - R * v = 1, rather than a concrete power of two with word-size limbs; limb decomposition, carry propagation, constant-time selection of the conditional subtraction, and conversion into and out of Montgomery form (multiplication by R^2 modulo p) are not modelled. The congruence R * s = T + k * p encodes s = T / R modulo p at this layer; no claim is made about a concrete prime modulus, side-channel behaviour, or the cost of computing the digit m = (-T * u) mod R beyond its existence and uniqueness. The result is the exact budget the reduction must respect: coprime radix, input below R * p (which a product of two residues always satisfies), quotient below 2p, and one conditional subtraction that is sometimes necessary and, beyond the input bound, sometimes not enough."
+}
