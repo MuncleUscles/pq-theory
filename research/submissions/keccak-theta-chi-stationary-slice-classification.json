@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak theta-chi stationary slices are exactly the 32 constant-row slices (formal)",
+  "claim": "For a z-invariant Keccak slice given by five 5-bit rows r0..r4, stationarity under the theta-then-chi composition (xor every row with thetaD c, where c is the xor of the rows, then apply chi row-wise) holds if and only if every row is constant (0 or 31). Hence the theta correction vanishes on every stationary slice. The selected theorem is this iff classification; the bundle also proves the exact count: an explicit 5-bit encoding is injective on n<32, every encoded slice is stationary, and every stationary slice is encoded, so there are exactly 32 stationary slices. The proof first classifies single-row absorption chiRow (r xor d)=r: a nonzero correction can be absorbed only for the five distance-2 weight-2 corrections d in {5,9,10,18,20}, with explicit row pairs {16,17}, {4,12}, {1,3}, {8,24}, {2,6}; column-parity coupling then kills all five, since the xor of five admissible rows never has theta image equal to the absorbed correction.",
+  "novelty": "Closest work classifies chi alone (order/fixed rows, #481), theta alone (kernel, #381), theta-chi restriction weight (#413), or stationary-layer Walsh parity costs (#815). None classifies fixed points of the theta-chi composition itself. The new step is the coupling argument: row-wise, five nonzero theta corrections ARE absorbable by explicit row pairs, so the result is false row-by-row and only becomes true after the column-parity coupling through thetaD is imposed; the bundle proves each of the five absorbable corrections is unrealizable as thetaD of the xor of five admissible rows, giving the exact 32-slice classification with vanishing correction. Dedup 2026-12-14: 507 open + 569 closed pq-theory PR titles, 353 credited submission slugs, and GitHub code search for stationary_slice (0 hits) show no prior theta-chi stationary-slice classification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/481",
+      "relationship": "Exact chi-layer order four and fixed rows exactly the two constant rows (2^320 fixed states) for chi alone. It has no theta correction and no composition fixed-point classification; here chiRow(r xor thetaD c)=r with the correction coupled to all five rows, and nonzero absorbable corrections must be killed by parity coupling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Theta-chi restriction-weight budget w(a)+w(theta a)>=8 on 64 slices with equality only in the theta kernel. A weight inequality, not a stationarity/fixed-point classification; it does not determine which slices satisfy chi after theta equals the slice, nor the exact count 32."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Exact theta-kernel classification (all column parities equal, 2^1281 states). Theta alone, without chi; stationary slices here need not a priori lie in the theta kernel, and proving the correction must vanish despite five row-absorbable nonzero corrections is the new content."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/815",
+      "relationship": "Sharp transpose parity costs for three and four stationary layers with a repeatable Walsh mask. Parity-cost/Walsh analysis of stationary layers, not an exact classification of theta-chi stationary slices or their count; no row-absorption table or coupling elimination."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] structure: exact theta-chi composition fixed-point classification on z-invariant slices",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard (Keccak theta and chi step mappings)",
+        "relationship": "Source of the standard theta (column-parity correction D[x]=C[x-1] xor C[x+1]) and chi (row x[x] xor ((not x[x+1]) and x[x+2])) definitions, specialized to a z-invariant slice where theta's lane rotation is invisible. The stationary-slice classification and count are not stated there.",
+        "priority_evidence": "FIPS 202 defines the step mappings only; it contains no fixed-point classification of the theta-chi composition on slices.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      }
+    ],
+    "discovery_basis": "Searched pq-theory on 2026-12-14: 507 open and 569 closed PR titles, 353 credited submission slugs on the research branch, and GitHub code search for stationary_slice (0 hits). Closest items are #481 (chi order/fixed rows), #413 (theta-chi restriction weight), #381 (theta kernel) and #815 (stationary-layer Walsh parity), distinguished in prior_art. Search is title/slug/code-symbol level; full-text overlap inside credited bundles cannot be excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-chi-stationary-slice-classification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-theta-chi-stationary-slice-classification.json --lean. Locally verified with Lean 4.36.0 --trust=0, core Lean with imports=[]; #print axioms Contribution.stationary_slice_iff = [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed PRs and credited slugs, derived the five row-absorbable nonzero corrections and their explicit row pairs, proved the column-parity coupling kills each one, formalized the exact iff classification and the injective 32-slice encoding count in core Lean, and verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "Classifies stationary z-invariant slices for the theta-then-chi composition only: rho, pi and iota are absent, full 1600-bit Keccak-f fixed points and period-2 points are not classified, and no differential trail weight bound (T2 >=74) or sponge distinguisher is claimed. It is a structural companion classification for the T2 Keccak ladder, proved by finite row analysis (decide on Fin 32 / Bool cases) rather than a general algebraic argument for other widths."
+}
