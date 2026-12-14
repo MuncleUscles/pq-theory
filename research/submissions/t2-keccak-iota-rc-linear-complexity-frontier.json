@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Keccak iota round-constant sequence: exact period 255 and linear complexity 8 frontier",
+  "claim": "Proves keccak_iota_rc_linear_complexity_frontier for the FIPS 202 iota round-constant generating sequence rc[t] (the 8-bit LFSR output bit): (1) exact maximal period 255, with every 0 < p < 255 failing as a period within the first 8 steps; (2) exact linear complexity 8: every linear recurrence of order m < 8 fails to predict the sequence within 16 steps, while the order-8 recurrence rc[t+8] = rc[t] xor rc[t+4] xor rc[t+5] xor rc[t+6] (feedback polynomial x^8+x^6+x^5+x^4+1) holds everywhere; (3) exact balance: exactly 128 ones per period. The sequence matches the 24 Keccak RC constants bit for bit (168 bits, total weight 86).",
+  "novelty": "Checked 2026-12-14 against all 354 credited pq-theory slugs, 353 bricks and 693 open base=research PR titles: iota/round-constant/LFSR/linear-complexity hits are only the credited t2-keccak-iota-rc-separation and symmetry PRs #394/#620/#1154. That credited result is about the 24 constant values (differential transparency, repeat pairs, separation spectrum); this result is about the generating sequence itself: its exact period, exact linear complexity (no order-<=7 linear predictor exists) and exact balance. Iota is the sole symmetry-breaking component of the Keccak round function, so the linear-predictability frontier of its generating sequence is the exact classification of how much linear structure the round constants carry. No prior card states a period, linear-complexity bound or predictability frontier for them.",
+  "prior_art": [
+    {
+      "reference": "t2-keccak-iota-rc-separation (credited, PR #636)",
+      "relationship": "Differential transparency, RC repeat pairs RC[5]=RC[22] and RC[6]=RC[20], and pairwise xor-weight separation of the 24 values; no period, linear-complexity or predictability statement about the generating sequence."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #394 (open)",
+      "relationship": "Iota breaks slice rotation and chi breaks complementation: symmetry classification, not the rc sequence."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #620 (open)",
+      "relationship": "Rotational symmetry with iota as sole breaker; not the rc generating sequence."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1154 (open)",
+      "relationship": "Slide frontier using RC equality; does not study rc generation."
+    },
+    {
+      "reference": "FIPS 202 (SHA-3 standard), rc definition",
+      "relationship": "Defines rc via the LFSR; period, linear complexity and balance are not stated there."
+    }
+  ],
+  "research_direction": "T2 Keccak differential/sponge companion theory: iota round-constant sequence structure",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited slugs (354), bricks (353) and open PR titles (693) for iota sequence results; only value-level separation and symmetry cards exist. The exact period/linear-complexity/balance frontier was derived and machine-checked for this submission. Search limits: title/theorem-level, 2026-12-14 snapshot."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-iota-rc-linear-complexity-frontier.json",
+    "reproduce": "Core Lean (imports []), Lean 4.36.0: lean --trust=0 on the artifact source exits 0; #print axioms gives [propext, Quot.sound], within the allowed set. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x70d121A8BD9edd50D7446Ac7465d81897e9E9329",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem selection, three-gate novelty search (credited ledger, bricks index, GitHub PR titles), Lean formalization and local verification."
+  },
+  "limitations": "Concerns the iota constant generating sequence alone; it does not bound Keccak differential trail weights or sponge indifferentiability, and the linear-complexity statement is about GF(2)-linear predictors of rc, not about the full round function."
+}
