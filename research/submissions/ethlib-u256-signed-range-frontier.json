@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "EthLib U256 signed frontier: toSigned range and sign threshold exact, endpoints attained, wrap at 2^255",
+  "claim": "Anchored to the pinned EthLib U256 two's-complement reading (EthLib.Base.U256.toSigned and .fromSigned). US.main proves jointly: (1) every word reads into [-2^255, 2^255); (2) the reading is nonnegative iff the word is below 2^255, and negative iff it is at least 2^255, so the sign threshold is exact; (3) fromSigned inverts toSigned on every word; (4) toSigned inverts fromSigned exactly on [-2^255, 2^255); (5) both endpoints are attained, 2^255 reads as -2^255 and 2^255-1 reads as 2^255-1; (6) one step past the range wraps: fromSigned (2^255) equals fromSigned (-2^255) and reads back as -2^255, not 2^255. The signed range is therefore exactly the stated half-open interval, with no slack at either end.",
+  "novelty": "Live search of pq-theory on 2026-12-15 for U256 and toSigned finds no entry. EthLib upstream proofs identify toSigned with BitVec.toInt and state the two inverse laws separately; the joint frontier here adds the exact sign threshold as an iff, endpoint attainment, and the wrap witness one step past the range, packaged as one statement about the pinned toSigned/fromSigned definitions.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Base.U256 (pinned upstream definitions)",
+      "relationship": "Defines U256, toSigned and fromSigned and documents the range [-2^255, 2^255). The sign-threshold iff, endpoint attainment and wrap witness are not packaged there."
+    }
+  ],
+  "research_direction": "Exact two's-complement frontier for EthLib U256 toSigned/fromSigned: range, sign iff, inverses, sharp wrap.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Live pq-theory search on 2026-12-15 for the anchor names found no same-topic entry (near neighbours distinguished in prior_art). The statement is anchored to the pinned upstream definitions named in the claim; the exact joint frontier and proof were worked out independently with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-u256-signed-range-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on US.main with imports ['EthLib.Base.U256', 'Mathlib.Tactic.NormNum']."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local full compile check against the pinned upstream libraries, with AI assistance."
+  },
+  "limitations": "Scope is the signed reading of a single U256 word. Signed arithmetic instructions (SDIV, SLT and friends), sign extension from narrower widths, and byte serialization are not modelled; the statement is the exact range/sign/inverse frontier those instructions rely on."
+}
