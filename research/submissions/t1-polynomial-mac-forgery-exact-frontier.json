@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T2.5: polynomial universal-hash MAC exact forgery frontier D/p, sharp, collision keys at most D",
+  "claim": "Summit T1/T2.5 exact forgery frontier for a GHASH-style polynomial universal-hash MAC. Self-contained core-only Lean 4.36 model (imports []): the field is a prime modulus p (PrimeP is primality in divisibility form), a message is a coefficient list m of length D >= 1 with entries in [0,p), and its tag under key k is tag D m k = k^(D+1) + k * ev m k, where ev evaluates the low-to-high coefficient list at k, so every message polynomial is monic of degree D+1 with zero constant term. The adversary observes one tag t = tag D m k + s with uniform pad s (t uniform independent of k; the nonce-reuse / one-query setting) and forges a distinct message m' with guess t + G t for an arbitrary strategy G. Success over (t,k) in [0,p)^2 is counted by forgeCount, since success is p dividing ev (0 :: subL m' m) k - G t and ev (0 :: subL m' m) k = tag D m' k - tag D m k. Main theorem Pm.result: (1) for every strategy G, forgeCount p m m' G <= p * D, i.e. forgery success probability at most D/p; (2) the collision-key count roots p (0 :: subL m' m) <= D; (3) sharpness: if D <= p there are messages m0, m1 in the same class with forgeCount p m0 m1 (fun _ => 0) = p * D, namely m0 = 0 and m1 the mod-p coefficient list of (x-1)...(x-D+1), whose difference polynomial x(x-1)...(x-D+1) has exactly the D roots 0..D-1. The engine is the exact root bound: a polynomial with at most n coefficients, one not divisible by p, has at most n-1 roots mod p, by synthetic division and induction.",
+  "novelty": "Credited and open hash-MAC work on this track treats keyed-sponge MAC forgery, HMAC/KMAC framing, key commitment, and an abstract universal-hash target-collision fiber bound; none gives the polynomial (Carter-Wegman / GHASH-style) MAC forgery frontier. The new exact step is the complete one-query forgery classification for monic zero-constant-term message polynomials over a prime field: the difference polynomial has degree at most D with a coefficient not divisible by p (distinct messages with coefficients in [0,p)), so for each observed tag the successful keys are roots of a degree-D polynomial and number at most D, giving the sharp D/p success bound for arbitrary adaptive delta strategies G, with an explicit attaining message pair whose difference splits with exactly D roots. The zero-constant-term monic encoding is exactly what makes the bound D/p rather than trivial constant-difference forgery, and the formalization is self-contained core Lean with an exact synthetic-division root bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-theory-t25-multiuser-keyed-sponge.json",
+      "relationship": "Credited: multi-user keyed-sponge MAC exact optimal advantage and iff threshold. Sponge MAC; here polynomial universal-hash MAC forgery frontier over a prime field with sharp D/p bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1203",
+      "relationship": "Open: universal-hash target-collision fiber frontier, balanced fibers uniquely optimal. Abstract hash-family fibers; here the concrete polynomial family, one-query forgery with pad, exact root-count engine and attaining split difference polynomial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1262",
+      "relationship": "Open: HMAC key-equivalence and pad-separation exact frontier. HMAC construction; here GHASH-style polynomial MAC nonce-reuse forgery probability exactly D/p."
+    },
+    {
+      "reference": "Carter-Wegman universal hashing and GHASH polynomial MAC (standard literature)",
+      "relationship": "Known bound: polynomial-hash collision/forgery probability at most degree over field size. Here a self-contained machine-checked exact frontier including sharpness construction, arbitrary strategy G, and the monic zero-constant-term encoding condition, in core Lean with no dependencies."
+    }
+  ],
+  "research_direction": "Summit T1/T2.5: hash-based MAC security exact frontiers, polynomial universal hashing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions in the research worktree at ef3825b (361 slugs; MAC items are keyed-sponge, HMAC/KMAC framing and key commitment, no polynomial/GHASH/Carter-Wegman MAC result), pnp bricks queries (ghash forgery, polynomial mac forgery, carter wegman, toeplitz hash: 0 matches in 353 indexed), and GitHub open+closed PR titles (1299 titles; universal-hash only the abstract target-collision fiber PR #1203, no polynomial MAC forgery) on 2026-12-15. Bound and sharpness verified by brute force for small primes/degrees before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-polynomial-mac-forgery-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Pm.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "Prime field modelled by prime modulus p with PrimeP as divisibility-form primality; messages are coefficient lists of fixed length D >= 1 with entries in [0,p), giving monic degree-(D+1) zero-constant-term message polynomials. One observed tag with uniform independent pad (nonce-reuse / one-query setting) and one forgery attempt with arbitrary delta strategy G of the observed tag; multi-query forgery with fresh pads, variable-length encodings beyond the fixed-D monic form, extension fields GF(2^n) as in deployed GHASH, and quantum queries are not claimed. Sharpness construction requires D <= p."
+}
