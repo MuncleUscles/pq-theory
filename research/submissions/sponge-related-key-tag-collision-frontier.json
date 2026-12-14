@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: related-key keyed-sponge tag collision frontier, exact pair count, balanced/concentrated extremal fibres (formal)",
+  "claim": "Summit T2.5 (companion sponge distinguishers for the Keccak sponge), related-key keyed sponge stated over the pinned EthLib sponge: pi permutes EthLib.Cryptography.Sponge.SpongeState Dg E C = (Dg x E) x C with E a unique rate-padding type, the key K sits in the capacity coordinate of the initial state ((0,default),K), one public rate block (m,default) is absorbed under an EthLib Padding with pad msg=[msg], and the tag is EthLib.Cryptography.Sponge.spongeHash P ((0,default),K) pi (m,default), which equals the digest coordinate (pi ((m,default),K)).1.1. Write r=|Dg| and c=|C|. Let f(y) count the keys K whose related-key tag equals y and S=sum_y f(y)(f(y)-1). The theorem proves: (1) sum_y f(y)=c and S is exactly the number of ordered related-key collision pairs (K,K'), K!=K', with equal tags; (2) the balanced-fibre frontier r*sum_y f(y)^2>=c^2, with equality iff all tag fibres f(y) are equal, so related-key tag collisions are unavoidable (S>0) whenever c>r, and S=0 iff the tag map K|->(pi (m,K)).1 is injective; (3) the concentrated-fibre frontier S<=c(c-1), with equality iff all related keys give the same tag; Both frontiers carry exact equality classifications (balanced fibres at the lower end, constant tag at the upper end). The root statement is over the pinned EthLib SpongeState/Padding/spongeHash declarations themselves, with the capacity key, absorbed rate block and squeezed digest tag as above and no custom definitions.",
+  "novelty": "New security quantity for T2.5: related-key tag collisions of a keyed sponge at a fixed permutation, counted exactly over the whole capacity-key fibre. Closest credited work #658 is multi-user keyed sponge with independent uniform capacity keys, averaging transcript margins over random pi and keys; here pi is fixed and the keys are the related-key fibre itself, giving an exact pair count, balanced/concentrated extremal fibre classification and the independent-vs-related collision gap identity. Open #1166 counts rate collisions for related IVs across instances, not related capacity keys for one absorbed block. Open #1119 is key commitment (key count versus capacity), open #578 is the two-message sponge collision dichotomy, and open #1199 is duplex nonce reuse; none counts related-key tag collision pairs or classifies the extremal tag fibres. The new step is the exact frontier S between the balanced-fibre lower bound r*sum f^2>=c^2 (collisions forced iff c>r) and the concentrated maximum c(c-1), with equality classifications on both sides and sharp r=c=2 witnesses.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited PR #658: multi-user keyed sponge, independent uniform capacity keys, same rate block, squeezed rate, transcript margin over pi and keys",
+      "relationship": "Independent keys and averaging over the permutation and keys for a distinguishing margin. Here the permutation is fixed and all related capacity keys form the fibre; the result is an exact collision-pair count with balanced/concentrated extremal classification, not an averaged advantage."
+    },
+    {
+      "reference": "pq-theory open PR #1166: multi-instance related-IV sponge exact rate-collision count",
+      "relationship": "Related initial values across sponge instances. Here a single keyed sponge instance is queried under related capacity keys with one fixed absorbed rate block, and the frontier is in the tag fibre sizes f(y) over the key space."
+    },
+    {
+      "reference": "pq-theory open PR #1119: key-commitment frontier of a keyed sponge MAC, commitment iff key count at most capacity",
+      "relationship": "Commitment binding as a function of the number of keys. This result instead counts tag collisions among related keys at fixed permutation and identifies exactly when collisions are forced (c>r) or maximal (all tags equal)."
+    },
+    {
+      "reference": "pq-theory open PR #578: sponge collision dichotomy, inner capacity collision or immediate capacity separation",
+      "relationship": "Two-message collision structure of the sponge. Related-key collisions here vary the capacity key at a fixed message, a different collision axis, with an exact ordered-pair count and fibre extremal classification."
+    },
+    {
+      "reference": "pq-theory open PR #1199: duplex AEAD nonce-reuse exact frontier; credited PR #896: three-block sponge squeeze optimal advantage",
+      "relationship": "Nonce reuse in duplex AEAD and squeeze-block distinguishing advantage. Neither treats related capacity keys of a keyed sponge tag, its collision-pair identity sum f^2=c+S, or the balanced versus concentrated fibre frontier."
+    }
+  ],
+  "research_direction": "Summit T2.5 keyed-sponge related-key security: exact tag collision frontier over the capacity-key fibre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by fixing the sponge permutation and counting tag fibres over the capacity-key space: ordered related-key collision pairs are sum_y f(y)(f(y)-1), the lower frontier is the squared-difference identity 2(r*sum f^2-c^2)=sum_{y,z}(f(y)-f(z))^2, and the upper frontier is fibre concentration. Prior-art check 2026-12-14: full pq-theory ledger via pnp list (581 items, 355 credited) searched for related-key/related key/ratchet/malleability terms with zero hits; GitHub code search in MuncleUscles/pq-theory for related-key returned total 0 (bricks/dependency index is built from the same credited ledger, whose claims were searched in full); GitHub open+closed PR search for related-key and related key returned total 0, closest items #658/#1166/#1119/#578/#1199/#896 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-related-key-tag-collision-frontier.json",
+    "reproduce": "Check Contribution.sponge_related_key_tag_collision_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally with lake env lean --trust=0 (exit 0); #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide; decide only on the Fin 2 swap/identity sharpness witnesses."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified related-key tag collisions as a new T2.5 keyed-sponge quantity, derived the exact ordered-pair count, balanced-fibre lower frontier with equality classification, concentrated-fibre maximum, independent-key collision gap identity and Fin 2 sharpness witnesses, and formalised all parts in Lean."
+  },
+  "limitations": "One absorbed rate block and one squeezed rate tag at a fixed permutation; multi-block absorb/squeeze and averaging over random permutations are not treated. The lower frontier is stated as r*sum f(y)^2>=c^2 with balanced-fibre equality classification; when r does not divide c the exact integer minimum of S is the balanced-fibre value implied by that classification rather than a separate closed form. Keys are modelled as the full capacity coordinate, so key schedules that embed a shorter key into capacity are covered only through the induced tag fibre sizes."
+}
