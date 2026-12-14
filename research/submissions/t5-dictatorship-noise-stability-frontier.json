@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: dictatorship noise-stability exact frontier: balanced Boolean words have Stab_t at most t, equality iff dictator or anti-dictator (formal)",
+  "claim": "Exact dictatorship noise-stability frontier for balanced Boolean words on the n-cube, n >= 1, every correlation 0 < t < 1 (theorem DictatorNoise.result). Self-contained model: sg is the Boolean sign, chi a x is the Walsh character, W f a is the (unnormalized) Walsh coefficient, wt a is the Hamming weight of the frequency, and Stab f t = sum_a t^(wt a) (W f a)^2 is the noise-stability numerator (Stab f t / 2^(2n) is the usual noise stability Stab_t(f) of the sign word, the acceptance correlation of the long-code dictatorship test at noise rate (1-t)/2). Balanced means W f 0 = 0. Exact frontier: every balanced word has Stab f t <= t * (2^n)^2, i.e. Stab_t(f) <= t; equality holds iff f is a dictator or anti-dictator, f x = xor (x i) c for some coordinate i and constant c; and the bound is attained (by any coordinate dictator). So among balanced words the dictatorship test is maximized exactly, and only, by dictators -- no balanced word beats correlation t, and the extremizers are classified with no low-influence hypothesis. Proof: Parseval sum_a (W f a)^2 = (2^n)^2 by character orthogonality; balanced kills the weight-0 term and every weight >= 1 term is damped by t^(wt a) <= t, giving the bound; equality forces W f a = 0 at every weight != 1 (weight >= 2 terms are damped by t^(wt a) < t), so the Fourier support is degree one; aligning the signs of the degree-one coefficients at one input gives sum_i |W f (single i)| = 2^n, which with Parseval forces each |W f (single i)| to be 0 or 2^n with exactly one nonzero, and Fourier inversion then reads off f as a dictator or anti-dictator. Verbatim Lean definitions and statement (variable {n : ℕ}, inside namespace DictatorNoise, open Finset):\ndef sg (b : Bool) : ℝ := if b then -1 else 1\ndef χ (a x : Fin n → Bool) : ℝ := ∏ i, if a i && x i then -1 else 1\ndef W (f : (Fin n → Bool) → Bool) (a : Fin n → Bool) : ℝ := ∑ x, sg (f x) * χ a x\ndef wt (a : Fin n → Bool) : ℕ := (univ.filter (fun i => a i)).card\ndef Stab (f : (Fin n → Bool) → Bool) (t : ℝ) : ℝ := ∑ a, t ^ wt a * (W f a) ^ 2\ntheorem result (hn : 1 ≤ n) (f : (Fin n → Bool) → Bool) (t : ℝ)\n    (ht0 : 0 < t) (ht1 : t < 1) :\n    (W f (fun _ => false) = 0 → Stab f t ≤ t * ((2 : ℝ) ^ n) ^ 2)\n    ∧ (W f (fun _ => false) = 0 →\n        (Stab f t = t * ((2 : ℝ) ^ n) ^ 2 ↔ ∃ i c, ∀ x, f x = xor (x i) c))\n    ∧ (∃ g : (Fin n → Bool) → Bool,\n        W g (fun _ => false) = 0 ∧ Stab g t = t * ((2 : ℝ) ^ n) ^ 2) :=",
+  "novelty": "We determine the exact top of the noise-stability spectrum over balanced Boolean words: Stab_t(f) <= t for every 0 < t < 1, with equality iff f is a dictator or anti-dictator. This is the dictatorship-test / long-code frontier of proximity testing, a different test from the ones already on this track: the open BLR linearity test (#936) bounds distance to a parity (degree-one Fourier mass near the top, acceptance identity in the cubic Walsh moment), whereas here the extremal objects are coordinates, the quantity is the t-weighted quadratic Walsh moment, and balancedness is essential (constants have Stab_t = 1). It is also distinct from the open RM(1,2t) covering-radius result (#930), which maximizes distance to affine words and is attained by bent words at the opposite, flat-spectrum extreme, and from the chi-row Walsh spectrum (#423), a fixed 5-bit component spectrum. No credited slug or open/merged PR on this track mentions dictatorship, long code, or noise stability (checked 2026-12-15); the equality classification is exact for every t in (0,1) simultaneously, with no influence bound, which is the sharp form of the dictatorship test soundness frontier at the top of the spectrum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/936",
+      "relationship": "Open BLR linearity test on the binary cube: cubic Walsh acceptance identity and soundness dist/N <= rejection, extremizers parities. Different test (linearity vs dictatorship), different moment (cubic vs t-weighted quadratic), no balancedness hypothesis and no dictator classification; our Stab_t <= t frontier is not implied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/930",
+      "relationship": "Open exact covering radius of RM(1,2t) via Walsh Parseval, attained by bent words. Opposite extreme of the Walsh spectrum (flat coefficients, maximal distance to affine); we classify the maximal noise stability of balanced words, attained only by dictators."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1389",
+      "relationship": "Open Boolean nonlinearity Walsh-Parseval frontier: maximum-correlation characterisation of nonlinearity, affine iff, bent optimality. Concerns the single largest Walsh coefficient / distance to affine, not the t-weighted sum over all frequencies or its dictator equality classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Open exact Walsh spectrum of one Keccak chi row (values 0, +-8, +-16). A fixed component spectrum in T2, not a frontier over all balanced Boolean words."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Long_code",
+      "relationship": "Long code and dictatorship testing background (Hastad): dictators are the extremal balanced words for noise stability. The exact bound Stab_t <= t with equality iff dictator/anti-dictator for every t in (0,1), formalized here, is not stated there."
+    }
+  ],
+  "research_direction": "T5 proximity testing: exact dictatorship-test / long-code noise-stability frontier for balanced Boolean words.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/936",
+        "title": "Summit T5: exact BLR linearity test on the binary cube, cubic Walsh acceptance identity, soundness dist/N <= rejection (formal)",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Nearest open proximity-test result on this track (linearity testing); the dictatorship test and its noise-stability frontier are a different test with different extremizers.",
+        "priority_evidence": "Open pull request #936 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Long_code",
+        "title": "Long code",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background for dictatorship testing / long-code encoding; no formalized exact frontier.",
+        "priority_evidence": "Public reference page (checked 2026-12-15)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-15: credited submissions on pq-theory research branch (373 slugs) contain no dictator/noise-stability/long-code slug; GitHub search in repo:MuncleUscles/pq-theory for 'dictatorship test', 'noise stability Boolean', 'balanced Boolean Fourier degree one' all 0 hits, 'long code' only unrelated hits; cross-track search user:MuncleUscles 'long code dictatorship' and 'total influence balanced' 0 hits. Nearest neighbours #936/#930/#1389/#423 distinguished above. Exhaustive enumeration over all balanced words for n = 1..4 at t = 0.25, 0.5, 0.9 confirms max Stab_t = t attained by exactly the 2n dictators/anti-dictators, before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-dictatorship-noise-stability-frontier.json",
+    "reproduce": "Run the pinned verifier on DictatorNoise.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms DictatorNoise.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Independent exhaustive enumeration over all balanced Boolean words for n = 1..4 at t = 0.25, 0.5, 0.9 (max Stab_t = t, exactly 2n extremizers) agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Balanced words only (W f 0 = 0) and 0 < t < 1: at t = 1 every word attains the bound and for unbalanced words constants exceed it, so both hypotheses are necessary. No low-influence / majority-is-stablest refinement and no quantitative stability (near-equality) classification is claimed."
+}
