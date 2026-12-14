@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 exact entanglement frontier of one superposition signing query: separable iff signature constant (formal)",
+  "claim": "Contribution.superposition_signing_frontier (core Lean, imports [], 0 hypotheses, arbitrary message type alpha including empty). Model: the signing oracle acts on basis states by |m>|y> -> |m>|y XOR s m> for a deterministic signature function s : alpha -> Nat (leaf signature plus authentication path encoded as a natural); one query on a uniform message superposition with ancilla |0> gives unnormalised integer amplitudes amp s m y = 1 iff y = s m, else 0. Separable means the output amplitudes factor as a m * b y, exactly the states a classical signing query plus independent ancilla can produce. The conjunction proves: (1) Separable s iff s is constant on the queried support; signature collision is the unique obstruction to classicalising the query. (2) Exact 2x2 minor dichotomy: the minor on rows m1,m2 and columns s m1, s m2 is exactly 0 if s m1 = s m2 and exactly 1 otherwise, certifying Schmidt rank 1 versus at least 2 with no inequality. (3) For any n messages, the amplitude rows are linearly independent (every integer coefficient vector annihilating all columns vanishes on the queried indices) iff the n signatures are pairwise distinct; any single collision gives the explicit dependence e_i - e_j. (4) Support fiber exact: amp s m y != 0 iff y = s m, and each row has exactly one nonzero column. Hence whenever a signature binds two messages to distinct values, as strong unforgeability is designed to enforce, one superposition signing query provably cannot be simulated classically, and the failure condition is completely classified.",
+  "novelty": "New adversary model for T1: the signing oracle itself queried in superposition. The track's leanXMSS/XMSS strong-unforgeability spectrum, multi-user and hypertree variants, and compressed-oracle recording library all assume classical signing queries (the message is a classical input), so they say nothing about the state a superposition query produces. This is the exact separability/entanglement classification of that output state: an iff with 0 hypotheses over an arbitrary message type, an exact minor value (0 versus 1, not a bound), row independence iff pairwise distinct signatures for every n, and the exact support fiber, in one conjunction. It identifies signature collision as the unique first-failure of the classicalise-the-signing-query step, the exact frontier at which QROM-style SUF arguments must change in the superposition signing model. No theorem of another record is used.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/576",
+      "relationship": "Adaptive chosen-leaf, chosen-message QROM strong unforgeability of leanXMSS under classical signing queries. It bounds forgery probability with classical message inputs; it does not model or classify the output state of a superposition signing query."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/804",
+      "relationship": "Stopping-time QROM strong unforgeability of leanXMSS, again with classical signing queries. Different model: no superposition access to the signing oracle and no separability classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/39",
+      "relationship": "Entangled-advice multi-target result: the adversary carries entangled advice while querying a hash oracle, but the signing oracle remains classical. Here the signing oracle itself is the quantum-accessible object."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/401",
+      "relationship": "Wise-uniform hash-family indistinguishability; no signing-oracle output state is considered. This submission classifies exactly when that state is separable."
+    }
+  ],
+  "research_direction": "T1 leanXMSS QROM strong unforgeability: exact simulation frontier when the signing oracle is queried in superposition.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory T1 leanXMSS QROM strong unforgeability ladder",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The T1 ladder fixes the territory (leanXMSS SUF against quantum adversaries in the QROM); the superposition signing model, amplitude definitions and exact frontier proof are new.",
+        "priority_evidence": "Credited ledger (353 records), bricks index (336 pq-theory entries) and open+merged PR title/body scans on 2026-12-14 contain no superposition signing query result; closest items keep signing queries classical."
+      }
+    ],
+    "discovery_basis": "Three-gate dedupe on 2026-12-14: Studio 61999 ResearchV6 ledger credited slugs, ethpq bricks index, and GitHub open (527) plus merged (369) PR titles with body search for superposition/quantum signing/separable/entanglement. The superposition signing model is unoccupied; the exact frontier was then formalised in core Lean with no imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/superposition-signing-entanglement-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (imports: []) and audit Contribution.superposition_signing_frontier; locally lean --trust=0 exits 0 and axioms are exactly propext, Classical.choice, Quot.sound. Estimated statement 960 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalisation: superposition signing amplitude model, exact separability iff, minor dichotomy, row-independence iff and support fiber in core Lean; no theorem of another record is used.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Single query and deterministic signature function; unnormalised integer amplitudes with no complex phases or normalisation (the exact minor value 1 still rules out complex product-state factorisation, since every product amplitude has minor 0). No QROM probability bound, adaptive multi-query composition, or hash/Merkle-path modelling of s itself is claimed; the result is the exact query-model simulation frontier, not a security bound for a concrete scheme."
+}
