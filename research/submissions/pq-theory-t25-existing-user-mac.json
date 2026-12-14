@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: Multi-user keyed sponge MAC: least-frequent tag optimal for existing-user new-message forgery, exact identity, strict gain over single-user baseline",
+  "claim": "Summit T2.5 companion game, multi-user keyed sponge MAC forgery against an existing user on a new message. U users hold independent uniform capacity keys K u : C, all absorb the same public rate block m0 : R into a uniform permutation pi of R x C, and the tags (pi (m0, K u)).1 are observed as a transcript t. The adversary picks an existing user u and guesses the tag of a new message m1 != m0, target (pi (m1, K u)).1. With r=|R|, c=|C|, counts are uniform over (Fin U -> C) x Perm (R x C) of size c^U*(r*c)!; ec t u g is the number of sample points with transcript t where guessing g succeeds, tc t the number with transcript t, and sc t g the fresh-user success count of the companion game (counting (K,pi,kappa) with transcript t and (pi (m0,kappa)).1 = g). Theorem ExistingUserMac.result proves for all U, r, c at once (key space nonempty): (1) exact identity c*(r-1)*ec t u g + sc t g = c*tc t for every t, g; in particular ec does not depend on the target user u. (2) Least-frequent is always optimal: if tag a occurs no more often in t than tag b then ec t u b <= ec t u a, so a least-frequent guessing strategy is optimal among all strategies, with exact optimal success count sum_t max_g ec t u g. This is the exact mirror reversal of the fresh-user game, where copy-most-frequent is optimal: same-message forgery copies the most frequent tag, new-message forgery guesses the least frequent. (3) A guess absent from t is strictly better than any observed tag on every realizable transcript. (4) The optimal success rate is at least the single-user baseline c/(r*c-1) (cleared form c*(c^U*(r*c)!) <= (r*c-1)*os), and strictly greater when r>=3, c>=2 and there are at least two users: the multi-user transcript itself leaks forgery advantage beyond the single-user optimum. Key steps: the identity is proved by two involutions (swapping permutation inputs (m1,d) and (m1,K u) identifies c*ec with the row count #{(K,pi,kappa): transcript t, (pi (m1,kappa)).1 = g}; swapping input rows shows every row m != m0 has the same count and all rows sum to c*tc), so every monotonicity statement for sc reverses for ec; the baseline comes from the strategy guessing pick (t u) for a fixed derangement pick, whose exact success count c*c^U*(r*c)!/(r*c-1) is proved by an output-swap involution, plus an explicit transcript where an absent tag strictly beats the pick guess. Self-contained, dependencies [].",
+  "novelty": "Sponge forgery steps on this track are single-user (#644, exact c/(r*c-d)) or fresh-user (#677, copy-most-frequent optimal, key-collision floor 1/c). The existing-user new-message game is different from both: the target key is one of the observed users, so there is no key-collision term, and the optimal strategy reverses -- least-frequent instead of copy-most-frequent -- because a tag value that already appears often in the transcript has its output capacity slots partially consumed by the observed m0 row. The exact identity c*(r-1)*ec + sc = c*tc tying the two forgery games together, the target-user independence of ec, and the strict gain over the single-user baseline c/(r*c-1) (multi-user transcript leakage) are new. Distinguishing results (#658) have a different observable (test advantage) and a threshold regime that does not appear here. Bayes-optimal posterior maximization is classical and disclosed; novelty is the exact law, the mirror-reversal optimality, and the strict baseline separation for this game.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/677",
+      "relationship": "Open PR (ours): fresh-user forgery, copy-most-frequent optimal, fresh guesses strictly worse, key-collision floor 1/c. Mirror game: there the key is fresh and the message fixed; here the key is an existing observed user and the message is new, the optimal strategy reverses to least-frequent, absent guesses are strictly better, and there is no key-collision term. The identity c*(r-1)*ec + sc = c*tc is the exact bridge between the two games. Transcript/counting machinery is adapted from it (not credited, hence dependencies [] and no bundle import)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "Open PR: single-user keyed one-call sponge MAC forgery, exact optimal success c/(r*c-d) after d tags under one key. Here U keys are observed on one message and the forgery targets an existing user on a new message; the single-user optimum c/(r*c-1) is the baseline this result meets and, for r>=3, c>=2, U>=2, strictly beats using transcript leakage."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/658",
+      "relationship": "Open PR (ours): multi-user keyed sponge distinguishing, exact optimal advantage and collision-test iff threshold. Different observable (test advantage vs posterior prediction of a new-message tag); no guessing strategy and no least-frequent structure there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited (475 pts): single-user aligned random-function sponge distinguishing. Random function, one user, distinguishing; no keys, no forgery."
+    },
+    {
+      "reference": "Bayes-optimal posterior maximization (classical decision theory)",
+      "relationship": "That an optimal guess maximizes posterior success count per transcript is classical; novelty is claimed only for the exact identity and success law of this game, the least-frequent optimality, and the strict separation from the single-user baseline."
+    }
+  ],
+  "research_direction": "T2.5 companion sponge games: tightness of the sponge bound in the multi-user keyed setting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/README.md",
+        "title": "pq-theory research brief (Summit Roadmap T2.5)",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "T2.5 plans tightness of the sponge bound; T2 territory owns companion sponge games. This is the existing-user new-message forgery companion step, mirror of the fresh-user step #677.",
+        "priority_evidence": "Track README as cloned 2026-12-14; T2.5 listed as planned, not yet enrolled, so no enrolled statement_hash is claimed."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14 via GitHub API on MuncleUscles/pq-theory: open PR search \"multi-user sponge forgery\" returns only our #658 (distinguishing) and #677 (fresh-user forgery); closest neighbors #677/#644 read and differentiated in prior_art. Exact-enumeration probe over small (U,r,c) confirmed least-frequent optimality, target-user independence, the identity c*(r-1)*ec + sc = c*tc, and strict gain over c/(r*c-1) (e.g. optimal rates 19/40 at (r,c,U)=(3,2,3) vs baseline 2/5) before formalization. Search limits: titles/full text only; unmerged branches outside PRs not visible."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-t25-existing-user-mac.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: prepend the three imports to the artifact source and compile; kernel check passes and #print axioms ExistingUserMac.result gives [propext, Classical.choice, Quot.sound]. Locally: pnp format both JSON files, then pnp check research/submissions/pq-theory-t25-existing-user-mac.json (static)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Game design (existing-user new-message forgery observable), the exact identity c*(r-1)*ec + sc = c*tc via two involutions, least-frequent optimality and absent-tag strictness by reversal, pick-strategy exact count via output-swap involution, strict baseline separation, and the full Lean formalization were produced for this submission. Transcript/counting infrastructure is adapted from our open companion submission #677 (not credited, hence dependencies [] and no bundle import). The Bayes-optimal form is classical prior art and is disclosed as such."
+  },
+  "limitations": "Ideal-permutation model with a single absorbed block and rate-only tag leakage: no multi-block absorb, no capacity leakage, no duplexing, and no claim about concrete Keccak-f[1600] rounds. Keys are independent and uniform, all users absorb the same public block m0, and the forged message m1 is a single new block; adaptive message choice after seeing the transcript beyond choosing the target user and guess, related keys, and quantum adversaries are outside scope. Strict gain over the single-user baseline needs r>=3, c>=2 and at least two users (at U=1 or c=1 the optimum equals the baseline exactly, as the statement records). Success is stated as exact counts over the finite sample space, not real-valued probabilities. This is a companion-game step toward T2.5 tightness, not the enrolled T1.1 milestone."
+}
