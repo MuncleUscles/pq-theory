@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge affine-line squeeze exact advantage, positive iff q>=2 and a step of order >q exists (formal)",
+  "claim": "Ideal-permutation sponge squeeze on rate/capacity alphabets of sizes r,c>=1, the rate carrying an additive group structure: from a fixed initial state s0, squeeze q>=1 times with no absorption between squeezes, and accept iff the q+1 squeezed rates (including the initial rate) are pairwise distinct and lie on one affine line s0.rate + i*d for a single step d. Let A_q be the number of steps d whose first q+1 multiples 0,d,2d,...,qd are pairwise distinct (steps of order >q). The exact number of accepting permutations is A_q*c^q*(rc-q)!, and the exact number of accepting functions is A_q*c^q*(rc)^(rc-q), with the same numerator A_q*c^q in both models. Hence, in cleared-denominator form, the permutation acceptance mass strictly exceeds the function acceptance mass iff 2<=q and A_q>0, and the two masses are exactly equal otherwise; the sign is independent of the capacity size c, but depends on the rate-group structure through A_q, and A_q=0 once q>=r. Theorem AffineSqueeze.affine_line_squeeze_exact, Lean 4.36.0, Mathlib only, no dependencies.",
+  "novelty": "New algebraic transcript structure for sponge squeezing on this track: the test is that the whole rate transcript lies on a single affine line in the rate group with pairwise distinct points, rather than a repeat/distinctness pattern, an output-feedback resonance, or an optimal test over a fixed short transcript. The trajectory-tuple fibre count gives one shared numerator A_q*c^q for both the permutation and function models, where A_q counts steps of order >q, so the advantage sign collapses to the exact dichotomy 2<=q and A_q>0 with no dependence on capacity size, while the rate-group structure (not just r) decides whether the test can accept at all: an elementary abelian 2-group rate makes A_2=0 although r can be arbitrarily large. No credited slug, brick, or open/merged PR states an affine-line or arithmetic-progression sponge squeeze transcript count.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1206 (open): fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r, capacity-free sign.",
+      "relationship": "A fixed block is re-absorbed before every duplex call and the test is pairwise rate distinctness alone; here nothing is absorbed between squeezes, the transcript must lie on one affine line in the rate group, and the threshold is existence of a step of order >q, not q<r."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1347 (open): exact sponge squeeze-repeat advantage for every length, blind at l<=2, positive iff 3<=l<=R.",
+      "relationship": "The squeeze-repeat test tracks rate repetitions along the squeeze transcript; the present test imposes an exact affine-line relation among all squeezed rates and its frontier depends on rate-group element orders, with a different length threshold."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#896 (credited): exact optimal advantage of a three-block sponge squeeze for every rate and capacity, with the r=2 sign dichotomy.",
+      "relationship": "An optimal-test analysis over exactly three squeezed blocks; here q is arbitrary, the test is the specific affine-line relation, and the exact counts and sign dichotomy are given for every q>=1 and every rate group."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#503 (credited, sponge-squeeze-support-threshold): sharp support-test threshold for long sponge squeezes, least transcript mass (c-1)!(c!)^(r-1).",
+      "relationship": "A support-size test on long squeeze transcripts in the permutation model; no affine relation among rates, no function-model comparison count, and no step-order frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1121 (open): exact optimal advantage of output-feedback duplex sponge, 2-torsion resonance frontier, unique optimal test.",
+      "relationship": "The previous output is absorbed as the next block and the resonance is a 2-torsion condition on feedback; here there is no absorption or feedback, and the relevant algebra is the order of the affine step along a pure squeeze transcript."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1260 (open): sponge permutation derangement distinguisher frontier, no-fixed-point proportion beats random function iff q>=2.",
+      "relationship": "A fixed-point/derangement test on the permutation itself; the present test observes only squeezed rates and requires them to form a distinct affine progression, with exact counts in both models."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, 'On the indifferentiability of the sponge construction', EUROCRYPT 2008.",
+      "relationship": "Asymptotic indifferentiability bounds for sponge hashing; no exact finite-sample affine-line squeeze transcript count or step-order advantage dichotomy."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, 'Duplexing the sponge: single-pass authenticated encryption and other applications', SAC 2011.",
+      "relationship": "Introduces duplexing and sponge modes; it does not give exact finite acceptance counts for affine-line squeeze transcripts or the order-of-step frontier proved here."
+    }
+  ],
+  "research_direction": "Summit T2.5 (B3): exact finite-sample sponge/duplex distinguisher frontiers in the ideal-permutation model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate collision scan on 2026-12-15: (1) all 364 credited research-branch slugs at research head 9ce188ab (no affine-line/arithmetic-progression sponge slug; affine slugs are Reed-Solomon or QROM readout); (2) live bricks index, 353 pq-theory bricks (pnp bricks --track pq-theory: 'arithmetic progression' 0 matches, 'sponge squeeze' only the three-block and support-test bricks #896/#503, 'affine line' only Reed-Solomon correlated-agreement bricks); (3) all 1,352 open+merged PR titles (748 open, 380 merged) scanned semantically for affine-line, arithmetic-progression, linear-transcript, rate-sum, squeeze-repeat and rate-repeat: affine-line hits are Reed-Solomon #342/#317, arithmetic-progression hits are Reed-Solomon #1333/#791, and the closest sponge transcript tests #1206/#1347/#896/#503/#1121/#1260 are differentiated in prior_art. No credited slug, brick, or PR title states an affine-line sponge squeeze transcript count."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-affine-line-squeeze-exact-advantage.json",
+    "reproduce": "Run pnp check research/submissions/t2-sponge-affine-line-squeeze-exact-advantage.json; locally compiled with Lean 4.36.0 --trust=0 against the pinned Mathlib, exit 0, axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbC480bc18a15f4e3dBf35B923FB731222a536619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and open/merged PR collision scans; derived the shared-numerator affine-line trajectory-tuple fibre count and the step-order sign dichotomy; stated and proved it in Lean 4.36.0 with Mathlib only and no dependencies. Prepared with AI agent assistance."
+  },
+  "limitations": "Ideal permutation versus ideal function, classical queries, fixed initial state, rate-only observation, no absorption between squeezes, and the specific pairwise-distinct affine-line test; this is not an optimal-test claim over all transcript tests, not an indifferentiability bound, and not a claim about concrete Keccak-f[1600]. Equality outside 2<=q with A_q>0 includes q=1 and the regime where no step of order >q exists (in particular q>=r), where both acceptance counts are zero when A_q=0."
+}
