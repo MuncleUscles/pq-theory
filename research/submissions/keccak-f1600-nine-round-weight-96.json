@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: every nine-round Keccak-f[1600] differential trail has weight at least 96",
+  "claim": "Over pinned EthLib Keccak.round, selected theorem KeccakNine96.result proves: for all round indices r : Fin 9 -> Fin ROUNDS and all differences a : Fin 10 -> Keccak.State with a 0 nonzero, the product over the nine rounds of the number of input states X with round (r i) (X xor a i) xor round (r i) X = a (i+1), times 2^96, is at most 2^14400 = 2^(9*1600). Hence every nine-round differential trail of Keccak-f[1600] holds with probability at most 2^-96, i.e. has weight at least 96. This raises the credited multi-round machine-checked trail record from six rounds weight 64 (PR #110) to nine rounds weight 96. Proof: split the nine rounds into three consecutive three-round blocks using Fin.prod_univ_add twice, and apply the credited exact three-round bound 32 (PR #92) to each block (32+32+32 = 96). If a block's starting difference is zero while the preceding one is nonzero, that block's product of input-pair counts is zero because each round is injective (EthLib round_injective). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory credited records and open PRs. The credited multi-round trail-weight records are six rounds weight 64 (PR #110) and five rounds weight 50 (PR #607); no credited or open record treats nine rounds. The closest track items are restriction-weight state-count bounds (e.g. seven states 76) in a different lane probability form, and open higher-state proposals (#693 fourteen states 156, #679 nineteen states 224). This record is the first machine-checked nine-round trail bound, obtained by composing the credited exact three-round bound 32 (PR #92) three times, and is not a restatement, parameter sweep, or off-ladder side lemma: it advances the T2 multi-round ladder to a new round count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/92",
+      "relationship": "Credited exact three-round bound 32 in lane-level probability form over Keccak.round; applied three times as the sole dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/110",
+      "relationship": "Credited six-round bound 64 from two three-round bounds; this record extends the round count from six to nine."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/607",
+      "relationship": "Credited five-round restriction-weight bound 50; a different round count and weight form."
+    }
+  ],
+  "research_direction": "Summit T2 multi-round Keccak-f[1600] trail weight lower bounds via exact three-round composition",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The exact three-round bound 32 was credited (PR #92) and the six-round record 64 was obtained by composing it twice (PR #110). No record had composed it three times for a nine-round bound, while the round injectivity already handles vanishing intermediates."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-nine-round-weight-96.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-nine-round-weight-96.json and pnp preflight PR_NUMBER --wait on the pinned 8-library Policy v7 verifier. Selected theorem: KeccakNine96.result; dependency pr-92-c3036d38492c-226234d37f41."
+  },
+  "dependencies": [
+    {
+      "id": "pr-92-c3036d38492c-226234d37f41",
+      "use": "Cites KeccakTrail.keccak_three_round_trail_weight (its lane-level third conjunct) three times: on rounds 0-2, 3-5 and 6-8.",
+      "importance": "Essential: supplies all three blocks, 32 + 32 + 32."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xb421E26f085ecc7c812f519572390dcA8826c062",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the nine-round composition proof over the pinned EthLib round function, building on the credited exact three-round bound."
+  },
+  "limitations": "This is a lower bound for nine-round trails; it does not prove the six-round >= 74 summit, nor tightness of the nine-round bound, and holds in the standard differential-trail model over pinned EthLib Keccak-f[1600]."
+}
