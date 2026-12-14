@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Monomial and semilinear equivalence of GRS codes: exact Mobius classification (2 <= k <= n-2)",
+  "claim": "SELECTED THEOREM `MonomialSemilinear.result` (no submission dependencies, no custom definitions in the statement). Let F be any field, iota a finite index type with n elements, x, x' : iota -> F injective evaluation points, pi a permutation of iota, sigma a field automorphism of F, and m, v, w : iota -> F nowhere-zero multipliers, with 2 <= k and k + 2 <= n. Then the following are equivalent. (1) For every polynomial f of degree < k there is a polynomial g of degree < k such that for every coordinate i, m i * sigma (v (pi i) * f (x (pi i))) = w i * g (x' i); i.e. the monomial-plus-semilinear map (coordinate permutation pi, coordinate scalings m, Frobenius-type automorphism sigma) sends the GRS code with points x and multipliers v into the GRS code with points x' and multipliers w. (2) There exist a, b, c, d, lam in F with a*d - b*c != 0 and lam != 0 such that for every i: c * x' i + d != 0, sigma (x (pi i)) = (a * x' i + b) / (c * x' i + d), and m i * sigma (v (pi i)) = lam * w i * (c * x' i + d)^(k-1). So in the interior range the evaluation points are forced to differ by a Mobius map composed with the permutation and sigma, and the multipliers are forced to the exact (c x' + d)^(k-1) law up to one scalar. (3) Upstream identification: for every CompPoly Reed-Solomon domain D over F, the image of CompPoly.ReedSolomon.encode at message length k is exactly the plain GRS code above with multipliers one: every encode word is f evaluated at the domain nodes for some f of degree < k, and every such evaluation arises from a message vector.",
+  "novelty": "This closes two gaps stated verbatim in credited work. The credited permutation-automorphism classification (rs-automorphisms-every-dimension) states: 'Permutation automorphisms only. Monomial and semilinear automorphisms (coordinate scalings, Frobenius) and generalized Reed-Solomon codes are not treated.' The credited GRS coincidence classification (grs-coincidence-mobius-classification) states: 'coordinate permutations composed with Mobius maps (full monomial equivalence) are not classified here.' This submission classifies exactly that full monomial equivalence, with semilinear automorphisms included, between two arbitrary GRS codes (arbitrary evaluation sets, multipliers, permutation, and field automorphism, over any field). The proof does not import either credited result: minimum-weight locator words for (k-1)-subsets force a cross-ratio quantity to be constant across coordinates, which exhibits the Mobius map directly, and the same words then force the multiplier law; the converse is an explicit reciprocal-polynomial construction. The underlying classification is classical mathematics; the contribution is the complete formal iff in this generality, closing the two stated gaps at once.",
+  "prior_art": [
+    {
+      "reference": "Credited rs-automorphisms-every-dimension (research branch)",
+      "relationship": "Classifies permutation automorphisms of RS codes on every evaluation set (affine in the interior range) and explicitly does not treat monomial or semilinear automorphisms or GRS codes. This submission adds coordinate scalings, field automorphisms, and two arbitrary GRS codes, where the forced point map is Mobius rather than affine."
+    },
+    {
+      "reference": "Credited grs-coincidence-mobius-classification (research branch)",
+      "relationship": "Classifies when two GRS codes with coordinates in the same order coincide (points differ by a Mobius map, multiplier law (c x + d)^(k-1)) and explicitly does not classify coordinate permutations composed with Mobius maps. This submission adds the permutation and a field automorphism and classifies maps between the two codes, recovering the same Mobius and multiplier laws in that generality."
+    },
+    {
+      "reference": "CompPoly Reed-Solomon encoder (CompPoly.Univariate.ReedSolomon: Domain, messagePoly, encode)",
+      "relationship": "The pinned upstream encoder whose image is identified in part (3) with the plain multiplier-one GRS code; the classification itself is about arbitrary GRS codes, multipliers, permutations and field automorphisms, which the upstream encoder does not treat."
+    }
+  ],
+  "research_direction": "Monomial and semilinear equivalence of generalized Reed-Solomon codes in the interior dimension range.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gaps stated in the limitations of credited rs-automorphisms-every-dimension (monomial/semilinear automorphisms and GRS codes not treated) and credited grs-coincidence-mobius-classification (coordinate permutations composed with Mobius maps not classified). Statement verified by brute force over F7 (n=5, k=3): 3000 random permutation/multiplier instances, every preserving instance admitted the Mobius-plus-multiplier form, and 200 instances constructed from a Mobius map all preserved the code. Collision check 2026-12-14 against the latest research branch submissions (305 entries; monomial/automorphism items are the two credited classifications above and monomial-centre agreement spectra, none classifying monomial or semilinear equivalence) and 269 open PR titles (monomial items concern monomial centres, hulls with monomial multipliers, and multiplier rigidity at fixed evaluation points; none treats permutations or field automorphisms)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grs-monomial-semilinear-equivalence-classification.json",
+    "reproduce": "Run pnp check research/submissions/grs-monomial-semilinear-equivalence-classification.json for static diagnostics; hosted Lean verification runs after the signed claim is submitted. The artifact source imports Mathlib.Tactic and CompPoly.Univariate.ReedSolomon (carried in the imports field, no embedded import lines), theorem MonomialSemilinear.result, axioms propext, Classical.choice, Quot.sound only; it compiles locally with lake env lean against the pinned CompPoly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the two stated gaps (monomial/semilinear automorphisms untreated; permutations composed with Mobius maps unclassified), formulated the joint classification between arbitrary GRS codes, brute-force verified the statement over F7, and formalized the full proof: locator-word cross-ratio constancy exhibiting the Mobius map, the exact multiplier law, and the reciprocal-polynomial converse."
+  },
+  "limitations": "Interior range only (2 <= k <= n-2); at k = 1 and k = n - 1 the evaluation points are not determined (as noted in the credited coincidence classification) and those endpoint automorphism groups are not classified here. The map is stated as landing in the target code; equality of the two codes then follows by dimension but is not stated. Multipliers are nowhere-zero and evaluation points distinct; zero multipliers or repeated points are excluded. The classification itself is classical; a jury may discount it as formalization of known mathematics, as with the credited interior-range classifications."
+}
