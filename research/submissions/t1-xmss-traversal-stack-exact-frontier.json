@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact leanXMSS online traversal-stack frontier, storage at most H for t < 2^H attained exactly at t = 2^H - 1, merges = t - storage",
+  "claim": "Online Merkle traversal for stateful leanXMSS signing: leaves are signed left to right and the signer stores a stack of completed subtree roots; pushing a leaf merges equal adjacent heights (binary-counter cascade). After t signatures the stored heights form a strictly increasing list whose powers of two sum to exactly t. Exact frontier: for t < 2^H the stack stores at most H roots, and storage H is attained iff t = 2^H - 1 (the stack is then forced to be heights 0..H-1 by the power sum); at t = 2^H the stack collapses to the single root [H]. Total stack merges over t signatures plus current storage equals t exactly, so merges = t - storage with no slack. All statements are for every t and H in one kernel-checked theorem, core Lean with imports [].",
+  "novelty": "New structural family: online traversal-stack dynamics for leanXMSS signer state. Screen 2026-12-14: traversal/stack/treehash have zero hits in credited slugs, bricks queries (traversal, stack, treehash: zero matches), and open+closed PR titles. Closest prior is static canopy storage (open PR #905: maximal antichain partition of all leaves, worst-case/total recomputation optimality) and batch multiproof size (open PR #554); neither models the dynamic left-to-right stack process, its power-sum invariant, the exact storage maximum location t = 2^H - 1 with equality classification, the collapse at 2^H, or the exact merges-plus-storage identity. Authpath refresh (open PR #1089) is a different signer-state object. The packaged content is the complete exact storage/merges frontier of the online stack.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #905 (Merkle canopy storage exact frontier)",
+      "relationship": "Static canopy: a fixed antichain partition of the whole leaf set minimizing worst-case and total subtree recomputation. This submission is the dynamic online process: stack evolution under left-to-right signing, power-sum invariant, exact maximum-storage point and merges identity, none of which the canopy result states."
+    },
+    {
+      "reference": "pq-theory open PR #554 (Merkle multiproof size exact)",
+      "relationship": "Batch opening proof size for a leaf set in a complete tree. Different object: no signer state, traversal process, storage frontier, or merge count."
+    },
+    {
+      "reference": "pq-theory open PR #1089 (t1-xmss-authpath-refresh-exact-frontier)",
+      "relationship": "Authentication-path refresh frontier for XMSS signer state. Closest signer-state prior by title; it does not state the traversal-stack power-sum invariant, storage maximum classification at 2^H - 1, collapse at 2^H, or merges-plus-storage identity proved here."
+    },
+    {
+      "reference": "BDS tree traversal for XMSS (classical literature)",
+      "relationship": "Stack-based Merkle traversal is classical (Buchmann-Dahmen-Schneider) and not claimed as new in isolation. The contribution is the exact finite frontier machine-checked in one statement: storage bound with equality location, collapse point, and exact merges identity for every t and H."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS: signer-state traversal storage and merge-cost exact frontier for stateful hash-based signing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-14 via GitHub API: all 580 open and 592 closed pq-theory PR titles, 354 credited research slugs, and pnp bricks queries (traversal, stack, treehash zero matches; canopy one brick from open PR #905). Modelled the binary-counter stack process and proved the frontier in core Lean 4.36.0 with imports []."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-traversal-stack-exact-frontier.json",
+    "reproduce": "Compile the bundle source with Lean 4.36.0 (imports []): lean --trust=0 on the extracted source exits 0 and #print axioms XMSSTraversal.xmss_traversal_stack_exact_frontier reports exactly propext, Classical.choice, Quot.sound. Hosted check: pnp check research/submissions/t1-xmss-traversal-stack-exact-frontier.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF89E30D5A51254d3074a76079Ebf89E951527696",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Modelled the online XMSS traversal stack as a binary-counter cascade, stated the exact storage/merges frontier with equality classification, and wrote the complete core-Lean proof with AI assistance; verified locally with Lean 4.36.0 --trust=0 and axiom check."
+  },
+  "limitations": "The model is the abstract stack of subtree-root heights: hash computations are counted as stack merges only, excluding leaf/WOTS signing cost, authentication-path assembly, and BDS-style precomputation scheduling with bounded per-signature work. Storage is counted in roots, not bytes. No security claim is made; unforgeability of leanXMSS is the separate T1 summit statement."
+}
