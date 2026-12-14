@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^23` against\nthe Reed-Solomon code RS(47, 2) (lines `a + b*x` over `F_47`, full domain).\nCensus over 2209 codewords: 0:596, 1:1082, 2:506, 3:23, 23:2; exact gaps at agreements [4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22], list size exactly 2 at agreement 23.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs47X23Centre\n\ndef agree (a b : Nat) : Nat :=\n  ((List.range 47).filter\n    (fun x => (x ^ 23) % 47 == (a + b * x) % 47)).length\n\ndef agrees : List Nat :=\n  (List.range 47).flatMap (fun a =>\n    (List.range 47).map (fun b => agree a b))\n\ndef census (t : Nat) : Nat :=\n  (agrees.filter (fun n => n == t)).length\n\ntheorem rs47_x23_centre_spectrum_spectrum :\n    (List.range 24).map census = [596, 1082, 506, 23, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2] := by\n  decide\n\ntheorem rs47_x23_centre_spectrum_gap :\n    agrees.all (fun n => [0, 1, 2, 3, 23].contains n) = true := by\n  decide\n\nend Rs47X23Centre\n\n#print axioms Rs47X23Centre.rs47_x23_centre_spectrum_spectrum\n#print axioms Rs47X23Centre.rs47_x23_centre_spectrum_gap\n",
+  "theorem": "Rs47X23Centre.rs47_x23_centre_spectrum_spectrum",
+  "dependencies": []
+}
