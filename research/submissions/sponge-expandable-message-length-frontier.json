@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact expandable-message length frontier, interval coverage iff each stage gap <= 1 + previous total, doubling gives 2^k lengths (formal)",
+  "claim": "Summit T2.5 sponge distinguisher/second-preimage infrastructure, Lean 4.36 over the pinned upstream EthLib Keccak-256 sponge (imports [EthLib.Cryptography.Hash.Keccak]): an expandable message is built from stages, each stage a collision between a short and a long block sequence whose lengths differ by a gap g, so achievable total length offsets are exactly the subset sums reach gs n of the stage gap list gs. Main theorem ExpandableMessage.expandable_length_frontier proves the exact length frontier in four parts: (1) interval completeness is sufficient -- if every stage gap is at most one plus the total of the earlier gaps (predicate ok), then every offset n up to the total gap is achievable; (2) no offset above the total gap is ever achievable; (3) the gap condition is sharp at every stage -- a gap g exceeding one plus the earlier total leaves the offset earlier-total+1 permanently unreachable; (4) doubling gaps are exactly optimal in range -- k stages with gaps 1,2,...,2^(k-1) achieve precisely the 2^k offsets 0,...,2^k-1 and no others. This is the exact length-matching law a sponge/iterated-hash second-preimage attack via expandable messages consumes: k collision stages buy a contiguous length interval of width 2^k-1 iff the gaps satisfy the completeness condition, and any oversized gap creates a provable hole. Parts (5)-(7) anchor the frontier to the pinned upstream Keccak-256 objects EthLib.Cryptography.Hash.Keccak.RATE_256 (=136), .blockCount and .pad (EthLib@7e6e4b91): (5) an achievable offset of n rate blocks pads to exactly n+1 absorbed blocks, blockCount RATE_256 (RATE_256*n) = n+1; (6) every message satisfies (pad RATE_256 msg).size = RATE_256 * blockCount RATE_256 msg.size, so rate-block length matching is padded-length matching; (7) doubling stages achieve exactly the offsets whose padded Keccak-256 block count is at most 2^k. No sorry/native_decide/bv_decide; axioms propext and Quot.sound only.",
+  "novelty": "Credited and open T2.5 sponge work covers capacity-collision distinguishers and birthday advantage, squeeze/absorb optimal tests, duplex inverse probes and replay, keyed-sponge MAC forgery, herding diamonds (open PR #1095), Sakura tree-hash framing (open PRs #1093/#1094), Joux multicollisions for iterated chains (open PR #543) and pad10*1 domain separation. None of them formalises the expandable-message length law: which total lengths a staged short/long collision construction can realise, the exact iff-style completeness condition on stage gaps, the sharp hole at earlier-total+1 when a gap is oversized, or the exact 2^k length range of doubling stages. The new content is that complete frontier -- sufficiency, impossibility above the total, per-stage sharpness, and doubling optimality in range -- as one Lean theorem over arbitrary gap lists and stage counts, rather than a single-parameter computation, with the root statement anchored to the pinned upstream EthLib Keccak-256 sponge definitions RATE_256/blockCount/pad so the offsets are Keccak-256 rate-block lengths with exact padded block counts. Prior-art search 2026-12-14: all 353 credited submission slugs, all 1081 open+closed PR titles on pq-theory, and the bricks index (336 bricks; query 'expandable sponge' matched 0) were scanned; no expandable-message result was found.",
+  "prior_art": [
+    {
+      "reference": "Kelsey and Schneier, Second preimages on n-bit hash functions for much less than 2^n work (expandable messages), EUROCRYPT 2005",
+      "relationship": "Classical expandable-message construction with doubling stage gaps for iterated hash second preimages; no priority for the construction is claimed. This submission formalises the exact length frontier -- completeness condition, sharp hole, and exact 2^k range -- in the track's Lean setting for sponge/iterated constructions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1095",
+      "relationship": "Exact sponge herding diamond frontier (2^k prefixes, 2^k-1 merges). Herding commits to many prefixes reaching one state; expandable messages instead vary total length at fixed endpoints. Different length/state tradeoff, and no stage-gap completeness condition or hole is proved there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/543",
+      "relationship": "Joux multicollision for iterated hash chains, exact iff for permutation stages. Multicollision multiplicity there, length-offset interval coverage here; neither implies the other."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1093",
+      "relationship": "Sakura tree-sponge collision dichotomy and leaf/depth frontier. Tree framing/position binding there; staged length flexibility for second-preimage length matching here."
+    },
+    {
+      "reference": "t2-sponge-capacity-birthday-distinguisher (credited submission on pq-theory)",
+      "relationship": "Sponge capacity birthday distinguisher advantage. That bounds distinguishing from inner collisions; this submission is the exact achievable-length structure of staged collisions, with no advantage claim."
+    },
+    {
+      "reference": "EthLib@7e6e4b91 EthLib/Cryptography/Hash/Keccak.lean (EthLib.Cryptography.Hash.Keccak.RATE_256, .blockCount, .pad)",
+      "relationship": "Pinned upstream Keccak-256 sponge definitions used as the root-statement anchor: rate 136 bytes, blockCount rate len = len/rate+1, pad10*1 padding. Upstream defines these objects; it does not state the expandable-message length frontier. This submission proves the frontier and the exact bridge from achievable rate-block offsets to upstream padded block counts."
+    }
+  ],
+  "research_direction": "T2.5: exact expandable-message length structure for sponge second-preimage and distinguisher constructions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned all 353 credited submission slugs and all 1081 open+closed PR titles on MuncleUscles/pq-theory plus the bricks index (336 bricks, 'expandable sponge' 0 matches) on 2026-12-14; expandable-message length law absent. Statement designed from the Kelsey-Schneier stage model, proved in Lean 4.36.0 by induction and anchored to the pinned upstream EthLib@7e6e4b91 Keccak-256 definitions RATE_256/blockCount/pad (module EthLib.Cryptography.Hash.Keccak, verified verbatim via the GitHub API at the pinned commit); verified locally with lean --trust=0 against a verbatim stub of those upstream definitions; axioms propext/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-expandable-message-length-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-expandable-message-length-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the subset-sum stage model and completeness predicate, proved interval coverage, the total-gap impossibility bound, per-stage sharpness hole, the exact doubling range, and the bridge to the pinned upstream EthLib Keccak-256 RATE_256/blockCount/pad padded block counts by induction in Lean 4.36.0 (lean --trust=0, axioms propext/Quot.sound). AI-assisted formalization."
+  },
+  "limitations": "Length-structure theorem only: it assumes each stage collision with the stated gap has already been found and does not bound the query cost of finding stage collisions, capacity-collision probabilities, or sponge-specific padding interactions. Gaps are abstract block counts; parts (5)-(7) formalise the Keccak-256 rate-block/padding identification (padded length = RATE_256 * blockCount), but the identification of a stage collision's two lengths with concrete absorbed Keccak-256 messages remains by the stage model. Optimality in part (4) is exact range for doubling gaps, not a proof that no other k-stage gap list achieves more distinct lengths."
+}
