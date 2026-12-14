@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: exact WOTS+C target-sum grinding frontier - digit census is symmetric unimodal, median target optimal, exact failure count",
+  "claim": "For l Winternitz chains with digits in {0,...,w-1}, w>=2, let A w l t count digit vectors with digit sum t and m=l*(w-1) be the maximum sum. The census is exactly symmetric A w l t = A w l (m-t), vanishes outside [0,m], and is unimodal: A w l t <= A w l (t+1) whenever 2t<m. Hence every target sum is dominated by the median target m/2, the census sums to w^l, and the median success count is at least the average, w^l <= (m+1)*A w l (m/2). For a WOTS+C signer grinding a counter until the message digit sum hits a prescribed target, this is the exact one-trial success census out of w^l digit vectors, and for every g independent grinding trials the exact failure count (w^l-A w l t)^g out of (w^l)^g trial sequences is minimized at the median target. Extreme targets are rigid: A w l 0=1 and A w l 1=l. No target-sum choice beats the median, and any off-median target pays the exact failure-count penalty above.",
+  "novelty": "Prior T1/T1.5 work proves QROM unforgeability with a grinding signer (#32, #78: no factor of the grinding trials), target-sum necessity for forgery extraction (#555), optimal extra chain exposures after disclosure (#508), checksum incomparability (#478), and two-signature reuse leakage (open #619). None gives the digit-sum census itself: its symmetry, unimodality, median optimality, average lower bound, or the exact g-trial failure count as a function of the prescribed target. Adaptive grinding-failure laws (#617, #674) concern oracle-query adaptivity, not the bounded-composition census that determines how often a target sum occurs. The new content is exactly that census classification and the resulting optimal-target grinding frontier for the leanXMSS WOTS+C signer.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #78 (credited): multi-user leanXMSS with target-sum grinding and seed-derived keys is strongly unforgeable in the QROM, with no factor of the grinding trials",
+      "relationship": "Proves unforgeability assuming the grinding signer reaches its target, with no loss factor for the trials. It does not count how many digit vectors hit a given target, which target is optimal, or the exact failure count after g trials; that census frontier is new here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #555 (credited): tagged WOTS+C multi-chain forgery extraction, strong-unforgeability collision reduction, and target-sum necessity",
+      "relationship": "Shows the target-sum constraint is necessary for the extraction argument. It does not classify the digit-sum distribution or compare prescribed targets; symmetry, unimodality and median optimality here are disjoint."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #508 (credited): optimal extra chain exposures for a target-sum Winternitz signature, maximizers by a one-step balance rule",
+      "relationship": "Optimizes extra chain positions exposed after a signature exists. This submission optimizes the prescribed target sum before signing, via the exact census of digit vectors; different quantity, different extremizers."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #619 (open): exact WOTS+C two-signature reuse leakage, at least variation+1 forgeable target-sum encodings",
+      "relationship": "Counts forgeable encodings after two disclosures under leaf reuse. It says nothing about the grinding census for one honest signer or optimal target choice."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #478 (credited): exact Winternitz checksum incomparability frontier, antichain condition for checksum length",
+      "relationship": "Classifies when checksum encodings form an antichain. It does not give the size of each digit-sum level, its unimodality, or grinding failure counts."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #617 and #674 (open): exact adaptive grinding failure law in the QRPM and adaptive multi-target grinding failure frontier",
+      "relationship": "These bound failure of adaptive oracle grinding strategies. The present result is the non-adaptive digit census underlying WOTS+C target-sum grinding: exact level sizes, median optimality and g-trial failure count for a prescribed sum."
+    }
+  ],
+  "research_direction": "Summit T1.5 WOTS+C target-sum grinding: exact digit census, optimal median target, exact failure count",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511606230",
+        "title": "The Theory of Partitions",
+        "authors": [
+          "George E. Andrews"
+        ],
+        "relationship": "Classical generating-function theory for bounded compositions/partitions, whose level counts are the coefficients of (1+x+...+x^(w-1))^l. This submission formalizes the exact census classification (symmetry, unimodality, median optimality, total and failure count) in core Lean and applies it as the WOTS+C target-sum grinding frontier; the underlying coefficient unimodality is classical.",
+        "priority_evidence": "Cambridge University Press, 1976 (Encyclopedia of Mathematics and its Applications 2); DOI 10.1017/CBO9780511606230."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: credited ledger research slugs on MuncleUscles/pq-theory research branch (354 submissions), ethpq.org/bricks.json pq-theory bricks (336), and GitHub open PR titles+heads (509 open PRs) searched for target-sum, grinding, WOTS, digit, census, median and unimodal. Closest hits #78, #555, #508, #478 credited and #619, #617, #674 open; none states the digit-sum census classification or median-optimal grinding frontier. Slug wots-c-target-sum-grinding-frontier is unused."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-target-sum-grinding-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wots-c-target-sum-grinding-frontier.json --lean. Locally the proof compiles with Lean 4.36.0 --trust=0 with imports [] and #print axioms gives propext, Classical.choice, Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open-PR collision scans, theorem statement, complete core-Lean proof (one census definition A, private helper lemmas, zero imports), local Lean 4.36.0 --trust=0 compilation and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The census counts digit vectors uniformly, i.e. one grinding trial is modelled as a uniform digit vector; it does not by itself prove QROM unforgeability of leanXMSS, which is the subject of the credited T1 ladder results cited above. The median target is m/2 with Nat division, so for odd m the two central targets tie by symmetry and the statement names the lower one. Failure counts assume independent uniform trials. No concrete leanXMSS parameter set is instantiated; the frontier is exact for every chain count l and digit base w>=2."
+}
