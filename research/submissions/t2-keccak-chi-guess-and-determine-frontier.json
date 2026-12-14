@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact guess-and-determine linearization frontier of the Keccak chi row: C5 vertex covers, 3 guessed bits per row, 960 per layer, inverse needs 4",
+  "claim": "Summit T2 Keccak algebraic-attack infrastructure, core-only Lean 4.36 (imports []): a chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5, and ichi = chi^3 is its inverse (both inverse identities proved). A guess mask g linearizes a row map f when fixing the guessed bits makes f affine in the remaining bits on every guessed subcube, stated as vanishing second derivatives f(x) xor f(x^u) xor f(x^v) xor f(x^u^v) = 0 for all base x and all directions u,v disjoint from g. Main theorem KeccakChiGuess.result proves jointly: (1) g linearizes chi iff g meets every cyclic adjacent pair {0,1},{1,2},{2,3},{3,4},{4,0}, i.e. iff g is a vertex cover of the 5-cycle formed by chi's quadratic monomials; exactly 11 such masks, the weight-3 ones being exactly [11,13,21,22,26], so at least 3 guessed bits per row and no 2-bit guess linearizes any row; (2) g linearizes the inverse row ichi iff wt(g) >= 4, exactly the 6 masks [15,23,27,29,30,31], so inverse chi needs at least 4 guessed bits per row; (3) any list of rows with linearizing guess masks has total guessed bits at least 3 per row for chi and at least 4 per row for ichi, both sharp: 320 rows attain 960 guessed bits for chi (mask 11 repeated) and 1280 for ichi (mask 15 repeated). No sorry/native_decide/bv_decide; axioms propext and Quot.sound only; lean --trust=0 exits 0.",
+  "novelty": "Guess-and-determine / linearization is a distinct algebraic-attack family from the differential, boomerang, Walsh, integral, cube, division and linear-structure row laws already on the pq-theory ledger: those study output statistics of the unguessed row, whereas this result classifies which input bits must be guessed before the row equations become affine, the exact preprocessing cost of an algebraic attack on the chi layer. The new content is the mechanism and its exact frontier: the linearizing guess masks are precisely the vertex covers of the 5-cycle of quadratic monomials x_{i+1}x_{i+2} (11 masks, five minimal of weight 3, none of weight at most 2), the inverse row is strictly harder to linearize (weight at least 4, six masks), and these row facts lift to sharp layer budgets of 960 guessed bits per 320-row chi layer and 1280 for the inverse layer. Three-gate dedup on 2026-12-15 (359 credited research slugs refreshed from the research branch, bricks index 1136 bricks / 71 pq-theory, 710 open and 598 closed PR titles plus quoted GitHub search) found zero hits for guess-and-determine, linearization, vertex cover, normality and KeccakChiGuess on pq-theory.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1271",
+      "relationship": "Linearity planes of the chi row: affine subspaces on which chi itself is affine, two C5 orbits, no 3-space. That fixes a subspace of inputs and asks where chi is affine; here a guess mask fixes coordinates and asks when chi becomes affine in the remaining coordinates on every guessed subcube, giving the vertex-cover classification and guessing budget, which linearity planes do not determine."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/637",
+      "relationship": "Invariant affine subspaces of the chi row (five planes, six lines). Invariance of a subspace under chi is a symmetry property; guess-and-determine linearization is about coordinate guessing making the equations affine, with minimal masks [11,13,21,22,26] and the 960-bit layer budget, neither implied by invariant subspaces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/655",
+      "relationship": "Linear structures of masked chi components: directions in which a component derivative is constant. A linear structure is one constant derivative; linearization requires all second derivatives in free directions to vanish after guessing, a strictly stronger affine-on-subcube property classified here by C5 vertex covers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/651",
+      "relationship": "Algebraic immunity of chi components exactly 2 with degree-2 annihilator families. Annihilators are low-degree multiples vanishing on a component; guess-and-determine instead counts guessed input bits needed to make the full row map affine, a different algebraic-attack cost with frontier 3 per row and 4 for the inverse."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/673",
+      "relationship": "Inverse chi component higher-order nonlinearity 4, algebraic immunity 2, fast algebraic immunity 3. Component approximation/annihilator parameters of the inverse; here the inverse row map itself needs at least 4 guessed bits to linearize versus 3 for chi, an exact guessing separation not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1209",
+      "relationship": "Cube-attack superpoly frontier of the chi row (adjacent-pair constants, affine singletons, dimension budget 2 per row). Cube summation over free variables is the dual operation to guessing: there free variables are summed out, here guessed variables are fixed to linearize; the budgets differ (cube dimension at most 2 versus at least 3 guessed bits) and neither classification implies the other."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi guess-and-determine / linearization guessing budgets for algebraic attacks on the chi layer and its inverse.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup on 2026-12-15: 359 credited research submission slugs refreshed from the research branch tree, the bricks index (1136 bricks, 71 pq-theory, no guess/vertex-cover entry), and 710 open plus 598 closed pq-theory PR titles, followed by quoted GitHub PR search for guess-and-determine, linearization, vertex cover, normality, algebraic thickness and KeccakChiGuess, all returning zero hits. The vertex-cover classification, inverse weight-4 frontier and layer budgets were first computed by exhaustive enumeration outside Lean, then formalised core-only and kernel-checked; the enumeration is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published algebraic-attack analyses of Keccak is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-guess-and-determine-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-keccak-chi-guess-and-determine-frontier.json --lean; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): three-gate prior-art screening, exhaustive enumeration of the linearizing guess-mask classification, core-only Lean 4.36 formalisation with kernel decision for the row classifications and induction for the layer guessing budgets, and submission record preparation."
+  },
+  "limitations": "Row-level linearization classification plus an abstract list-of-rows guessing budget: it does not by itself give a full Keccak-f[1600] algebraic attack, because theta/rho/pi mixing between chi layers means guessed bits in one layer do not stay guessed in the next, and the 960/1280 sharpness witnesses repeat one extremal row mask across 320 abstract rows rather than exhibiting a single guessed set for a concrete multi-round system. Linearization is stated as vanishing second derivatives on guessed subcubes, the standard affine-on-subcube criterion; no claim is made about published guess-and-determine literature outside the ethpq ledgers."
+}
