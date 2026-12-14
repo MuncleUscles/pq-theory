@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 sponge second-preimage exact frontier: q distinct attempts succeed with probability 1-(rc-c)_q/(rc-1)_q",
+  "claim": "For the one-block sponge over rate alphabet R (|R|=r) and capacity alphabet C (|C|=c>=1) with uniform permutation pi of R x C, target block m0 and q distinct attempt blocks A i != m0, the number of permutations where every attempt misses the target output rate (pi (m0,0)).1 is exactly rc*(rc-c)_q*(rc-q-1)! where (n)_q is the descending factorial; cleared of denominators, miss*(rc-1)_q = (rc)!*(rc-c)_q, so q distinct second-preimage attempts succeed with exact probability 1-(rc-c)_q/(rc-1)_q, depending only on q, r, c and not on the target or attempt values. A miss is possible iff q <= rc-c. In particular one attempt succeeds with probability (c-1)/(rc-1), and since q <= r-1, certainty is unreachable whenever c >= 2.",
+  "novelty": "Second-preimage resistance is the standard sponge security notion missing from the pq-theory ledger: credited and open sponge results treat preimage search, collision/inner-collision distinguishers, squeeze support, MAC forgery and indifferentiability, but none gives the exact q-attempt second-preimage frontier. The exact formula shows the capacity enters through the rc-c states whose rate differs from the target output rate, giving a sharp miss-possibility threshold q <= rc-c and value-independence of the success probability for every choice of distinct attempts.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1139 sponge capacity-matching preimage frontier",
+      "relationship": "Preimage search against a given output with a balanced capacity split; here the target is a given message and attempts must match its output rate, a different security notion with a different exact formula and threshold."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1073 one-block sponge preimage probe exact frontier",
+      "relationship": "Optimal probing direction for preimage search in the one-block model; this result is second-preimage with q distinct attempts, exact miss count and sharp threshold, no probing strategy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #578 sponge collision dichotomy and credited t2-sponge-capacity-birthday-distinguisher",
+      "relationship": "Collision/inner-collision distinguishing advantage; second-preimage fixes the target message, so the relevant count is attempts avoiding one rate class, not pairwise collisions among queries."
+    },
+    {
+      "reference": "credited a3-qrom-second-preimage-bound and qrom-second-preimage-grover-tightness (pq-theory research branch)",
+      "relationship": "Quantum random-oracle second-preimage bounds for a generic hash; this is the classical exact frontier for the sponge construction itself in terms of rate and capacity, with equality and threshold classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #644 keyed one-call sponge MAC forgery",
+      "relationship": "Keyed MAC forgery after tag queries; unkeyed second-preimage here has no key, no tags, and the exact probability depends only on q, r, c."
+    }
+  ],
+  "research_direction": "T2 sponge distinguishers and security notions: exact frontiers in the random-permutation model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-14: all 353 credited pq-theory slugs on the research branch (second-preimage matches only QROM generic-hash bounds), pnp bricks index (336 bricks; second preimage sponge zero matches), and GitHub open PR scan (556 open PRs; sponge second-preimage zero hits, nearest preimage/collision/MAC results disclosed in prior_art). Formula first checked by brute force over all permutations for (r,c) in {(2,2),(2,3),(3,2),(3,3)} and every q<r, then proved in Lean 4.36.0 with Mathlib; no exhaustive literature priority claim for sponge second-preimage bounds in general."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-second-preimage-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-sponge-second-preimage-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDD7EA725C85a24f3fBcBA9DCf2E7e339d65CDeA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Selected the sponge second-preimage family after collision scan, derived the exact miss count via output-tuple fibre counting, proved the cleared-denominator frontier and sharp miss threshold in Lean, and verified the formula by brute force on small parameters. AI-assisted (Muse Spark via Muse harness)."
+  },
+  "limitations": "One-block messages and nonadaptive distinct attempts only; multi-block second-preimage attempts have position-dependent success probabilities (changing earlier blocks interacts with inner collisions) and adaptive strategies that probe the permutation are not treated. The model is the ideal random permutation; no claim about Keccak-f itself."
+}
