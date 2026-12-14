@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact DLCT frontier of the second Keccak chi iterate: perfect correlations iff singleton or distance-two difference, else |DLCT| at most 8 (formal)",
+  "claim": "For one Keccak chi row iterated twice (chi^2 on 5-bit words), the differential-linear connectivity table DLCT(a,lam) = #{x : parity(lam & (chi2(x) xor chi2(x xor a))) = 0} - 16 takes only the values -16, -8, -4, 0, 4, 8, 16 over the 1,024 (a,lam) pairs. Exactly 15 pairs give -16, 285 give 0, and 68 give +16. For nonzero a and lam, a perfect differential-linear correlation (|DLCT| = 16) occurs for exactly 20 pairs (15 at -16 and 5 at +16 beyond the boundary cases a = 0 or lam = 0), and in every such pair both a and lam are a singleton or a cyclic distance-two pair (the set {1,2,4,5,8,9,10,16,18,20}). If a is nonzero, lam is nonzero, and a is outside that set, then |DLCT(a,lam)| <= 8, i.e. the differential-linear correlation is at most 1/2 in absolute value. Every nonzero input difference a admits a mask lam with DLCT(a,lam) = 0. Because chi layers act row-independently, this is the exact per-row building block for differential-linear trails through two consecutive chi layers without diffusion: perfect correlations survive the second iterate only along singleton and distance-two row differences, and all other row differences cap the correlation at 1/2.",
+  "novelty": "Differential-linear analysis of Keccak in this corpus covers a single chi row (pq-theory open PR #427, perfect-or-zero dichotomy) and the full chi layer (keccak-proving open PR #861, values 0 or +-2^1600). No credited or open result gives the DLCT of the second iterate chi^2. The second iterate is not a parameter variant of the first: the perfect-or-zero dichotomy of one chi row collapses to a seven-value spectrum {-16,-8,-4,0,4,8,16} with 285 zero entries, and perfect correlations survive only for the 20 listed pairs whose difference and mask are both singletons or cyclic distance-two pairs; every other nonzero difference has |DLCT| <= 8. This exact frontier, including the value set, the perfect-pair classification, the 1/2 correlation cap outside the exceptional set, and the existence of a zero-correlation mask for every nonzero difference, is new and kernel-checked in core Lean with no imports.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #427: exact differential-linear connectivity table of the Keccak chi row, perfect-or-zero dichotomy with interval-mask counts",
+      "relationship": "Closest prior work. It covers a single chi row, where DLCT is perfect or zero; this submission is the second iterate chi^2, where the spectrum has seven values, 285 zeros, and perfect pairs are exactly the 20 listed singleton/distance-two pairs. Different map and different spectrum shape."
+    },
+    {
+      "reference": "keccak-proving open PR #861: differential-linear connectivity dichotomy of the full Keccak-f[1600] chi layer, values 0 or +-2^1600",
+      "relationship": "One full chi layer across all rows; this submission is two chi iterates on one row, the object for differential-linear trails spanning two chi layers without diffusion. No shared table entries."
+    },
+    {
+      "reference": "keccak-proving open PR #956: two Keccak chi layers without diffusion, exact differential 14/32 and linear 24/32 per active row",
+      "relationship": "Same map chi^2 but separate differential and linear bounds; this submission is the joint differential-linear relation (DLCT), which neither bound determines. No overlap in quantities."
+    },
+    {
+      "reference": "Bar-On, Dunkelman, Keller, Weizman, DLCT: a new tool for differential-linear cryptanalysis, EUROCRYPT 2019",
+      "relationship": "Source of the DLCT definition. The exact chi^2 spectrum, perfect-pair classification, and correlation cap are new computations proved here."
+    }
+  ],
+  "research_direction": "Summit T2: exact differential-linear structure of Keccak chi iterates as the per-row building block for multi-layer differential-linear trails.",
+  "provenance": {
+    "discovery_basis": "Prior-art search 2026-12-14: pq-theory credited ledger slugs (353, no dlct or differential-linear entry), keccak-proving ledger slugs and bricks index (no dlct entry), fresh GitHub search for differential-linear / DLCT / autocorrelation on keccak-proving and pq-theory (single-row and full-layer results only, no second-iterate DLCT). Spectrum and classification computed independently, then formalized in core Lean and kernel-verified locally (lean --trust=0, axioms propext/Classical.choice/Quot.sound only).",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-dlct-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi2-dlct-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by triple dedup (ledger slugs, bricks index, fresh PR search), independent computation of the chi^2 DLCT spectrum and perfect-pair classification, Lean formalization with core-only definitions, local kernel verification (lean --trust=0, axioms checked), and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "Per-row result for chi^2 without the theta/rho/pi diffusion between layers; full-round differential-linear trails additionally need the linear-layer transition, which is not claimed here. DLCT is stated via the count dlctCount = DLCT + 16 to stay in natural numbers; the full seven-value spectrum counts beyond the -16, 0, and +16 entries are not separately enumerated in the theorem, only the value set and those three counts."
+}
