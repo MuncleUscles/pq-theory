@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2/T1.2: biclique grid amplification frontier exact: m left and n right side values combine into m*n candidate states iff both sides injective",
+  "claim": "BicliqueFrontier.result proves the exact amplification frontier of a biclique attack grid, for arbitrary side families l : Fin m -> alpha and r : Fin n -> beta on two independent state registers (m, n > 0), where the grid is all combinations (l i, r j) of a left and a right side value. The package proves: (1) the grid has exactly |image l| * |image r| candidate states, hence at most m*n, although only m+n side values were computed; (2) the full grid m*n is attained iff both side families are injective, so every side collision is a strict amplification loss and there is no other source of loss; (3) exact multiplicity accounting, the fiber sizes of the combination map over the grid sum to exactly m*n, so the deficit m*n - |grid| is precisely the total side-collision multiplicity; (4) rectangle matching is exact, the grid points landing in a target rectangle A x B number exactly |image l cap A| * |image r cap B|, and a matching grid point exists iff each side hits its target set; (5) capacity impossibility, if m*n exceeds the state space |alpha|*|beta| the full grid is unattainable for every side family; (6) dimension form, injective sides of size 2^d each, a d-dimensional biclique, give exactly 2^(2d) candidate states from 2^(d+1) side values.",
+  "novelty": "Biclique cryptanalysis is a new structural family on this track: searches of all pq-theory PRs on 2026-12-15 return no biclique result, and no merged submission or open PR title mentions bicliques. The nearest records are different structures: the open meet-in-the-middle table-matching frontier matches two lists against a single target value with a guarantee iff a+b > N, with no complete bipartite combination grid and no independence of state registers; the open claw-finding recording frontier counts claw multiplicity for two query lists in one digest space, not multiplicative amplification from disjoint subfunctions; the Hellman chain-table coverage frontier prices precomputation chains covering inversion targets, a time-memory tradeoff with merges along chains, whereas a biclique combines independent side values into a grid whose only loss is side collision, classified exactly here. This bundle supplies the exact biclique frontier those results do not state, with equality classification, rectangle matching counts, capacity impossibility, and the dimension form, as the concrete-cost companion to the T1.2 preimage rung and T2 Keccak cryptanalysis.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1261",
+      "relationship": "Open meet-in-the-middle table-matching frontier: two lists match against one target, guarantee iff a+b > N, matching pairs are a fibre-product sum. No complete bipartite grid of combined candidate states, no independent-register product structure, and no injectivity classification of amplification loss; here m+n side values amplify to exactly |image l|*|image r| grid states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1283",
+      "relationship": "Open claw-finding recording frontier: claw multiplicity in [p+q-m, min(p,q)] and claw-free count for two query lists in one space. That prices finding one claw pair, not constructing a biclique grid; the present frontier classifies when the full m*n grid is attained and counts rectangle matches exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1175",
+      "relationship": "Hellman chain-table coverage frontier: m stored endpoints of chain length t cover at most m*t inversion targets, equality iff no chain merges. That is precomputation coverage along iterated chains; a biclique instead combines side values from disjoint subfunctions multiplicatively, with loss exactly from side collisions and a rectangle matching law, a different attack structure."
+    }
+  ],
+  "research_direction": "Summit T2/T1.2 preimage concrete cost: exact biclique grid amplification frontier with injectivity classification and rectangle matching.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-25385-0_19",
+        "title": "Biclique Cryptanalysis of the Full AES",
+        "authors": [
+          "Andrey Bogdanov",
+          "Dmitry Khovratovich",
+          "Christian Rechberger"
+        ],
+        "relationship": "Source of the biclique attack family: independent subfunctions on disjoint state parts combine side values into a complete bipartite grid of candidate states. The exact grid frontier, injectivity classification, fiber accounting, rectangle matching counts, capacity impossibility, and dimension form formalized here are stated and proved in the artifact; no text or code is copied.",
+        "priority_evidence": "Bogdanov-Khovratovich-Rechberger 2011 is the classical source of biclique cryptanalysis; no prior formalization on this track."
+      }
+    ],
+    "discovery_basis": "Searched all pq-theory PRs, merged submissions, and open PR titles on 2026-12-15 for biclique results; none found. The exact grid amplification frontier, injectivity classification, fiber accounting, rectangle matching counts, capacity impossibility, and dimension form formalized here are this work, building on the 2011 biclique attack family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/biclique-grid-amplification-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and Mathlib v4.36.0 (imports Mathlib.Data.Fintype.Card, Mathlib.Data.Finset.Card, Mathlib.Data.Finset.Prod, Mathlib.Data.Fintype.Prod, Mathlib.Algebra.BigOperators.Group.Finset.Basic) and audit BicliqueFrontier.result (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8e12FC3c54456B2a17aa7c015960173eEF1FE3FD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact biclique grid amplification frontier: m left and n right side values on independent registers combine into exactly |image l|*|image r| candidate states, at most m*n with equality iff both sides are injective, fiber multiplicities sum to m*n, rectangle matching counts are exact with a hit-iff-hit existence law, capacity overflow makes the full grid unattainable, and injective 2^d sides give exactly 2^(2d) states."
+  },
+  "limitations": "Independence model only: the grid frontier assumes the two subfunctions act on disjoint state registers so every left-right combination is a valid candidate state; it does not claim that Keccak-f[1600] rounds admit large bicliques, and constructing bicliques for a concrete permutation, the matching phase against a target digest, and success probabilities over random targets are not bounded here. Side computations are counted in side values, not in round-function evaluations or memory for storing the grid; bit-level encoding costs are not modelled. The statement is deterministic and family-by-family, pricing the best possible grid for each pair of side families rather than an average attack."
+}
