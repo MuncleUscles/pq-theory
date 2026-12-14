@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: feed-forward sponge absorb exact frontier - unique fixed state, collision law, affine identity/negation dichotomy (formal)",
+  "claim": "Contribution.result, core Lean 4.36, imports []. Summit T2 companion sponge distinguisher infrastructure (B3): the state is a rate/capacity pair of integers, p is an arbitrary sponge permutation, and feed-forward absorb of block m sends s to p(s.1+m, s.2) + s componentwise (block added to the rate before p, whole old state added back after p). Exact frontier, zero extra hypotheses: (1) ff p m s = s iff p(s.1+m, s.2) = (0,0); hence for every bijective p and every block m there is exactly one fixed state, so a repeated block stabilises the sponge at exactly one state and moves every other state at the first step. (2) Collision law: ff p m s = ff p m t iff both component differences of the permuted images equal the reversed state differences, p(s.1+m,s.2)-p(t.1+m,t.2) = t-s componentwise. (3) Affine dichotomy: if p x = x+b then absorb is s -> 2s+(m,0)+b, injective, so no two states merge in one step and history is recoverable; if p x = -x+b then absorb is the constant b-(m,0), so every pair of states merges in one step and the old state is completely unrecoverable. Feed-forward absorb therefore ranges from perfectly history-preserving to total history erasure depending only on the affine sign of the permutation. Supporting two-block fixed-point and collision equations at the intermediate state are proved in the same bundle.",
+  "novelty": "Feed-forward inside the sponge absorb step is not treated by the nearest records: feed-forward compression classifies Davies-Meyer/Miyaguchi-Preneel block-cipher modes, overwriting duplex classifies history erasure without feed-forward, and output-feedback duplex prices a distinguishing advantage. None states the fixed-state uniqueness, the exact collision equation, or the affine identity-versus-negation dichotomy (injective absorb versus constant absorb) for a sponge absorb step with the old state added back. This bundle proves that joint frontier for an arbitrary permutation and every block, with no injectivity hypothesis for the collision/fixed-point iff laws. No theorem of another record is used.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1142",
+      "relationship": "Davies-Meyer/Miyaguchi-Preneel compression fixed points and collisions for a block cipher. This work is the sponge absorb step (rate/capacity state, block into rate, whole state fed forward), with unique fixed state per block and the affine sign dichotomy. No theorem of #1142 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1145",
+      "relationship": "Overwriting-duplex history erasure and XOR-absorb non-merging. This work adds feed-forward to absorb and shows merging ranges from impossible (affine identity) to total (affine negation), with the exact collision equation for arbitrary p."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1121",
+      "relationship": "Output-feedback duplex optimal distinguishing advantage. This work is a deterministic absorb-step frontier (fixed state, collisions, history recovery dichotomy), not a transcript advantage computation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited sponge capacity birthday distinguisher bounds collision advantage over a random permutation. This work classifies absorb-step collisions and fixed states deterministically for a fixed arbitrary permutation."
+    }
+  ],
+  "research_direction": "Sponge/duplex absorb-step structure for the T2.5 companion distinguisher rung: exact merging, fixed-state and history-recovery laws.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1142",
+        "title": "Feed-forward compression exact frontier",
+        "authors": [
+          "Credited contributors"
+        ],
+        "relationship": "Davies-Meyer/Miyaguchi-Preneel compression fixed points and collisions for a block cipher. This work is the sponge absorb step (rate/capacity state, block into rate, whole state fed forward), with unique fixed state per block and the affine sign dichotomy. No theorem of #1142 is used.",
+        "priority_evidence": "Open/credited contribution precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Swept all 353 credited submission slugs on research, all 554 open and 369 merged PR titles, and code search for feed-forward sponge (0 hits) on 2026-12-14; nearest records are #1142/#1145/#1121 above. A selector/piecewise RS centre candidate was abandoned after open #1161 was found to occupy it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-feed-forward-absorb-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 (core only, imports []) and audit Contribution.result (axioms: propext, Quot.sound; no sorry/native_decide/bv_decide)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for pangjia351 (core Lean only, no imports); no theorem of another record is used."
+  },
+  "limitations": "Integer rate/capacity state model: the permutation is an arbitrary function on Int x Int (bijectivity only for fixed-state uniqueness), so finite-field/bitwise Keccak-f[1600] specifics, padding, squeezing output distribution and query-bounded distinguishing advantage are outside the theorem; the affine dichotomy covers the two extremal affine signs, not general affine maps with mixed eigenvalues."
+}
