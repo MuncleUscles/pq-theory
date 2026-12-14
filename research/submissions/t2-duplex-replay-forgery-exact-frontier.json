@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: duplex replay forgery exact frontier, optimal success (r+c-2)/(rc-1), replay-copy iff optimal for r>2",
+  "claim": "Summit T2.5 duplex forgery frontier. Self-contained core-only Lean 4.36 model (imports []): rate alphabet size r>=2, capacity alphabet size c>=1, uniform permutation duplex with uniform hidden key capacity k. The adversary observes one duplex tag a after absorbing a first block normalized to rate 0, then chooses the next absorbed rate block B(a) (B(a)=0 replays the first input rate) and a tag guess G(a)<r. The formal sample space counts tuples (a,k,k0,w) with output capacity k0 and second output state w != (a,k0); tot r c = r*c^2*(r*c-1) exactly, and cnt r c B G counts successes: if B(a)=0 and k0=k the second input repeats the first, so success is exactly G(a)=a (weighted by the rc-1 dummy w choices), otherwise success is exactly w.1=G(a). Main theorem D.result proves for every strategy B,G: cnt r c B G <= r*c^2*(r+c-2), attained by replay-and-copy B=0, G=id; hence the exact optimal forgery probability is (r+c-2)/(r*c-1). For r>2 equality holds iff B(a)=0 and G(a)=a for every tag a: replaying the first absorbed block and copying the tag is the unique optimal strategy. For r=2 equality holds iff every tag is played either replay-and-copy or fresh-block-and-noncopy, an exact tie threshold. Fresh-block guessing succeeds with probability c/(rc-1) and copy-without-replay or replay-without-copy with (c-1)/(rc-1), both strictly below optimal for r>2.",
+  "novelty": "Credited duplex work treats a two-call distinguisher with a targeted inverse probe (pq-duplex-inverse-probe-optimal-advantage); open #649 gives exact two-call duplex distinguishing advantage, open #644 exact forgery against a keyed one-call sponge MAC after q tags and primitive rows, and open #677 multi-user fresh-user forgery where copying the most frequent tag is optimal. None treats state-chaining duplex forgery after one observed call, where replaying the first absorbed rate block can recreate the first permutation input when the hidden capacity repeats. The new content is the exact optimal success (r+c-2)/(rc-1) over all adaptive next-block and guess strategies, the exact total sample count, and the sharp strategy classification: replay-and-copy uniquely optimal iff r>2, with an exact tie against fresh-block noncopy guessing at r=2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-duplex-inverse-probe-optimal-advantage.json",
+      "relationship": "Credited: exact optimal advantage of a two-call duplex distinguisher with one targeted inverse query. Distinguishing with inverse access; here keyed duplex forgery with no inverse query and replay optimality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/649",
+      "relationship": "Open: exact optimal advantage for distinguishing a random permutation from a random function in a two-call duplex. Distinguisher advantage, not forgery success or strategy classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "Open: exact optimal forgery success c/(rc-d) against a keyed one-call sponge MAC after q tags and full primitive rows. One-call MAC without duplex state chaining or input replay."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/677",
+      "relationship": "Open: multi-user keyed sponge MAC, copy-most-frequent tag optimal for fresh-user forgery. Fresh user with independent key; here same duplex state continues and replaying the absorbed block is the winning mechanism."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact sponge/duplex forgery and distinguisher frontiers with sharp strategy thresholds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions in the research worktree, pnp bricks queries (duplex/forgery 0 matches, sponge matches are birthday/simulation results), and GitHub open+merged PR searches for duplex forgery/replay/sponge MAC on 2026-12-14; closest are open #649, #644, #677 distinguished above. Formula verified by direct probability calculation for small r,c before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-duplex-replay-forgery-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on D.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "One observed duplex call and one forgery guess; the formal theorem is an exact weighted count over (tag, key capacity, output capacity, second output state) tuples, with the uniform-permutation distribution entering through the claim's fiber argument (first output uniform independent of the key; non-repeated second input has uniform output over the remaining rc-1 states), not a formal permutation model. Rate absorption is normalized so replay means choosing next absorbed rate block 0; no inverse queries, multi-call transcripts, or verification-oracle attempts are claimed."
+}
