@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^14` against\nthe Reed-Solomon code RS(29, 2) (lines `a + b*x` over `F_29`, full domain).\nCensus over 841 codewords: 0:250, 1:365, 2:224, 14:2; exact gaps at agreements [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13], list size exactly 2 at agreement 14.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs29X14Centre\n\ndef agree (a b : Nat) : Nat :=\n  ((List.range 29).filter\n    (fun x => (x ^ 14) % 29 == (a + b * x) % 29)).length\n\ndef agrees : List Nat :=\n  (List.range 29).flatMap (fun a =>\n    (List.range 29).map (fun b => agree a b))\n\ndef census (t : Nat) : Nat :=\n  (agrees.filter (fun n => n == t)).length\n\ntheorem rs29_x14_centre_spectrum_spectrum :\n    (List.range 15).map census = [250, 365, 224, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2] := by\n  decide\n\ntheorem rs29_x14_centre_spectrum_gap :\n    agrees.all (fun n => [0, 1, 2, 14].contains n) = true := by\n  decide\n\nend Rs29X14Centre\n\n#print axioms Rs29X14Centre.rs29_x14_centre_spectrum_spectrum\n#print axioms Rs29X14Centre.rs29_x14_centre_spectrum_gap\n",
+  "theorem": "Rs29X14Centre.rs29_x14_centre_spectrum_spectrum",
+  "dependencies": []
+}
