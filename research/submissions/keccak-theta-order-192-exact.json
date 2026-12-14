@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak theta layer exact order 192, theta^64 closed form, parity operator T^64=U and U^3=id",
+  "claim": "KeccakThetaOrder.theta_order_exact. In a core-only periodic Bool model of Keccak-f[1600] (x,y mod 5, z mod 64; theta A x y z = A x y z xor C[x-1,z] xor C[x+1,z-1] with C the column parity): (1) theta^192 = identity on every periodic state; (2) 192 is exact: for every 0<m<192 some periodic state is moved by theta^m, witnessed via the delta column-parity pattern; (3) theta^64 has the closed form theta^64 A x y z = A x y z xor C[x+1,z] xor C[x-1,z]; (4) the column-parity operator T satisfies T^64 = U and U^3 = id for the slice operator U c x z = c x z xor c(x+1,z) xor c(x-1,z), so the order factors as 192 = 64*3. Mechanism: Freshman's dream T^(2^k) c = c xor shift-left c xor shift-diagonal c in characteristic 2, plus telescoping of the accumulated theta correction through the parity operator.",
+  "novelty": "First exact iteration-order classification of the Keccak theta layer in this ledger: no credited, open, or merged item states the order of theta, the theta^64 closed form, or the T^64=U / U^3=id factorisation. Closest prior work classifies the theta correction kernel, theta-inverse single/two-bit weights, theta branch number, and the rho-pi orbit order 192; none determines theta's own period or its 64th power. The 192 = 64*3 mechanism (char-2 Frobenius on the parity operator composed with an order-3 slice operator) is the new structural step and directly bounds backward/forward theta diffusion periodicity used in differential trail analysis.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #381 / submission keccak-theta-kernel-exact-classification: theta correction kernel, all column parities equal, 2^1281 states",
+      "relationship": "Classifies where the theta correction vanishes; does not iterate theta or determine its order, theta^64, or T^64."
+    },
+    {
+      "reference": "Merged PR #448 and #557: theta-inverse single-bit weight 851 and two-bit spectrum, period-15 parity dichotomy",
+      "relationship": "Weights of theta preimages of sparse states; no statement that theta^192=id, minimality of 192, or closed form for theta^64."
+    },
+    {
+      "reference": "Open PR #786: Keccak theta Hamming branch frontier, branch 4",
+      "relationship": "One-step weight diffusion of theta; orthogonal to iteration order/dynamics."
+    },
+    {
+      "reference": "Open PR #385: Keccak rho-pi orbit classification, order 192",
+      "relationship": "Same numeral 192 but for the rho-pi bit permutation, a different layer with a different mechanism; theta is not a bit permutation and its order proof needs the parity-operator Frobenius argument."
+    },
+    {
+      "reference": "Open PR #481 / #1132: Keccak chi-layer order four, fixed rows constant",
+      "relationship": "Iteration order of the chi layer only; theta dynamics untouched."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail infrastructure: theta layer dynamics",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "pnp list total 580 credited (inspect+list 0 5 run with pin tools-05a99f5); local research/submissions 353 slugs/titles/claims grepped: 'theta order', 'order of theta', 'theta^3' zero hits; theta hits are kernel/inverse-weight/branch/stationary/adjoint only. pnp inspect (protocolCommit 05a99f5) objective/milestones checked: only enrolled milestone a1-qrom-collision-bound-capped (T1.1), no theta-order rung; candidate is non-milestone jury route in T2 territory. Open PR titles file: 556 open; merged supplemented via GitHub API search repo:MuncleUscles/pq-theory is:pr is:merged per_page=100 pages 1-4, total_count 370, all titles grepped. 'theta' hits listed in prior_art; no theta order/period/iterate title in open or merged. Rho-pi order 192 (open #385) is a bit-permutation orbit count; chi order 4 (open #481/#1132) is the nonlinear layer. This result is the linear theta layer: order exactly 192 via T^64=U, U^3=id and theta^64 closed form, none of which follows from kernel, inverse-weight, or branch results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-order-192-exact.json",
+    "reproduce": "Core-only Lean 4.36.0, imports []: ELAN_HOME=~/workspace/ethpq/elan ~/workspace/ethpq/elan/bin/lean --trust=0 on the source exits 0; #print axioms KeccakThetaOrder.theta_order_exact gives [propext, Quot.sound] only. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7EB480005AeA8015fFA3C425Ceb0a3713cB38d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger, bricks, and open/merged PR deduplication; wrote and locally verified the Lean 4.36 proof (core Lean, imports []), checked axioms, and prepared this submission with AI assistance."
+  },
+  "limitations": "Theta layer in isolation: no claim about the full Keccak round (theta-rho-pi-chi-iota) order, differential trail weights, or sponge security. Model is periodic Bool functions on Z^3 with x,y mod 5 and z mod 64, which is exactly the Keccak-f[1600] theta step; minimality is witnessed through column parities of an explicit state family, not a census of states by period."
+}
