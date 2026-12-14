@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact rejection-sampling mask budget for Fiat-Shamir with aborts: acceptance count independent of secret shift at radius gamma1-beta, one-step widening leaks",
+  "claim": "Exact mask budget for the rejection-sampling step of Fiat-Shamir with aborts (the ML-DSA / Dilithium signing loop), with the mask enumeration inside the theorem. Core-only Lean 4.36 (imports []): RJ.masks G enumerates the 2G-1 integer masks y with -G < y < G once each (G is the mask radius gamma1), and RJ.cntR G R v counts those masks whose shifted response y+v is accepted, -(R:Int) < y+v < R, where v is the secret-dependent shift coefficient (a coefficient of c*s) and R is the acceptance radius. RJ.main proves jointly for every 0 < B < G, at acceptance radius R = G-B (gamma1-beta, B = beta bounding every shift coefficient): (1) every shift v with -B <= v <= B accepts exactly 2(G-B)-1 of the 2G-1 masks, so the acceptance count, hence the acceptance probability for a uniform mask, is independent of the secret-dependent shift; (2) past the budget the count drops with slope exactly one per unit, cntR G (G-B) v = 2(G-B)-1-(v-B) truncated at zero for v >= B and symmetrically for v <= -B, so B is the exact threshold at which dependence of the abort rate on the shift begins; (3) widening the acceptance radius by one already breaks independence: at radius G-B+1 shift 0 accepts 2(G-B)+1 masks while the extremal shifts B and -B accept only 2(G-B); (4) every accepted response z has exactly one mask preimage y with y+v = z, for every in-budget shift, so the conditional law of an accepted response under a uniform mask is uniform on the acceptance box independently of v; (5) over any list of in-budget shift coefficients the accepted-mask count of the whole response vector (RJ.prodCnt, the product of per-coefficient counts) is exactly (2(G-B)-1)^(length), independent of the shift vector. Hence gamma1-beta is the exact, sharp acceptance radius: it is the widest radius whose abort rate carries no information about the secret-dependent shift, and one step wider, or one unit of shift past beta, leaks at an exact rate of one mask per unit.",
+  "novelty": "Checked the credited pq-theory submissions on the research branch (305 entries) and open PR titles (256 open, 255 with base research) on 2026-12-14: keyword checks for rejection, Dilithium, ML-DSA, abort, Gaussian, lattice, masking and hint give no credited or open rejection-sampling / Fiat-Shamir-with-aborts budget; the lattice neighbours are an ML-KEM compress/decompress frontier and SIS / LWE correctness pieces, cited in prior_art. That rejection sampling with acceptance radius gamma1-beta makes the response independent of the secret shift is the standard Dilithium design principle and is disclosed as such. The content claimed here is the exact budget formalized core-only with the mask enumeration inside the statement: the exact accepted-mask count 2(G-B)-1 for every in-budget shift, the exact slope-one decay past the shift budget on both sides, the one-step-widening counts 2(G-B)+1 versus 2(G-B) at extremal shifts showing the radius is sharp, the unique mask preimage of every accepted response, and the exact product count (2(G-B)-1)^(length) over a whole shift vector. This is an abort-boundary budget, distinct from compress/decompress rounding, SIS existence and LWE decryption correctness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/751",
+      "relationship": "Open: ML-KEM Compress/Decompress exact frontier, section iff d<=11 with circular error bound. Lattice rounding of ciphertext coefficients; no mask, abort rate or secret-shift independence budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/763",
+      "relationship": "Open: SIS short solution existence and sharpness. Lattice short-vector existence; no rejection sampling or acceptance-count budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/769",
+      "relationship": "Open: Regev LWE decryption correctness. Noise-versus-modulus correctness threshold; no Fiat-Shamir-with-aborts mask budget."
+    }
+  ],
+  "research_direction": "Abort-boundary budget for Fiat-Shamir with aborts: sharp acceptance radius gamma1-beta, slope-one leakage past the shift budget and under one-step widening.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (305 on the research branch) and open PR titles (256 open) on 2026-12-14: keyword checks for rejection/Dilithium/ML-DSA/abort/Gaussian/lattice/masking give no rejection-sampling mask budget; near neighbours are ML-KEM compression, SIS existence and LWE correctness, cited in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rejection-sampling-abort-mask-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on RJ.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: one coefficient at a time over the integers with a uniform mask on the box -G < y < G, extended to a response vector only through the product of per-coefficient counts for independently masked coefficients. No reduction modulo q, no challenge or hash modeling, no Gaussian-mask variant, and no claim about the full ML-DSA signing distribution beyond the abort-boundary count, its sharpness, and the unique preimage of accepted responses."
+}
