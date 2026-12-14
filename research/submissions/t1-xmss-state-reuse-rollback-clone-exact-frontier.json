@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: XMSS stateful index-reuse exact frontier - rollback iff, clone overlap min(a,b), partition dichotomy, reservation waste B-t, 0 hypotheses",
+  "claim": "Summit T1 state-management exact frontier for stateful hash-based signatures (XMSS/leanXMSS), whose strong unforgeability in this track is proved for a signer that never reuses a leaf index. One core-Lean conjunction (imports [], 0 hypotheses) proves the exact state frontier that deployment must respect. Capacity: an injective signing-index schedule into the 2^h leaves exists iff q <= 2^h, and q = 2^h+1 signatures force two signatures on one leaf. Rollback: after signing up to counter c and restoring a snapshot at c' <= c, k further signatures reuse an already-used index iff k > 0 and c' < c - a single post-restore signature already reuses, so snapshot restore without counter advancement is never safe. Clone: two devices cloned at counter c signing a and b times reuse exactly the index interval [c, c+min(a,b)), of exact size min(a,b), nonempty iff both sign. Partition: two index ranges are disjoint iff one ends at or before the other starts, the exact condition for splitting the leaf space across devices. Reservation: persisting counter c+B before signing and crashing after t <= B signatures wastes exactly B-t indices and can never reuse, since restart begins at c+B. Instantiated at h=20: 1048576 safe signatures, the 1048577th forces leaf reuse.",
+  "novelty": "First submission in this track on XMSS signing-state management: full-text search of open and closed pq-theory PRs (1126 plus the 24 newest) gives zero hits for index reuse, rollback (outside sponge rollback), clone, snapshot and signing index, and no credited slug or brick covers state reuse. The new step is the exact rollback/clone/partition/reservation frontier for the stateful signer, the deployment boundary underneath the track's QROM unforgeability results, which all assume a never-repeating index.",
+  "prior_art": [
+    {
+      "reference": "Lamport key-reuse forgery frontiers #1157/#1168 (open)",
+      "relationship": "Those count forgeable messages after reusing one Lamport key. This result is the state-management layer above any one-time scheme: when index reuse is forced (capacity), when rollback/clone causes it (iff and exact overlap min(a,b)), and how partition/reservation prevent it. No forgery census is claimed here."
+    },
+    {
+      "reference": "leanXMSS QROM strong-unforgeability submissions (credited, e.g. duty-lifted leaf binding, adaptive multi-user XMSS)",
+      "relationship": "Those prove unforgeability for a signer with a fresh leaf per signature. This frontier characterizes exactly when that freshness assumption breaks under rollback, cloning and capacity exhaustion, and the exact cost of the standard reservation fix. Complementary assumption boundary, not a restatement."
+    },
+    {
+      "reference": "Sponge rollback frontier #1087 (open)",
+      "relationship": "Different object: leaky-capacity sponge state rollback. Here rollback is the XMSS signing counter restored from snapshot, with reuse iff k>0 and c'<c and exact clone overlap. No sponge statement gives these."
+    },
+    {
+      "reference": "Forward-secure hash-chain key evolution #1104 (open)",
+      "relationship": "That bounds past-key reachability under key evolution. Here the counter itself is the state: capacity iff, clone overlap, partition dichotomy and reservation waste for leaf-index allocation. Different state variable and different exact quantities."
+    }
+  ],
+  "research_direction": "Summit T1 stateful hash-based signature state-management exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-14: (1) credited ledger research-branch slugs (354) - no reuse/rollback/clone/stateful/index slug (only pq-capacity-reuse two-user test, unrelated); (2) bricks index (1136 bricks, 71 pq-theory) - zero hits for index reuse, clone, signing index, leaf reuse in pq-theory; (3) GitHub open+closed pq-theory PRs (1126 scanned plus 24 newest to #1168, titles and bodies) - zero hits for index reuse, clone, snapshot, signing index. Closest prior cards are Lamport reuse forgery counts and leanXMSS QROM unforgeability, differentiated in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-state-reuse-rollback-clone-exact-frontier.json",
+    "reproduce": "Core Lean only, imports []: run lean 4.36.0 --trust=0 on the bundle source; Contribution.result compiles clean and #print axioms reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the XMSS state-reuse exact frontier in core Lean, with prior-art differentiation against Lamport reuse forgery counts and leanXMSS QROM unforgeability."
+  },
+  "limitations": "Combinatorial state-allocation frontier in an abstract counter/interval model of the XMSS signing index; it does not formalize WOTS chain exposure after reuse (covered by Lamport/WOTS reuse cards) nor a concrete signer implementation. It proves exactly when reuse is forced or caused and the exact overlap/waste quantities, which is the assumption boundary for the track's QROM unforgeability results."
+}
