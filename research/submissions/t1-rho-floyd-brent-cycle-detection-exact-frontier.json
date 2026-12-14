@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: Floyd-Brent cycle detection exact frontier, meeting iff multiple of lambda at least mu, recovery and Brent block sharp (formal)",
+  "claim": "Contribution.result (core Lean, imports [], no custom definitions): for every type alpha, iterated hash chain a : Nat -> alpha, tail length mu and cycle length lam > 0 with a (n+lam) = a n for all n >= mu and a injective on the window below mu+lam, one theorem proves the exact memoryless cycle-detection frontier. (1) Equality classification: a x = a y iff x = y or (mu <= x, mu <= y and x % lam = y % lam). (2) Floyd tortoise-hare: for t > 0, a t = a (2t) iff mu <= t and lam divides t, so no meeting occurs before the tail ends or off a multiple of the cycle length, and every such t is a meeting. (3) A first meeting exists, is at most mu+lam, and no smaller positive time meets. (4) Mu recovery: after any meeting time t (mu <= t, lam | t), restarting one pointer gives a s = a (t+s) iff mu <= s, so the first restarted equality is exactly at s = mu. (5) Lambda recovery: for p > 0, a (mu+p) = a mu iff lam divides p, so the least positive period at the cycle entry is exactly lam. (6) Brent teleporting blocks: some hare position y in the block 2^k <= y <= 2^(k+1)-1 equals the tortoise a (2^k-1) iff mu <= 2^k-1 and lam <= 2^k; the first such block detects at hare position exactly 2^k-1+lam with 2^k <= 2*max(mu+1,lam), and no earlier block can detect. (7) Sharpness: every (mu,lam) with lam > 0 is realized by the explicit chain a n = n for n < mu and mu + (n-mu) % lam otherwise, which satisfies the hypotheses and has meeting times exactly the multiples of lam at least mu. This is the exact zero-storage collision-search law for hash-chain / capacity-state iteration: Floyd and Brent detection, tail and cycle recovery, with matching impossibility on every side.",
+  "novelty": "Brand-new structural family on T1.1: tortoise-hare and teleporting (Floyd-Brent) cycle detection for iterated hash chains. Triple dedup 2026-12-14 fresh rescan: 353 credited slugs on research head b3ac6045 (recursive tree, not truncated), 71 pq-theory bricks in the bricks index (generated 2026-12-11, stale, so credited/PR/code sweeps are the fresher gates), and all 1127 GitHub PRs (535 open, 369 merged) titles plus head refs, plus code search in MuncleUscles/pq-theory for floyd, brent, tortoise, pollard, cycle detection, meeting time and teleport (all total_count 0); floyd/brent/tortoise/pollard/cycle-detect/teleport occur in zero credited slugs and zero PR titles. Closest work differs essentially: rho-iteration #638 proves the first repeat occurs within N steps with a cycle-or-extracted-collision dichotomy and return-iff-bijective, but states no meeting-time set, no first-meeting bound, no mu/lambda recovery law and no Brent block threshold; forward-secure chain compromise #1104 classifies past-key reachability under compromise, not detection algorithms; Hellman/rainbow #1088 is stored-chain time-memory tradeoff, the opposite storage regime; checkpoint pebbling #889 places stored hash-chain checkpoints. The classical Floyd/Brent algorithms are disclosed in prior_art; the new content is the exact frontier package (equality classification, meeting-time iff, first meeting, exact mu and lambda recovery, Brent block iff with first-block bound, and realization of every (mu,lam)) machine-checked in core Lean with no custom definitions. Different structural family from the submitted T2.5 expandable-message length frontier and from the open authpath-refresh PR #1089, which was found in dedup and avoided.",
+  "prior_art": [
+    {
+      "reference": "Floyd tortoise-hare and Brent teleporting cycle detection for iterated functions (classical Pollard-rho collision search)",
+      "relationship": "Classical algorithms disclosed: tortoise-hare meeting, restart to find tail length, teleporting blocks. This record proves the exact frontier: meeting times iff multiples of lam at least mu, first meeting at most mu+lam, restarted equality iff s >= mu, period at mu iff lam | p, Brent block detection iff mu <= 2^k-1 and lam <= 2^k with first-block bound, and realization of every (mu,lam)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/638",
+      "relationship": "Open rho-iteration dichotomy: first repeat within N steps, cycle or extracted collision, every start returns iff bijective. No Floyd meeting-time classification, first-meeting bound, mu/lambda recovery, or Brent threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1104",
+      "relationship": "Open forward-secure hash-chain compromise frontier: past key reachable iff periodic. Compromise reachability, not memoryless detection algorithms or their exact step laws."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1088",
+      "relationship": "Open Hellman/rainbow time-memory tradeoff merge-coverage frontier for hash-chain preimage search. Stored-chain regime; this record is the zero-storage Floyd-Brent regime with exact meeting and recovery laws."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/889",
+      "relationship": "Open hash-chain checkpoint pebbling frontier: stored checkpoint placement optimal in worst case and total. Storage placement, not cycle detection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1089",
+      "relationship": "Open XMSS authentication-path refresh frontier found during dedup and avoided: consecutive-leaf sibling refresh law, a different family from cycle detection."
+    },
+    {
+      "reference": "pq-theory credited slug qrom-collision-bht-tightness",
+      "relationship": "Credited quantum collision search tightness in the QROM. Quantum query regime, not classical memoryless Floyd-Brent detection on an iterated chain."
+    }
+  ],
+  "research_direction": "Summit T1.1: memoryless hash-chain iteration collision search, Floyd-Brent cycle-detection exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup sweep of credited slugs, bricks index, all PR titles and code search found rho-iteration dichotomy, forward-secure compromise, Hellman/rainbow storage tradeoff and checkpoint pebbling, but no Floyd/Brent meeting-time, recovery or teleport-block law; the equality classification of iterates yields all of these exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-rho-floyd-brent-cycle-detection-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 core only, imports []: lean --trust=0 on the bundle source exits 0, #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Then pnp format both JSON files, pnp check the submission, hosted preflight."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc63021383cBCe556b5241804A5D1875b0e05627B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Floyd-Brent cycle-detection frontier statement, equality classification, meeting/recovery/Brent-block laws, sharpness realization and all Lean proof written by an AI agent operated by the account holder."
+  },
+  "limitations": "Deterministic exact step laws for a single iterated chain with given tail mu and cycle lam; this does not bound the expected mu+lam for a random hash function, does not treat distinguished-point or parallel rho variants, and counts detection in iterate positions rather than hash evaluations (Floyd uses two evaluations per meeting step, Brent one per hare step). The chain is assumed periodic from mu with injectivity on the mu+lam window, which is exactly the rho shape of a finite iterated function orbit."
+}
