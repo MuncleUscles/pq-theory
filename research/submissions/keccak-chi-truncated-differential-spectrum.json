@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact truncated differential spectrum of the Keccak chi row, uniform fibers, 60 deterministic transitions, none at mask weight >= 4",
+  "claim": "Summit T2 Keccak differential infrastructure, core-only Lean 4.36 (imports []): a chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i-1}) and x_{i-2}) indices mod 5, diff a x = chi x xor chi (x xor a) is the output difference under input difference a, and a truncated differential observes only the output columns selected by a mask m, i.e. (diff a x) &&& m. Main theorem KeccakChiTruncated.chi_truncated_differential_spectrum packages, over all 961 pairs (a,m) of nonzero input differences and nonzero observation masks: the truncated output difference has support size 1 for exactly 60 pairs, size 2 for 300, size 4 for 375, size 8 for 195 and size 16 for 31, with no other support size; every attained truncated value has exactly 32/support preimages, so the truncated transition is exactly uniform on its support (proved via the auxiliary affine-derivative theorems in the artifact); and the 60 deterministic probability-one truncated transitions split by mask weight as 35 of weight 1, 20 of weight 2, 5 of weight 3 and none of weight 4 or 5. Auxiliary theorems in the same artifact prove the structural reason: the chi derivative is affine, diff a x = diff a 0 xor lin a x with lin a xor-linear in x, for all a,x,d < 32. The census is packed in base 10000 and checked by kernel decision; no native_decide/bv_decide/sorry, axioms propext only.",
+  "novelty": "Credited and open T2 chi-row work covers the full-output differential tables: differential uniformity 8 and the DDT spectrum 676/176/120/20 (open PR #613), the single-differential output-support spectrum at the full mask (open PR #580), the joint two-differential kernel spectrum 750/120/60 (credited keccak-chi-joint-differential-spectrum), the boomerang BCT (open PR #372), the differential-linear table (open PR #427), impossible differentials (open PR #396) and masked-component linear structures (open PR #655). None of them computes the truncated differential table: the support and fiber structure of the output difference after masking to a proper subset of columns, which is the row-level quantity truncated differential trail analyses of Keccak consume. The new content is the exact support spectrum 60/300/375/195/31 over all 961 difference/mask pairs, exact uniformity of every truncated fiber, the deterministic-transition census by mask weight with the sharp cutoff that no deterministic truncated transition exists at mask weight 4 or 5, and the affine-derivative identity diff a x = diff a 0 xor lin a x with lin xor-linear, formalised core-only in the selected theorem. Prior-art search 2026-12-14: all 353 credited submission slugs, all 1081 open+closed PR titles on pq-theory, and the bricks index (336 bricks; query 'truncated differential chi' matched 0) were scanned; no truncated differential result was found.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/613",
+      "relationship": "Exact chi-row DDT spectrum 676/176/120/20 for the full 5-bit output difference. It does not mask the output to a subset of columns, so it gives neither the truncated support spectrum, the truncated fiber uniformity, nor the deterministic truncated transitions by mask weight proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/580",
+      "relationship": "Exact single-differential output-support spectrum at the full mask (support 4/8/16 over the 31 nonzero input differences). This submission is the masked generalization over all 961 difference/mask pairs, including proper submasks where deterministic transitions occur; the full-mask row is 31 of the 961 pairs here."
+    },
+    {
+      "reference": "keccak-chi-joint-differential-spectrum (credited submission on pq-theory, PR #418)",
+      "relationship": "Joint kernel spectrum of two simultaneous full-output differentials. Different observation: two input differences with full output there, one input difference with masked output here; neither table determines the other."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/655",
+      "relationship": "Masked chi components have exactly 8 or 2 linear structures, with a distinguished direction a*(m). That is a linear (parity) observation of the output; this submission is the truncated (coordinate-subset) observation, with support/fiber spectrum over all difference/mask pairs and the mask-weight cutoff for deterministic transitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/427",
+      "relationship": "Exact differential-linear connectivity table of the chi row (input difference, output parity mask). Complementary observation model to the truncated coordinate mask studied here; the DLCT does not give truncated support sizes or fiber counts."
+    },
+    {
+      "reference": "Daemen and Van Assche, The Keccak reference / Keccak team differential cryptanalysis (truncated differentials)",
+      "relationship": "Truncated differentials are a standard Keccak cryptanalysis tool and the chi step is quadratic, so its derivative is affine; no priority for those concepts is claimed. The contribution is the exact machine-checked truncated spectrum, fiber uniformity, deterministic census with mask-weight cutoff, and affine-derivative identity for the chi row in the track's Lean setting."
+    }
+  ],
+  "research_direction": "T2: exact truncated differential structure of the Keccak chi row toward machine-checked differential trail weight bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned all 353 credited submission slugs and all 1081 open+closed PR titles on MuncleUscles/pq-theory plus the bricks index (336 bricks, 'truncated differential chi' 0 matches) on 2026-12-14; truncated differential table absent. Spectrum computed independently in Python, then formalised core-only in Lean 4.36.0 and verified locally with lean --trust=0; axioms propext only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-truncated-differential-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-truncated-differential-spectrum.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the truncated differential census (packed fiber counts, base-10000 spectrum encoding with violation digits), computed the exact support/fiber/deterministic spectrum, identified and proved the affine-derivative identity with xor-linear part lin, and verified core-only in Lean 4.36.0 (lean --trust=0, axioms propext only). AI-assisted formalization."
+  },
+  "limitations": "Row-level result for one 5-bit chi row: it does not by itself bound multi-round Keccak-f[1600] trail weights, which also need theta/rho/pi propagation between rows. The census is checked by kernel decision over the finite 961-pair table rather than by a closed-form derivation from the affine identity; the affine identity is proved as auxiliary theorems in the same artifact but the spectrum counts are not derived from it symbolically, and fiber uniformity is the mathematical consequence of the affine identity rather than a separate census digit. Deterministic-transition classification is by mask weight count, not an explicit list of the 60 pairs."
+}
