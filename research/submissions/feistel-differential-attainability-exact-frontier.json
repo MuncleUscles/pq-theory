@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Feistel differential attainability frontier: impossible differentials iff at most three rounds",
+  "claim": "Summit T2 differential cryptanalysis, core-only Lean 4.36 (imports []): for a Feistel network over the xor group with arbitrary round functions F i, round (L,R) -> (R, L xor F i R), and nonzero input difference (a,b) and nonzero output difference (p,q), the differential is attainable in r rounds (some round functions, some input pair) if and only if: r=0 and (p,q)=(a,b); r=1 and p=b and (b=0 implies q=a); r=2 and (b=0 implies p=a) and (p=0 implies q=b); r=3 and not (b=0 and p=0 and q != a); or r>=4 with no restriction. Impossibility holds for every choice of round functions and every input pair; attainability is sharp by explicit round functions fixing the zero state and mapping (a,b) to (p,q), realized from an exact difference-steering sequence. In particular impossible differentials exist exactly in at most three rounds, and from four rounds on every nonzero output difference is attainable for every nonzero input difference.",
+  "novelty": "Credited and open differential cards on this track fix a concrete primitive: Keccak chi DDT and joint differential spectra, theta branch frontier, Even-Mansour related-key differential, ARX modular-addition differential. None classifies attainability of differentials through a Feistel network with arbitrary round functions. This artifact proves the exact frontier for all round counts at once: the complete impossible-differential list in rounds 0-3, the dichotomy that no impossible differential exists from four rounds on, and sharpness by explicit steering-sequence round-function constructions in every attainable case, including the exact boundary conditions (b=0, p=0, q=a) where the frontier closes.",
+  "prior_art": [
+    {
+      "reference": "Summit T2: exact related-key differential frontier for one Even-Mansour permutation call (open PR #1265)",
+      "relationship": "Related-key differential of a single Even-Mansour call with key compensation; a different construction and adversary model, not Feistel round-function differential attainability over all round counts."
+    },
+    {
+      "reference": "ARX modular-addition differential exact frontier (open PR #1218)",
+      "relationship": "Exact differential behaviour of modular addition in ARX designs; an arithmetic operation table, not a network-level attainability classification with sharp constructions."
+    },
+    {
+      "reference": "keccak-chi-joint-differential-spectrum (credited, pq-theory research branch)",
+      "relationship": "Joint differential spectrum of the fixed Keccak chi S-box layer; concrete-primitive table, whereas here round functions are arbitrary and the classification is over round count and difference boundary conditions."
+    },
+    {
+      "reference": "Summit T2: exact Keccak theta Hamming branch frontier (open PR #786)",
+      "relationship": "Branch number of the fixed Keccak theta linear layer; weight diffusion of one layer, not impossible-differential attainability through iterated Feistel rounds."
+    },
+    {
+      "reference": "Summit T2: Keccak wide-trail active-row spectrum (open PR #1234)",
+      "relationship": "Active-row spread through Keccak rounds for trail weight bounds; does not classify which Feistel differentials are attainable or impossible for arbitrary round functions."
+    }
+  ],
+  "research_direction": "Summit T2 differential cryptanalysis: exact Feistel differential attainability frontier over arbitrary round functions and all round counts.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 360 credited slugs on the pq-theory research branch, the bricks index (353 bricks; feistel query returned no matches), and GitHub open and closed PR titles (feistel query returned zero PRs); nearest differential cards are distinguished in prior_art. The frontier table was derived by difference-steering analysis and verified numerically against random round functions before being proved in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/feistel-differential-attainability-exact-frontier.json",
+    "reproduce": "Core-only Lean 4.36.0, imports []: lake env lean --trust=0 on the bundle source exits 0 with no warnings; #print axioms gives exactly [propext, Classical.choice, Quot.sound]. Hosted preflight via Open-Mathematics-Check on the PR."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact attainability frontier and steering-sequence constructions, wrote the core-only Lean proof, ran the three-way prior-art search (credited slugs, bricks, PR titles) and prepared the submission."
+  },
+  "limitations": "Round functions are arbitrary functions on the xor group (Nat with xor, modelling n-bit halves); the classification is existential over round functions for attainability and universal for impossibility, so it does not bound differential probabilities for a concrete cipher, where round-function differential uniformity governs trail weights. It also does not cover unbalanced Feistel variants or key-schedule constraints linking the round functions."
+}
