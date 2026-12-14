@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 coded data-availability sampling: exact rank frontier, reconstruction iff spanning, count prod (q^s-q^i), sharp overhead bounds",
+  "claim": "Coded data-availability sampling (random linear combinations of the k chunks of a Reed-Solomon-encoded block, the coded-DAS / random-linear-network-coding sampler) exact rank frontier over any finite field F with q=|F|, at all parameters k,s at once. Data d : Fin k -> F, coefficient tuple v : Fin s -> Fin k -> F, responses i |-> sum_j v i j * d j. CD.result proves: (1) Reconstruction criterion: responses determine d uniquely iff the coefficient vectors span the whole space (equivalently the transposed columns are linearly independent, both finranks equal the matrix rank). (2) Threshold: s<k samples never reconstruct, and standard-basis samples at s=k do. (3) Exact count of reconstructing coefficient tuples is prod_{i<k} (q^s-q^i); the factor at i=s makes the count vanish exactly when s<k. (4) Exact success probability for uniform random coefficients is prod_{i<k} (q^s-q^i)/q^s, with overhead lower bound 1-k/q^(s-k+1) for s>=k and upper bound 1-1/q at exactly s=k (k>=1): threshold coded sampling is never certain, each extra sample divides the failure bound by q. (5) Rank-increment law: from a current span of finrank r, exactly q^k-q^r next coefficient vectors lie outside the span, and one more sample raises finrank by exactly 1 iff it lies outside the span, else by 0. Self-contained, dependencies [].",
+  "novelty": "No coded-sampling / data-availability / network-coding rank result exists on this track: bricks queries (data availability sampling, coded sampling rank, network coding rank, random linear combination reconstruction) all matched 0 on 2026-12-14, and GitHub full-text search of pq-theory for data availability, coded sampling, network coding, rank accumulation and light client sampling returned 0 PRs. Closest credited work is simultaneous random row batching for interleaved MDS codes (#213, equality rigidity for batching challenges, no sampler count or reconstruction probability) and tensor/Brakedown RS distance results (#475/#863, code distance, not sampling). The exact q-binomial-style count prod (q^s-q^i), the s<k vanishing dichotomy, the 1-k/q^(s-k+1) overhead bound, the 1-1/q threshold cap and the q^k-q^r rank-increment law for coded DAS are new as a package; random linear network coding and the spanning criterion are classical and disclosed, novelty is the exact all-parameters frontier formalization for the T5 Reed-Solomon data-availability sampler.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/213",
+      "relationship": "Credited: sharp simultaneous random row batching and equality rigidity for interleaved linear MDS codes. Batching-challenge rigidity; no coded-sampling reconstruction count, success probability, overhead bound or rank-increment law. This result counts reconstructing sampler coefficient tuples exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/475",
+      "relationship": "Open: tensor Reed-Solomon grid frontier, bivariate degree zero budget on A x B. Code-distance/grid structure; no sampling model. Coded DAS here samples random linear combinations of chunks, a different observable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/863",
+      "relationship": "Open: Brakedown tensor Reed-Solomon distance is exactly the product, unique-decoding radius sharp. Distance of the encoded block; this result is the sampler-side rank frontier for reconstructing from coded samples."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1099",
+      "relationship": "Open: joint error-and-erasure unique-decoding frontier 2e+s<d for MDS/Reed-Solomon codes. Deterministic erasure/error decoding radius; coded sampling here is random-coefficient rank accumulation with exact success probability, not worst-case erasures."
+    },
+    {
+      "reference": "Random linear network coding (Ho et al., A Random Linear Network Coding Approach to Multicast, IEEE Trans. Inf. Theory 2006)",
+      "relationship": "Classical: random linear combinations reconstruct iff coefficient vectors span, success probability product formula is known in the network-coding literature. Disclosed; novelty claimed only for the exact all-parameters frontier package (count, threshold dichotomy, overhead and threshold bounds, rank-increment law) formalized for the T5 coded data-availability sampler."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon data availability: coded sampling exact rank frontier and overhead bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/213",
+        "title": "Sharp simultaneous random row batching and equality rigidity for every interleaved linear MDS code",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest credited random-linear-combination result on the track; batching rigidity, not sampler reconstruction counting.",
+        "priority_evidence": "PR #213 merged on pq-theory; bricks and GitHub searches 2026-12-14 for data availability sampling / coded sampling / network coding / rank accumulation returned 0 matches on pq-theory."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2006.881746",
+        "title": "A Random Linear Network Coding Approach to Multicast",
+        "authors": [
+          "Tracey Ho",
+          "Muriel Medard",
+          "Ralf Koetter",
+          "David R. Karger",
+          "Michelle Effros",
+          "Jun Shi",
+          "Ben Leong"
+        ],
+        "relationship": "Classical random linear network coding: reconstruction iff coefficient vectors span. No priority claimed over the classical criterion or product formula.",
+        "priority_evidence": "Published 2006; scheme classical, only the kernel-checked exact frontier package for coded DAS is claimed."
+      }
+    ],
+    "discovery_basis": "Track scan 2026-12-14: sponge-MAC family exhausted (#658 credited, #677/#986 in flight), list-recovery and commitment/extractor exact frontiers already occupied by open PRs; coded data-availability sampling had zero bricks matches and zero GitHub PRs on pq-theory, and the exact rank count/threshold/overhead package is formalizable with Mathlib linear algebra (transpose rank + card_linearIndependent)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-coded-das-rank-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: prepend the two imports to the artifact source and compile with lake env lean -DwarningAsError=true; kernel check passes and #print axioms CD.result gives [propext, Classical.choice, Quot.sound]. Locally: pnp format both JSON files, then pnp check research/submissions/pq-theory-coded-das-rank-frontier.json (static)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Coded data-availability sampling model, reconstruction iff spanning criterion via transpose rank, exact reconstructing-tuple count, exact success probability with overhead lower bound and threshold upper bound, rank-increment count and finrank law, and the full Lean formalization were produced for this submission. Random linear network coding and the spanning criterion are classical prior art and disclosed as such."
+  },
+  "limitations": "Uniform independent random coefficient vectors over a finite field; no adversarial coefficient choice, no Byzantine/corrupted sample responses, no authentication or commitment binding of samples, and no claim about a specific deployed DAS protocol or its networking/committee layer. Data is k field chunks and reconstruction means unique determination from responses; erasure/error decoding of the underlying Reed-Solomon code itself is the separate #1099 frontier. Probability is exact counting over coefficient tuples, stated as a rational number."
+}
