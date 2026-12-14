@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Primitive narrow-sense BCH code: exact dimension via CompPoly Reed-Solomon encoding",
+  "claim": "SELECTED THEOREM `BchDimension.result`. Let K and E be finite fields with an algebra structure K -> E, let alpha in E have order n = |E| - 1, let delta <= n be a designed distance, and let S be the subset of Fin n consisting of the residues i congruent modulo n to j * |K|^t for some 1 <= j < delta and some t (the union of the |K|-cyclotomic cosets meeting [1, delta)). Then: (1) for every CompPoly Reed-Solomon evaluation domain D over E containing alpha^i at position i for each i < n, a word c : Fin n -> K satisfies the consecutive parity checks sum_i c_i alpha^(i j) = 0 for all 1 <= j < delta if and only if the CompPoly Reed-Solomon encoding (CompPoly.ReedSolomon.encode) of the coefficient lift of c to E vanishes at every domain position j with 1 <= j < delta; (2) the checks are equivalent to vanishing at all positions in S; and (3) the number of such words is exactly |K|^(n - |S|), so the K-dimension of the primitive narrow-sense BCH code is exactly n - |S| and the number of independent checks is exactly |S|.",
+  "novelty": "The credited alternant/BCH designed-distance record proves the distance lower bound and explicitly states that no dimension claim is made. This submission supplies the missing exact dimension side and identifies the code through the pinned CompPoly Reed-Solomon encoder: the consecutive checks are exactly the vanishing of CompPoly.ReedSolomon.encode of the lifted word at positions 1 <= j < delta on any domain containing the powers of alpha (the alternant/subfield-subcode identification, proved from the encoder definition), the checks extend by Frobenius closure to the full cyclotomic-coset union S, the root polynomial over E descends to a monic generator over K of degree exactly |S|, and codewords are counted exactly as its multiples of degree below n, giving |K|^(n-|S|) codewords with no inequality slack.",
+  "prior_art": [
+    {
+      "reference": "Credited alternant/BCH designed-distance record (alternant-bch-designed-distance, research branch)",
+      "relationship": "Proves the designed-distance lower bound for alternant/BCH codes and explicitly makes no dimension, list-decoding, MCA or exact-distance claim; the present result is the complementary exact dimension count for the primitive narrow-sense case."
+    },
+    {
+      "reference": "CompPoly Reed-Solomon encoder (CompPoly.Univariate.ReedSolomon: Domain, messagePoly, encode), pinned Policy v7 stack",
+      "relationship": "Upstream encoder definition used as the statement anchor: the BCH parity checks are identified with vanishing of CompPoly.ReedSolomon.encode of the lifted word at the consecutive domain positions; CompPoly itself makes no BCH dimension claim."
+    },
+    {
+      "reference": "Classical BCH theory (Bose-Chaudhuri-Hocquenghem; MacWilliams-Sloane, The Theory of Error-Correcting Codes, ch. 9)",
+      "relationship": "Classical dimension formula n - |S| via cyclotomic cosets and the generator polynomial as lcm of minimal polynomials; formalized here over abstract finite fields K subset E with the descent of the root polynomial proved directly."
+    }
+  ],
+  "research_direction": "Exact dimension of primitive narrow-sense BCH codes, identified via CompPoly Reed-Solomon encoding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap stated in the limitations of the credited alternant/BCH designed-distance record (no dimension claim)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/primitive-bch-exact-dimension-comppoly-encode.json",
+    "reproduce": "Run pnp check research/submissions/primitive-bch-exact-dimension-comppoly-encode.json; the artifact source compiles standalone against Mathlib and CompPoly (imports Mathlib.Tactic, CompPoly.Univariate.ReedSolomon) and BchDimension.result depends only on propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the exact-dimension gap stated in the credited alternant/BCH designed-distance record, anchored the statement to the pinned CompPoly Reed-Solomon encoder by proving the parity checks are exactly the vanishing of the encoding of the lifted word at consecutive domain positions, and formalized the full proof: Frobenius closure of the checks to the cyclotomic-coset union, descent of the root polynomial to a monic generator over the subfield of degree |S|, and the exact codeword count |K|^(n-|S|)."
+  },
+  "limitations": "Primitive narrow-sense BCH only (alpha of order |E|-1, checks starting at j=1, designed distance delta <= n); dimension is stated as the exact codeword count |K|^(n-|S|). The encoder identification is stated for CompPoly Reed-Solomon domains containing alpha^i at position i. No generator-polynomial minimality beyond the degree-|S| monic descent proved internally, no distance claim (that is the credited designed-distance record), and no non-primitive or non-narrow-sense case. S is characterized by the coset congruence rather than constructed as an explicit finset union."
+}
