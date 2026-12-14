@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact sponge herding diamond frontier: 2^k prefixes, 2^k-1 merges, full iff optimal",
+  "claim": "T2.5 sponge companion security, herding (commit-and-herd) game in the honest binary-merging model, core Lean 4.36 (imports []). A herding diamond is a binary merging tree whose leaves are distinct capacity states, each internal node merging two states into one by a chosen suffix block, root the committed state; a prefix is herded iff its capacity state is a leaf. Herding.result proves for every diamond t: (1) leaves t <= 2^(height t), with equality iff t is full (every merge joins equal-height subdiamonds); (2) merges t + 1 = leaves t exactly, so construction costs exactly 2*leaves-2 evaluated suffix transitions; (3) distinct leaf labels inside a capacity space of size N force leaves t <= N, so a full height-k diamond fits capacity 2^c iff k <= c; (4) all bounds are attained by the full height-k diamond herding exactly 2^k prefixes with 2^k-1 merges. Hence herding success against a uniform capacity state is at most 2^(height)/N, and with Q evaluated transitions at most (Q+2)/(2N), both sharp.",
+  "novelty": "First herding/diamond result on this track: search of all 352 credited slugs and 498 open PR titles plus GitHub PR search for herding/diamond on 2026-12-14 found zero herding work. Credited sponge work covers squeeze/absorb/duplex distinguishing and capacity birthday collisions, none of which bounds the commit-and-herd game where the root is fixed before the prefix is known; the exact height/merge/coverage frontier with full-iff-optimal classification and capacity feasibility threshold is new. The diamond idea is classical (Kelsey-Kohno); the exact frontier formalization with equality classification is the contribution, stated as formalization provenance.",
+  "prior_art": [
+    {
+      "reference": "Kelsey & Kohno, Herding Hash Functions and the Nostradamus Attack, EUROCRYPT 2006",
+      "relationship": "Introduces diamond structures for herding; gives asymptotic costs. This result proves the exact finite frontier (leaves, merges, height, capacity fit) with iff-optimality in Lean, which the paper does not state."
+    },
+    {
+      "reference": "t2-sponge-capacity-birthday-distinguisher (credited)",
+      "relationship": "Capacity birthday distinguisher for sponge absorption; different game (no committed root, no adaptive prefix), no diamond structure or merge count."
+    },
+    {
+      "reference": "three-block-squeeze-optimal-advantage-dichotomy (credited)",
+      "relationship": "Exact optimal advantage for squeezing three blocks; output-side distinguishing, disjoint from herding coverage of capacity states."
+    },
+    {
+      "reference": "adaptive-sponge-matched-repeat (credited)",
+      "relationship": "First capacity repeat under adaptive absorption; a collision event bound, not a merging-tree coverage frontier."
+    },
+    {
+      "reference": "pq-duplex-inverse-probe-optimal-advantage (credited)",
+      "relationship": "Duplex inverse-probe distinguisher; no commitment, no prefix herding, different exact quantity."
+    }
+  ],
+  "research_direction": "T2.5 sponge generic-attack frontier: exact herding diamond height/merge/coverage tradeoff.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Kelsey & Kohno, Herding Hash Functions and the Nostradamus Attack, EUROCRYPT 2006, LNCS 4004",
+        "authors": [
+          "John Kelsey",
+          "Tadayoshi Kohno"
+        ],
+        "relationship": "Classical diamond-structure herding attack; exact finite frontier and equality classification formalized here are not in the source.",
+        "priority_evidence": "352 credited slugs + 498 open PR titles scanned 2026-12-14; GitHub search herding=0 PRs, diamond only unrelated RS titles."
+      }
+    ],
+    "discovery_basis": "Scanned credited research-branch slugs/titles, all open PR titles, and GitHub PR search (herding, diamond, claw, forking, boomerang, Walsh, integral) on 2026-12-14; herding was the unclaimed sponge generic-attack family. Statement and proof written from scratch in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-herding-diamond-exact-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 (imports []); exit 0 and #print axioms Herding.result lists only propext, Classical.choice, Quot.sound. Or pnp check research/submissions/t2-sponge-herding-diamond-exact-frontier.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5865a35F12D555d6C9857d8dA097FECE2384bE6E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed herding family after credited/open scans, stated the exact diamond frontier, wrote and locally verified the core-Lean proof."
+  },
+  "limitations": "Honest binary-merging model: each merge joins exactly two states and leaf capacity states are distinct; it bounds coverage/merge/height exactly but does not model the birthday search cost of finding each merge in a concrete Keccak permutation, nor quantum herding. Success fractions assume a uniform capacity state for the given prefix."
+}
