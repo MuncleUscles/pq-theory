@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 sparse Reed-Solomon evaluation budget: 2t geometric evaluations force a t-sparse word, 2t-1 never suffice",
+  "claim": "Summit T5 exact evaluation budget for sparse Reed-Solomon words, with the polynomial structure inside the theorem. Core-only Lean 4.36 (imports []): a t-sparse word evaluated on a geometric progression r^0, r^1, r^2, ... is an exponential sum S L n = sum over terms (a,b) in L of a*b^n, where a is a nonzero coefficient and b = r^(exponent) is the corresponding base, so the degree is unbounded and only the number t of nonzero terms is budgeted. SP.main proves jointly for every t >= 1: (1) 2t evaluations suffice: any two term lists L1, L2 of length at most t whose exponential sums agree at n = 0, ..., 2t-1 agree at every n -- in fact no distinctness or nonzero hypothesis is needed for this direction, because an exponential sum with at most 2t terms vanishing at the first 2t indices vanishes identically, by the shift recurrence S(n+1) - b*S(n) deleting one term at a time; (2) 2t-1 evaluations never suffice: there are two term lists of length exactly t, with distinct nonzero bases and nonzero coefficients, agreeing at n = 0, ..., 2t-2 yet differing at n = 2t-1, namely the even and odd parts of the (2t-1)-st finite difference on bases 1, ..., 2t with binomial coefficients, whose difference is the alternating binomial sum, zero below order 2t-1 and plus-or-minus (2t-1)! at order 2t-1. Hence exactly 2t geometric-progression evaluations are necessary and sufficient to pin down a t-sparse word, independently of its degree.",
+  "novelty": "Checked the credited pq-theory submissions on the research branch (300 entries) and open PR titles (259 open, base research) on 2026-12-14: keyword checks for sparse, geometric, Prony, exponential, Ben-Or/Tiwari, finite difference and Hankel give no credited or open sparse-interpolation evaluation budget -- sparse items are a QROM sparse-relation readout, geometric items are a correlated-agreement line on a geometric progression and a dilated-codeword agreement budget. That sparse interpolation from 2t evaluations is the classical Ben-Or/Tiwari / Prony principle, and that finite differences annihilate low-degree polynomials, are standard and are disclosed as such. The new content claimed here is the exact necessary-and-sufficient budget 2t formalized core-only with the exponential-sum ontology inside the statement: sufficiency in the stronger form needing no distinctness or nonzero hypotheses (the shift recurrence deletes one term per index), and sharpness for every t by an explicit pair of t-term lists with distinct nonzero bases and nonzero binomial coefficients whose difference is a finite difference attaining plus-or-minus (2t-1)! at the first omitted index. This is a sparsity budget independent of degree, distinct from degree-bounded agreement, multiplicity interpolation and key-equation budgets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Open: exact Welch-Berlekamp key-equation agreement budget, k+e agreements force N = E*f and k+e-1 do not. Degree-bounded decoding with an error locator; no sparsity budget or geometric-progression evaluations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-guruswami-sudan-multiplicity-interpolation-budget.json",
+      "relationship": "Credited: Guruswami-Sudan multiplicity interpolation budget. Bivariate interpolation with multiplicities for list decoding; no sparse-word evaluation count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/752",
+      "relationship": "Open: correlated-agreement line x^k + t/x on a geometric progression with an exact bad-seed formula. Seed counting for a degree-bounded line; no t-sparse evaluation budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-exact-sparse-relation-readout.json",
+      "relationship": "Credited: exact sparse-relation readout in the QROM. Quantum oracle readout of a sparse relation; no classical sparse polynomial evaluation budget."
+    }
+  ],
+  "research_direction": "Summit T5: exact 2t evaluation budget for t-sparse Reed-Solomon words on a geometric progression, finite-difference sharpness.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions (300 on the research branch) and open PR titles (259, base research) on 2026-12-14: keyword checks for sparse/geometric/Prony/exponential/finite-difference give no sparse-interpolation evaluation budget; near neighbours are a QROM sparse-relation readout, a geometric-progression correlated-agreement line and multiplicity interpolation. The Ben-Or/Tiwari and Prony principles and finite-difference annihilation are standard and disclosed in the novelty field; the exact 2t versus 2t-1 budget, hypothesis-free sufficiency, explicit binomial sharpness pair and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-sparse-geometric-evaluation-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SP.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: term lists over Rat, not a finite field; a term (a,b) contributes a*b^n at index n, which is the evaluation of a monomial a*x^e at x = r^n with b = r^e, but the theorem is stated for the exponential sums themselves and does not recover exponents by discrete logarithm or assume the bases come from a common ratio. The conclusion of the sufficiency clause is equality of the two exponential sums at every index, not equality of the term lists, and it needs no distinctness or nonzero hypotheses; the sharpness witnesses do have distinct nonzero bases 1..2t split by parity and nonzero binomial coefficients. No finite-field, characteristic-p (where binomial coefficients can vanish), noise/error, or list-decoding claim is made; the result is the exact noiseless evaluation budget that sparse interpolation must respect."
+}
