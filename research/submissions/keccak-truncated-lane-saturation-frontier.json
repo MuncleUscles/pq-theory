@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact truncated-differential lane frontier for two Keccak-f[1600] rounds from one active bit: 24 of 25 lanes forced, 25 at ten saturation positions",
+  "claim": "In the truncated-differential (pattern) model of Keccak-f[1600], starting from a single active bit at any lane (x,y), z=0: after one round (lambda = rho o pi o theta, then chi) the intermediate difference occupies exactly 11 active rows and 11 active lanes, and 11 active slices except at lane (1,0) where it occupies 10. After the second round's lambda, for every choice of the reachable chi row patterns (exactly four per active row: {j}, {j,j-1}, {j,j-2}, {j,j-1,j-2} for a single-bit row difference at column j), at least 24 of the 25 lanes are forced active in the final chi layer, meaning some row z of the lane has difference bits (1,0,0) at columns (x,x+1,x+2), which forces the chi output bit to differ for all row values. Exactly 25 lanes are forced at the ten saturation positions (1,0),(0,1),(2,1),(4,1),(0,2),(1,2),(4,2),(0,3),(4,3),(4,4), and 24 is attained at every other position, so the frontier 24/25 with this saturation classification is exact. The chi forcing characterization is proved in the same statement: output bit i differs for all 32 row values iff the row difference has bit i set and bits i+1,i+2 clear.",
+  "novelty": "First exact full-state two-round truncated-differential support frontier at lane granularity: one active bit forces at least 24 of 25 lanes in the second chi layer for every reachable pattern choice, with an exact ten-position saturation classification where all 25 are forced and attainment of 24 elsewhere. Prior truncated work is chi-row-local (inactive-position budget and row spectrum) or counts active rows under wide-trail propagation; neither determines how many lanes are forced active after two full rounds, nor which input positions saturate. The proof is certificate-based (invariant forcing witnesses plus small relevant-row covers checked by kernel decide), not a census over the 4^11 pattern choices.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1162",
+      "relationship": "Open PR: exact truncated-differential inactive-position budget frontier for the Keccak chi row and 320-row layer (row spectrum bounds by mask weight). Row-local budget; it does not propagate a single active bit through two full rounds or count forced-active lanes, and gives no saturation classification by input position."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1165",
+      "relationship": "Open PR: exact truncated differential spectrum of the Keccak chi row, uniform fibers, 60 deterministic transitions, none at mask weight >= 4. Single-row transition spectrum; this submission composes theta/rho/pi/chi over the full 1600-bit state for two rounds and proves the exact 24/25 forced-lane frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1234",
+      "relationship": "Open PR: wide-trail active-row spectrum (one active chi row propagates to 11/20-22/28-31/37-38/44-45 active rows by row weight). Counts active rows after one lambda from a full active row; here the input is one active bit, the quantity is forced-active lanes in the second chi layer, and the result is an exact frontier with saturation positions and attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/437",
+      "relationship": "Open PR: theta-adjoint slice mask weight law for active-bit counts. A one-step linear-layer weight law; it does not treat chi pattern reachability, forced-active lanes, or the two-round saturation frontier proved here."
+    }
+  ],
+  "research_direction": "T2 Keccak differential cryptanalysis: exact truncated-differential support frontiers over full rounds.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] theta/rho/pi/chi steps whose two-round truncated-differential propagation from a single active bit is analyzed here.",
+        "priority_evidence": "FIPS 202 published August 2015, section 3.2 defines the Keccak-p round function; the frontier and saturation positions were verified by exhaustive computation over all 4^11 reachable pattern choices per input position before formalization."
+      }
+    ],
+    "discovery_basis": "Exhaustive search over the four reachable chi patterns of each of the 11 active rows after round one showed the second chi layer always has at least 24 forced-active lanes, with 25 exactly at ten input positions and 24 attained elsewhere. The formal proof replaces the 4^11 census by invariant forcing witnesses (lanes whose forcing triple is untouched by every pattern choice) plus small covers over at most seven relevant rows, checked by kernel decide per position."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-truncated-lane-saturation-frontier.json",
+    "reproduce": "Bundle v2, imports []; compile source with Lean 4.36.0 (core only) via lean --trust=0 and check #print axioms Contribution.keccak_truncated_lane_frontier gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, exhaustive frontier computation, certificate proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "Truncated-differential pattern model only: it bounds forced-active lanes for every reachable chi pattern choice but does not compute differential probabilities, does not treat multi-bit or chosen input differences beyond the single active bit, and says nothing about rounds beyond two or about iota (which does not affect differences). Forced-active is the (1,0,0) triple criterion, sufficient but not necessary for a lane to be active."
+}
