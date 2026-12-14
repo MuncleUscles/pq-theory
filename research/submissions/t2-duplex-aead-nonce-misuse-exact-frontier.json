@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: duplex AEAD nonce-misuse exact frontier, keystream reuse iff absorbed-state equality, tag separation across nonces",
+  "claim": "Summit T2 companion sponge distinguisher result: the exact nonce-misuse frontier of duplex authenticated encryption (MonkeyDuplex/Keyak family) on a sponge permutation. Core-only Lean 4.36 (imports []), theorem Contribution.duplex_aead_nonce_misuse_frontier. State is a rate/capacity pair, pi any permutation of the state space, initial state (nonce, key) with key in capacity, associated-data blocks xored into rate followed by pi, keystream the squeezed rate block, tag the squeezed capacity, ciphertext keystream xor plaintext. Packaged exact frontier: (1) nonce reuse with identical associated data reuses keystream exactly: c xor c' = p xor p', known-plaintext recovery p' = c' xor c xor p, and c = c' iff p = p'. (2) Keystream-and-tag equality holds iff pre-squeeze absorbed states are equal, so keystream collisions between distinct absorbed states are always separated by the tag. (3) Distinct (nonce,key) pairs diverge at the absorbed state for every associated-data length, hence cross-nonce keystream collisions have distinct tags. (4) The final associated-data block is bound exactly after any common prefix. (5) Ciphertext/tag transplant to another nonce, data and plaintext forces absorbed-state equality, so transplant across distinct nonces is impossible and under reuse is exactly the keystream-reuse event.",
+  "novelty": "New structural family on the T2.5 sponge-distinguisher rung: credited and open sponge work bounds distinguishing advantage for hashing, squeezing, duplex replay and capacity faults, but none treats duplex authenticated encryption or nonce misuse. This is the first exact frontier for that mode: nonce reuse leakage is characterized completely (xor identity, known-plaintext recovery, ciphertext equality iff plaintext equality), the boundary between harmless keystream collision and fatal reuse is exactly absorbed-state equality with tag separation across distinct nonces for all data lengths, and transplant forgery is reduced exactly to that same event. No probability or asymptotic loss appears; every clause is an iff or exact identity for every permutation.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory slug pq-theory-t25-multiuser-keyed-sponge; open PR #771 duplex replay forgery exact frontier; open PR #649 two-call duplex distinguishing advantage",
+      "relationship": "Closest sponge/duplex results: keyed-sponge multi-user bounds, replay forgery probability and distinguishing advantage; none models AEAD encryption, nonce misuse leakage, or tag separation, which are proved exactly here."
+    },
+    {
+      "reference": "Credited pq-theory slugs t2-sponge-capacity-birthday-distinguisher, sponge-squeeze-support-threshold, three-block-squeeze-optimal-advantage-dichotomy",
+      "relationship": "Capacity-birthday and squeeze distinguishers bound hash-mode advantage; the AEAD nonce-reuse dichotomy and transplant characterization are a different structural family on the same T2.5 rung."
+    },
+    {
+      "reference": "Open pq-theory PR #1090 sponge capacity-fault detection frontier; open PR #1087 leaky-capacity sponge rollback frontier; open PR #894 overwrite-sponge collapse",
+      "relationship": "Fault, leakage and overwrite frontiers perturb the permutation or capacity; this result is the unperturbed duplex AEAD mode under nonce misuse, with exact iff clauses rather than advantage formulas."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, Duplexing the sponge (2011); Keyak authenticated encryption",
+      "relationship": "External literature defines duplexing and Keyak AEAD and warns nonce reuse is catastrophic; the exact leakage identities, tag-separation boundary and transplant iff are formalized here."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge distinguishers - exact duplex AEAD nonce-misuse and transplant frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/Duplexing_the_sponge.pdf",
+        "title": "Duplexing the sponge: single-pass authenticated encryption and other applications",
+        "relationship": "Defines the duplex construction this model formalizes: absorb into rate, permute, squeeze keystream and tag from rate/capacity.",
+        "priority_evidence": "Bertoni-Daemen-Peeters-Van Assche 2011 introduced duplexing; nonce-misuse leakage is discussed qualitatively, not as exact machine-checked iff frontier.",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaeel Peeters",
+          "Gilles Van Assche"
+        ]
+      },
+      {
+        "reference": "https://keccak.team/keyak.html",
+        "title": "Keyak: a fast authenticated encryption scheme",
+        "relationship": "Keccak-based duplex AEAD instantiation motivating the (nonce,key) initial state and capacity tag in the formal model.",
+        "priority_evidence": "Keyak specification predates this work and requires unique nonces; the exact reuse/transplant characterization is proved here.",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaeel Peeters",
+          "Gilles Van Assche"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: all 352 credited research slugs on the pq-theory research branch, all 71 pq-theory bricks in the pinned bricks index, and titles of 509 open plus 571 closed PRs against research were searched by keyword and family; no credited, brick, open or merged item states this result. External literature is cited in sources; the contribution is the exact formal frontier package, not a claim that the underlying phenomenon was unknown."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-duplex-aead-nonce-misuse-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t2-duplex-aead-nonce-misuse-exact-frontier.json --lean with the pinned Policy v7 verifier; locally the source also compiles under Lean 4.36.0 --trust=0 with imports [] and axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the core-only Lean model, exact frontier statement and complete proof, the three-way dedup search over credited slugs, bricks and PR titles, and this submission record; no credited dependency is reused."
+  },
+  "limitations": "One-block squeeze model with abstract permutation and xor on naturals; multi-block plaintext streaming, probabilistic advantage bounds, and concrete Keccak-f[1600] instantiation are outside this result. It characterizes nonce misuse exactly in the duplex mode, not AEAD security under unique nonces."
+}
