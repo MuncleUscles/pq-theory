@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Gowers U3 frontier of Keccak chi iterates: chi^2 and inverse chi 11/32 iff singleton or distance-two mask, else 23/128 (formal)",
+  "claim": "Summit T2: for the second Keccak chi iterate chi^2, the Gowers U3 uniformity norm of every nonzero output component satisfies an exact dichotomy: ||g||_{U3}^8 = 11/32 if the output mask is a singleton or a cyclic distance-two pair (masks {1,2,4,5,8,9,10,16,18,20}, 10 masks), and ||g||_{U3}^8 = 23/128 for every other nonzero mask (21 masks). The inverse row chi^3 has exactly the same U3 spectrum as chi^2, mask by mask. In the Lean statement u3 f m = 32^5 * ||g||_{U3}^8, computed through the identity ||g||_{U3}^8 = E_h sum_a (What_{Delta_h g}(a)/32)^4, so the values are 11534336 versus 6029312. This is the exact third-order (higher-order differential) uniformity frontier of the chi iterates beyond the quadratic first row (whose components are maximal, ||g||_{U3}^8 = 1): no chi^2 or inverse-chi component is a cubic phase or close to one, the least uniform components are exactly the singleton and distance-two masks, and every other component sits uniformly at 23/128, so higher-order differential distinguishers through two chi layers without diffusion have an exact per-row ceiling determined solely by mask shape.",
+  "novelty": "No credited or open result in either keccak-proving or pq-theory states a Gowers U3 norm for any Keccak chi iterate (fresh search: 'Gowers U3' returns zero PRs on both tracks; ledger slugs and the bricks index have no Gowers entry). The only Gowers result in the corpus is the U2 norm of a single chi row (keccak-proving open PR #1347), a second-order invariant whose extremal masks are singletons and cyclically adjacent pairs with values 1, 1/4, 1/16. U3 is a genuinely different invariant: it detects cubic structure, is identically 1 on chi itself, and on chi^2 its extremal masks flip from adjacent pairs to distance-two pairs with values 11/32 versus 23/128, a dichotomy invisible to U2 (where distance-two masks score only 5/32, below singletons). The mask-by-mask equality of the chi^2 and inverse-chi U3 spectra is also new. This exact frontier is kernel-checked in core Lean with no imports.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving open PR #1347: Keccak chi layer Gowers U2 exact frontier, row trichotomy (1, 1/4, 1/16 by singleton/adjacent/other mask) and 320-row defect law",
+      "relationship": "Closest prior work, but second-order: U2 of a single chi row. This submission is third-order U3, where chi itself is identically maximal and the nontrivial spectrum lives on chi^2 and chi^3 with a different extremal mask set (singleton/distance-two, not singleton/adjacent) and different values (11/32 vs 23/128). Neither spectrum determines the other."
+    },
+    {
+      "reference": "pq-theory PR #1249 (own, judging): exact DLCT frontier of the second Keccak chi iterate, perfect correlations iff singleton or distance-two",
+      "relationship": "Same map chi^2 and same exceptional mask set, but a different invariant: DLCT measures joint differential-linear correlation for a fixed difference/mask pair, while U3 averages third-order derivative structure over all directions. The coincidence of exceptional masks is part of the finding; no table entries are shared."
+    },
+    {
+      "reference": "keccak-proving open PR #1379: Keccak chi negabent exact frontier (nega-Hadamard spectrum of a single chi row)",
+      "relationship": "Different transform (nega-Hadamard with i^{wt x} weights) on a single chi row, with negabent masks including consecutive triples and the full mask. This submission is the Gowers U3 norm of chi^2 and chi^3; no values or classifications are shared."
+    },
+    {
+      "reference": "keccak-proving open PR #983 / #1044: exact Walsh correlation spectra of chi^2 and chi^3 (zero-correlation counts)",
+      "relationship": "First-order Fourier data of the same components. U3 is a fourth-moment of derivative Walsh spectra, not determined by the component Walsh spectrum; the extremal-mask classification is new."
+    },
+    {
+      "reference": "Gowers, A new proof of Szemeredi's theorem (2001); Green-Tao, uniformity norms and higher-order Fourier analysis",
+      "relationship": "Source of the U3 norm definition and the derivative-Walsh identity used in the encoding. The exact chi-iterate spectra and mask classification are new computations proved here."
+    }
+  ],
+  "research_direction": "Summit T2: exact higher-order differential (Gowers uniformity) structure of Keccak chi iterates, per-row building block for multi-layer trails.",
+  "provenance": {
+    "discovery_basis": "Prior-art search 2026-12-15: pq-theory and keccak-proving ledger slugs and keccak bricks index (no Gowers entry), fresh GitHub search for Gowers U3 / U2 / biclique / Fourier growth / tensor rank and related S-box criteria on keccak-proving and pq-theory (U3 zero hits on both tracks; only U2 single-row open PR #1347). Spectrum computed independently in Python, then formalized in core Lean and kernel-verified locally (lean --trust=0, axioms propext/Classical.choice/Quot.sound only).",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-gowers-u3-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi2-gowers-u3-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by triple dedup (ledger slugs, bricks index, fresh PR search), independent computation of the Gowers U3 spectrum of chi, chi^2 and chi^3 components, Lean formalization with core-only definitions (packed truth tables and SWAR popcount), local kernel verification (lean --trust=0, axioms checked), and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "Per-row result for chi iterates without theta/rho/pi diffusion between layers; full-round higher-order trails additionally need the linear-layer transition, which is not claimed here. The U3 norm is stated through the derivative-Walsh identity ||g||_{U3}^8 = E_h sum_a (What_{Delta_h g}(a)/32)^4 encoded as the integer u3num = 32^5 * ||g||_{U3}^8; the identity itself is the standard definition unfolding and is documented in the source, not reproved from the cube definition."
+}
