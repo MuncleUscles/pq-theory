@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Griesmer bound for binary linear codes - length at least d + ceil(d/2) + ceil(d/4) + ... over k terms",
+  "claim": "For a binary linear code C of length n = card iota and dimension k, stated elementarily as a predicate C : (iota -> ZMod 2) -> Prop with C 0, closed under addition (over ZMod 2 this is exactly a linear code, scalar closure being automatic), with Nat.card {c // C c} = 2^k codewords, and every nonzero codeword of explicit Hamming weight (Finset.univ.filter (fun i => c i != 0)).card at least d, the length satisfies n >= sum over i in range k of ceil(d / 2^i). This is the Griesmer bound: no binary linear [n,k,d] code is shorter than d + ceil(d/2) + ceil(d/4) + ... (k terms), tight for Hamming [7,4,3] and simplex [15,4,8].",
+  "novelty": "No credited record or open/closed PR on pq-theory states the Griesmer bound: GitHub searches 2026-12-14 for Griesmer, residual code and binary linear code bound returned no direct statement (Griesmer 0 open / 0 closed). The statement is given in elementary form (explicit filter-card weight, dimension via codeword cardinality 2^k) because the canonical rendered submodule/finrank form exceeds the 32768-byte pilot statement limit (about 40453 bytes; elementary form about 8552 bytes); the proof establishes the equivalent submodule/finrank form internally. The obstruction is the residual code obtained by puncturing a minimum-weight codeword: the kernel of puncturing is exactly its span, so dimension drops by one, and the weight identity wt x + wt (x + c) = w + 2 wt (residual x) forces residual minimum weight at least ceil(w/2); induction on dimension gives the bound. This is a distinct length obstruction from Johnson/Plotkin list-size bounds, sphere-packing volume counting, and our credited Delsarte trace duality, and not a parameter or census extension of any credited result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/760",
+      "relationship": "Open: Johnson/Elias-Bassalygo/Plotkin list-decoding bounds. Different obstruction (list size at a radius) and statement; does not state the Griesmer length bound for binary linear codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/764",
+      "relationship": "Open: exact sphere-packing frontier for Reed-Solomon codes. Volume/packing counting for RS codes; does not state the residual-code Griesmer bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+      "relationship": "Our credited Delsarte trace duality for subfield subcodes. Distinct obstruction (trace nondegeneracy) and statement."
+    }
+  ],
+  "research_direction": "Summit T5 - binary linear code length bounds; Griesmer residual-code bound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory open/closed PRs by keyword (Griesmer, Hartmann-Tzeng, Chevalley-Warning, McEliece divisibility, sphere packing, Singleton bound, Gilbert-Varshamov, residual code) and slug availability on research on 2026-12-14: Griesmer 0/0, slug 404 for both submission and artifact paths. Statement validated in Python over all 2541 subspaces of F2^n for n<=6 (76 tight) and 3000 random subspaces for n<=20 before drafting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/griesmer-bound-binary-linear-codes.json",
+    "reproduce": "Run the pinned Policy v7 verifier on GriesmerBound.griesmer_bound (zero self-definitions in the statement; elementary predicate/cardinality statement, canonical rendered size about 8552 bytes; selective Mathlib imports listed in the artifact). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exit 0 with warningAsError and -j 1, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python validation over exhaustive small subspaces and random subspaces, and the Lean proof (residual-code induction), with AI assistance."
+  },
+  "limitations": "Binary linear codes only (alphabet ZMod 2, code stated as an additive predicate with 2^k codewords, equivalent to a k-dimensional submodule); the q-ary Griesmer bound, nonlinear codes, and any exact-distance or classification claim are not made. The hypothesis is a lower bound d on nonzero weights, so the conclusion also holds with d replaced by the true minimum distance."
+}
