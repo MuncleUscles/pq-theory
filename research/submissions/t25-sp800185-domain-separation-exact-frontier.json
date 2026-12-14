@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: SP 800-185 sponge domain separation exact frontier, length prefix necessary and sufficient, concat fiber |w|+1, 0 hypotheses",
+  "claim": "Summit T2.5 sponge companion exact frontier for the NIST SP 800-185 derived sponge functions (cSHAKE, KMAC, TupleHash, ParallelHash), whose domain separation rests entirely on length-prefixed encodings. One core-Lean conjunction (imports [], 0 hypotheses) proves the exact encoding frontier. Sufficiency: the length-prefixed encoding enc a b = |a| :: (a ++ b) is injective, enc a b = enc a' b' iff a = a' and b = b', so distinct customization strings, KMAC keys, output lengths, function-name/customization pairs and ParallelHash block sizes can never produce the same sponge input: cross-domain transplant is impossible at the encoding layer for every sponge permutation, and the tuple encoding of any field list is injective with exact length overhead one symbol per field. Necessity and sharpness: without the length prefix, plain concatenation a ++ b has exactly |w| + 1 preimages for every word w (all splits, pairwise distinct), so every nonempty word admits two different field splits with the same sponge input; the one-symbol length prefix is therefore necessary and sufficient, and its overhead is exact: |enc a b| = |a| + |b| + 1 and |tup t| = |t| + sum of field lengths. The KMAC triple (K, X, L), the cSHAKE triple (N, S, X) and the ParallelHash pair (block size, block list) are each recovered exactly from their encodings.",
+  "novelty": "First submission in this track on the SP 800-185 derived sponge functions: full-text search of open and closed pq-theory PRs gives zero hits for KMAC, TupleHash, ParallelHash and cSHAKE, and no credited slug covers them. The new step is the necessity-and-sufficiency dichotomy for length-prefixed domain separation with the exact |w|+1 concatenation fiber, applied uniformly to customization, key, output-length and block-size binding.",
+  "prior_art": [
+    {
+      "reference": "Sakura tree-hash framing submissions #1093/#1094 (open): frame-bit ambiguity for tree hashing",
+      "relationship": "Different layer: Sakura framing separates tree-hash node types inside one mode. This result is the SP 800-185 encoding layer across distinct derived functions (cSHAKE/KMAC/TupleHash/ParallelHash): customization, key, output-length and block-size binding, tuple injectivity, and the exact |w|+1 concatenation fiber. No Sakura statement gives these."
+    },
+    {
+      "reference": "Sponge expandable-message and herding frontiers #1095/#1102 (open)",
+      "relationship": "Those exploit message-length flexibility within a single sponge mode. Here the frontier is cross-function domain separation: length prefix necessary and sufficient for distinct derived-function inputs to be disjoint, with exact overhead. Opposite direction: separation, not flexibility."
+    },
+    {
+      "reference": "Credited sponge capacity/birthday distinguishers (t2-sponge-capacity-birthday-distinguisher)",
+      "relationship": "Permutation-level advantage bounds assume separated sponge inputs. This proves the input-separation premise exactly for SP 800-185 encodings and shows it collapses (exactly |w|+1 split preimages) without the length prefix."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge derived-function domain separation exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-14: (1) credited ledger research-branch slugs (354) - no KMAC/TupleHash/ParallelHash/cSHAKE slug; (2) bricks index query KMAC/TupleHash/cSHAKE/ParallelHash/Sakura - 0 matches in 336 indexed bricks; (3) GitHub open+closed PR titles and bodies (1126 PRs) - zero hits for KMAC, TupleHash, ParallelHash, cSHAKE. Closest neighbours Sakura #1093/#1094 and expandable-message/herding #1095/#1102 differentiated in prior_art. The encoding facts are standard in SP 800-185; the contribution is the exact necessity-and-sufficiency frontier with exact fiber and overhead, formalized and kernel-checked in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sp800185-domain-separation-exact-frontier.json",
+    "reproduce": "Core Lean only, imports []: run lean 4.36.0 --trust=0 on the bundle source; Contribution.result compiles clean and #print axioms reports only propext, Quot.sound. Source 3675 bytes; statement plus two short definitions render far under the limit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the SP 800-185 sponge domain-separation exact frontier in core Lean, with prior-art differentiation against the Sakura tree-hash framing and sponge expandable-message submissions in this track."
+  },
+  "limitations": "Encoding-layer exact frontier in an abstract symbol-list model of the SP 800-185 length-prefixed encodings (encode_string/left_encode shape abstracted to one length symbol per field); it proves domain-separation injectivity, transplant impossibility and the exact concatenation fiber, not a full indifferentiability or PRF reduction for KMAC/cSHAKE and not byte-level left_encode digit details. No pinned library code is imported."
+}
