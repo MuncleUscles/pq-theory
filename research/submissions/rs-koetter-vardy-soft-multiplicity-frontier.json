@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Koetter-Vardy soft-decision multiplicity frontier for Reed-Solomon list decoding",
+  "claim": "Summit T5 Reed-Solomon proximity/list decoding, soft-decision form. Cells are (position,symbol) pairs with integer reliability weights W (scaled Koetter-Vardy reliabilities); an assignment m has doubled interpolation cost sum m_i(m_i+1) (twice sum m_i(m_i+1)/2) and weighted score sum W_i m_i. Lean proves KVFrontier.kv_soft_multiplicity_frontier (core-only, imports []): (1) for every threshold T>0, the assignment m_i=floor(W_i/T) maximizes the penalized value 2*score-T*doubledCost over all assignments; (2) it is score-optimal among all assignments of no larger doubled cost; (3) pointwise ties are exactly classified: an alternative cell value ties iff it equals floor(W/T), or it is one below floor(W/T) with T dividing W and W>0, so the threshold assignment is the maximal optimizer and is unique when no cell is at a tie; (4) score and doubled cost of the threshold assignment are antitone in T; (5) the supported frontier has an exact gap: at weights [3,3] the assignment [1,0] (and [0,1]) is Pareto-optimal with doubled cost 2 and score 3, yet no threshold assignment realizes it.",
+  "novelty": "First reliability-weighted (soft-decision) multiplicity-assignment frontier on this track. The exact integer threshold formula m_i=floor(W_i/T), budget optimality at its own cost, the complete tie classification (T dividing W>0, one-below alternative), antitonicity in T, and the unsupported Pareto gap at [3,3] are packaged in one theorem. Credited Guruswami-Sudan results fix a uniform hard multiplicity for all positions; the Hasse-jet budget counts unweighted jet agreement; Welch-Berlekamp is hard-decision unique decoding. None of them assigns multiplicities from a reliability matrix or classifies the resulting score-cost frontier, its ties, or its unsupported points.",
+  "prior_art": [
+    {
+      "reference": "Koetter and Vardy, Algebraic soft-decision decoding of Reed-Solomon codes, IEEE Trans. Inf. Theory 49 (2003)",
+      "relationship": "Defines the reliability matrix, multiplicity assignment, interpolation cost sum m(m+1)/2 and score, with assignment asymptotically proportional to reliability. It gives no exact integer threshold formula, tie classification, budget-optimality at the threshold cost, or unsupported Pareto gap; those exact frontier facts are the present claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/650",
+      "relationship": "Credited Guruswami-Sudan list decoding at every uniform multiplicity up to the Johnson radius. Uniform hard multiplicity at every position; no reliability weights, no soft assignment frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/433",
+      "relationship": "Credited Guruswami-Sudan multiplicity interpolation budget m*t<=D with coefficient count. A uniform budget inequality, not a reliability-weighted assignment optimum or its tie/gap classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/116",
+      "relationship": "Open Hasse-jet multiplicity budget for Reed-Solomon agreement. Unweighted jet agreement counting; no soft-decision reliability assignment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Open Welch-Berlekamp key-equation agreement budget. Hard-decision unique-decoding frontier; no multiplicity assignment from reliabilities."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement, soft-decision list-decoding form.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked 2026-12-14: 353 credited research-branch slugs, 1096 PRs against base research (524 open, 353 merged), and the bricks index; searches for koetter, vardy, soft, reliability and multiplicity-assignment returned no hits. Closest credited work is uniform-multiplicity Guruswami-Sudan (#650, #433); closest open work is the unweighted Hasse-jet budget (#116) and hard-decision Welch-Berlekamp (#421). The threshold formula, tie case and [3,3] gap were derived from the single-cell quadratic difference (q-m)(T(q-m-1)+2r) with w=Tq+r before formalization. Independent core-only construction; the Koetter-Vardy cost/score model itself is cited prior art and is not claimed in isolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-koetter-vardy-soft-multiplicity-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on KVFrontier.kv_soft_multiplicity_frontier (core-only, imports []). Locally checked with Lean 4.36.0 --trust=0, exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3E42F3e39e73766D716687257B9dED93774649b7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Exact frontier for the Koetter-Vardy assignment objective only: weighted score versus doubled interpolation cost, with integer weights as scaled reliabilities and threshold T>0. It does not reprove Koetter-Vardy interpolation or list inclusion (score above the weighted degree puts a codeword on the list), which is cited prior art; the contribution is which assignment is exactly optimal at each cost/threshold, when it is unique, and where the supported frontier has gaps. Cells are flattened (position,symbol) pairs, so no per-position symbol structure is used beyond the weights."
+}
