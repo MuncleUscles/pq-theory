@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact cube-attack superpoly frontier of the Keccak chi row: adjacent-pair constants, affine singletons, dimension budget",
+  "claim": "Summit T2 Keccak cube/integral infrastructure, core-only Lean 4.36 (imports []): a chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5. For output mask v, cube mask I and base x, cubeSum v I x is the superpoly value, the parity of parity(v &&& chi (x xor t)) summed over all t supported in I. Main theorem KeccakChiCube.result proves jointly: (1) every cube of dimension at least 3 has superpoly identically 0 for every mask and base; (2) every 2-dimensional cube has constant superpoly, and it equals 1 exactly for the five cyclically adjacent cube pairs {0,1},{1,2},{2,3},{3,4},{4,0} with the prescribed mask bit v_4,v_0,v_1,v_2,v_3 respectively set, giving exactly 80 nonzero (mask,cube) pairs; (3) every 1-dimensional cube superpoly is the explicit affine formula in the theorem, with constant term parity(v&&&I) xor parity(v&&&sh I 2) and linear coefficients parity(v&&&sh I 1), parity(v&&&sh I 2) on the two neighbouring base coordinates; (4) any list of rows each carrying superpoly value 1 at base 0 has total cube dimension at most twice the number of rows, sharp for 320 copies of the extremal row (v,I)=(16,3) with total dimension 640. No sorry/native_decide/bv_decide; axioms propext and Quot.sound only; lean --trust=0 exits 0.",
+  "novelty": "Cube attack / superpoly is a distinct cryptanalysis family from the differential, boomerang, DLCT, Walsh, joint-differential and monomial-division row laws already on the pq-theory ledger, and from the integral census: the integral work counts odd cube integrals by dimension, whereas this result classifies the superpoly itself as a function of the base point. The new content is the exact dimension frontier with mechanism: dimension-two superpolys are constant and nonzero only on cyclically adjacent cube pairs with one prescribed mask bit (80 pairs, not merely a count of odd integrals), dimension-one superpolys have the stated closed affine form with explicit constant and linear coefficients, and these row facts lift to a sharp total cube-dimension budget of two per row for any list of rows carrying a nonzero constant superpoly. Three-gate dedup on 2026-12-14 (353 credited research slugs, bricks index, 507 open and 590 closed PR titles plus quoted GitHub search) found zero hits for cube attack, superpoly, cube tester and cube distinguisher on pq-theory.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/522",
+      "relationship": "Exact integral census of the chi row: odd-integral counts by cube dimension and the dimension-3 threshold, with component ANF degree 2. It counts integrals over affine cubes; it does not classify the superpoly as a function of the base point, give the adjacent-pair mask-bit criterion for nonzero constant superpolys, the dimension-one affine formula, or the per-row dimension budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/626",
+      "relationship": "Exact one-round second-derivative census over the 320-row chi layer after a linear layer, with row-pair support-weight counts. Second derivatives are the dimension-two cube sums at the level of full output differences; this submission instead fixes an output mask and classifies which mask/adjacent-cube pairs give superpoly 1, plus dimension-one affine superpolys and the list dimension budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited joint two-differential kernel spectrum of the chi row (750/120/60). Differential observation ambiguity, not cube summation of a masked component; no superpoly classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/727",
+      "relationship": "Exact monomial-product division spectrum of chi component products by mask adjacency. Division-property monomial support of component products; it does not evaluate cube superpolys, their constancy/affinity by cube dimension, or the adjacent-pair nonzero criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/655",
+      "relationship": "Exact linear structures of masked chi components. A linear structure is a direction in which a component derivative is constant; the present dimension-one formula gives every singleton-cube superpoly explicitly, including nonconstant affine cases, and adds dimension-two adjacency and the dimension budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Exact Walsh spectrum of the chi row with interval-mask dichotomy. Linear approximation correlations of components; no cube summation or superpoly frontier."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi cube-attack superpoly classification and cube-dimension budget for integral/cube trail analysis.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup on 2026-12-14: all 353 credited research submission slugs on the research branch, the bricks index (1136 bricks, 71 pq-theory), and 507 open plus 590 closed pq-theory PR titles, followed by quoted GitHub PR search for cube attack, superpoly, cube tester and cube distinguisher, all returning zero hits. The adjacent-pair criterion, 80-pair count and affine singleton formula were first computed by exhaustive enumeration outside Lean, then formalised core-only and kernel-checked; the enumeration is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published cube-attack analyses of Keccak is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-cube-superpoly-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-keccak-chi-cube-superpoly-frontier.json --lean; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): three-gate prior-art screening, exhaustive enumeration of the superpoly classification, core-only Lean 4.36 formalisation with kernel decision for the row laws and induction for the row-list dimension budget, and submission record preparation."
+  },
+  "limitations": "Row-level superpoly classification plus an abstract list-of-rows dimension budget: it does not by itself give a multi-round Keccak-f[1600] cube distinguisher, because theta/rho/pi mixing between chi layers is not modelled, and the 320-row sharpness witness is a list of identical extremal rows rather than a cube in the full 1600-bit state with a single output mask. Dimension at least three vanishing is the known integral threshold mechanism for quadratic components; the claimed new content is the dimension-one affine formula, the dimension-two adjacent-pair mask-bit criterion with its 80-pair count, and the sharp per-row dimension budget. No claim is made about published cube-attack literature outside the ethpq ledgers."
+}
