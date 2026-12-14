@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: adaptive RS local correction with f corrupted answers needs at least k+2f queries, adaptivity gains nothing (formal)",
+  "claim": "Exact adaptive corrupted-query frontier for Reed-Solomon local correction (Summit T5), every dimension k >= 1, every number f of corrupted answers, over any field, at any target point. Adaptivity gains nothing over a fixed query set: no deterministic adaptive decoder making at most k+2f-1 queries away from the target can local-correct when up to f answers may be corrupted. An adversary keeps two candidate codewords with target values 0 and 1 alive within the corruption budget, answering 0 while rebuilding a locator candidate through the first k-1 forced points, then balancing corruption charges between the two candidates for the remaining queries, so the decoder output is wrong for one candidate within f corruptions. The bound is sharp: k+2f answers suffice by the fixed-set transcript uniqueness of #758, so the adaptive query frontier is exactly k+2f.",
+  "novelty": "Adaptive queries under corruption are absent from this track: title sweep of all 1037 pq-theory PR titles to #1037 on 14 Dec 2026, body search adaptive corrupted queries Reed Solomon, searching with lies polynomial, Ulam game Reed Solomon, adaptive queries lies local correction, faulty oracle polynomial reconstruction queries and adaptive local correction errors (all zero). Nearest is corrupted-answer RS recovery #758, which prices a fixed query set at exactly k+2f and explicitly leaves adaptive choice under corruption unpriced; the adversary here shows adaptivity cannot beat the fixed-set bound. Also nearest are adaptive RS local correction with exact answers #985 (f = 0, frontier k-1 versus k), its dimension-two and dimension-three cases #708 and #902, line recovery from corrupted answers #713 (dimension two, fixed transcript) and the adaptive query budget for proximity tests #389 (acceptance thresholds, not local correction under lies).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/758",
+      "relationship": "RS recovery from corrupted query answers at a fixed query set, exact k+2f frontier; adaptive choice under corruption explicitly not priced. This submission prices it: adaptivity gains nothing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/985",
+      "relationship": "Adaptive RS local correction exact query frontier with exact answers, k-1 queries impossible and k sufficient. Corrupted answers are outside its statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/713",
+      "relationship": "RS line recovery from e-corrupted query answers, dimension two fixed transcript. Adaptive general-dimension local correction under lies is not stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/389",
+      "relationship": "Adaptive query budget for Reed-Solomon proximity tests: adaptivity cannot beat the subset budget for acceptance. Local correction of a target value under corrupted answers is not treated."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon local correction: adaptive queries with f corrupted answers need exactly k+2f, adaptivity gains nothing.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory post-quantum cryptographic theory track, Summit T5 Reed-Solomon proximity gaps",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Track territory covering Summit T5 Reed-Solomon proximity, list decoding and local correction, whose adaptive corrupted-query frontier is proved here.",
+        "priority_evidence": "Fixed-set corrupted-answer recovery #758 and exact-answer adaptive local correction #985 predate this formalization."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over pq-theory (all 1037 PR titles to #1037; body search adaptive corrupted queries, searching with lies, Ulam game, faulty oracle, adaptive local correction errors, all zero). Nearest #758 fixed query set k+2f with adaptivity explicitly unpriced, #985 adaptive exact answers. The adaptive lower bound at k+2f-1 queries with f corruptions via locator forcing plus charge balancing, formalized in Lean, is the contribution; sharpness is by #758."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-adaptive-corrupted-query-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-adaptive-corrupted-query-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact) in about 12 seconds, sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the adaptive corrupted-query lower bound for Reed-Solomon local correction in Lean: an adversary maintaining two candidates (zero and a rebuilt locator, then charge balancing) forces a wrong output within f corruptions against any deterministic adaptive decoder with at most k+2f-1 queries. No credited dependency is reused. Prepared with AI assistance."
+  },
+  "limitations": "Deterministic decoders only, querying points other than the target, with at most f corrupted answers along the executed path; randomized local correction, erasures combined with corruption in the adaptive model, and list-output decoders are outside the statement. Sharpness at k+2f is by the fixed-set transcript uniqueness of prior art #758, not reproved here; no explicit decoding algorithm is formalized."
+}
