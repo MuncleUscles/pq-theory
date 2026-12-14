@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 exact Keccak RX-differential frontier: rotation-XOR pairs through theta/rho/pi/chi/iota, iota defect and zero-difference iff",
+  "claim": "For a Keccak-f[1600] state A (5x5 lanes of 64 bits) and an RX pair A' = rot_t(A) xor Delta, where rot_t rotates every lane by t bit positions: the linear layer theta/rho/pi (for every rho offset table) maps the pair exactly to rot_t(lin A) xor lin(Delta); the chi layer at slice z is exactly the chi row of the base row at slice z-t xored with the Delta row at slice z, while rot_t(chi A) is the chi row of the base row alone; iota adds exactly the defect Delta xor dfc, where dfc is supported on lane (0,0) with value rc(z) xor rc(z-t); any number of iota-free rounds commutes with rot_t; one full round satisfies rot_t(rnd_rc A) = rnd_{rot_t rc}(rot_t A), and rotation commutes with the full round for all states iff rc is t-rotation-invariant. For the single-bit constant rc = [z=0] and t=1 the defect is true exactly at z in {0,1} and rotation does not commute with the round.",
+  "novelty": "Three-gate search 2026-12-15: credited bricks index (generated 2026-12-14T15:16Z; 2,463 bricks, 353 on pq-theory) has zero titles matching rotational, RX-differential or rotational-xor; the 2,424-record settled index of the other five tracks has zero rotational records; GitHub PR search on pq-theory returns zero for RX-differential and for the theorem name, and exactly two rotational PRs, both open and both about the Delta=0 symmetry only (#620 commutation/iff, #394 symmetry-breaking defect at least 2). The essential new step is the exact propagation law for arbitrary nonzero RX difference Delta through every round stage: Delta transforms by the linear layer itself, chi becomes a row differential against the rotated base row, and iota contributes an explicit supported defect term, with the zero-difference commutation iff as the boundary case and a sharp single-bit defect support {0,1}. No credited or open record states an RX-pair propagation law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/620",
+      "relationship": "Closest prior work: open PR proving theta/rho/pi/chi commute with lane rotation and full-round commutation iff the round constant is rotation-invariant. That is the Delta=0 symmetry; it does not track an arbitrary RX difference Delta through the linear layer, chi row and iota defect as proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/394",
+      "relationship": "Open symmetry-breaking classification: iota alone breaks slice rotation with defect at least 2 and chi alone breaks complementation. It bounds a symmetry defect but gives no exact RX-pair stage formulas for arbitrary Delta and arbitrary rho offset table."
+    },
+    {
+      "reference": "Credited pq-theory trail-weight bricks, e.g. PR 92 (3-round weight at least 32) and PR 140 (4-round weight at least 37) in bricks index 2026-12-14",
+      "relationship": "Ordinary XOR differential trails and restriction-weight lower bounds toward T2. RX pairs relate states by rotation plus XOR, a different relation whose exact stage propagation is classified here; no trail-weight bound is claimed or reused."
+    },
+    {
+      "reference": "Morawiecki, Pieprzyk and Srebrny, Rotational Cryptanalysis of Round-Reduced Keccak, FSE 2013",
+      "relationship": "Literature origin of rotational cryptanalysis of Keccak, where iota constants are the obstruction. This bundle machine-checks the exact RX-difference propagation formulas and the zero-difference iff boundary in core Lean; it does not reprove their attack complexities."
+    }
+  ],
+  "research_direction": "T2 Keccak differential cryptanalysis: exact rotational-XOR (RX) differential propagation through the Keccak-f[1600] round.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/620",
+        "title": "Summit T2: Keccak rotational symmetry: theta/rho/pi/chi commute with lane rotation, full round iff constant rotation-invariant, iota sole breaker",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest open prior work on the Delta=0 rotational symmetry; no definitions or proof were imported or transcribed, and the RX Delta propagation law is the new content.",
+        "priority_evidence": "GitHub PR search 2026-12-15: rotational returns exactly #620 and #394, both open; RX-differential and keccak_rx_exact_frontier return zero."
+      }
+    ],
+    "discovery_basis": "Searched credited bricks (2,463 total, 353 pq-theory, generated 2026-12-14T15:16Z) and the 2,424-record settled index for rotational/RX terms (zero hits), and GitHub pq-theory PR titles for RX-differential, rotational-xor, rotational and the theorem name (zero, one symmetry-breaking, two symmetry, zero respectively) on 2026-12-15; the arbitrary-Delta RX propagation family was absent from all three gates and is disjoint from the WOTS leaf-reuse claim family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rx-differential-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-rx-differential-exact-frontier.json --lean. Locally verified with Lean 4.36.0, core imports only (imports []), lean --trust=0 exit 0; #print axioms gives exactly propext, Classical.choice, Quot.sound. Static statement estimate replicated from the estimator formula: 11,195 B (raw spec 1,755 B, 22 typeclass ops)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4F904966121DB3B2504cF8C14887E208598a10FA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse agent formalized the Keccak RX-differential propagation law in core Lean (state, rotation, theta/rho/pi/chi/iota stage formulas, iota defect, iterated iota-free commutation, full-round formula and zero-difference iff, single-bit sharp defect), proved it with no sorry/native_decide/bv_decide, and verified it locally on Lean 4.36.0 with the allowed axiom set."
+  },
+  "limitations": "The rho offset table and round constant are universally quantified parameters, so the result is the exact RX propagation law for every offset table and constant rather than a numeric trail-weight or attack-complexity bound for the pinned Keccak-f[1600] constants; instantiating the standard offsets/constants is immediate but no differential probability, hull sum or multi-round RX trail weight is claimed. The chi stage is an exact row identity, not a DDT fiber count."
+}
