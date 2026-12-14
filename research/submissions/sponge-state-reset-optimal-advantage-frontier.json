@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact state-reset sponge frontier - rate-reset diagonal vs capacity-reset zero-resonance, unique optimal tests, worse iff r(c-r+2)>2",
+  "claim": "Rs.optimal (core Lean, imports []): rate alphabet size r>=2, capacity size c>=1, uniform permutation of the r*c states, start (0,0), squeeze a with hidden capacity k, then reset one state component before the second call and squeeze b. Rate-reset (second input (0,k), capacity carried over) and capacity-reset (second input (a,0), rate carried over) are treated in one theorem. In the exact weighted outcome count (denominator r*c*(r*c-1) per rate pair; resonant outcomes, where the second input returns to (0,0) - k=0 for rate-reset, a=0 for capacity-reset - and b=a is forced, carry weight r*c-1), the scaled signed advantage adv_m(D) = r*real_m(D) - c*(r*c-1)*|D| of every Boolean test D on (a,b) satisfies: rate-reset adv <= r*c*(r-1)^2, attained uniquely (on all cells) by the diagonal test b=a; capacity-reset adv <= c*(r-1)*(r*c+r-2), attained uniquely by accept iff (b=a) <-> (a=0), i.e. the zero-resonance cell (0,0) plus every off-diagonal cell with a!=0. The exact difference of the two maxima is c*(r-1)*(r*(c-r+2)-2), so clearing the capacity leaks strictly more than clearing the rate iff r*(c-r+2) > 2, with equality of the maxima on the frontier r*(c-r+2)=2. Cell gains are c*(r-1)^2 / -c*(r-1) on diagonal/off-diagonal cells for rate-reset, and c*(r-1)*(r*c-1), -c*(r*c-1), -c*(r-1), c on the (0,0), (0,b!=0), (a!=0,b=a), (a!=0,b!=a) cell types for capacity-reset, forcing both optimal tests and their uniqueness.",
+  "novelty": "First exact frontier for deterministic state-component reset between sponge squeezes on the T2.5 ladder, and the first comparison of which component is safer to clear: rate-reset resonance is hidden (k=0) and gives a diagonal test, capacity-reset resonance is visible (a=0) and flips the sign of every off-diagonal cell with a!=0 to +c, producing the non-equality-pattern optimal test (b=a)<->(a=0) and a sharp worse-reset frontier r*(c-r+2)>2 that depends on the rate/capacity balance, not just on r or c alone. Three-gate screen 2026-12-15: research branch 367 credited slugs contain no reset/restart slug; GitHub 766 open + 384 merged PR titles (1376 total screened) contain no reset/restart sponge title; bricks index search for reset returns no pq-theory sponge brick. No credited or open result clears a state component between squeezes, so neither optimal test nor the comparison frontier follows from squeeze-orbit, feedback, reseeding, rollback, fault, or overwrite results.",
+  "prior_art": [
+    {
+      "reference": "PR #1121 sponge-feedback-duplex-torsion-frontier (open, in judging): exact optimal advantage of output-feedback duplex sponge, 2-torsion resonance",
+      "relationship": "Feedback absorb makes the second input (2a mod r,k) depend on the squeezed block in a cyclic rate group; resonance needs 2a=0 and k=0. Here nothing is absorbed and there is no rate-group arithmetic: one component is deterministically cleared, resonance is k=0 resp. a=0, and the new content is the two-mode dichotomy with the exact worse-reset frontier r*(c-r+2)>2."
+    },
+    {
+      "reference": "PR #1125 sponge reseeding after state compromise (open): reseeding heals at most c/r, exact cap for any fresh blocks",
+      "relationship": "Reseeding injects fresh entropy after compromise and bounds healing. Here no fresh entropy is injected; a component is cleared to zero, and the exact optimal distinguishing advantage and unique optimal test for both clearing choices are determined."
+    },
+    {
+      "reference": "PR #1087 leaky-capacity sponge rollback frontier (open): optimal repeat (c+r-2)/(rc-1) independent of the leak split",
+      "relationship": "Rollback with a leaked capacity split and a repeat test. Here the reset is exact and deterministic (component set to zero, no leak parameter), both rate- and capacity-reset are solved, and the optimal tests are proved unique with a comparison frontier."
+    },
+    {
+      "reference": "PR #1090 sponge capacity-fault detection frontier (open): advantage (r-1)/(rc-1) iff first rate equals initial rate",
+      "relationship": "A capacity fault is detected only on a rate coincidence. Here reset is an intentional mode applied between squeezes in both components; capacity-reset advantage comes from the visible a=0 resonance plus positive off-diagonal gains for all a!=0, not from fault detection."
+    },
+    {
+      "reference": "PR #894 overwrite-sponge collapse (open): rate history erased, c+1 distinct states force a full-state collision, c sharp",
+      "relationship": "Overwrite absorb erases rate history across many absorbed states and forces collisions. Here a single squeeze-reset-squeeze pair is analyzed exactly as a distinguisher; no collision forcing and no absorb phase."
+    },
+    {
+      "reference": "three-block-squeeze-optimal-advantage-dichotomy (credited) and PR #710 two-block length extension (open)",
+      "relationship": "Plain squeeze orbit and chosen-block length extension have cell laws by equality pattern of distinct states. Resetting a component creates a return-to-initial-input resonance (hidden for rate-reset, visible for capacity-reset) whose sign pattern, unique optimal tests, and worse-reset frontier are not implied by equality-pattern laws."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: state-reset squeeze exact optimal advantage and reset-mode dichotomy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate screen 2026-12-15: research branch 367 credited slugs, GitHub 766 open + 384 merged PR titles/heads (1376 total), bricks index reset search (no pq-theory sponge brick). Formulas and optimal tests brute-force verified by enumerating all permutations for (r,c) in {(2,1),(2,2),(3,2),(4,2),(3,3),(5,2),(2,5)} before formalization. Proof written from scratch in core Lean (imports []), verified locally Lean 4.36.0 --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-state-reset-optimal-advantage-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-state-reset-optimal-advantage-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 (exit 0, axioms propext/Classical.choice/Quot.sound, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original gap analysis, statement design, brute-force verification and Lean proof by the submitting agent.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Two squeezes with a single deterministic component reset, known start state (0,0), uniform random permutation in the exact weighted counting model; no claim for repeated resets, partial/randomized clearing, fresh-entropy reseeding, keyed or secret-IV variants, quantum adversaries, or concrete Keccak parameters. The result is a distinguisher frontier for reset modes, not a security proof for any deployed sponge construction."
+}
