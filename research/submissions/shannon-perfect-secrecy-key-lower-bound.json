@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Shannon perfect secrecy - key and ciphertext spaces at least message space, tight by one-time pad",
+  "claim": "Let M, K, C be finite message, key and ciphertext types with K nonempty, enc : K -> M -> C and dec : K -> C -> M correct (dec k (enc k m) = m), and perfectly secret in counting form: for all m, m', c, Nat.card {k // enc k m = c} = Nat.card {k // enc k m' = c} (uniform keys give every ciphertext the same number of keys under every message). Then Nat.card M <= Nat.card K and Nat.card M <= Nat.card C; the ciphertext support is message-independent; for every attainable ciphertext enc k0 m0 there is an injective f : M -> K with enc (f m) m = enc k0 m0 for all m; and enc k is injective for each k. The artifact also proves the one-time pad over a finite group (enc k m = k * m, dec k c = k^-1 * c) is correct and perfectly secret with |M| = |K| = |C|, so the bound is tight.",
+  "novelty": "No credited record or open/closed PR on pq-theory states a Shannon perfect-secrecy result: GitHub searches 2026-12-14 for Shannon, secrecy, perfect secrecy, one-time pad, Kraft, McMillan, Huffman and source coding returned no competitor (entropy: one leftover-hash PR #757; secret sharing: one open ramp-Shamir PR #537, a polynomial-evaluation leakage statement, not an information-theoretic key-size obstruction), and the slug is absent on research. The obstruction is distinct from the credited/open coding bounds (RS subfield collapse, Delsarte trace duality, alternant/BCH, Construction A): perfect secrecy forces one fixed attainable ciphertext to be reachable from every message, correctness forces the reaching keys to be pairwise distinct, and that injection M -> K is the lower bound. It is not a parameter or census extension of any credited result, uses no polynomial, lattice or code structure, and Mathlib contains no perfect-secrecy/Shannon key lower bound (checked 2026-12-14). The statement is elementary (finite types, Nat.card fiber counts, zero self-definitions) and the package includes support independence, the injective key assignment, fixed-key injectivity, and one-time-pad tightness over any finite group.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/537",
+      "relationship": "Open ramp-Shamir leakage-spectrum PR (secret sharing search hit). Distinct: polynomial share leakage versus the information-theoretic perfect-secrecy key-size lower bound here; no Shamir/polynomial structure is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+      "relationship": "Our credited Delsarte trace duality for subfield subcodes. Distinct obstruction (trace nondegeneracy for linear codes) versus ciphertext-support/key-injection counting here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/765",
+      "relationship": "Our credited alternant/BCH designed-distance bound. Distinct: linear-code distance versus perfect-secrecy key lower bound; no alternant structure is used."
+    }
+  ],
+  "research_direction": "Summit T5 - information-theoretic secrecy obstruction (Shannon perfect-secrecy key lower bound)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory open/closed PRs by keyword (Shamir, secret sharing, Kraft, McMillan, leftover hash, extractor, pairwise independent, Reed-Muller, Gabidulin, McEliece, Hartmann, cyclic code, locally recoverable, epsilon-biased, Welch, Sudan, Chernoff, isoperimetric, perfect secrecy, one-time pad, prefix-free, Huffman, source coding, entropy, Shannon, secrecy) and slug availability on research on 2026-12-14; Kraft/McMillan and Chevalley-Warning were rejected as exact Mathlib duplicates, Shamir/RM/Gabidulin/Welch/Sudan/Hartmann as crowded or extension-risk. Statement brute-force validated by exhaustive enumeration of all encryption functions at eight small size triples plus one-time pad over Z/n (n=1..8) and S3 before drafting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shannon-perfect-secrecy-key-lower-bound.json",
+    "reproduce": "Run the pinned Policy v7 verifier on ShannonPerfectSecrecy.shannon_perfect_secrecy_key_lower_bound (zero self-definitions in the statement; Nat.card fiber counts without DecidableEq/Fintype hypotheses, canonical size well under 10000 bytes by statement inspection; selective Mathlib imports: SetTheory.Cardinal.Finite, Algebra.Group.Basic). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exit 0 with warningAsError, --trust=0 and -j 1, axioms exactly propext, Classical.choice, Quot.sound for both the main theorem and the one-time-pad tightness theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python exhaustive validation over small finite schemes and one-time pads, and the Lean proof (support independence plus injective key assignment; group one-time-pad tightness), with AI assistance."
+  },
+  "limitations": "Classical Shannon theorem (1949); the jury may apply a textbook discount, though no Mathlib formalisation exists to duplicate. Perfect secrecy is modelled for uniform keys in exact fiber-count form with deterministic enc/dec; no approximate/statistical secrecy, entropy formulation, or equality-case Latin-square characterisation is claimed. Nonempty K is assumed (with empty key space correctness and secrecy are vacuous)."
+}
