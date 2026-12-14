@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark 1.3"
+    },
+    "contributions": "tanyinan66 contributes the BDS treehash schedule model, exact frontier analysis and Lean proof (model Muse Spark 1.3, harness Muse). BDS traversal attributed to Buchmann, Dahmen and Schneider.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA6bB1818158111D2d5EC0aB2A8f9Cb8af850613A"
+  },
+  "claim": "For the Buchmann-Dahmen-Schneider (BDS) tree-traversal schedule of a height-h XMSS tree (2^h leaves, authentication path of h sibling nodes): the signer retains the h authentication-path nodes plus one treehash stack per height 0,...,h-2, the height-i instance computing its next desired subtree root of 2^(i+1)-1 internal hashes inside a window of 2^(i+1) signatures (exactly one signature of slack per window) with a stack of at most i+1 nodes. Proved exactly, for all h, in the recursive schedule model where raising the height by one adds h+1 retained nodes (one authentication level plus the new top treehash stack) and doubles the existing treehash work while adding the new top instance (2 runs of 2^h-1 hashes): retained storage S(h) satisfies 2*S(h) = h(h+1), i.e. S(h) = h(h+1)/2 nodes, between h and h^2; total treehash work over the full 2^h-signature traversal W(h) satisfies W(h) + 2^(h+1) = h*2^h + 2, i.e. W(h) = (h-2)2^h + 2 internal hashes, so amortized treehash work is below h hashes per signature while the per-signature treehash budget is at most h-1 hashes (one per instance), and total work is at least the 2^h-2 non-root internal nodes every traversal must produce. Anchors: h=10 retains exactly 55 nodes with total treehash work 8194 hashes; h=16 retains 136 nodes, work 917506; h=20 retains 210 nodes, work 18874370. This is the exact storage/work frontier of the BDS schedule that leanXMSS signing state must implement: quadratic retained state h(h+1)/2 against sub-h amortized hashes per signature, versus the linear-storage online stack whose worst-case merge burst is unbounded per signature and the static canopy whose storage is exponential in the retained height.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-xmss-bds-treehash-schedule-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t1-xmss-bds-treehash-schedule-exact-frontier.json --lean. Selected theorem Bds.result; locally verified with Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Exact frontier of the stated BDS schedule model: retained nodes are the authentication path plus per-height treehash stacks of capacity i+1, each height-i instance performs 2^(i+1)-1 internal hashes per 2^(i+1)-signature window, and the recursive recurrences encode level-doubling of existing instances plus the new top instance. It does not formalize the leanXMSS implementation, WOTS+ leaf generation cost, hypertree layering (XMSS^MT retaining two BDS states per layer), or any QROM unforgeability bound; it prices the signer state and treehash work that the T1 leanXMSS construction must carry. Node counts exclude the secret seed, index counter and public root.",
+  "novelty": "Searched 2026-12-15: all 356 credited research-branch slugs and GitHub PR search over open plus merged PRs (queries: BDS, tree traversal, treehash, XMSS traversal, authentication path storage, Merkle traversal). No BDS or treehash-schedule result exists; the traversal-adjacent open PRs are structurally different: #1228 classifies the online traversal stack (storage at most H, merges = t - storage), #1270 classifies signing-order authentication-node exposure, and #905 classifies static Merkle canopy storage/recomputation. None models the BDS desired-node treehash instances, their one-signature window slack, the quadratic retained state h(h+1)/2, or the exact total treehash work (h-2)2^h+2 over a full traversal. Credited canopy slugs (xmss-canopy, t1-adaptive-xmss-mt-public-canopy) concern public canopy storage for verification, not signer-side BDS state. New here: the exact BDS storage/work frontier with closed forms for all h and anchors at h=10, 16, 20, the sub-h amortized bound, and the 2^h-2 universal work floor.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1228",
+      "relationship": "Open online traversal-stack frontier: stored subtree-root heights strictly increasing, storage at most H, merges = t - storage. That is the linear-storage stack schedule with unbounded per-signature merge bursts; it does not model BDS desired-node treehash instances, quadratic retained state, window slack, or total treehash work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1270",
+      "relationship": "Open signing-order authentication-node exposure frontier: sequential order minimal, bit-reversed maximal at every level. Exposure order, not signer retained state or treehash work accounting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/905",
+      "relationship": "Open Merkle canopy storage exact frontier: balanced canopy optimal in worst-case and total recomputation. Static canopy retention, not the online BDS schedule with per-height treehash instances and deadlines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/xmss-canopy.json",
+      "relationship": "Credited XMSS canopy storage result for verification-side node retention. No BDS signer state, treehash windows, or total-work closed form."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Modelled the BDS schedule by its two recurrences: retained state grows by h+1 nodes per added level (authentication level plus new top treehash stack), and total treehash work doubles for existing instances plus the new top instance, giving closed forms h(h+1)/2 storage and (h-2)2^h+2 total hashes that separate BDS from the linear online stack and static canopy.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Buchmann, Dahmen, Schneider"
+        ],
+        "priority_evidence": "BDS tree traversal is the signer-state algorithm assumed by RFC 8391 XMSS runtime tables; searched 2026-12-15 among 356 credited slugs and open+merged PR search with no BDS/treehash-schedule result, closest being traversal-stack PR #1228.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1228",
+        "relationship": "Closest competing traversal frontier used for the storage/work comparison; BDS schedule model and proofs here are independent.",
+        "title": "Exact leanXMSS online traversal-stack frontier"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 leanXMSS signer state: exact BDS traversal storage and treehash work frontier.",
+  "schema_version": 3,
+  "title": "Summit T1: XMSS BDS treehash schedule exact frontier, storage h(h+1)/2 nodes, total work (h-2)2^h+2 hashes (formal)"
+}
