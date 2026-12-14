@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "RSA accumulator witness-update budget: exact multiplier iff inserted-prime product, stale witness verifies iff no insertion",
+  "claim": "Exact witness-update budget for RSA accumulators, with the accumulator structure inside the theorem. Core-only Lean 4.36 (imports []): base g > 1 in Rat, a member with prime representative p >= 1 and pre-insertion membership witness pw g E (E >= 1, so raising the witness to p gives the old accumulator pw g (p * E)), and a list l of inserted prime representatives, each at least 2, giving the new accumulator pw g (p * E * prodL l). AC.main proves jointly: (1) updating the witness by an exponent multiplier Q' and raising to p verifies against the new accumulator if and only if Q' is exactly prodL l, the product of the inserted representatives -- no smaller, larger or substitute multiplier ever verifies, by strict monotonicity (hence injectivity) of exponentiation at base g > 1; (2) a stale, un-updated witness verifies if and only if l is empty, i.e. iff there was no insertion at all; (3) omitting any one inserted factor from the multiplier never verifies; (4) t insertions force a multiplier of at least 2^t, the updated witness exponent E * prodL l is at least E * 2^t, and the 2^t bound is attained (all representatives equal to 2); (5) the pre-insertion witness exponent E itself is unique. Both budgets -- the exact multiplier and the 2^t growth floor -- are sharp, with no group-order, factoring or primality hypothesis beyond representatives at least 2.",
+  "novelty": "Checked the credited pq-theory evidence index (567 entries) and open PR titles (320 open, base research, up to #866) on 2026-12-14: keyword checks for accumulator, membership witness, witness update and the word RSA give no credited or open accumulator witness-update budget; the nearest items are a commitment hiding-binding tradeoff, Merkle multiproof size and Merkle root binding, distinguished in prior_art. That RSA accumulators (Benaloh-de Mare), dynamic accumulators with witness updates (Camenisch-Lysyanskaya) and accumulator batching/witness maintenance (Boneh-Bunz-Fisch) are standard is disclosed as such. The new content claimed here is the exact joint budget formalized core-only with the accumulator ontology inside the statement: the if-and-only-if forcing of the update multiplier to equal the inserted-prime product, the stale-witness iff (verifies iff no insertion), the impossibility of omitting any single inserted factor, the sharp 2^t multiplier growth floor for t insertions, and uniqueness of the witness exponent. This is a witness-maintenance budget for accumulators, distinct from Merkle path/multiproof size and commitment hiding-binding budgets.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/759",
+      "relationship": "Open: commitment hiding-binding exact tradeoff 2|R| <= 2*equivocal + dev. Commitment randomness/equivocation budget; no accumulator, membership witness or witness-update multiplier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/554",
+      "relationship": "Credited: Merkle multiproof size exact ancestor-count formula with sharp min/max. Tree authentication node count; no exponent multiplier or witness freshness budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/529",
+      "relationship": "Credited: Merkle root binding iff leaf/node domain separation, exact pruning count. Hash-tree binding; no accumulator witness update."
+    },
+    {
+      "reference": "J. Benaloh and M. de Mare, One-way accumulators: a decentralized alternative to digital signatures, EUROCRYPT 1993",
+      "relationship": "Standard background: RSA-style one-way accumulators, membership witness raised to the member representative. Disclosed; the exact update-multiplier budget and core-only formalization here are the claimed content."
+    },
+    {
+      "reference": "J. Camenisch and A. Lysyanskaya, Dynamic accumulators and application to efficient revocation of anonymous credentials, CRYPTO 2002",
+      "relationship": "Standard background: dynamic accumulators with witness updates under insertions/deletions. Disclosed; no revocation or anonymity claim is made here."
+    },
+    {
+      "reference": "D. Boneh, B. Bunz and B. Fisch, Batching techniques for accumulators with applications to IOPs and stateless blockchains, CRYPTO 2019",
+      "relationship": "Standard background: accumulator batching and witness maintenance costs. Disclosed; the exact iff multiplier forcing and 2^t floor formalized here are the claimed content."
+    }
+  ],
+  "research_direction": "Exact witness-update multiplier budget for RSA accumulators: multiplier must equal inserted-prime product, at least 2^t for t insertions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory evidence index (567 entries) and open PR titles (320, base research) on 2026-12-14: keyword checks for accumulator/membership witness/witness update/RSA give no accumulator witness-update budget; near neighbours are commitment hiding-binding and Merkle multiproof/root-binding budgets. RSA accumulators, dynamic witness updates and accumulator batching are standard and disclosed in novelty/prior_art; the exact iff characterisation, the sharp 2^t floor and the core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rsa-accumulator-witness-update-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on AC.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: exponent arithmetic at a rational base g > 1, where exponentiation is strictly monotone and hence injective; this is the exponent layer of an RSA accumulator, not arithmetic in a finite RSA group Z_N^*, where exponents are taken modulo the group order and distinct multipliers could in principle agree modulo that order -- no factoring, strong-RSA, group-order or computational soundness claim is made. Prime representatives are abstract naturals at least 2: primality, distinctness and hash-to-prime encoding are not modelled, which is why the 2^t floor is attained at all representatives equal to 2 (distinct primes would force a larger, primorial-type floor). Only insertions are treated: no deletion, non-membership witness, batch membership proof or revocation claim is made. The result is the exact exponent budget that witness maintenance under insertions must respect: the multiplier is forced to be the full inserted product, stale or partially updated witnesses never verify, and t insertions force at least 2^t multiplier growth."
+}
