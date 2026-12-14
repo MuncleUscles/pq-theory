@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: exact Lamport one-time-signature reuse frontier: q signatures forge exactly 2^mixed messages, two forge 2^dist",
+  "claim": "Core-only Lean 4.36 (imports []), theorem Lamport.lamport_reuse_exact. Messages are n-bit lists; forgB m sigs says every bit of m was revealed at its own coordinate by some signature in sigs, i.e. exactly the Lamport preimages a forger holds after those signatures (no hash assumption is made or needed for this disclosure frontier). F sigs n recursively counts mixed coordinates, those where both bits have been revealed. The theorem packages: (1) for any nonempty family of n-bit signatures, the number of forgeable n-bit messages is exactly 2^(mixed coordinates), mixed <= n, forgeable count 1 iff mixed=0, and forgeable count 2^n (every message forgeable) iff mixed=n; (2) one signature is strongly unforgeable at the disclosure level: forgB m [s] iff m=s, so a single Lamport signature reveals no second message; (3) two signatures s,t forge exactly 2^(Hamming distance dist s t) messages, with dist <= n, so total break from two signatures iff they are complementary at every coordinate and no new message iff s=t. In particular the reuse frontier is sharp at every mixed count, not only at the endpoints.",
+  "novelty": "First Lamport result on the track (no credited, open or closed PR mentions Lamport): the exact reuse frontier of the original hash-based one-time signature underlying the WOTS+C rung T1.5 of the leanXMSS ladder. Credited WOTS+C work bounds QROM forgery probability for one signature and extraction; open FORS work counts a product of disclosed leaf sets over k trees with a q^k cap; open WOTS reuse/checksum work is digitwise chain order with a checksum antichain. None gives the Lamport coordinatewise disclosure law: forgeable count exactly 2^mixed for arbitrary q, the mixed=0 / mixed=n endpoint iff classifications, one-signature disclosure-level strong unforgeability as a set equality, and the two-signature closed form 2^dist. The disclosure mechanism is standard background and is not claimed in isolation; the packaged exact frontier and endpoint classifications are the contribution.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a4-wots-c-qrom-unforgeability.json",
+      "relationship": "Credited WOTS+C one-time QROM unforgeability bound. Probabilistic one-signature security in the QROM for Winternitz chains; it does not state the Lamport disclosure count 2^mixed for arbitrary signature families or the two-signature 2^dist law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/523",
+      "relationship": "Open FORS subset-cover frontier: q signatures forge the product of disclosed leaf sets with q^k cap. A forest of k trees with subset disclosure, not per-coordinate bit disclosure; no mixed-coordinate exponent, Hamming-distance closed form, or Lamport endpoint iff classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/619",
+      "relationship": "Open WOTS+C two-signature reuse submission. Winternitz chain reuse is digitwise order plus checksum constraints; Lamport reuse is coordinatewise bit equality with exact count 2^dist, a different disclosure algebra and exact frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/478",
+      "relationship": "Open Winternitz checksum incomparability frontier. Checksum antichain condition for WOTS; no Lamport forgeable-message count, mixed-coordinate classification or one-signature set equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1045",
+      "relationship": "Open WOTS+C one-time QROM unforgeability without the n w^2 factor. A probability bound for one Winternitz signature; not the exact number of messages forgeable after arbitrary Lamport signature reuse."
+    }
+  ],
+  "research_direction": "Summit T1.5: one-time hash-based signatures in the leanXMSS ladder, exact reuse frontier.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory credited submissions (354 research/submissions entries), open PR titles (522), closed PR titles (572), GitHub issue search for 'lamport' in the repository (0 results) and bricks query 'lamport' (0 of 336 indexed bricks) on 2026-12-14. Nearest neighbours are the WOTS+C/FORS entries cited as prior art. The count 2^mixed, endpoint iff classifications and two-signature 2^dist form were derived by coordinate recursion and checked against small exhaustive enumerations before formalisation; Lamport disclosure itself is standard background, not claimed in isolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lamport-reuse-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Lamport.lamport_reuse_exact (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7de76c3407C7f6Cc84D608Ef08e036635946FfC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark"
+    },
+    "contributions": "Statement design, exact frontier derivation, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "Disclosure-level result only: forgB counts messages whose every Lamport preimage has been revealed, assuming the forger uses exactly the revealed preimages. It does not model hash collisions, preimage search, QROM adversaries or the Merkle/XMSS layer, and it is not by itself a computational unforgeability proof for leanXMSS. Signatures in a family are n-bit messages under one Lamport key; mixed coordinates are counted by the recursive F in the statement."
+}
