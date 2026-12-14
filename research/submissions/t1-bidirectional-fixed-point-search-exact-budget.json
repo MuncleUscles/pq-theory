@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T2: exact bidirectional fixed-point search budget, fresh queries optimal",
+  "claim": "FixedPointSearch.result: an adaptive strategy makes q forward or inverse queries to a uniform random permutation, always querying a fresh point (neither queried nor seen as an image; a fresh inverse query has the same transition by symmetry). With a fresh points and b dangling points (queried, not yet seen as an image), the number of failure transcripts (no queried point is fixed) is exactly dp q a b, where dp 0 a b = 1, dp (q+1) 0 b = fall b (q+1), dp (q+1) 1 b = b dp q 0 b and dp (q+1) (a+2) b = (a+1) dp q a (b+1) + b dp q (a+1) b, fall being the falling factorial. Adaptivity and direction choice are exactly useless: the count depends only on a and b. One dangling-point query, which can never succeed immediately, never beats one fresh query followed by fresh play: dp (q+1) a b <= a dp q (a-1) (b+1) + b dp q a b for a,b >= 1. Failure is impossible iff q > a+b, or q >= 1 with a = 1 and b = 0.",
+  "novelty": "Credited fixed-point work on this track is quantum compressed-oracle recording of fixed points and two-cycles, not the classical query budget. Adjacent permutation-inversion budgets are forward-query target search, a different event where inverse access trivialises the search; classical collision counts price distinct answers, not answers equal to the queried point. The new content is the exact two-parameter state law for fixed-point search: a failed fresh query answered in the fresh set eliminates two fresh points, answered in the dangling set eliminates one, and this asymmetry is exactly captured by dp. Direction choice between forward and inverse fresh queries and adaptivity are both exactly useless, a dangling query is proved never to beat a fresh query in one step, and the zero-failure threshold is characterised exactly. No open or credited classical bidirectional fixed-point search budget was found in pq-theory on 2026-12-14.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/310",
+      "relationship": "Credited sharp joint fixed-point and two-cycle recording in fresh compressed phase batches: quantum recording mass, not classical adaptive query transcripts or the fresh/dangling state law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/527",
+      "relationship": "Adjacent open exact adaptive multi-target permutation-inversion budget: forward queries searching for target values. Fixed-point search is a different event, and inverse queries are nontrivial here while they trivialise inversion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/563",
+      "relationship": "Adjacent open classical adaptive collision search exact count: distinct-answer transcripts. Here success is an answer equal to the queried point, with fresh/dangling elimination asymmetry."
+    }
+  ],
+  "research_direction": "Summit T1/T2: classical permutation query budgets complementing QROM recording rungs and Keccak permutation analysis.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/310",
+        "title": "Sharp joint fixed-point and two-cycle recording for arbitrary pair sets in fresh compressed phase batches",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited quantum fixed-point recording rung whose classical bidirectional query-budget counterpart this supplies.",
+        "priority_evidence": "Credited on research before this submission; checked 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/527",
+        "title": "Summit T1/T2 exact adaptive multi-target permutation-inversion query budget",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Adjacent open forward-query inversion budget; different event and query directions.",
+        "priority_evidence": "Open on pq-theory before this submission; title and scope checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Fresh/dangling state recursion: a failed fresh query answered fresh eliminates two fresh points and creates a dangling point, answered dangling eliminates one fresh point; counting both branches gives the exact dp law, monotonicity in the fresh count gives one-step dangling optimality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-bidirectional-fixed-point-search-exact-budget.json",
+    "reproduce": "pnp check research/submissions/t1-bidirectional-fixed-point-search-exact-budget.json with the track-pinned tools (Policy v7, pin e204198e). No dependencies. Imports: Mathlib.Algebra.Order.BigOperators.Group.Finset, Mathlib.Data.Fintype.Card, Mathlib.Tactic. Selected theorem FixedPointSearch.result; failCount_eq_dp shows the strategy count depends only on fresh/dangling cardinalities, result packages the exact dp law, one-step dangling optimality and zero-failure characterisation. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the classical bidirectional fixed-point budget beside the credited quantum recording rung, designed the fresh/dangling state recursion and optimality comparison, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh-point strategies: every query, forward or inverse, is at a point neither queried nor seen as an image; a fresh inverse query is modelled by the same transition by symmetry. Dangling-point queries are compared for one step against fresh play, not optimised over arbitrary mixed strategies that query dangling or already-queried points repeatedly. Counts are exact answer-transcript counts for a uniform random permutation, stated without dividing by the falling-factorial total. This is not a quantum recording bound, not a Keccak-f[1600] fixed-point claim, and does not price two-cycle search."
+}
