@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS recovery from corrupted query answers, exact k+2f frontier every dimension",
+  "claim": "RSCorruptedRecovery.result: over any field, for Reed-Solomon dimension k >= 1, an effective query set T (queried points minus erasures) and a transcript r with at most f corrupted answers, recovery is unique iff |T| >= k + 2f. Above the frontier, two polynomials of natDegree < k both within f errors of r on T must be equal, so the value at any unqueried point is determined. Below it, |T| <= k + 2f - 1, there are two natDegree < k polynomials and a single transcript within f errors of both taking different values at any prescribed unqueried point x0: the witness pair is 0 and the product over a common-zero set of size at most k-1, the remaining answers splitting into two groups of at most f explained by one polynomial each. Erasures enter only through the effective count |T|, so e erasures plus f errors need exactly k + e + 2f queried points.",
+  "novelty": "Open pq-theory work on corrupted RS query answers is dimension two only: line recovery from e-corrupted answers, whose stated limitations exclude higher-dimensional recovery, and local correction with exact answers at dimension two. Credited decoder query-budget work counts accepted query subsets for proximity tests, not transcript-level recovery under corruption. This supplies the dimension-general frontier with erasures folded into the effective query count: uniqueness at k+2f effective answers for every k, and a sharp two-codeword ambiguity witness one answer below, with the common-zero product construction showing the k-1 shared agreements are exactly what the dimension buys. No open or credited dimension-general corrupted-query RS recovery frontier was found in pq-theory on 2026-12-14.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/713",
+      "relationship": "Open dimension-two RS line recovery from e-corrupted query answers with acceptance/uniqueness iff and ambiguous-answer census; its limitations state higher-dimensional recovery is outside the statement. This is every dimension k with erasures in the effective count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/708",
+      "relationship": "Open RS(F,2) local correction exact query frontier with exact answers at agreement q-1; no corruption budget and dimension two only."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-two-decoder-query-subset-budget.json",
+      "relationship": "Credited exact two-decoder query-subset budget for RS proximity tests: accepted s-query subsets and overlap correction, not recovery of a codeword from a corrupted transcript."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity/recovery query budgets under corrupted and erased answers.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/713",
+        "title": "Summit T5: RS line recovery from e-corrupted query answers exact frontier",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Dimension-two corrupted-answer recovery whose stated limitation excludes higher-dimensional recovery; this closes that gap for every k and adds erasures via the effective query set.",
+        "priority_evidence": "Open on pq-theory before this submission; title, body and limitations checked 2026-12-14."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/708",
+        "title": "Summit T5: RS(F,2) local correction exact query frontier",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Adjacent exact-answer local correction at dimension two; different corruption model.",
+        "priority_evidence": "Open on pq-theory before this submission; title checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Agreement counting: two explanations of one transcript agree outside the union of their error sets, at least |T|-2f points, forcing equality once that reaches k; sharpness by a common-zero product polynomial of degree at most k-1 whose non-root answers split into two f-sized groups, one per explanation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-corrupted-query-recovery-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-rs-corrupted-query-recovery-exact-frontier.json with the track-pinned tools (Policy v7, pin e204198e). No dependencies. Imports: Mathlib.Algebra.Polynomial.Roots, Mathlib.Data.Finset.Card, Mathlib.Tactic. Selected theorem RSCorruptedRecovery.result packages unique_of_card_ge and sharp_of_card_le. Local Lean 4.36.0 compile of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the dimension-general corrupted-query recovery frontier closing the dimension-two limitation, designed the agreement-counting uniqueness proof and common-zero product sharpness witness with erasures folded into the effective set, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed (non-adaptive) effective query set and deterministic answers; adaptive query choice under corruption is not priced. The transcript is a function on the whole field but errors are counted only on the effective set T, so erased answers are unconstrained. Sharpness is an existence witness for every target point outside T, not a census of ambiguous transcripts at the threshold, and no list-size bound beyond uniqueness is claimed. Polynomials are natDegree < k over an arbitrary field; no finite-field size hypothesis is used."
+}
