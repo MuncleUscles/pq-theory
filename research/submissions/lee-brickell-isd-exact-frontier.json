@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Lee-Brickell ISD work frontier, Prange optimal iff 2w <= r+1, optimal p = min(k,w,(2w-r)/2)",
+  "claim": "Summit T5 decoding beyond the unique-decoding radius, core-only Lean 4.36 (imports []): for a linear [n,k] code with redundancy r=n-k and error weight w<=k+r, Lee-Brickell information-set decoding with parameter p enumerates E(p)=C(k,p) patterns per information set and can succeed on exactly S(p)=C(k+r-w,k-p)*C(w,p) of the C(k+r,k) information sets (those containing exactly p error positions), so expected work up to a common factor is W(p)=E(p)/S(p), with p=0 Prange. Main theorem IsdFrontier.lee_brickell_isd_exact_frontier proves: (1) the exact one-step identity E(p+1)S(p)(w-p)=E(p)S(p+1)(r+p+1-w), i.e. W(p+1)/W(p)=(r+p+1-w)/(w-p), for every feasible step; (2) the trichotomy at r+2p+1 versus 2w: the step strictly improves work iff r+2p+1<2w, ties iff equal, and worsens iff greater (non-strict step directions are proved as lemmas and used for the global bound); (3) p*=min(k,w,(2w-r)/2) is globally work-optimal among all feasible p, comparisons cross-multiplied over Nat; (4) the sharp threshold: for k,w>=1, Prange is the optimum (p*=0) iff 2w<=r+1, exactly the unique-decoding radius, and if r+1<2w then p*>=1 and either W(p*)<W(0) strictly or Prange's success count S(0) is zero (the w>r regime). Instance: RS(255,223) parameters r=32,k=223,w=20 (beyond unique radius 16) give p*=min(223,20,(40-32)/2)=4, and evaluating the four step ratios gives W(4)/W(0)=364/969, a 2.66x work reduction over Prange in this exact model.",
+  "novelty": "Dedupe on 2026-12-14: all 352 credited pq-theory submission slugs/titles, the live bricks index (336 pq-theory bricks, zero matches for information-set decoding / Lee-Brickell / Prange / McEliece / syndrome decoding), and all 501 open plus 588 closed pq-theory PR titles contain no information-set-decoding, Prange, Lee-Brickell, McEliece or syndrome-decoding result. Nearest credited work bounds Reed-Solomon list size and decoding radius (Guruswami-Sudan Johnson-radius list decoding, Johnson/centre agreement spectra): those count close codewords, whereas this is the exact expected-work frontier of the generic syndrome-decoding algorithm family used against code-based post-quantum systems (McEliece/Goppa and RS parameters alike), with a closed-form optimal parameter and a sharp threshold at the unique-decoding radius. No credited card states the step ratio, the trichotomy, or the optimal-p classification.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TIT.1962.1057777",
+      "relationship": "E. Prange, The use of information sets in decoding cyclic codes, IRE Trans. Inf. Theory 8(5), 1962, pp. 5-9. Defines Prange information-set decoding, the p=0 member of the family formalized here; it does not state the Lee-Brickell step ratio, optimal-p classification, or the 2w<=r+1 optimality threshold proved in this artifact."
+    },
+    {
+      "reference": "https://doi.org/10.1007/3-540-45961-8_25",
+      "relationship": "P. J. Lee and E. F. Brickell, An observation on the security of McEliece's public-key cryptosystem, EUROCRYPT 1988, LNCS 330, pp. 275-280. Introduces the p-error enumeration generalization of Prange decoding against McEliece systems formalized here; this artifact adds the exact work frontier over all p, the global optimum p*=min(k,w,(2w-r)/2), and the sharp Prange-optimality threshold."
+    },
+    {
+      "reference": "https://classic.mceliece.org/",
+      "relationship": "The code-based post-quantum cryptosystem whose generic decoding work this frontier quantifies; no decoding-work classification is claimed from that source."
+    }
+  ],
+  "research_direction": "Summit T5: exact decoding-work frontier beyond the unique-decoding radius for code-based post-quantum parameters",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Eugene Prange"
+        ],
+        "title": "The use of information sets in decoding cyclic codes",
+        "reference": "https://doi.org/10.1109/TIT.1962.1057777",
+        "relationship": "Source of Prange information-set decoding (p=0 case).",
+        "priority_evidence": "Published 1962, long predating this submission."
+      },
+      {
+        "authors": [
+          "Pil Joong Lee",
+          "Ernest F. Brickell"
+        ],
+        "title": "An observation on the security of McEliece's public-key cryptosystem",
+        "reference": "https://doi.org/10.1007/3-540-45961-8_25",
+        "relationship": "Source of the Lee-Brickell p-error enumeration generalization formalized and optimized here.",
+        "priority_evidence": "Published 1988, long predating this submission."
+      }
+    ],
+    "discovery_basis": "Formalization and exact optimization of the classical Prange/Lee-Brickell algorithm family. Prior-art search: 352 credited pq-theory submissions, live bricks index (336 pq-theory bricks), and 501 open + 588 closed pq-theory PR titles searched for information-set decoding, Prange, Lee-Brickell, McEliece, syndrome decoding and ISD terms with zero matches. The step-ratio identity, trichotomy, global optimum and threshold were derived from the binomial absorption identity and proved from scratch in core Lean (own Pascal-recursion binomial coefficient, no Mathlib imports), verified locally with lean --trust=0 on Lean 4.36.0; axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lee-brickell-isd-exact-frontier.json",
+    "reproduce": "Extract the artifact source and run pinned Lean 4.36.0: lean --trust=0 Isd.lean exits 0; appending #print axioms IsdFrontier.lee_brickell_isd_exact_frontier reports exactly propext, Classical.choice, Quot.sound. Then run pnp check research/submissions/lee-brickell-isd-exact-frontier.json for the static bundle check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b46395482D22F5CDAF0E033D561BD9883F7eeef",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement selection, proof and local verification by the contributor's agent (Muse Spark, Meta AI) on Lean 4.36.0 core only."
+  },
+  "limitations": "Work model: W(p)=C(k,p)/S(p) counts enumerated patterns times expected iterations up to the common factor C(k+r,k); it ignores per-iteration linear-algebra and other polynomial factors, early abort, and later ISD refinements (Stern zero-window, BJMM representations, quantum ISD). The success-probability reading S(p)/C(k+r,k) is the standard counting interpretation stated in the claim; the Lean theorem proves the cross-multiplied Nat work comparisons, step identity, trichotomy, global optimum and threshold. It applies to any [n,k] parameter set (RS, Goppa/McEliece) and does not prove a Reed-Solomon proximity-gap bound or resolve list ambiguity beyond the unique-decoding radius."
+}
