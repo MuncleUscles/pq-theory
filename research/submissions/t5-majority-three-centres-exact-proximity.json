@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: majority-of-three centres exact proximity cap, 1-median classification, unique-decoding dichotomy 2cap<d sharp (formal)",
+  "claim": "Compress three received centres x,y,z for an RS(n,k) code (distance d) into one pointwise majority centre m (majority value where at least two centres agree; the middle centre y breaks all-distinct ties). (1) m is an exact Hamming 1-median: every word w has wt(w,x)+wt(w,y)+wt(w,z) >= P+2T = loss+T, where P counts exactly-two-equal sites, T all-distinct sites and loss=P+T counts not-unanimous sites; m attains loss+T, and every minimizer equals m at every majority site and takes one of the three centre values at every all-distinct site, so the median is unique on the site list iff T=0. (2) If a codeword c lies within unequal radii a,b,e of x,y,z then wt(m,c) <= min(floor((a+b+e)/2), a+b+e-max(a,b,e)), via the balanced charge 2*wt(m,c) <= wt(x,c)+wt(y,c)+wt(z,c) and the three pairwise charges wt(m,c) <= wt(x,c)+wt(y,c) etc.; balanced-charge equality forces every site to be either unanimously c or at least two centres off c (hence exactly two, since three off c would make the charge strict). (3) The cap is attained for every a,b,e (plus arbitrary padding), with all-distinct count T<=1 in the extremal example. (4) Hence two codewords within cap of m coincide whenever 2*cap<d: two good centres plus one arbitrarily bad centre still unique-decode. This is sharp up to parity: for every a,b,e there are centres within a,b,e of 0 whose majority centre is at distance exactly cap from both repetition codewords 0 and 1 on a site list of length 2*cap or 2*cap-1.",
+  "novelty": "The object is centre compression by pointwise majority, a different extremal problem from testing differences or complementary pairs: the majority centre is simultaneously the exact 1-median of the three centres (with a complete minimizer classification and uniqueness dichotomy T=0) and a proximity centre whose distance to any common nearby codeword is capped by two competing charges, balanced (every majority error costs two centre errors) and pairwise/dominant (every majority error costs one of any two centre budgets). Their minimum is exact for all unequal radii, and the resulting unique-decoding threshold 2*cap<d strictly improves on a+b+e<d when one centre is far: e.g. radii (a,b,e) with e arbitrarily large still decode uniquely when 2(a+b)<d. No single-centre list frontier, few-valued centre, or difference test gives a compressed centre with these properties.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1130 (triangle difference batching, open, same author)",
+      "relationship": "Tests the three cyclic pairwise differences A-B,B-C,C-A and bounds the joint decoder-error set with a cycle-consistency condition p+q+r=0. Here no differences are formed and no decoder consistency is at issue: three centres are compressed into one majority centre, classified as the exact 1-median, and its distance to a common codeword and the unique-decoding dichotomy are determined. The cap formula coincides because both problems have balanced and dominant charges; the extremal objects, equality classifications and decoding consequence are different."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/876 (few-valued RS centre proximity frontier, credited)",
+      "relationship": "One centre taking few values: nonconstant agreement at most m(k-1), list above it exactly the m constants. Here three arbitrary centres are compressed by majority; no value-count restriction and no constant list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/881 (split-agreement, credited)",
+      "relationship": "Six tests in three complementary pairs for four words against a common decoded total. Here a single majority centre is built from three centres and classified as 1-median; no complementary pairs or common total."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1151 (orthogonal parity-check frontier, majority-logic radius, open)",
+      "relationship": "Majority-logic decoding from orthogonal parity checks on one coordinate of one received word. Here majority is taken across three centres pointwise, with exact median/proximity classification; no parity checks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1123 (WOTS+C median target optimal, open)",
+      "relationship": "Median of a digit-sum distribution in T1 grinding. Unrelated to Hamming majority of centres; disclosed as the only other median-titled PR."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1161 (piecewise-polynomial RS centre list frontier, open)",
+      "relationship": "One centre glued from polynomial pieces. Here the centre is the pointwise majority of three centres, not a piecewise polynomial; no pieces or part sizes."
+    }
+  ],
+  "research_direction": "Summit T5.1: RS proximity via majority-of-three centre compression, exact 1-median and unique-decoding dichotomy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited research-branch slugs (355), bricks index (71 pq-theory bricks; median/majority/centre/selector 0 hits), and all 1170 open+closed pq-theory PR titles (majority-of-three/median centre 0 hits; nearest disclosed in prior_art); derived the 1-median classification, balanced/pairwise charges, extremal row construction and repetition boundary here. No assertion of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-majority-three-centres-exact-proximity.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-majority-three-centres-exact-proximity.json --lean. Locally verified with Lean 4.36.0 core imports [], lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Derived the exact 1-median classification, majority proximity cap with balanced/pairwise charges and equality classification, extremal attainment for all radii, unique-decoding dichotomy and repetition boundary; wrote and locally verified the core-Lean proof and this record."
+  },
+  "limitations": "The formal theorem is in Hamming coordinates over an arbitrary alphabet; the RS specialization (linearity, distance d, evaluation domain) is explained in the claim, not formalized over a field. Uniqueness assumes the code is closed under subtraction (true for RS) with separation d. All-distinct ties are broken toward the middle centre y; the minimizer classification shows any choice among the three values at such sites is also a median, and the proximity cap holds for this tie-break. Witness rows repeat site types, each occurrence a separate site; padding sites are unanimous. The boundary is the repetition code, showing 2*cap<d is sharp as a uniform threshold up to parity, not that decoding fails for every RS instance at equality. This does not settle the general RS proximity gap or list-size beyond the unique-decoding radius of the majority centre."
+}
