@@ -1,0 +1,53 @@
+{
+  "title": "Summit T2: Keccak-f[1600] algebraic degree at most doubles per round and is exact at rounds one (2) and two (4), by cube certificates",
+  "claim": "Algebraic-degree (ANF) frontier for Keccak-f[1600], the cube-attack companion to the T2 differential-trail ladder. Degree is stated in derivative form: degLE f n means every n-fold Boolean derivative of the coordinate function f is constant, the usual ANF degree without choosing a monomial basis. Selected theorem KeccakAlgDegree.result, over a self-contained coordinate definition of the full round (theta, rho, pi, chi, iota with RC[0]=1, RC[1]=0x8082): (1) for every r and every output coordinate, degLE (iter r coordinate) (2^r) -- the degree at most doubles per round because theta/rho/pi/iota are affine and chi is quadratic, via exact derivative rules for xor, negation and conjunction (deg(f and g) <= deg f + deg g); (2) exactness at the first two rungs: coordinate (0,0,44) after one round has degree exactly 2 (not <=1), and coordinate (3,4,47) after two rounds has degree exactly 4 (not <=3), certified by explicit cube sums: the alternating xor sum over the 2-cube with directions (0,0,0),(1,0,1) resp. the 4-cube with directions (2,0,56),(0,1,20),(0,3,35),(4,2,26) from the zero state equals 1, while any degree-<=1 resp. degree-<=3 function has vanishing such cube sums. Hence no 5-dimensional cube sum is nonzero after two rounds and the exhibited 4-cube attains the bound: the doubling frontier is tight through two rounds.",
+  "novelty": "Searched 2026-12-14: all 353 research-branch submission slugs, 498 open and 569 closed PR titles, and the 336 pq-theory bricks for algebraic degree / cube: no algebraic-degree or cube-attack result. Closest prior cards are chi-row censuses (ANF census of one chi layer, open PR #530; inverse-chi ANF #660; integral census #522; algebraic immunity #651) and differential-trail weight bounds. Those fix a single chi layer or differential probabilities; none states a multi-round degree-growth law for the full permutation, an exact degree for any coordinate after two full rounds, or a cube certificate. New here: the derivative-form degree calculus for the full round, the 2^r doubling frontier for all r, and exact attainment at r=1,2 with explicit cubes.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "FIPS 202 Keccak-f[1600] round definition (theta/rho/pi/chi/iota, rotation offsets, round constants) formalized here at coordinate level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/530",
+      "relationship": "Open ANF census of a single Keccak chi layer (degree exactly 2); one layer only, no multi-round growth or cube certificate, not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/522",
+      "relationship": "Open integral census of the chi row; cube sums for one row, not full-round algebraic degree, not used."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] algebraic/cube-attack degree frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Round definition and constants formalized; the degree frontier and cube certificates are proved here.",
+        "priority_evidence": "FIPS 202 published 2015, predates this submission; read 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Ledger/bricks/open-PR dedup on 2026-12-14 showed differential, linear, integral and single-chi-layer ANF work but no multi-round algebraic-degree frontier; the 4-cube certificate was found by search over single-bit cube directions and then machine-checked by decide in the artifact."
+  },
+  "limitations": "Exactness is proved for rounds one and two only; for r>=3 only the 2^r upper frontier is proved, and iota constants beyond round 1 are set to zero in the model (affine, so the upper bound is unaffected, but exact degrees at later rounds are not claimed). This bounds cube/integral distinguishers by degree; it is not a differential-trail weight bound.",
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-algebraic-degree-two-round-exact.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-algebraic-degree-two-round-exact.json --lean with the track-pinned tools; locally Lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound, imports []. Selected theorem KeccakAlgDegree.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target after ledger/bricks/PR dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  }
+}
