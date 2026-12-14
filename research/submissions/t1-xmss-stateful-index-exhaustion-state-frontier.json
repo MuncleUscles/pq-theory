@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: stateful XMSS index-exhaustion and signer-state exact frontier min B (2^h), clone/rollback periodicity",
+  "claim": "Summit T1 leanXMSS strong-unforgeability infrastructure: the exact stateful-signing discipline every QROM unforgeability bound for leanXMSS assumes. Core-only Lean 4.36 (imports []), theorem Contribution.xmss_stateful_index_exhaustion_frontier. A deterministic signer is a state machine with states encoded below B (B distinct signer states), transition next, leaf read-off below 2^h for a height-h XMSS tree, state at step i the i-fold iterate. Packaged exact frontier: (1) any N signatures with pairwise distinct one-time leaves satisfy N <= B, N <= 2^h and N <= min B (2^h); hence signing the full 2^h-leaf tree without reuse forces 2^h <= B, at least h bits of signer state. (2) Exhaustion is unavoidable: among the first 2^h+1 signatures some leaf repeats, first repeat at a step j <= 2^h. (3) Clone/rollback dichotomy: equal states at steps i and j give equal leaves and identical future leaf streams shifted by j-i, for every offset t. (4) Conversely a reuse-free run has pairwise distinct states, so state repetition and leaf reuse are the same event. (5) Sharpness: the counter signer attains min B (2^h) distinct leaves in every regime, so the frontier is exact, not an upper-bound artifact.",
+  "novelty": "New structural family on the T1 ladder: credited and open T1 work bounds forgery probability in the QROM (collision/preimage/second-preimage rungs, WOTS+C unforgeability, hypertree and canopy results) but none formalizes the signer-state resource that those bounds presuppose. This is the first exact frontier for that resource: reuse-free signature count equals min B (2^h) as a sharp two-sided frontier (upper bound for every deterministic signer, attained by the counter), with the exhaustion repeat located at j <= 2^h and the clone/rollback event characterized exactly as leaf reuse with periodic future stream. It converts the informal 'XMSS is stateful, never reuse a leaf, state needs h bits' assumption into a machine-checked hypothesis boundary for T1.5 and the T1 summit statement.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory slug t1-xmss-qrom-strong-unforgeability and a4-wots-c-qrom-unforgeability (research branch)",
+      "relationship": "Closest credited T1 results: QROM forgery bounds that assume distinct one-time leaves; they do not bound signer state, index exhaustion, or clone/rollback, which is exactly the hypothesis boundary proved here."
+    },
+    {
+      "reference": "Credited pq-theory slugs xmss-canopy, t1-adaptive-xmss-mt-public-canopy; open PR #905 Merkle canopy storage exact frontier",
+      "relationship": "Canopy work optimizes authentication-path storage for traversal; it does not address the index/state-count frontier min B (2^h), exhaustion at 2^h+1 signatures, or rollback periodicity proved here."
+    },
+    {
+      "reference": "Open pq-theory PR #1089 t1-xmss-authpath-refresh-exact-frontier; open PR #478 Winternitz checksum incomparability frontier",
+      "relationship": "Auth-path refresh and checksum antichain results concern path maintenance and WOTS digit comparability after reuse; neither states the state-size lower bound or the state-repetition iff leaf-reuse dichotomy."
+    },
+    {
+      "reference": "RFC 8391 XMSS stateful hash-based signatures; Buchmann, Dahmen, Huelsing, XMSS (2011)",
+      "relationship": "External literature states statefulness and leaf non-reuse as requirements; the exact min B (2^h) frontier, located exhaustion repeat and rollback periodicity are formalized here for the first time in this ledger."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS QROM strong unforgeability - exact signer-state and index-exhaustion hypothesis boundary",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "title": "RFC 8391: XMSS: eXtended Merkle Signature Scheme",
+        "relationship": "Defines XMSS as a stateful scheme whose one-time keys must never be reused; this submission formalizes the exact state-count frontier behind that requirement.",
+        "priority_evidence": "RFC 8391 (2018) predates this work and states the statefulness requirement informally; no exact min B (2^h) frontier or rollback periodicity is proved there.",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Alperen Mohurcu"
+        ]
+      },
+      {
+        "reference": "https://eprint.iacr.org/2011/484",
+        "title": "XMSS - A Practical Forward Secure Signature Scheme based on Minimal Security Assumptions",
+        "relationship": "Original XMSS construction with height-h tree of 2^h one-time leaves; the tree size parameter h is the same frontier parameter formalized here.",
+        "priority_evidence": "Buchmann-Dahmen-Huelsing 2011 introduced the scheme; signer-state lower bounds and clone/rollback dichotomy are not machine-checked there.",
+        "authors": [
+          "Johannes Buchmann",
+          "Erik Dahmen",
+          "Andreas Huelsing"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: all 352 credited research slugs on the pq-theory research branch, all 71 pq-theory bricks in the pinned bricks index, and titles of 509 open plus 571 closed PRs against research were searched by keyword and family; no credited, brick, open or merged item states this result. External literature is cited in sources; the contribution is the exact formal frontier package, not a claim that the underlying phenomenon was unknown."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-stateful-index-exhaustion-state-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-xmss-stateful-index-exhaustion-state-frontier.json --lean with the pinned Policy v7 verifier; locally the source also compiles under Lean 4.36.0 --trust=0 with imports [] and axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the core-only Lean model, exact frontier statement and complete proof, the three-way dedup search over credited slugs, bricks and PR titles, and this submission record; no credited dependency is reused."
+  },
+  "limitations": "Deterministic signer model with states encoded below B; randomized or externally-synchronized signers, WOTS+C digit-level damage after reuse, and the QROM forgery bound itself are outside this result. It proves the exact state/index hypothesis boundary that T1 unforgeability statements assume, not unforgeability."
+}
