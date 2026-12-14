@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sigma-protocol special-soundness extraction budget: shared-nonce transcript pair determines secret and nonce iff challenges distinct",
+  "claim": "Exact special-soundness extraction budget for a linear-response sigma protocol (Schnorr-type), with the transcript structure inside the theorem. Core-only Lean 4.36 (imports []): secret x, shared commitment nonce r, challenges c1, c2 and responses s1 = r + c1 * x, s2 = r + c2 * x in Rat, the exponent/response layer. SS.main proves jointly: (1) the exact extraction frontier -- the transcript pair determines both secret and nonce uniquely (every x', r' with s1 = r' + c1 * x' and s2 = r' + c2 * x' satisfies x' = x and r' = r) if and only if the challenges are distinct, c1 != c2; (2) at distinct challenges the extraction formulas x = (s1 - s2) / (c1 - c2) and r = (c1 * s2 - c2 * s1) / (c1 - c2); (3) at equal challenges the responses coincide and every prescribed secret x' is consistent with the pair for a suitable nonce r', so no extraction is possible; (4) one transcript alone never determines the secret: every x' fits with nonce s1 - c1 * x'; (5) without the shared commitment nonce there is no extraction at any challenges, even distinct ones: every x' fits both transcripts with separate nonces, so commitment reuse is exactly the obstacle that makes extraction possible; (6) the response-difference law s1 - s2 = (c1 - c2) * x, with s1 = s2 if and only if c1 = c2 or x = 0. Two transcripts, one shared nonce and distinct challenges are each exactly necessary and jointly sufficient for extraction.",
+  "novelty": "Checked the credited pq-theory entries (335 credited) and open PR titles (391 open, base research) on 2026-12-14 with keyword checks for schnorr, special soundness, extraction, sigma, transcript, witness and challenge: no credited or open sigma-protocol special-soundness extraction budget; the nearest neighbours are coherent extraction from compressed-oracle states, WOTS+C forgery extraction, XMSS hypertree extraction and leftover-hash extraction, distinguished in prior_art. That Schnorr identification and special soundness of sigma protocols are standard is disclosed as such. The new content claimed here is the exact joint frontier formalized core-only with the transcript ontology inside the statement: uniqueness of secret and nonce if and only if challenges are distinct, the extraction formulas, full simulatability at equal challenges and from a single transcript, the necessity of the shared commitment nonce (separate nonces defeat extraction at any challenges), and the exact vanishing frontier of the response difference. This is the extraction budget underlying Fiat-Shamir forking arguments, distinct from hash-based forgery extraction and leftover-hash entropy extraction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/88",
+      "relationship": "Credited: exact coherent extraction of verification relations from bounded-query compressed-oracle states. Quantum oracle extraction; no sigma transcript pair or challenge-distinctness frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/555",
+      "relationship": "Credited: tagged WOTS+C multi-chain forgery extraction and strong-unforgeability collision reduction. Hash-chain signature forgery; no linear-response special soundness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/618",
+      "relationship": "Open: address-tagged Merkle binding and multi-layer XMSS hypertree SUF-CMA extraction. Hash-tree signature extraction; no shared-nonce transcript budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/757",
+      "relationship": "Open: leftover-hash extraction exact collision identity and entropy threshold. Randomness extraction; no challenge/response extraction frontier."
+    },
+    {
+      "reference": "C. P. Schnorr, Efficient signature generation by smart cards, Journal of Cryptology 1991",
+      "relationship": "Standard background: Schnorr identification/signature with linear response s = r + c x. Disclosed; the exact iff extraction frontier and core-only formalization here are the claimed content."
+    },
+    {
+      "reference": "I. Damgard, On sigma-protocols, lecture notes 2010; R. Cramer, I. Damgard, B. Schoenmakers, Proofs of partial knowledge, CRYPTO 1994",
+      "relationship": "Standard background: sigma protocols and special soundness (extraction from two accepting transcripts with distinct challenges). Disclosed; no Fiat-Shamir forking or computational soundness claim is made here."
+    }
+  ],
+  "research_direction": "Exact special-soundness extraction frontier for linear-response sigma protocols: two shared-nonce transcripts extract iff challenges differ.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the credited pq-theory entries (335) and open PR titles (391, base research) on 2026-12-14: keyword checks for schnorr/special soundness/extraction/sigma/transcript/witness/challenge give no special-soundness extraction budget; near neighbours are compressed-oracle, WOTS+C, XMSS and leftover-hash extraction. Schnorr identification and sigma special soundness are standard and disclosed in novelty/prior_art; the exact iff frontier, shared-nonce necessity and core-only formalization were worked out independently with AI assistance, no prior proof source used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sigma-special-soundness-extraction-budget.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SS.main (core-only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local core-only compile check, with AI assistance."
+  },
+  "limitations": "Model scope: the linear response/exponent layer over Rat, where challenges and responses are field elements and subtraction/division by the nonzero challenge difference is exact; this is not arithmetic in a finite group or modulo a group order, where extraction additionally needs the challenge difference to be invertible modulo that order, and no discrete-logarithm, computational soundness, zero-knowledge simulation against a verifier, or Fiat-Shamir forking-lemma probability claim is made. The commitment itself (group element determined by the nonce) is represented only by the shared nonce r: binding of a concrete commitment scheme is not modelled, which is exactly why part (5) isolates shared-nonce reuse as the extraction obstacle at this layer. Honest-verifier zero-knowledge is represented only by the algebraic simulatability of one transcript and of an equal-challenge pair for every prescribed secret, with no distributional claim. The result is the exact transcript budget special soundness must respect: two transcripts, one shared nonce, distinct challenges -- each condition necessary, jointly sufficient, with explicit extraction formulas."
+}
