@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact BLAKE3 domain-separation and counter frontier: seven flag bits injective, 16-word layout injective below 2^64, alias sharpness, XOF prefix (formal)",
+  "claim": "Blake3Separation.result proves in core Lean 4.36.0 (imports []) that BLAKE3's role separation is exact and sharp at the compression-input level. The flag word (CHUNK_START 1, CHUNK_END 2, PARENT 4, ROOT 8, KEYED_HASH 16, DERIVE_KEY_CONTEXT 32, DERIVE_KEY_MATERIAL 64) determines all seven role bits: the OR-combination is injective, and the deployed role words are single-chunk root hash 11, keyed 27, derive-context 43, derive-material 75, parent-root 12, parent 4. The 16-word compression state layout (8 chaining words, 4 IV words, counter low/high, block length, flags) is injective in chaining value, counter below 2^64, block length and flags, so differing in mode, chunk index, root status or block length always yields a different compression input. Sharpness: forcing the flag word to 0 makes the roles literally identical at input level, and the counter words have exact period 2^64 (i and i+2^64 give identical low/high words), so 2^64 is the exact distinctness frontier for chunk and output counters. Census: n>0 bytes have chunkCount with (chunkCount-1)*1024 < n <= chunkCount*1024, blockCount with (blockCount-1)*64 < n <= blockCount*64, total compressions = blocks + chunks - 1 (1025 bytes: 18, 2049 bytes: 35), and 2^54 chunks of 1024 bytes are exactly 2^64 bytes. XOF: a shorter output is a prefix of a longer output under the same root, so output length is not domain-separated by the construction and must be separated by context/purpose, as derive_key does. Consumer decision: implementations and PQ protocol designs using BLAKE3 hash/keyed/derive modes may rely on flag+counter separation exactly up to the 2^64 counter frontier, and must not treat different XOF lengths as independent outputs.",
+  "novelty": "No BLAKE3 record exists in pq-theory, post-quantum-signatures or pq-evm-blueprints (GitHub search 2026-12-14: 'BLAKE3' 0 hits in each; verified-ethereum has one incidental mention in a DEPS_HASH conformance audit, #128). Nearest pq-theory hash work: Joux multicollision for iterated hash chains (#543, Merkle-Damgard multicollision counting), Merkle canopy storage frontier (#905, storage/recomputation), hash-chain checkpoint pebbling (#889). None treats a deployed tree hash's flag/counter domain separation, its sharp alias counterexamples when flags or counter are dropped, the exact 2^64 counter period, or the XOF prefix law. The new step is the input-level injectivity of the full 16-word state layout jointly in (chaining value, counter, block length, flags) with the seven-bit flag recovery, tied to the deployed role flag words 11/27/43/75/12/4 and the chunk/parent compression census.",
+  "prior_art": [
+    {
+      "reference": "https://www.ietf.org/archive/id/draft-aumasson-blake3-00.html",
+      "relationship": "Specification source: 1024-byte chunks, 64-byte blocks, flag values CHUNK_START/CHUNK_END/PARENT/ROOT/KEYED_HASH/DERIVE_KEY_CONTEXT/DERIVE_KEY_MATERIAL, chunk counter, parent counter 0, root XOF counter. This work proves the separation those mechanisms provide is exact and sharp."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/543",
+      "relationship": "Joux multicollision for iterated hash chains. Iterated-hash collision counting; no tree-hash flag/counter separation or XOF prefix law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/905",
+      "relationship": "Open: Merkle canopy storage exact frontier. Storage/recomputation for balanced canopies; no BLAKE3 compression-input injectivity or mode separation."
+    }
+  ],
+  "research_direction": "Tree-hash domain separation: exact BLAKE3 flag/counter injectivity, sharp alias frontier, compression census and XOF prefix law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Verified BLAKE3 parameters (chunk 1024, block 64, flag values, counter roles, XOF counter) against the BLAKE3 specification draft, enumerated role flag words and compression counts for boundary lengths 0/1024/1025/2048/2049 in Python, and checked the counter low/high period 2^64 arithmetically before formalization. Duplicate check 2026-12-14 via GitHub search for BLAKE3 in pq-theory, post-quantum-signatures, pq-evm-blueprints, verified-ethereum (no same-topic record). Formalized from scratch in core Lean: seven-bit flag recovery by weighted-sum arithmetic, fixed-length list layout injectivity, census bracketing, XOF prefix."
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/blake3-domain-separation-counter-frontier.json",
+    "kind": "formal",
+    "reproduce": "pnp check research/submissions/blake3-domain-separation-counter-frontier.json; locally the artifact source compiles with Lean 4.36.0 (core only, imports []) with exit code 0 in about 10 seconds, no sorry/native_decide/bv_decide, and #print axioms Blake3Separation.result reports exactly propext, Classical.choice, Quot.sound. The theorem is Blake3Separation.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "AI-assisted: specification parameter check, boundary-length census computation, duplicate check, and core-Lean formalization (flag recovery, state-layout injectivity, counter period, census, XOF prefix).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a"
+  },
+  "limitations": "The compression function is abstract: statements are about its inputs (state layout, flags, counter, block length), which is where BLAKE3 domain separation lives; this does not prove collision/preimage resistance of BLAKE3, the 7-round permutation's security, or SIMD/tree scheduling correctness. Counter distinctness is exact below 2^64 and the wrap alias at i+2^64 is at the counter-word level; deployed input/output length caps keep counters far below the frontier. The XOF prefix law is for a fixed root; derive_key context separation is the intended mechanism to break it across purposes."
+}
