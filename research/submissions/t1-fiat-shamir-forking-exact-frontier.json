@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact finite Fiat-Shamir forking frontier: A^2 <= q(F+A), F <= (N-1)A, both sharp",
+  "claim": "T1 QROM strong-unforgeability extraction infrastructure, exact finite forking lemma in core Lean 4.36 (imports []). A forking table lists, for each of q commitment positions, the number s_i of accepting challenges out of a challenge space of size N; A = sum s_i is the accepting mass and F = sum s_i(s_i-1) counts ordered fork pairs (same position, distinct challenges). Forking.result proves for every table: (1) A*A <= q*(F+A), i.e. F >= A^2/q - A with no loss beyond the diagonal; (2) F <= (N-1)*A; (3) both bounds are sharp: the constant table of q rows with m accepting challenges has A = q*m, F = q*m*(m-1) and attains (1) with equality, and the full table m = N attains (2). This is the exact counting frontier behind Fiat-Shamir forking extraction used in WOTS+C/XMSS unforgeability reductions: accepting probability A/(qN) forces fork-pair mass at least A^2/q - A.",
+  "novelty": "First forking-lemma result on this track: 352 credited slugs, 498 open PR titles and GitHub PR search for forking/rewinding on 2026-12-14 found zero forking work. Credited T1 work bounds collision/preimage recording and WOTS+C/XMSS forgery directly; none isolates the exact finite forking frontier A^2 <= q(F+A) with the matching (N-1)A ceiling and constant-table sharpness for both. The forking lemma is classical (Pointcheval-Stern; Bellare-Neven); the exact two-sided finite frontier with sharpness witnesses formalized in core Lean is the contribution, stated as formalization provenance.",
+  "prior_art": [
+    {
+      "reference": "Pointcheval & Stern, Security Arguments for Digital Signatures and Blind Signatures, J. Cryptology 2000",
+      "relationship": "Classical forking lemma with asymptotic probability loss; does not state the exact finite two-sided frontier or sharpness tables proved here."
+    },
+    {
+      "reference": "Bellare & Neven, Multi-Signatures in the Plain Public-Key Model and a General Forking Lemma, CCS 2006",
+      "relationship": "General forking lemma in probability form; this result is the exact integer counting frontier A^2 <= q(F+A), F <= (N-1)A with equality witnesses."
+    },
+    {
+      "reference": "a4-wots-c-qrom-unforgeability (credited)",
+      "relationship": "Direct QROM unforgeability bound for WOTS+C; no forking-table counting or extraction frontier."
+    },
+    {
+      "reference": "adaptive-fresh-fs-phase-grinding (credited)",
+      "relationship": "Fiat-Shamir challenge recording/grinding optimum; different quantity (recording mass), no fork-pair count."
+    },
+    {
+      "reference": "wotsc-tagged-extraction (credited)",
+      "relationship": "Tagged WOTS+C forgery extraction to collision; extraction target differs and no general forking frontier is stated."
+    }
+  ],
+  "research_direction": "T1 QROM extraction frontier: exact finite Fiat-Shamir forking bounds for XMSS/WOTS+C reductions.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Bellare & Neven, Multi-Signatures in the Plain Public-Key Model and a General Forking Lemma, CCS 2006",
+        "authors": [
+          "Mihir Bellare",
+          "Gregory Neven"
+        ],
+        "relationship": "Classical general forking lemma; exact finite two-sided frontier and sharpness formalized here are not stated there.",
+        "priority_evidence": "352 credited slugs + 498 open PR titles scanned 2026-12-14; GitHub search forking/rewinding found no competing PR."
+      }
+    ],
+    "discovery_basis": "Scanned credited slugs/titles, all open PR titles, and GitHub PR search on 2026-12-14; forking extraction was unclaimed while neighbouring FS grinding and WOTS+C extraction are credited. Statement and proof written from scratch in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fiat-shamir-forking-exact-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 (imports []); exit 0 and #print axioms Forking.result lists only propext, Classical.choice, Quot.sound. Or pnp check research/submissions/t1-fiat-shamir-forking-exact-frontier.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5865a35F12D555d6C9857d8dA097FECE2384bE6E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed forking family after credited/open scans, stated the exact two-sided frontier, wrote and locally verified the core-Lean proof."
+  },
+  "limitations": "Finite counting form of forking: it bounds fork-pair mass for a fixed accepting table and does not by itself give a quantum measure-and-reprogram bound, an extractor runtime, or a full XMSS reduction. Rows are commitment positions with at most N accepting challenges each."
+}
