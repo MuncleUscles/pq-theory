@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Freivalds matrix verification - at least half of Boolean vectors detect AB != C",
+  "claim": "Let A, B, C be matrices over a field with A*B != C, where B and C have n columns. For Boolean vectors r in {0,1}^n embedded in the field, at most half satisfy A*(B*r) = C*r and at least half satisfy A*(B*r) != C*r: 2*#{r : A*(B*r)=C*r} <= 2^n <= 2*#{r : A*(B*r)!=C*r}. This is the exact soundness bound for Freivalds' randomized matrix-multiplication verification, sharp when A*B-C has a single nonzero entry.",
+  "novelty": "No credited record or open/closed PR on pq-theory states Freivalds' algorithm: GitHub searches 2026-12-14 for Freivalds returned zero results, and the slug is absent on research (404 for both submission and artifact paths); matrix verification / randomized verification hits are unrelated Reed-Solomon and signature results. The obstruction is a coordinate-flip pairing: a nonzero entry D i j of D = A*B-C forces flipping the j-th Boolean coordinate to move the i-th output coordinate by +-D i j != 0, so at most one member of each flipped pair lies in the kernel. This is distinct from the credited/open coding bounds (Delsarte trace duality, alternant/BCH designed distance, Gilbert-Varshamov volume counting, Griesmer), from Shannon perfect secrecy (key/ciphertext injection), Thue (short congruence representatives), stabilizer/oddtown (isotropic/Gram counting), Chevalley-Warning (polynomial zero counting) and Construction A (dual lattice minimum norm): no code, lattice, secrecy or polynomial structure is used, only randomized-verification soundness for matrix products over an arbitrary field, with both the non-detection and detection counts bounded in-statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+      "relationship": "Our credited Delsarte trace duality for subfield subcodes. Distinct obstruction (trace nondegeneracy for linear codes) versus coordinate-flip kernel pairing for randomized matrix verification here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/938",
+      "relationship": "Pre-filed Shannon perfect secrecy bound. Distinct: secrecy forces key/ciphertext size injections, whereas here a nonzero matrix entry forces at least half of Boolean test vectors to detect a wrong product; no secrecy model is used."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Freivalds%27_algorithm",
+      "relationship": "Classical statement of Freivalds' algorithm (1977) and its 1/2 soundness error; absent from pinned Mathlib fc4f59e5 (no Freivalds file/theorem) and from pq-theory, formalized here in exact counting form over an arbitrary field with both directions in-statement."
+    }
+  ],
+  "research_direction": "Summit T5 - randomized verification soundness obstruction (Freivalds matrix verification)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked pq-theory open/closed PRs by keyword on 2026-12-14: Freivalds 0, pairwise independence 0, sunflower 3 (all unrelated Reed-Solomon line results), matrix verification 10 and randomized verification 4 (all unrelated Reed-Solomon/signature results), Schwartz-Zippel 7 and BLR linearity test open #936 (crowded, rejected), orthogonal array open #871 (pairwise independence rejected as adjacent), Siegel lemma and Minkowski/Blichfeldt and Kraft/CHSH/Hadamard/Plunnecke-Ruzsa/Turan/Erdos-Ginzburg-Ziv/Schwartz-Zippel/Nullstellensatz are in pinned Mathlib fc4f59e5 (rejected on that ground). Slug freivalds-matrix-verification-soundness 404 on research for both submission and artifact paths. Statement brute-force validated on 66,662 nonzero matrices over GF(2), GF(3), GF(5), GF(7), GF(101), GF(1000003) before drafting, with exact sharpness on 280 single-entry matrices."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/freivalds-matrix-verification-soundness.json",
+    "reproduce": "Run the pinned Policy v7 verifier on FreivaldsVerification.freivalds_matrix_verification_soundness (zero self-definitions in the statement; selective Mathlib imports: Data.Matrix.Mul, Data.Fintype.Card, SetTheory.Cardinal.NatCard, Tactic.Ring). Locally compiled with Lean 4.36.0 and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842, exit 0 with warningAsError, --trust=0 and -j 1, axioms exactly propext, Classical.choice, Quot.sound, for both proof.lean and the exact verifier shape (artifact imports prepended to artifact source)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC3c4D520aE3b8ADe6829f62acE0362d4C0961eA5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Python brute-force validation (66,662 nonzero matrices over GF(2)/GF(3)/GF(5)/GF(7)/GF(101)/GF(1000003): 2*bad <= 2^n and 2*detect >= 2^n always, exact sharpness on 280 single-entry matrices), and the Lean proof (nonzero entry of A*B-C, coordinate-flip pairing moving one output coordinate by +-D i j, disjoint flipped image counting, Nat.card subtype conversion), with AI assistance."
+  },
+  "limitations": "Classical textbook result (Freivalds, 1977); the jury may apply a textbook discount even though it is absent from pinned Mathlib and from pq-theory. Only Boolean test vectors and the exact 1/2 soundness threshold are treated: no amplification over repeated trials, no running-time analysis, and no statement over general rings (a field is used only so that +-D i j != 0; the argument in fact needs no zero divisors for that entry). Sharpness (single nonzero entry attains exactly half) is validated computationally and noted in the docstring but not formalized as a separate conjunct."
+}
