@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge capacity-fault detection frontier, advantage (r-1)/(rc-1) iff first rate equals initial rate, else perfectly undetectable",
+  "research_direction": "Summit T2.5 sponge distinguishers under fault injection: exact detection frontier for a uniform capacity-replacement fault.",
+  "claim": "Summit T2.5 sponge distinguisher under a capacity fault. A sponge with rate size r >= 2 and capacity size c >= 1 on a uniform permutation of r*c states, known initial state x0 = (a0, v0). One squeeze reveals the rate a of y = p x0. Then either nothing happens and the next squeeze is the rate of p y, or a fault replaces the capacity of y by a uniform distinct capacity v' != v (rate kept), giving y' = (a, v'), and the next squeeze is the rate of p y'. The adversary tests the second rate b to detect the fault. Counting over the uniform permutation conditioned on a: without a fault p y is uniform over the r*c-1 states other than y, so b = a with probability (c-1)/(r*c-1) and each b != a with probability c/(r*c-1). With a fault, y' = x0 and b = a with certainty exactly when a = a0, v != v0 and v' = v0, an event of probability 1/c if a = a0 and 0 otherwise; in all other cases y' is outside {x0, y} and p y' is uniform over the states other than y. The selected theorem FaultDetect.result formalizes the scaled scores (acceptance probability times c*(r*c-1)) of an arbitrary detection test in core Lean and proves the exact dichotomy: (1) if a = a0, every test has scaled advantage at most r*c-c, attained by guessing 'fault' exactly on a repeat b = a, so the optimal detection advantage is exactly (r-1)/(r*c-1); (2) if a != a0, the fault is perfectly undetectable -- every test has identical scores in the fault and no-fault worlds. The detection signal is exactly the initial-state restoration event, and it exists only on the measure-1/r slice a = a0.",
+  "novelty": "Candidate review dated 2026-12-14: searched all 300 merged submission slugs/titles in the research checkout, the pq-theory bricks index (336 indexed bricks; queries 'fault' (sponge) and 'rollback' returned 0 matches), and all 1,084 open+merged PR titles in MuncleUscles/pq-theory. No credited or open sponge work treats fault injection; the only fault title on the track is an RS fault-tolerant identification budget (#399, Summit T5). Closest credited work: hidden-start squeeze and aligned-collision / squeeze-support optimal tests (no fault, no detection game, transcripts are squeezes from a random start or prefix tree); capacity-reuse distinguishers (collision tests across users, no state corruption). Closest open work: duplex replay forgery (#771; replay, not corruption), overwrite-sponge collapse (#894; erasure by construction, not a random fault), length extension (#710), next-block prediction (#829), and the leaky-capacity rollback frontier submitted alongside this reserve (side-channel leak plus chosen absorb; here the adversary chooses nothing and only detects a random capacity replacement, with the a = a0 dichotomy as the structural content). None states the exact detection advantage (r-1)/(r*c-1), the optimality of the repeat test, or the perfect undetectability off the a = a0 slice. This is not a claim that all related literature has been exhausted; fault attacks on sponges are studied elsewhere, the exact frontier and dichotomy formalized here are the contribution.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/399",
+      "relationship": "Open RS fault-tolerant identification budget (Summit T5); error-tolerant proximity testing, not sponge fault detection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research/research/submissions/pq-hidden-start-two-block-squeeze-optimal.json",
+      "relationship": "Credited hidden-start squeeze optimal test; no fault, no detection dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/771",
+      "relationship": "Open duplex replay forgery frontier; replay rather than random capacity corruption."
+    },
+    {
+      "reference": "https://keccak.team/sponge_duplex.html",
+      "relationship": "Sponge/duplex construction background (Bertoni et al.); no capacity-fault detection frontier stated there."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Reviewed the T2.5 sponge-distinguisher ladder and searched merged submissions, the bricks index, and all open+merged PR titles on 2026-12-14; sponge fault detection was not covered by credited or open work. Model, counting derivation, and proof written from scratch in core Lean 4.36.0 (imports []), verified locally: lean --trust=0 exit code 0, axioms propext and Quot.sound only.",
+    "sources": [
+      {
+        "reference": "https://keccak.team/sponge_duplex.html",
+        "title": "Sponge and duplex constructions (background)",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Sponge construction background; the capacity-fault detection frontier is derived and proved in this bundle.",
+        "priority_evidence": "Public construction predating this submission."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-capacity-fault-detection-frontier.json",
+    "reproduce": "Run pnp check research/submissions/sponge-capacity-fault-detection-frontier.json --lean. The selected theorem is FaultDetect.result. Locally verified with Lean 4.36.0 (exit code 0; #print axioms FaultDetect.result gives propext, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1D455d22292785FDFcbb275c5d89B4c82F32C0Aa",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Selected the uncovered sponge capacity-fault detection game after dated dedup review; derived the exact scaled-mass counting law (signal exactly the initial-state restoration event, present only when a = a0); wrote the full core-Lean proof (sumUp counting lemmas, pointwise advantage bound, repeat-test attainment, perfect-undetectability conjunct) and verified it locally under Lean 4.36.0 with the allowed axiom set."
+  },
+  "limitations": "Ideal-permutation model with a single uniform distinct-capacity replacement fault between two squeezes and a known initial state; real faults are bit flips or stuck-at faults in a fixed Keccak-f[1600] permutation, so this is a detection frontier for the idealized faulted sponge, not an attack on Keccak. The adversary observes only the two squeezed rates and chooses no absorb; repeated faults, fault timing choice, and quantum queries are outside the model. Advantage is conditioned on the revealed first rate a; unconditionally the signal slice a = a0 has probability 1/r."
+}
