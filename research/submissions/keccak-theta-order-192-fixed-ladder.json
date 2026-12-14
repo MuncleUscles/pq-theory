@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak theta has exact order 192 and a 2-power fixed-point ladder for column parity",
+  "claim": "Selected theorem ThetaOrder.result (Summit T2, Keccak-f[1600] differential-trail infrastructure). State A : ZMod 5 -> ZMod 5 -> ZMod 64 -> Bool, column parity par A x z = xor over the five rows, theta adds par A (x-1) z xor par A (x+1) (z-1) to every row, it n is n-fold theta. Exact classification, no hypotheses: (1) For every m <= 6, theta^(2^m) fixes A pointwise iff the column parity has no x-dependence and is periodic in z with period 2^m: there is f : ZMod 64 -> Bool with f (w - 2^m) = f w for all w and par A x z = f z for all x,z. Thus theta-fixed states are exactly constant-parity states (m=0), theta^2-fixed exactly parity depending only on z mod 2, theta^32-fixed only on z mod 32, and theta^64-fixed exactly x-independent parity. (2) theta^192 is the identity on every state. (3) Theta, as a permutation of the state space, has order exactly 192 (theta^64 and theta^96 are not the identity, witnessed by a single active bit; 192 = 64*3 and every proper divisor of 192 divides 64 or 96). Proof: theta^(2^m) A = A xor P_m(par A) with P_m c x z = c (x-2^m) z xor c (x+2^m) (z-2^m) by Frobenius squaring of the two theta shifts; theta^64 adds c (x+1) z xor c (x-1) z, and three such steps cancel exactly. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Checked 2026-12-14 against the credited ledger slugs (354 merged submissions), the bricks index (336 pq-theory bricks) and all 522 open plus 572 closed pq-theory PR titles: no record iterates theta, computes its order, or classifies fixed states of theta powers. Closest work is one-step: theta kernel classification (#381, constant parity, recovered here as the m=0 rung), theta correction image (#491), theta branch frontier (#786), theta-inverse weights (#448, #557), rho-pi orbit order (#385) and chi-layer order (#481). This is a new structural family for the linear layer: the exact period 192 = 64*3 of repeated theta diffusion and the complete 2-power fixed-point ladder, which constrains every trail pattern invariant under a theta power and shows repeated linear diffusion alone never escapes a 192-cycle. It is not a parameter variant, census, readout or helper for a credited bound: the ladder is an iff classification for all states at every 2-power up to 64, with the order as a separate exact frontier.",
+  "prior_art": [
+    {
+      "reference": "https://keccak.team/keccak_specs_summary.html",
+      "relationship": "Keccak specification defining the theta step and column parities; it does not iterate theta or classify its fixed states or order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Credited theta-kernel classification: theta-fixed iff constant column parity, 2^1281 states. Here that is only the m=0 rung of a ladder through theta^64 plus exact order 192."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/491",
+      "relationship": "Open: theta correction image is the even-parity hyperplane. One-step image, not iteration, fixed points of powers, or order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/786",
+      "relationship": "Open: theta Hamming branch frontier. Weight expansion of one theta step, disjoint from the exact period and fixed-point ladder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/385",
+      "relationship": "Open: rho-pi orbit classification and order 192 for the lane permutation. Different map: here theta itself, including its parity correction, has order 192."
+    }
+  ],
+  "research_direction": "Summit T2: machine-checked Keccak-f[1600] differential trail bounds; exact linear-layer (theta) iteration structure",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Frobenius squaring of the two theta parity shifts gives theta^(2^m) in closed form; the fixed-point equation forces x-independence and z-period 2^m by iterating the shift 65 times (130 = 0 mod 5, 65 = 1 mod 64); theta^64 is a two-shift parity pattern whose threefold iterate cancels, giving period 192, sharp by a one-bit witness at 64 and 96."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-order-192-fixed-ladder.json",
+    "reproduce": "Run pnp check research/submissions/keccak-theta-order-192-fixed-ladder.json on the pinned verifier. Selected theorem: ThetaOrder.result. Locally verified with Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF7BfAEcfFAF7414236231a2701Df8c192311900A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target after three-gate deduplication against credited slugs, bricks and open/merged PR titles; found the 2-power closed form, fixed-point ladder and order 192; wrote and locally verified all Lean in the artifact. Work done by AI coding agents operated by the account holder.",
+    "agent": {
+      "model": "claude",
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Theta alone, without rho/pi/chi/iota: this classifies repeated linear diffusion and its fixed states, not full-round trails or the order of the full linear layer lambda. The ladder is stated for 2-powers up to 64; theta^192 = identity and exact order 192 are proved separately."
+}
