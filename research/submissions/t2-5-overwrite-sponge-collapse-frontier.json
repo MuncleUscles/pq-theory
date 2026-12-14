@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5 exact overwrite-sponge collapse: rate history erased, c+1 distinct states force a full-state collision, c sharp",
+  "claim": "OverwriteSponge.result proves the exact state-collapse frontier of overwrite-mode sponge absorption for an arbitrary state transformation F on rate-capacity pairs. First, for every nonempty block list, the final state depends only on the initial capacity: two initial states with equal capacity give equal final states, so all rate history is erased by the first overwrite. Second, when F is injective, one overwrite absorb step collides exactly on capacity equality: F(m,s.2)=F(m,t.2) iff s.2=t.2, and the fiber over F(m,c0) is exactly the capacity class {s | s.2=c0}. Third, with c capacities (Fin c), every list of more than c pairwise distinct states contains two distinct states that collide after absorbing the same block. Fourth, c is sharp: given a rate value, there are c pairwise distinct states, one per capacity, whose overwrite outputs are pairwise distinct for injective F. Together these give the exact inner-collision certainty threshold for overwrite absorption and the matching no-collision family below it.",
+  "novelty": "Novelty check 2026-12-14: GitHub code search in MuncleUscles/pq-theory returned 0 hits for each query \"overwrite\", \"OverwriteSponge\", \"overwrite-sponge\", \"rateHistoryErasure\", \"capacityCollisionThreshold\", \"rate history\" sponge, and \"capacity collision\" sponge; the pq-theory PR title census (876 research-base PRs) also has 0 titles containing \"overwrite\". Closest track work is on duplex/squeeze/absorb budgets and sponge MAC/simulation bounds, not the overwrite-mode collapse law. The new step is the packaged exact frontier: rate-history erasure for arbitrary block lists, the injective one-step collision iff, the exact fiber characterization, the c+1 distinct-state forced full-state collision, and the sharp c-state family, all in one core-Lean theorem with no Mathlib import.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2011/499",
+      "relationship": "Bertoni-Daemen-Peeters-Van Assche define the duplex construction and the overwrite mode, where the input block overwrites part of the state instead of being XORed in, and prove overwrite security via duplex. This submission formalizes the exact finite state-collapse frontier of that absorb step; it does not reprove their security theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/829",
+      "relationship": "Closest T2.5 sponge work on squeeze next-block prediction frontier. Different mode and quantity: prediction advantage during squeezing, not overwrite absorb state collapse or its c+1 collision threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/584",
+      "relationship": "Closest T2.5 sponge work on optimal advantage of a keyed sponge absorb under permutation probes and truncated digest. Different absorb model (keyed/probed, truncated output) and no overwrite rate-erasure or sharp capacity-count threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "T2.5 keyed one-call sponge MAC forgery frontier. A forgery-success bound for a keyed MAC, not the unkeyed overwrite absorb collision characterization proved here."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguisher frontier: exact overwrite-mode inner-collision threshold",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2011/499",
+        "title": "Duplexing the sponge: single-pass authenticated encryption and other applications",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Source of the overwrite mode definition: absorbing by overwriting part of the state with the input block rather than XORing it in, analyzed through the duplex construction. The Lean artifact formalizes the exact collapse consequences of that absorb step.",
+        "priority_evidence": "IACR Cryptology ePrint Archive 2011/499, section 6.2 (The mode Overwrite), predates this submission and is cited as the mode definition; the exact c+1 threshold, fiber characterization, and sharp family are the formalized contribution here."
+      }
+    ],
+    "discovery_basis": "Formalization of consequences of the published overwrite-mode definition, after the 2026-12-14 zero-hit code/title novelty scan recorded in the novelty field. No prior pq-theory overwrite submission was found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-overwrite-sponge-collapse-frontier.json",
+    "reproduce": "Extract the artifact source and compile it with Lean 4.36.0 core only (no imports): lean OverwriteSponge.lean. It compiles with no sorry/admit/native_decide, and #print axioms OverwriteSponge.result reports exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDBc335Afe9803db4da82BcDd9D3fc0EC01Cea2Bf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted theorem design, novelty scan, Lean implementation, and local Lean 4.36.0 verification by Muse Spark in the Muse harness for the contributor wallet above. The overwrite mode itself is prior art (Bertoni et al., ePrint 2011/499) and is not claimed as new."
+  },
+  "limitations": "Scope is the idealized overwrite absorb step on rate-capacity pairs: F is arbitrary for rate erasure and the forced-collision threshold, and injective exactly where the collision iff, fiber characterization, and sharpness family require it. Capacities are counted as Fin c. This is not a Keccak-f[1600] round or differential-trail weight bound, not an indifferentiability or security proof for overwrite mode, and it does not model padding, domain separation, squeezing, or partial-rate overwrites."
+}
