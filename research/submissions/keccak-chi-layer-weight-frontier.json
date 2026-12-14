@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Keccak chi layer Hamming-weight frontier is exact: F(K) and G(K) bound every state, with sharp extremal classification and branch number 3 (formal)",
+  "claim": "Let ch r i = r i xor (not (r (i+1)) and r (i+2)) on rows r : Fin 5 -> Bool (indices mod 5), S the row-wise Keccak chi layer on states s : Fin 320 -> Fin 5 -> Bool (320 rows of the 1600-bit state), w/W Hamming weights, T r = 3 * w (ch r) - w r the row slack, N s j the number of rows of weight j, F(K) = (K+2)/3 + (1 if 3 does not divide K else 0) for K <= 960 and 2K - 1600 for K > 960; G(K) = 2K for K <= 320, K + 320 for 320 <= K <= 960, (K+1600)/2 for K > 960 except G(1599) = 1598. With 0 hypotheses: (1) row table: w r <= 5; weight 0,1,4,5 rows map to chi-weights 0,2,3,5; weight-2 rows map to 2 or 3; weight-3 rows map to 1 or 4. (2) exact frontier: F(W s) <= W (S s) <= G(W s) for every state s. (3) minimizers iff: W (S s) = F(W s) iff either W s <= 960 and (W s % 3 = 0 and every row has T = 0, or some row a has (T = 5 and W s % 3 = 1) or (T = 4 and W s % 3 = 2) with every other row T = 0), or W s > 960 and every row satisfies w (ch row) + 5 = 2 * w row. (4) maximizers iff: W (S s) = G(W s) iff either W s <= 320 and every row satisfies w (ch row) = 2 * w row, or 320 < W s <= 960 and every row satisfies w (ch row) = w row + 1, or W s > 960, W s != 1599, every row satisfies (w (ch row) = w row + 1 and w row in {2,3}) or w row = 5, with N s 2 = W s % 2 and N s 5 = (W s - 960 + W s % 2)/2, or W s = 1599, every row satisfies w (ch row) + 5 = 2 * w row and w row != 3, with N s 4 = 1. (5) attainment: for every K <= 1600 some state has W s = K and W (S s) = F(K), and some state has W s = K and W (S s) = G(K). (6) branch number: every nonzero state satisfies W s + W (S s) >= 3, with equality iff W s = 1.",
+  "novelty": "The credited chi record (keccak-chi-joint-differential-spectrum, PR #418) formalizes the joint two-difference kernel spectrum of chi (750/120/60 counts, injectivity above support 4) and its limitations explicitly leave the full 64-row layer spectrum and nonzero-base fibers unformalized; it is a differential invariant, not the Hamming-weight propagation of chi itself, and gives no output-weight function of input weight. The credited theta records (keccak-theta-kernel-exact-classification and the theta-inverse weight spectra) concern the linear theta layer and its inverse, not chi. Open PR #786 gives the theta Hamming branch frontier (theta alone, branch 4); open PR #413 gives a theta-chi restriction-weight budget w(a) + w(theta a) >= 8 along differential trails; neither determines the exact chi output weight as a function of input weight, its extremal states, or the chi branch number. Open PR #613 and the other chi spectrum PRs (DDT/DLCT/Walsh/boomerang/integral) measure differential or linear distributions over differences, a different invariant from the weight of states propagated by chi. This result is the first exact two-sided Hamming-weight frontier for the chi layer: closed-form F(K) and G(K) for all 1601 input weights (including the K = 1599 anomaly), if-and-only-if classifications of all minimizers and maximizers, attainment for every K, and branch number 3 attained exactly by the 1600 single-bit states. The new proof steps are the row weight table, the per-row slack identities T r in {0,4,5,7,9,10} and w (ch r) + d(w r) <= w r + 1 with the row-count identity 2*sum d - (K - 960) = 5 n0 + 2 n1 + n2 + 3 n4 that forces the maximizer row census and the 1599 exception.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited chi record (PR #418): joint two-difference kernel spectrum 750/120/60 and support>=4 injectivity. Differential invariant; limitations exclude the full layer spectrum and nonzero-base fibers. This result instead determines the exact Hamming-weight frontier of chi."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited theta record: exact kernel classification of the linear theta layer (D = 0 iff all 320 column parities agree, 3200 weight-2 minimizers). Concerns theta, not the nonlinear chi layer treated here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/786",
+      "relationship": "Open PR: theta Hamming branch frontier (branch 4, off-kernel gap 10) for the linear layer. This result is the chi-layer frontier, a different layer with different extremal structure (branch 3, F/G closed forms, 1599 exception)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Open PR: theta-chi restriction-weight budget w(a) + w(theta a) >= 8 along trails. A one-sided trail budget, not the exact chi output-weight function of input weight with extremal classification proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/613",
+      "relationship": "Open PR: chi DDT spectrum census (676/176/120/20 weight-refined). Differential distribution over input/output differences, not Hamming weights of states under chi."
+    },
+    {
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "relationship": "FIPS 202 defines the Keccak chi step mapping A[x,y] xor ((not A[x+1,y]) and A[x+2,y]) whose Hamming-weight propagation is determined here."
+    }
+  ],
+  "research_direction": "T2 Keccak differential analysis: exact Hamming-weight propagation frontier of the chi layer with extremal iff classifications and branch number 3.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi step mapping whose Hamming-weight propagation is determined.",
+        "priority_evidence": "FIPS 202 (2015) predates this proof."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+        "title": "Credited chi joint differential spectrum record (PR #418)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Prior formalization of chi differential structure; its stated limitations exclude the layer weight frontier proved here.",
+        "priority_evidence": "Credited on the pq-theory research branch before this submission."
+      }
+    ],
+    "discovery_basis": "Three-gate scan on 2026-12-14: credited ledger (353 slugs), bricks index (336), GitHub open/merged PRs (1124) — chi layer weight frontier unoccupied; credited chi record PR418 covers the differential spectrum only, theta-side frontiers are occupied by open PRs #786/#413, RS agreement direction covered by closed #782/#524."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-weight-frontier.json",
+    "reproduce": "Run Policy v7 verification for research/submissions/keccak-chi-layer-weight-frontier.json. The selected theorem is K.result; the chi layer (ch/S) is defined in the source following FIPS 202, over Mathlib Finset big operators."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3D662d74Ffe9A4179C86431CD369C30740d88c22",
+    "contributions": "Proved the exact Hamming-weight frontier of the Keccak chi layer: the row weight table, the exact layer functions F(K) and G(K) (including the K = 1599 exception) bounding the output weight of every 1600-bit state, if-and-only-if classifications of all minimizers and maximizers, attainment for every K, and branch number 3 attained exactly by the 1600 single-bit states. Prepared with AI assistance from Muse.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Weight-level contract for the chi layer in isolation: it determines exactly how Hamming weight propagates through chi over all 1600-bit states, with both bounds attained for every input weight. It does not by itself bound differential trail weights of full Keccak-f rounds (the theta/rho/pi/iota interaction and differential probabilities are separate quantities), nor does it address sponge-level distinguishers; it is the exact chi-side input such analyses consume, not a multi-round trail bound."
+}
