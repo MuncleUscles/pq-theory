@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact streaming Reed-Solomon state frontier q^min(k,n-k), extremal state is message or completing suffix",
+  "claim": "Selected theorem StreamRS.streaming_state_frontier (core Lean, imports []). Consider a Reed-Solomon/MDS code of length n and dimension k over an alphabet of size q>=2, split at the message cut into a length-k prefix and a length-(n-k) suffix. Formally A: Dig q k -> Dig q k is the prefix projection with inverse Ainv, B: Dig q k -> Dig q (n-k) is the suffix projection, B is injective when k<=n-k and surjective when n-k<=k (the MDS projection properties), and a suffix s is accepted after prefix p iff some message m has A m=p and B m=s. A one-pass streaming state function sigma at the cut is valid with S states if sigma p<S for all p and equal states accept exactly the same suffixes. Then (1) every valid sigma needs S>=q^min(k,n-k); (2) q^min(k,n-k) states are attained, by the prefix itself in the low-rate regime k<=n-k and by the completing suffix B(Ainv p) in the high-rate regime n-k<=k; (3) extremal information classification: equal states always force equal completing suffixes B(Ainv p)=B(Ainv p'), and in the low-rate regime force p=p'. So a streaming Reed-Solomon membership test must retain exactly min(k,n-k) symbols of state at the message cut: the message on the low-rate side, the completing suffix (syndrome side) on the high-rate side, and no smaller state can work in either regime. Axioms: propext, Classical.choice, Quot.sound; dependencies [].",
+  "novelty": "Triple dedup on 2026-12-15: (a) all 357 credited slugs on the research branch were listed fresh; none contains trellis, automaton, one-pass or state-complexity, and the only 'stream' hits are leanXMSS upstream slugs. (b) No bricks index exists in this repo: the research tree (723 files) has zero paths matching 'brick'. (c) GitHub search API over open+merged pq-theory PRs (704 open PRs also listed and grepped): 'streaming reed-solomon' total 0, 'trellis reed-solomon' total 0, theorem name streaming_state_frontier total 0; 'state complexity reed-solomon' and 'one-pass reed-solomon' return only unrelated GRAND/local-list query PRs. Closest prior work measures query budgets for local correction/list decoding, erasure thresholds, or syndrome spectra; none measures one-pass streaming memory/state complexity of Reed-Solomon membership or classifies the extremal state. The scouted seed-leakage correlated-agreement reserve idea was dropped on re-audit: for an arbitrary leaked subset the exact maximum bad-seed count collapses to min(m,b), a parameter variant of existing bad-seed counts, whereas this is a new resource axis (streaming state) with an exact frontier and extremal-state classification in both rate regimes.",
+  "prior_art": [
+    {
+      "reference": "Summit T5 adaptive RS local correction exact query frontier (open PR #985/#1050, pq-theory)",
+      "relationship": "Query complexity of correcting one symbol with oracle access. This record is one-pass streaming memory: state count at the message cut, a different resource with a q^min(k,n-k) frontier and message/suffix extremal dichotomy."
+    },
+    {
+      "reference": "research/submissions/rs-two-decoder-query-subset-budget.json (credited, pq-theory research branch)",
+      "relationship": "Query-subset budgets for proximity decoders. Here no queries are made after the cut; the question is exactly what information the state must retain, classified as prefix versus completing suffix."
+    },
+    {
+      "reference": "Exact stored-digest collision frontier, memory plus queries budget (open PR #712, pq-theory)",
+      "relationship": "Memory-query tradeoff for collision search (T1). This is code-side streaming state complexity for Reed-Solomon/MDS membership, with the frontier governed by min(k,n-k) and both regimes attained."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact one-pass streaming state complexity at the message cut and extremal-state classification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Brute-force equivalence-class profiles of prefixes for Reed-Solomon codes over F5/F7 (e.g. n=6,k=2: 49 classes at the message cut; n=6,k=4: 49; n=6,k=5: 7) matched q^min(k,n-k) in both rate regimes, suggesting the exact frontier proved here. Dedup searches as in novelty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-streaming-rs-exact-state-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-streaming-rs-exact-state-frontier.json --lean under Policy v7; locally lean --trust=0 on the artifact source exits 0 and #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6d5eb96f15452fA0Ca0cd86A807be63e1cb4fF52",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact streaming state frontier and extremal-state classification, wrote the core-Lean proof and record, and verified small Reed-Solomon profiles by enumeration."
+  },
+  "limitations": "Streaming membership at the message cut for a systematic MDS/Reed-Solomon split, formalized through the MDS projection properties of the prefix/suffix maps (A bijective; B injective low-rate, surjective high-rate) rather than polynomial evaluation; proximity/list-decoding streaming with an error budget and cuts other than the message cut are not claimed."
+}
