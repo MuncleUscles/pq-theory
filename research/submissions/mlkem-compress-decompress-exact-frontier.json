@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ML-KEM Compress/Decompress exact frontier: section iff d<=11, circular error (q+2^d)/2^(d+1), d=12 fails (formal)",
+  "claim": "Exact frontier of the FIPS 203 ML-KEM compression pair at q = 3329, Compress_d(x) = round((2^d/q)x) mod 2^d and Decompress_d(y) = round((q/2^d)y), formalised in integer arithmetic for every 1 <= d <= 11 (covering the ML-KEM values d = 1, 4, 5, 10, 11): (1) section/retraction: Compress_d(Decompress_d(y)) = y for every y < 2^d, hence Decompress_d is injective and Compress_d is surjective onto [0, 2^d); (2) exact circular roundtrip error: the mod-q distance between x and Decompress_d(Compress_d(x)) is at most (3329 + 2^d) / 2^(d+1) (integer division), e.g. 832 at d = 1 and 1 at d = 11, with the d = 11 bound attained at x = 1; (3) Decompress spacing is exact: consecutive values differ by 3329 / 2^d or 3329 / 2^d + 1 (integer division), never less or more; (4) rounding is tie-free at every d because 2^(d+1)x + 3329 is odd; (5) threshold sharpness at d = 12: Decompress_12(2) = Decompress_12(3), Compress_12 composed with Decompress_12 is not the identity at y = 3, and Compress_12 misses the value 3 entirely, so d = 11 is the last width with the section property.",
+  "novelty": "ML-KEM is absent from this track: title sweep of 733 research PRs (newest #750) and body searches on 14 Dec 2026 returned ML-KEM 0, Kyber 0, ByteEncode 0 and centered binomial 0; Compress hits are the compressed-oracle QROM family, unrelated to coefficient compression. Nearest work is in the signatures track (ML-DSA CoeffFromHalfByte #1359, challenge ball #1343, Decompose #1353): a different scheme (q = 8380417, eta folding and power-of-two rounding), none of which states the ML-KEM section property, circular error bound, Decompress spacing or the d = 11/12 threshold at q = 3329. Within pq-theory the active and queued families are Keccak chi masking/division and Reed-Solomon query recovery, disjoint from lattice coefficient compression. The functions are classical (FIPS 203); the new content is the exact joint frontier with the sharp width threshold in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.203",
+      "relationship": "FIPS 203 defines ML-KEM with q = 3329 and Compress_d/Decompress_d (Sec. 4.2.1). It states an approximate error bound, not the exact section property, spacing spectrum or d = 12 failure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1359",
+      "relationship": "ML-DSA CoeffFromHalfByte frontier in the signatures track: eta folding fibers at q = 8380417. Different scheme and functions, no ML-KEM compression."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1353",
+      "relationship": "ML-DSA Decompose frontier in the signatures track. Power-of-two rounding for signatures, no Compress/Decompress section or threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/717",
+      "relationship": "Active Keccak chi monomial threshold masking frontier. Boolean masking, disjoint from lattice compression."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/713",
+      "relationship": "Queued Reed-Solomon noisy-query recovery frontier. Code query recovery, disjoint from ML-KEM."
+    }
+  ],
+  "research_direction": "Post-quantum lattice schemes: exact ML-KEM coefficient compression section, error, spacing and width-threshold frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.203",
+        "title": "Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines ML-KEM, q = 3329, and the Compress_d/Decompress_d functions whose exact frontier is formalized here.",
+        "priority_evidence": "FIPS 203, August 2024; Kyber compression long predates this formalization."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over pq-theory (733 research PR titles, newest #750): body searches ML-KEM 0, Kyber 0, ByteEncode 0, centered binomial 0, NTT 0; Compress hits are compressed-oracle QROM records. The exact joint frontier (section/retraction iff d <= 11 with explicit d = 12 counterexamples, circular error bound attained at both endpoint widths, exact Decompress spacing, tie-free rounding), formalized in Lean with Mathlib imports, is the contribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mlkem-compress-decompress-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/mlkem-compress-decompress-exact-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact), sorry and native_decide count 0, axioms propext and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact ML-KEM Compress/Decompress frontier in Lean for all widths 1 <= d <= 11: section property, injectivity/surjectivity, circular error bound with attained endpoints, exact spacing, tie-free rounding, and explicit d = 12 failure. No credited dependency is reused. Prepared with AI assistance."
+  },
+  "limitations": "Single-coefficient statements at q = 3329: no claim about polynomial NTT, sampling, encapsulation correctness or decryption failure probability, which need the full ML-KEM error analysis. Error is measured as circular distance mod q, matching coefficient arithmetic; the linear distance can be large near the wrap point x close to q, where Compress_d(x) = 0. Rounding is round-half-up in integer form, which coincides with FIPS 203 round-to-nearest because ties never occur, as proved."
+}
