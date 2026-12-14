@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS adjacent-pair agreement exact frontier: unique decoding, sharpness, pair Singleton",
+  "claim": "For a Reed-Solomon code RS(D,k), 1<=k<n, over an arbitrary field (given by explicit field operations and axioms), with evaluation points in a fixed order, let pa(c,w) count adjacent positions i<n-1 where c and w agree at both i and i+1. Then: (1) if two codewords c,d both satisfy n+k<=2*pa(c,w)+2 and n+k<=2*pa(d,w)+2 for one received word w, then c=d on all n positions; (2) this is sharp over every field and every ordered domain: at a=floor((n+k-3)/2) there are a word w and two distinct codewords each with adjacent-pair agreement at least a with w; (3) distinct codewords satisfy the adjacent-pair Singleton bound pa(c,d)<=k-2. The mechanism is the run bound: positive adjacent-pair agreement pa forces Hamming agreement at least pa+1, combined with the polynomial root bound. The root statement also specializes (1) and (3) to the pinned CompPoly ReedSolomon encoder: for every field F, every CompPoly.ReedSolomon.Domain D and 1<=k<D.n, two CompPoly.ReedSolomon.encode codewords both meeting n+k<=2pa+2 against one word agree on all D.n positions, and distinct encode codewords satisfy pa<=k-2.",
+  "novelty": "The Hamming-agreement unique-decoding frontier and Johnson/correlated-agreement bounds are known; the new content is the exact frontier in the adjacent-pair (symbol-pair) agreement metric, which is the observable when a decoder or leakage channel reveals agreement on consecutive coordinate pairs. The proof isolates the run mechanism pa -> Hamming agreement >= pa+1, gives a sharpness construction valid over an arbitrary field and arbitrary ordered evaluation domain (zero word versus the product polynomial vanishing exactly on the overlap interval), and the pair Singleton bound pa(c,d)<=k-2 for distinct codewords. This is not a centre spectrum, not a parameter sweep, and not a specialization of the Hamming frontier: the threshold, the extremal pair, and the overlap interval are specific to consecutive-pair agreement. The CompPoly specialization is proved by identifying encode codewords with the abstract codewords via messagePoly Horner evaluation (encode_get), not assumed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/918",
+      "relationship": "Hamming unique-decoding boundary for RS codes. Here the metric is adjacent-pair agreement, with a different threshold n+k<=2pa+2 and different extremal construction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/17",
+      "relationship": "Johnson-regime correlated agreement in Hamming agreement. No consecutive-pair agreement count, run bound, or pair Singleton bound is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/474",
+      "relationship": "Adjacent-pair folding for multilinear extensions (closed, unmerged). That is a folding identity, not a Reed-Solomon decoding frontier in adjacent-pair agreement."
+    },
+    {
+      "reference": "rs-boundary-ordered-pair-count (credited, pq-theory research)",
+      "relationship": "Counts ordered distinct seed pairs at the Hamming unique-decoding boundary on affine lines. Ordered seed pairs are unrelated to adjacent coordinate-pair agreement pa(c,w)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/908",
+      "relationship": "Indel/edit-metric RS decoding. Edit distance changes length and alignment; here coordinates and order are fixed and only consecutive-pair agreement is counted."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity and correlated agreement in adjacent-pair agreement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened credited research slugs (354), ethpq bricks index, and all GitHub PR titles against research (1081 PRs) for symbol-pair/adjacent-pair/pair-agreement/weight-leakage terms on 2026-12-14; closest prior results are distinguished in prior_art. No exhaustive literature search or global priority claim; no proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-adjacent-pair-agreement-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [CompPoly.Univariate.ReedSolomon]: run lean --trust=0 on the bundled source with the pinned Policy v7 stack; theorem result depends only on propext, Classical.choice, Quot.sound. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x74b5B7dce8c9ED4A303b208e82b3B988fDe0C56f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the result, derived the proof, and implemented and verified the core Lean proof."
+  },
+  "limitations": "Linear adjacent pairs only (not cyclic pairs, not b-symbol pairs for b>2), unique-decoding regime only: no list-size bound beyond the frontier and no Johnson-regime list decoding in pair agreement. The field is abstract via explicit axioms; no finite-field size restriction is needed or claimed. This does not resolve the RS proximity-gap or correlated-agreement conjectures."
+}
