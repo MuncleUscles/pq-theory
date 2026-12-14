@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: hash-chain checkpoint pebbling exact frontier, balanced placement optimal in worst case and total cost",
+  "claim": "Summit T1 hash-chain checkpoint pebbling frontier for stateful hash-based signing (leanXMSS/WOTS chain traversal). Self-contained core-only Lean 4.36 model (imports []): a hash chain of L positions is output in decreasing order; m stored checkpoints partition it into blocks whose lengths form a list gs with gs.length = m and gs.sum = L. Inside a block of length g the outputs cost g-1, g-2, ..., 0 forward hash evaluations from the block checkpoint, so twice the total cost is C gs = sum g*(g-1) and the worst-case cost is max gap - 1. Main theorem Pb.result proves, with a = L/m and r = L%m: the balanced placement (r blocks of length a+1, m-r blocks of length a) exists and has twice-total cost exactly r*a*(a+1) + (m-r)*a*(a-1); every placement has a block g with L <= m*g (so worst-case cost at least ceil(L/m)-1), a block of length at least a+1 whenever r > 0, and twice-total cost at least the balanced value, so balanced placement is simultaneously worst-case and average optimal; and a placement with every block at most t+1 (worst-case cost at most t) exists iff L <= m*(t+1), so the checkpoints needed for worst-case budget t are exactly ceil(L/(t+1)).",
+  "novelty": "Credited and open T1 work treats QROM recording of XMSS paths and interior checkpoints as oracle-database events, Merkle multiproof ancestor counts, and tagged-chain support capacity in the compressed oracle. None treats the signer's own state-management tradeoff: how many checkpoints must be stored to bound the forward-hash recomputation when a hash chain is traversed in decreasing order. The exact frontier here is two-sided in both objectives at once: the balanced placement is optimal for worst-case cost (threshold L <= m*(t+1), i.e. m >= ceil(L/(t+1))) and for total/average cost (exact value r*a*(a+1) + (m-r)*a*(a-1) for twice the total, via a tangent-line bound for the convex block cost g*(g-1)), with matching lower bounds for every placement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/xmss-canopy.json",
+      "relationship": "Credited: simultaneous leanXMSS path recording with selectable interior checkpoints in the QROM (adversary recording bound). Here the honest signer's checkpoint storage vs recomputation cost frontier, no oracle recording."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/554",
+      "relationship": "Open: Merkle multiproof size exact ancestor-count formula. Batch authentication node count for a tree; here linear hash-chain checkpoint placement, worst-case and total hash evaluations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/tagged-chain-support-capacity.json",
+      "relationship": "Credited: support capacity for simultaneous tagged chained-hash extensions in the compressed QROM. Adversary query capacity; here deterministic placement optimization with exact thresholds."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS stateful signing, exact time-memory frontiers for hash-chain traversal and checkpoint storage.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions in the research worktree at 936ff50 (317 slugs; no pebbling/traversal/checkpoint-placement result, closest xmss-canopy and tagged-chain-support-capacity), pnp bricks queries (pebbling/traversal 0 matches; checkpoint only the QROM recording brick pr-211), and GitHub open+merged PR title searches for pebbling/traversal/hash-chain checkpoint/stateful signing memory (0 matches; Merkle multiproof #554 distinguished) on 2026-12-14. Frontier formulas verified by direct small-case enumeration before formalization; independent core-only construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hash-chain-checkpoint-pebbling-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on Pb.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "The model prices a static checkpoint placement for one decreasing traversal of a single hash chain: checkpoints are placed before traversal and not updated during it, and only forward hash evaluations are counted (storage is the checkpoint count m, block lengths may be zero for unused checkpoints). Dynamic pebbling schedules that move checkpoints during traversal, Merkle-tree traversal across leaves, and QROM security of the underlying signature are not claimed; the result is the exact static time-memory frontier that such schedules must respect block by block."
+}
