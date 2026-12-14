@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak chi-layer linear hull frontier: zero-correlation or 2^(sum expo), thin/thick mask dichotomy",
+  "claim": "Theorem Contribution.keccak_chi_linear_hull_exact_frontier (Lean 4.36.0, core only, imports []). A chi row is a 5-bit word x<32, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5. For a list of row masks (a,b) with a,b<32, layerW is the Walsh sum over all row states of the product of row signs (-1)^(a.x + b.chi(x)). The theorem proves: (1) layerW is either 0 (zero-correlation hull) or has magnitude exactly 2^(sum over rows of expo b), where expo b = 5 if b=0, 4 if b is thin (support contained in one cyclically adjacent pair of row positions), and 3 otherwise; (2) per nonzero output mask b, exactly 28 of 32 input masks give zero row correlation when b is thin and exactly 16 of 32 when b is thick; (3) the magnitude is attained for every list of output masks by a suitable choice of input masks. For Keccak-f[1600] the chi layer has 320 rows; theta/rho/pi transport masks through a fixed linear map and iota does not change correlation magnitude, so a one-round linear hull has correlation 0 or magnitude 2^(sum expo b - 1600), with the exponent determined solely by the thin/thick/zero type of the transported output masks.",
+  "novelty": "New structural family on this track: linear/zero-correlation hulls of the chi layer, as opposed to the credited differential trail weights, joint differential spectrum, theta kernel and sponge results. The thin/thick dichotomy is exact: a nonzero output mask supported inside one cyclically adjacent pair has row Walsh values in {0,+-16} with 28/32 zero-correlation input masks, while every other nonzero output mask has row Walsh values in {0,+-8} with 16/32 zero-correlation input masks. The layer statement is not a row census restated: it proves Walsh factorization over an arbitrary list of rows, the exact zero-or-power-of-two magnitude classification with exponent sum expo, and sharpness for every output-mask list. No credited slug, bricks entry, or open/merged pq-theory PR title found for zero-correlation, linear hull, or chi Walsh layer frontier (searched 2026-12-14; 354 credited submissions, 522 open PRs).",
+  "limitations": "One chi layer only: multi-round linear hulls compose this with theta mask transport between rounds, which is stated as background, not formalised; no multi-round correlation bound beyond the one-round exponent is claimed. Row masks are 5-bit words and the layer is an arbitrary list of rows (320 for Keccak-f[1600]); theta/rho/pi/iota themselves are not formalised. The row classification is proved by kernel decision over 32x32 mask pairs (no native_decide); local lean --trust=0 compiles in about 90 seconds. No priority claim over published Keccak linear-cryptanalysis tables outside the ethpq ledgers.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited exact joint differential spectrum of the chi row (750/120/60). Differential, not linear: it counts output-difference fibers, gives no Walsh values, zero-correlation counts, or layer hull magnitude classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited theta-kernel classification. Theta is the linear layer; the present result is the nonlinear chi layer under linear masks, with theta only transporting masks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/932",
+      "relationship": "Open PR: unconditional Keccak-f[1600] linear trail weight bounds. Trail-weight lower bounds over rounds; it does not give the exact one-layer zero-or-magnitude classification, thin/thick dichotomy, or per-mask zero-correlation counts proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/655",
+      "relationship": "Open PR: chi masked components linear structures. Linear structures of masked components are a different quantity from Walsh/zero-correlation hulls over the full chi layer with sharp exponent sum."
+    },
+    {
+      "reference": "Keccak chi row SAC/Walsh census credited on keccak-proving (noted in pq-theory chi joint differential record)",
+      "relationship": "Row-level Walsh census exists on the sibling track. The present theorem adds the layer-level factorization over arbitrary row lists, the exact zero-or-2^(sum expo) hull classification, thin/thick zero-correlation counts 28/32 vs 16/32 in the selected theorem, and sharpness for every output-mask list; nothing is imported."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi-layer linear/zero-correlation hull frontier as companion to differential trail weight bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way check 2026-12-14: credited research slugs (354 submissions) searched for zero-correlation/linear-hull/Walsh/insdel/soft-decision/kangaroo families; open PR titles (522) and merged PR title search for zero-correlation, insdel, soft-decision, kangaroo, claw, phase oracle; bricks are credited PR entries on ethpq.org, covered by slug search. Insdel was occupied by open PR #908 and soft-decision/weighted by credited weighted correlated agreement, so the zero-correlation chi hull family was selected. The thin/thick dichotomy was first computed by exhaustive enumeration outside Lean, then formalised core-only and kernel-checked; enumeration is not part of the evidence."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-linear-hull-zero-correlation-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-linear-hull-zero-correlation-frontier.json --lean. Locally: Lean 4.36.0 lean --trust=0 on the artifact source, exit 0, axioms [propext, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x569C543DDF84726c5Ddc4623c4eABcBd8d072841",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent work: three-way prior-art screening (credited slugs, open/merged PR titles), exhaustive enumeration of the chi Walsh spectrum, core-only Lean 4.36 formalisation with layer factorization and sharpness, and submission record preparation."
+  }
+}
