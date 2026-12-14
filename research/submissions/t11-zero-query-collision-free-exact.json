@@ -1,0 +1,57 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: zero-query QROM collision-freeness on s points is exactly descFactorial |Y| s/|Y|^s, 0 past s>|Y|",
+  "claim": "Establishes the exact zero-query collision-free probability for Summit T1.1 over pinned VCVio@de1c84d6, with root theorem QromZeroQueryInj.result stated directly over the upstream declarations Quantum.qromSpec and Quantum.qromEvalDistMap2: for a lossless zero-query program, a normalized input state, and a finset S of s inputs, the probability over the uniform random function H that H is injective on S is exactly descFactorial |Y| s / |Y|^s, the falling-factorial birthday product with no constant-factor loss. Past the pigeonhole threshold s > |Y| the probability is exactly 0, at s <= 1 it is exactly 1, and for a byte-valued oracle |Y| = 256 it is 255/256 at s = 2 and 32385/32768 at s = 3. Consequence: the T1.1 collision probability at q = 0 on a prescribed s-set is exactly 1 minus this birthday product, so every q-query collision bound on the ladder must interpolate from it, and collision-freeness past s = |Y| is impossible rather than merely unlikely.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Model (pinned de1c84d6) proves the single-point zero-query guessing identity 1/|Y| and the run-independence of zero-query programs, but no collision-free/injective event probability. Credited T1.1 work bounds q-query collision output by C(q+2)^3/|Y| and tracks recorded collisions in compressed databases; none records the exact q = 0 birthday product descFactorial |Y| s/|Y|^s or its pigeonhole cliff at s > |Y|. This paper proves that exact identity for every s at once, with certainty at s <= 1 and byte values 255/256 (s = 2) and 32385/32768 (s = 3), as the reusable zero-query base case of the T1.1 collision ladder directly over Quantum.qromEvalDistMap2.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio.Quantum.Oracle.Model: Quantum.qromSpec, Quantum.qromEvalDistMap2, run2_additiveOracleRuntime_eq_of_isQueryBound_zero, qromEvalDistMap2_guess_zero_of_trace_eq_one",
+      "relationship": "Upstream QROM model, zero-query run independence, and single-point guessing identity. Here: exact injectivity (collision-free) probability on an s-set, a different event with falling-factorial value and pigeonhole cliff."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited T1.1 collision bound and coupled double/triple-collision bounds",
+      "relationship": "q-query collision upper bounds with constants in the compressed QROM. Here: the exact q = 0 value those bounds interpolate from; neither implies the birthday product or the s > |Y| impossibility."
+    }
+  ],
+  "research_direction": "Summit T1.1 quantum collision bound: exact zero-query collision-free probability over Quantum.qromEvalDistMap2",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle Model)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned Quantum.qromSpec / Quantum.qromEvalDistMap2 QROM model and zero-query run independence used to average the injectivity event over the uniform function.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "Compressed-oracle / QROM framework behind the Summit T1 ladder whose exact base quantities are computed here.",
+        "priority_evidence": "ePrint 2025/2166, cited by the pinned upstream module."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t11-zero-query-collision-free-exact.json",
+    "reproduce": "Run pnp check research/submissions/t11-zero-query-collision-free-exact.json --lean under Policy v7. Select QromZeroQueryInj.result; conjuncts are the exact birthday product, the s > |Y| vanishing, certainty at s <= 1, and the |Y| = 256 values at s = 2 and s = 3."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: counting functions injective on a finset via embeddings times free complement choices, weighted and subinstrument event identities, zero-query averaging over the uniform function, and the pigeonhole/certainty/byte-value conjuncts, packaged as QromZeroQueryInj.result over Quantum.qromSpec and Quantum.qromEvalDistMap2."
+  },
+  "limitations": "Zero-query case only; the event is injectivity of H on a prescribed set, not a program-output collision. Positive query budgets need the compressed-oracle machinery of the credited T1.1 rung."
+}
