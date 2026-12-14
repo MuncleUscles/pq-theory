@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact KMAC-style sponge input framing frontier - length field injective, dropped-field ambiguity classified, fibre size n+1",
+  "claim": "SpongeFraming.sponge_framing_exact_frontier. Core-only list model of SP 800-185 KMAC/cSHAKE input framing, abstracting encode_string/right_encode length fields as symbols: encTriple K X L = K.length :: (K ++ X ++ [L]). (1) The framed triple encoding is injective in (K,X,L). (2) Dropping the length field, encTripleNaive K X L = K ++ X ++ [L] has ambiguity exactly K++X = K'++X' with L = L' still forced. (3) Naive concatenation ambiguity is exactly the prefix dichotomy: a++b = a'++b' iff one first component extends the other by a block t absorbed from the second. (4) The fibre of naive concatenation over a total string s has exactly s.length+1 splits, enumerated by splits with soundness and completeness. (5) Length-prefixed pair framing is injective. So one length field collapses an (n+1)-element ambiguity fibre to 1, and the residual ambiguity without it is completely classified.",
+  "novelty": "No credited, open, or merged item in this ledger treats KMAC/cSHAKE/SP 800-185 input encoding, encode_string, bytepad, or length-field framing (zero keyword hits in titles and submission claims). Closest prior work is sponge pad10*1 suffix domain separation, Sakura tree-hash frame bits, and BLAKE3 flag/counter domain separation: different constructions and different ambiguity. The exact fibre count n+1 plus prefix-dichotomy classification of the dropped-length-field encoding, with L provably still determined, is the new exact frontier for sponge domain separation at the encoding layer.",
+  "prior_art": [
+    {
+      "reference": "Open PR #459: sponge pad10*1 suffix domain-separation dichotomy, collision iff suffixes comparable",
+      "relationship": "Padding-suffix ambiguity inside one sponge call; does not treat KMAC tuple framing, length fields, or concatenation fibres."
+    },
+    {
+      "reference": "Open PR #1094: Sakura tree-hash frame-bit frontier, one bit iff ambiguity-free",
+      "relationship": "Tree-hashing node framing; different encoding, no KMAC (K,X,L) tuple, no n+1 fibre count or prefix dichotomy."
+    },
+    {
+      "reference": "Open PR #934: BLAKE3 domain-separation and counter frontier, XOF prefix",
+      "relationship": "Different hash construction and flag layout; no sponge/KMAC length-field analysis."
+    },
+    {
+      "reference": "Open PR #1105: sponge indifferentiability programming frontier",
+      "relationship": "Simulator programming for the sponge construction itself, assuming inputs already framed; encoding-layer ambiguity untouched."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge companion: KMAC/cSHAKE domain-separation encoding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "pnp list total 580 credited; local research/submissions 353 claims grepped for KMAC/cSHAKE/bytepad/encode_string/left_encode/ParallelHash: zero hits. pnp inspect pin tools-05a99f5: only enrolled milestone is T1.1 qrom collision; candidate is non-milestone jury route in T2.5 sponge-companion territory. 556 open PR titles + 370 merged PR titles (GitHub API search, 4 pages) grepped: kmac/cshake/bytepad/encode/parallelhash/turboshake zero hits; suffix/domain-separation hits are pad10*1 #459, Sakura #1093/#1094, BLAKE3 #934 only. Pad-suffix and Sakura frame-bit results classify ambiguity of other framings; neither gives KMAC triple injectivity, the dropped-length-field iff with L forced, the concatenation prefix dichotomy, or the exact n+1 fibre size."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-kmac-framing-exact-frontier.json",
+    "reproduce": "Core-only Lean 4.36.0, imports []: ELAN_HOME=~/workspace/ethpq/elan ~/workspace/ethpq/elan/bin/lean --trust=0 on the source exits 0; #print axioms SpongeFraming.sponge_framing_exact_frontier gives [propext, Quot.sound] only. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7EB480005AeA8015fFA3C425Ceb0a3713cB38d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger, bricks, and open/merged PR deduplication; wrote and locally verified the Lean 4.36 proof (core Lean, imports []), checked axioms, and prepared this submission with AI assistance."
+  },
+  "limitations": "Abstract symbol-list model: length fields are single symbols (K.length, L), not the concrete SP 800-185 left_encode/right_encode byte expansions or bytepad zero-padding to rate width; injectivity of those concrete byte encodings and cSHAKE domain-separation suffix bits are not formalised. No claim about Keccak permutation or sponge collision security once inputs are framed."
+}
