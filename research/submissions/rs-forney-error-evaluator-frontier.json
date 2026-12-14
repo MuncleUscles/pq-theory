@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 Forney error-evaluator frontier exact: simple roots, magnitude recovery, spurious root returns 0 (formal)",
+  "claim": "Summit T5 Forney error-evaluator frontier exact for Reed-Solomon decoding, the magnitude step after the locator scan. For a finite set E of error locations in a field and magnitudes mag, the reciprocal locator is Lambda(x) = prod e in E of (1 - x*e), the error evaluator is Omega(x) = sum e in E of mag e * prod f in E minus {e} of (1 - x*f), and Lambda'(x) = sum e in E of (-e) * prod f in E minus {e} of (1 - x*f) is its formal derivative. The roots of Lambda are exactly the inverses of the nonzero locations. At x = e^-1 for e in E nonzero, every evaluator and derivative term except the e term vanishes, so Omega(e^-1) = mag e * P and Lambda'(e^-1) = -e * P with P = prod f in E minus {e} of (1 - e^-1*f) nonzero; the derivative is nonzero, so every root is simple, and the Forney ratio -Omega(e^-1) / (e^-1 * Lambda'(e^-1)) recovers mag e exactly. Hence Omega(e^-1) = 0 iff mag e = 0: a spurious locator root returns magnitude zero, never a false correction. A location at zero is invisible to Lambda, which is unchanged by deleting it. Direct evaluation of Omega and Lambda' at all t inverse locations costs 2*t*t*(t-1) multiplications: 7680 at t = 16 for RS(255,223) and 896 at t = 8 for RS(255,239), inside the unique-decoding radii 2*16 < 33 and 2*8 < 17.",
+  "novelty": "Absent from this track: title sweep of all 1430 pq-theory PR titles to #1430 on 15 Dec 2026 and body search error evaluator zero; Forney hits only mentions in #1180 and #1410, the latter our Chien locator scan explicitly leaving syndrome, Berlekamp-Massey and Forney unmodelled. Nearest #421 Welch-Berlekamp key-equation agreement budget, #433 and #650 Guruswami-Sudan interpolation and list decoding, #1141 Koetter-Vardy soft-decision multiplicity. None states the evaluator values at inverse locations, the simple-root derivative law, exact Forney magnitude recovery, or the spurious-root-returns-zero dichotomy. The joint frontier is the contribution.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1410",
+      "relationship": "Summit T5 Chien-search locator scan: roots are error locations, reciprocal locator, Horner cost; explicitly leaves Forney unmodelled, priced here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Welch-Berlekamp key-equation agreement budget; interpolation uniqueness, not evaluator magnitude recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/433",
+      "relationship": "Guruswami-Sudan multiplicity interpolation budget; list-decoding interpolation, not Forney evaluation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/650",
+      "relationship": "Guruswami-Sudan list decoding up to Johnson; radius, not error magnitudes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1141",
+      "relationship": "Koetter-Vardy soft-decision multiplicity frontier; soft list decoding, not hard-decision Forney step."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity and decoding: exact Forney error-evaluator values, simple-root derivative and magnitude recovery after the locator scan.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Forney_algorithm",
+        "title": "Forney algorithm",
+        "authors": [
+          "G. David Forney Jr. 1965, exposition"
+        ],
+        "relationship": "Error magnitudes from the error evaluator and locator derivative at inverse locations; the exact values, simple-root law and spurious-root dichotomy formalized here.",
+        "priority_evidence": "Body search error evaluator zero in this track on 2026-12-15; #1410 leaves Forney explicitly unmodelled."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-15 over pq-theory (all 1430 PR titles to #1430; body search Forney only mentions in #1180 and #1410, error evaluator zero)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-forney-error-evaluator-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-forney-error-evaluator-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact) in about 6 seconds, sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved in Lean: roots exactly inverses of nonzero locations, evaluator single-term value at e^-1, derivative nonzero at every root, Forney ratio equals mag e, Omega(e^-1) = 0 iff mag e = 0, evaluation multiplication pins 7680 at t = 16 and 896 at t = 8. No credited dependency reused. AI-assisted."
+  },
+  "limitations": "The locator set E and magnitudes are given: syndrome computation, Berlekamp-Massey or Euclidean key-equation solving, and the proof that a received word within the unique-decoding radius yields this E are not modelled, and the evaluator is defined by its partial-fraction sum rather than derived as the truncated syndrome product. Locations form a set, so a repeated location is represented only through the summed magnitude at that location; the derivative-nonzero law is for distinct locations. Evaluation cost counts direct term-by-term multiplication, not Horner or chirp-Z evaluation."
+}
