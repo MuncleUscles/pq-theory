@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization proving, for a finite field F with q=|F| and 1<=k<=q+1, that the full-length extended Reed-Solomon code (evaluations of degree-<k polynomials on all of F plus the coefficient of X^(k-1) at infinity) has dimension k, minimum weight q+2-k attained (Singleton equality at length q+1), minimum-weight words exactly the nonzero scalar multiples of locator words prod_{b in S}(X-b) with |S|=k-1 or |S|=k-2, and every k-subset of coordinates an information set.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsExtendedMds.extended_rs_mds_exact. Let F be a finite field, q=|F|, and 1<=k<=q+1. Let extCode k be the extended Reed-Solomon code of length q+1: codewords are extWord k p for polynomials p of degree <k, with value p(a) at each finite coordinate a in F and coefficient of X^(k-1) at the infinity coordinate. Then: (1) dimension is k; (2) every nonzero codeword has weight >= q+2-k and weight q+2-k is attained, so the code is MDS with parameters [q+1,k,q-k+2]; (3) a word is in the code with weight exactly q+2-k iff it is c times the extended word of the locator prod_{b in S}(X-b) for some nonzero scalar c and some S subset of F with |S|=k-1 (infinity coordinate nonzero) or |S|=k-2 (infinity coordinate zero) -- in particular there are (q-1)*C(q+1,k-1) minimum-weight words; (4) every k-subset K of the q+1 coordinates is an information set: restriction to K is a bijection from the code to F^K. Every finite field and characteristic, including the endpoints k=1 and k=q+1.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-extended-full-length-mds-exact.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-extended-full-length-mds-exact.json --lean under Policy v7. Select RsExtendedMds.extended_rs_mds_exact; its conjuncts are dimension k, minimum weight q+2-k lower bound and attainment, the iff classification of minimum-weight words as nonzero scalar locator words of sizes k-1 and k-2, and bijectivity of restriction to every k-subset of coordinates."
+  },
+  "kind": "lemma",
+  "limitations": "Full-length extended Reed-Solomon codes only (evaluation on all of F plus one infinity coordinate, length q+1), plain multiplier-free codes, regime 1<=k<=q+1; no doubly-extended (q+2) or generalized/multiplier variants, and the minimum-weight count (q-1)*C(q+1,k-1) is stated as a consequence of the classification, not as a separate formal conjunct.",
+  "novelty": "Extended-RS work on this track covers deep holes (PR 577 extended RS(n+1,k) deep holes and census, PR 621 full-length extended RS(q,2) deep holes, PR 549 extended RS(n,2) deep holes), the plain-RS weight distribution (PR 488), generalized Hamming weights (PR 468) and dimension-two minimum-weight counts (PR 492), but no exact MDS parameter theorem for the full-length extended code was found: searches for extended RS code MDS (0), doubly-extended (0), extended Reed Solomon dimension distance (1, PR 681 redundancy-two deep-hole census) and minimum weight codewords Reed Solomon classification (2, PR 468/516) returned no competing PR. This submission proves in one theorem, for every finite field, every characteristic and the full range 1<=k<=q+1 including endpoints: dimension k, exact minimum weight q+2-k (Singleton equality at length q+1, where plain RS on F alone stops at length q), the complete iff classification of minimum-weight words (both infinity-nonzero locator type |S|=k-1 and infinity-zero type |S|=k-2), and that every k-subset of coordinates is an information set.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: extended RS(n+1,k) deep holes iff divided differences, census C(n+1,k), all k (open on this track, PR 577)",
+      "relationship": "Deep holes (covering-radius extremal received words) of extended RS on a general evaluation set; it does not state the full-length [q+1,k,q-k+2] MDS parameters, classify minimum-weight codewords, or prove every k-subset is an information set."
+    },
+    {
+      "reference": "Summit T5: full-length extended RS(q,2) deep holes exist iff characteristic two, nearest list exactly q(q+1)/2 (closed on this track, PR 621)",
+      "relationship": "Dimension-two deep holes only; no general-k dimension/distance/classification/information-set statement."
+    },
+    {
+      "reference": "Summit T5: exact weight distribution and zero-set counts of Reed-Solomon codes on every evaluation set (open on this track, PR 488)",
+      "relationship": "Plain (non-extended) RS weight enumerator on an evaluation set inside F; the length-q+1 extended code, its infinity coordinate, and the two locator types of minimum words are not covered."
+    },
+    {
+      "reference": "Summit T5: exact weight spectrum of dimension-two Reed-Solomon codes, n(q-1) minimum-weight codewords (closed on this track, PR 492)",
+      "relationship": "Plain RS dimension two only; the present classification is extended, all k, both locator types."
+    },
+    {
+      "reference": "Summit T5: exact generalized Hamming weights d_r = n-k+r for Reed-Solomon codes, extremal subcodes are shortened codes (open on this track, PR 468)",
+      "relationship": "Subcode support weights for plain RS; no extended-code parameters or minimum-word classification."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched GitHub issue search on pq-theory for extended Reed-Solomon (5: PR 577/621/549 deep holes, 681, 612), extended RS code MDS (0), doubly-extended (0), extended Reed Solomon dimension distance (1, PR 681), infinity coordinate Reed Solomon (3, PR 577/549/633), minimum weight codewords Reed Solomon classification (2, PR 468/516), MDS code minimum weight codewords (3, PR 468/488/492), automorphism Reed Solomon (PR 434 closed, 490 GRS multipliers), covering radius Reed Solomon (PR 520/681), Reed-Muller dimension minimum distance (0, but many RM list PRs), polar code (0, off-direction). No competing full-length extended-RS MDS/classification PR found. Search is not exhaustive.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes, extended RS codes, or MDS codes.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes; dimension, exact minimum weight, minimum-word classification and information sets for the full-length extended code are proved here from first principles.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5: full-length extended RS exactly: [q+1,k,q-k+2] MDS, minimum words classified, k-subsets are information sets",
+  "schema_version": 3,
+  "title": "Summit T5: full-length extended RS exactly: [q+1,k,q-k+2] MDS, minimum words are scalar locators |S|=k-1/k-2, k-subsets are information sets"
+}
