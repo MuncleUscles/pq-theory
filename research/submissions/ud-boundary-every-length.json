@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Unique-decoding boundary k + 2e = n for lines at every length: n - r close seeds (r = n mod (e+1) < e), n - e + 1 at r = e, and exactly n at radius one",
+  "claim": "Theorem UDEveryLength.result (Lean 4.36.0, Mathlib, one dependency: credited #358; axioms propext, Classical.choice, Quot.sound). Setting of #358/#388: a field F, a domain D of n points, Reed-Solomon codewords of degree < k, radius e, the line u_0 + z u_1. A seed z is close if its word agrees with a polynomial of degree < k on at least n - e points of D; a joint fit is one set of n - e points on which u_0 and u_1 both agree with such polynomials (WordClose, JointFit as in #388).\n\n1. Radius one, every length. For every n >= 3 there are a prime p, a domain D in F_p of n points and a line with k = n - 2, no joint fit and a set of exactly n close seeds, and no set of close seeds is larger (#358). #388 attains n only for even n.\n2. Every radius and length. For e >= 1, r <= e and n = m(e+1) + r > 2e there are a prime field, a domain of n points and a line with no joint fit at k = n - 2e and m(e+1) + [r = e] close seeds: n - r if r < e, and n - e + 1 if r = e.\n\nNew lemma seed_close (any field): let P be monic of degree e + 1, N_D the nodal polynomial and H = N_D div P. For ANY a in F, in D or not, with P - P(a) = (X - a) N_E for a set E of e points of D, the word (x - a) H(x) agrees with a polynomial of degree < n - 2e off E. No condition on the rest of D. The line with seed word (x - z) H(x) has no joint fit, because its top word -H has degree n - e - 1 >= k.\n\nConstruction (fieldsR): p = 1 mod (m+1)(e+1), P = X^(e+1). D is the m fibres of the (m+1)(e+1)-th roots of unity with x^(e+1) != 1, plus r points zeta^1..zeta^r of the fibre mu_(e+1). Every point of the m complete fibres is a close seed. For r = e the missing point 1 of the last fibre is one more close seed, outside D, with E = mu_(e+1) minus {1}.",
+  "novelty": "Checked 2026-12-14 against open and credited pq-theory PRs (search: unique decoding, k + 2e, every length, close seeds, fibre, radius one). Credited #388 proved #358's line constant n exact only when (e+1) divides n. Its limitations say exactness needs complete fibres, and on other lengths only upper bounds hold. Credited #210 (t = 2, n = k + 4, the same boundary) attains n - 1 when 3 does not divide n, using two points of an incomplete fibre. New here: (i) the seed criterion seed_close works for any seed whose fibre remainder lies in D, including seeds outside D, on any domain; (ii) at every radius e and every length, the line reaches n - r close seeds, and n - e + 1 when r = e. For r = e the extra seed is the missing point of the incomplete fibre. (iii) At e = 1 this attains #358's bound n at every odd n, so the radius-one line constant is exact at every length; #388 had even n only. Open PR #470 pads in a different regime (past k + 3t, affine and tensor); padding #388 would give n - r but not the extra seed at r = e, nor n at odd n for e = 1.",
+  "limitations": "For e >= 2 and (e+1) not dividing n, only the lower bounds n - r (r < e) and n - e + 1 (r = e) are proved. The upper bound remains #358's n, so the exact maximum is open there, except at e = 2, where credited #69/#210 give n - 1 and this record adds nothing. The values are not shown optimal, and no claim is made that every extremal line is a nodal line. Lines only (l = 1), at the boundary k = n - 2e only. Domains are built in prime fields p = 1 mod (m+1)(e+1); seed_close holds over any field. Correlated-agreement form only, Hamming metric over Mathlib polynomials, not ArkLib definitions. Helper code (nodal and quotient polynomials, word and count lemmas, no-joint-fit argument) is copied from credited #388 (CC0).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/358",
+      "relationship": "Credited upper bound: more than l*n close seeds of a curve force a joint fit when k + 2e <= n. Used as the formal dependency for the radius-one upper bound in part 1. This record supplies attainment at every length for e = 1 and lower bounds at every length for e >= 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/388",
+      "relationship": "Credited exactness of n on domains of complete (e+1)-fibres, so only when (e+1) divides n. Its fibre_close needs a in D with a complete fibre in D. Here seed_close drops that, so seeds outside D and incomplete fibres count. Its helpers (CC0) are copied and marked in the source."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/210",
+      "relationship": "Credited t = 2 case at n = k + 4 (the same boundary): at most n close seeds, n - 1 unless 3 divides n, attained with two points of a cubic fibre. This record extends the incomplete-fibre attainment to every radius e and every length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/69",
+      "relationship": "Credited radius-two maximum n or n - 1 by 3 | n over all domains. At e = 2 the values here coincide with it; nothing new is claimed at e = 2."
+    }
+  ],
+  "research_direction": "Summit T5: exact unique-decoding correlated-agreement constants for Reed-Solomon lines off the divisible lengths",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Its unique-decoding line theorem has error n/|F|, the constant #358 proves and #388 shows exact on divisible lengths. This record attains it at radius one on every length and gives lower bounds on the others.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; the statements predate this record."
+      }
+    ],
+    "discovery_basis": "#388's limitations leave the non-divisible lengths open. Rewriting its fibre identity showed that it uses only the factorisation P - P(a) = (X - a) N_E with E in D, so a seed outside D whose fibre is the missing point of an incomplete fibre is also close."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ud-boundary-every-length.json",
+    "reproduce": "Run pnp check research/submissions/ud-boundary-every-length.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: UDEveryLength.result (dependency pr-358)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-358-08c96a3dae9e-ffbad0c6ea98",
+      "use": "rs_unique_decoding_sharp_curve_ca (more than l*n close seeds force a joint fit), applied at l = 1, e = 1, k = n - 2 to the line of every_length, gives the radius-one upper bound n in part 1. Its curveEval and eq_of_agree_ge_k are reused.",
+      "importance": "Supplies the upper bound that makes part 1 exact. seed_close, fieldsR, every_length and the attainment counts are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the outside-seed construction and proved seed_close, fibre_split, fieldsR, every_length and the combined theorem. Nodal and quotient polynomials, exWord, card_off and the no-joint-fit argument are copied from credited #388 (CC0) and marked in the source. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
