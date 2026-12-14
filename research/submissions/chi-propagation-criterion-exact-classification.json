@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi propagation criterion exact - PC(1)/PC(2)/PC(4) mask-shape iff, inverse chi never PC(1) (formal)",
+  "claim": "The headline is stated over the pinned upstream EthLib chi step (EthLib.Cryptography.Hash.Keccak.chi on EthLib.Cryptography.Hash.Keccak.State, EthLib@7e6e4b91): for every 5-bit row x < 32 placed in lanes a0..a4 of an otherwise zero State, the a0..a4 lanes of the upstream chi output reassemble to the row function chi x classified below, and upstream chi applied to the inverse-chi row invChi x reassembles to x. For every nonzero output mask, the masked Keccak chi component satisfies the propagation criterion PC(1) (strict avalanche: every single-coordinate derivative balanced) iff the mask has weight at least 3 and no two cyclically consecutive zero bits; PC(2) iff mask weight at least 4; PC(4) iff the mask is the full parity mask 31; PC(5) holds for no mask. Inverse chi collapses: no masked inverse-chi component satisfies PC(1), and every one has at least two single-coordinate directions with unbalanced derivative.",
+  "novelty": "Exact derivative-balancedness frontier by mask shape for both chi and inverse chi, with sharpness at every order: chi PC(1)/PC(2)/PC(4) iff mask-shape conditions, PC(5) impossible, and inverse chi never PC(1) with SAC failure in at least two coordinates for every mask (sharp). Concurrent PR #1140 (opened 2026-12-14, after this bundle was prepared) treats chi SAC/BIC balanced directions; this record additionally classifies PC(2)/PC(4)/PC(5) orders and the full inverse-chi collapse, which #1140 does not state. It pins which masked components can appear in an avalanche-complete layer of a Keccak sponge distinguisher bound, a different property from correlation immunity (Walsh weight-1 vanishing) and from linear structures (derivative constancy).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #655: chi masked components linear structures",
+      "relationship": "Derivative constancy (linear structures), not derivative balancedness; no PC order classification, no inverse chi."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #664: chi transparency order and confusion coefficient",
+      "relationship": "Side-channel transparency extrema, not propagation criterion by mask shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #423: exact Walsh spectrum of chi row",
+      "relationship": "Walsh spectrum values; PC order is autocorrelation vanishing, a distinct frontier, and inverse chi is covered here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1124: chi resiliency exact classification (same author, judging)",
+      "relationship": "Correlation-immunity/resiliency axis (input-mask correlation), distinct from propagation criterion (derivative balancedness); different family, not a variant."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1140: Keccak chi SAC/BIC/propagation frontier exact (concurrent, opened 2026-12-14)",
+      "relationship": "Overlaps the chi PC(1) balanced-direction classification; this record goes beyond it with exact PC(2)/PC(4) mask-shape iff, PC(5) impossibility, and inverse-chi never-PC(1) with sharp per-mask failure counts, none stated in #1140."
+    }
+  ],
+  "research_direction": "Keccak chi layer propagation criterion: exact PC-order classification of chi and inverse-chi masked components by mask shape, with sharpness witnesses.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Authenticated GitHub title search over open+closed pq-theory PRs plus credited-slug scan (2026-12-14): propagation/avalanche/zero-correlation 0 hits; nearest #655/#664/#423 distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-propagation-criterion-exact-classification.json",
+    "reproduce": "Lean 4.36.0 with import EthLib.Cryptography.Hash.Keccak (pinned EthLib@7e6e4b91; module blob identical to local checkout, verified via GitHub contents API); in EthLib directory lake env lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only. Bridge version prepared after keccak-proving target-rule invalid (root statement used no upstream declaration); headline conjoins the upstream-chi row bridge."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x39fc768eEa6E4D112B739d16d0A646d57584Ae87",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the chi/inverse-chi propagation-criterion classification theorem and proof; computed the exact mask-shape dichotomy and sharpness; collision-scanned the track same-day."
+  },
+  "limitations": "Single chi row (5-bit) masked components only; nothing about multi-round or full-state propagation criteria. Finite verification over 32 inputs; autocorrelation zero is exact derivative balancedness."
+}
