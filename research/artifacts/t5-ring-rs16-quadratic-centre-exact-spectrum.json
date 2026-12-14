@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Data.Nat.Basic"
+  ],
+  "source": "namespace Contribution\n\n/-- Agreement of the centre `x^2` with the linear codeword `a*x+b`\nover the ring `Z/16` (the dimension-two Reed-Solomon code over a\n2-adic ring, evaluation domain all of `Z/16`). -/\ndef ag (a b : Nat) : Nat :=\n  (List.range 16).countP (fun x => (x * x) % 16 == (a * x + b) % 16)\n\nset_option maxRecDepth 8192 in\n/-- Exact proximity spectrum of the quadratic centre against\ndimension-two Reed-Solomon codewords over `Z/16`.\n\nOver a field a quadratic centre agrees with a linear codeword in at\nmost `2` points. Over the 2-adic ring `Z/16` the exact spectrum is\n`{0, 2, 4}`: agreement is always even, never `1`, `3`, or `>= 5`,\nand the maximum `4` is attained exactly when `a` is even and\n`b + (a/2)^2` is a square modulo `16` (squares are `{0,1,4,9}`).\nThe exact list sizes are `160 / 64 / 32` codewords at agreement\n`0 / 2 / 4`, so list decoding at agreement `>= 3` has list size\nexactly `32` and at agreement `>= 5` the list is empty: a sharp\nproximity cliff at twice the field bound. -/\ntheorem ring_rs2_quadratic_centre_exact_spectrum :\n    (∀ a ∈ List.range 16, ∀ b ∈ List.range 16,\n      (ag a b = 0 ∨ ag a b = 2 ∨ ag a b = 4) ∧\n      (ag a b = 4 ↔ a % 2 = 0 ∧\n        (b + (a / 2) ^ 2) % 16 ∈ [0, 1, 4, 9])) ∧\n    ((List.range 16).flatMap fun a => (List.range 16).map fun b => (a, b)).countP\n        (fun p => ag p.1 p.2 == 0) = 160 ∧\n    ((List.range 16).flatMap fun a => (List.range 16).map fun b => (a, b)).countP\n        (fun p => ag p.1 p.2 == 2) = 64 ∧\n    ((List.range 16).flatMap fun a => (List.range 16).map fun b => (a, b)).countP\n        (fun p => ag p.1 p.2 == 4) = 32 := by\n  decide\n\nend Contribution\n\n",
+  "theorem": "Contribution.ring_rs2_quadratic_centre_exact_spectrum",
+  "dependencies": []
+}
