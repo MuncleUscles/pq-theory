@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^6` against\nthe Reed-Solomon code RS(13, 2) (lines `a + b*x` over `F_13`, full domain).\nCensus over 169 codewords: 0:58, 1:61, 2:48, 6:2; exact gaps at agreements [3, 4, 5], list size exactly 2 at agreement 6.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs13X6Centre\n\ndef agree (a b : Nat) : Nat :=\n  ((List.range 13).filter\n    (fun x => (x ^ 6) % 13 == (a + b * x) % 13)).length\n\ndef agrees : List Nat :=\n  (List.range 13).flatMap (fun a =>\n    (List.range 13).map (fun b => agree a b))\n\ndef census (t : Nat) : Nat :=\n  (agrees.filter (fun n => n == t)).length\n\ntheorem rs13_x6_centre_spectrum_spectrum :\n    (List.range 7).map census = [58, 61, 48, 0, 0, 0, 2] := by\n  decide\n\ntheorem rs13_x6_centre_spectrum_gap :\n    agrees.all (fun n => [0, 1, 2, 6].contains n) = true := by\n  decide\n\nend Rs13X6Centre\n\n#print axioms Rs13X6Centre.rs13_x6_centre_spectrum_spectrum\n#print axioms Rs13X6Centre.rs13_x6_centre_spectrum_gap\n",
+  "theorem": "Rs13X6Centre.rs13_x6_centre_spectrum_spectrum",
+  "dependencies": []
+}
