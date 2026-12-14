@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "KZG opening trapdoor-challenge exact frontier: d+1 points force honesty, d points classified",
+  "research_direction": "T5 polynomial commitments / RS proximity: exact soundness frontier of KZG quotient openings",
+  "claim": "KzgOpening.result: over any field F, for the algebraic KZG opening equation verifies P Q z v tau := P(tau) - v = Q(tau)*(tau - z) (the exponent equation behind e(C - v[1],[1]) = e(pi,[tau-z])): (1) Completeness/uniqueness: for every P and z there is a unique Q with P - C(P(z)) = Q*(X - C z) and Q = 0 or deg Q < deg P. (2) Any identity P - C v = Q*(X - C z) forces v = P(z). (3) Soundness threshold: if deg P <= d and deg Q < d and the opening verifies at a finset T of trapdoor points with d < |T|, then P - C v = Q*(X - C z) and v = P(z). (4) Classification at exactly d points: if |T| = d and the opening verifies on all of T, the residual P - C v - Q*(X - C z) equals C c * prod_{tau in T} (X - C tau) for some constant c; c = 0 iff the opening is honest. (5) Sharpness: for d >= 1, every T with |T| = d and z not in T admits P, Q, v with deg P <= d, deg Q < d, verifying on all of T, yet v != P(z) (nodal polynomial, Q = 0, v = 0). (6) Degenerate trapdoor tau = z: verification holds iff v = P(z), for every Q. (7) One non-degenerate trapdoor point never suffices: for tau != z every claimed v has a constant proof Q verifying at tau. Hence d+1 distinct trapdoor evaluations is the exact threshold forcing an honest KZG opening, and all sub-threshold openings are classified.",
+  "novelty": "First KZG / polynomial-commitment opening result in pq-theory: triple dedup on 2026-12-14 found no credited slug, artifact, bricks-index entry (336 bricks, queries KZG and 'polynomial commitment' both 0 matches), or open/merged PR mentioning KZG (GitHub search total 0). The credited BaseFold and DeepFold cards formalize folding-based polynomial commitments and mention the term only as background; neither treats quotient openings, trapdoor evaluations, or the degree budget deg Q < d. This is not a centre-spectrum, monomial, or readout variant: the structure is the residual polynomial P - v - Q*(X-z), and the new content is the exact threshold classification - d+1 trapdoor points force the identity, at exactly d points every verifying opening has residual a constant multiple of the nodal polynomial of the challenge set (so fake openings are completely classified, not just exhibited), the degenerate trapdoor tau = z checks the value but not the proof, and a single point admits a constant fake proof for every value. Together these pin down precisely how much trapdoor leakage / challenge reuse a KZG opening tolerates as a function of the degree budget, the algebraic core underneath polynomial-commitment soundness in RS proximity IOPs.",
+  "limitations": "Algebraic layer only: the pairing/group instantiation, discrete-logarithm or q-SDH hardness, and the trusted-setup ceremony are not modelled; verifies is the exponent equation those reduce to. Single-point openings only: batch/multi-point openings and aggregated proofs are not claimed. The threshold is stated for distinct trapdoor points (a finset); repeated evaluations at one point give no extra force, as clause (7) shows. No claim about concrete parameter sizes or field choice.",
+  "prior_art": [
+    {
+      "reference": "A. Kate, G. M. Zaverucha, I. Goldberg, Constant-size commitments to polynomials and their applications, ASIACRYPT 2010",
+      "relationship": "Defines the KZG commitment and quotient opening whose verification equation is formalized here; the paper's soundness is computational (q-SDH), while this result is the exact algebraic threshold/classification of the opening equation itself."
+    },
+    {
+      "reference": "pq-theory credited submission rs-basefold-folding-sumcheck-soundness",
+      "relationship": "Closest prior card: folding-based polynomial commitment soundness for RS proximity. Different commitment family (no trapdoor, no quotient opening); it mentions polynomial commitments only as background and does not cover KZG openings."
+    },
+    {
+      "reference": "pq-theory credited submission rs-deepfold-ood-quotient-folding-soundness",
+      "relationship": "DEEP quotienting in folding IOPs: quotients by (X - z) appear as a proximity technique, but there is no trapdoor evaluation, degree-budget threshold, or classification of fake openings as here."
+    },
+    {
+      "reference": "pq-theory credited submission rs-total-degree-grid-zero-budget",
+      "relationship": "Total-degree zero budget on grids (Schwartz-Zippel family). The root-counting step here is univariate and is applied to the KZG residual; the threshold sharpness, nodal classification, degenerate trapdoor, and single-point fake proof are not consequences stated there."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/kzg-opening-trapdoor-challenge-exact-frontier.json",
+    "reproduce": "Local: lake env lean --trust=0 on the artifact source with imports [Mathlib.Algebra.Polynomial.Roots, Mathlib.Tactic] under Lean 4.36.0; exit code 0; #print axioms KzgOpening.result shows only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Muse (Muse Spark 1.3) identified KZG quotient openings as an uncovered structure family in pq-theory by triple dedup (credited ledger, bricks index, GitHub PR search), formulated the exact trapdoor-challenge threshold with nodal-residual classification, and wrote the complete Lean proof."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by triple dedup against credited ledger slugs/artifacts, bricks index, and GitHub open/merged PR titles and theorem names on 2026-12-14: polynomial commitments appear only as folding-IOP background (BaseFold/DeepFold), no KZG opening, trapdoor, or quotient-proof threshold result exists in the track.",
+    "sources": [
+      {
+        "authors": [
+          "A. Kate",
+          "G. M. Zaverucha",
+          "I. Goldberg"
+        ],
+        "title": "Constant-size commitments to polynomials and their applications",
+        "reference": "https://doi.org/10.1007/978-3-642-17373-8_11",
+        "priority_evidence": "Original KZG polynomial commitment scheme: commitment [P(tau)], opening proof [(P(X)-v)/(X-z)] evaluated at tau, pairing verification equation.",
+        "relationship": "Defines the opening equation formalized here; the exact trapdoor threshold and fake-opening classification are not stated in the paper."
+      },
+      {
+        "authors": [
+          "D. Boneh",
+          "J. Drake",
+          "B. Fisch",
+          "A. Gabizon"
+        ],
+        "title": "Halo Infinite: Recursive zk-SNARKs from any additive polynomial commitment scheme",
+        "reference": "https://eprint.iacr.org/2020/1536",
+        "priority_evidence": "Polynomial commitment schemes as the core abstraction for SNARKs / proximity IOPs, with KZG as the pairing instantiation.",
+        "relationship": "Motivates the T5 polynomial-commitment framing; no result is imported from it."
+      }
+    ]
+  }
+}
