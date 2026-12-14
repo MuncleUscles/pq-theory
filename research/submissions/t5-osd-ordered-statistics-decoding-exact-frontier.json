@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact ordered-statistics decoding (OSD) frontier for Reed-Solomon codes - order min(e,k) necessary and sufficient, radius sharp (formal)",
+  "claim": "Fix a linear MDS code C of length n and dimension k (1<=k<=n) over an alphabet of size q=2^s (s>=1), given by the MDS properties (distinct codewords agree in fewer than k positions; every prescription on any k distinct positions is realised) plus closure under symbolwise xor, all satisfied by Reed-Solomon codes over GF(2^s). Order positions by reliability and take the most reliable basis to be the first k positions. An order-p ordered-statistics decoder considers as candidates exactly the codewords agreeing with the received word w in at least k-p of the first k positions (reprocessing up to p most-reliable-basis positions). Theorem Contribution.main proves three exact statements. (1) Order frontier: for e<=n and p<=k, every codeword within distance e of every received word is an order-p candidate if and only if min(e,k)<=p; the forward direction flips p+1 most-reliable positions of the zero codeword. (2) Selection: if the transmitted codeword c is a candidate and 2*(n-cnt(w,c))<=n-k, i.e. w is inside the unique-decoding radius, then every other candidate is strictly farther from w than c, so closest-candidate selection recovers c. (3) Radius sharpness: there are distinct codewords c,d and a word w, a splice of c and d, with distances summing to n-k+1 and each distance at most ceil((n-k+2)/2), so the unique-decoding radius in (2) cannot be raised. No extra hypotheses.",
+  "novelty": "Swept all 710 open and 579 closed pq-theory PR titles (357 merged) and all 358 research slugs on 2026-12-15: ordered statistics and OSD have zero hits. Priced decoding algorithms in this track flip or guess on the unreliable side (Chase/GMD test patterns on least reliable positions, GRAND noise guessing, Lee-Brickell information-set decoding). OSD is the dual reprocessing discipline: it flips positions inside the most reliable basis and re-encodes. New here is its exact frontier for every linear MDS/Reed-Solomon code: the order threshold min(e,k) is necessary and sufficient for candidate inclusion for all received words, closest-candidate selection is uniquely correct exactly inside the unique-decoding radius, and a balanced splice of two codewords at agreement k-1 shows the radius is sharp.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1186",
+      "relationship": "Open PR: exact Chase/GMD reliability-decoding frontier, budget 2|E|-|E cap L|<=n-k. Chase flips least-reliable positions outside the basis; OSD flips positions inside the most reliable basis, and the exact order threshold here is min(e,k) for candidate inclusion, a different budget in the dual variable."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1226",
+      "relationship": "Open PR: GMD reliability-ordered erasure trials exact frontier. GMD erases unreliable positions and trials erasure decoding; here no positions are erased, candidates are codewords agreeing on at least k-p most-reliable positions, and selection sharpness is proved by a balanced splice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1101",
+      "relationship": "Open PR: exact Lee-Brickell information-set decoding work frontier, Prange optimal iff 2w<=r+1. ISD prices randomised work over information sets; OSD here is deterministic reprocessing over the single most reliable basis, and the frontier is the exact order, not expected work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1300",
+      "relationship": "Open PR: GRAND noise-guessing decoding query frontier, Hamming-ball volume queries inside the unique-decoding radius. GRAND guesses noise patterns by weight; OSD restricts candidates by most-reliable-basis agreement, giving an order threshold min(e,k) rather than a query count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1099",
+      "relationship": "Open PR: exact joint error-and-erasure unique-decoding frontier 2e+s<d for MDS/RS codes. That prices defects against a transmitted codeword; the present result prices the OSD reprocessing order needed for the transmitted codeword to be among the candidates at all, plus selection uniqueness and sharpness."
+    }
+  ],
+  "research_direction": "Exact ordered-statistics decoding (OSD) order, candidate-inclusion and selection frontier for Reed-Solomon/MDS codes in the T5 proximity territory.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1186",
+        "title": "Summit T5: exact Chase/GMD reliability-decoding frontier for Reed-Solomon codes, unique optimal test pattern, budget 2|E|-|E cap L| <= n-k",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Closest reliability-decoding result: Chase/GMD flips unreliable positions. Extended here to the dual OSD discipline flipping most-reliable-basis positions, with exact order threshold min(e,k).",
+        "priority_evidence": "Open PR on pq-theory predating this submission, swept 2026-12-15."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1101",
+        "title": "Summit T5: exact Lee-Brickell ISD work frontier, Prange optimal iff 2w <= r+1, optimal p = min(k,w,(2w-r)/2)",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Algorithmic decoding frontier in this track (information-set decoding work); the present work prices deterministic OSD order instead of randomised ISD work.",
+        "priority_evidence": "Open PR on pq-theory predating this submission, swept 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Swept 710 open and 579 closed pq-theory PR titles and all 358 research slugs on 2026-12-15; ordered-statistics/OSD terms have zero hits, while Chase/GMD, GRAND and ISD decoding frontiers are priced. OSD reprocessing inside the most reliable basis was identified as the unpriced dual discipline; its order threshold, selection uniqueness and radius sharpness were derived from the MDS agreement budget."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-osd-ordered-statistics-decoding-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 (core only, imports []) and audit Contribution.main; axioms are propext, Classical.choice, Quot.sound. No sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf5F4DbcaE8e8d95730D2e87df789DA8eb61018da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact OSD frontier for linear MDS/Reed-Solomon codes: order min(e,k) necessary and sufficient for candidate inclusion for all received words, unique closest-candidate selection inside the unique-decoding radius via an agreement triangle inequality, and radius sharpness via a balanced splice of two codewords agreeing in k-1 positions, in self-contained core Lean with no imports."
+  },
+  "limitations": "The code is given abstractly by the two MDS properties plus xor-closure over an alphabet of size 2^s, which Reed-Solomon codes over GF(2^s) satisfy; the proof does not re-derive that RS codes are MDS or linear, and alphabets of non-power-of-two size are not covered. The most reliable basis is fixed as the first k positions (any fixed information set is equivalent by relabelling); reliability-dependent ordering statistics, candidate-count/work complexity of OSD, and soft-decision selection rules other than closest candidate are not priced."
+}
