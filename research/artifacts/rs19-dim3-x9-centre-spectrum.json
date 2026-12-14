@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^9` against\nthe Reed-Solomon code RS(19, 3) (quadratics `a + b*x + c*x^2` over `F_19`, full domain).\nCensus over 6859 codewords: 0:2500, 1:2458, 2:1422, 3:369, 4:108, 9:2; exact gaps at agreements [5, 6, 7, 8], list size exactly 2 at agreement 9.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\n-/\n\nnamespace Rs19Dim3X9Centre\n\ndef agree (a b c : Nat) : Nat :=\n  ((List.range 19).filter\n    (fun x => (x ^ 9) % 19 == (a + b * x + c * x ^ 2) % 19)).length\n\ndef agrees : List Nat :=\n  (List.range 19).flatMap (fun a =>\n    (List.range 19).flatMap (fun b =>\n      (List.range 19).map (fun c => agree a b c)))\n\ndef census (t : Nat) : Nat :=\n  (agrees.filter (fun n => n == t)).length\n\ntheorem rs19_dim3_x9_centre_spectrum_spectrum :\n    (List.range 10).map census = [2500, 2458, 1422, 369, 108, 0, 0, 0, 0, 2] := by\n  decide\n\ntheorem rs19_dim3_x9_centre_spectrum_gap :\n    agrees.all (fun n => [0, 1, 2, 3, 4, 9].contains n) = true := by\n  decide\n\nend Rs19Dim3X9Centre\n\n#print axioms Rs19Dim3X9Centre.rs19_dim3_x9_centre_spectrum_spectrum\n#print axioms Rs19Dim3X9Centre.rs19_dim3_x9_centre_spectrum_gap\n",
+  "theorem": "Rs19Dim3X9Centre.rs19_dim3_x9_centre_spectrum_spectrum",
+  "dependencies": []
+}
