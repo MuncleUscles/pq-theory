@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "EthLib powBits fuel frontier: square-and-multiply computes a^(e mod 2^fuel), exact iff e < 2^fuel",
+  "claim": "Anchored to the pinned EthLib square-and-multiply definition EthLib.Base.powBits. PB.main proves jointly for every fuel: (1) in any monoid, powBits fuel a e = a^(e mod 2^fuel) for every base a and exponent e, so fuel truncates the exponent to its low fuel bits exactly; (2) for base 2 over Nat, powBits fuel 2 e = 2^e if and only if e < 2^fuel; (3) at the first exponent past the budget, e = 2^fuel, the result is 1 while 2^(2^fuel) is not 1. The documented sufficient condition e < 2^fuel is therefore also necessary, and the failure mode past the frontier is exact exponent truncation, not an unspecified wrong value.",
+  "novelty": "Live search of pq-theory on 2026-12-15 for powBits finds no entry; square-and-multiply finds only an unrelated Galois-ring Reed-Solomon title. EthLib documents powBits as computing a^e for e < 2^fuel; the new content is the exact truncated-exponent law for all e in any monoid, the iff frontier at base 2, and the sharp first-failure witness.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Base.Pow (pinned upstream definition)",
+      "relationship": "Defines powBits by recursion on fuel and documents the sufficient range e < 2^fuel. No truncated-exponent law or necessity frontier is stated there."
+    }
+  ],
+  "research_direction": "Exact fuel frontier for EthLib.Base.powBits: truncated exponent law in any monoid and sharp iff threshold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Live pq-theory search on 2026-12-15 for the anchor names found no same-topic entry (near neighbours distinguished in prior_art). The statement is anchored to the pinned upstream definitions named in the claim; the exact joint frontier and proof were worked out independently with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-powbits-fuel-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on PB.main with imports ['EthLib.Base.Pow', 'Mathlib.Algebra.Group.Basic', 'Mathlib.Tactic.NormNum', 'Mathlib.Tactic.Ring']."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local full compile check against the pinned upstream libraries, with AI assistance."
+  },
+  "limitations": "Scope is the exponent/fuel budget of powBits in an abstract monoid and the Nat base-2 frontier. Multiplication count, timing/constant-time behaviour, and any concrete group instantiation (field, curve) are not modelled; necessity is witnessed at base 2, since special bases such as 1 can agree past the frontier."
+}
