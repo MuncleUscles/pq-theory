@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5/T1: authentication key frontier sharp: tag 256 at forgery 1/256 forces 65536 keys, a*m+b attains, reuse breaks",
+  "claim": "mac_key_frontier_sharp. For deterministic tagging tag : K -> M -> T on finite key/message/tag types with uniform key, forgery stated as fibre counts: (1) some impersonation tag guess always succeeds for at least 1/|T| of keys, so 1/q with q=|T| is the forgery floor at any key size; (2) if impersonation and substitution (new message m1 != m0 after seeing one valid pair) both meet the 1/q floor in cross-multiplied counting form, then q*q <= |K|: the key is at least twice as long as the tag (8-bit tag at forgery 1/256 forces at least 65536 keys); (3) over every finite field F the polynomial tag (a,b) -> a*m+b attains the bound exactly: key space |F|^2, every single-tag fibre exactly |F| keys, every pair of tags on distinct messages exactly 1 key; (4) two tags under one (a,b) key determine a as the tag difference quotient and force every third tag, so reuse collapses forgery from 1/q to certainty.",
+  "novelty": "Authentication codes, the q^2 key bound and the polynomial tag are classical (Simmons; Wegman-Carter) and disclosed; no priority is claimed for them. The priced content is the exact finite frontier in one machine-checked statement for this track: fibre-count forgery with no probability axioms, the 1/q floor for arbitrary schemes, the q^2 lower bound for arbitrary finite key/message/tag spaces, attainment over every finite field with exact fibre counts 1 and q, and the exact reuse-collapse witness. No credited or open record on this track states an authentication key-size frontier; it is the unforgeability dual of the perfect-secrecy key bound.",
+  "prior_art": [
+    {
+      "reference": "Shannon perfect secrecy: key and ciphertext spaces at least message space, tight by one-time pad (open on this track, Summit T5)",
+      "relationship": "Secrecy frontier |K| >= |M| for encryption. Here: unforgeability frontier |K| >= q^2 at tag size q for authentication; different object, adversary goal and bound (quadratic in tag, not linear in message)."
+    },
+    {
+      "reference": "Keyed-sponge MAC forgery papers (open on this track, T2.5): multi-user sponge MAC optimal forgery, one-call sponge MAC exact forgery",
+      "relationship": "Computational keyed-sponge model with primitive-row accounting. Here: information-theoretic deterministic tagging over arbitrary finite spaces, key-size lower bound and attainment; no sponge, no computational assumption."
+    },
+    {
+      "reference": "Lamport key-reuse and HORS few-time forgery frontiers (open on this track, T1)",
+      "relationship": "Hash-chain one-time signature reuse. Here: symmetric authentication key reuse collapse via difference quotient, plus the key-size lower bound that forces one-time use; different mechanism."
+    }
+  ],
+  "research_direction": "T5/T1: coding/information frontier for authentication codes, exact key/tag ratio at optimal forgery",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/5.4445",
+        "title": "A survey of information authentication",
+        "authors": [
+          "G. J. Simmons"
+        ],
+        "relationship": "Classical background: information-theoretic authentication theory and key-size bounds. No priority claimed.",
+        "priority_evidence": "Classical background; the formalized exact frontier packaging is the contribution."
+      },
+      {
+        "reference": "https://doi.org/10.1007/BF01388651",
+        "title": "Universal hashing and authentication codes",
+        "authors": [
+          "Douglas R. Stinson"
+        ],
+        "relationship": "Classical background: universal hashing constructions for unconditionally secure authentication codes, including polynomial tags. No priority claimed.",
+        "priority_evidence": "Classical background; the formalized exact frontier packaging is the contribution."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs (open+closed+merged) for MAC, message authentication, Simmons, Wegman, Carter, authentication code, forgery, key size, perfect secrecy and Shannon. Neighbours: open Shannon perfect-secrecy frontier (secrecy bound, different object), open keyed-sponge MAC forgery papers (computational sponge model), open Lamport/HORS reuse frontiers (hash-chain signatures). No authentication key-size record and no prior merit rejection of this result found. Search is not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mac-key-frontier-sharp.json",
+    "reproduce": "Run pnp check research/submissions/mac-key-frontier-sharp.json --lean under Policy v7. Select mac_key_frontier_sharp; its conjuncts are the 1/q impersonation floor, the q^2 key lower bound, polynomial-tag attainment with exact fibre counts, the reuse-collapse witness, and 256*256=65536."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: fibre-count forgery model, impersonation floor, substitution-rigidity key lower bound, polynomial-tag attainment with exact fibre counts over every finite field, reuse-collapse witness, and the ZMod 257 concrete instance."
+  },
+  "limitations": "Deterministic tagging and uniform keys only; randomised tagging, forgery bounds above the 1/q floor, multi-message security beyond the reuse collapse, and computational PRF-based MACs are not treated. Substitution needs two distinct messages; impersonation alone only forces q <= |K|."
+}
