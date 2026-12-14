@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 XMSS authentication-path refresh exact frontier: changed levels are exactly {l : 2^l | i+1}, unique worst step, total 2^(h+1)-h-2",
+  "claim": "For a height-h binary Merkle tree as in leanXMSS, with sib l i the sibling block index of leaf i at level l (block i/2^l with least significant bit flipped), chg h m the number of levels l<h with 2^l dividing m, and tot h the sum of chg h (j+1) over all 2^h-1 consecutive signing steps, Contribution.t1_xmss_authpath_refresh_exact_frontier proves in core Lean (imports []): (1) exact classification: sib l i differs from sib l (i+1) iff 2^l divides i+1, so the set of authentication-path nodes a stateful signer must replace when advancing from leaf i to leaf i+1 is exactly {l<h : 2^l | i+1}, and every other path node is retained unchanged, which is therefore the optimal retention set; (2) every step changes at least 1 and at most h path nodes; (3) the worst case h is attained at exactly one step, the middle step i+1=2^(h-1), and at no other step with 1<=i+1<2^h; (4) the exact total over the whole tree lifetime is tot h = 2^(h+1)-h-2, hence between 2^h-1 and twice the number of steps, i.e. average refresh cost below 2 path nodes per signature at every height, with the exact defect h+2 below 2^(h+1). This is the exact sequential-traversal refresh frontier every stateful XMSS signer pays, independent of the hash function and of any storage placement.",
+  "novelty": "No credited pq-theory submission and no open PR gives the consecutive-step authentication-path refresh law. Checked 2026-12-14: all 352 merged research submissions (slug scan) and 497 open PR titles contain no traversal/authpath/sequential-signing result; GitHub PR search in the track for authpath and sibling subtree returned 0, traversal returned only the hash-chain checkpoint pebbling PR #889, and authentication path returned #512 (ordered leaf histories with prescribed fresh-level profiles for random leaf choices), #905 (Merkle canopy storage placement), #529 (root-sharing prunings) and merged #25 (QROM authentication-path binding). None of these classifies which path nodes change between consecutive leaves, proves the unique worst step, or gives the exact lifetime total 2^(h+1)-h-2 and sub-2 average. The changed-set characterization {l : 2^l | i+1} is a new structural family for the T1 ladder: deterministic signer-state traversal, as opposed to QROM recording/binding games, random-history fresh-level counting, canopy storage optimization, or WOTS chain checkpoint pebbling.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #512: exact count of ordered Merkle leaf histories with prescribed fresh authentication levels",
+      "relationship": "Counts random ordered leaf histories by fresh-level profile; it does not classify the changed path nodes between consecutive leaves, the unique worst step, or the exact lifetime refresh total proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #905: Merkle canopy storage exact frontier",
+      "relationship": "Optimizes stored canopy placement and recomputation; the present result is placement-independent and characterizes exactly which sibling nodes change at each consecutive signing step."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #889: hash-chain checkpoint pebbling exact frontier",
+      "relationship": "Concerns WOTS hash-chain checkpoint placement, not Merkle authentication-path sibling refresh across consecutive XMSS leaves."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR #25: adaptive two-opening Merkle authentication-path binding in the QROM",
+      "relationship": "A QROM binding game for openings; no sequential traversal cost, changed-set classification, or lifetime total."
+    },
+    {
+      "reference": "RFC 8391 XMSS: stateful hash-based signatures, authentication path computation for consecutive leaf indices",
+      "relationship": "Defines the stateful signing process whose per-step authentication-path refresh cost is classified exactly here; the RFC gives no changed-set law or exact total."
+    }
+  ],
+  "research_direction": "T1 leanXMSS signer state: exact sequential authentication-path refresh frontier for stateful XMSS traversal",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anti-duplicate search on 2026-12-14: 352 merged pq-theory research submissions and 497 open PR titles scanned; no traversal/authpath/sequential-signing slug or title. GitHub PR search: authpath 0, sibling subtree 0, traversal only #889 (hash-chain pebbling), authentication path only #512/#905/#529 and merged #25, each distinguished in prior_art.",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "title": "RFC 8391 XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Alessandro Mohaisen"
+        ],
+        "relationship": "Defines XMSS stateful signing and authentication paths whose consecutive-step refresh frontier is proved here.",
+        "priority_evidence": "IETF RFC 8391, the XMSS standard underlying leanXMSS."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-authpath-refresh-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-xmss-authpath-refresh-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "contributions": "Original core-Lean proof of the XMSS authentication-path refresh frontier: changed sibling levels between consecutive leaves are exactly {l<h : 2^l | i+1}, per-step cost between 1 and h, unique worst step at the middle leaf, and exact lifetime total 2^(h+1)-h-2 with average below 2 per signature.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xB3e80F177f631a8776a5027E6Cf833612f9e445E"
+  },
+  "limitations": "This classifies sibling-block identity changes in a perfect binary Merkle tree and hence the exact set of authentication-path nodes that must be replaced between consecutive signatures. It does not bound hash evaluations under a particular traversal algorithm with auxiliary storage (canopy/BDS placement can trade storage against recomputation of retained nodes), does not prove QROM unforgeability, and assumes leaves are used in consecutive index order as XMSS requires."
+}
