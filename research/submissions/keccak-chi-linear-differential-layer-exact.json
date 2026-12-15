@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak chi linear-differential (LDCT) row spectrum, extremal classification, vanishing criterion and layer bound (formal)",
+  "claim": "Exact linear-differential law for the Keccak chi layer. For a 5-bit chi row chiRow, input difference a, input mask u and output difference b, define ldRow a u b = sum over x in Fin 32 of (-1)^(u.x) if chiRow(x xor a) xor chiRow(x) = b, else 0: the signed count of the differential transition weighted by the input linear mask. Selected theorem KeccakLDCT.result proves: (1) the exact row spectrum ldRow a u b in {0, 2, -2, 4, -4, 8, -8, 32} for all a,u,b in Fin 32, with 32 only at the trivial transition; (2) extremal classification: |ldRow a u b| = 8 only for single-bit input differences a in {1,2,4,8,16}; (3) vanishing criterion: if the parity dotParity u a = 1 then ldRow a u b = 0 for every b; (4) layer bound for the full 25-row chi layer ldLayer (product of row signed counts): |ldLayer a u b| <= 8^(active rows) * 32^(inactive rows), where a row is active when its input difference is nonzero; (5) the upstream bridge: for every row r<32, chiRow r = dec (chi (enc r)) where chi, State and State.ofFn are EthLib.Cryptography.Hash.Keccak declarations, so the row law is about the pinned EthLib chi, not a look-alike. Hence a linear-differential trail through one chi layer has signed count at most 8 per active row, is exactly zero when a row mask is odd against its input difference, and attains the per-row maximum 8 only on single-bit row differences.",
+  "novelty": "Prior chi work treats the differential (DDT), linear (Walsh) and differential-linear (DLCT) tables separately, not the linear-differential signed count. #613/#14 give the chi-row DDT spectrum and differential uniformity 8 (unsigned counts, no mask); #423 gives the Walsh spectrum (mask on both sides, no output difference); #427 and own #1367 give DLCT signed counts (mask on output side only, no input mask, no fixed output difference); #372 is boomerang connectivity; #1158 is linear-hull zero correlation. None gives the LDCT spectrum {0,+-2,+-4,+-8,32}, the single-bit extremal classification, the dotParity vanishing criterion, or the 8^active layer bound. Dedup 2026-12-15: 1549 pq-theory PR titles (690 open, 429 merged), 404 credited slugs, pnp bricks queries (chi DDT / theta-chi differential: 0), GitHub code search (chi-theta-chi Walsh / linear-differential: 0 hits) show no prior linear-differential count for chi.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/613",
+      "relationship": "Chi-row DDT spectrum (unsigned differential counts). No input mask, no signed count, no vanishing criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Chi-row differential uniformity 8. Unsigned maximum only; the present result classifies signed extremals and proves exact vanishing for odd mask-difference parity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Chi-row Walsh spectrum (linear approximation, masks both sides). No fixed output difference; different table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/427",
+      "relationship": "Single-row DLCT (differential-linear signed count, output mask). No input mask and no fixed output difference; the linear-differential table here is the complementary mixed table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1367",
+      "relationship": "Own theta-chi DLCT layer/slice result (judging). Differential-linear, not linear-differential; different signed count and spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/372",
+      "relationship": "Chi-layer boomerang connectivity. Quartet counts, not mask-weighted differential signed counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1158",
+      "relationship": "Chi linear-hull zero-correlation. Hull sums over intermediate masks, not the per-transition linear-differential spectrum."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential cryptanalysis: exact linear-differential (LDCT) frontier of the chi layer",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak reference (chi nonlinear layer)",
+        "relationship": "Defines the chi row map whose linear-differential signed count is evaluated exactly here. It contains no LDCT spectrum, extremal classification or vanishing criterion.",
+        "priority_evidence": "Used for the chi definition context only; all counting results are proved in the artifact and anchored to EthLib chi by the row bridge.",
+        "authors": [
+          "Keccak team"
+        ]
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/418",
+        "title": "Linear-differential cryptanalysis background (LDCT-type signed counts)",
+        "relationship": "Background for mask-weighted differential signed counts as a cryptanalytic statistic. The exact chi spectrum and layer bound proved here are not in that source.",
+        "priority_evidence": "Statistic definition context only; spectrum, classification, vanishing and layer bound are proved in the artifact.",
+        "authors": [
+          "ePrint archive"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-15 against 1549 pq-theory PR titles (690 open, 429 merged), 404 credited submission slugs, pnp bricks queries and GitHub code search (linear-differential: 0 hits). Closest prior #613/#14/#423/#427/#1367/#372/#1158 disclosed in prior_art. Search limits: PR titles, credited slugs and code search; unmerged work without those keywords could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-linear-differential-layer-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-linear-differential-layer-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.State and the listed Mathlib modules; #print axioms KeccakLDCT.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup; computed the exact LDCT row spectrum, single-bit extremal classification and dotParity vanishing criterion, derived the 8^active layer bound and layer vanishing, anchored rows to EthLib chi via enc/dec bridge, formalized in Lean (one-pass finite check) and verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "One chi layer only (25 independent 5-bit rows); theta/rho/pi/iota composition and multi-round linear-differential trail bounds, and the Summit T2 6-round differential trail weight >=74, are not claimed. The layer bound is 8 per active row and 32 per inactive row (trivial row factor), sharp per row but not claimed jointly sharp across rows."
+}
