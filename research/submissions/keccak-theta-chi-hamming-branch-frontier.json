@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Keccak theta-chi Hamming branch frontier is exact: branch number 6, spectral gaps at 7 and 9, second tier 8 classified (formal)",
+  "claim": "Let s : ZMod 64 -> Fin 5 -> Fin 5 -> Bool be a Keccak state (s z y x, z the lane depth, y the row, x the column, indices mod 64 and mod 5). Let C (s z) x = xor over y of s z y x be the column parity, D s z x = C (s z) (x+4) xor C (s (z-1)) (x+1) the theta offset with the FIPS 202 z-1 rotation coupling, theta s z y x = s z y x xor D s z x, ch r i = r i xor (not (r (i+1)) and r (i+2)) the chi row map, w/W Hamming weights, F u d = sum_y (w (u y) + w (ch (fun x => u y x xor d x))) the slice cost, and T s = sum_z F (s z) (D s z), which equals W s + W (chi (theta s)) by splitting both Hamming weights over the 64 slices. With the single hypothesis that s is nonzero (exists z y x, s z y x = true): (1) branch number: 6 <= T s. (2) spectral gaps: T s != 7 and T s != 9. (3) minimizers iff: T s = 6 iff exists z x y1 y2 with y1 != y2 such that for all z' y x', s z' y x' = true iff (z' = z and (y = y1 or y = y2) and x' = x); exactly the 3200 = 64*5*10 single-slice column pairs. (4) second tier iff: T s = 8 iff exists z y1 y2 with y1 != y2 such that s vanishes on every slice z' != z and on every row y != y1,y2 of slice z, rows y1 and y2 of slice z are equal, and (w (s z y1) = 2 and w (ch (s z y1)) = 2) or (w (s z y1) = 3 and w (ch (s z y1)) = 1); 3200 states of each type. (5) parity-active floor: if exists z x with C (s z) x = true then 14 <= T s. (6) attainment: exists s with T s = 6 and exists s with T s = 8.",
+  "novelty": "The credited chi record (PR #418) is chi's joint two-difference kernel spectrum, a differential invariant with no Hamming branch statement. The credited theta records (kernel classification, theta-inverse spectra) cover the linear layer only; the kernel's 3200 weight-2 minimizers are the branch-6 extremals here, but chi(theta s) weights, gaps, and the second tier are new. The credited keccak-f1600-2round-diff-weight record bounds restriction-weight (DDT) trail costs, a different metric from Hamming weight. Open #786 gives theta's Hamming branch frontier alone (branch 4); composing with chi raises the branch number to 6 and creates gaps at 7 and 9. Open #413/#848 prove theta-chi/lambda restriction-weight budgets >= 8, not Hamming bounds; open #1234 counts active rows and #1325 measures sensitivity, neither is the Hamming cost T(s). PR #1365 determines chi alone (branch 3, F/G frontier); theta's z-1 rotation couples adjacent slices, so the composition is not a corollary. This is the first exact Hamming branch frontier for theta-chi: branch 6 with iff classification of all 3200 minimizers, gaps at 7 and 9, iff classification of the 6400 second-tier states, floor 14 when a column parity is active, and attainment. New proof steps: the slice-cost decomposition T = sum_z F(s_z,D_z) over the 64-slice ring; exit lemma (C=0,D!=0 slice >= 5, nonzero slice >= 6); entry lemma (d = C(·+4), C != 0 gives >= 8, >= 9 when w(C) >= 2, by the A/Q/E row census); the ring argument chaining entry, successor, and exit slices to 14; and the C=0 slice classification by nonzero-row count R (R=2 column pairs; R=3 excluded at cost 9 by parity plus per-row slack).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited chi record (PR #418): joint two-difference kernel spectrum. Differential invariant of chi alone; no Hamming branch statement for theta-chi."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited theta record: exact kernel classification of theta (3200 weight-2 minimizers, the branch-6 extremals here). Linear layer only; says nothing about chi(theta s) weights, gaps, or the second tier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-2round-diff-weight.json",
+      "relationship": "Credited record: restriction-weight trail law and two-round lower bound >= 8 in the restriction-weight (DDT) metric. Different quantity from the Hamming cost T(s) determined here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/786",
+      "relationship": "Open PR: theta Hamming branch frontier (branch 4) for theta alone. The theta-chi composition has branch 6 and gaps at 7 and 9, which theta alone does not determine."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Open PRs #413/#848: theta-chi and lambda restriction-weight budgets >= 8 along trails. Restriction weight is not Hamming weight; no exact branch number, gaps, or extremal classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1234",
+      "relationship": "Open PRs #1234/#1325: wide-trail active-row spectrum (counts of active rows) and theta-chi sensitivity spectrum (influence). Neither is the Hamming cost T(s)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1365",
+      "relationship": "PR #1365: chi layer Hamming-weight frontier F(K)/G(K) with branch 3, for chi alone. The theta-chi composition adds the z-1 slice coupling; branch 6, gaps 7/9, and the parity-active floor 14 are new."
+    },
+    {
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "relationship": "FIPS 202 defines the Keccak theta step (C/D parities with the z-1 rotation) and chi step whose composed Hamming branch frontier is determined here."
+    }
+  ],
+  "research_direction": "Pin the exact Hamming branch frontier of Keccak theta-chi: branch number, spectral gaps, extremal states, and the parity-active cost floor for T2 analysis.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak theta step (C/D parities with the z-1 rotation) and chi step whose composed Hamming branch frontier is determined.",
+        "priority_evidence": "FIPS 202 (2015) predates this proof."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+        "title": "Credited theta kernel exact classification record",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Prior formalization of the theta layer and its D = 0 kernel (3200 weight-2 minimizers); the theta-chi Hamming frontier proved here is outside its scope.",
+        "priority_evidence": "Credited on the pq-theory research branch before this submission."
+      }
+    ],
+    "discovery_basis": "Three-gate scan on 2026-12-15: credited ledger (367 slugs on research FETCH_HEAD b3ac604), bricks index (353), GitHub open/closed PRs (1366) — the Hamming branch frontier of the theta-chi composition is unoccupied; nearest records cover theta alone (#786), restriction-weight trail budgets (#413/#848), active-row counts (#1234), sensitivity (#1325), and chi alone (#1365). A slice DP over the 64-slice ring (per-slice row DP for every (C,D) pair, then ring DP) computed branch 6, gaps {7,9}, the 8-tier A/C classification, and the C!=0 floor 14 before formalization; the Lean proof replaces the DP with entry/exit slice lemmas and a ring argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-chi-hamming-branch-frontier.json",
+    "reproduce": "Run Policy v7 verification for research/submissions/keccak-theta-chi-hamming-branch-frontier.json. The selected theorem is B.result; theta (column parities C and offsets D with the z-1 rotation) and chi are defined in the source following FIPS 202, over Mathlib Finset big operators."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3D662d74Ffe9A4179C86431CD369C30740d88c22",
+    "contributions": "Proved the exact Hamming branch frontier of the Keccak theta-chi composition: branch number 6 attained exactly by the 3200 single-slice column pairs, spectral gaps at 7 and 9, the second tier 8 classified as single-slice equal-row states of types (w, chi-weight) = (2,2) and (3,1) (3200 each), and the parity-active floor T >= 14 whenever some column parity is nonzero. Prepared with AI assistance from Muse.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Hamming-metric contract for the theta-chi composition in isolation: it determines exactly the branch number, the unattainable costs 7 and 9, all minimizers and second-tier states, and the cost floor when a column parity is active. It does not bound restriction-weight trail costs (the DDT-based metric of #413/#848 and the credited two-round record), differential probabilities, or multi-round trail weights involving rho/pi/iota; it is the exact Hamming-side input such analyses consume, not a trail bound."
+}
