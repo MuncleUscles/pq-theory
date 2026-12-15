@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact differential branch number of the Keccak chi row is 2, with full classification of the 40 extremal transitions",
+  "claim": "Summit T2 Keccak differential infrastructure, core-only Lean 4.36.0 (imports []): a chi row is a 5-bit word of Booleans, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) with indices mod 5, and diff x a = chi(x xor a) xor chi(x) is the output difference under input difference a, with wt the Hamming weight. The packaged theorem ChiBranch.chi_branch_number proves three things at once: (1) every nontrivial transition has total weight at least 2, wt a + wt (diff x a) >= 2 for all a != 0; (2) the bound is sharp, attained e.g. at a = (1,0,0,0,0) and x = (0,0,0,0,1); (3) the extremal transitions are classified exactly: wt a + wt (diff x a) = 2 iff a is a unit row e_i and the input satisfies x_{i+1} = false and x_{i-1} = true, giving exactly 5 x 8 = 40 extremal pairs. The proof is structural, not a census: chi has order four (32-case check), hence is injective, so a nonzero input difference gives a nonzero output difference; and the output difference under each unit input difference is computed coordinate by coordinate, which forces the neighbour conditions. Verified locally with lean --trust=0 (exit 0); axioms propext and Quot.sound only; no sorry, no native_decide, no bv_decide.",
+  "novelty": "No prior card on any ethpq ledger states the differential branch number of the Keccak chi row or classifies its extremal transitions. The closest work counts multiplicities, not weights: PR #418 computes the joint two-differential kernel spectrum 750/120/60, PR #14 proves differential uniformity 8, and the DDT-spectrum attempts in PRs #593/#583 (both closed, unmerged) census DDT entries 676/176/120/20. All of those bound fiber sizes or count solutions; none of them takes the minimum of wt(a) + wt(b) over occurring transitions, and none gives the neighbour condition x_{i+1} = false, x_{i-1} = true that characterises the 40 extremal pairs. The open chi-row PRs are also disjoint: derivative-rank classification (#1150) is about the rank of the derivative map, the PC criterion (#1152) about balancedness, resiliency (#1124) and SAC/BIC (#1140) about correlation properties. The branch number is the local exact bound that controls how active bits propagate through chi in T2 trail-weight arguments: every active chi row contributes at least 2 to the input-plus-output active-bit count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/418",
+      "relationship": "Exact joint differential spectrum of the Keccak chi row: 750/120/60 joint-kernel sizes over 930 ordered distinct nonzero difference pairs. It counts two-differential ambiguity (fiber sizes); it does not take the minimum of wt(a) + wt(diff) over transitions and does not classify extremal transitions by neighbour conditions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Exact Keccak chi-row differential uniformity 8 (single differential). It bounds the largest output-difference fiber; it does not bound the total Hamming weight wt(a) + wt(diff) from below and does not identify which transitions attain the minimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/593",
+      "relationship": "Attempted exact Keccak chi-row DDT spectrum 676/176/120/20 with weight-refined transition census (closed, unmerged, like its duplicate #583). A multiplicity census over DDT entries; it states no branch-number bound and no extremal-transition classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1150",
+      "relationship": "Open PR: exact Keccak chi derivative-rank classification, image 4/8/16 by cyclic pattern. It classifies the rank (dimension) of the derivative map; rank does not determine Hamming weights, so it neither implies nor overlaps the branch-number minimum 2 and its classification."
+    },
+    {
+      "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+      "relationship": "The Keccak reference (Version 3.0) defines the chi step chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) formalised here. It states no differential branch number and no extremal-transition classification for chi."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak chi-row differential branch number as local trail-weight infrastructure.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory on 2026-12-14 before choosing the target: all 355 files under research/submissions on the research branch, all 100 open PRs, 200 closed PRs, and the pnp bricks index (336 bricks; zero matches for queries 'branch number', 'chi branch', 'differential branch'). Found differential uniformity 8, joint spectrum 750/120/60, DDT-spectrum attempts, and open derivative-rank/PC/resiliency PRs, but no branch-number statement. The minimum 2 and the 40 extremal pairs were first computed by exhaustive enumeration outside Lean, then formalised core-only with structural proofs; the enumeration is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published chi tables outside ethpq is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-differential-branch-number-two.json",
+    "reproduce": "Run `pnp check research/submissions/keccak-chi-differential-branch-number-two.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 6-checker environment. Locally verified with `lean --trust=0` on the single-file core-Lean source (imports []), exit code 0, axioms propext and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf34736b601dd1f8e1652460c91984fde98941a53",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Screened the pq-theory ledger (355 research-branch submissions, 100 open and 200 closed PRs, 336 bricks) for a genuinely new T2 target; identified the chi differential branch number as uncovered; brute-force verified the minimum 2 and the 40 extremal pairs; wrote the complete core-only Lean 4.36.0 proof (chi order four, injectivity, per-unit-coordinate difference formulas, full extremal classification) and verified it locally with lean --trust=0; prepared the submission record and artifact."
+  },
+  "limitations": "Row-level result only: it bounds the Hamming-weight sum wt(a) + wt(diff) for one 5-bit chi row and classifies its extremals. It does not by itself bound any multi-round Keccak-f[1600] trail weight, and it is a weight bound, not a differential-probability bound: it says nothing about the DDT entry sizes (differential uniformity 8 is separate prior work). The full 320-bit chi layer (64 rows) is not formalised here."
+}
