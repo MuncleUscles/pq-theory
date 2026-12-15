@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: EthLib Keccak State.overwrite exact classification - merging iff capacity agreement, injective iff k<=25 sharp",
+  "claim": "Over the pinned EthLib Keccak state (EthLib.Cryptography.Proofs.Hash.Keccak.State; State.overwrite/State.get/State.ofFn/laneIndex/State.zero and the state XOR), Contribution.result proves for every k: (1) A.overwrite k M = B.overwrite k N iff M,N agree on every written lane index <25 and A,B agree on every unwritten lane i>=k; (2) the XOR differences of two overwrites with a common block are exactly the states vanishing on lanes <k; (3) Function.Injective (A.overwrite k) iff k<=25, so block lanes past the 25 state lanes are exactly what overwrite discards; (4) k=0 overwrite is the identity; (5) at the Keccak-256 rate k=17 every capacity-row laneIndex x 4 (index x+20) difference persists under every block, yet distinct states merge (rate history erased).",
+  "novelty": "New family vs both in-flight pq-theory slots (T5 CompPoly RS agreement #1335 and zero-pattern #1580): T2 sponge/duplex overwrite absorb anchored directly to the pinned EthLib State.overwrite/State.get/laneIndex declarations, with the all-k merging iff, achievable-difference-support iff, and the sharp injectivity dichotomy k<=25 (block lanes >=25 discarded) - none of which is stated for the pinned declaration anywhere in the credited ledger, bricks, or GitHub search (State.overwrite and laneIndex: 0 hits). Not an RS variant, census, helper readout, gated variant or parameter scan: k ranges over all Nat with both boundaries (k=0 identity, k>25 non-injective) classified.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/894",
+      "relationship": "Open, abstract core-Lean overwrite-sponge collapse (imports []): capacity pigeonhole c+1 states force a collision, fiber = capacity class. No pinned EthLib State.overwrite/laneIndex, no all-k merging iff over lane indices, no difference-support iff, no injectivity dichotomy k<=25, no rate-17 capacity-row persistence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1145",
+      "relationship": "Closed unmerged, abstract overwriting-duplex history erasure (imports []): merging iff equal input and inner part in a self-defined model, decoder unrecoverability. No pinned declarations, no lane-index classification, no k<=25 injectivity boundary."
+    },
+    {
+      "reference": "credited slug pq-duplex-inverse-probe-optimal-advantage",
+      "relationship": "Credited duplex inverse-probe advantage; different object (probe advantage), no overwrite lane classification."
+    },
+    {
+      "reference": "our wave2 sponge-length-extension-capacity-guessing candidate (not opened)",
+      "relationship": "Unanchored imports=[] guessing frontier, abandoned for target-rule risk; this candidate replaces it with a pinned-declaration classification."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak sponge/duplex absorb anchored to pinned EthLib State.overwrite - exact merging classification and capacity persistence.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/State.lean",
+        "title": "EthLib Keccak State (pinned)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned upstream State.overwrite/State.get/State.ofFn/laneIndex/State.zero declarations the root statement is over; merging iff, difference-support iff and injectivity dichotomy are proved here.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 libraries (EthLib 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c)."
+      }
+    ],
+    "discovery_basis": "2026-12-15: credited ledger pq-theory 353 slugs + bricks 353: overwrite/laneindex 0, duplex only pq-duplex-inverse-probe-optimal-advantage; GitHub helper read-only search repo:MuncleUscles/pq-theory: 'State.overwrite' 0, 'laneIndex' 0, slug phrase 0, 'overwrite' 6 (nearest open #894 abstract collapse and closed #1145 abstract history-erasure, distinguished in prior_art; #1178 feed-forward absorb, #1102 expandable-message, #1225 Farfalle - different objects)"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-ethlib-keccak-overwrite-absorb-exact-classification.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 against pinned EthLib@7e6e4b915246 and Mathlib fc4f59e, imports as in artifact; lean --trust=0 exits 0 (verified locally against verbatim transcription of pinned State declarations); #print axioms Contribution.result gives propext, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBD2e00286459F841Fb2e3989B7cca970f184B939",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof, dedup search and local compile check, with AI assistance."
+  },
+  "limitations": "This classifies the overwrite absorb step itself (merging, achievable differences, injectivity boundary, rate-17 capacity persistence) over the pinned EthLib declarations for all k; it does not claim a full sponge security bound, indifferentiability, or a distinguisher advantage for the complete Keccak construction."
+}
