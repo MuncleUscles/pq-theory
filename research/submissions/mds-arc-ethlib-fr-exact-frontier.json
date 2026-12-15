@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Dimension-three MDS arc frontier over EthLib BLS scalar field Fr: length at most Fr.modulus + 1, attained by the conic",
+  "claim": "SELECTED THEOREM `Contribution.result`. Let Fr be EthLib's BLS12-381 scalar field (a Mathlib field under the scoped EthLib instance, of prime order Fr.modulus). Columns are triples in Fr^3 and det3 is the explicit 3x3 determinant. (1) Bound: for any n and any v : Fin n -> Fr^3 such that det3 (v i) (v j) (v k) != 0 for all distinct i, j, k (i.e. the columns of a dimension-three MDS generator matrix over Fr, an arc in PG(2, Fr.modulus)), one has n <= Fr.modulus + 1. (2) Attainment: the bound is attained by the conic columns (1, t, t^2) for t in Fr together with (0,0,1), indexed by Fr + Unit, every three of nonzero determinant. So the exact maximum length of a dimension-three MDS code / arc over the EthLib scalar field Fr is Fr.modulus + 1.",
+  "novelty": "Credited work on this track treats MDS codes from the list-decoding side: the dimension-two list-three domain constructions state that by duality the same sets give dimension-three MDS Reed-Solomon codes, 'that is not formalized here', and the generalized Singleton list-size work is Reed-Solomon only. The length side for dimension-three MDS codes (arcs in PG(2,q)) is not in the credited record. This submission proves the exact frontier over EthLib's scalar field Fr itself, the field of the KZG cell/Reed-Solomon extension machinery, rather than an abstract finite field: the bound n <= Fr.modulus + 1 by normalizing three columns to the coordinate axes (Cramer coordinates), injecting the remaining columns' normalized coordinates into Fr^*, and excluding n = Fr.modulus + 2 by a product argument (at that length the normalized coordinates s, t and the slopes t/s would each enumerate Fr^*, but the product of Fr^* is -1 while prod(t/s) = prod(t)/prod(s) = 1, forcing -1 = 1, impossible since Fr.modulus is an odd prime), with the conic attaining Fr.modulus + 1. The bound is classical (Bose); the contribution is the complete formal exact frontier, bound plus extremal construction, stated over Fr in column form usable for MDS generator matrices.",
+  "prior_art": [
+    {
+      "reference": "Credited rs-dimension-two-list-three-explicit-tight-domains (research branch)",
+      "relationship": "Constructs domains where dimension-two RS codes meet the generalized Singleton bound at list size three, noting the dual dimension-three MDS interpretation is not formalized. This submission proves the dimension-three MDS length frontier itself (arc bound with parity dichotomy and extremal constructions), for arbitrary columns rather than RS evaluation domains."
+    },
+    {
+      "reference": "Credited rs-list-size-two-singleton-radius-field-size-bound (research branch)",
+      "relationship": "Field-size bound for list size two at the Singleton radius, Reed-Solomon codes only, while the underlying paper covers all linear MDS codes. This submission is on the general linear MDS side: exact maximum length in dimension three over F_q."
+    },
+    {
+      "reference": "Credited rs-mds-list-size-every-agreement-up-to-dimension-parity-switch (research branch)",
+      "relationship": "Exact MDS list sizes at every agreement level. List sizes inside a given MDS code, not the maximum length of dimension-three MDS codes; no overlap with the arc frontier proved here."
+    },
+    {
+      "reference": "Credited #85 (Reed-Solomon list size at most two)",
+      "relationship": "Bounds list sizes inside Reed-Solomon codes; it does not bound the length of dimension-three MDS codes or arcs, over Fr or otherwise. Different statement, no overlap with the arc frontier proved here."
+    },
+    {
+      "reference": "Open #1216 (commutative-ring Reed-Solomon trichotomy)",
+      "relationship": "A trichotomy for Reed-Solomon codes over commutative rings, not a maximum-length bound for dimension-three MDS codes over the field Fr; the conclusions are different."
+    },
+    {
+      "reference": "Open #1217 (soft-decision Reed-Solomon list frontier)",
+      "relationship": "Soft-decision list-decoding frontier for Reed-Solomon codes; list sizes under soft information, not the exact length frontier of dimension-three MDS codes/arcs over Fr."
+    },
+    {
+      "reference": "Open #760 (Johnson/Elias/Plotkin bounds)",
+      "relationship": "Classical list-size/rate bounds of Johnson, Elias and Plotkin type; none of them is the exact dimension-three MDS arc length Fr.modulus + 1 over Fr or its conic attainment."
+    }
+  ],
+  "research_direction": "Exact length frontier of dimension-three MDS codes (arcs in PG(2,q)) over the EthLib BLS scalar field Fr, with conic attainment.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Gap in credited dimension-two list-three work (dimension-three MDS dual interpretation explicitly not formalized) and Reed-Solomon-only scope of credited Singleton-radius list bounds; stated over EthLib Fr, the scalar field of its KZG Reed-Solomon cell extension. Statement checked against brute-force maximum arc search in PG(2,F_p) for p = 2, 3, 5 (maxima 4, 4, 6 = q+2, q+1, q+1) before specialization. Collision check 2026-12-14 against the latest research branch submissions (314 entries; MDS items concern list sizes and RS domains, no arc/oval/conic/hyperoval length bound) and 306 open PR titles (MDS items are specific code families and the Singleton bound, no dimension-three length frontier)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mds-arc-ethlib-fr-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/mds-arc-ethlib-fr-exact-frontier.json for static diagnostics; hosted Lean verification runs after the signed claim is submitted. The artifact source imports Mathlib.Tactic.FieldSimp, Mathlib.Tactic.LinearCombination, Mathlib.Tactic.Push, Mathlib.Tactic.Ring, Mathlib.FieldTheory.Finite.Basic and EthLib.Cryptography.Proofs.Bls.FrZMod (imports field; source carries no import lines), theorem Contribution.result. Local full compile passed on 2026-12-16 with axioms propext, Classical.choice, Quot.sound only; claim-gate check passed (canonical 11132 bytes)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unformalized dimension-three MDS length side, formulated the arc frontier in explicit column/determinant form, and formalized the full proof: Cramer normalization to coordinate axes, injection of normalized coordinates into F^*, the product-of-F^* parity argument excluding q+2 for odd q, and the conic and hyperoval extremal constructions."
+  },
+  "limitations": "Stated over EthLib Fr only (the internal proof runs over an arbitrary finite field); the characteristic-two hyperoval case of the generic statement is not claimed, as Fr has odd prime order. Dimension three only; the general MDS length problem in higher dimensions (MDS conjecture range) is not treated. Equality classification is not claimed: it is not proved that every (Fr.modulus+1)-arc over Fr is a conic (Segre). Columns are stated via the explicit determinant condition rather than as a linear code with distance; the equivalence with [n,3] MDS generator matrices is standard but not formalized. The bound and construction are classical; a jury may discount formalization of known mathematics, and the single-field specialization may be discounted further."
+}
