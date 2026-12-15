@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact cheater-identification frontier for Reed-Solomon/Shamir sharing: ambiguity budget n-k+1, unique identification iff n >= k+2f",
+  "claim": "Stated over the pinned EthLib declarations (EthLib.Cryptography.Kzg.Polynomials, EthLib@7e6e4b91): share words are Nat -> Fr over the BLS12-381 scalar field Fr, and competing explanations include evaluations evaluatePolynomialcoeff a (xs i) of coefficient-form polynomials a b : PolynomialCoeff with at most k coefficients (degree < k). In the agreement model of Reed-Solomon/Shamir sharing (distinct degree-<k evaluations agree on at most k-1 of n positions), for any received share word y and any two competing explanations p, q with agreement at most k-1, dist(y,p) + dist(y,q) >= n-k+1, hence max(dist(y,p), dist(y,q)) >= ceil((n-k+1)/2); the same budget is proved for polynomial-evaluation explanations. This is exact: there are Fr explanations agreeing on exactly k-1 positions with disagreement counts exactly ceil((n-k+1)/2) and floor((n-k+1)/2). Consequently the corrupted share set is uniquely identifiable from explanations with at most f disagreements if and only if n >= k+2f. The deployed PeerDAS Reed-Solomon instance over the pinned constants is included: CELLS_PER_EXT_BLOB = 128 cells (FIELD_ELEMENTS_PER_EXT_BLOB = 8192 = 2*FIELD_ELEMENTS_PER_BLOB), recovery threshold 64, ambiguity budget 65, least largest disagreement count 33, unique identification up to 32 corrupted cells, sharpness counts 33/32.",
+  "novelty": "Re-anchored statement over pinned EthLib Fr/PolynomialCoeff/evaluatePolynomialcoeff and the PeerDAS cell constants CELLS_PER_EXT_BLOB (code and PR search in pq-theory: zero hits for evaluatePolynomialcoeff and CELLS_PER_EXT_BLOB at submission), replacing the earlier imports-[] formulation of the same frontier. First exact cheater-identification frontier for RS/Shamir sharing: the object is identification of the corrupted share set, not correction of the secret. The exact ambiguity budget dist(y,p)+dist(y,q) >= n-k+1 with a sharp locator-pattern construction (agreement exactly k-1, counts split ceil/floor) gives the least possible largest disagreement count over competing explanations and the exact identification threshold n >= k+2f with differing disagreement sets below it. Prior Shamir work treats privacy/reconstruction, packed Byzantine correction of the secret, product thresholds, and proactive refresh; none states the identification budget or its sharpness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1170",
+      "relationship": "Open PR: packed Reed-Solomon sharing exact privacy, reconstruction and Byzantine-error frontier for correcting the packed secret. Correction of the secret value, not identification of which shares are corrupted; it does not state the two-explanation ambiguity budget dist(y,p)+dist(y,q) >= n-k+1 or the ceil/floor sharpness split proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/537",
+      "relationship": "Open PR: ramp Shamir leakage spectrum, image/fibers and privacy/reconstruction thresholds. Information-theoretic leakage of honest shares; no corrupted-share identification, competing explanations, or ambiguity budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/961",
+      "relationship": "Open PR: Shamir product threshold, 2t+1 shares fix the secret product. Multiplicative reconstruction threshold for honest shares; distinct from identifying cheaters among corrupted shares."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1133",
+      "relationship": "Open PR: proactive-refresh RS/Shamir epoch frontier, mixed-epoch shares leak nothing below threshold. Epoch/refresh leakage across time; it does not treat competing explanations of one received word or the exact identification threshold n >= k+2f."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: exact identification frontiers for corrupted RS/Shamir shares.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib",
+        "title": "EthLib Cryptography/Kzg/Polynomials.lean and Constants.lean: Fr, PolynomialCoeff, evaluatePolynomialcoeff, CELLS_PER_EXT_BLOB/FIELD_ELEMENTS_PER_EXT_BLOB at pinned commit 7e6e4b91",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "The theorem is stated over these pinned declarations, imported via the bundle imports array (EthLib.Cryptography.Kzg.Polynomials): shares are Fr elements, explanations are evaluatePolynomialcoeff evaluations of PolynomialCoeff polynomials, and the deployed instance uses CELLS_PER_EXT_BLOB = 128.",
+        "priority_evidence": "EthLib pin 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c in the track Policy v7 library set."
+      },
+      {
+        "reference": "https://doi.org/10.1145/359168.359176",
+        "title": "How to share a secret",
+        "authors": [
+          "Adi Shamir"
+        ],
+        "relationship": "Shamir sharing evaluates a degree-<k polynomial at n points; distinct sharing polynomials agree on at most k-1 points, which is the agreement hypothesis of the identification frontier proved here.",
+        "priority_evidence": "Shamir, Communications of the ACM 22(11), 1979. The ambiguity budget, ceil/floor sharpness split, and identification threshold n >= k+2f were derived and checked arithmetically for all n <= 29 before formalization."
+      }
+    ],
+    "discovery_basis": "Two competing explanations p, q of a received word y must split the at least n-k+1 positions where p and q differ, giving dist(y,p)+dist(y,q) >= n-k+1. The bound is attained by the locator agreement pattern (agreement exactly k-1) with y following q on ceil((n-k+1)/2) of the differing positions and p elsewhere, which also yields differing disagreement sets exactly below n = k+2f."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-shamir-cheater-identification-frontier.json",
+    "reproduce": "Bundle v2 with imports [EthLib.Cryptography.Kzg.Polynomials]; compile source with Lean 4.36.0 against pinned EthLib@7e6e4b91 (lean --trust=0, exit 0) and check #print axioms Contribution.rs_shamir_cheater_identification_frontier gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, frontier computation, core-Lean proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "Agreement model: explanations enter through the RS/Shamir agreement property (distinct degree-<k evaluations agree on at most k-1 of n positions, taken as hypothesis for evaluatePolynomialcoeff explanations rather than derived from a root bound over Fr), and the sharpness example realizes the locator agreement pattern with Fr.zero/Fr.one share words rather than as polynomial evaluations. It identifies the corrupted set from disagreement counts; it does not give a decoding algorithm, field-specific list sizes, or probabilistic cheater detection."
+}
