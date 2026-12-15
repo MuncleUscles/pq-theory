@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact leanXMSS chain-walk boundary frontier: signer/verifier split composes at 3 steps, one extra step collapses to zero",
+  "claim": "Over pinned leanVM Statement.LeanXmss/HashSignatures walkChain, chainWalk, recoverChain, Encoding, digitSum and targetSum: walkChain composes exactly while start+a+b does not exceed the step-function count, and collapses to pure 0, independently of the step function, as soon as a positive number of steps crosses that count; the constant-step walk (v at 0 steps, 1 inside the boundary, 0 past it) shows the boundary is sharp. For leanXMSS, for every permutation, parameter, leaf, chain and codeword digit, the signer walk of digit steps followed by recoverChain equals the full 3-step chainWalk, while a fourth step, or 4-digit steps from the digit, collapses to pure 0. A valid encoding with digitSum = targetSum = 133 leaves exactly 59 verifier steps.",
+  "novelty": "First walkChain/chainWalk/recoverChain result in this track (0 credited slugs, 0 bricks, 0 open+merged PRs mention them, screened 2026-12-15): the exact composition/overflow dichotomy of the pinned chain walk, its sharpness, the signer/verifier split sitting exactly on the overflow boundary, and the 59-step verifier budget of a valid encoding.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #478 Winternitz checksum incomparability frontier",
+      "relationship": "Codeword partial-order incomparability conditions. This submission does no partial order: it proves the pinned walkChain composition law, overflow collapse, and the signer/verifier split sitting exactly on the boundary."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #508 optimal extra chain exposures for target-sum Winternitz",
+      "relationship": "Counting optimization of extra chain exposures. This submission counts no exposures: it proves the specification-level dichotomy that one step past the boundary annihilates the endpoint to pure 0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #547 Winternitz chain endpoint binding trichotomy",
+      "relationship": "Endpoint binding trichotomy (honest/collision/backward extension). This submission is the exact step-count boundary classification (compose inside, collapse outside, constant-step sharpness), with no binding extraction."
+    },
+    {
+      "reference": "Credited tagged-winternitz-qrom-chain-inversion and t15-qrpm-tagged-chain-inversion",
+      "relationship": "QROM chain-inversion bounds. This submission has no oracle and no probability: specification identities in an arbitrary lawful monad."
+    },
+    {
+      "reference": "Credited a4-wots-c-qrom-unforgeability and related WOTS+C QROM bounds",
+      "relationship": "Forgery-probability upper bounds. This submission supplies the chainWalk split identity and overflow boundary their endpoint recovery relies on, claiming no probability bound."
+    },
+    {
+      "reference": "Credited adaptive-chain-atom and adaptive-binary-chain-coverage",
+      "relationship": "Adaptive chain coverage bounds. This submission is query-strategy independent: the composition/collapse dichotomy of a single chain walk."
+    }
+  ],
+  "research_direction": "T1 leanXMSS WOTS+C chain-walk composition and overflow boundary over pinned Statement.LeanXmss",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanEthereum/leanVM pinned b813e6792f81be77b6b6bef8baae539a0426fe48, formal/Statement/LeanXmss.lean and formal/Statement/HashSignatures.lean",
+        "relationship": "Pinned definitions quantified in the root statement: HashSig.OverPermutation.walkChain (steps past stepFunctionCount return pure 0), LeanXmss.Verification.chainWalk/recoverChain, Encoding, digitSum, targetSum = 133, chainLength = 4.",
+        "priority_evidence": "Policy v7 LeanVM library pin for pq-theory; three-way screen 2026-12-15 found no walkChain/chainWalk/recoverChain in credited slugs, bricks, or open+merged PRs.",
+        "authors": [
+          "leanEthereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Reading the pinned walkChain definition: a step past stepFunctionCount returns pure 0, so the honest signer (digit steps) plus verifier (recoverChain, 3-digit steps) split sits exactly on the overflow boundary and one extra step annihilates the endpoint independently of the hash. Composition inside the boundary, collapse outside, constant-step sharpness, and the 59-step verifier budget (133+59=192=64*3) form one exact frontier. Three-way novelty screen run 2026-12-15."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-chainwalk-boundary-frontier.json",
+    "reproduce": "pnp check research/submissions/leanxmss-chainwalk-boundary-frontier.json (syntax-only, estimatedStatementBytes 3520); hosted Lean 4.36.0 after signed claim re-runs the bundle against pinned Statement.LeanXmss and Mathlib.Tactic, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x065C68ad5d9265A53d6C6F41588B9571AAF8dE35",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the chain-walk boundary frontier, wrote the pinned-anchored Lean proof, verified the core lemmas locally against a verbatim stub of the pinned definitions with Lean 4.36.0 --trust=0, ran the three-way novelty screen, and prepared this submission with AI assistance."
+  },
+  "limitations": "Specification-level statement over the pinned walkChain/chainWalk definitions in an arbitrary lawful monad and for an arbitrary step function/permutation; no QROM unforgeability bound or hash-security claim. Overflow collapse is the exact consequence of the pinned definition returning pure 0 past the step-function count; honest signer/verifier paths stay inside the boundary. LawfulMonad is assumed explicitly."
+}
