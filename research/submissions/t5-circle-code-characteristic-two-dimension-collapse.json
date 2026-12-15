@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: circle code in characteristic 2: dimension collapses 2m+1 to m+1, fiber kernel a=(1+X)b, MDS distance q-m (formal)",
+  "claim": "The characteristic-2 circle code, the case excluded verbatim by merged #1277 ('Characteristic 2 is excluded.'). Theorem CircleChar2.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Let F be a finite field with 2 = 0, q = |F|, m < q, and cval a b (x,y) = a(x) + y*b(x) with natDegree a <= m and degree b < m, exactly #1277's circle-code words (2m+1 parameters). In characteristic 2 the circle x^2+y^2=1 is the line y = 1+x, so every word collapses: cval a b p = (a + (1+X)*b)(p.1) on the circle and the collapsed polynomial has natDegree <= m. One theorem proves five things: (1) the collapse identity and degree bound; (2) fibers are exactly equal collapse: two words agree on the whole circle iff a+(1+X)*b = a'+(1+X)*b', so the kernel is a = (1+X)*b, of dimension m; (3) the code has exactly q^(m+1) words (Nat.card of the word subtype), i.e. dimension m+1, not 2m+1 -- it is the Reed-Solomon code of degree <= m in the x-coordinate, where #1277's characteristic-not-2 code is RS of degree <= 2m; (4) MDS zero bound: more than m zeros on the circle force the zero word, so minimum distance at least q-m; (5) every m-subset of the circle is the exact zero set of some word, so the minimum distance is exactly q-m and the code is MDS on the full circle, including the point (1,0) = (-1,0) that #1277 must avoid. Python verification over GF(4), GF(8), GF(16): 66,452 checks, FAILS 0 (circle size q, collapse, word count q^(m+1), kernel size q^m, minimum distance q-m, all m-subsets realised as zero sets).",
+  "novelty": "Collision searches 2026-12-16 over open+merged pq-theory PRs: 'circle code' returns only merged #1277 and open #1818; 'circle characteristic' and 'cval' return zero hits. Merged #1277 (webski101, merged 2026-12-15) proves for 2 != 0 that the circle code is RS of degree <= 2m under stereographic projection, dimension 2m+1, stating verbatim in its limitations: 'Characteristic 2 is excluded.' Open #1818 (pyggie) closes the other stated limitation, the point (-1,0), but explicitly assumes 2 != 0. This submission closes the characteristic-2 limitation: there the conclusion of #1277 is false -- stereographic projection degenerates because the circle is the line y = 1+x, the dimension collapses from 2m+1 to m+1, the fiber/kernel is a = (1+X)*b, and the code is RS of degree <= m in the x-coordinate, still MDS with distance q-m on the full circle. Differentiator in one sentence: #1277 and #1818 both live in characteristic not 2 with dimension 2m+1, while this is the opposite regime where half the parameters are redundant, with exact fiber classification and exact word count q^(m+1). No code or dependency is taken from #1277; the cval definition is restated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1277",
+      "relationship": "Merged circle-code = Reed-Solomon equivalence for 2 != 0 (dimension 2m+1, RS degree <= 2m under stereographic projection, domain avoiding (-1,0)). Its limitations state verbatim 'Characteristic 2 is excluded.' This submission proves the excluded case: dimension collapses to m+1, kernel a = (1+X)*b, code is RS degree <= m in the x-coordinate, MDS distance q-m on the full circle. No code or dependency taken; cval restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1818",
+      "relationship": "Open circle codes through (-1,0) with Johnson correlated agreement, explicitly over a field with 2 != 0, reusing #1277 by dependency. It closes the point-at-infinity limitation, not characteristic 2; the dimension there stays 2m+1. This submission is disjoint: characteristic 2, where (-1,0) = (1,0) is an ordinary circle point and the dimension is m+1."
+    },
+    {
+      "reference": "U. Habock, D. Levit, S. Papini, Circle STARKs, IACR ePrint 2024/278",
+      "relationship": "Introduces the circle code over Mersenne-type fields (characteristic not 2). The characteristic-2 degeneration (circle = line y = 1+x, dimension m+1) is outside its setting; priority is claimed only for the machine-checked exact fiber/dimension/MDS statement."
+    }
+  ],
+  "research_direction": "Summit T5 circle code in characteristic 2: dimension collapse, fiber kernel, MDS distance.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1277",
+        "title": "Summit T5: Circle-STARK circle code is exactly a Reed-Solomon code under stereographic projection, on every sub-domain (formal)",
+        "authors": [
+          "webski101"
+        ],
+        "relationship": "Gap source: #1277 credits the characteristic-not-2 equivalence and states verbatim 'Characteristic 2 is excluded.'; this submission proves the excluded regime.",
+        "priority_evidence": "Merged pq-theory PR #1277 on research 2026-12-15; searches 2026-12-16 return only #1277 and open #1818 (2 != 0) for 'circle code', zero hits for 'circle characteristic'."
+      }
+    ],
+    "discovery_basis": "Limitation mining of merged #1277 found the verbatim exclusion 'Characteristic 2 is excluded.' In characteristic 2, x^2+y^2 = (x+y)^2, so the circle is the line y = 1+x and cval a b collapses to a + (1+X)*b of degree <= m. Python over GF(4)/GF(8)/GF(16) (66,452 checks, FAILS 0) confirmed word count q^(m+1) against 2m+1 parameters, kernel size q^m with a = (1+X)*b, minimum distance q-m, and every m-subset realised as an exact zero set, before formalising. Novelty rechecked 2026-12-16: 'circle code' only merged #1277 plus open #1818 (explicitly 2 != 0). Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-16."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-circle-code-characteristic-two-dimension-collapse.json",
+    "reproduce": "Run pnp check research/submissions/t5-circle-code-characteristic-two-dimension-collapse.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): characteristic-2 circle-as-line identity, collapse to a + (1+X)*b, fiber classification, coefficient-vector word count q^(m+1), MDS zero bound and exact m-subset zero sets. Python verification over GF(4)/GF(8)/GF(16)."
+  },
+  "limitations": "Characteristic 2 and m < q only: for m >= q the collapsed polynomial is not determined by its values and the fiber/count statements fail as stated; no claim there. The full circle domain only (all q points); punctured domains, list-decoding/proximity bounds beyond the MDS distance, and Circle-FRI folding in characteristic 2 are not treated. The collapse itself is elementary algebra; the content is the exact fiber classification, exact word count q^(m+1) versus 2m+1 parameters, and MDS sharpness in the regime #1277 excludes."
+}
