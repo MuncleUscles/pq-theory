@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: exact distinguished-point trail survival law, repeat-before-distinguished probability and collision share",
+  "claim": "T1DistTrail.result: fix N >= 1 points, a start a, a distinguished set D of d points with a not in D, and t >= 0. A fresh-answer iteration trail is the uniform tuple w : Fin (t+2) -> Fin N in VCVio's ProbComp uniform sample, where w 0 is the start and w 1, ..., w (t+1) are the successive oracle answers at the queried points w 0, ..., w t (independent uniform exactly while those queried points are distinct). closesAt a D mu w says w 0 = a, the first t+1 points w 0, ..., w t are pairwise distinct, the closing point w (t+1) first repeats the trail point at position mu, and no trail point lies in D: the trail repeats before ever hitting a distinguished point, so a distinguished-point stopping rule (van Oorschot-Wiener parallel collision search) never fires on it. Then for every mu in Fin (t+1), Pr[closesAt a D mu w] = (N-1-d).descFactorial t / N^(t+2), the same for all mu: conditional on a repeat at step t+1 with no distinguished point visited, the cycle-entry position mu is still uniform over the t+1 trail positions. Consequently Pr[repeat at step t+1 avoiding D] = (t+1)*(N-1-d).descFactorial t / N^(t+2) and Pr[repeat at step t+1 avoiding D with mu != 0] = t*(N-1-d).descFactorial t / N^(t+2), so exactly the fraction t/(t+1) of such surviving repeats extract a collision from the two distinct predecessors of the repeated point. The distinguished set enters only through the falling factorial (N-1-d).descFactorial t replacing (N-1).descFactorial t: each middle trail point must avoid the start, the d distinguished points, and the previous trail points. No range hypothesis on t or d is needed: past the available points the descending factorial is 0, matching impossibility.",
+  "novelty": "This closes the distinguished-point stopping gap left open by the Pollard-rho shape law #1452, whose limitations state it does not cover distinguished-point stopping or parallel trails: here the trail must repeat while avoiding a distinguished set D, the exact event on which a van Oorschot-Wiener distinguished-point rule fails to abort the trail. The entry position remains uniform and the collision-extracting share remains t/(t+1), with the distinguished density entering exactly through (N-1-d).descFactorial t. Deterministic neighbours do not price this event: #638 is the fixed-oracle first-repeat dichotomy with no trail distribution and no distinguished set; #1204/#1303 classify Floyd/Brent meeting for a fixed function; #563 counts distinct answers to strategy-chosen queries. Collision searches 2026-12-16 over open and credited pq-theory work (distinguished, van Oorschot, parallel collision, trail abort, distinguished point) found no distinguished-point trail result; slug absent from research.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1452",
+      "relationship": "Open Pollard-rho shape law: entry position uniform and collision share t/(t+1) at first repeat, with limitations explicitly excluding distinguished-point stopping and parallel trails. This is the distinguished-point survival companion: same uniformity and share, exact (N-1-d).descFactorial t survival factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/638",
+      "relationship": "Open deterministic memoryless-iteration dichotomy for a fixed oracle: cycle at the start or extracted collision. No trail distribution and no distinguished set; this prices the repeat-before-distinguished event exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/563",
+      "relationship": "Open classical adaptive collision-search count for strategy-chosen queries. Here each query point is the previous answer and the trail must additionally avoid a distinguished set."
+    }
+  ],
+  "research_direction": "Summit T1.1: classical and quantum collision search, exact iteration-trail laws for distinguished-point (van Oorschot-Wiener) parallel collision search budgets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1452",
+        "title": "Summit T1.1: exact Pollard-rho shape law, cycle-entry position uniform, collision share t/(t+1) at first repeat",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Shape law whose stated limitations exclude distinguished-point stopping; this result closes that gap.",
+        "priority_evidence": "Open on pq-theory before this submission; limitations checked 2026-12-16."
+      }
+    ],
+    "discovery_basis": "Trails closing at a prescribed entry position mu while avoiding D are in bijection with ordered t-tuples of distinct middle points avoiding both the start and D (the closing point is forced to repeat position mu), giving (N-1-d).descFactorial t trails for every mu; entry positions give disjoint events since the first t+1 points are distinct, so the repeat-avoiding-D and collision-extracting counts are (t+1) and t times the common per-position count. Dividing by the N^(t+2) uniform answer tuples in VCVio's ProbComp gives the stated probabilities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-distinguished-point-trail-survival.json",
+    "reproduce": "pnp check research/submissions/t1-distinguished-point-trail-survival.json with the track-pinned tools. No dependencies. Imports: VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic. Selected theorem T1DistTrail.result packages the uniform entry law under distinguished-point avoidance, the exact repeat-before-distinguished probability, and the exact collision-extracting probability. Local Lean 4.36.0 compile against real VCVio+Mathlib of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the distinguished-point survival law closing the stated limitations gap of the rho shape law, derived the middle-points bijection with distinguished avoidance, wrote and compiled the Lean proof. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh-answer tuple model: w is the uniform tuple of successive oracle answers at the queried points, which is the exact law while those points are distinct; not phrased as a count over a fixed oracle function space. One trail from one start with a fixed distinguished set not containing the start; the joint law of several parallel trails, the expected time to a distinguished point, storage/truncation tradeoffs, and any quantum query model are not covered. The collision conclusion for mu != 0 is the standard two-predecessor extraction, priced here but not reproved as a separate conjunct."
+}
