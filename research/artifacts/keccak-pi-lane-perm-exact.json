@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Hash.Keccak.Steps"
+  ],
+  "source": "namespace Contribution\n\nopen EthLib.Cryptography.Hash.Keccak\n\n/-- The Keccak pi lane permutation of EthLib, exact: `piSource` and\n`piTarget` are two-sided inverses, both are bijective, lane 0 is the\nonly fixed lane, and both coordinate formulas hold on the nose.\nThis is the lane-permutation foundation for T2 differential trail\nweight accounting, where pi only relocates lanes. -/\ntheorem keccak_pi_lane_perm_exact :\n    (∀ i : Fin 25, piTarget (piSource i) = i) ∧\n    (∀ i : Fin 25, piSource (piTarget i) = i) ∧\n    Function.Injective piTarget ∧ Function.Surjective piTarget ∧\n    Function.Injective piSource ∧ Function.Surjective piSource ∧\n    (∀ i : Fin 25, piTarget i = i ↔ i = 0) ∧\n    (∀ i : Fin 25, (piTarget i).val =\n      i.val / 5 + 5 * ((2 * (i.val % 5) + 3 * (i.val / 5)) % 5)) ∧\n    (∀ i : Fin 25, (piSource i).val =\n      (i.val % 5 + 3 * (i.val / 5)) % 5 + 5 * (i.val % 5)) := by\n  have h1 : ∀ i : Fin 25, piTarget (piSource i) = i := by decide\n  have h2 : ∀ i : Fin 25, piSource (piTarget i) = i := by decide\n  refine ⟨h1, h2, ?_, ?_, ?_, ?_, by decide, ?_, ?_⟩\n  · intro a b h\n    have := congrArg piSource h\n    simpa [h2] using this\n  · intro i\n    exact ⟨piSource i, h1 i⟩\n  · intro a b h\n    have := congrArg piTarget h\n    simpa [h1] using this\n  · intro i\n    exact ⟨piTarget i, h2 i⟩\n  · intro i\n    rfl\n  · intro i\n    rfl\n\nend Contribution\n",
+  "theorem": "Contribution.keccak_pi_lane_perm_exact",
+  "dependencies": []
+}

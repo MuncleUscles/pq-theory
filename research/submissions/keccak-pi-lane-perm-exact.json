@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 foundation: EthLib Keccak pi lane permutation exact inverse pair, bijectivity, sole fixed lane",
+  "claim": "Over ethereum/EthLib@7e6e4b91 (pq branch), the selected theorem proves the exact lane-permutation structure of the Keccak pi step mapping as EthLib defines it in EthLib.Cryptography.Hash.Keccak.Steps: piSource and piTarget are two-sided inverses on Fin 25, both are injective and surjective, lane 0 is the only fixed lane of piTarget, and both coordinate formulas (x,y) -> (y, (2x+3y) mod 5) and its inverse ((x+3y) mod 5, x) hold on the nose for every lane index. For T2 differential trail accounting this pins down that pi is a pure lane relocation with no lane merging, splitting, or hidden fixed lane: trail weight transport across a pi layer can be indexed by either direction without loss, and any lane that stays in place under pi is exactly lane (0,0).",
+  "novelty": "Searched pq-theory open and merged PRs and credited research slugs for piTarget/piSource on 2026-12-16: no PR or credited record proves the inverse pair, bijectivity, or fixed-lane classification of EthLib's pi lane maps (piSource appears only as a target inside an open slice-lambda conjugation PR, which does not prove these facts). The mathematics is classical FIPS 202; the new step is the machine-checked exact statement over the pinned EthLib definitions, grouped as one theorem rather than split lemmas.",
+  "prior_art": [
+    {
+      "reference": "FIPS 202, SHA-3 Standard, section 3.2.3 (pi step mapping)",
+      "relationship": "Defines pi as (x,y) -> (y, (2x+3y) mod 5); this contribution formalizes EthLib's pinned encoding of that map and its inverse, it does not claim the classical definition as new."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b91 EthLib/Cryptography/Hash/Keccak/Steps.lean piTarget/piSource",
+      "relationship": "The exact pinned definitions the theorem is about; no upstream proof of the inverse pair or fixed-lane classification exists in EthLib Proofs modules."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trail weight bounds: exact lane-permutation foundation for pi layers",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 SHA-3 Standard",
+        "relationship": "Section 3.2.3 defines the pi step mapping whose EthLib lane encoding is formalized here.",
+        "priority_evidence": "FIPS 202 published 2015, long before this submission; pi coordinate formula is classical.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak/Steps.lean",
+        "title": "EthLib Keccak Steps piTarget piSource",
+        "relationship": "Pinned definitions under proof; theorem imports exactly this module.",
+        "priority_evidence": "EthLib pq branch commit 7e6e4b91 is the Policy v7 pin for this track.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-16: gh search prs on MuncleUscles/pq-theory for piTarget (zero results) and piSource (only an open conjugation PR), plus credited research slug scan; no inverse-pair or fixed-lane result found. Classical FIPS 202 mathematics, formalized over pinned EthLib definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-pi-lane-perm-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-pi-lane-perm-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x860D4c13540f17A3Af9f65D65Ca001048152FfDd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched prior art, selected the exact statement, wrote the Lean proof (finite decide over Fin 25 plus inverse-pair injectivity/surjectivity), and verified it locally with Lean 4.36.0 against EthLib@7e6e4b91. AI-assisted."
+  },
+  "limitations": "This is a foundation lemma only: it does not prove any differential trail weight bound, does not treat theta/rho/chi/iota, and does not by itself advance the T2 summit bound. Credit, if any, is for the exact machine-checked lane-permutation structure over the pinned EthLib definitions that later T2 trail accounting can cite instead of re-deriving lane transport."
+}
