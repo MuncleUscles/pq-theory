@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(F,3) line-test quadruple-mass gap: non-codewords at most C(q-1,4) vs C(q,4) quadratic, equality iff spike off a quadratic (formal)",
+  "claim": "Exact line-test quadruple-mass gap for RS(F,3) over an arbitrary finite field F with q = |F| >= 4 (theorem LineTestGap4.result). Self-contained model: Agree f (a,b,c) is the set of points where the word f : F -> F equals the quadratic a*x^2+b*x+c, T f = sum over all quadratics of C(|Agree f Q|, 4) is the quadruple mass of the graph of f (equivalently the number of quadruples on which f is quadratic-interpolable, the order-4 agreement factorial moment), and Quadratic f means f is a codeword. Exact frontier: a quadratic word has T f = C(q,4); every non-quadratic word has T f <= C(q-1,4), so no word has quadruple mass in the open interval (C(q-1,4), C(q,4)) -- a proximity gap of width C(q-1,3) at the top of the spectrum; equality T f = C(q-1,4) holds iff some quadratic agrees with f at exactly q-1 points (f is a one-point spike off a quadratic), and the spike at x=1 attains it. In line-test terms a non-codeword passes a random-quadruple quadratic-interpolability test with probability at most (q-4)/q, sharp. Proof: take a maximum-agreement quadratic of size a (3 <= a <= q-1 for non-quadratic f); every other quadratic meets it in at most two agreement points, so its agreement is at most min(a, q-a+2), and triple counting sum_Q C(|Agree f Q|,3) <= C(q,3) bounds the remaining quadruple mass, giving 24*T f <= (a-3)*a*(a-1)*(a-2) + (min(a,q-a+2)-3)*(q*(q-1)*(q-2)-a*(a-1)*(a-2)) <= (q-1)*(q-2)*(q-3)*(q-4), strict for a <= q-2 when q >= 5 (the (6,4) case is excluded since no field has 6 elements), which yields the equality classification. Verbatim Lean definitions and statement (variables {F : Type*} [Field F] [Fintype F] [DecidableEq F], inside namespace LineTestGap4):\n\ndef Agree (f : F → F) (Q : F × F × F) : Finset F :=\n  univ.filter (fun x => f x = Q.1 * x ^ 2 + Q.2.1 * x + Q.2.2)\n\ndef T (f : F → F) : ℕ :=\n  ∑ Q : F × F × F, (Agree f Q).card.choose 4\n\ndef Quadratic (f : F → F) : Prop :=\n  ∃ a b c : F, ∀ x, f x = a * x ^ 2 + b * x + c\n\ntheorem result (hq : 4 ≤ Fintype.card F) (f : F → F) :\n    (Quadratic f → T f = (Fintype.card F).choose 4)\n      ∧ (¬ Quadratic f → T f ≤ (Fintype.card F - 1).choose 4)\n      ∧ (T f = (Fintype.card F - 1).choose 4\n          ↔ ∃ Q : F × F × F, (Agree f Q).card = Fintype.card F - 1)\n      ∧ (T f ≤ (Fintype.card F - 1).choose 4 ∨ T f = (Fintype.card F).choose 4)\n      ∧ (∃ g : F → F, ¬ Quadratic g ∧ T g = (Fintype.card F - 1).choose 4)",
+  "novelty": "We determine the exact top of the order-4 agreement-moment spectrum for RS(F,3): the quadruple mass T f is either C(q,4) (f a codeword) or at most C(q-1,4), the interval between is empty, and the second value is attained exactly by one-point spikes off a quadratic. This is the first non-codeword gap for the order-4 moment: the credited factorial-moments result (#357) fixes moments only up to order d=3, and the open punctured-domain extension (#400) identifies the order-4 moment with the interpolable-quadruple count and its two all-word extremes but gives no bound for non-codewords, no forbidden interval, and no equality classification -- the spike value C(q-1,4) and the gap below C(q,4) do not follow from that identity. The proof is new work, not a parameter change of the RS(F,2) gap (#1173): it needs the triple-counting identity sum_Q C(agree,3) <= C(q,3), the three-point quadratic interpolation for the max-agreement lower bound, the two-point intersection bound for quadratics, and a quartic arithmetic bound whose degenerate (q,a)=(6,4) case is excluded only by the finite-field prime-power fact -- none of which occur in the order-3 proof. It is also distinct from list-size bounds at agreement four, which count quadratics with agreement at least 4 rather than the C(agreement,4)-weighted mass (the spike has list size 1 but maximal non-codeword mass), and from the pencil list-mass identity (#24), which sums this mass over an affine pencil of seeds rather than bounding it for a single arbitrary non-codeword.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Merged RS(F,2) line-test triple-mass gap (order-3 moment, C(q-1,3) bound for lines). Our RS(F,3) order-4 gap for quadratics is not implied: different code, different moment, and its proof needs triple counting, three-point interpolation and quartic arithmetic that the order-3 proof does not contain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "Open punctured-domain factorial moments: order d+1 moment equals the interpolable-(d+1)-subset count with extremes C(|D|,d+1) at w=0 and 0 at w=x^d. No non-codeword upper bound, forbidden interval, or equality classification; our C(q-1,4) gap for RS(F,3) is not implied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Credited exact factorial moments sum_a C(agree(a,w),k) = C(q,k) q^(d-k) for k <= d only; for d=3 the order-4 mass T f is exactly the first unfixed moment, whose non-codeword frontier we determine."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/24",
+      "relationship": "Credited pencil list-mass identity summing C(agreement,k+1) over seeds of an affine pencil w_z = a + z*b; a summed identity over a pencil, not a maximum/gap for one arbitrary non-codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/514",
+      "relationship": "Credited line-list bound L_t * t(t-1) <= n(n-1) counting lines with agreement at least t; unweighted list count, whereas T f weights each quadratic by C(agreement,4) (spike: list 1, mass C(q-1,4))."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/646",
+      "relationship": "Credited exact maximum agreement-3 list size for a cubic centre on a punctured even domain; centre-specific list count in characteristic 2, not the quadruple-mass spectrum of arbitrary words over every finite field."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact line-test / order-4 agreement-moment gap for RS(F,3) over every finite field.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+        "title": "Summit T5: RS(F,2) line-test triple-mass gap: non-affine words at most C(q-1,3) collinear triples, equality iff spike off a line (formal)",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Nearest merged result: the (F,2) order-3 gap; our (F,3) order-4 gap is its analogue on the T5 ladder, proved from scratch with new triple-counting, three-point interpolation and quartic arithmetic.",
+        "priority_evidence": "Merged pull request #1173 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+        "title": "T5: exact factorial moments of RS agreement to any centre (formal)",
+        "authors": [
+          "news020702"
+        ],
+        "relationship": "Credited moments up to order d; the order-4 mass for d=3 is the first centre-dependent moment, motivating its exact frontier.",
+        "priority_evidence": "Merged pull request #357 in MuncleUscles/pq-theory, slug rs-agreement-factorial-moments on research branch (checked 2026-12-15)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-15: credited submissions on pq-theory research branch (416 slugs) contain no quadruple-mass / RS(F,3) line-test slug; GitHub search in repo:MuncleUscles/pq-theory for 'quadruple' code hits 0, open PR titles matching 'quadruple' or 'rs3' 0 hits; nearest neighbours #1173/#400/#357/#24/#514/#646 distinguished above. Exhaustive enumeration over F5 and GF(4) and sampled enumeration over F7 (16,249 words including all quadratics and spikes) confirms quadratic mass C(q,4), non-quadratic mass at most C(q-1,4), and equality iff maximum agreement q-1, before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs3-line-test-quadruple-mass-gap.json",
+    "reproduce": "Run the pinned verifier on LineTestGap4.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms LineTestGap4.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Independent exhaustive enumeration over F5 and GF(4) and sampled enumeration over F7 (16,249 words including all quadratics and spikes) agrees: quadratic mass exactly C(q,4), non-quadratic mass at most C(q-1,4), equality iff some quadratic agrees at q-1 points."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x022a062c47ad154a548e981efd2ca5afa3a51619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Dimension three, full domain F, and q >= 4 only: no claim for RS(F,k) with k != 3, punctured domains, or higher-order moments. The equality classification is for the top non-codeword value C(q-1,4) (spike off a quadratic); the rest of the quadruple-mass spectrum below that value is not classified."
+}
