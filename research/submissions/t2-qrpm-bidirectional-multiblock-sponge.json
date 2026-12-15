@@ -1,0 +1,104 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.3: Bidirectional QRPM multi-block sponge security, lossless quantum attacks, and ideal-permutation Keccak-256",
+  "claim": "qrpm_bidirectional_multiblock_sponge_security proves non-asymptotic upper bounds, three lossless quantum attacks, and a concrete ideal-permutation Keccak-256 (1088, 512, 256) instantiation for sponge constructions in the full bidirectional quantum random permutation model (QRPM). Sample one uniform bijection P : Equiv.Perm (R × C) and grant coherent quantum access to both forward P and exact inverse P⁻¹ via qromSpec (Bool × (R × C)) (R × C) (self_defs = 0, dependencies = []).\n\nUpper bounds against any q-query adaptive bidirectional adversary: (1) 1-block master bound ((2 + 8q²)|S|)/(|R||C|) + 8q²/|C| for any target state set S, specializing to truncated-digest preimage ((2 + 8q²)|T|)/|Y| + 8q²/|C| for balanced truncation π : R → Y and target-capacity / zero-capacity avoidance ((2 + 8q²)|S_C|)/|C| + 8q²/|C|; (2) fixed-prefix, adaptive-depth (1..L, L = d + 1, fixed p : List R) multi-block chain bound ((2 + d + 8q²)|S| + (d² + 8(d + 1)q²)|R|)/(|R||C| - d), with zero factor of L on the dominant Grover term; (3) 1-block second-preimage bound ((2 + 8q²)f|C| + 8q²|R|)/(|R||C| - 1) given (m₀, digest) for free.\n\nLossless quantum attacks in the exact same QComp model: (4) forward Grover P preimage (2k + 1 queries, 16k(k+1)|T| ≤ |R|, success ≥ k²|T|/(2|R|), matching 1-block Θ(q²|T|/|R|)); (5) inverse-only P⁻¹ zero-capacity and 1-block preimage (2k + 1 queries, 16k(k+1) ≤ |C|, success ≥ k²/(2|C|), matching 1-block Θ(q²/|C|)); (6) 2-block bidirectional P + P⁻¹ BHT meet-in-the-middle attack (K + 2k + 1 queries under okBHT, success ≥ K k²/(8|C|) = Ω(q³/|C|)), establishing a one-sided lower-bound separation from the 1-block Θ(q²/|C|) scaling.\n\nConcrete ideal-permutation Keccak-256 instantiation: links to EthLib.Cryptography.Hash.Keccak.{RATE_256, DIGEST_LEN_256, pad} (1088-bit rate, 512-bit capacity, 256-bit digest, fiber f = 2^832, injective pad10*1), proving multi-block single-target preimage (|S| = 2^832·2^512) < 2^-128 (q ≤ 2^60, d ≤ 2^40), 1-block second-preimage < 2^-128 (q ≤ 2^60), 1-block/multi-block zero-capacity (|S_C| = 1, |S| = 2^1088) < 2^-256 (q ≤ 2^120 / q ≤ 2^100, d ≤ 2^40), and a half-capacity (|C| = 2^256) 2-block BHT witness (< 2^86 queries, success ≥ 2^-10).",
+  "novelty": "Extends Summit T2.3 qrom-sponge-multiblock-preimage (#797) from a forward-only random function to a uniform ideal permutation P with coherent bidirectional (P, P⁻¹) access, lossless quantum lower bounds, and a concrete (1088, 512, 256) ideal-permutation Keccak-256 instantiation (while full quantum indifferentiability and multi-block squeeze remain open).\n\nOn the upper-bound side, a unified bidirectional transposition-and-query-mass framework proves 1-block master/preimage/zero-capacity security, 1-block second-preimage resistance with free challenge disclosure, and an adaptive-depth (1..L) fixed-prefix multi-block bound whose dominant Grover term ((2 + d + 8q²)|S|)/(|R||C| - d) incurs no multiplicative factor of L.\n\nOn the lower-bound side, we formalize a generalized subset Grover circuit and deterministic classical table-query circuit directly inside VCVio QComp with exact isometry, branch-trace, and negative-correlation permutation moment proofs (including conditioned fiber symmetry for fixed forward-table permutations). This yields three lossless bidirectional QRPM attacks: forward Grover and inverse-only P⁻¹ zero-capacity inversion matching the 1-block upper bounds up to constants, plus a two-stage P + P⁻¹ BHT meet-in-the-middle 2-block preimage attack achieving Ω(q³/|C|). The BHT lower bound refutes any O((q+L)²/|C|) bound for fully adaptive multi-block bidirectional adversaries and exhibits a concrete half-capacity (|C| = 2^256) witness achieving ≥ 2^-10 2-block preimage advantage in fewer than 2^86 bidirectional queries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/797 (qrom-sponge-multiblock-preimage)",
+      "relationship": "Merged Summit T2.3 forward random-function multi-block sponge preimage bound without permutation structure, inverse access, lower bounds, or Keccak parameterization. This work extends those directions to the bidirectional ideal-permutation QRPM."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-031-68391-6_7",
+      "relationship": "Carolan and Poremba (CRYPTO 2024) analyze single-round sponge one-wayness with invertible permutations. We formalize general 1-block, second-preimage, and adaptive-depth multi-block sponge bounds together with three matching lossless attacks and Keccak-256 specialization."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/771",
+      "relationship": "Czajkowski et al. (PQCrypto 2018, DOI 10.1007/978-3-319-79063-3_9) study post-quantum sponge security with bidirectional permutation access and zero-capacity / indifferentiability barriers. Here we give self-contained non-asymptotic Lean proofs in VCVio for preimage, zero-capacity, second-preimage, and concrete lossless attack bounds."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9705002",
+      "relationship": "Brassard, Høyer, and Tapp (1998) introduced the quantum meet-in-the-middle / collision trade-off. We formalize a lossless 2-block bidirectional (P, P⁻¹) BHT sponge preimage attack in VCVio proving the Ω(q³/|C|) capacity barrier."
+    },
+    {
+      "reference": "pq-theory t1-qrpm-bidirectional-sponge-wotsc and t1-qrpm-adaptive-wotsc-xmss",
+      "relationship": "Use bidirectional permutation transpositions and query-mass charging for WOTS+C / XMSS signatures. Here we adapt permutation transposition methods to general sponge security (fixed-prefix multi-block chains, zero-capacity, second-preimage, three lossless quantum attacks, and ideal-permutation Keccak-256) with zero signature overlap."
+    },
+    {
+      "reference": "pq-theory qrom-preimage-grover-tightness (PR #355 Grover core) and one-round-sponge-uniform-inverse-minimax",
+      "relationship": "Establish QROM Grover tightness (PR #355) and single-round uniform-inverse sponge lower bounds. Here we build subset Grover and classical-table attacks over uniform Equiv.Perm (R × C) in the bidirectional QRPM, including 2-block P + P⁻¹ BHT."
+    },
+    {
+      "reference": "pq-theory t2-sponge-all-pairs-exact-birthday-advantage and t2-sponge-capacity-birthday-distinguisher",
+      "relationship": "Live Summit T2.5 classical/birthday sponge distinguishers (B3 ladder); complementary to our Summit T2.3 bidirectional QRPM preimage, zero-capacity, second-preimage, and quantum attack bounds."
+    },
+    {
+      "reference": "pq-theory sponge-joint-recording",
+      "relationship": "Live Summit T2 multi-block sponge recording/collision analysis in the forward random-function model; complementary to our bidirectional ideal-permutation (P, P⁻¹) QRPM preimage and BHT attack theorem."
+    }
+  ],
+  "research_direction": "Summit T2.3: bidirectional QRPM multi-block sponge bounds, lossless forward/inverse/BHT quantum attacks, and ideal-permutation Keccak-256.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-031-68391-6_7",
+        "title": "Quantum One-Wayness of the Single-Round Sponge with Invertible Permutations",
+        "authors": [
+          "Joseph Carolan",
+          "Alexander Poremba"
+        ],
+        "relationship": "Foundational analysis of single-round invertible-permutation sponge inversion.",
+        "priority_evidence": "Advances in Cryptology – CRYPTO 2024, Springer LNCS."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2017/771",
+        "title": "Post-Quantum Security of the Sponge Construction",
+        "authors": [
+          "Jan Czajkowski",
+          "Leon Groot Bruinderink",
+          "Andreas Hülsing",
+          "Christian Schaffner",
+          "Dominique Unruh"
+        ],
+        "relationship": "Post-quantum sponge security model with forward and inverse ideal permutation queries.",
+        "priority_evidence": "IACR ePrint 2017/771; PQCrypto 2018, DOI 10.1007/978-3-319-79063-3_9."
+      },
+      {
+        "reference": "https://arxiv.org/abs/quant-ph/9705002",
+        "title": "Quantum Cryptanalysis of Hash and Claw-Free Functions",
+        "authors": [
+          "Gilles Brassard",
+          "Peter Høyer",
+          "Alain Tapp"
+        ],
+        "relationship": "Quantum meet-in-the-middle trade-off formalized here as a lossless 2-block bidirectional QRPM sponge attack.",
+        "priority_evidence": "LATIN 1998, LNCS 1380; arXiv:quant-ph/9705002."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/797",
+        "title": "Summit T2.3: Multi-block quantum sponge preimage bound with square-root verification cost",
+        "authors": [
+          "pq-theory #797 contributors"
+        ],
+        "relationship": "Prior forward random-function sponge preimage submission whose open limitations this bidirectional QRPM theorem directly addresses.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory via PR #797 as qrom-sponge-multiblock-preimage."
+      }
+    ],
+    "discovery_basis": "Combines a self-contained bidirectional permutation transposition hybrid (charging forward and inverse query mass across adaptive prefix-chain depths) with a generalized subset Grover and classical-table VCVio framework plus exact conditioned permutation-fiber moments to establish matching upper bounds, inverse-query tightness, the 2-block Ω(q³/|C|) BHT phase transition, and concrete EthLib Keccak-256 bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-qrpm-bidirectional-multiblock-sponge.json",
+    "reproduce": "TRUSTED_LEAN_IMAGE=ghcr.io/muncleuscles/open-math-full-lean-v7@sha256:ba418ed153df7860f7e42dd2d1bac0f94513c6b27a8518174c01b3e24521de2b OPEN_MATH_PROBLEM_DIR=/home/omi/.local/share/ethpq-tools/pq-theory-config-main node /home/omi/.local/share/ethpq-tools/pnp-b74fe5c1/bin/pnp.mjs check research/submissions/t2-qrpm-bidirectional-multiblock-sponge.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and formalized the bidirectional QRPM sponge upper bounds (1-block master/preimage/zero-capacity, 1-block second-preimage, and adaptive-depth fixed-prefix multi-block chain), generalized subset Grover (extending the VCVio Grover pattern from PR #355) and classical-table quantum attack framework, conditioned permutation-fiber moment proofs, three lossless bidirectional QRPM attacks (forward Grover, inverse-only zero-capacity, and 2-block BHT meet-in-the-middle), and concrete ideal-permutation EthLib Keccak-256 parameterization with AI assistance."
+  },
+  "limitations": "The multi-block upper bound (Part 2) covers an adaptive-depth (1..L) and adaptive-final-block adversary over a fixed prefix chain p : List R rather than an adversary choosing all L intermediate rate blocks freely in superposition; indeed, our 2-block BHT attack (Part 6) proves that an O((q+L)²/|C|) bound is false for fully adaptive multi-block adversaries in the bidirectional QRPM, where the capacity scaling is Ω(q³/|C|). The second-preimage bound (Part 3) is single-block; full multi-block collision resistance and full sponge indifferentiability against arbitrary adaptive bidirectional permutation adversaries are outside scope. The concrete Ethereum Keccak-256 instantiation links to EthLib RATE_256 (1088 bits), DIGEST_LEN_256 (256 bits), 512-bit capacity, and injective pad10*1 while modeling the 1600-bit permutation as a uniform ideal bijection rather than proving structural properties of the 24-round Keccak-f[1600] round function."
+}
