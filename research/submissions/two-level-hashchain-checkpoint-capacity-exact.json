@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T1.5: two-level hash-chain checkpoint traversal exact capacity, balanced split, masking, beats one-level iff s>=3",
+  "claim": "For two-level hash-chain checkpoint traversal (leanXMSS/WOTS signer state: a chain of L positions output in decreasing order, a coarse checkpoints at block starts plus b-1 interior fine checkpoint slots reused inside the current block, s=a+b-1 stored values, subblock length at most t so per-output work is at most t-1 forward hashes plus one background hash rebuilding the next block's fine checkpoints in slots freed by finished subblocks), one committed bundle proves: (a) acceptance iff some split a+b<=s+1 traverses length L within per-output budget t iff L<=t*cap s with cap s=floor((s+1)/2)*ceil((s+1)/2); (b) extremal taxonomy: a split attains capacity iff it is balanced |a-b|<=1, and if a+2<=b moving one slot from fine to coarse strictly increases capacity (symmetrically if b+2<=a), so every unbalanced split has a forced improving move; (c) masking/precedence: the next block's rebuild spike is masked iff next<=rate*cur, equal blocks at background rate one fit exactly, rate zero exposes every positive spike, a longer next block cannot be masked at rate one, and after j finished subblocks the remaining fine slots plus rebuilt fine checkpoints total exactly b-1 so storage never exceeds s during transition; (d) two-level capacity strictly beats one-level capacity s*t iff s>=3 and t>=1, equals it for s<=2, one extra stored value adds exactly t*((s+2)/2) capacity, and L=t*cap s+1 is untraversable by every split. Capacity is quadratic in signer storage, not linear as in one-level checkpointing.",
+  "novelty": "One-level hash-chain checkpoint pebbling is open (pr-889, balanced placement optimal in worst case and total cost for a single checkpoint level), Merkle canopy storage is open (pr-905, one antichain level), XMSS BDS treehash is open (pr-1289, fixed schedule storage h(h+1)/2), and online traversal-stack storage is merged (pr-1228). None treats two-level checkpoint traversal with reused fine slots and background rebuild masking: title census of all 1572 pq-theory PRs (694 open, 432 merged) plus keyword searches for hierarchical, two-level, multi-level, fractal, Jakobsson, checkpoint, canopy, traversal, BDS and treehash return no matching PR. The balanced product maximization a*b<=floor(n^2/4) is known in claw-finding query split (pr-1513, open) and biclique grid amplification (pr-1305, open) in different models; here it is the storage-split capacity of a signer-state schedule, with the new exact threshold s>=3 beating one-level checkpointing, forced improving moves, and masking/slot-reuse timing in one committed theorem.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #889 (hash-chain checkpoint pebbling exact frontier, balanced placement optimal)",
+      "relationship": "One-level checkpoint placement: m checkpoints, worst-case and total cost. This bundle is the two-level schedule with reused fine slots and background rebuild, whose capacity is quadratic in storage and strictly beats the one-level capacity iff s>=3; #889 does not state a two-level capacity, masking condition, or separation threshold."
+    },
+    {
+      "reference": "pq-theory open PR #905 (Merkle canopy storage exact frontier, balanced canopy optimal)",
+      "relationship": "One antichain level of stored Merkle nodes with recomputation cost. Different structure (tree canopy, dyadic blocks) and no hash-chain two-level checkpoint capacity or background masking."
+    },
+    {
+      "reference": "pq-theory merged PR #1228 (leanXMSS online traversal-stack frontier, storage at most H)",
+      "relationship": "Online Merkle traversal stack storage/merges for left-to-right signatures. Signer-state precedent on this track, but no hash-chain checkpoint levels, per-output budget capacity, or split optimization."
+    },
+    {
+      "reference": "pq-theory open PR #1289 (XMSS BDS treehash schedule, storage h(h+1)/2, total work (h-2)2^h+2)",
+      "relationship": "Fixed BDS treehash schedule for Merkle authentication paths. No variable storage-split capacity frontier for hash-chain traversal and no masking iff."
+    },
+    {
+      "reference": "pq-theory open PR #1513 (claw-finding query-split exact frontier, balanced split maximizes a*b at floor(q^2/4))",
+      "relationship": "Same elementary balanced-product inequality in a claw-finding query allocation model, disclosed honestly. Different entry point and conclusion: here a,b are coarse/fine signer-storage levels, with capacity in chain length per per-output budget, masking timing, and one-level separation."
+    },
+    {
+      "reference": "pq-theory open PR #1305 (biclique grid amplification frontier, m*n candidate states iff both sides injective)",
+      "relationship": "Product amplification in a biclique attack grid. No signer-state schedule, checkpoint reuse, background masking, or storage threshold."
+    },
+    {
+      "reference": "pq-theory open PR #1270 (pinned leanXMSS signing-order auth-node exposure frontier) and open PR #1188 (cloned/crashing XMSS leaf-allocation frontier)",
+      "relationship": "Signer-state exposure and leaf-allocation robustness. Neither gives a two-level hash-chain checkpoint capacity or per-output work frontier."
+    }
+  ],
+  "research_direction": "Summit T1/T1.5 leanXMSS/WOTS signer state: two-level hash-chain checkpoint traversal capacity",
+  "provenance": {
+    "discovery_basis": "Searched all 1572 pq-theory PRs by title locally (694 open, 432 merged, 878 closed) plus keyword censuses for hierarchical, two-level, multi-level, fractal, Jakobsson, checkpoint, canopy, traversal, BDS, treehash, signer state, storage/work, claw and biclique (zero matching two-level checkpoint PR). Inspected nearest neighbours #889, #905, #1289, #1228, #1513, #1305 at body level; GitHub body search for fractal/Jakobsson returned zero before search-API rate limit, so residual risk is body-level overlap in PRs not using these keywords in title/body search terms. Ladder basis: README Summit T1 leanXMSS strong unforgeability ladder, rung T1.5 one WOTS+C signature unforgeable; signer-state traversal/checkpointing is the state-management component of that ladder as in merged #1228 and open #889/#905/#1289.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-level-hashchain-checkpoint-capacity-exact.json",
+    "reproduce": "Run the pinned pnp check research/submissions/two-level-hashchain-checkpoint-capacity-exact.json --lean (Lean 4.36.0). Selected theorem TwoLevelCheckpoint.two_level_checkpoint_capacity_exact. Source also compiles standalone with Lean core only (no imports); local check was standalone core Lean 4.36.0 compile only (no pnp check run at draft stage) (about 1.6s, axioms propext, Classical.choice and Quot.sound), hosted Lean runs after claim submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x349a406b43fC8A71e4BB23212806478e45226Ec0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the two-level checkpoint schedule accounting (coarse blocks, reused fine slots, background rebuild masked at one hash per output with exact slot-reuse timing), the exact capacity floor((s+1)^2/4)*t, balanced-split extremal classification, forced improving moves for unbalanced splits, masking iff, and the s>=3 separation from one-level checkpointing; formalized the full bundle in Lean core and ran the prior-art collision search. AI-assisted formalization; statement and proof machine-checked."
+  },
+  "limitations": "Parameter-level schedule model: the theorem proves the exact capacity, extremal split, masking and separation frontier for two-level checkpoint traversal with equal blocks/subblocks and offline setup of the first block's fine checkpoints; it does not formalize a step-by-step hash-function state machine, unequal block lengths beyond the masking inequality, setup cost, or a QROM unforgeability bound. The product-maximization inequality itself is elementary and disclosed in prior_art; the new step is its exact signer-state capacity/masking/separation bundle. It proves no signature-size bound (post-quantum-signatures territory) and no security claim for a real hash function."
+}
