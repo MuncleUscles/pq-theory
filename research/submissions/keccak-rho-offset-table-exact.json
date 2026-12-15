@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 foundation: EthLib Keccak rho rotation-offset table exact, Algorithm 2 walk, distinct offsets, sole fixed lane",
+  "claim": "Over ethereum/EthLib@7e6e4b91 (pq branch), the selected theorem proves the exact rotation-offset table of the Keccak rho step mapping as EthLib defines it in EthLib/Cryptography/Hash/Keccak.lean: the FIPS 202 Algorithm 2 lane walk generates exactly the RHO table (offset (t+1)(t+2)/2 mod 64 at the lane reached after t steps); the 25 offsets are pairwise distinct; lane 0 is the only lane with offset 0; every offset is below 64 with maximum 62; and rho fixes lane (0, 0) pointwise. For T2 differential trail accounting this pins down that rho is a pure per-lane rotation with no lane merging, splitting, or hidden fixed lane, and that every lane except (0, 0) is genuinely rotated.",
+  "novelty": "Searched pq-theory open and merged PRs and credited research slugs on 2026-12-16: no PR or credited record proves the rho offset table, its Algorithm 2 generation, the distinctness of the offsets, or the sole fixed lane of rho. Open PR #1661 treats theta o pi o rho dispersion (single-slice theta-kernel exclusion and an 11*hw single-row weight law) and open PR #1560 treats the lambda period 1536; neither states the offset table, its walk generation, or the offset distinctness and fixed-lane facts. The mathematics is classical FIPS 202; the new step is the machine-checked exact statement over the pinned EthLib definitions, grouped as one theorem rather than split lemmas.",
+  "prior_art": [
+    {
+      "reference": "FIPS 202, SHA-3 Standard, section 3.2.2 (rho step mapping)",
+      "relationship": "Defines rho as a per-lane rotation by the offset (t+1)(t+2)/2 mod 64 along the Algorithm 2 walk; this contribution formalizes EthLib's pinned encoding of that map and its offset table, it does not claim the classical definition as new."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b91 EthLib/Cryptography/Hash/Keccak.lean rho, RHO, rotl",
+      "relationship": "The exact pinned definitions the theorem is about; no upstream proof of the offset-table generation, distinctness, or fixed-lane classification exists in EthLib Proofs modules."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1798: T2 foundation, EthLib Keccak pi lane permutation exact inverse pair, bijectivity, sole fixed lane",
+      "relationship": "Nearest track precedent: same T2-foundation shape (exact structure of a pinned Keccak step mapping, finite decide over Fin 25), but for pi, not rho; it proves nothing about the rho offset table, its walk generation, or rho's fixed lane."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1661: T2 Keccak-f[1600] theta o pi o rho dispersion",
+      "relationship": "Uses rho inside the lambda dispersion law (single-slice theta-kernel exclusion, 11*hw single-row weight law); it does not state or prove the rho offset table, its Algorithm 2 generation, offset distinctness, or the sole fixed lane."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trail weight bounds: exact rotation-offset foundation for rho layers",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 SHA-3 Standard",
+        "relationship": "Section 3.2.2 defines the rho step mapping whose EthLib offset table is formalized here.",
+        "priority_evidence": "FIPS 202 published 2015, long before this submission; rho offset formula is classical.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak rho, RHO, rotl",
+        "relationship": "Pinned definitions under proof; theorem imports exactly this module.",
+        "priority_evidence": "EthLib pq branch commit 7e6e4b91 is the Policy v7 pin for this track.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-16: gh search prs on MuncleUscles/pq-theory for rho offset table, rhoOffsets, and RHO (no table result; only dispersion/period PRs #1661 and #1560), plus credited research slug scan; no rho offset-table result found. Classical FIPS 202 mathematics, formalized over pinned EthLib definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rho-offset-table-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-rho-offset-table-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched prior art, selected the exact statement, wrote the Lean proof (finite decide over Fin 24/25 plus a kernel-friendly Algorithm 2 walk recursion and a rotl-by-zero lemma), and verified it locally with Lean 4.36.0 against verbatim EthLib@7e6e4b91 definitions. AI-assisted."
+  },
+  "limitations": "This is a foundation lemma only: it does not prove any differential trail weight bound, does not treat theta/pi/chi/iota, and does not by itself advance the T2 summit bound. Credit, if any, is for the exact machine-checked rho offset structure over the pinned EthLib definitions that later T2 trail accounting can cite instead of re-deriving lane rotations."
+}
