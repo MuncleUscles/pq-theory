@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Walsh spectrum of two iterated Keccak chi layers, maximum correlation 3/4 exactly at equal single-bit masks",
+  "claim": "Summit T2 Keccak linear-cryptanalysis infrastructure, Lean 4.36 with Mathlib Finset spectrum formulation: a chi row is a 5-bit word x<32 with chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}), indices mod 5, proved as chi_bit from the bitwise definition. For two consecutive chi layers chi2 = chi o chi with no linear layer between them, and walsh2 u v the signed count over all 32 rows of mask-parity agreement between input mask u and output mask v, the exact Walsh spectrum is: for every input mask u and nonzero output mask v, walsh2 u v lies in the Finset {-16, -8, 0, 8, 16, 24}; the maximum 24 is attained exactly for the five equal single-bit mask pairs u = v = 2^i. Hence the best linear approximation of chi o chi has correlation exactly 24/32 = 3/4, attained only by equal single-bit masks, and every other mask pair has |correlation| at most 16/32 = 1/2.",
+  "novelty": "One-layer chi Walsh facts are already open (exact Walsh spectrum of one chi row, interval-mask dichotomy with correlations 1/2 vs 1/4), but no credited or open work computes the linear-approximation behaviour of the iterated nonlinear layer chi o chi. This is a new structure family for the T2 programme: composing the nonlinear layer with itself, with no theta/rho/pi diffusion between the layers. The exact frontier is not a parameter variant of the one-layer table: the spectrum {-16,-8,0,8,16,24} contains the new value 24, the best correlation rises from 1/2 to exactly 3/4, and the extremal classification collapses to exactly the five equal single-bit mask pairs. It quantifies exactly how much linear correlation two chi layers alone can carry before linear diffusion is accounted for.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #423 (exact Walsh spectrum of the Keccak chi row, interval-mask dichotomy)",
+      "relationship": "One chi layer only: correlations 1/2 vs 1/4 by mask shape. This submission iterates the layer, chi o chi, where the spectrum is {-16,-8,0,8,16,24}, best correlation exactly 3/4, extremals exactly equal single-bit masks; neither follows from the one-layer statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1249 (exact DLCT frontier of the second Keccak chi iterate)",
+      "relationship": "Differential-linear quantity for chi o chi: correlation of output parity under a fixed input difference. This submission is the plain linear-approximation (Walsh/LAT) quantity for chi o chi over all input/output mask pairs, a different statistic with different extremals."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1334 (exact Gowers U3 frontier of Keccak chi iterates)",
+      "relationship": "Higher-order uniformity norm of chi^2 and inverse chi. This submission gives the exact first-order Walsh spectrum and its extremal mask classification, not a Gowers norm."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1137 (exact differential uniformity of two iterated Keccak chi layers is 14)",
+      "relationship": "Forward differential (DDT) quantity for chi o chi. This submission is the linear (Walsh) quantity for the same iterate; DDT entries do not determine Walsh coefficients or their extremals."
+    }
+  ],
+  "research_direction": "Summit T2: exact linear-approximation frontier of iterated Keccak chi layers as nonlinear-layer trail-weight infrastructure.",
+  "provenance": {
+    "discovery_basis": "GitHub search on 2026-12-15 for chi2 Walsh / second iterate Walsh / chi LAT in MuncleUscles/pq-theory returned 0; research-branch artifact slugs contain no Walsh or linear-approximation result. Closest work: one-layer Walsh spectrum (open PR #423), DLCT of chi o chi (open PR #1249), Gowers U3 of chi iterates (open PR #1334), DDT of chi o chi (open PR #1137). The spectrum and extremal set were first computed by exhaustive enumeration outside Lean, then formalized and kernel-checked; the enumeration is not part of the evidence. Priority over published S-box iteration tables outside these ledgers is not claimed.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/keccak-chi2-walsh-spectrum-exact.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/keccak-chi2-walsh-spectrum-exact.json for static diagnostics; hosted Lean verification runs after the signed claim is submitted. Locally verified with Lean 4.36.0 and Mathlib.Data.Finset.Card (root statement states the spectrum as Finset membership): lean --trust=0 exits 0, axioms exactly propext, Classical.choice and Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Chose the iterated-chi Walsh target after scanning open/closed PRs and credited slugs; brute-force verified the spectrum {-16,-8,0,8,16,24} and the five equal single-bit extremals; formalized it in Lean 4.36 with the spectrum stated as Mathlib Finset membership, with AI assistance. No third-party code or text is included.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x75DF70d06e0709BFB501Ff7a6fCEB0eC91Ac4fc4"
+  },
+  "limitations": "Row-level, two-layer result with no linear layer between the chi applications: it does not by itself bound any multi-round Keccak-f[1600] linear trail correlation, where theta/rho/pi diffusion intervenes, and the full 320-row layer spectrum is not formalized here. Its content is exactness for the nonlinear component: best correlation exactly 3/4 on equal single-bit masks only, and at most 1/2 in absolute value for every other mask pair."
+}
