@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge parity-test frontier - odd query counts blind, even signed count (-1)^m D, zero iff m>a",
+  "claim": "Summit T2.5 sponge distinguisher frontier, anchored to pinned EthLib Keccak (Policy v7 upstream): Fintype.card State = 2^1600 via spongeEquiv/card_spongeState256 and every EthLib round is injective (round_injective), so k distinct one-block absorb queries give k distinct permutation outputs from a balanced pool of 2a states split by one rate parity bit into a even-parity and a odd-parity states (a=2^1599 for Keccak-f[1600]). SP.F k a b is the signed count of ordered injective k-tuples from a pool with a even and b odd states, weight (-1)^(parity sum), by first-output recursion F(0)=1, F(k+1,a,b)=a F(k,a-1,b)-b F(k,a,b-1); SP.T k n is the falling factorial total tuple count. SP.result proves for all Nat a,m: (1) odd query counts are exactly blind, F(2m+1,a,a)=0, so the parity test (accept iff xor of output parity bits is 0) has acceptance exactly 1/2, matching a random function, at every odd k; (2) even counts have exact signed count F(2m,a,a)=(-1)^m D m a with D m a=prod_{j<m}(2j+1)(2a-2j), sign alternating in m; (3) D m a=0 iff a<m and D m a>0 iff m<=a, and T(2m,2a)=0 iff a<m and positive iff m<=a. Hence signed advantage F/(2T) is nonzero exactly for even 2m<=2a, of exact magnitude D m a/(2 T(2m,2a))=(1/2) prod_{j<m}(2j+1)/(2a-2j-1); instances k=2 advantage -1/(2(2a-1)) (pair parity collision deficit) and k=4 advantage +3/(2(2a-1)(2a-3)) (rectangle parity excess).",
+  "novelty": "Dedupe 2026-12-15: all credited pq-theory submission slugs in the local research clone (352) plus the pnp credited ledger tail, live bricks terms, and all 688 open + 815 closed pq-theory PR titles contain no sponge parity-test, linear-test or higher-order-differential sponge distinguisher (parity hits are theta column-parity, RS parity checks and compressed-oracle phase parity; rectangle/boomerang hits are Keccak chi-row laws). Nearest credited/open sponge work counts rate collisions and transcript laws for specific query patterns (capacity birthday, all-pairs two-block birthday, all-pairs advantage, squeeze-repeat, capacity-matching preimage, herding): those detect equality of rate outputs. This is the complementary linear statistic: exact signed count of the xor of output parity bits over k distinct outputs, with an exact odd/even dichotomy (blind at every odd k, alternating-sign closed form at even k) and exact vanishing frontier m>a, proved via the pool identity aF(k,a-1,b)+bF(k,a,b-1)=(a+b-k)F(k,a,b) and two-step recurrence F(k+2,a,b)=(a-b)F(k+1,a,b)-(k+1)(a+b-k)F(k,a,b). Root statement is anchored to pinned EthLib Keccak State/round/spongeEquiv, not a contributor-only model.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-21040-2_1",
+      "relationship": "Bertoni et al., Sponge functions, ECRYPT Hash Workshop 2007 / Keccak sponge construction: rate/capacity split and ideal-permutation distinguisher model used here; the parity-test signed-count frontier is not in that source."
+    },
+    {
+      "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+      "relationship": "Keccak reference: Keccak-f[1600] permutation, 1600-bit state and sponge absorb/squeeze; EthLib pinned State/round formalize this state space (card 2^1600, round injective)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited t2-sponge-all-pairs-exact-birthday-advantage and t2-sponge-capacity-birthday-distinguisher",
+      "relationship": "Closest credited sponge distinguishers: exact rate-collision (birthday) advantages for two-block and capacity-collision tests. Distinct statistic (equality of outputs vs xor of parity bits), distinct query-count dichotomy; no result reused."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact sponge parity-test (linear distinguisher) frontier over pinned EthLib Keccak state space",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "title": "Sponge functions",
+        "reference": "https://doi.org/10.1007/978-3-642-21040-2_1",
+        "relationship": "Source of the sponge construction and ideal-permutation model; parity-test frontier derived here.",
+        "priority_evidence": "Published 2007/2011, long predating this submission."
+      }
+    ],
+    "discovery_basis": "Signed-count pool recursion F(k,a,b) for injective output tuples split by one rate parity bit; pool identity and two-step recurrence proved by induction in Lean 4.36.0 (Int arithmetic, omega after distributivity expansion), giving odd-k blindness, even-k alternating closed form (-1)^m prod_{j<m}(2j+1)(2a-2j), and exact zero/positivity frontier m>a for both signed count and falling-factorial total. Anchored to pinned EthLib Keccak State card 2^1600 (spongeEquiv/card_spongeState256) and round_injective. Dedupe: 352 credited slugs, pnp ledger, 688 open + 815 closed PR titles searched for parity/linear-test/rectangle/boomerang sponge terms with zero relevant matches. Local verification: pinned transcription local_check.lean lean --trust=0 exit 0, axioms propext/Quot.sound; hosted verifier compiles real EthLib imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-parity-test-exact-frontier.json",
+    "reproduce": "Extract artifact source with imports EthLib.Cryptography.Proofs.Hash.Keccak.Linear, EthLib.Cryptography.Proofs.Hash.Keccak.Sponge, EthLib.Cryptography.Proofs.Hash.Keccak.OneBlock, Mathlib.Tactic, Mathlib.SetTheory.Cardinal.Finite on pinned Lean 4.36.0 / Policy v7; #print axioms SP.result within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Locally (no EthLib/Mathlib): pinned transcription local_check.lean (EthLib State/ROUNDS/round/round_injective/spongeEquiv/card_spongeState256 and Fintype.card signatures) runs lean --trust=0 exit 0, axioms propext/Quot.sound. Then pnp check the submission JSON."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b46395482D22F5CDAF0E033D561BD9883F7eeef",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement selection, signed-count derivation, Lean proof and local transcription verification by the contributor's agent (Muse Spark, Meta AI) on Lean 4.36.0; EthLib Keccak state-space anchor from pinned upstream."
+  },
+  "limitations": "Ideal-permutation sponge model with one rate parity bit and distinct one-block absorb queries: outputs are distinct states from a balanced pool (a even-parity, a odd-parity); no multi-block absorb, capacity leakage, duplexing, quantum queries, or concrete-round differential claim. Signed count F is defined by the first-output pool recursion, which is the exact signed tuple count by construction; advantage is stated as exact signed-count/falling-factorial ratio F/(2T), not as a real-valued probability theorem. EthLib anchor gives state-space card 2^1600 and round injectivity; the balanced split a=2^1599 is the parity-bit split of that state space."
+}
