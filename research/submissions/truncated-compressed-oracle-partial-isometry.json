@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact truncation frontier of VCVio's truncated compressed oracle: a partial isometry with explicit kept set, unitary iff t >= |X|",
+  "claim": "Over pinned VCVio@de1c84d6, the truncated compressed oracle O^(t) = P_size^(t) cO P_size^(t) (CDHZ ePrint 2025/2166 Sec. 4.3), documented by the library only as a contraction, is computed exactly. Theorem TruncSharp.truncated_oracle_partial_isometry_frontier: for every finite X, finite group Y and cutoff t, in the phase basis O_ph^(t)^H O_ph^(t) = K, the diagonal projector onto the states ((x, chi), D) with |D| < t, or |D| = t and (D x filled or chi trivial); K^2 = K, so O^(t) is a partial isometry; in the standard basis O^(t)^H O^(t) = F^H K F with F the response Fourier transform; and O^(t) is an isometry iff |X| <= t. Equivalently, the weight the truncation drops is exactly the weight on over-full databases plus fresh queries with a nontrivial response phase at full population, which are annihilated completely. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The library proves 1 - O^(t)^H O^(t) >= 0 (posSemidef_one_sub_conjTranspose_truncatedOracle_mul_self) and that truncation is invisible to q <= t query programs, but does not identify the defect. New here: the exact Gram operator. In the phase block of a query (x, chi) at r = D[x -> empty], the truncated oracle is mask * phaseCell * mask; below the cutoff the mask is the identity and the phase cell is unitary, at |r| = t only the empty content survives and its phase-cell entry is 1 for the trivial character and 0 otherwise, and above the cutoff the block vanishes. This gives a 0/1 diagonal Gram operator, hence a partial isometry, and the sharp threshold: O^(t) is unitary exactly when no database with t + 1 filled cells exists, i.e. |X| <= t.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Truncation.lean",
+      "relationship": "Defines O^(t), proves it is a contraction and that truncation is invisible for q <= t; this submission computes its Gram operator exactly and the isometry threshold."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CommutatorBound.lean",
+      "relationship": "Supplies the phase-block entry formula and block structure of the truncated phase oracle used here."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, ePrint 2025/2166, Sec. 4.3 (truncated compressed oracle)",
+      "relationship": "Introduces the truncation P_size^(t) cO P_size^(t) used in all its commutator bounds."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact structure of the truncated compressed oracle underlying the CDHZ commutator and collision bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PRs (gh search 'partial isometry', 'truncated oracle isometry', 'truncation loss', 'contraction') and the pinned VCVio sources on 2026-12-15: no exact Gram identity or isometry threshold for the truncated compressed oracle exists. The block computation was derived for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/truncated-compressed-oracle-partial-isometry.json",
+    "reproduce": "pnp check research/submissions/truncated-compressed-oracle-partial-isometry.json --lean (pinned Policy v7 image; six kernels)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "anthropic/claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Exact block computation of the Gram operator, the isometry threshold, and the complete Lean proof; produced by an AI agent (OpenClaw) for the listed wallet."
+  },
+  "limitations": "An exact structural statement about the operator, not a security bound. It does not by itself say which programs reach the annihilated states (the library's size invariant covers q <= t queries); the program-level converse (a (t+1)-query program whose law changes under truncation) is not formalized here."
+}
