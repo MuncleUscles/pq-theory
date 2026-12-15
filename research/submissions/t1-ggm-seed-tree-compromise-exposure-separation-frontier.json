@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: GGM seed-derivation tree exact compromise-exposure frontier, separation necessary and sufficient (formal)",
+  "claim": "Lean core only (imports []), theorem Ggm.result, one conjunction for the binary GGM seed-derivation tree that derives leanXMSS one-time leaf key seeds from a master seed (left child L s, right child R s, path = list of Bool): (1) separation is sufficient: if L,R are injective, their ranges are disjoint (left/right domain separation), and both raise a depth grade mu by exactly one (depth tagging), then a node seed determines its derivation path uniquely, a compromised node seed derives a leaf seed iff the leaf lies in its subtree, and every leaf outside the subtree is underivable from it; (2) exact exposure count: a node at depth d<=h exposes exactly 2^(h-d) depth-h leaf seeds, enumerated repetition-freely by suffix paths; (3) each separation ingredient is necessary with explicit witnesses: L=R (injective, graded) makes left and right subtrees seed-identical; an injective disjoint-range pair without grading has a fixed point whose child seed equals the root seed; a graded disjoint-range pair without injectivity merges two distinct paths into one seed.",
+  "novelty": "Deduplication 2026-12-15: all 398 research-branch submission slugs, bricks index queries (ggm/seed tree/prg tree/kraft/prefix code/subtree/compromise/exposure: 0 matches in 377 indexed bricks), and all 686 open + 839 closed PR titles contain no GGM, seed-derivation-tree, or subtree-exposure result. Nearest prior work: open PR #1270 bounds auth-node exposure from XMSS signing order (public authentication nodes, not secret seed derivation); open PR #618 binds address-tagged Merkle leaves/paths (public tree binding, no derivation or compromise); closed PR #1104 is a linear forward-secure hash chain (one-dimensional, no branching subtree); open PR #889 pebbles a hash chain for checkpoints. The new step is the branching secret-seed derivation tree itself: an iff exposure classification (derivable iff in-subtree) with exact 2^(h-d) count, and a necessity-and-sufficiency frontier showing left/right separation, depth grading, and injectivity are each individually indispensable, with concrete collapse witnesses for dropping any one. Not a variant, census, readout combination, or split of any credited card: no credited result states a seed-tree compromise classification.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1145/6490.6503",
+      "relationship": "Goldreich-Goldwasser-Micali PRF tree construction (JACM 1986); this bundle machine-checks the exact compromise-exposure frontier and separation necessity for the binary derivation tree in Lean core."
+    },
+    {
+      "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+      "relationship": "XMSS (RFC 8391): one-time key seeds derived from a master seed with address-tagged PRF calls; the left/right and depth separation modelled here abstracts that addressing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1270",
+      "relationship": "Open PR: XMSS signing-order auth-node exposure frontier; public authentication-node exposure, whereas here secret seed compromise exposure is classified iff by subtree membership."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/618",
+      "relationship": "Open PR: address-tagged Merkle leaf/path binding; public binding, no secret derivation tree, compromise, or separation-necessity witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1104",
+      "relationship": "Closed PR: forward-secure hash-chain key evolution compromise frontier; linear chain, no branching subtree exposure count or left/right separation classification."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS QROM strong unforgeability): key-generation seed-derivation companion, exact compromise-exposure frontier.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1145/6490.6503",
+        "title": "How to Construct Random Functions",
+        "authors": [
+          "Oded Goldreich",
+          "Shafi Goldwasser",
+          "Silvio Micali"
+        ],
+        "relationship": "GGM binary PRF/seed derivation tree formalised; exposure frontier proved.",
+        "priority_evidence": "Journal of the ACM 33(4):792-807, October 1986."
+      },
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Address-tagged seed derivation for one-time keys abstracted here.",
+        "priority_evidence": "IETF RFC 8391, published May 2018."
+      }
+    ],
+    "discovery_basis": "Surveyed all 398 research submission slugs, bricks index keyword queries (377 bricks), and 686 open + 839 closed PR titles on 2026-12-15; ggm/seed-tree/subtree/compromise returned no match in any gate; nearest neighbours (open auth-node exposure PR #1270, open address-tagged Merkle PR #618, closed hash-chain PR #1104, open pebbling PR #889) inspected at title level."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-ggm-seed-tree-compromise-exposure-separation-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-ggm-seed-tree-compromise-exposure-separation-frontier.json --lean against the pinned pq-theory Policy v7 Lean 4.36.0 stack (Lean core only, imports [])."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCF56067f4884E9F716c057C94437fC817377B69a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Designed the GGM seed-derivation exposure model and exact frontier statement (path uniqueness, derivable-iff-in-subtree, 2^(h-d) exposure count, necessity witnesses for left/right separation, depth grading, and injectivity) and formalized it from Lean core alone. GGM/XMSS mathematics (Goldreich-Goldwasser-Micali; Huelsing et al.); no contributor code reused. Assisted by Muse (Meta)."
+  },
+  "limitations": "Structural/deterministic result: L,R are arbitrary functions and no PRF/QROM indistinguishability bound for concrete leanXMSS seed derivation is claimed; the depth grade mu abstracts address tagging rather than modelling the concrete ADRS encoding; compromise is modelled as exact seed possession, not side-channel or fault leakage; hypertree layering is the iteration of this binary tree and is not separately stated."
+}
