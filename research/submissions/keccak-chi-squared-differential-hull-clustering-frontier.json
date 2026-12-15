@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact differential hull clustering frontier for two Keccak chi steps: actual probability exceeds best trail by 7/12/24/16 (formal)",
+  "claim": "T2 trail-weight rung (T2.1 trail-weight definition, feeding T2.2): anchored on the pinned EthLib KeccakBits chi step (Policy v7 EthLib@7e6e4b91), read a 5-bit row as the KeccakBits state constant in y and z and read back row y=0,z=0; anchored n is the row after n pinned chi steps and cnt n a b counts row values x with anchored n (x xor a) xor anchored n x = b. For two consecutive chi steps write P(a,c)=cnt 2 a c/32 for the actual differential probability, T(a,c)=best a c/1024 for the best single two-step trail probability where best a c = max_b cnt 1 a b * cnt 1 b c, and H(a,c)=hull a c/1024 for the Markov hull probability summed over intermediate differences b. Then for every nonzero input difference a and every c, P(a,c) <= R(a) * T(a,c) where R(a) is exactly 7 if a has weight 1, 12 if weight 2, 24 if a is three cyclically consecutive bits, and 16 otherwise, and this factor is sharp for every nonzero a. Moreover H(a,c) <= 6 * T(a,c) sharply, P(a,c) <= 8 * H(a,c) sharply, and H can be positive where P is zero. So a best-trail weight bound alone does not bound the two-step differential probability: hull clustering and dependence between chi steps inflate it by an exact, classified factor.",
+  "novelty": "First exact hull-clustering classification for Keccak chi differential trails: the ratio of actual two-step differential probability to best single-trail probability is bounded by 7/12/24/16 according to the input-difference class (weight 1, weight 2, three cyclically consecutive bits, otherwise), sharp for every nonzero a, with the Markov hull separately within a factor 6 of the best trail and the actual probability within a factor 8 of the hull, plus a positive-hull impossible differential. This is a trail-weight/probability bound and a counterexample to inferring a differential probability bound from best trail weight without diffusion, directly on the T2.1/T2.2 trail-weight ladder; it is not a structural symmetry result. Triple dedup 2026-12-15: 419 credited research slugs contain no hull/clustering/Markov card, live pq-theory bricks (418 indexed) return 0 for hull, clustering, Markov, chi-squared and best trail, and GitHub search returns 0 for chi hull clustering, Markov hull and trail clustering chi, with clustering only in the two-round optimum result #511.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+      "relationship": "Pinned KeccakBits State and chi step mapping the theorem is stated over (anchored n is the row readback of n pinned chi steps on a row-constant state); upstream covers the permutation and sponge, not differential hull clustering."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/511",
+      "relationship": "Exact differential-hull clustering at the two-round Keccak-f[1600] optimum for the kernel-minimizer family, where hull equals best trail (factor 1). Here there is no linear layer between the two chi steps and the clustering factor is classified for every nonzero row input difference: 7/12/24/16, never 1, quantifying what the diffusion layer in #511 suppresses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1137",
+      "relationship": "Differential uniformity of two iterated chi layers is 14, extremal single-bit. That bounds the numerator P alone; it does not compare P with the best trail probability T or the Markov hull H, nor classify the clustering ratio by input-difference class."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/613",
+      "relationship": "Single-step chi-row DDT spectrum and weight-refined transition census. One-step transition counts are the ingredients of a trail, but the two-step actual probability, best trail, hull sum and their exact ratios are not computed there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/6",
+      "relationship": "Credited T2.1+T2.2 exact differential trail weight law and tight two-round bound >= 8: single-trail weight accounting for full rounds. Here the object is the gap between single-trail weight and actual/hull probability for consecutive chi steps, which trail weight alone does not bound."
+    },
+    {
+      "reference": "pq-theory credited keccak-chi-joint-differential-spectrum (research branch)",
+      "relationship": "Joint differential spectrum counts transitions of one chi row; it does not form two-step trails, hull sums, or clustering ratios."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1231",
+      "relationship": "Author's own rejected chi affine automorphism classification, held off-ladder as a structural symmetry result. This submission is instead a trail-weight probability bound with exact clustering factors, the quantity the T2 ladder recognises."
+    }
+  ],
+  "research_direction": "T2.1/T2.2 Keccak differential trail weight: exact hull clustering frontier for two chi steps",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "EthLib KeccakBits model (pinned Policy v7)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned State/chi definitions the theorem is stated over; exact clustering statement and Lean proof are new.",
+        "priority_evidence": "Policy v7 pin EthLib@7e6e4b91 in pq-theory open-policy.json; dedup 2026-12-15: 419 credited slugs and 418 live pq-theory bricks contain no hull/clustering card, GitHub chi hull clustering search returns 0."
+      }
+    ],
+    "discovery_basis": "Trail weight bounds a single trail, but the actual two-step differential probability sums over intermediate differences with dependence between chi steps. Computing P, best-trail T and Markov hull H for every row input difference shows exact clustering factors 7/12/24/16 by difference class, hull/best at most 6 and actual/hull at most 8, all sharp."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-squared-differential-hull-clustering-frontier.json",
+    "reproduce": "Compile pinned EthLib Cryptography/Proofs/Models/KeccakBits.lean (EthLib@7e6e4b91, no imports) then lean --trust=0 on a module wrapper public-importing EthLib.Cryptography.Proofs.Models.KeccakBits plus bundle source: exits 0; #print axioms Contribution.result gives propext and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x228cB5c79Ec05a39590f0B3Db097EB365a0373ae",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem design, Lean formalization and proof checking."
+  },
+  "limitations": "Row-level result for two consecutive chi steps with no theta/rho/pi diffusion between them, anchored through row-constant KeccakBits states; it does not bound full-round or multi-round Keccak trails (where the linear layer changes clustering, cf. the factor-1 two-round optimum), and the hull is the Markov sum over intermediate row differences, not a full-state hull."
+}
