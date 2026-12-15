@@ -1,0 +1,66 @@
+{
+  "attribution": {
+    "contributions": "Selected the target by three-gate competition search on pq-theory (permutation-decoding and Lee/asymmetric families were already occupied by open PRs #1131/#1135/#1101/#1113/#1103, so a new reliability-decoding family was chosen), stated the exact Chase/GMD frontier with unique optimal test pattern, anchored the root theorem to the pinned CompPoly ReedSolomon encoder (encode/Domain) with the frontier instantiated for its codewords, proved it in Lean 4.36.0 (root bound for the competitor difference polynomial, disagreement-set covering, test-pattern cost identity and minimizer classification in helper lemmas), verified locally exit 0 with axioms propext/Classical.choice/Quot.sound only.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b"
+  },
+  "claim": "For a Reed-Solomon code of dimension k<=n on n distinct evaluation points over any field, transmitted polynomial p of degree <k, received word y with error set E, and least-reliable coordinate set L, define the Chase trial cost of a flagged test pattern T subset of L as cost E T = 2|E\\T|+|T| (errors outside the erased pattern count twice, erasures once) and opt E L = 2|E|-|E cap L|. A flagged pattern attains the optimum, cost E T = opt E L, iff T = E cap L: the flagged error set is the unique optimal test pattern, each correctly flagged error buying exactly one budget unit. The excess over the optimum is exact: cost E T = opt E L + |(E cap L)\\T| + |T\\E| for flagged T, so every non-optimal flagged pattern costs at least opt E L + 1. Some flagged trial both meets the budget cost E T <= n-k and recovers p uniquely (every competitor polynomial q of degree <k whose own error set against y has trial cost <= n-k agrees with p at every evaluation point) iff opt E L <= n-k; past that frontier no flagged pattern certifies p. The same frontier holds for codewords of the pinned CompPoly encoder: for every CompPoly.ReedSolomon.Domain D, message msg, received word y' and flagged set L', with E' the error set of CompPoly.ReedSolomon.encode D msg against y', cost E' T = opt E' L' iff T = E' cap L' for flagged T, and some flagged pattern meets the D.n-k budget iff opt E' L' <= D.n-k.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-chase-reliability-decoding-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-chase-reliability-decoding-frontier.json --lean."
+  },
+  "kind": "lemma",
+  "limitations": "Reliability information enters only through the flagged set L (Chase) or an arbitrary test-pattern family (GMD prefixes); no channel model, reliability distribution, or soft metric is formalized, and the frontier is exact for erasure-pattern trials with errors-and-erasures decoding, not for algebraic soft-decision or list decoding. The success predicate is unique recovery of the transmitted polynomial within the budget; no milestone statement is claimed.",
+  "novelty": "No credited submission, no indexed brick, and no open or merged pull request on pq-theory mentions Chase decoding, GMD, Forney, reliability, or test patterns (searched 355 research-branch submission slugs, the credited-claims text, 336 indexed bricks via pnp bricks --query chase/gmd/forney/reliability and --symbol RsChaseExact, and 576 open plus 354 merged PR titles on 2026-12-14; zero hits in every gate). Reliability-based trial decoding is a new structural family on Summit T5, distinct from the metric regimes already occupied (Lee #1135/#1101, asymmetric #1113/#1103, permutation decoding #1131, burst #1156, poset #1127, symbol-pair #1100): the frontier is governed by how the flagged set meets the error set, with a unique optimal pattern and an exact one-for-one flagging gain, which none of those regimes states. The root theorem is anchored to the pinned Policy v7 upstream CompPoly encoder (CompPoly.ReedSolomon.encode on CompPoly.ReedSolomon.Domain, CompPoly afb9b136): upstream defines the encoder but states no reliability-decoding cost, optimal test pattern, or budget frontier for its codewords; that frontier, for both abstract evaluation codes and CompPoly-encoded codewords, is the new step here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1099: exact joint error-and-erasure unique-decoding frontier 2e+s<d for MDS/Reed-Solomon codes",
+      "relationship": "That fixes one erasure set and characterizes when a single errors-and-erasures trial is unambiguous. This package optimizes over reliability-flagged test patterns: the cost identity 2|E\\T|+|T|=2|E|-|E cap T|+|T\\E|, the unique minimizer T=E cap L, the exact flagging gain, and the Chase/GMD success iff 2|E|-|E cap L|<=n-k are not stated there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1141: exact Koetter-Vardy soft-decision multiplicity frontier; open PR #1128: exact soft-decision Reed-Solomon list frontier",
+      "relationship": "Those are algebraic soft-decision regimes (multiplicity assignment / score budgets) producing lists. This package is the hard reliability-trial regime: erasure test patterns, unique recovery, and an exact budget in terms of flagged versus unflagged errors, with no multiplicities or scores."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1151: exact orthogonal parity-check frontier floor((n-1)/k) and majority-logic radius",
+      "relationship": "Majority logic estimates one coordinate from orthogonal checks and is limited by the check budget. Chase/GMD instead spends reliability flags to convert errors into erasures one-for-one and can reach the full erasure frontier |E|<=n-k when every error is flagged; the two frontiers and mechanisms are different."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1131: cyclic-shift permutation decoding exact frontier k*t<n; credited rs-permutation-automorphisms-affine",
+      "relationship": "Permutation decoding moves errors out of an information set by code automorphisms. Here no automorphism is used: the decoder erases flagged coordinates, the optimal pattern is uniquely E cap L, and the frontier depends on the overlap of the flag set with the error set rather than on shift counts."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1135/#1101 (Lee metric) and #1113/#1103 (asymmetric/limited-magnitude proximity)",
+      "relationship": "Those change the error metric or channel asymmetry. This package keeps the Hamming metric and adds side information (reliability flags) with trial erasures; its exact cost and unique-minimizer classification have no counterpart in the Lee or asymmetric spectra."
+    },
+    {
+      "reference": "Chase (1972) and Forney GMD decoding in the classical coding literature (textbook algorithms, no Lean formalization on this track)",
+      "relationship": "The algorithms are classical, but the exact frontier formalized here -- cost identity per pattern, unique optimal pattern, exact gain per newly flagged error, the GMD prefix-trial cost law, and the closed Chase iff 2|E|-|E cap L|<=n-k with uniqueness of recovery -- is stated and machine-checked as one classification, which the textbook descriptions do not provide."
+    },
+    {
+      "reference": "Verified-zkEVM/CompPoly afb9b1363984a70f10e24bd597f6ff40ebc8afbb, CompPoly/Univariate/ReedSolomon.lean: Domain, messagePoly, encode, encode_get, messagePoly_degree_lt (pinned Policy v7 upstream)",
+      "relationship": "Closest upstream prior: it defines the Reed-Solomon evaluation domain and encoder, but has no Chase/GMD test patterns, reliability flagging, trial cost, unique optimal pattern, or decoding-budget frontier. This package proves that frontier and instantiates it for CompPoly.encode codewords; it does not restate the encoder definition as the result."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Three-gate search on 2026-12-14 after refreshing the PR list and research tree: (1) credited ledger -- 355 research-branch submission slugs and credited-claims text searched for chase/gmd/forney/reliability/test pattern, zero hits; (2) bricks index -- pnp bricks --query chase/gmd/forney/reliability and --symbol RsChaseExact, 0 of 336 indexed bricks; (3) GitHub -- 576 open and 354 merged PR titles (base research) searched for the same keywords and the theorem name, zero hits. The initially suggested permutation-decoding and Lee/asymmetric candidates were rejected because open PRs #1131, #1135, #1101, #1113, #1103 already occupy them. Search limits: PR bodies were title-searched only, so an unmerged PR body could in principle overlap without naming the family in its title.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Read at main on 2026-12-14 before choosing the target; credited/open/merged/brick searches the same day found zero chase/gmd/forney/reliability hits.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "relationship": "Defines the T5 territory this result sits in; the ladder lists Johnson-regime, beyond-Johnson, small-field and finite-counterexample rungs, none of which is the Chase/GMD reliability-decoding frontier.",
+        "title": "pq-theory Summit T5 Reed-Solomon proximity gaps ladder"
+      }
+    ]
+  },
+  "research_direction": "Summit T5 Reed-Solomon reliability decoding: exact Chase/GMD test-pattern frontier and unique optimal pattern",
+  "schema_version": 3,
+  "title": "Summit T5: exact Chase/GMD reliability-decoding frontier for Reed-Solomon codes, unique optimal test pattern, budget 2|E|-|E cap L| <= n-k"
+}
