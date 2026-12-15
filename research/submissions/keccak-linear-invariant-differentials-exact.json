@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact invariant differentials of the Keccak linear layer: four fixed states, min nonzero weight 768",
+  "claim": "Summit T2 Keccak differential-trail infrastructure. For the pinned LeanVM Keccak-f[1600] linear layer lambda = pi o rho o theta (Statement.Keccak, Keccak.linear), the selected theorem Contribution.keccak_linear_fixed_classification classifies every fixed state exactly: lane by lane (25 lanes of 64 bits, lane x+5y), a state with Keccak.linear a = a is one of four states -- zero; the pattern with all-ones lanes exactly on lanes [1,4,5,9,11,12,14,16,18,19,20,21]; its complement (all-ones lanes exactly off that set); or the all-ones state. Companion theorems in the same artifact give the Hamming weights 0, 768, 832, 1600 respectively, so every nonzero invariant differential of the linear layer has weight at least 768: there is no sparse differential that passes through theta/rho/pi unchanged. The proof is a two-step certificate: an explicit adjugate matrix over the cyclic convolution ring F2[S]/(S^64-1) with W*(lambda+I) = (1+S)^2 I forces every fixed lane to be period-2, then a GF(2) certificate on the 50-bit period-2 restriction projects onto the two kernel patterns. Kernel decide only; no native_decide, axioms propext/Classical.choice/Quot.sound.",
+  "novelty": "Credited T2 work classifies the theta kernel (column parities all equal, weight-2 minimizers) and bounds multi-round trail weights, and an open PR computes the exact period 1536 of lambda. Neither determines the fixed space of the full linear layer lambda = pi o rho o theta: theta-kernel states are not lambda-invariant (rho/pi move them), and the period says nothing about which states lambda fixes. GitHub code search in MuncleUscles/pq-theory on 2026-12-15 for 'invariant differential', 'fixed differential', 'linear layer fixed', 'lambda kernel', 'linear layer kernel' and 'invariant' returned 0 hits each; the closest items are the theta-kernel classification and the lambda-period PR. The new content is the exact 4-state fixed-space classification with weights 768/832/1600 and the resulting weight-768 floor for invariant differentials, proved against the pinned Keccak.linear definition rather than a re-modelled copy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-theta-kernel-exact-classification.json",
+      "relationship": "Credited exact theta-kernel classification (2^1281 states, 3200 weight-2 minimizers). That is the kernel of theta alone; rho and pi do not preserve it, so it does not classify fixed points of the full linear layer lambda or give the 768 weight floor proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1560",
+      "relationship": "Open PR: exact period 1536 of the Keccak linear layer lambda via the 24-step rotation defect. The order of lambda does not determine its fixed space; the present result classifies ker(lambda+I) exactly as four states with weights 0/768/832/1600."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited exact joint differential spectrum of the nonlinear chi row. Chi-row ambiguity is disjoint from invariant differentials of the linear layer; no fixed-space classification of lambda is given there."
+    }
+  ],
+  "research_direction": "Summit T2: exact fixed space / invariant differentials of the Keccak linear layer as differential-trail infrastructure.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened pq-theory credited slugs (406) and open PR titles (693) plus GitHub code search on 2026-12-15 for invariant/fixed differential and lambda/linear-layer kernel terms: 0 hits; closest are theta-kernel classification and lambda period 1536. The fixed space was first computed by GF(2) linear algebra on the 1600-bit lambda matrix (rank 1598, kernel patterns of weight 768/832/1600), then formalised in Lean 4.36 against pinned Statement.Keccak with adjugate and period-2 GF(2) certificates checked by kernel decide; the external computation is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published Keccak linear-layer results is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-linear-invariant-differentials-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-linear-invariant-differentials-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDBc335Afe9803db4da82BcDd9D3fc0EC01Cea2Bf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Agent work: frontier/prior-art screening across the ethpq tracks, GF(2) computation of the lambda fixed space, adjugate certificate over the cyclic convolution ring and period-2 GF(2) certificate construction, Lean 4.36 formalisation against the pinned Statement.Keccak linear layer, local kernel compile and axiom check, and submission record preparation."
+  },
+  "limitations": "Linear layer only: this classifies differentials invariant under one theta/rho/pi step; it does not by itself bound multi-round Keccak-f[1600] trail weights, where chi changes the differential between linear steps, and it says nothing about differentials invariant under the full round including chi/iota. The classification is stated lane-wise as masks (laneMask) for the pinned KeccakState; the weight corollaries use the artifact's own popcount/stateWeight definitions. The adjugate certificate matrix is a large explicit constant verified by kernel decide (compile takes on the order of two minutes locally); readers must unfold the certificate check to audit it. No claim is made about published Keccak linear-layer fixed-space results outside the ethpq ledgers."
+}
