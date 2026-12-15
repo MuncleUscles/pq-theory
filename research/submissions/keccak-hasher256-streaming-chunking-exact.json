@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: pinned EthLib Keccak-256 streaming hasher chunking is exact - absorb is associative over chunk splits, pending size is the exact residue (formal)",
+  "claim": "Over the pinned EthLib Keccak-256 incremental hasher (EthLib@7e6e4b91, EthLib.Cryptography.Hash.Keccak: Hasher256.absorb/digest/empty, rate 136 bytes), streaming absorption is exact in one conjunction: (1) chunking law: for every hasher state h (any state, any pending bytes, no invariant assumed) and all chunks a, b, (h.absorb a).absorb b = h.absorb (a ++ b) as hasher states, so the absorbed state depends only on the concatenated byte stream, never on chunk boundaries; (2) the pending residue is exact: (h.absorb a).pending.size = (h.pending.size + a.size) % 136, hence always < 136 after an absorb; (3) digest chunking: ((h.absorb a).absorb b).digest = (h.absorb (a ++ b)).digest, in particular from Hasher256.empty; (4) list chunking: absorbing a nonempty list of chunks by foldl equals absorbing their concatenation. The proof goes through the pinned Internal.absorbBlocks/absorbBlock/laneAt definitions: absorbBlocks composition over block counts, lane-read congruence, and exact ByteArray append/extract byte accounting at the 136-byte rate boundary.",
+  "novelty": "The pinned EthLib Hasher256 incremental API had no exact characterization: GitHub search on 2026-12-15 for 'Hasher256', 'streaming absorb', 'chunking keccak' and 'incremental hashing' in MuncleUscles/pq-theory returns 0 PRs, the slug is absent from the 352 research-branch slugs, and bricks.json has no Hasher256/chunking brick. The chunking law is stated for arbitrary hasher states with no pending-size invariant, which is the exact frontier form: chunk boundaries are invisible to the state itself (not only to the digest), and the pending residue formula pins exactly how many bytes remain unabsorbed after every chunk. This is the sponge absorb-phase exactness statement (T2.5) for the implementation-level hasher that hash-based signature and sponge constructions actually stream through.",
+  "prior_art": [
+    {
+      "reference": "bricks pr-111 (verified-ethereum, credited): leanVM's streaming Keccak-256 Hasher equals hash of the whole message",
+      "relationship": "Closest streaming result, but it is about leanVM's own Hasher in the verified-ethereum track and proves digest equality with the one-shot hash. This result is about the pinned EthLib Hasher256 in pq-theory T2.5, proves the stronger state-level chunking law for arbitrary starting states and pending bytes, the exact pending residue, and list-foldl chunking; different pinned declarations, different track territory, stronger statement form."
+    },
+    {
+      "reference": "PR #1542 (open, pq-theory): exact pad10*1 block frontier of pinned EthLib Keccak sponge; PR #459 (open): sponge pad10*1 suffix domain-separation dichotomy",
+      "relationship": "Padding/block-count frontier of the one-shot sponge (KeccakBits model). Neither touches the incremental Hasher256 absorb/digest API, chunk boundaries, or pending residue."
+    },
+    {
+      "reference": "research slug three-block-squeeze-optimal-advantage-dichotomy (credited); PR #499 (open): sponge capacity fiber budget",
+      "relationship": "Sponge squeeze advantage / capacity fibers in the counting model. No incremental absorption, no chunking law, no EthLib Hasher256 declarations."
+    },
+    {
+      "reference": "research slugs adaptive-sponge-matched-repeat, two-absorb-quantum-simulation, pq-theory-t25-multiuser-keyed-sponge",
+      "relationship": "Quantum/adaptive sponge simulation and multi-user keyed sponge bounds. Different model and object; none characterizes the classical streaming absorb state machine of the pinned implementation."
+    }
+  ],
+  "research_direction": "Summit T2 sponge: exact streaming/absorb-phase characterization of the pinned EthLib Keccak-256 incremental hasher",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Searched this track on 2026-12-15 before submitting: credited research-branch slugs, the live bricks index, and GitHub open+merged PR titles/bodies for the slug, theorem name and family keywords (details in the candidate spec). No hit states this result; the closest prior results are distinguished in prior_art. Search is limited to this track's records and keyword variants, so it is not proof of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-hasher256-streaming-chunking-exact.json",
+    "reproduce": "Run the trusted pnp check research/submissions/keccak-hasher256-streaming-chunking-exact.json (static) and verify the artifact source with Lean 4.36.0 --trust=0 against the pinned EthLib@7e6e4b91 imports ['EthLib.Cryptography.Hash.Keccak']; theorem Contribution.hasher256_streaming_exact depends only on propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x21Ec313ec0fcD2E91593f5F2Eae9577e12c0112F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the statement over the pinned EthLib Hasher256 API, searched prior art in this track, wrote the Lean proof against the real pinned EthLib sources (EthLib@7e6e4b91), verified it locally with lean --trust=0 (axioms: propext, Classical.choice, Quot.sound), and prepared this submission record and artifact."
+  },
+  "limitations": "The theorem characterizes chunking and pending residue of the pinned Hasher256; it does not separately prove digest(empty.absorb msg) = keccak256 msg (the one-shot equality), nor any security bound for the sponge. Rate is the pinned Keccak-256 rate of 136 bytes throughout."
+}
