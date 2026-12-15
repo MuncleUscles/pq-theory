@@ -1,0 +1,44 @@
+{
+  "title": "Summit T1: pinned leanXMSS signing-order auth-node exposure frontier, sequential minimal, strided maximal",
+  "claim": "Contribution.result, over pinned leanEthereum/leanVM@b813e679 Statement/LeanXmss.lean, proves the exact two-sided frontier for authentication-node exposure as a function of leanXMSS signing order. The root statement is stated directly over LeanXmss.LeafIndex leaves of the height-LeanXmss.logLifetime (=32) tree with LeanXmss.lifetime leaves; the level-l node above leaf x is x.val / 2^l, matching LeanXmss.HashDomain.node. For every l <= logLifetime and distinct signed leaf set L: (1) distinct level-l nodes hit by L number at most min(|L|, 2^(logLifetime-l)); (2) any covering list N of level-l nodes satisfies |L| <= |N| * 2^l. Both bounds are attained at every level: sequential signing of the first t <= lifetime leaves exposes exactly ceil(t / 2^l) level-l nodes, the minimum over all orders; and the equally spaced order signing 2^s leaves (s <= logLifetime) exposes exactly min(2^s, 2^(logLifetime-l)) distinct level-l nodes, the maximum possible. Signing order thus moves pinned leanXMSS authentication-node exposure between an exact sequential floor and an exact strided ceiling with no slack.",
+  "novelty": "Prior T1 work prices traversal stack storage (open PR 1228), index exhaustion and clone/rollback (open PR 1236), puncturable covers (open PR 1207) and auth-path direction binding (closed PR 1232), all for sequential signing. None treats signing order itself as the variable or bounds distinct authentication nodes exposed at each level of the pinned leanXMSS tree. The increment is the exact order-dependent exposure frontier over LeanXmss.LeafIndex/logLifetime/lifetime: universal ceiling min(|L|, 2^(32-l)) and floor ceil(|L|/2^l), sequential order attaining the floor and equally spaced order attaining the ceiling at every level simultaneously. Re-checked 2026-12-15: signing-order/exposure scans over 404 credited slugs, 1550 PR titles and 377 live bricks hit only this PR. A new structural family for T1 (auth-node caching, cloned-signer exposure, traversal scheduling), not a parameter variant of stack or exhaustion bounds.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1228, exact leanXMSS online traversal-stack frontier",
+      "relationship": "Prices storage of the sequential online traversal stack: at most H nodes, merges counted. It fixes sequential order and measures stack occupancy, not the set of distinct authentication nodes exposed at each level as a function of signing order, and gives no min/max over orders."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1236, stateful XMSS index-exhaustion and signer-state frontier",
+      "relationship": "Exact signer-state size and clone/rollback periodicity for sequential index use. It does not vary signing order or count distinct level-l authentication nodes exposed by a leaf set."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1232, XMSS auth-path direction-binding frontier",
+      "relationship": "When flipping an index bit transplants an authentication path. A binding property of individual paths, not an exposure count over signing orders or extremal orders attaining it."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1207, puncturable leanXMSS signing-key cover frontier",
+      "relationship": "Cover size for puncturing signing capability. It prices key covers, not authentication-node exposure of signed leaf sets or the sequential/bit-reversed extremal orders."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS: signing-order effects on authentication-node exposure, caching and traversal scheduling.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own prior-art search 2026-12-14, re-run 2026-12-15 for the anchored revision: research-branch tree lists 404 credited submission slugs; 689 open + 861 closed PR titles scanned for signing order, exposure, LeafIndex, bit reversal (only this PR 1270 for signing order); live pnp bricks index 377 pq-theory bricks, queries 'signing order' and 'exposure' matched 0. Anchored declarations LeanXmss.logLifetime/lifetime/LeafIndex read verbatim from pinned leanEthereum/leanVM@b813e679 formal/Statement/LeanXmss.lean. Closest T1 items distinguished in prior_art."
+  },
+  "limitations": "Exposure is counted per level as distinct node indices x.val / 2^l in the pinned height-32 leanXMSS tree; hash computation, stack storage and cache policy are not priced, and the strided ceiling is attained at power-of-two leaf counts (the universal ceiling holds for every leaf set). Deployed leanXMSS signs sequentially for state safety; the result quantifies what that order buys in node exposure and what a spaced order would cost, rather than recommending non-sequential signing. The proof bridges from a general height-h counting lemma proved in the same bundle.",
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-signing-order-exposure-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-xmss-signing-order-exposure-frontier.json with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory; bundle imports [Statement.LeanXmss], theorem Contribution.result. Locally the identical proof script was compiled with Lean 4.36.0 --trust=0 against a core model copying the pinned LeanXmss.logLifetime/lifetime/LeafIndex definitions verbatim; axioms propext/Classical.choice/Quot.sound only."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and open/merged PR title searches; formulated the signing-order exposure frontier with sequential floor and strided ceiling; anchored the root statement to pinned LeanXmss.LeafIndex/logLifetime/lifetime; proved the universal bounds by leaf-node injection and block counting and both extremal orders by exact division arithmetic; assembled the bundle. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  }
+}
