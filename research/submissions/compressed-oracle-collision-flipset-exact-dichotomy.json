@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact flip-set dichotomy of the compressed-oracle collision event: empty if already bad, exactly the stored values if collision-free",
+  "claim": "For the pinned VCVio compressed-oracle database (VCVio de1c84d6, Quantum.Database with CollisionFree, values, collisionLabel, size, and Quantum.binaryFlipSet), fix a database D, an empty cell x with D x = none, and an arbitrary extra bad event bad : Bool. The set of answers whose insertion at x flips the event (fun a => bad || (Function.update D x a).collisionLabel) is classified exactly: (1) if bad = true or D already has a collision, the flip set is empty; (2) if bad = false and D is collision-free, the flip set is exactly D.values, the set of answers already stored elsewhere; (3) D.values.card = D.size if and only if D is collision-free. So the instability numerator of the collision event at an empty cell is exactly values.card in the good case and exactly 0 in the bad case, not merely at most size, and the stored-answer count attains the occupied-cell count exactly on collision-free databases.",
+  "novelty": "Upstream VCVio proves only one-sided bounds for this event: collisionFlipSet_subset_values (flip set is contained in values) and card_collisionFlipSet_le / card_values_le (counts at most size). The new step is the exact dichotomy in one theorem: the reverse inclusion when bad = false and D is collision-free, emptiness when bad already holds or a collision already exists, and the iff values.card = size exactly on collision-free databases, none of which follows from the upstream inequalities alone. This is a reusable compressed-oracle library theorem on the T1 collision rung: it identifies the exact flipped proportion numerator values.card / |Y| that the collision potential charges, tightening the upstream at-most-size bound to an equality with a complete case split. Credited compressed-oracle work on this track proves probability and counting bounds for collision-type events; this result is the set-level exact classification of the event itself.",
+  "prior_art": [
+    {
+      "reference": "VCVio de1c84d6 Compressed/Collision.lean: collisionFlipSet_subset_values, card_collisionFlipSet_le, card_values_le, collisionFree_update_some_iff",
+      "relationship": "Upstream one-sided subset and cardinality bounds plus the freshness preservation iff; this result adds the reverse inclusion, the empty case, and the card equality iff, which the bounds do not imply."
+    },
+    {
+      "reference": "Credited #796 query-profiled graph collisions in compressed QROM and #795 arbitrary binary recording event compressed-oracle transition",
+      "relationship": "Probability and transition bounds for compressed-oracle events; this result is the exact set-level dichotomy of the collision event flip set, with no probability bound claimed."
+    },
+    {
+      "reference": "Credited #737 double/triple-collision bounds on pq-theory",
+      "relationship": "Counting bounds for multiple collisions; this result classifies exactly which single-cell insertions flip the collision event and when values.card equals size."
+    },
+    {
+      "reference": "Open pq-theory PRs #1171 l1 Reed-Solomon frontier and reserve #1333 finite-difference syndrome frontier (same account)",
+      "relationship": "Different families on the T5 ladder; this candidate is a T1 compressed-oracle library theorem over pinned VCVio declarations, not a Reed-Solomon proximity result."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact compressed-oracle collision-event flip-set dichotomy over pinned VCVio",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-15 (candidates/anchored-reserves-2026-12-15.md section 2): pq-theory research slugs 404 and evidence index 865 entries (403 credited) with flipset/flip set/collisionlabel/collision-free/binaryflip/changing answer zero hits in credited titles and flip zero in slugs; no bricks index file in the repo. Pre-claim rescan 2026-12-15 via GitHub search on MuncleUscles/pq-theory: binaryFlipSet total 0, collisionLabel total 0, CollisionFree type:pr total 0, slug phrase total 0; flip set type:pr 9 hits are unrelated bit-flipping/index-flip titles. Pinned VCVio de1c84d6 definitions of CollisionFree, values, collisionLabel, size and binaryFlipSet verified by GitHub contents API text."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compressed-oracle-collision-flipset-exact-dichotomy.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/compressed-oracle-collision-flipset-exact-dichotomy.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the compressed-oracle collision flip-set family after the three-gate check and the target-rule failure of unanchored submissions, formulated the anchored three-clause exact dichotomy over pinned VCVio Quantum.binaryFlipSet/collisionLabel/values/size with zero self-defined wrappers in the root statement, proved the complete core-Lean transcription locally (Lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound), and assembled the anchored proof from upstream public lemmas mem_values, collisionLabel_eq_false and collisionFlipSet_subset_values. AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "Finite key and answer types with decidable equality, one empty cell, and an arbitrary Boolean extra bad event; the classification is for the single-database collision event only, not the family allCollisionLabel, and no probability, potential, or query-bound estimate is claimed. The card iff is stated under the same binders (an empty cell x is present); it is a statement about stored answers versus occupied cells, not about recording registers. Anchored source assembled against pinned VCVio text; local compilation of the anchored form was not run (no local VCVio oleans), the core transcription was compiled locally, and hosted Lean is the deciding check."
+}
