@@ -1,0 +1,52 @@
+{
+ "schema_version": 3,
+ "problem": "pq-theory",
+ "kind": "lemma",
+ "title": "Summit T2.5: exact joint distinct rate/capacity spectrum of sponge absorption, attainable iff max d e <= q <= d*e, coverage iff q>(C-1)R (formal)",
+ "claim": "SpongeDistinct.sponge_distinct_rate_capacity_spectrum proves in core Lean 4.36.0 with imports [] the exact joint distinct rate/capacity spectrum of sponge absorption (Summit T2.5). Model: q distinct single-block messages absorbed into a sponge with rate alphabet size R and capacity alphabet size C under a uniform random permutation have hidden states given by an injective assignment S : Fin q -> Nat x Nat, rate (output) coordinate < R, capacity (inner) coordinate < C. Attainable R C q d e means some such assignment attains exactly d distinct capacity values and exactly e distinct rate values, normalised to 0..d-1 and 0..e-1. Five packaged results. (1) Joint spectrum: Attainable R C q d e iff (q=0 and d=0 and e=0) or (1<=d, 1<=e, d<=C, e<=R, max d e <= q and q <= d*e); every interior pair (d,e) occurs, with a diagonal base realisation at q=max d e extended one unused subgrid cell at a time. (2) Distinct-capacity interval: for 1<=R and 1<=q, some assignment has exactly d distinct capacities iff d<=C, d<=q and q<=d*R, so the minimum possible distinct-capacity count is the least d with q<=d*R, the maximum is min q C, and every value between occurs. (3) Symmetric distinct-rate interval with q<=e*C. (4) Capacity coverage frontier: for 1<=C, every injective assignment attains every capacity value iff q>(C-1)*R. (5) Rate coverage frontier: for 1<=R, every injective assignment attains every rate value iff q>(R-1)*C. This prices exactly how much output diversity and inner-state diversity q absorbed messages can and must exhibit, which is the support-size input to sponge distinguisher and capacity-collision accounting.",
+ "novelty": "Checked 2026-12-16 against the live pq-theory corpus: all 361 open and 1421 closed PR titles against research (24 open and 88 closed sponge/duplex titles), the 449 merged research-branch submission slugs (20 sponge, 3 duplex; zero slugs containing distinct, coupon or coverage, and no sponge occupancy slug), and GitHub search-API full-text queries for distinct capacity/rate, occupancy, coupon coverage, distinct outputs, multiplicity/load, surjective projection, empty capacity and attainable spectrum (occupancy: 1 hit, a quantum recording threshold; coupon coverage, multiplicity/load, surjective projection, empty capacity: 0 hits). No credited, open or closed item classifies which pairs (number of distinct rate values, number of distinct capacity values) q absorbed messages can attain, gives the one-dimensional distinct-count intervals with every interior value attained, or states the coverage frontiers q>(C-1)*R and q>(R-1)*C as exact iff for absorption assignments. The closest credited work counts collision cells or optimises a probe split; it does not determine the attainable distinct-count region, whose upper edge q<=d*e and lower edge max d e<=q are both sharp and jointly exhaustive.",
+ "prior_art": [
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/1273",
+   "relationship": "Credited exact joint rate-capacity collision spectrum: counts of assignments with/without rate and capacity collisions, certainty iff q>R and q>C. Collision-cell counts do not determine which distinct-count pairs (d,e) occur; here the full attainable (d,e) region, both 1-D intervals and both coverage iff frontiers are classified."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/1139",
+   "relationship": "Credited capacity-matching preimage frontier in the distinct-capacity subset model, balanced split optimal. It fixes a set of distinct capacities for matching; it does not classify attainable distinct rate/capacity counts of an absorption assignment or coverage thresholds."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/829",
+   "relationship": "Closed squeeze next-block prediction frontier: least-frequent rate optimal over a squeeze trajectory, certainty at length (r-1)c+count. A sequential squeeze prediction law, not the joint distinct-count spectrum of q absorbed messages or its attainability region."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/503",
+   "relationship": "Credited sharp support-test threshold for long sponge squeezes. Support mass of a squeeze transcript, not which (distinct rates, distinct capacities) pairs absorption can realise."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/1811",
+   "relationship": "Open exact sponge subset-hit hypergeometric frontier: hit counts against a fixed subset, all-hit certainty threshold. A fixed-subset hit law; no joint distinct-count attainability region, intervals, or coverage iff."
+  },
+  {
+   "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+   "relationship": "Closed sponge capacity fiber budget: squeeze fibers capacity-sized, absorb fiber sizes. Fiber sizes of the absorb/squeeze maps, not the spectrum of distinct coordinate values attained by q hidden states."
+  }
+ ],
+ "research_direction": "Summit T2.5 sponge distinguishers: exact distinct output/inner-state diversity spectrum of sponge absorption.",
+ "provenance": {
+  "mode": "discovery",
+  "sources": [],
+  "discovery_basis": "Own deduplication on 2026-12-16: gh API scan of all open (361) and closed (1421) pq-theory PR titles against research, research-branch tree listing of 449 merged submission slugs, and search-API full-text queries (distinct capacity/rate, occupancy, coupon coverage, distinct outputs, multiplicity/load, surjective projection, empty capacity, attainable spectrum); closest items distinguished in prior_art. Formula verified by independent Python brute force over all injective assignments for R,C<=4 and all q (joint (d,e) set matches the iff region exactly) and corollary checks for R,C<=8 before formalising."
+ },
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/t2-sponge-distinct-rate-capacity-spectrum.json",
+  "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem SpongeDistinct.sponge_distinct_rate_capacity_spectrum, axioms propext, Classical.choice, Quot.sound only. Then run pnp format and pnp check on research/submissions/t2-sponge-distinct-rate-capacity-spectrum.json with the track main-branch .open-math config."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "contributions": "Selected the target after open/closed PR title, merged-slug and full-text deduplication; derived the joint attainability region and coverage frontiers, verified them by Python brute force, formalised the proof in core Lean with imports [], and verified locally with Lean 4.36.0 --trust=0 (axioms propext, Classical.choice, Quot.sound only)."
+ },
+ "limitations": "Single-block absorption assignments only: multi-block messages, adaptive query strategies and squeeze trajectories have additional merge structure not classified here. Attained value sets are normalised to initial segments 0..d-1 and 0..e-1, so the theorem classifies distinct-count sizes, not which specific rate/capacity values occur or the number of assignments realising each pair (d,e). The permutation is ideal and uniform; R and C are abstract alphabet sizes (Keccak-256 instantiates R=2^1088, C=2^512), and no assumption-free security claim for a real hash is made."
+}
