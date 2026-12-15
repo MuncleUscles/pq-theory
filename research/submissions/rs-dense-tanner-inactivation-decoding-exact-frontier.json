@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact inactivation-decoding frontier of the dense Reed-Solomon Tanner graph",
+  "claim": "For a primitive Reed-Solomon code of length n with r=n-k parity checks, every parity-check entry is nonzero, so the symbol-level Tanner graph is complete bipartite K_{n,r}. Inactivation decoding (peel degree-1 checks; when none exists, inactivate one erased variable and finish by Gaussian elimination on the inactivated set, the standard Raptor/RaptorQ ML erasure decoder) is maximally degenerate on this dense graph. With m erased variables remaining, every check has degree exactly m inside the remaining set, so the number of degree-1 checks is exactly r if m=1 and 0 otherwise: a peeling step exists iff m=1. Hence for e>=1 erasures the minimum number of inactivations is exactly e-1 (0 for e<=1 in Nat truncation): any choice of e-1 erasures to inactivate leaves a single peelable variable, with the inactivated set a permutation complement of any chosen survivor, so the count is independent of inactivation order and choice; and any t<e-1 inactivations leave at least 2 variables and no degree-1 check, so the decoder is necessarily stuck. The final elimination system has e unknowns and r equations, uniquely recoverable on the counting face iff e<=r; the gap to direct ML elimination, which needs max(0,e-r) inactivations, is exactly e-1 in the recoverable regime e<=r (and r-1 when e>r): density makes the inactivation mechanism inactivate all but one erasure. Upstream anchor: in EthLib at the pinned revision, cellsOfExtendedEvaluations returns exactly CELLS_PER_EXT_BLOB cells for every evaluation array, and CELLS_PER_EXT_BLOB = 128, the rate-1/2 RS extension whose dense parity-check Tanner graph is classified above.",
+  "novelty": "T5 work prices RS proximity/list frontiers, peeling/stopping sets, trapping/absorbing sets and bit-flipping. None states the inactivation-decoding frontier of the dense primitive RS Tanner graph: exact minimum inactivation count e-1, order/choice independence, necessary stuckness below e-1, and the exact gap e-1 to direct ML elimination in the recoverable regime. Textbook inactivation analysis assumes sparse (LDPC/Raptor) graphs where inactivation counts are small; the exact collapse on the dense RS graph, where inactivation inactivates all but one erasure, is the new structural family. Three-gate search 2026-12-15: credited research slugs (403 submissions) contain no inactivation/density-evolution/raptor/fountain/rateless result; bricks index pq-theory (336) same vocabulary 0 hits; GitHub PR search 'inactivation' 0, 'Raptor' 0, 'fountain code' 0, 'message passing' 0, 'density evolution' 0. Re-scan at submission: 'inactivation' still 0 competing PRs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1148",
+      "relationship": "Open exact RS peeling frontier: stopping pair iff equal parity supports. Peeling/stopping structure; it does not state inactivation counts, order independence, stuckness below e-1, or the ML gap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1341",
+      "relationship": "Open exact LDPC erasure-peeling frontier: peeling certificate iff no stopping set on a general Tanner graph. No inactivation mechanism; the present result is the exact inactivation process count on the dense RS graph."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1274",
+      "relationship": "Dense RS Tanner trapping/absorbing spectrum and Gallager bit-flipping frontier. Error-pattern dynamics, not erasure inactivation decoding; distinct algorithm family on the same graph."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1530",
+      "relationship": "RS local recovery / information sets: recoverability threshold face. It does not classify the inactivation decoding process or its exact count/gap."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon erasure decoding algorithms: exact inactivation-decoding frontier on the dense parity-check Tanner graph.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1148",
+        "title": "Exact Reed-Solomon peeling frontier",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Closest RS erasure-decoding frontier; extended here from peeling stopping sets to the inactivation-decoding process and its exact count/gap classification.",
+        "priority_evidence": "Open contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-15: 403 credited research slugs, 336 pq-theory bricks, GitHub open+closed PR search; inactivation/raptor/fountain/message-passing queries returned no occupying result (nearest PRs 1148, 1341, 1274, 1530 distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dense-tanner-inactivation-decoding-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and imports [EthLib.Cryptography.Kzg.Cells] (pinned EthLib), lean --trust=0 exit 0; audit RSInactivation.result axioms: propext, Classical.choice, Quot.sound only. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4A0Bb66E18685edd000d5116A39DcDd7af48D388",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized in core Lean the exact inactivation-decoding frontier of the dense primitive RS Tanner graph: degree-1 check count r iff one variable remains else 0, minimum inactivations exactly e-1 attained by any permutation complement of a survivor (order-free), necessary stuckness for t<e-1, and exact ML gap e-1 in the recoverable regime e<=r. Anchored the root statement upstream in EthLib cellsOfExtendedEvaluations (exactly CELLS_PER_EXT_BLOB = 128 cells).",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Symbol-level Tanner graph of the primitive RS parity check (complete bipartite). The inactivation process is modeled at graph level (remaining-variable set, check degrees); Gaussian-elimination unique recoverability is stated on the counting face e<=r, with field-valued MDS rank not re-proved. Sparse/weighted inactivation selection strategies and binary-image graphs are not classified."
+}
