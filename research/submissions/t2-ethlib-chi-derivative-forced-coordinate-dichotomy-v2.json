@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: EthLib Keccak chi derivative exact dichotomy - forced coordinates iff neighbour differences vanish, no nonzero linear structure",
+  "claim": "ChiDiff.result is anchored directly on EthLib's chi (EthLib.Cryptography.Hash.Keccak.chi, imports [EthLib.Cryptography.Hash.Keccak.State]): the root statement first proves the bridge identity (chi A).bit (bitIndex x y z) = crow (enc A y z) x for every EthLib state A, where crow is the coordinate chi row and enc reads EthLib state bits. For an input row difference alpha, the output difference deriv alpha a x = crow (a xor alpha) x xor crow a x has the exact closed form alpha x xor alpha (x+2) xor (alpha (x+1) and alpha (x+2)) xor (alpha (x+2) and a (x+1)) xor (alpha (x+1) and a (x+2)). Two exact classifications follow with no extra hypotheses: (1) coordinate x of the derivative is forced, i.e. independent of the base row a, if and only if alpha (x+1) = alpha (x+2) = false, and then its value is exactly alpha x; (2) the derivative is constant in a (alpha is a linear structure of the chi row) if and only if alpha = 0. This is the first-failure precedence for Keccak differential trails through chi: a trail coordinate can be prescribed independently of the base state exactly at positions whose two neighbouring input-difference bits vanish, and no nonzero row difference propagates deterministically through chi.",
+  "novelty": "New anchored differential family on Summit T2 (Keccak differential/sponge ladder): exact forced-coordinate classification plus triviality of linear structures for the full EthLib chi row derivative, with the root statement quantifying over EthLib states and chi output bits. Deduplication 2026-12-15: credited pq-theory slugs searched (chi differential uniformity, DDT spectrum, impossible differentials, theta kernel are credited/open families pricing counts and supports, not the forced-coordinate iff or linear-structure dichotomy of the full row derivative); GitHub PR titles searched (masked-component linear structures #655 and one-round linear structures #1308 concern masked components and the full round, not the chi-row derivative forced-coordinate classification; propagation criterion #1536 concerns PC masks). Not a variant/census/readout: the iff is proved from the derivative closed form by exhibiting the live base coordinate whenever a neighbour difference bit is set. Resubmission v2 (2026-12-16): the author's earlier PR #1593 with the identical root statement was verification-stopped before any merit judgement because the bridge proof unfolded EthLib State.getD and exposed a private match equation lemma; this version proves the same statement with a definitional lane bridge (25 rfl lane cases) that generates no EthLib equation lemmas. A later open PR #1761 (2026-12-15T15:33Z, after #1593) states a related one-round component linear-structure criterion; priority and the EthLib-anchored forced-coordinate form are as in #1593.",
+  "research_direction": "Summit T2 Keccak differential: EthLib chi row derivative forced coordinates and linear structures, exact dichotomy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited pq-theory research slugs and GitHub PR titles for chi differential, linear structure, derivative constant, propagation criterion and theta kernel on 2026-12-15; nearest neighbours distinguished in novelty/prior_art. Formalized from scratch in Lean 4.36.0 over EthLib.Cryptography.Hash.Keccak.State, compiled locally --trust=0 with axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-ethlib-chi-derivative-forced-coordinate-dichotomy-v2.json",
+    "reproduce": "Extract the artifact source, prepend imports ['EthLib.Cryptography.Hash.Keccak.State'], compile with Lean 4.36.0 --trust=0 against the pinned track stack; theorem ChiDiff.result, axioms propext/Classical.choice/Quot.sound only. Then run pnp format on both JSON files and pnp check research/submissions/t2-ethlib-chi-derivative-forced-coordinate-dichotomy-v2.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCF56067f4884E9F716c057C94437fC817377B69a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the chi-row derivative closed form, proved the EthLib chi bit bridge, the forced-coordinate iff by exhibiting live base coordinates, and the linear-structure dichotomy; formalized in Lean 4.36.0."
+  },
+  "limitations": "Single chi row (one y,z slice); theta/rho/pi/iota composition, multi-round trail weights and DDT counts are not priced. The forced-coordinate iff is per-coordinate; joint attainability of several output coordinates is a separate question.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/655",
+      "relationship": "Open masked-component linear structures: counts linear structures of masked chi components. Here the full row derivative: forced-coordinate iff plus no nonzero linear structure, anchored on EthLib chi states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1308",
+      "relationship": "Open one-round linear-structure frontier for the full Keccak round. Here the chi layer alone, exact per-coordinate forcing criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/396",
+      "relationship": "Open impossible-differential law for the chi layer (support exclusion). Here determinism/forcing of derivative coordinates, a different differential question."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1761",
+      "relationship": "Later open one-round component linear-structure frontier (filed after the author's #1593). Here the EthLib chi-row derivative forced-coordinate iff plus linear-structure dichotomy, anchored on EthLib chi states, resubmitted with a fixed bridge after a verification stop (no merit judgement)."
+    }
+  ]
+}
