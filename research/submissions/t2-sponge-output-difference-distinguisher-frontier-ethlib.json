@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5 sponge output-difference distinguisher: zero difference suppressed, nonzero amplified, exact counts",
+  "claim": "Two-query sponge output-difference distinguisher on the pinned EthLib Keccak-f[1600] state (ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c): the root first anchors in Internal.squeeze256 (equality iff lanes a0-a3 equal) and Internal.absorbBlock at RATE_256 (capacity lanes 17-24 untouched, lane a0 xored with the read start). For a sponge with rate alphabet R (additive group, |R|=r) and capacity alphabet C (|C|=c, nonempty), two distinct absorbed messages give an ordered pair of distinct states in R x C; cnt(d) counts those pairs whose squeezed rate difference is exactly d, and ro(d) is the random-oracle analogue. Exact frontier: (1) every prescribed nonzero difference d has cnt(d)=r*c*c, in particular the chosen input difference d=m1-m2 of two distinct messages; (2) zero difference has cnt(0)=r*c*(c-1), exactly r*c less, and is the unique minimum while every nonzero d is a maximum among difference tests; (3) ro(d)=r for every d, so the random-oracle difference probability is 1/r uniformly; (4) against the total rc(rc-1) distinct-state transcripts, zero difference is suppressed below 1/r whenever r>1 (cnt(0)*r < rc(rc-1)) while every nonzero difference is amplified above 1/r (rc(rc-1) < cnt(d)*r), i.e. probabilities (c-1)/(rc-1) versus c/(rc-1) against 1/r; (5) at capacity c=1 the dichotomy is sharpest: cnt(0)=0 and cnt(d)=r for d nonzero. This is the exact advantage law of the prescribed-difference sponge distinguisher, delimiting which output-difference tests can distinguish the sponge from a random oracle and by exactly how much.",
+  "novelty": "Three-gate search 2026-12-15 after the merit rejection of the abstract duplex AEAD frontier (#1199, off-ladder): (i) credited ledger: all 419 research-branch slugs of MuncleUscles/pq-theory contain no output-difference, difference-distinguisher, prescribed-difference or sponge-differential slug; sponge slugs are capacity/all-pairs birthday, squeeze, prefix, recording and expandable-message cards, none giving the prescribed nonzero output-difference count. (ii) Bricks index (2026-12-11, 71 pq-theory bricks): zero bricks mention output difference or a difference distinguisher; the only sponge brick is the capacity birthday distinguisher. (iii) GitHub: all 1701 pq-theory PR titles (506 open, 447 merged) contain no output-difference / difference-distinguisher / prescribed-difference title. Closest work is the zero-difference (output-collision) test optimality threshold (#513 merged), all-pairs and capacity birthday advantages (#127, #11 merged), affine-line and parity squeeze tests (#1701, #1505 open) and collision dichotomy (#578 open): all test equality, repeats or algebraic relations among many outputs, none the exact spectrum over all prescribed differences d with the zero-suppressed/nonzero-amplified dichotomy against the uniform random-oracle law. The structure family is the two-query chosen-difference sponge distinguisher, directly on the T2.5/B3 sponge-distinguisher rung, with an explicit advantage count rather than a deterministic merge classification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Merged: exact threshold at which the output-collision (zero-difference) test is optimal for aligned sponge probes. Only d=0 optimality; no prescribed nonzero difference counts or suppression/amplification dichotomy."
+    },
+    {
+      "reference": "research/artifacts/t2-sponge-all-pairs-exact-birthday-advantage.json",
+      "relationship": "Credited all-pairs birthday distinguisher advantage over many queries; collision counting, not the two-query prescribed-difference spectrum."
+    },
+    {
+      "reference": "research/artifacts/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited capacity birthday distinguisher, advantage at q^2 ~ 2|C|; inner-collision event, not output-difference tests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1701",
+      "relationship": "Open: sponge affine-line squeeze exact advantage over q outputs on an affine line; multi-output algebraic relation, not two-query prescribed difference."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1505",
+      "relationship": "Open: sponge parity-test frontier over query counts; parity of repeats, not difference spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1199",
+      "relationship": "Closed merit-rejected (this author): abstract duplex AEAD nonce-reuse frontier, judged off the T2 ladder. This bundle instead states an explicit sponge-distinguisher advantage law on the T2.5/B3 rung, anchored in pinned EthLib declarations."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguisher (B3): exact two-query output-difference transcript counts and advantage dichotomy on the pinned EthLib Keccak state.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/SpongeIndifferentiability.pdf",
+        "title": "Indifferentiability of the sponge construction",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the sponge with rate/capacity split and its distinguishing bound governed by capacity; this bundle formalizes the exact two-query output-difference transcript counts underlying that bound.",
+        "priority_evidence": "pq-theory objective item (2) covers sponge distinguishers (B3/T2.5); credited cards include capacity/all-pairs birthday distinguishers, but no card treats prescribed output differences (three-gate search in novelty)."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Standardizes Keccak-f[1600] and the sponge absorb/squeeze operation whose pinned EthLib form anchors the root statement.",
+        "priority_evidence": "Keccak-f[1600] sponge is the Summit T2 object; EthLib pins its State, squeeze256 and absorbBlock declarations."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib pinned Keccak-f[1600] state, sponge absorb and squeeze",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned Policy v7 library source for the declarations the root statement uses first: Keccak State, Internal.squeeze256, Internal.absorbBlock and RATE_256 capacity lanes.",
+        "priority_evidence": "pq-theory open-policy.json pins EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c in the Policy v7 stack; root first conjuncts are stated over these pinned declarations."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/README.md",
+        "title": "pq-theory README: Summit T2 Keccak differential trails and companion sponge distinguishers",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Track territory definition placing sponge distinguisher results (B3) in Summit T2.5.",
+        "priority_evidence": "README/objective T2 includes sponge distinguishers (B3) alongside 2-to-5-round differential trail bounds; this is an explicit distinguisher advantage law, not an off-ladder mode frontier."
+      }
+    ],
+    "discovery_basis": "Full three-gate collision search live on 2026-12-15 after the #1199 merit rejection: research-branch slug list (419 slugs via GitHub API git tree, not truncated); bricks index pq-theory subset (71 bricks, 2026-12-11 generation); full title scan of all 1701 pq-theory PRs (506 open, 447 merged) fetched via the pulls API. Output-difference / difference-distinguisher / prescribed-difference terms: zero hits in all three gates; closest sponge distinguisher cards inspected by title and distinguished in prior_art. Root statement anchored in pinned EthLib Keccak declarations (State, Internal.squeeze256, Internal.absorbBlock, RATE_256) in its first conjuncts, per the target rule."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-output-difference-distinguisher-frontier-ethlib.json",
+    "reproduce": "pnp check research/submissions/t2-sponge-output-difference-distinguisher-frontier-ethlib.json --lean with the pinned Policy v7 verifier image (Lean 4.36.0). Imports are EthLib.Cryptography.Proofs.Hash.Keccak.State/Lanes (pinned EthLib@7e6e4b91) plus Mathlib Fintype/tactic modules; bundle source contains no import lines. Locally verified with lake env lean --trust=0 (exit 0) in an EthLib lake project, #print axioms SpongeDiff.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x020b7adDD03cB13Fee5EE2C8Fe900D2963b02701",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse Spark (Meta AI) ran the three-gate collision search (419 credited slugs, 71 pq-theory bricks, all 1701 PR titles), formalized the exact sponge output-difference distinguisher counts anchored in pinned EthLib squeeze256/absorbBlock, and verified the proof locally with lean --trust=0 and axiom check."
+  },
+  "limitations": "The counting model is the standard two-query transcript law over ordered pairs of distinct rate x capacity states (uniform over distinct states for a random permutation), with rate an abstract additive group and capacity an abstract nonempty finite type; it is not instantiated to the concrete 1088/512-bit Keccak-256 split, and the permutation itself is not instantiated to keccakF. Only two queries and one prescribed difference are treated: no multi-query optimal-test characterization or indifferentiability bound is claimed. The EthLib anchor identifies squeeze256 output with lanes a0-a3 and absorbBlock capacity behaviour at RATE_256; padding and multi-block absorption are external."
+}
