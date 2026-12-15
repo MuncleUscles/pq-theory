@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Proved the exact PGV feed-forward preimage frontier dichotomy: Davies-Meyer avoiding count (N-1)^q N^(N-q), MMO/MP avoiding count sum_{j} (-1)^j C(q,j)(N-j)!, and strict separation at every q>=2 via decreasing alternating separation terms and the falling-factorial bound, self-contained over a finite block type.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x03ADDE5E69178d80f605f4dAC847563268A8977A"
+  },
+  "claim": "Exact finite preimage frontier dichotomy for PGV feed-forward compression functions in the ideal-cipher model, fixed chaining value h0, target digest, q>=2 distinct direct queries. Davies-Meyer H=E_m(h0)+h0: the values E_m(h0) at distinct keys are independent, so the number of value tables with no successful query is exactly (N-1)^q * N^(N-q) out of N^N, success fraction 1-(1-1/N)^q. Matyas-Meyer-Oseas H=E_h0(m)+m and Miyaguchi-Preneel H=E_h0(m)+m+h0: one permutation with distinct targets t_m, so the number of permutations with no successful query is exactly sum_{j=0}^q (-1)^j C(q,j) (N-j)! out of N!, success fraction 1-sum_{j=0}^q (-1)^j C(q,j)/(N)_j. The theorem proves both exact counts for any finite block type X (N=|X|), any query set S with |S|=q>=2, and any target map t injective on S, and proves the strict separation: the Davies-Meyer avoiding fraction is strictly smaller, i.e. its preimage success fraction is strictly larger, at every 2<=q<=N, with equality at q<=1. The separation is the alternating series sum_{j>=2} (-1)^j C(q,j)(1/(N)_j-1/N^j), whose terms decrease from j=2 on (proved via the falling-factorial bound (N)_j(2N+j(j-1))<=2N^(j+1)) and whose first pair is strictly positive. This is the classical hash-construction companion to the T1/T2 ladders: exact concrete query bounds for the compression functions underlying iterated hashing, in the same finite-counting style as the credited sponge and Merkle-Damgard results on this track.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/pgv-feedforward-preimage-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/pgv-feedforward-preimage-frontier.json --lean (Policy v7 Lean 4.36 verifier), or pnp preflight on the pull request for the hosted 6-checker run. Bundle source is self-contained (Mathlib imports only, no EthLib/leanVM/VCVio), compiles locally with lake env lean --trust=0 exit 0, and ends with #print axioms PgvFrontier.result = [propext, Classical.choice, Quot.sound]."
+  },
+  "kind": "lemma",
+  "limitations": "Classical ideal-cipher model with a fixed chaining value and a fixed set of q distinct direct queries (forward queries at the chaining value for Davies-Meyer, distinct messages for MMO/MP); success means a queried point certifies a preimage. Adaptive strategies, inverse queries, off-target queries, multi-block iteration, and quantum adversaries are outside the statement; adaptivity and guessing terms are not claimed. The result compares the three classical PGV feed-forward schemes only, not all 64 PGV schemes.",
+  "novelty": "First exact finite-q preimage frontier for PGV compression schemes on this track, and the first strict separation between key-varying (Davies-Meyer) and key-fixed (MMO/MP) feed-forward: collision scan 2026-12-14 of all 353 credited pq-theory slugs and 508 open PR titles gives zero hits for pgv, miyaguchi, matyas, feedforward, and ideal-cipher; the only Davies-Meyer items are quantum compressed-oracle recording results (credited dm-coherent-answer-concentration, closed #266), which bound coherent recording mass, not classical query success, and never compare schemes. The new structure is the exact dichotomy itself: independence across keys versus a single permutation with distinct targets, with closed-form counts on both sides and a proved strict inequality at every q>=2 driven by decreasing alternating separation terms. It is not a parameter variant of the sponge birthday distinguisher (different construction, permutation-versus-function target structure, exact optimality-free frontier rather than a distinguisher advantage), nor of the adaptive collision-search count (single random function, collision event, no scheme comparison).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/313",
+      "relationship": "Credited dm-coherent-answer-concentration: quantum Davies-Meyer preimage concentration under coherent answer projection in a compressed batch. Quantum recording model, one scheme, no classical exact query frontier and no MMO/MP comparison; this result is classical, exact at finite q, and is a two-sided scheme dichotomy."
+    },
+    {
+      "reference": "research/submissions/t2-sponge-capacity-birthday-distinguisher.json (credited, pq-theory research branch)",
+      "relationship": "Explicit sponge inner-collision distinguisher with exact advantage lower bound. Sponge construction and distinguishing event; here the construction is PGV feed-forward compression, the event is preimage success of direct queries, and both sides have exact counts with a strict separation."
+    },
+    {
+      "reference": "research/submissions/md-adaptive-reachable-instability.json (credited, pq-theory research branch)",
+      "relationship": "Quantum reachable-collision instability for domain-separated Merkle-Damgard via compressed-oracle recording. Iterated-hash collision recording in the QROM; this result is the classical ideal-cipher preimage frontier of the underlying PGV compression schemes, with no recording projector."
+    },
+    {
+      "reference": "research/submissions/adaptive-sponge-matched-repeat.json (credited, pq-theory research branch)",
+      "relationship": "Sharp first capacity-repeat mass for adaptive sponge absorption. Adaptive sponge transcript counting; here queries are a fixed distinct direct-query set against PGV compression, and the content is the exact DM-versus-MMO/MP separation, not a repeat event."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Triple dedup 2026-12-14 via authenticated GitHub API: (1) credited ledger = research-branch research/submissions slugs, 353 total, zero hits for pgv/miyaguchi/matyas/feedforward/ideal-cipher/davies; (2) bricks index: no bricks file exists in the pq-theory repo tree (713 paths checked), credited slugs are the ledger; (3) open PRs base=research: 508 titles scanned, zero hits for the same keywords; issue search for davies returns only quantum recording PRs #266 (closed unmerged) and #313 (merged as dm-coherent-answer-concentration). Territory: T1/T2 hash-security ladders (QROM hash bounds A1-A3 credited, sponge/MD companions credited); PGV compression is the classical construction layer under iterated hashing. Python brute force verified both formulas and the strict separation for all 2<=N<=7, 0<=q<=N, and term monotonicity for N<30 before formalizing.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Exact concrete query frontiers for hash compression constructions on the T1/T2 ladders",
+  "schema_version": 3,
+  "title": "PGV feed-forward preimage frontier: Davies-Meyer strictly beats MMO/MP at every q>=2, exact counts"
+}
