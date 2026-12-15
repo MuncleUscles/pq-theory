@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Squeeze-heal-squeeze identification threshold for the Keccak state: fiber exactly 2^(64(25-s)), impossible iff 2s<25 lanes, rotation sharp (formal)",
+  "claim": "Contribution.result formalizes, over the pinned EthLib.Cryptography.Hash.Keccak.State with squeeze Sq s A = first s lanes via State.get (s<=25): (1) every squeeze fiber has cardinality exactly 2^(64(25-s)); (2) for every bijective healing map H (any permutation of the state, e.g. Keccak-f composed with known-input absorb, no fresh secret entropy), if 2s<25 then two distinct states in the same squeeze fiber still collide on the post-healing squeeze, so squeeze-heal-squeeze cannot identify the state; (3) the threshold is sharp: if 25<=2s, lane rotation by s is a healing map whose second squeeze reads exactly the missed lanes, and the two squeezes jointly determine the state. Identification threshold s=13 lanes (832 bits).",
+  "novelty": "New problem type vs credited sponge reseed healing #1125 (probabilistic cap c/r for fresh secret blocks after compromise): here the leak is a squeeze transcript and healing is any known-input bijection, giving an exact deterministic identification threshold 2s>=25 plus exact fiber cardinality, not an advantage cap. Vs overwriting-duplex history erasure #1145 (merging iff equal input and inner state under overwrite) and overwrite-sponge collapse #894: no overwrite, no merging of states; ambiguity is in the squeeze fiber and survives every bijection. Vs sponge-squeeze-support-threshold (support size of long squeezes): here two squeezes separated by arbitrary healing and the exact lane threshold. Dedup 2026-12-15: pqtheory-slugs.txt (352 credited/brick slugs) squeeze/heal hits only pq-hidden-start-two-block-squeeze-optimal, sponge-squeeze-support-threshold, three-block-squeeze-optimal-advantage-dichotomy; GitHub search repo:MuncleUscles/pq-theory 'squeeze heal squeeze' total 1 (#1125), 'healing threshold sponge' 0, 'squeeze identification threshold' 0, 'overwrite healing' 0. Live rescan 2026-12-15: 'squeeze heal' total 2 (credited #1125, open #1629 multi-block fresh-entropy fiber bound, distinguished below); 'squeeze identification threshold' 0; 'healing threshold sponge' 0; slug 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Credited sponge reseeding after state compromise heals at most c/r, exact cap for any fresh blocks. Probabilistic advantage cap with fresh entropy; this reserve is the deterministic squeeze-leak lower bound: known-input bijective healing cannot beat the 2s>=25 lane identification threshold, fiber exactly 2^(64(25-s))."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1145",
+      "relationship": "Overwriting-duplex history-erasure frontier, merging iff equal input and inner state. Overwrite merging classification; here no overwrite and states never merge under a bijection, ambiguity is fiber cardinality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/894",
+      "relationship": "Open overwrite-sponge collapse, c+1 distinct states force full-state collision. Overwrite collapse; different mechanism and conclusion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1629",
+      "relationship": "Open multi-block fresh-entropy reseeding fiber bound c*r^(s+1)-r^s, never attaining the #1125 cap. Fresh secret blocks and a probabilistic fiber bound; here no fresh entropy, healing is any known-input bijection, and the exact deterministic threshold is 2s>=25 lanes with fiber exactly 2^(64(25-s))."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Closed exact sponge capacity fiber budget: squeeze fibers capacity-sized, absorb fibers r^k vs c*r^k. Fiber-size budget for a single squeeze/absorb; here two squeezes separated by arbitrary bijective healing and the exact identification threshold with sharp lane rotation."
+    },
+    {
+      "reference": "EthLib.Cryptography.Hash.Keccak.State (pinned EthLib, State.get/State.ofFn)",
+      "relationship": "Upstream pinned declaration the root is stated over; squeeze is the first s lanes via State.get."
+    }
+  ],
+  "research_direction": "T2 Keccak sponge squeeze threshold",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/202/final",
+        "title": "FIPS 202, SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak sponge construction, 25 lanes of 64 bits, absorb/squeeze phases over the state. The squeeze-heal-squeeze identification threshold is formalized here; no text or code is reused.",
+        "priority_evidence": "FIPS 202 page opened and verified 2026-12-15; sponge construction keyword and KECCAK-p permutation specified there."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2011/499",
+        "title": "Duplexing the sponge: single-pass authenticated encryption and other applications",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michael Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Duplex/sponge alternation of absorb and squeeze at the same rate, including reseedable modes. Here healing between squeezes is an arbitrary known-input bijection and the exact lane threshold is proved from fiber cardinality; no theorem is imported.",
+        "priority_evidence": "ePrint 2011/499 record identified via search 2026-12-15 (duplex construction, reseedable PRG, overwriting variant)."
+      }
+    ],
+    "discovery_basis": "Anchored-reserve preparation 2026-12-15 after risk audit: credited sponge healing #1125 is a probabilistic cap with fresh entropy, leaving the deterministic squeeze-leak question open. Dedup: 352 credited/brick slugs (squeeze/heal hits only hidden-start two-block squeeze, squeeze-support-threshold, three-block squeeze dichotomy), GitHub live rescan 2026-12-15 'squeeze heal' 2 (#1125 credited, #1629 open fresh-entropy fiber bound), 'squeeze identification threshold' 0, 'healing threshold sponge' 0. Fiber equiv plus pigeonhole gives impossibility for every bijection when 2s<25; lane rotation gives sharpness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-squeeze-heal-squeeze-threshold.json",
+    "reproduce": "Artifact bundle version 2, imports EthLib.Cryptography.Hash.Keccak.State plus Mathlib Fintype.Card/Pi/BigOperators/Pigeonhole and FinCases/NormNum tactics, theorem Contribution.result. Compile with pinned Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned EthLib oleans and Mathlib: pass; #print axioms Contribution.result lists [propext, Classical.choice, Quot.sound] only; no sorry/native_decide/bv_decide; source under 20000B, estimated statement and canonical pp.all both under 12000B. Definitive check is hosted Lean after the signed claim is submitted."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author account: ridhitaakhtee-collab. Own work: a self-contained Lean formalization over pinned EthLib Keccak State.get of the exact squeeze fiber cardinality, squeeze-heal-squeeze impossibility for every bijective healing map below 2s>=25, and sharpness by lane rotation. Neighbouring records are cited, not imported. Assisted by an AI agent under the account owner's direction."
+  },
+  "limitations": "Deterministic threshold over EthLib Keccak State.get squeeze lanes; probabilistic healing bounds out of scope. Healing is modelled as an arbitrary state permutation (known-input absorb composed with a permutation); fresh secret entropy reseeding, probabilistic advantage, and overwrite/duplex merging are out of scope and are the neighbouring records cited. Squeeze reads whole 64-bit lanes via State.get, not bit-level rate prefixes."
+}
