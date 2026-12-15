@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: bit-reversal word rev_m vs RS(2^m,2) over Rat: exact frontier 2^ceil(m/2), maximizer classification, half-tier gap (formal)",
+  "claim": "For m>=3, n=2^m, r=ceil(m/2)=(m+1)/2, the bit-reversal word w(t)=rev_m(t) (m-bit reversal permutation of [0,n)) against all rational affine lines s*t+b (s,b in Rat, dimension-2 RS(n,2) over Rat), agreement #{t<n : s*t+b=w(t)} counted on the pinned CompPoly Reed-Solomon codeword CompPoly.ReedSolomon.encode (dom m) (b,s) over the Rat domain dom m with nodes 0..n-1 (k=2), the artifact proves (imports [CompPoly.Univariate.ReedSolomon]; root statement phrased via encode/Domain, bridged by encode_get to the core line count): (i) every line has agreement <= 2^r; (ii) agreement = 2^r iff (s,b) is a maximizer, where for odd m the unique maximizer is (1,0) and for even m the maximizers are exactly the six lines (-1,n-1), (1/2,0), (1/2,(n-1)/2), (1,0), (2,0), (2,-(n-1)); (iii) every non-maximizer line has agreement <= 2^(r-1), i.e. the open interval (2^(r-1),2^r) is empty and the list size above 2^(r-1) is exactly 1 (odd m) or 6 (even m); (iv) each maximizer attains 2^r. Max agreement 2^r is about sqrt(n) (even m) / sqrt(2n) (odd m), on the Johnson scale, with list size 1 or 6. This is a finite exact T5 proximity/list instance, not a general proximity-gap claim, and no full agreement census is claimed.",
+  "novelty": "The bitwise-permutation centre is new for pq-theory T5: rechecked 2026-12-15, bit-reversal/bit reversal/bitrev/gray code/popcount/van der Corput have zero hits across all 371 research-branch artifact slugs, 774 open + 615 closed (388 merged) PR titles, and GitHub code search in MuncleUscles/pq-theory (total_count 0 each); the bricks index (2463 bricks, generated 2026-12-14T15:16Z) has bit-reversal only in pq-evm-blueprints byte-LUT implementation bricks (ByteLutBitRev) and a post-quantum-signatures XMSS bit-reversed leaf allocation brick, neither an RS centre/spectrum result. Existing T5 centres are algebraic (monomial/Legendre/trace/norm/inverse/subfield/Joukowski/Dickson/character) or piecewise/periodic interval words (kink, staircase, sawtooth, absolute-value, piecewise-polynomial); rev_m is a permutation word with no bounded-piece polynomial structure, maximizer slopes {1} (odd) or {-1,1/2,1,2} (even) decided by parity, and the proof mechanism is new: outer-bit quadrant decomposition plus a slope numerator/denominator parity obstruction (two nonempty quadrants force (den*a-num*c) mod 2 equal), which forces any line above the half tier onto a diagonal/anti-diagonal pair or a single half. The result is the exact frontier with maximizer classification and the half-tier empty interval, not a census or helper bound. Anchored rescan 2026-12-15: research slugs 399, open PR titles 684 + closed 846, bit-reversal/bitrev/CompPoly/encode in titles 0 (excluding own #1394/#1240); code search bit-reversal/bitrev/ReedSolomon/encode total_count 0 (CompPoly 2, items not returned); bricks (2567, generated 2026-12-14T23:58Z) bit-reversal only pqsig #369 Merkle multiproofs, pq-theory ReedSolomon bricks are generic RS proximity/weight results, none a bit-reversal centre or encode-agreement frontier for rev_m. The CompPoly encode anchor is the pinned RS encoder itself, not a novelty claim.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #837 kink word |t-c| vs RS(n,2) spectrum census (merged); #836 staircase floor(t/2); #830 sawtooth t mod m; #1240 absolute-value centre min(x,p-x) vs RS(p,2) (open)",
+      "relationship": "Piecewise-linear/periodic interval words whose maximizers are the piece slopes, counted by cross-secant arguments. Bit-reversal has no piecewise-linear structure; its maximizer slope set is parity-dependent {-1,1/2,1,2} and the proof is quadrant decomposition plus slope-parity obstruction, not piece counting."
+    },
+    {
+      "reference": "pq-theory PR #1161 piecewise-polynomial RS centre list frontier (open)",
+      "relationship": "Assumes the centre is piecewise polynomial with boundedly many pieces. rev_m is not a bounded-piece polynomial (piece count grows exponentially in m), so it is outside that hypothesis and its exact frontier/classification/gap are not implied."
+    },
+    {
+      "reference": "pq-theory PR #835 strictly convex word spectrum {0,1,2} (open)",
+      "relationship": "No-three-collinear type result with max agreement 2. Here max agreement 2^ceil(m/2) grows with n, with maximizer classification and a half-tier gap."
+    },
+    {
+      "reference": "pq-theory PR #1109 leading-zero centre vs RS(2^m,2) (open); #876 few-valued centre frontier (merged)",
+      "relationship": "Bitwise but few-valued centre: horizontal-line maximizers and fibre census; the few-valued frontier does not apply since rev_m is a permutation with n distinct values and non-horizontal maximizers."
+    },
+    {
+      "reference": "pq-theory algebraic centre spectra: monomial, Legendre, trace, norm, inverse, subfield, signed-identity #1080, Joukowski #1176 (credited/open)",
+      "relationship": "Finite-field algebraic/character centres. Here the centre is the integer bit-reversal permutation word over Rat on [0,2^m), with no field structure; spectra and mechanisms are different."
+    },
+    {
+      "reference": "pq-evm-blueprints ByteLutBitRev / ByteLutBitRev32 bricks (PR #260/#268); post-quantum-signatures XmssBitRevAlloc brick",
+      "relationship": "EVM byte-LUT bit-reversal implementation correctness and XMSS leaf allocation respectively; neither is an RS proximity/spectrum statement about the bit-reversal word as a centre."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity: exact frontier, maximizer classification and list cliff for the bit-reversal word.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier found by enumerating all secant lines in Python (exact Fraction arithmetic) for m=3..9: max agreement 2^ceil(m/2), maximizers unique (1,0) for odd m and exactly six lines for even m, second tier at most 2^(ceil(m/2)-1). Proof by two-step induction on m: outer-bit quadrant decomposition into four size-(m-2) quadrant counts plus two half decompositions, and a parity obstruction from the reduced slope s=num/den (nonempty quadrants (a,c) all share (den*a-num*c) mod 2), forcing lines above the half tier onto a diagonal/anti-diagonal quadrant pair or a single MSB/LSB half; base cases m=1,2 checked directly. Prior-art search 2026-12-15: 371 research-branch artifact slugs, 774 open + 615 closed (388 merged) PR titles, bricks index (2463 bricks), GitHub code search; bit-reversal family zero hits in pq-theory, nearest neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bit-reversal-word-rs2-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [CompPoly.Univariate.ReedSolomon] (pinned CompPoly afb9b136): root Contribution.result is phrased via CompPoly.ReedSolomon.encode/Domain over Rat and bridged by encode_get + messagePoly evaluation to the core line count; the imports-free core proof compiles locally with lean --trust=0 (exit 0, axioms propext/Classical.choice/Quot.sound for result_core); the anchored bridge uses only pinned encode/Domain/encode_get and CPolynomial coeff/eval lemmas and is verified by the hosted verifier/preflight (no local CompPoly/Mathlib olean). Also run pnp check research/submissions/t5-bit-reversal-word-rs2-exact-frontier.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered the bit-reversal word exact frontier, maximizer classification and half-tier gap, verified it computationally for m=3..9, proved the core frontier in self-contained core Lean (agreement as Nat indicator sums over Rat lines; quadrant decomposition plus slope-parity obstruction) and anchored the root statement to the pinned CompPoly.ReedSolomon.encode/Domain over Rat via encode_get, ran the three-way prior-art search and packaged the submission. AI agent work under human direction; no dependencies on credited bundles."
+  },
+  "limitations": "Dimension-2 exact instance only: n=2^m with m>=3, centre is the m-bit reversal word over Rat; no general RS proximity gap, higher-dimension RS(n,k) spectrum, finite-field analogue, or full agreement census (counts at tiers <=2^(r-1)) is claimed. The RS codewords are CompPoly.ReedSolomon.encode over the Rat domain 0..2^m-1 at k=2; no finite-field encode instance is claimed."
+}
