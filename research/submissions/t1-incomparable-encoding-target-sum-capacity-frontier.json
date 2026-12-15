@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "leanXMSS incomparable encoding exact capacity frontier: target-sum antichain, strict unimodality, middle-sum dichotomy",
+  "claim": "For n Winternitz chains of length w, let D w n s count digit vectors of length n with digits < w and digit sum s, the capacity of a target-sum incomparable encoding. Five exact facts, 0 hypotheses beyond the stated parameter ranges: (1) equal-sum digit vectors form an antichain: componentwise a <= b with equal digit sums forces a = b on every coordinate, so no encoded message dominates another; (2) capacity is symmetric, D w n s = D w n (n(w-1)-s) for every integer s; (3) capacity is maximised at the middle sum floor(n(w-1)/2); (4) for w >= 2 and n >= 2 the maximiser is exact: for s >= 0, D w n s attains the maximum iff s = floor(n(w-1)/2) or 2s = n(w-1)+1, i.e. capacity is strictly unimodal with a unique middle maximiser for even n(w-1) and exactly the two middle sums for odd n(w-1); (5) support is exact: for w >= 1, D w n s > 0 iff 0 <= s <= n(w-1). Hence the optimal target sum for a leanXMSS incomparable encoding is exactly the middle sum, and every off-middle target sum loses capacity strictly.",
+  "novelty": "First incomparable-encoding capacity frontier on this track. Credited and open T1 work bounds QROM unforgeability of WOTS+C/XMSS, checksum length for antichain encodings with appended checksum digits, extra chain exposures of a target-sum signature, and leaf-reuse forgeable boxes. None counts the target-sum encoding space itself or classifies which target sum maximises it. The new step is the exact capacity law of the encoding: antichain property plus symmetry plus strict unimodality with an exact middle-sum argmax dichotomy, proved by a sliding-window difference identity D(n+1,s+1)-D(n+1,s) = D(n,s+1)-D(n,s+1-w) and strict monotonicity comparison, with no parameter scan and no hypotheses beyond w >= 2, n >= 2 for strictness.",
+  "prior_art": [
+    {
+      "reference": "PR #478 (open, this track): exact Winternitz checksum incomparability frontier, antichain iff L(w-1) < w^ell",
+      "relationship": "Checksum-digit length needed for incomparability when checksum digits are appended. Different object: this counts target-sum digit vectors themselves and classifies the capacity-maximising target sum; no checksum digits are appended."
+    },
+    {
+      "reference": "PR #508 (open, this track): optimal extra chain exposures for a target-sum Winternitz signature",
+      "relationship": "Optimises exposures given a fixed target sum. Here the target sum itself is the variable and its exact capacity frontier and argmax dichotomy are classified."
+    },
+    {
+      "reference": "PR #1295 (open, this track): exact WOTS/leanXMSS leaf-reuse frontier, forgeable box above the componentwise meet",
+      "relationship": "Forgery set after leaf reuse under componentwise order. Different resource: encoding capacity before any reuse, with strict unimodality in the target sum."
+    },
+    {
+      "reference": "Credited a4-wots-c-qrom-unforgeability and wots-c-qrom-forgery-tightness (research branch)",
+      "relationship": "Quantum query bounds for WOTS+C unforgeability. No encoding-capacity count, symmetry, or target-sum optimisation."
+    },
+    {
+      "reference": "PR #1554 (in judging, this track): Keccak chi orbit classification",
+      "relationship": "T2 chi dynamics, unrelated object; this reserve is a T1 encoding-capacity frontier so the two claims do not compete for the same family."
+    }
+  ],
+  "research_direction": "T1 leanXMSS incomparable encoding: exact target-sum capacity frontier and middle-sum optimality",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-15: 410 credited slugs (no incomparable/unimodal/antichain/Sperner), bricks four keyword queries zero hits, open PR titles full scan plus open+merged keyword search. Nearest #478/#508/#1295 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-incomparable-encoding-target-sum-capacity-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []. Bundle defines sumTo and D (digit-vector capacity by recursion on chain count) and proves Contribution.result as a five-part conjunction (antichain, symmetry, middle-sum maximum, exact argmax dichotomy, exact support). Local lean --trust=0 exit 0; axioms [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide. pnp check syntax-pass, estimatedStatementBytes 6690, sourceBytes 23330."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after three-gate dedup (410 credited research-branch slugs, bricks index queries incomparable/unimodal/antichain/Sperner all zero, open+merged PR title search), capacity model design, sliding-window difference identity, strict unimodality and argmax classification proof, self-contained core Lean formalisation."
+  },
+  "limitations": "Capacity combinatorics only: no QROM unforgeability bound is proved here, and encoding existence for a concrete message space (message count <= capacity) is the counting corollary, not formalised. Strict argmax classification requires w >= 2 and n >= 2; the single-chain case is a plateau (capacity 1 on the whole support) and is not part of the dichotomy. Digits are bounded by w in the definition of D; chain hashing and tweakable-hash instantiation are abstracted away."
+}
