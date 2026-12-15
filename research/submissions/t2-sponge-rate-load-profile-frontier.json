@@ -1,0 +1,52 @@
+{
+  "attribution": {
+    "contributions": "Defined the rate-load profile weight of an ideal-permutation sponge transcript (product over rate values of falling factorials of the loads in the capacity alphabet size), proved the exact support criterion, the one-occurrence exchange identity with strict balancing/concentrating dichotomy, that balanced profiles are exactly the weight maximisers at fixed total load (tangent inequality for the falling factorial at the two balanced loads, equality classified, boundary case included), and that two partial loads are never weight-minimal. Self-contained, no credited dependencies.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x03ADDE5E69178d80f605f4dAC847563268A8977A"
+  },
+  "claim": "Summit T2.5 sponge distinguisher frontier for the full rate-load profile. Fix rate alphabet size R and capacity alphabet size C. For q distinct output states of an ideal-permutation sponge, let n i be the number of outputs whose rate part equals i (the load profile, sum n i = q). The capacity coordinates can then be assigned in weight C n = prod i, C.descFactorial (n i) ways (injective inside each rate fibre); the multinomial factor counting rate assignments is common to the sponge and random-oracle worlds, so weight is exactly the profile-dependent factor of the sponge-versus-oracle likelihood ratio. Theorem SpongeLoadProfile.result proves for all C, R and profiles, with no extra hypotheses: (1) support: 0 < weight C n iff every load n i <= C (a rate value seen more than C times is impossible for the sponge, positive-probability for the oracle); (2) exact exchange identity: moving one occurrence from a to b (a != b, n a >= 1) multiplies the weight by the exact ratio (C - n b)/(C + 1 - n a), stated cross-multiplied; (3) a balancing transfer (n b + 1 < n a) strictly increases weight and a concentrating transfer (n a <= n b) strictly decreases it, whenever all loads fit in C; (4) balanced profiles (loads differ by at most one) are exactly the weight maximisers at fixed total load among profiles with loads <= C: weight C m <= weight C n for balanced n, with equality iff m is balanced, including the boundary where every balanced load equals C; (5) a profile with two partial loads 0 < n a, n b < C is never weight-minimal: a concentrating transfer with the same total load is strictly lighter. So the likelihood ratio is maximised exactly by the most balanced rate-load profiles and driven down by concentration, with the capacity cap as the exact support frontier.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-sponge-rate-load-profile-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t2-sponge-rate-load-profile-frontier.json --lean (Policy v7 Lean 4.36 verifier), or compile the artifact source with the listed Mathlib imports under Lean 4.36.0: lake env lean --trust=0 proof-local.lean exits 0 and #print axioms SpongeLoadProfile.result reports exactly propext, Classical.choice, Quot.sound. Brute-force check brute.py verifies the tangent inequality with equality cases, balanced maximality with equality iff balanced, the concentrating-transfer decrease, the exchange identity, and the profile totals (multinomial-weighted sum = (R*C).descFactorial q, oracle total R^q) for small R, C, q."
+  },
+  "kind": "lemma",
+  "limitations": "The theorem is about the load-profile weight, the exact profile-dependent factor of the likelihood ratio; the common multinomial factor and the normalising totals (R*C).descFactorial q versus R^q are not reproved in Lean (they are verified in brute.py for small parameters). The model is q distinct output states of an ideal permutation with rate/capacity split R x C; adaptive absorb/squeeze scheduling, related keys, and capacity leakage are not claimed. The minimum-weight profile value (greedy extreme profile) is not classified; only non-minimality of two-partial-load profiles is proved.",
+  "novelty": "Prior T2.5 sponge distinguishers use one statistic at a time: subset-hit counts for a fixed subset of rate values (hypergeometric law, mean-blind second moment, all-hit threshold), the joint distinct rate/capacity spectrum (which pairs of distinct counts are attainable, coverage thresholds), all-distinct rate collision, additive sum of rate values, parity, return time, and capacity-leakage fibre profiles for a two-query test. None determines the law of the full rate-load profile. Here the statistic is the entire frequency profile of the rate outputs: its exact capacity-fibre weight, support iff every load fits in the capacity, the exact exchange ratio for moving one occurrence between rate values, the strict balancing-versus-concentrating dichotomy, and the exact maximiser classification (balanced iff maximal at fixed total load, equality classified) via a tangent inequality for the falling factorial at the two balanced loads. This orders all profiles by sponge-versus-oracle likelihood, which no single subset, distinct-count, sum, or collision statistic implies. Dedup 2026-12-16: 465 credited pq-theory slugs, 351 open and 1483 closed PR titles, bricks index, and GitHub search contain no sponge load/frequency-profile, likelihood-profile, or majorization result; nearest neighbours patch-grepped and distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1811",
+      "relationship": "Open subset-hit hypergeometric frontier: hit count for one fixed subset S of rate values, exact support, moments, all-hit certainty threshold q > |S|*C. It does not consider the joint frequency profile over all rate values, its capacity-fibre weight, exchange ratio, or balanced maximiser classification; the present support criterion is per-load (every load <= C), not a subset hit count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1813",
+      "relationship": "Closed joint distinct rate/capacity spectrum: which pairs (d,e) of distinct capacity/rate counts are attainable and coverage thresholds. Attainability of distinct counts only; no profile weights, likelihood ordering, exchange identity, or extremal profiles are determined."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1722",
+      "relationship": "Open all-distinct rate-collision distinguisher: exact fibre count (r)_q c^q (N-q)! for the single all-rates-distinct event. That is one extremal profile (all loads 0/1); the present result orders every load profile by weight and classifies the maximisers at every total load."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1781",
+      "relationship": "Open additive-sum sponge frontier: distribution of the sum of rate values modulo R via character sums, coprime-q blindness. A one-dimensional sum statistic; it does not determine frequency-profile weights or their extremal classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1296",
+      "relationship": "Closed capacity-leakage frontier: two-query total variation for an arbitrary capacity leakage function, extremals over leakage fibre-size profiles. The profile there is of the leakage function, not of observed rate outputs, and the test is two-query; here the profile is the rate-load frequency vector of q outputs with exact exchange and balanced-maximum laws."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1578",
+      "relationship": "Open related-key keyed-sponge tag collision frontier with balanced/concentrated extremal key fibres. Extremality is over related-key fibre sizes for tag collisions, not over rate-load profiles of a transcript; no falling-factorial profile weight or exchange identity appears."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Triple dedup on 2026-12-16: (1) credited ledger: 465 research-branch submission slugs via recursive git tree (942 entries, not truncated); sponge slugs are birthday/transcript/squeeze/reseed/derangement laws, zero load/frequency/likelihood/coupon/majorization slugs (profile hits are QROM/RS, occupancy is RS folding). (2) Bricks index ethpq.org/bricks.json (generated 2026-12-15, 2781 bricks): load profile, likelihood, frequency profile, balanced profile, coupon all 0 hits; majorization hits are a WOTS+C result on the signatures track. (3) 351 open and 1483 closed pq-theory PR titles pulled fresh via the authenticated GitHub API helper and grepped for profile/load/majorization/balanced/concentrated/likelihood/frequency/histogram/occupancy/coupon/distinct/subset-hit families, plus GitHub search-API queries (sponge load profile 0, sponge frequency profile 0, majorization sponge 0, coupon sponge 0; sponge balanced profile only #1296 capacity leakage). Nearest neighbours patch-grepped via /pulls/N/files: #1811 subset-hit, #1813 distinct spectrum, #1722 rate collision, #1781 additive sum, #1578 related-key, #1296 capacity leakage, #1833 parity, #1760 return time - none contains a rate-load profile weight, exchange identity, or balanced maximiser classification; all distinguished in prior_art. Brute force (brute.py) verified the mathematics before formalization.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Exact sponge distinguisher frontiers for transcript statistics on the T2.5 ladder",
+  "schema_version": 3,
+  "title": "Summit T2.5: exact sponge rate-load profile frontier - balanced profiles uniquely maximise the capacity-fibre weight, exchange identity sharp"
+}
