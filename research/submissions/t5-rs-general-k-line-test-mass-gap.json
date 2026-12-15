@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(D,k) general-k line-test (k+1)-mass gap at rate < 1/2: non-codewords at most C(n-1,k+1), equality iff spike (formal)",
+  "claim": "Exact general-dimension line-test (k+1)-mass gap for RS(D,k) over an arbitrary field F and arbitrary evaluation domain D (Finset F), n = |D|, for every k >= 1 with 2k < n (theorem RSLineTestGap.result). Self-contained model anchored to the code: evRS c x is the evaluation at x of the degree-<k polynomial with coefficient vector c : Fin k -> F (Polynomial.ofFn k c); Agree D f c is the agreement set of the word f with codeword c inside D; Mass k D f counts the (k+1)-subsets of D on which f is interpolated by an RS(D,k) codeword (the order-(k+1) agreement mass / line-test acceptance count); IsCodeword k D f means f agrees with one codeword on all of D. Exact frontier: a codeword has Mass = C(n,k+1); every non-codeword has Mass <= C(n-1,k+1), so the interval (C(n-1,k+1), C(n,k+1)) is empty -- a proximity gap of width C(n-1,k) at the top of the spectrum; equality Mass = C(n-1,k+1) holds iff some codeword agrees with f at exactly n-1 points (f is a one-point spike off a codeword), and a spike attains it. In line-test terms a non-codeword passes a random-(k+1)-subset interpolability test with probability at most (n-k-1)/n, sharp. Proof: only finitely many codewords have agreement >= k (chosen interpolants of k-subsets); k-subset counting bounds the order-k moment by C(n,k); around a maximum-agreement codeword of size a, every other codeword meets it in < k points, so its agreement is at most min(a, n-a+k-1); with A = a-k and B = n-a-1 this gives (k+1)*Mass <= A*C(a,k) + min(A,B)*(C(n,k)-C(a,k)) <= (A+B)*C(n-1,k) = (k+1)*C(n-1,k+1), where the arithmetic step is strict for B >= 1 exactly because 2k < n, yielding the equality classification. Verbatim Lean definitions and statement (variables {F : Type*} [Field F] [DecidableEq F] {D : Finset F} {k : Nat}, inside namespace RSLineTestGap):\ndef evRS (c : Fin k -> F) (x : F) : F := (Polynomial.ofFn k c).eval x\ndef Agree (D : Finset F) (f : F -> F) (c : Fin k -> F) : Finset F := D.filter (fun x => f x = evRS c x)\nnoncomputable def Mass (k : Nat) (D : Finset F) (f : F -> F) : Nat := ((D.powersetCard (k+1)).filter (fun S => exists c : Fin k -> F, forall x in S, f x = evRS c x)).card\ndef IsCodeword (k : Nat) (D : Finset F) (f : F -> F) : Prop := exists c : Fin k -> F, forall x in D, f x = evRS c x\ntheorem result (hk : 1 <= k) (h2k : 2 * k < D.card) (f : F -> F) :\n    (IsCodeword k D f -> Mass k D f = D.card.choose (k+1))\n      /\\ (not IsCodeword k D f -> Mass k D f <= (D.card - 1).choose (k+1))\n      /\\ (Mass k D f = (D.card - 1).choose (k+1) <-> exists c : Fin k -> F, (Agree D f c).card = D.card - 1)\n      /\\ (Mass k D f <= (D.card - 1).choose (k+1) or Mass k D f = D.card.choose (k+1))\n      /\\ (exists g : F -> F, not IsCodeword k D g /\\ Mass k D g = (D.card - 1).choose (k+1))",
+  "novelty": "We determine the exact top of the order-(k+1) agreement-mass spectrum for RS(D,k) simultaneously for every dimension k >= 1, every field, and every evaluation domain D with 2k < |D|: the mass is C(n,k+1) for codewords and at most C(n-1,k+1) otherwise, the interval between is empty, and the second value is attained exactly by one-point spikes off a codeword. The merged RS(F,2) triple-mass gap (#1173) and open RS(F,3) quadruple-mass gap (#1676) are the k=2 and k=3 full-domain special cases only; neither implies the general-k statement, whose proof needs the finite relevant-codeword reduction (arbitrary field/domain), Lagrange interpolation on k-subsets, the <k intersection bound for distinct codewords, k-subset moment counting, and a two-case arithmetic frontier in A=a-k, B=n-a-1 that is strict off the spike exactly in the rate<1/2 regime. The credited factorial-moments result (#357) fixes moments only up to order k, and the open punctured-domain extension (#400) identifies the order-(k+1) moment with the interpolable-subset count and its all-word extremes but gives no non-codeword bound, forbidden interval, or equality classification. It is distinct from list-recovery moments (#1144), which concern agreement with lists of candidate values rather than the single-word interpolable-(k+1)-subset mass, and from the affine-space agreement-(k+1) hyperplane frontier (#1611), which counts close seeds in an affine space of words rather than bounding one arbitrary non-codeword.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Merged RS(F,2) line-test triple-mass gap over a full finite field: non-codewords at most C(q-1,3), equality iff spike off a line. It is the k=2, D=F special case of our theorem and does not imply general k, arbitrary domains, or arbitrary fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1676",
+      "relationship": "Open RS(F,3) line-test quadruple-mass gap over a full finite field: non-codewords at most C(q-1,4), equality iff spike off a quadratic. It is the k=3, D=F special case; our result covers every k>=1 with 2k<|D| on any domain over any field, with a uniform proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/357",
+      "relationship": "Credited exact factorial moments of RS agreement to any centre up to order k. The order-(k+1) mass is the first centre-dependent moment; #357 gives no non-codeword upper bound, forbidden interval, or spike equality classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+      "relationship": "Open punctured-domain factorial moments: order-(k+1) moment equals the interpolable-(k+1)-subset count with all-word extremes. No non-codeword bound C(n-1,k+1), gap, or equality classification is proved there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+      "relationship": "Merged Reed-Solomon list-recovery exact frontier: binomial moments to order k, packing bound and (k+1)-moment extremes for lists of candidate values. Different quantity from the single-word line-test (k+1)-mass bounded here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1611",
+      "relationship": "Open affine-space agreement-(k+1) hyperplane frontier: counts seeds of an affine space of words that are (k+1)-close to RS(D,k). It does not bound the interpolable-(k+1)-subset mass of one arbitrary non-codeword or classify its extremals."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps: exact general-k line-test (k+1)-mass gap for RS(D,k) at rate < 1/2 over any field/domain.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+        "title": "Summit T5: RS(F,2) line-test triple-mass gap: non-codewords at most C(q-1,3) collinear triples vs C(q,3) affine, equality iff spike off a line (formal)",
+        "authors": [
+          "quiceno3592910-bit"
+        ],
+        "relationship": "Nearest merged result: the k=2 full-domain case of the mass gap, using maximum-agreement plus pair counting. Our proof generalizes the counting to k-subsets and arbitrary k/domain/field.",
+        "priority_evidence": "Merged pull request #1173 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1676",
+        "title": "Summit T5: RS(F,3) line-test quadruple-mass gap: non-codewords at most C(q-1,4) vs C(q,4) quadratic, equality iff spike off a quadratic (formal)",
+        "authors": [
+          "deanlucia118-max"
+        ],
+        "relationship": "Nearest open result: the k=3 full-domain case. Our theorem is the uniform general-k, arbitrary-domain statement in the 2k<n regime and does not reuse its quartic arithmetic.",
+        "priority_evidence": "Open pull request #1676 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/400",
+        "title": "Summit T5: exact factorial moments of Reed-Solomon agreement on punctured domains, sharp phase transition at order d+1",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Identifies the order-(k+1) moment with the interpolable-subset count on punctured domains, motivating the mass quantity whose non-codeword frontier we determine.",
+        "priority_evidence": "Open pull request #400 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-15: all 1,697 pq-theory PR titles scanned for line-test / mass gap / (k+1) / factorial moment / interpolable / proximity gap / spike; only #1173 (k=2) and #1676 (k=3) state a line-test mass gap, both full-domain finite-field special cases. Nearest neighbours #357/#400/#1144/#1611 distinguished in prior_art. Exhaustive enumeration over small fields/domains (n,k) = (5,2),(6,2),(7,3),(8,3),(9,4) confirms non-codeword mass at most C(n-1,k+1) with spike extremals before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-general-k-line-test-mass-gap.json",
+    "reproduce": "Run the pinned verifier on RSLineTestGap.result. Local Lean 4.36.0 compile with --trust=0 -DwarningAsError=true exits 0; #print axioms RSLineTestGap.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Exhaustive small-case enumeration agrees with the bound and spike equality case."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x87DDE335765476125C0baeB8F3016A4e001d83C4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile/axiom checks, with AI assistance."
+  },
+  "limitations": "Rate-below-one-half regime only (2k < n) and k >= 1: no claim at rate >= 1/2, for folded/list-decoding variants, or for the mass spectrum below the top non-codeword value C(n-1,k+1). The equality classification is for that top value (spike off a codeword). This is an exact finite proximity-gap frontier along T5, not a proof of the T5 summit (tight correlated-agreement radius) and it does not close T5.1/T5.2."
+}
