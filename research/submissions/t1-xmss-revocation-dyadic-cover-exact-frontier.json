@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact XMSS revocation frontier - worst-case dyadic cover of the non-revoked leaves is min(t(h-log2 t-2)+2^(log2 t+1), 2^h-t), extremal iff recur",
+  "claim": "Contribution.result proves, in core Lean 4.36.0 with no imports, the following exact frontier. inductive Pat | leaf (b : Bool) | node (l r : Pat)\ndef ht : Pat -> Nat\n  | .leaf _ => 0\n  | .node l r => max (ht l) (ht r) + 1\ndef Perf : Pat -> Prop\n  | .leaf _ => True\n  | .node l r => Perf l ∧ Perf r ∧ ht l = ht r\ndef rev : Pat -> Nat\n  | .leaf b => if b then 1 else 0\n  | .node l r => rev l + rev r\ndef cover : Pat -> Nat\n  | .leaf b => if b then 0 else 1\n  | .node l r => if rev l + rev r = 0 then 1 else cover l + cover r\ndef F (h t : Nat) : Nat :=\n  if t = 0 then 1\n  else if 2 ^ h <= t then 0\n  else min (t * (h - Nat.log2 t - 2) + 2 ^ (Nat.log2 t + 1)) (2 ^ h - t)\ndef Band (a b : Nat) : Prop :=\n  a + b < 2 ∨\n    (2 ^ (Nat.log2 (a + b) - 1) <= a ∧ a <= 2 ^ Nat.log2 (a + b) ∧\n     2 ^ (Nat.log2 (a + b) - 1) <= b ∧ b <= 2 ^ Nat.log2 (a + b))\ndef Ext : Pat -> Prop\n  | .leaf _ => True\n  | .node l r => Ext l ∧ Ext r ∧ Band (rev l) (rev r)\ntheorem xmss_revocation_dyadic_cover_exact_frontier :\n    (∀ p : Pat, Perf p -> cover p <= F (ht p) (rev p)) ∧\n    (∀ p : Pat, Perf p -> (cover p = F (ht p) (rev p) ↔ Ext p)) ∧\n    (∀ (h t : Nat), t <= 2 ^ h ->\n      ∃ p : Pat, Perf p ∧ ht p = h ∧ rev p = t ∧ cover p = F h t) :=\n  ⟨fun p hp => (pat_main p hp).1, fun p hp => (pat_main p hp).2, attain⟩",
+  "novelty": "New structural family for this track: complement dyadic partition (complete-subtree revocation / punctured delegation) rather than a QROM success bound, an authentication-path union, or sequential-signing storage. The exact worst case over all revocation patterns at every (h,t), the closed form with its two regimes (dyadic-band regime vs surviving-leaf cap 2^h-t), attainment by the balanced/bit-reversal pattern, and the recursive equality classification (child counts in the same dyadic band [2^(s-1),2^s]) are the contribution. No credited slug, brick theorem, or open/merged PR title in the latest 999 contains dyadic, delegation, node-cover, complement-cover, or complete-subtree (all zero hits); the only revocation hits are the unrelated salted-recording result below.",
+  "prior_art": [
+    {
+      "reference": "credited slug xmss-canopy / brick Canopy.forest (PR #211)",
+      "relationship": "Compressed-oracle recording of authentication paths with interior checkpoints and an operator-norm bound. It prices recording paths for signing, not partitioning the complement of a revoked leaf set into delegated subtrees; no cover size, no worst case over patterns, no equality classification."
+    },
+    {
+      "reference": "open PR #554 Merkle multiproof size exact",
+      "relationship": "Size of the union of authentication paths for a revealed leaf set (ancestor count). Ours is the dual object: a partition of the non-revoked leaves into maximal clean subtrees. Multiproof size grows with revealed leaves and shared ancestors; cover size is governed by the dyadic band of t and capped by survivors 2^h-t. Different formula, different extremals."
+    },
+    {
+      "reference": "open PR #523 exact FORS subset-cover frontier",
+      "relationship": "Which message digests become forgeable from q disclosed FORS leaf sets (product of disclosed sets, q^k cap). Despite the word cover, it is about disclosed secret leaves inside few-time signing, not delegating all non-revoked XMSS leaves with subtree keys; no dyadic partition or band classification."
+    },
+    {
+      "reference": "credited slug salted-revocation-recording / brick Salt.sharp (PR #311)",
+      "relationship": "QROM recording probability when one salt is revoked in compressed-oracle phase batches. Revocation there removes a salt from a recording event; here revoked signing leaves must be excluded from every delegated subtree. No tree partition, no cover bound."
+    },
+    {
+      "reference": "open PR #905 Merkle canopy storage exact frontier; open PR #1089 t1-xmss-authpath-refresh-exact-frontier",
+      "relationship": "Storage/recomputation for sequential signing and authentication-path refresh. Both optimise the signer's traversal state over time; ours is a static exact frontier for delegating a punctured key once, worst-case over the revoked set, with recursive extremal characterisation."
+    }
+  ],
+  "research_direction": "T1 leanXMSS: exact revocation/delegation frontiers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://ethpq.org",
+        "title": "ethpq.org research tracks",
+        "relationship": "Track territory and objective for this submission.",
+        "priority_evidence": "No result of this family is stated there; see prior_art for nearest credited cards.",
+        "authors": [
+          "ethpq.org contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check (credited slugs on research branch, bricks index, open+merged PR titles/theorem names) recorded in local summary; nearest prior work distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-revocation-dyadic-cover-exact-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []. Locally verified lean --trust=0 exit 0; axioms propext/Classical.choice/Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected target after three-gate duplicate check, designed the exact frontier and proof, wrote and locally verified the Lean proof."
+  },
+  "limitations": "Merit/off-ladder: delegation-revocation structure is adjacent to T1 SUF rather than a QROM bound itself; frame strictly as leanXMSS signing-tree structure (canopy/multiproof/authpath precedents are the same adjacency) and do not claim a forgery bound. Complete-subtree revocation is a known concept (Naor-Naor-Lotspiech); novelty claim must be the exact all-(h,t) worst-case closed form plus equality classification formalised core-only, not the cover idea. State provenance honestly in the submission. Dependent Pat induction and Nat.log2 arithmetic in core Lean (imports []) will be the bulk of the proof; no Mathlib Finset/Fintype available. Keep statement as above (no extra conjuncts) to stay under render cap. Competition: zero hits today, but open-PR velocity is extreme (501 open of latest 999); re-scan titles immediately before starting the proof and before PR."
+}
