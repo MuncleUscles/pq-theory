@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1 base case exact: zero-query QROM collision probability is distinct-output probability over |Y|, sharp 1/|Y| bound, compressed-oracle law",
+  "claim": "Exact q=0 case of the enrolled T1.1 QROM collision bound, stated directly over pinned VCVio declarations (qromSpec, QuantumComp₂, IsQueryBound, qromEvalDistMap₂, compressedRuntime). For every finite X, finite additive group Y, local signature interpretation I, fixed-register program x outputting a pair in X x X with query bound 0, lossless, from a normalized input state, four facts hold in one conjunction. First, the QROM collision probability qromEvalDistMap₂ I x ρ (fun H a => a.1 ≠ a.2 ∧ H a.1 = H a.2) {True} equals exactly the distinct-output probability qromEvalDistMap₂ I x ρ (fun _ a => a.1 ≠ a.2) {True} divided by |Y|: a zero-query program learns nothing about H, so each distinct output pair collides for exactly one in |Y| functions. Second, the collision probability is at most 1/|Y|, sharper than the q=0 specialization 8/|Y| of the enrolled C*(q+2)^3/|Y| shape. Third, equality 1/|Y| holds if and only if the output pair is distinct with probability one, so the bound is attained exactly by almost-surely-distinct outputs and by nothing else. Fourth, the distinct-output probability is also the {True} law of the relabelled program x.map (fun a => a.1 ≠ a.2) against the compressed oracle compressedRuntime X Y, tying the exact base case to the compressed-oracle model used for T1.1/T1.4.",
+  "novelty": "Replacement for this contributor's PR #1389 (Boolean nonlinearity, Mathlib-only root with self-defined notions), withdrawn in favour of a root statement over pinned upstream VCVio declarations as the target rule requires. Upstream VCVio proves the zero-query guessing law for a single guessed value H(x) (qromEvalDistMap₂_guess_zero_of_trace_eq_one) and the compressed-oracle outcome law, but not the pair-collision law: the exact identity collision = distinct/|Y| for an arbitrary lossless zero-query pair-output program, its sharp 1/|Y| bound with the exact equality case, is new here and is the q=0 rung of the enrolled T1.1 ladder. Neighbouring track work fixes an unqueried finset T and studies H restricted to T (multicollision/injectivity on T), or s-point guessing; none states the output-pair collision identity for a program. The counting core is exact: for a fixed distinct pair, #{H | H a.1 = H a.2} * |Y| = #(X → Y), proved by an explicit bijection with functions on X \\ {a.2}.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1389",
+      "relationship": "Earlier Boolean-nonlinearity submission by this contributor, Mathlib-only root; replaced by this upstream-connected T1.1 base case and closed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1406",
+      "relationship": "T1.1 multicollision on a fixed unqueried finset T is exactly |Y|^-(|T|-1) with queries inside a disjoint support. Different event: H on a fixed set, not the collision of a program's output pair at query bound 0, and no distinct-output identity or equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1408",
+      "relationship": "T1.1 H injective on a fixed unqueried finset T with falling-factorial probability. Again a fixed-set property of H, not a program output-pair collision law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1400",
+      "relationship": "T1.4 zero-query s-point guessing is exactly |Y|^-s. Guessing prescribed values of H, not the pair-collision event H a.1 = H a.2 for the program's own output pair."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned VCVio QROM model: qromSpec, qromEvalDistMap₂, zero-query run independence and single-value guessing law used here; the pair-collision identity is not stated upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "Pinned compressed-oracle equivalence: outcomeLaw₂_map_compressedRuntime, used for the fourth conjunct identifying the distinct-output law with the compressed runtime."
+    }
+  ],
+  "research_direction": "T1.1 QROM collision bound: exact zero-query base case and compressed-oracle identification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+        "title": "VCVio.Quantum.Oracle.Model",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream module supplying qromSpec, QuantumComp₂ query bounds, qromEvalDistMap₂ and zero-query run independence used in the root statement and proof.",
+        "priority_evidence": "VCVio de1c84d6 is the pinned Policy v7 upstream library for pq-theory and its T1.1 milestone imports; definitions and the guessing law are upstream, the pair-collision identity, sharp bound and equality case are new."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+        "title": "VCVio.Quantum.Oracle.Compressed.Equivalence",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream compressed-oracle equivalence supplying compressedRuntime and outcomeLaw₂_map_compressedRuntime.",
+        "priority_evidence": "Same pinned VCVio commit de1c84d6 named in the pq-theory T1.1 milestone imports; the equivalence is upstream (Zhandry compressed oracle), its identification with the exact distinct-output probability here is the contribution."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/1161",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Compressed-oracle model underlying the fourth conjunct and the T1.1 proof strategy.",
+        "priority_evidence": "Zhandry, Crypto 2019; no priority for the compressed oracle is claimed. The contribution is the exact zero-query collision identity formalized over the pinned VCVio model."
+      }
+    ],
+    "discovery_basis": "Prior-art search on 2026-12-15 over pq-theory: slug t1-zero-query-qrom-collision-exact-distinct-over-card contents 404 on research for both submission and artifact; issues and code search for the slug, 'zero-query-qrom-collision' (code 0), 'collision-exact-distinct' (code 0), qromEvalDistMap₂_guess_zero (issues 0, code 0) and run₂_additiveOracleRuntime_eq_of_isQueryBound_zero (issues 0, code 0) return no competing statement. Nearest neighbours #1406/#1408 (fixed unqueried finset), #1400 (s-point guessing) and closed #1415 (collision-freeness on s fixed points) were read and delimited in prior_art; none proves the program output-pair identity collision = distinct/|Y| with sharp bound and equality case."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-zero-query-qrom-collision-exact-distinct-over-card.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-zero-query-qrom-collision-exact-distinct-over-card.json --lean (Lean 4.36.0, pinned VCVio de1c84d6). Locally verified by building the VCVio.Quantum.Oracle.Model and VCVio.Quantum.Oracle.Compressed.Equivalence dependency closure (52 modules) against pinned Mathlib fc4f59e and compiling the artifact source with lean -DwarningAsError=true (exit 0), no sorry/native_decide/bv_decide, #print axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEbDC781A667999571Ba2786ef4643469C9eD49dF",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Agent-assisted target screening and prior-art deduplication, theorem design as a single conjunction, Lean formalization, and local verification under Lean 4.36.0 against pinned VCVio."
+  },
+  "limitations": "This is the q=0 base case only: it does not prove the enrolled T1.1 bound for q>=1, where compressed-oracle recording and query-mass arguments are needed. Losslessness and a normalized input are assumed for the sharp bound and equality case; the exact identity itself is proved under those hypotheses as stated."
+}
