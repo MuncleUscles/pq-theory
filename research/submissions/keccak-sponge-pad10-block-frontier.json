@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact pad10*1 block frontier of pinned EthLib Keccak sponge",
+  "claim": "Proves Contribution.result over pinned EthLib@7e6e4b91 Cryptography.Hash.Keccak: at every positive byte rate, padding length is exactly rate-(len mod rate), between 1 and rate, equal to 1 exactly when len mod rate = rate-1 and to rate exactly when len mod rate = 0; the padded length is rate*blockCount, the least rate multiple strictly above len; endpoint padding bytes are 0x01/0x80, collapsing to the single byte 0x81 exactly in the one-byte case, and every interior padding byte is 0. RATE_256=136 and RATE_512=72 are included.",
+  "novelty": "Checked 2026-12-15: GitHub search on pq-theory for paddingByte and blockCount returned 0 PRs; pad10*1 suffix domain separation (open #459) and KMAC framing (closed #1479) treat suffix/framing ambiguity, not the exact block-count, endpoint-byte and interior-zero classification of the pinned EthLib padding definitions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/459",
+      "relationship": "Exact sponge pad10*1 suffix domain-separation dichotomy; this result classifies the pinned EthLib byte padding length, block count and endpoint bytes at every rate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1479",
+      "relationship": "KMAC-style sponge input framing frontier; this result is the underlying Keccak pad10*1 block frontier without KMAC length framing."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge padding and block-count frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of the pinned paddingByte/padding/pad/blockCount definitions: padding fills exactly the complement of len modulo rate, so the padded length is the least rate multiple above len, with endpoint bits classified by whether they share one byte."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-sponge-pad10-block-frontier.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['EthLib.Cryptography.Hash.Keccak']: lean --trust=0 on the artifact source; exit 0 in local mock with identical pinned definitions, axioms propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDC5beB24f4e41c89b58c3FB2598bb570C9796c2B",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream definitions; axioms propext, Classical.choice and Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Byte-level pad10*1 for Keccak-256/512 style padding with no domain suffix; does not claim sponge indifferentiability or a distinguisher bound."
+}
