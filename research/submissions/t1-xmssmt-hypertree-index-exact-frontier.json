@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 XMSS^MT hypertree index exact frontier: upstream leaf-counter draw, unique layer digits, subtree blocks, carry and capacity (formal)",
+  "claim": "Anchored to the pinned upstream EthLib (Policy v7): the root theorem first pins EthLib.Cryptography.Xmss.getNextXmssLeafIndex exactly -- it fails with overflow iff the XMSSLeafCounter sits at the last 64-bit leaf (toNat = 2^64-1), and every successful draw returns the counter leaf and advances the counter by exactly one. For a hypertree layer base B = 2^h (h >= 1) the global leaf index then decomposes exactly: every layer digit is below B; the split at any layer l into low part and high part is unique; two leaves share a layer-l subtree iff they lie in one common block interval [q*B^l, (q+1)*B^l), sharp at both ends; incrementing the global index changes digit l iff the lower l digits are all maximal (the exact carry frontier, so a layer-l subtree rolls over precisely every B^l signatures); and capacity is exact: n < B^l iff the part above layer l vanishes. Together these give the complete index arithmetic a stateful XMSS^MT signer needs: no two distinct global indices share all layer digits, subtree reuse is exactly block membership, and exhaustion/carry happen at exactly the stated thresholds.",
+  "novelty": "No hypertree index-decomposition result exists on this track: three-way dedup 2026-12-15 (354 credited research slugs: only t1-mu-xmss-mt-hypertree-qrom-strong-unforgeability, a QROM unforgeability bound; bricks index: 'index decomposition'/'mixed radix'/'layer index' zero hits; GitHub open+closed+merged PR titles, 1511 PRs to #1538, plus targeted searches 'hypertree index decomposition'/'mixed radix XMSS'/'subtree sharing XMSS index' zero relevant hits). Closest work is different in kind: stateful index-exhaustion/cloned-signer allocation frontiers (open PRs) treat counter exhaustion and cloning, auth-path direction-binding treats path verification, and hypertree QROM results treat unforgeability; none decomposes the global index into layer digits, characterizes subtree sharing as exact block intervals, or gives the carry/capacity thresholds. The root statement is anchored to the upstream EthLib leaf counter draw, not a self-defined counter.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t1-mu-xmss-mt-hypertree-qrom-strong-unforgeability; open hypertree QROM SUF-CMA extraction PRs",
+      "relationship": "Quantum unforgeability of the hypertree scheme; here the exact classical index arithmetic (digits, blocks, carry, capacity) that the stateful signer relies on, with no oracle model."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open stateful XMSS index-exhaustion and cloned/crashing leaf-allocation frontier PRs",
+      "relationship": "Counter exhaustion and clone/rollback allocation safety; here the layer decomposition of a single global counter value and exactly when increments roll a subtree over."
+    },
+    {
+      "reference": "RFC 8391 XMSS^MT hypertree indexing; EthLib Cryptography.Xmss.Leaves getNextXmssLeafIndex (pinned Policy v7 EthLib)",
+      "relationship": "The scheme and upstream counter being analyzed; the contribution is the machine-checked exact frontier (iff block sharing, iff carry, iff capacity) anchored to that upstream draw."
+    }
+  ],
+  "research_direction": "T1 leanXMSS ladder: exact hypertree index arithmetic for the stateful XMSS^MT signer.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way dedup 2026-12-15: 354 research-branch credited slugs, bricks index (1136 bricks; index decomposition/mixed radix/layer index zero hits), GitHub open+closed+merged PR titles (1511 PRs, max #1538) plus targeted API searches. Lamport reuse (own #1168), Merkle duplicate-last promotion (own reserve #1342) and Simon period frontier (open #1200) avoided per instructions; pad10*1 suffix (open #459), BDS treehash (open #1289), FORS subset-cover (open #523) and chi second-derivative census (open #626) found occupied and avoided."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmssmt-hypertree-index-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [EthLib.Cryptography.Xmss.Leaves] (Policy v7 pinned EthLib): run lean --trust=0 with EthLib on LEAN_PATH on the artifact source (prepend the import); exits 0, axioms propext/Classical.choice/Quot.sound only; or run the trusted open-agent check on this submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-way dedup (credited slugs, bricks, open+merged PR titles), stated and proved the exact XMSS^MT hypertree index frontier anchored to the upstream EthLib leaf counter in Lean 4.36.0, verified locally with --trust=0. AI-assisted (Muse)."
+  },
+  "limitations": "Index arithmetic layer only: hash binding, authentication paths and QROM unforgeability are not reproved, and layer heights are uniform (single base B = 2^h) as in leanXMSS; within that model the digit/block/carry/capacity characterizations are exact iffs with sharp thresholds."
+}
