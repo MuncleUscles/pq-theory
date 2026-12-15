@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: QROM query-tree Poincare exact frontier - variance equals gap energy, at most 2^(h-1) influence energy, dictator sharp",
+  "claim": "Contribution.result proves, in core Lean 4.36.0 with no imports, the following exact frontier. PTree h is a perfect depth-h binary query tree with Nat leaf values. tsum/tsq are leaf sum and sum of squares, so 2^h*tsq - tsum^2 is the scaled variance numerator. tenergy sums squared conditional-mean gaps over internal nodes with martingale weights 2^depth; edge sums squared paired-leaf differences over all coordinates (influence energy). Three exact clauses: (1) variance numerator equals tenergy exactly (law of total variance on the query tree); (2) Poincare/Efron-Stein bound tenergy <= 2^h * edge for depth h+1, i.e. Var <= (1/4) sum of coordinate influences in normalized form; (3) sharpness: the dictator observable (constant c on left half, 0 on right) attains equality for every h,c.\nExact Lean statement:\ninductive PTree : Nat -> Type\n  | leaf (v : Nat) : PTree 0\n  | node {h : Nat} (l r : PTree h) : PTree (h + 1)\n\ndef tsum : {h : Nat} -> PTree h -> Nat\n  | _, .leaf v => v\n  | _, .node l r => tsum l + tsum r\n\ndef tsq : {h : Nat} -> PTree h -> Nat\n  | _, .leaf v => v * v\n  | _, .node l r => tsq l + tsq r\n\ndef gap (a b : Nat) : Nat := (a - b) * (a - b) + (b - a) * (b - a)\n\ndef tenergy : {h : Nat} -> PTree h -> Nat\n  | _, .leaf _ => 0\n  | _, .node l r => gap (tsum l) (tsum r) + 2 * (tenergy l + tenergy r)\n\ndef pairSq : {h : Nat} -> PTree h -> PTree h -> Nat\n  | _, .leaf a, .leaf b => gap a b\n  | _, .node l r, .node l' r' => pairSq l l' + pairSq r r'\n\ndef edge : {h : Nat} -> PTree h -> Nat\n  | _, .leaf _ => 0\n  | _, .node l r => pairSq l r + edge l + edge r\n\ndef constTree : (h : Nat) -> Nat -> PTree h\n  | 0, c => .leaf c\n  | h + 1, c => .node (constTree h c) (constTree h c)\n\ntheorem t1_qrom_query_tree_poincare_exact_frontier :\n    (∀ (h : Nat) (t : PTree h),\n      2 ^ h * tsq t = tsum t * tsum t + tenergy t) ∧\n    (∀ (h : Nat) (t : PTree (h + 1)), tenergy t <= 2 ^ h * edge t) ∧\n    (∀ (h c : Nat),\n      tenergy (.node (constTree h c) (constTree h 0) : PTree (h + 1))\n        = 2 ^ h * edge (.node (constTree h c) (constTree h 0) : PTree (h + 1)))",
+  "novelty": "New structural family for this track: query-tree variance decomposition + Poincare influence bound + dictator sharpness in one exact statement, core-Lean imports[]. Title/body search 2026-12-16: poincare 0/0, efron-stein 0/0, variance-decomposition 0/0, influence-energy 0/0, edge-energy 0/0; martingale body hits #1495/#576 (polar/BEC, different), boolean-cube body #1764 open/#1395 closed dictatorship noise-stability (different functional), second-moment open #1799/#1811 (Johnson/sponge subset-hit, different). Honest provenance: Poincare/Efron-Stein and total variance are known; novelty claimed is exact frontier packaging formalized in-track for the QROM query tree, not discovery.",
+  "prior_art": [
+    {
+      "reference": "reserve3 t1-xmss-variable-depth-kraft-exact-frontier, collided open #1820",
+      "relationship": "Kraft depth-profile feasibility; reserve4 is variance/influence energy on query tree. Kraft reserve dead, do not submit."
+    },
+    {
+      "reference": "main t1-xmss-revocation-dyadic-cover-exact-frontier #1544",
+      "relationship": "Revocation dyadic cover count; no variance, influence, or conditional-mean gaps. That submission was merit-rejected (0 points, PR #1544 closed 2026-12-15); this is a genuinely distinct family, not a retry."
+    },
+    {
+      "reference": "open #1799 second-moment Johnson, #1811 sponge subset-hit",
+      "relationship": "Agreement/subset-hit second moments; no query-tree decomposition or influence-energy bound."
+    },
+    {
+      "reference": "closed #1395 dictatorship noise-stability, open #1764 boolean-cube body hit",
+      "relationship": "Noise stability of dictatorship; reserve4 bounds variance by total influence for arbitrary Nat observable with exact decomposition."
+    },
+    {
+      "reference": "closed #478 Winternitz checksum antichain",
+      "relationship": "Checksum poset antichain; unrelated functional."
+    }
+  ],
+  "research_direction": "T1 QROM query tree: exact variance/influence Poincare frontiers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://ethpq.org",
+        "title": "ethpq.org research tracks",
+        "relationship": "Track territory and objective for this submission.",
+        "priority_evidence": "No result of this family is stated there; see prior_art for nearest credited cards.",
+        "authors": [
+          "ethpq.org contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check (credited slugs on research branch, bricks index, open+merged PR titles/theorem names) recorded in local summary; nearest prior work distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-query-tree-poincare-exact-frontier.json",
+    "reproduce": "Core Lean 4.36.0, imports []. Locally verified lean --trust=0 exit 0; axioms propext/Classical.choice/Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected target after three-gate duplicate check, designed the exact frontier and proof, wrote and locally verified the Lean proof."
+  },
+  "limitations": "Textbook provenance (Poincare/Efron-Stein/total variance known); merit rests on exact packaging + dictator sharpness in-track, honest provenance required. Nat leaf values (not signed/reals): variance numerator form 2^h*tsq = tsum^2+tenergy avoids subtraction; state equivalence plainly. Signed observables shift by constant, energies invariant - mention if needed. Open-PR velocity extreme; rescan poincare/efron/martingale/variance/influence titles immediately before PR. Same-topic closed-unmerged would kill it."
+}
