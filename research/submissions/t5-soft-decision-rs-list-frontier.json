@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 soft-decision Reed-Solomon list frontier: exact multiplicity bound, Koetter-Vardy threshold law, pencil sharpness",
+  "claim": "Soft-decision proximity for Reed-Solomon codes (Summit T5). A multiplicity assignment M(x,y) in N over sites x and symbols y scores a word p by sum_x M(x,p(x)); its Koetter-Vardy cost is C=sum M(M+1)/2, so sum M^2 = 2C - sum M. SoftRS.result proves, with no radius restriction: (1) for any list of L words with pairwise agreement at most d, (sum of soft scores)^2 <= L*(n+(L-1)*d)*sum_{x,y} M(x,y)^2, where n is the number of sites; (2) if every list member scores at least S and L>0 then L*(S^2 - d*sum M^2) <= (n-d)*sum M^2, so past the soft threshold S^2 > d*sum M^2 (in particular past the classical Koetter-Vardy threshold S^2 > 2*C*d) the list size is bounded by the explicit finite frontier (n-d)*sum M^2/(S^2-d*sum M^2), recovering S^2 > 2C(k-1) as L grows; (3) sharpness: for every d<=n and L>0 the pencil list (zero on d sites, pairwise distinct elsewhere; the incidence model of p_a = a*prod_{j<d}(X-x_j) in RS(D,d+1)) with M equal to its own list multiplicity has every pairwise agreement exactly d, every score exactly d*L+(n-d), and attains equality in (1); (4) RS instantiation: for distinct degree-<k polynomials over a finite field evaluated on a finite domain D, the bound holds with d=k-1 and n=|D| for every multiplicity assignment. (5) upstream CompPoly encoder form: for a CompPoly.ReedSolomon.Domain (pinned CompPoly@afb9b136) and length-k messages whose CompPoly.ReedSolomon.encode codewords pairwise agree on at most k-1 domain nodes, the same exact soft bound holds for the encoded codewords with d=k-1 and n=Domain.n, and each CompPoly.ReedSolomon.messagePoly has degree below k.",
+  "novelty": "No soft-decision / Koetter-Vardy multiplicity-assignment result exists on this track: slug, open-PR and merged-PR title searches for soft and Koetter are empty, and code search for soft-decision, multiplicity assignment, score and reliability in MuncleUscles/pq-theory returns zero. Existing weighted results weight sites or batching seeds; existing multiplicity results are Guruswami-Sudan interpolation multiplicity or Hasse jets. The new step is the exact finite-L soft frontier: Cauchy-Schwarz against the list multiplicity function, whose squared norm is exactly the pairwise-agreement sum, gives a bound that interpolates between hard-decision Johnson (indicator assignment) and the Koetter-Vardy threshold, with an explicit list-size law past the threshold and a pencil example attaining equality at every parameter. The final component applies the frontier to codewords of the pinned upstream CompPoly Reed-Solomon encoder (Domain/encode/messagePoly), not merely an isolated upstream reference.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #913 (open, heterogeneous Johnson bound, exact defect identity)",
+      "relationship": "That is hard-decision: one received word, unequal agreements, defect identity D+2S^2=2n(S+P) and equality iff constant columns and pairwise k-1. Here the centre is a Koetter-Vardy multiplicity assignment M(x,y) over all symbols with quadratic cost; the bound is (sum of soft scores)^2 <= L(n+(L-1)d) sum M^2, the threshold law L(S^2-d sum M^2) <= (n-d) sum M^2, and equality is attained by the pencil list with M equal to its own multiplicity. Hard-decision Johnson is the indicator-assignment special case, not the soft frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #96 (merged, mutual and weighted correlated agreement in the Johnson regime)",
+      "relationship": "Site-weighted correlated agreement bounds bad batching seeds for words u_0+...+z^l u_l. This submission has no seeds or batching: it bounds the size of a soft-decision list itself under a symbol-multiplicity assignment and its quadratic Koetter-Vardy cost, at every radius, with a sharp equality example."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #856 (open, exact weighted RS proximity profiles and exceptional-seed capacity)",
+      "relationship": "Weighted there means nonnegative site weights and capped distance profiles of seed curves. Here weights are multiplicities M(x,y) depending on the symbol y, cost sum M(M+1)/2, and the conclusion is a list-size frontier past the soft threshold S^2 > (k-1) sum M^2, not a seed-profile realizability criterion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #650 (merged, Guruswami-Sudan list decoding at every multiplicity up to Johnson) and PR #433 (merged, GS multiplicity interpolation budget)",
+      "relationship": "GS multiplicity is interpolation multiplicity imposed at the received points (x,u(x)) to list-decode up to Johnson. Soft-decision multiplicity here is an arbitrary assignment over every (site,symbol) pair scoring every candidate codeword; the theorem is the exact finite-list-size frontier and its sharpness, with no interpolation polynomial and no radius restriction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #357 (merged, exact factorial moments of RS agreement to any centre)",
+      "relationship": "Factorial moments give exact agreement statistics of a uniform codeword against one centre. This result is a worst-case bound for an arbitrary list under arbitrary soft information, with the Koetter-Vardy threshold emerging as list size grows and an equality-attaining pencil."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #116 (open, Hasse-jet multiplicity budget) and PR #384 (open, multiplicity-code jet lists)",
+      "relationship": "Those multiplicities are derivative/jet orders at evaluation points. Here multiplicity is soft-decision reliability over symbols; no derivatives, jets, or multiplicity codes appear."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: soft-decision (Koetter-Vardy) list-size frontiers under symbol-multiplicity assignments",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2003.819332",
+        "title": "Algebraic soft-decision decoding of Reed-Solomon codes",
+        "authors": [
+          "Ralf Koetter",
+          "Alexander Vardy"
+        ],
+        "relationship": "Source of the multiplicity-assignment model, quadratic cost C=sum M(M+1)/2, soft score, and the classical threshold S^2 > 2C(k-1). The exact finite-list-size frontier, threshold list-size law, pencil equality case, and Lean formalization are contributed here; no interpolation algorithm is claimed.",
+        "priority_evidence": "Classical published soft-decision model (2003); claimed only as formalization plus the exact finite-L refinement and sharpness example on this track."
+      },
+      {
+        "reference": "https://www.math.utoronto.ca/~swastik/courses/rutgers/codes-S16/lec8.pdf",
+        "title": "Johnson bound",
+        "authors": [
+          "Selmer Johnson"
+        ],
+        "relationship": "Hard-decision Johnson is recovered as the indicator-assignment special case; the soft bound is proved directly by double counting list multiplicities and Cauchy-Schwarz, without invoking GS interpolation.",
+        "priority_evidence": "Classical coding theory; no priority claimed for the Johnson bound itself."
+      }
+    ],
+    "discovery_basis": "On 2026-12-14 rescanned pq-theory research tree (353 credited submission slugs, 353 artifacts), 508 open PR titles and 352 merged PR titles against research, plus GitHub code search in MuncleUscles/pq-theory for soft, Koetter, soft-decision, multiplicity assignment, score, reliability, SoftRS, soft_bound, soft_threshold, sharp_pencil, rs_soft_bound: all zero. Closest weighted/multiplicity/Johnson items are disclosed in prior_art. Search was title/slug/code-keyword level, so an untitled equivalent inside a larger bundle cannot be fully excluded."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-soft-decision-rs-list-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-soft-decision-rs-list-frontier.json --lean with the pinned Policy v7 tools; locally the same source checks under Lean 4.36.0 with a signature stub for the upstream import and axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCe7b1e13069F6Fab7a16719e7905b72b15f8115E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Rescanned credited slugs, bricks/artifacts index and open+merged PR titles, selected the untouched soft-decision multiplicity frontier on Summit T5, derived the exact finite-list bound and threshold law, wrote the self-contained Lean formalization (list-multiplicity double counting, Cauchy-Schwarz, threshold corollary, pencil sharpness, RS instantiation via root bound), verified it locally under the pinned toolchain, and prepared this record with prior-art disclosure. Applied the frontier in the root statement to the pinned upstream CompPoly Reed-Solomon Domain/encode codewords with messagePoly degree below k."
+  },
+  "limitations": "The main bound is stated for an abstract list with pairwise agreement at most d, then instantiated to distinct degree-<k RS polynomials over a finite field on a finite domain; sharpness is proved in incidence form for the pencil list, whose RS realization p_a = a*prod_{j<d}(X-x_j) needs a domain containing the d roots and L=q distinct scalars, so equality for arbitrary L,n,d is an incidence-model statement, not an RS construction at every parameter. The theorem bounds list size past the soft threshold; it does not give the Koetter-Vardy interpolation/factorization algorithm, an efficient decoder, or a bound at or below the threshold beyond the exact inequality itself. The CompPoly encoder component assumes pairwise agreement at most k-1 for the encoded codewords (the usual distinct-message RS agreement bound) and includes the upstream messagePoly degree bound."
+}
