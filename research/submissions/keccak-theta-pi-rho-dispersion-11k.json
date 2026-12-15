@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 Keccak-f[1600] theta o pi o rho dispersion: single-slice theta-kernel exclusion and exact 11*hw single-row weight law",
+  "claim": "For the exact FIPS 202 Keccak-f[1600] linear layer theta o pi o rho on Nat coordinates (x, y < 5, z < 64), Contribution.result proves in Core Lean 4 (imports [], zero hypotheses): (1) all 25 FIPS 202 rho lane-rotation offsets r[x][y] are < 64 and pairwise distinct; (2) single-slice theta-kernel exclusion: for every difference state b supported on a single slice z0 < 64, every active bit (x, y, z0) produces an uncancellable odd column parity C (piRho b) y ((z0 + rhoOff x y) % 64) = b x y z0, so no nonzero single-slice difference can lie in the column-parity kernel of theta after pi o rho; (3) exact 11*hw single-row weight law: for every difference state b supported on a single chi-row (y0, z0), hw (th (piRho b)) = 11 * hw b identically across all 5*64 = 320 rows and all 32 row patterns (Hamming weights 0..5); (4) sharpness witnesses attaining hw b = 1 -> hw (th (piRho b)) = 11 and full-row hw b = 5 -> hw (th (piRho b)) = 55. Mechanistically, pi maps a single row (y0, z0) into column x' = y0 while the 5 distinct rho offsets scatter its active bits into 5 distinct slices z', eliminating both intra-column parity cancellation and adjacent-column theta cancellation so columns y0, (y0+1)%5, and (y0+4)%5 contribute exactly hw b, 5*hw b, and 5*hw b active bits respectively.",
+  "novelty": "Existing pq-theory T2 Keccak differential-trail results analyze theta alone (PR #381 kernel classification, PR #1196 theta-fixed dichotomy with weight frontier 320, PR #786 theta Hamming branch frontier, PR #437 theta-adjoint weight law) or multi-round trail lower bounds by case splitting on the theta-kernel (PR #33, PR #38, PR #89, PR #177), without formalizing the interaction between the exact FIPS 202 pi o rho lane-rotation table and the subsequent theta layer. This submission proves two exact structural laws for the composed linear layer theta o pi o rho: (a) pairwise distinctness of all 25 FIPS 202 rho offsets makes every single-slice difference completely immune to column-parity cancellation after pi o rho (excluding every nonzero single-slice state from the theta-kernel), and (b) every single-row (one chi-row) difference expands under theta o pi o rho with exact multiplicative factor 11, hw(theta(pi(rho(b)))) = 11 * hw(b), with zero cancellation across all 320 rows and all row weights 0..5.",
+  "prior_art": [
+    {
+      "reference": "pq-theory merged PR #1196 (keccak-theta-fixed-dichotomy-320): theta-fixed dichotomy and sharp weight-320 frontier",
+      "relationship": "Analyzes theta fixed points on a single state without pi o rho. This bundle analyzes the composed linear layer theta o pi o rho using the exact FIPS 202 rotation table, proving single-slice kernel exclusion and the exact 11*hw single-row expansion law."
+    },
+    {
+      "reference": "pq-theory merged PR #381 (keccak-theta-kernel-exact-classification): column-parity kernel classification",
+      "relationship": "Classifies states in the theta column-parity kernel. This bundle proves that no nonzero single-slice difference can map into that kernel under pi o rho, because every active bit produces an uncancellable odd column parity."
+    },
+    {
+      "reference": "pq-theory credited PR #33, PR #38, and PR #89: three-round and five-round Keccak-f[1600] trail weight bounds",
+      "relationship": "Bound multi-round trail weights by splitting on theta-kernel membership and slice counts. This bundle provides the exact single-slice dispersion and single-row 11*hw expansion laws for theta o pi o rho that explain why single-slice/single-row chi outputs cannot re-enter the theta-kernel."
+    },
+    {
+      "reference": "FIPS 202 (SHA-3 Standard), Section 3.2.1-3.2.3 (theta, rho, pi) and Daemen-Van Assche Keccak propagation analysis",
+      "relationship": "Defines the Keccak-f[1600] round step mappings and 25 lane rotation offsets r[x][y]. This bundle machine-checks pairwise distinctness of the 25 offsets, single-slice kernel exclusion, and the exact 11*hw single-row weight law in Core Lean 4."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential trails: theta o pi o rho dispersion and exact 11*hw single-row weight law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Inspected pq-theory merged and open T2 Keccak-f[1600] results on 2026-12-15 (PR #33, #38, #89, #177, #381, #1196): existing structural lemmas treat theta alone, leaving the exact interaction of FIPS 202 pi o rho with theta unformalized. Verified the 11*hw law exhaustively over all 160 single-row patterns and derived an original Core Lean 4 proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-pi-rho-dispersion-11k.json",
+    "reproduce": "Core Lean 4.36.0, imports []: compile the artifact source with lean --trust=0 and verify Contribution.result. Uses only standard Core Lean axioms (propext, Classical.choice, Quot.sound) with no sorry, native_decide, or bv_decide. Validated locally via pnp check against the pq-theory problem config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x048b14b18520B7508A840EC89C3f78379da5deD1",
+    "contributions": "Identified the unformalized T2 theta o pi o rho dispersion gap, verified the single-slice kernel exclusion and exact 11*hw single-row weight law, formalized the complete Core Lean 4 proof in Contribution.result, and packaged the artifact and submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "States the exact FIPS 202 theta, rho, and pi mappings directly on Nat coordinates restricted to x,y < 5 and z < 64. Proves structural linear-layer dispersion (single-slice kernel exclusion and single-row exact 11*hw weight law) rather than a multi-round nonlinear chi trail bound."
+}
