@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Merkle path-binding tightness: BHT through pack t0 finds two openings with equal roots with probability >= q^3/(4096|Y|), cubic like the upper bound",
+  "claim": "For every tag type T, every pack : T -> Y x Y -> X with each pack t injective, every tag t0, every h >= 1 and every q >= 1 with q^3 <= |Y| and |Y| >= 2, there is a q-query program in the credited model QComp (qromSpec X Y) with outputs left, right : S -> Y and path : S -> List (T x Y x Y) of length <= h, whose success in the exact event of the credited statement PathBinding.qrom_adaptive_merkle_path_binding -- the two openings differ (left != right or some sibling pair differs) and fold to the same root under H -- averaged over uniform H : X -> Y with qromEvalDistMap2 .instruments, is at least q^3/(4096|Y|) from any trace-one start state. The program uses height-1 openings, which turn the event into a collision of H o pack t0 on Y x Y, and runs Brassard-Hoyer-Tapp through the injection pack t0: it queries a table of k = floor(q/4) points, then runs Grover on the image pack t0 (Y x Y) and decodes with invFun; for q <= 3 it outputs a fixed distinct pair. A pushforward lemma shows H o pack t0 is uniform when H is. side_conditions_satisfiable gives an instance for every q, h >= 1 (Y = ZMod (q^3+1), X = Y x Y, T = Unit, pack = id), and the instance lemma shows the bound is strictly positive.",
+  "novelty": "The credited adaptive Merkle path-binding record proves an upper bound 64(q + 2(h-1) + 2)^3/|Y| but no lower bound exists for any credited Merkle-binding game. This result shows the cubic dependence on q is optimal for every injective pack and every height bound h, in exactly the credited game and averaging. New ingredients: BHT collision search run through an injection e : Z -> X onto a proper subdomain of the oracle (Grover search set e(Z), decoding by invFun), the marked-count identity on the image, a pushforward lemma showing the sum of F(H o e) over all H equals a constant times the sum of F over all G : Z -> Y (so H o e is uniform), a general collision-through-injection lower bound bhtE_tight, and the reduction from two-opening divergence to that collision event.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-adaptive-merkle-path-binding.json",
+      "relationship": "Credited T1 upper bound 64(q + 2(h-1) + 2)^3/|Y|; this result proves a matching-exponent lower bound on its exact event, eval fold, model and averaging, copied verbatim. Its qromEvalDistMap2_prop_mono is copied with credit; its theorem is not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+      "relationship": "Credited T1.1 BHT tightness. Its table query, mark and markedCount, glue lemmas, the oracle-averaging section including avg_marked, and the assembly pattern are copied with credit and run through an injection here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wots-c-qrom-forgery-tightness.json",
+      "relationship": "Credited T1.5 forger. Its Grover search restricted to a Finset, bridge, alg_inv, grovAB_lower and query-bound glue are copied with credit and used on the image pack t0 (Y x Y)."
+    }
+  ],
+  "research_direction": "Summit T1: concrete QROM budgets for leanXMSS -- optimality of the q^3 term in adaptive Merkle authentication-path binding.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-adaptive-merkle-path-binding.json",
+        "title": "Summit T1: Adaptive two-opening Merkle authentication-path binding in the QROM",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The upper bound this result matches in the exponent of q; its game statement, event and eval fold are restated verbatim.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-15."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/qrom-collision-bht-tightness.json",
+        "title": "QROM collision BHT tightness",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The BHT collision finder and its averaging lemmas, copied with credit and run through an injection onto a subdomain.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Height-1 openings with distinct (leaf, sibling) pairs and equal roots are exactly a collision of H o pack t0 on Y x Y. Since pack t0 is injective, H o pack t0 is uniform when H is, so running BHT on the image of pack t0 inside the oracle domain gives the q^3/|Y| collision rate, which matches the cubic term of the credited upper bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-adaptive-merkle-path-binding-tightness.json",
+    "reproduce": "pnp check research/submissions/qrom-adaptive-merkle-path-binding-tightness.json with the track-pinned tools (Policy v7). No dependencies. Imports: VCVio.Quantum.Oracle.Model, VCVio.Quantum.Oracle.Classical. Selected theorem MerkleTight.qrom_adaptive_merkle_path_binding_tight; also side_conditions_satisfiable and qrom_adaptive_merkle_path_binding_tight_instance. Local Lean 4.36.0 compile against VCVio@de1c84d6 + Mathlib: exit 0 in about 8 s, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Chose the missing lower bound for the credited adaptive Merkle path-binding game, reduced height-1 two-opening divergence to a collision of H o pack t0, adapted BHT to run through an injection onto a subdomain of the oracle with Grover on the image, proved the pushforward-uniformity and marked-count lemmas, and formalized the whole proof in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The constant 4096 is far from the upper bound's 64: at h = 1 the gap is about 2^18 for large q, so only the exponent of q is shown optimal. The lower bound does not grow with h; the h-dependent query terms in the upper bound are not shown tight. Only height-1 openings and a single tag t0 are used. The credited upper bound is restated as an expression shape, not imported, so the two are not combined in one Lean theorem. Does not address XMSS-MT or FORS+C unforgeability."
+}
