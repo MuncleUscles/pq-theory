@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact leak-rate frontier of VCVio's occupancy-sensitive compressed-oracle leak bound: beta(1/a0 + 5/a1) and 6 beta are necessary up to 9 beta^2",
+  "claim": "Over pinned VCVio@de1c84d6, let U be the phase cell of a compressed-oracle query with a +-1 character chi, fl a set of flipped filled contents on which chi = -1, beta = |fl|/N, K = [P_fl, U] the commutator of the flip projector with U, and a0, a1 > 0. The library (posSemidef_smul_cellDiag_sub_flip, the local step of the collision potential refining CDHZ ePrint 2025/2166 Sec. 9.3) proves that beta(1/a0 + 5/a1) <= lam and 6 beta <= lam a1 (lam >= 0) imply K^H K <= lam (a0 P_e + a1 P_f). Theorem LeakSharp.leak_rate_frontier proves the converse up to 9 beta^2: the operator inequality forces beta(1/a0 + (5 - 9 beta)/a1) <= lam and beta(6 - 9 beta) <= lam a1. So the coefficients 1, 5 and 6 of the two-weight leak rate are exactly optimal as beta -> 0; the statement also restates the library's sufficiency so both directions are in one theorem. Non-vacuity: bit strings of every length 2^(s+1) with one flipped answer meet the hypotheses. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "The library's LocalPotential derives the rate beta(1/a0 + 4/a1 + 1/a1) from a three-term Cauchy-Schwarz over the empty, uniform and phase source components and absorbs the reverse cross block with 6 beta <= lam a1; no lower bound is stated. New here: two explicit test vectors, exactly evaluated. psi1 = -1/a0 on the empty content and c(2 - chi w)/a1 off fl aligns all three components (since chi = -1 on fl): K psi1 = c R on every flipped content with R = 1/a0 + (5 - 9 beta)/a1, and the weighted norm of psi1 is R, so lam >= beta R. psi2 = indicator of fl gives ||K psi2||^2 = |fl| beta (6 - 9 beta) against weighted norm a1 |fl|. A +-1 character is -1 on at most half the group, so R > 0. This is the occupancy-sensitive bound behind the 7/4 coefficient of the collision potential; it is a different library theorem from the pinching (Lemma 5.9) and commutator (Theorem 5.4) constants.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/LocalPotential.lean",
+      "relationship": "Proves the sufficient leak condition (LeakBound) and the commutator-entry formulas used here; states no necessity. This submission proves the condition sharp up to 9 beta^2."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionPotential.lean",
+      "relationship": "Calibrates the collision potential with the two-weight rate lambda_h = 1/a_h + 5/b_h, giving (7t+5) t min(w,t)/(4N); the present result shows that local rate cannot be improved."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, ePrint 2025/2166, Lemma 9.6 and the collision event bound (pp. 61-65)",
+      "relationship": "Collision-event argument that the library's potential refines."
+    }
+  ],
+  "research_direction": "Summit T1.1/T1.4: sharpness of the local leak rate behind the compressed-oracle collision potential",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PRs (gh search 'leak bound', 'occupancy', 'collision potential') and the pinned VCVio sources on 2026-12-15: no necessity result for the LocalPotential leak condition exists. The aligned test vectors and their exact evaluation were derived for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compressed-oracle-leak-rate-frontier.json",
+    "reproduce": "pnp check research/submissions/compressed-oracle-leak-rate-frontier.json --lean (pinned Policy v7 image; six kernels)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "anthropic/claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Aligned test vectors, their exact evaluation, the half-group bound, and the complete Lean proof; produced by an AI agent (OpenClaw) for the listed wallet."
+  },
+  "limitations": "A local operator-inequality constant, not a signature-security bound. Sharpness is up to 9 beta^2 (exact as beta -> 0), for +-1 characters with chi = -1 on the flipped set; the exact optimal lam at finite beta and the drop-corrected variant (posSemidef_cellDrop_sub_flip) are not computed, and it is not shown that the full collision-potential bound (7t+5) t min(w,t)/(4N) is tight."
+}
