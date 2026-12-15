@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: MDS-realisable Reed-Solomon peeling frontier: every erasure pair peelable forces n <= floor(r^2/2)+1, not #1148's 2^r-1; sharp at r=3,4",
+  "claim": "Theorem MdsPeel.result (Lean 4.36.0, Mathlib, no dependencies; axioms propext, Classical.choice, Quot.sound). Setting of credited #1148: peeling (iterative erasure decoding) with an r x n parity-check matrix H can start on an erased pair {a, b} iff some check touches exactly one of a, b (H i a = 0 xor H i b = 0).\n\n1. For every field F and every r x n matrix H all of whose r x r minors are nonzero (H is a parity-check matrix of an MDS [n, n-r] code, e.g. any parity-check matrix of a Reed-Solomon or GRS code), if every pair of distinct positions is peelable then n <= floor(r^2/2) + 1.\n2. Sharpness at r = 3: an explicit 3 x 5 GRS parity-check matrix over F_7 (all ten 3 x 3 minors nonzero) with every pair peelable, so n = 5 = floor(9/2)+1.\n3. Sharpness at r = 4: an explicit 4 x 9 GRS parity-check matrix over F_11 (all 126 4 x 4 minors nonzero) with every pair peelable, so n = 9 = floor(16/2)+1.\n\n#1148 proved n <= 2^r - 1 at support level and attained it by the support family 1..2^r-1. Since floor(r^2/2)+1 < 2^r - 1 for every r >= 3, part 1 shows that no MDS parity-check matrix realises #1148's extremal families once r >= 3. The MDS frontier is quadratic in r, not exponential.\n\nProof of 1. Let Z_j be the set of checks that miss position j. All-pairs peelability says the map j -> Z_j is injective. A check that missed r positions would give an r x r minor with a zero row, so each check misses at most r - 1 positions, and the sum of |Z_j| over j is at most r(r-1). Injectivity allows at most one full column (Z_j empty) and at most r columns with |Z_j| = 1. Every other column has |Z_j| >= 2. Charging gives 2n <= r(r-1) + r + 2 = r^2 + 2. Proof of 2 and 3: H = A * V with V the Vandermonde matrix on distinct points 0..n-1 and A invertible (an explicit inverse is checked), so every minor equals det A times a nonzero Vandermonde determinant. Row i of A * V evaluates a polynomial whose roots are the prescribed missed positions: the r singletons plus a pair graph of maximum degree r - 2.",
+  "novelty": "New argument: a dual-distance charging bound. Each check of an MDS parity-check matrix is a dual codeword of weight at least n - r + 1, so it misses at most r - 1 positions. Charged against the injective zero-set map of an all-pairs-peelable matrix, this caps n at floor(r^2/2)+1. Credited #1148 classifies peeling pairs by support masks alone, and its limitations state that 'sharpness of 2^r-1 is as a support pattern and MDS-realizability of every extremal support family is not claimed'. This record settles that question in the negative for every r >= 3 and over every field. It replaces the exponential support-level frontier by the quadratic MDS frontier floor(r^2/2)+1, which is exact at r = 3 and r = 4 by explicit GRS matrices. #1148's argument (distinct masks, pigeonhole on 2^r - 1 nonzero masks) does not use minors or field values and does not appear here. Nothing is extended to other parameters of a credited result. Checked 2026-12-15 against open and credited pq-theory PRs (searches: peeling, stopping set, stopping MDS, parity-check support, iterative erasure). Open #1341 (LDPC stopping-set certificates) and #1274 (dense RS Tanner trapping sets) treat neither MDS realisability nor this bound.",
+  "limitations": "Sharpness is proved only for r = 3 (over F_7) and r = 4 (over F_11). For r >= 5 the bound floor(r^2/2)+1 is proved but not shown attained: the support pattern used (r singletons plus a pair graph of maximum degree r - 2) satisfies the GM-MDS zero-pattern condition, so attainment over large fields would follow from the GM-MDS theorem (Lovett; Yildiz-Hassibi), which is not formalized here. Only the all-pairs peelability frontier is treated: larger stopping sets, stopping redundancy and ML decoding are not. The MDS hypothesis is stated as nonvanishing of all r x r minors of H. The theorem holds for any matrix with that property, not only for Reed-Solomon codes.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1148",
+      "relationship": "Credited exact peeling frontier at support level: pair peelable iff the support masks differ, n <= 2^r - 1, sharp by masks 1..n, dense Vandermonde threshold one. Its limitations leave MDS-realisability of the extremal support families open. This record answers that question (not realisable for r >= 3) and gives the exact MDS frontier at r = 3, 4. No theorem of #1148 is used."
+    },
+    {
+      "reference": "S. Lovett, MDS matrices over small fields: a proof of the GM-MDS conjecture, FOCS 2018; H. Yildiz and B. Hassibi, Optimum linear codes with support constraints over small fields, IEEE Trans. IT 2019.",
+      "relationship": "The GM-MDS theorem characterises zero patterns realisable by generalized Reed-Solomon generator matrices. Its necessary direction (each row has at most k - 1 zeros) is the row bound used here for the dual code. The sufficient direction would give attainment for every r and is not formalized."
+    },
+    {
+      "reference": "C. Di, D. Proietti, I. E. Telatar, T. J. Richardson, R. L. Urbanke, Finite-length analysis of low-density parity-check codes on the binary erasure channel, IEEE Trans. IT 48(6), 2002.",
+      "relationship": "Introduces stopping sets as the exact failure sets of iterative erasure decoding. A size-two stopping set is an unpeelable pair. That paper gives no MDS-specific size bound of this kind."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon/MDS erasure decoding, exact peeling frontiers realisable by MDS parity-check matrices",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Starting from #1148's limitation on MDS-realisability: an MDS check is a dual codeword of weight at least n - r + 1, which bounds the zero sets. A search over F_7 and F_11 for GRS matrices A * V with the singleton-plus-pair-graph zero pattern found the sharp instances at r = 3, 4."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mds-peeling-pair-frontier.json",
+    "reproduce": "Run pnp check research/submissions/mds-peeling-pair-frontier.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier (Policy v7 image ba418ed1). Selected theorem: MdsPeel.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the dual-distance charging bound and the explicit GRS sharpness matrices; proved row_zeros, bound, mds_of_mul_vand, the F_7 and F_11 instances and the combined theorem. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
