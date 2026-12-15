@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Hash.Keccak"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace Contribution\n\nopen EthLib.Cryptography.Hash.Keccak\n\n/-- The Keccak round-constant table of EthLib, exact: the literal `RC`\ntable equals the values FIPS 202 Algorithm 6 computes from the LFSR\n(`Internal.roundConstant`); every round constant has bits only at\npositions 0, 1, 3, 7, 15, 31 and 63, as Algorithm 6 step 3 allows; and\nevery round constant is nonzero, so iota always flips lane (0, 0).\nFoundation for T2 differential trail weight accounting, where iota is\nthe only step that touches the round constant. -/\ntheorem keccak_rc_table_exact :\n    (∀ i : Fin 24, Internal.roundConstant i.val = RC[i])\n    ∧ (∀ i : Fin 24, RC[i] &&& 0x800000008000808B = RC[i])\n    ∧ (∀ i : Fin 24, RC[i] ≠ 0) := by\n  refine ⟨by decide, by decide, by decide⟩\n\nend Contribution\n",
+  "theorem": "Contribution.keccak_rc_table_exact",
+  "dependencies": []
+}
