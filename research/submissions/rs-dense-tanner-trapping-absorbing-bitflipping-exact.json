@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact dense Reed-Solomon Tanner trapping/absorbing spectrum and bit-flipping frontier",
+  "claim": "For a primitive Reed-Solomon code of length n with r=n-k parity checks, every parity-check entry x_i^j is nonzero (evaluation points in F_q^*), so the symbol-level Tanner graph is complete bipartite K_{n,r} between positions and checks. The formal statement is the exact combinatorics of that complete bipartite graph. For every set S of a positions, every check has degree a inside S, so the number of odd-degree (unsatisfied) checks is exactly r if a is odd and 0 if a is even: the trapping spectrum is (a,r) for odd a and (a,0) for even a, every a<=n is attained, and no trapping pair with 0<b<r exists. A nonempty S is absorbing (every variable in S sees strictly more even-degree than odd-degree neighboring checks) if and only if a is even; hence the minimum absorbing-set size is exactly 2 when n>=2 and r>=1, attained by any pair, and there is no absorbing singleton. For Gallager bit-flipping, the unsatisfied-check score of a position is the total number U of unsatisfied checks, the same for every position because every position is adjacent to every check; therefore a parallel threshold step flips either no positions or all n positions, and flipping all positions clears a binary error pattern e if and only if e is the all-ones pattern (while flipping none clears it iff e is zero). So one parallel bit-flipping step on the dense RS parity check succeeds exactly on the zero and all-ones error patterns, and belief-propagation failure structures at symbol level are exactly the even sets. Upstream anchor: in EthLib at the pinned revision, the Reed-Solomon-extended blob's cellsOfExtendedEvaluations returns exactly CELLS_PER_EXT_BLOB cells for every evaluation array, and CELLS_PER_EXT_BLOB = 128 (8192 extended evaluations in 128 cells of 64), the rate-1/2 RS extension whose dense parity-check Tanner graph is classified above.",
+  "novelty": "T5 work prices RS proximity/list frontiers, peeling/stopping sets, orthogonal parity checks for majority-logic decoding, and dual distance/support classification. None states the trapping/absorbing-set spectrum or the Gallager bit-flipping frontier of the dense primitive RS parity-check Tanner graph. This is the complementary decoding-failure picture: density that makes the code MDS also makes every check see every position, collapsing the trapping spectrum to (a,0)/(a,r), absorbing sets to exactly the nonempty even sets with minimum size 2, and bit-flipping scores to a position-independent constant with all-or-none threshold steps. Three-gate search 2026-12-15: credited research slugs (356 submissions) contain no majority/trapping/absorbing result (orthogonal hit is orthogonal-array dual distance); bricks index pq-theory (336) queries 'majority logic', 'orthogonal parity', 'trapping', 'absorbing' all 0 in title/slug; GitHub PR search 'trapping set' 0, 'absorbing set' 0, 'bit-flipping' only an unrelated XMSS index-flip PR, 'belief propagation' 0, 'Gallager decoding' 0. Re-scan 2026-12-15: GitHub PR search in pq-theory: 'trapping' 1 hit (this PR), 'Gallager' 1 (this PR), 'bit-flipping' 3 (this PR, LDPC erasure-peeling #1341, XMSS index-flip #1232), 'Tanner' 4 (#1341, expander-code #1263, this PR, RS peeling #1148); no competing trapping/absorbing/bit-flipping claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1148",
+      "relationship": "Open exact RS peeling frontier: stopping pair iff equal parity supports. Peeling/erasure decoding on parity supports; it does not state the trapping/absorbing spectrum or bit-flipping score collapse of the complete bipartite Tanner graph."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1151",
+      "relationship": "Open exact orthogonal parity-check frontier floor((n-1)/k) for majority-logic decoding. That selects sparse orthogonal checks from the dual; the present result is the opposite dense-check regime (the standard primitive RS parity check itself) and its trapping/absorbing/bit-flipping failure structures."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/454",
+      "relationship": "Open exact RS dual distance k+1 with minimum-support classification. Dual codeword supports; distinct from Tanner-graph trapping/absorbing sets and bit-flipping dynamics."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1341",
+      "relationship": "Open exact LDPC erasure-peeling frontier: peeling certificate iff no stopping set on a general Tanner graph. Erasure peeling/stopping sets; it does not state the dense primitive RS trapping/absorbing spectrum (a,0)/(a,r), absorbing iff nonempty even, or the Gallager bit-flipping all-or-none frontier."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon decoding failure structures: dense parity-check Tanner graph trapping/absorbing spectrum and Gallager bit-flipping frontier.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1148",
+        "title": "Exact Reed-Solomon peeling frontier",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Closest RS decoding-structure frontier; extended here from peeling stopping sets to trapping/absorbing sets and bit-flipping on the dense Tanner graph.",
+        "priority_evidence": "Open contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-15: 356 credited research slugs, 336 pq-theory bricks, GitHub open+closed PR search; trapping/absorbing/bit-flipping/Gallager queries returned no occupying result (nearest PRs 1148, 1151, 454 distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-dense-tanner-trapping-absorbing-bitflipping-exact.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and imports [EthLib.Cryptography.Kzg.Cells] (pinned EthLib), lean --trust=0 exit 0; audit RSDenseTanner.result axioms: propext, Classical.choice, Quot.sound only. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4A0Bb66E18685edd000d5116A39DcDd7af48D388",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized in core Lean the exact complete-bipartite Tanner combinatorics of the primitive RS parity check: trapping spectrum (a,0)/(a,r) with attainability for every a<=n, absorbing sets iff nonempty even with minimum size 2, and the Gallager bit-flipping all-or-none threshold dichotomy with success exactly on zero/all-ones error patterns. Anchored the root statement upstream in EthLib cellsOfExtendedEvaluations (exactly CELLS_PER_EXT_BLOB = 128 cells for every evaluation array).",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Symbol-level Tanner graph of the primitive RS parity check (all entries nonzero, complete bipartite). Absorbing/trapping are the standard graph definitions (even/odd check degree inside S); field-valued syndrome satisfaction and the binary image of RS over GF(2^m) have additional structure not classified here. Bit-flipping is one parallel threshold step on binary error patterns; serial/tie-broken and weighted variants are not classified."
+}
