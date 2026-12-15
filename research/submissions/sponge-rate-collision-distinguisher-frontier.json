@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact single-shot sponge rate-collision distinguisher, permutation fibre (r)_q c^q (N-q)! vs oracle (r)_q, collapse at q>r",
+  "claim": "State space S = R x C (rate alphabet R, capacity alphabet C), r = |R|, c = |C|, N = r*c. A distinguisher issues q one-block sponge queries at q pairwise-distinct absorb states a : Fin q -> S and reads only each output's rate (first coordinate); the all-rates-distinct test accepts 'ideal' iff the q observed rates are pairwise distinct. Contribution.result proves four exact cardinalities and a collapse, with no sorry and only the three allowed axioms: (1) real world, a uniform random permutation pi of S (the sponge primitive): the number of pi the test calls 'ideal' is exactly (r)_q * c^q * (N-q)!, where (r)_q = Nat.descFactorial r q; (2) the total permutation count is N!; (3) ideal world, a random oracle giving each query an independent uniform rate in R: the number of 'ideal' assignments is exactly (r)_q, out of (4) r^q total. Hence the test accepts with probability (r)_q c^q / (N)_q in the sponge world and (r)_q / r^q in the random-oracle world, and the exact distinguishing advantage is the gap between those two rationals. The frontier collapses when r < q: both fibres are 0 because q pairwise-distinct rates cannot exist, so the test is vacuously useless beyond the rate alphabet. The proof is a fibre decomposition over rate-distinct image assignments (each has exactly (N-q)! preimage permutations by a prescribed-image count, and there are exactly (r)_q c^q of them).",
+  "novelty": "The credited T2.5 sponge-distinguisher line counts single-world collision masses or advantages for specific query shapes: all-pairs birthday with rate-reset two-block extensions (PR #127), capacity birthday lower bound (PR #11), long-squeeze support test (PR #503), two-block squeeze (PR #634), capacity reuse across users (PR #598, #647), iterated fixed-input duplex rate-repeat (PR #1206), and multi-instance related-IV rate-collision counts fall(R,s) c^s of fall(RC,s) (open PR #1635). This submission isolates the simplest genuine hash distinguisher: q DISTINCT single-block messages, one forward call each, no extensions and no iterated chain, and it is the only one to state BOTH worlds side by side as exact fibre cardinalities (sponge permutation AND random oracle) together with the exact feasibility collapse at q > r. The new mathematical content versus PR #1635/#1273 is the two-world comparison giving the exact advantage and the q>r vacuity, not a single-world collision count.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #1635 (jvkr352341): multi-instance related-IV sponge exact rate-collision count fall(R,s) C^s of fall(R*C,s), frontier s<=R",
+      "relationship": "Shares the sponge-world numerator (r)_q c^q and the q<=r feasibility frontier. This submission adds the explicit random-oracle world fibre (r)_q / r^q and states the pair as a distinguishing advantage with the q>r collapse; it does not reprove a related-IV multi-instance collision count."
+    },
+    {
+      "reference": "pq-theory open PR #1273: exact joint rate-capacity collision spectrum of sponge absorption, certainty thresholds iff q>R and q>C",
+      "relationship": "Covers joint rate-and-capacity collision certainty thresholds for absorption. This submission is the rate-only single-shot distinguisher advantage against a random oracle, a different observable and a two-world comparison rather than a collision spectrum."
+    },
+    {
+      "reference": "pq-theory merged PR #127 (Lord-Bogdanoff): exact advantage of the all-pairs sponge birthday distinguisher with rate-reset two-block extensions",
+      "relationship": "Uses 2q answers (q one-block plus q extensions) and an all-pairs collision test. This submission uses only q one-block answers with no extensions, giving the distinct fibre (r)_q c^q (N-q)! with the capacity factor c^q and no (c)_q extension factor."
+    },
+    {
+      "reference": "pq-theory merged PR #1206 (lanting422): fixed-input duplex rate-repeat exact advantage",
+      "relationship": "Counts rate-distinct trajectories of one message absorbed q times in a duplex chain. This submission queries q distinct messages once each (no iteration); the permutation fibre is prescribed-image rather than trajectory, and both worlds are given."
+    },
+    {
+      "reference": "pq-theory merged PR #11 (PowerVANO): explicit sponge capacity birthday distinguisher, advantage >= 1/3 at q^2 ~ 2|C|",
+      "relationship": "A capacity-collision lower bound. This submission gives the exact (not asymptotic) rate-collision advantage and its exact feasibility collapse."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: exact single-shot rate-collision advantage and its rate-alphabet feasibility frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scouted all merged and open pq-theory T2/T2.5 PRs 2026-12-15; the single-shot q-distinct-message rate-collision two-world advantage with the q>r collapse was not stated. Derived the prescribed-image fibre decomposition ((r)_q c^q image assignments each with (N-q)! permutations) and proved it in Lean reusing a self-contained prescribed-image permutation-fibre lemma."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-rate-collision-distinguisher-frontier.json",
+    "reproduce": "Lean 4.36.0 under Policy v7 (imports Mathlib only). Compile the bundle and check Contribution.result: six independent kernels accept, #print axioms gives exactly propext, Classical.choice, Quot.sound, zero sorry. Full local verify_full_lean with the pinned open-math-full-lean-v7 image returns production_verified true in ~58 s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "contributions": "Scouted the saturated T2.5 sponge-distinguisher ladder, identified the single-shot two-world rate-collision gap relative to the single-world counts, derived the prescribed-image fibre decomposition and the q>r collapse, and proved all five exact clauses in self-contained Lean with only the three allowed axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The model is the standard idealised full-state sponge over finite alphabets R, C with the rate as the sole observable; it is not a Keccak-f[1600]-specific statement and the permutation/oracle are abstract uniform objects, as in the credited T2.5 distinguisher line. The absorb map is left implicit via the distinct query states a; the result is a counting/advantage frontier, not a differential-trail-weight bound. The sponge-world numerator (r)_q c^q and the q<=r frontier coincide with open PR #1635's related-IV count, so credit rests on the added random-oracle comparison and q>r collapse being judged a distinct contribution."
+}
