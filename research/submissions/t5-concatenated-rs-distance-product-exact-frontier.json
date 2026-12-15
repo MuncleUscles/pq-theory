@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 concatenated RS exact distance frontier: weight at least dOut*dIn with full extremal classification",
+  "claim": "Proves concatenated_rs_distance_exact_frontier over the BLS12-381 scalar field ZMod EthLib.Cryptography.Bls.Fr.modulus (EthLib KZG Reed-Solomon cell extension field), with Mathlib Finset Hamming weight ((Finset.range n).filter fun i => c i ≠ 0).card and concatenated weight as Finset.sum over Finset.range n of the inner block weights (and the general zero-preserving concatenated_distance_exact_frontier over an arbitrary alphabet, specialized through Finset weight/sum bridges): for an outer MDS/Reed-Solomon word c of length n and weight at least n+1-k, serially concatenated symbol-by-symbol through an inner encoding E of block length m that maps zero to the zero block and every nonzero symbol to a block of weight at least dIn > 0, the concatenated weight is at least (n+1-k)*dIn. Equality holds if and only if the outer word has weight exactly n+1-k and every nonzero outer symbol encodes to an inner block of weight exactly dIn. This classifies all extremal concatenated words.",
+  "novelty": "First exact distance frontier with extremal classification for serial Forney concatenation on this ledger. Open PR #831 proves only the lower bound D*delta for binary inner codes and states explicitly that exact minimum distance under attainment hypotheses is not characterized; this result closes exactly that gap in the zero-preserving weight form with MDS outer specialization: equality iff outer minimum weight and per-symbol inner minimum weight simultaneously. Distinct from Plotkin (u|u+v) parallel nesting (#1110, distance is a min, not a product) and tensor-RS product distance (#863, two-dimensional grid, no per-symbol extremal classification).",
+  "prior_art": [
+    {
+      "reference": "Open PR #831 t5-concatenated-code-distance: concatenated lower bound D*delta, binary inner code, cardinality preservation",
+      "relationship": "Closest prior. It proves the lower bound only and leaves attainment uncharacterized; this submission adds the equality frontier and full extremal classification in zero-preserving weight form with MDS outer case (n+1-k)*dIn."
+    },
+    {
+      "reference": "Open PR #1110 Plotkin (u|u+v) nested RS exact dimension and min weight",
+      "relationship": "Parallel nested construction whose distance is min(2(n-k1+1), n-k2+1); serial concatenation here multiplies distances and classifies extremals, a different construction and frontier."
+    },
+    {
+      "reference": "#863 Brakedown tensor RS distance product",
+      "relationship": "Tensor-product two-dimensional construction; no serial inner-block encoding and no per-symbol minimum-weight extremal classification."
+    },
+    {
+      "reference": "#690 RS puncturing/shortening; #429 interleaved GRS list capacity; credited rs-tensor-batching / rs-interleaved records",
+      "relationship": "Single-code parameter changes, interleaving, and batching thresholds respectively; none states the serial concatenation distance product or its equality case."
+    },
+    {
+      "reference": "Forney, Concatenated Codes (1966); MacWilliams & Sloane, The Theory of Error-Correcting Codes, ch. on concatenated codes",
+      "relationship": "Classical source of the concatenation construction and product distance bound; the machine-checked exact frontier with extremal iff classification is the contribution here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact distance frontier of Forney concatenated RS codes and extremal classification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Concatenated_error_correction_code",
+        "title": "Concatenated error correction code (Forney concatenation)",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Classical construction: outer code symbols encoded by an inner code; minimum distance multiplies. This submission formalizes the exact frontier and extremal classification.",
+        "priority_evidence": "Concatenation introduced by G. D. Forney Jr., Concatenated Codes (MIT Press, 1966); product distance bound is classical, equality classification formalized here."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "title": "Reed-Solomon error correction",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Outer MDS code with minimum distance n+1-k, used as the outer specialization dOut = n+1-k in the main theorem.",
+        "priority_evidence": "RS codes are MDS with distance n-k+1, classical since Reed & Solomon 1960; used here only through the minimum-weight parameter."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-14: credited ledger slugs (~300, concatenat/forney/justesen/zyablov zero hits), bricks index pq-theory 336 entries zero hits, GitHub open 474 + closed 592 PR titles; rescan before submission found open #831 (lower bound only, attainment explicitly uncharacterized) and #1110 Plotkin, both disclosed and distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-concatenated-rs-distance-product-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-concatenated-rs-distance-product-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cf472572d66dC33d2B729cF46589b3286bD3B24",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact concatenated distance frontier and extremal classification; root theorem stated over ZMod EthLib.Cryptography.Bls.Fr.modulus (pinned EthLib upstream declaration, BLS12-381 scalar field of the KZG Reed-Solomon cell extension) with Mathlib Finset.filter/card Hamming weight and Finset.sum concatenated weight, proved via a general-alphabet frontier lemma plus Finset weight/sum bridge lemmas; imports EthLib.Cryptography.Bls.Constants, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.Finset.Card, Mathlib.Data.ZMod.Basic. AI-assisted proof development; statement and prior-art differentiation reviewed against the credited ledger, bricks index, and open PRs."
+  },
+  "limitations": "Weight form with zero-preserving inner encoding; pairwise-distance form for arbitrary inner codes and cardinality preservation are covered by #831, not restated here. No list-decoding radius or proximity-gap consequence is proved; this fixes the exact distance frontier and extremals that such bounds build on. Outer code enters through its minimum weight n+1-k over ZMod EthLib.Cryptography.Bls.Fr.modulus, not through RS evaluation structure."
+}
