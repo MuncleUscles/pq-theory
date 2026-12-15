@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "set_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: monomial centre x^5 against\nRS(13,2) lines a*x+b over F_13, full domain.\nCensus over 169 codewords: 0:60, 1:58, 2:48, 5:3; gaps at 3,4;\nmaximizers (a,b) = (1,0), (3,0), (9,0). Kernel-checked by decide.\n-/\n\nnamespace Rs13X5Centre\n\ndef agree (a b : Nat) : Nat :=\n  ((List.range 13).filter\n    (fun x => (x ^ 5) % 13 == (a * x + b) % 13)).length\n\ndef pairs : List (Nat × Nat) :=\n  (List.range 13).flatMap (fun a => (List.range 13).map (fun b => (a, b)))\n\ndef census (t : Nat) : Nat :=\n  (pairs.filter (fun p => agree p.1 p.2 == t)).length\n\ntheorem rs13_x5_centre_spectrum :\n    (List.range 6).map census = [60, 58, 48, 0, 0, 3] := by\n  decide\n\ntheorem rs13_x5_centre_maximizers :\n    pairs.filter (fun p => agree p.1 p.2 == 5) = [(1, 0), (3, 0), (9, 0)] := by\n  decide\n\nend Rs13X5Centre\n\n#print axioms Rs13X5Centre.rs13_x5_centre_spectrum\n#print axioms Rs13X5Centre.rs13_x5_centre_maximizers\n",
+  "theorem": "Rs13X5Centre.rs13_x5_centre_spectrum",
+  "dependencies": []
+}
