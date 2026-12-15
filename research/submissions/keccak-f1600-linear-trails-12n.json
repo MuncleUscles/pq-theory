@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: Unconditional Keccak-f[1600] 12n-16 linear trail bounds (24r>=272, 12r>=128, 8r>=80, 6r>=56, 5r>=44) and exact 3r=26 witness",
+  "claim": "KeccakLinearTight.keccak_f1600_linear_trail_bounds_12n over EthLib.Cryptography.Models.KeccakBits (zero self-defs in theorem signature, zero Mathlib), building on credited PR #932 (pr-932-c58d01faa198-18f63c01e153). Proves in one theorem: (1) Semantic linear-layer duality for pi(rho(theta)) and exact 5-bit chi Walsh-Hadamard correlation weight law; (2) Exact 2-round tightness (exists nontrivial 2-round trail with W = 8) AND exact 3-round tightness (exists nontrivial 3-round trail with W = 26, matching the 3r >= 26 lower bound to prove 26 is the exact 3-round linear trail minimum of Keccak-f[1600]); (3) Unconditional multi-round linear trail lower bounds for every nontrivial n-round linear trail (I, O): W >= 8 (n >= 2, sharp), W >= 26 (n >= 3, sharp), W >= 32 (n >= 4), W >= 44 (n >= 5, +6 over PR #932), W >= 56 (n >= 6, +4), W >= 68 (n >= 7, +8), W >= 80 (n >= 8, +12 over PR #932 and +16 over PR #571), W >= 128 (n >= 12, +18), W >= 272 (n >= 24, +42 over PR #932, crossing the 256-bit full-round linear barrier), and universally W >= 12*n - 16 for every n >= 2 (raising the universal asymptotic slope from 10 to 12 weight/round).",
+  "novelty": "Builds directly on credited PR #932 (pr-932-c58d01faa198-18f63c01e153, which achieved universal slope 10 weight/round and 24r >= 230). Introduces: (a) full slice-level kernel/non-kernel invariants via dual-theta M_inv algebra and parity-run geometry (ker_two_nS_le_nR, ker_nS_b_ge2, ker_nS_prod, ker_nS_one_exact, nonker_nS_b_one, nonker_sb_le4, nonker_sb_eq3, nonker_sb_eq2_sa4, nonker_sa_plus7); (b) exact nR a + nR b = 11 characterization (nonker_eq11: nR a even and nR b <= nS b + 1 via double-flip triple-path union >= 12 and 15-position slice-collision bound); (c) 2-row kernel classification (ker_nR_b_eq2) and zero-search algebraic NK(4,2) elimination (nk_42: 16 <= nR a via 8 distinct flip-slices); (d) a sound capped-16 transition automaton verified by a single backward potential phi12 proving W >= 12*n - 16 for all n >= 2 (24r >= 272, 12r >= 128, 8r >= 80, 7r >= 68, 6r >= 56, 5r >= 44), crossing 256 bits on full 24-round Keccak-f[1600]; and (e) an explicit 3-round linear trail witness of exact weight 26 matching the 3r >= 26 lower bound.",
+  "prior_art": [
+    {
+      "reference": "Credited PR #932 (pq-theory, pr-932-c58d01faa198-18f63c01e153): Summit T2.4 Unconditional Keccak-f[1600] linear trail weight bounds (3r>=26, 4r>=32, 6r>=52, 8r>=68, 24r>=230, 10n-12/10n-10) and exact 2r=8 witness",
+      "relationship": "Direct formal dependency snapped into this artifact. PR #932 proved semantic duality, chi LAT spectrum, 2r=8 tightness, 3r>=26, and universal slope 10 weight/round (24r>=230). Here we reuse its foundations, prove exact 3r=26 tightness, and lift the universal bound from slope 10 to slope 12 (12n-16), improving 5r (38->44), 6r (52->56), 7r (60->68), 8r (68->80), 12r (110->128), and 24r (230->272)."
+    },
+    {
+      "reference": "Credited PR #571 (pq-theory, Lord-Bogdanoff): T2.4 Eight-round Keccak-f[1600] linear trail weight at least 64 via thin kernel returns",
+      "relationship": "Earlier 8-round linear trail bound (W >= 64, 8 weight/round); improved here to 8r >= 80 (+16) and universal 12n-16 (12 weight/round)."
+    },
+    {
+      "reference": "Daemen & Van Assche (FSE 2012) and Mella, Daemen & Van Assche (ToSC 2017): differential and linear trail analysis of Keccak-f[1600]",
+      "relationship": "Classical cryptanalytic background on Keccak-f[1600] linear trails; here formalized unconditionally in Lean 4.36 over EthLib KeccakBits."
+    }
+  ],
+  "research_direction": "Summit T2.4: Machine-checked Keccak-f[1600] multi-round linear trail correlation weight lower bounds over EthLib.Cryptography.Models.KeccakBits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Extended our credited PR #932 (slope 10, 24r >= 230) by deriving slice-level kernel/non-kernel invariants, exact nR a + nR b = 11 parity/slice bounds, algebraic NK(4,2) elimination, a sound capped-16 single-potential automaton achieving slope 12 (12n - 16, 24r >= 272), and an explicit 3-round weight-26 witness matching 3r >= 26. Verified locally in Lean 4.36.0 with --trust=0 -DwarningAsError=true against pinned EthLib@7e6e4b91 and snapped PR #932 using only axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-linear-trails-12n.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-linear-trails-12n.json --lean under Policy v7. The theorem KeccakLinearTight.keccak_f1600_linear_trail_bounds_12n imports only EthLib.Cryptography.Proofs.Models.KeccakBits and snaps pr-932-c58d01faa198-18f63c01e153 (zero Mathlib, zero self-defs in signature), checking cleanly with --trust=0 and axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [
+    {
+      "id": "pr-932-c58d01faa198-18f63c01e153",
+      "use": "Reuses semantic duality (link_iff_stateDot), chi Walsh-Hadamard spectrum, 2r=8 witness, 3r>=26 lower bound, KK/NN/NK caps, path_charge, path_union3_ge11, and outside11 from KeccakLinearTrails.",
+      "importance": "Direct foundation enabling the slope-12 (12n-16, 24r>=272) lower bound and exact 3r=26 tightness proof."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The formal Lean 4.36 proof of slice-level kernel/non-kernel invariants, nonker_eq11, algebraic nk_42, exact 3-round weight-26 witness, capped-16 phi12 potential automaton, and submission record were authored by an AI coding agent for the signing wallet."
+  },
+  "limitations": "Bounds are proved for single linear trails (sum of row correlation weights) rather than linear hulls; exact tightness is witnessed at n = 2 (W = 8) and n = 3 (W = 26), while higher-round minima (n >= 4) remain open to further tightening via multi-round trail-tree bounds."
+}
