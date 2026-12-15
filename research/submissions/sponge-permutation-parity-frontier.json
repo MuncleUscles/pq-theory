@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge permutation parity frontier — exact sign balance up to n-2 queries, determined at n-1 (formal)",
+  "claim": "SpongeParityFrontier.parity_frontier. Let alpha be a finite type with n = Fintype.card alpha, s a finset of queried inputs and f values injective on s (a transcript of q = |s| input-output pairs of a uniform permutation). Extensions are permutations agreeing with f on s. (1) If q + 2 <= n, the extensions split exactly evenly between even permutations (Equiv.Perm.sign = 1) and odd permutations (sign = -1): the parity advantage of any distinguisher seeing the transcript is exactly 0. (2) If q + 1 = n, the extension is unique, so parity is fully determined: advantage 1. Together: the sign statistic has a sharp iff query frontier at n-1, with exact balance at every smaller query count, for every transcript.",
+  "novelty": "This is a group-theoretic statistic, structurally distinct from everything credited or open nearby. The T2.5 sponge-distinguisher results on this track count cycle structure: derangement/fixed-point frontier (merged PR 1533), 2-cycle count (open PR 1827), return time (open PR 1760), subset-hit second moment (open PR 1811). Parity is none of those: it is the sign homomorphism Equiv.Perm.sign, a global multiplicative invariant invisible to cycle counts of any fixed length. It is also unrelated to the monomial-centre agreement spectra of T5. A title search of this repository for parity/sign-of-permutation/excedance distinguishers returned zero results. The contribution is the exact frontier law in the shape this track credits: exact balance for all transcripts below the threshold, iff sharpness at the threshold, proved by the swap involution on two unqueried values.",
+  "prior_art": [
+    {
+      "reference": "Summit T2.5 derangement frontier, merged PR 1533 on this track",
+      "relationship": "Neighbouring sponge distinguisher counting fixed points (cycle structure). This result counts sign, a different statistic; no statement or proof is reused."
+    },
+    {
+      "reference": "Summit T2.5 2-cycle distinguisher, open PR 1827; return-time distinguisher, open PR 1760; subset-hit distinguisher, open PR 1811",
+      "relationship": "Open neighbouring cycle-structure/second-moment distinguishers. Parity is orthogonal to all three statistics; cited to delimit territory, not built upon."
+    },
+    {
+      "reference": "Classical fact that a transposition flips permutation sign (Mathlib Equiv.Perm.sign_swap)",
+      "relationship": "Standard background used in the proof; no priority claimed for sign of a swap. The frontier statement for transcripts is the contribution."
+    }
+  ],
+  "research_direction": "T2.5: exact sponge/permutation distinguisher frontiers — sign statistic query threshold",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for permutation sign.",
+        "reference": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Sign.html",
+        "relationship": "Background on Equiv.Perm.sign and sign of a swap; the transcript parity frontier is proved here from first principles via the swap involution.",
+        "title": "Mathlib: sign of a permutation"
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PR titles (2026-12-16) for parity, sign of permutation and excedance distinguishers: zero results. Nearest neighbours are cycle-structure sponge distinguishers: derangement frontier merged PR 1533, 2-cycle open PR 1827, return-time open PR 1760, subset-hit open PR 1811. No sign-statistic frontier was found. Search is title-based and not exhaustive. Statement verified by brute force n=2..7 and formalized in Lean 4.36/Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-permutation-parity-frontier.json",
+    "reproduce": "Run pnp check research/submissions/sponge-permutation-parity-frontier.json --lean under Policy v7. Select SpongeParityFrontier.parity_frontier; conjuncts are exact even/odd extension balance for q+2<=n and extension uniqueness at q+1=n. Compiled locally Lean 4.36 + Mathlib, axioms exactly [propext, Classical.choice, Quot.sound]; brute-force verified n=2..7 for all transcripts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the exact parity query frontier for permutation transcripts, verified it by brute force for n=2..7, and wrote the Lean 4.36/Mathlib formalization (swap involution on two unqueried values for balance; singleton-complement argument for uniqueness at n-1)."
+  },
+  "limitations": "Finite permutation on a single finite type; transcript modelled as values injective on the queried input set (adaptive querying does not change the extension set for a realized transcript). Only the sign statistic is treated; joint statistics of sign with cycle counts, and the random-function comparison distribution, are not claimed. The balance statement is exact counting of extensions, from which advantage 0/1 follows for the uniform permutation."
+}
