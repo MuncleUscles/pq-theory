@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "IPA/Bulletproofs inner-product folding exact frontier: 2 challenges extract halves, 3 pin (L,c,R), sub-threshold classified",
+  "research_direction": "T5 polynomial commitments / RS proximity IOPs: exact extraction frontier of IPA inner-product folding",
+  "claim": "IpaFold.result: over any field F, for the Bulletproofs/IPA fold of vector halves aL,aR,bL,bR : Fin m -> F at challenge x, foldA x aL aR = x*aL + x^-1*aR and foldB x bL bR = x^-1*bL + x*bR, with ip the inner product and foldedIp L c R t = c + t*L + t^-1*R: (1) Completeness identity: for x != 0, ip (foldA x aL aR) (foldB x bL bR) = foldedIp (ip aL bR) (ip aL bL + ip aR bR) (ip aR bL) (x^2), i.e. the folded inner product is c + x^2*L + (x^2)^-1*R with cross terms L = <aL,bR>, R = <aR,bL>. (2) Extraction threshold: two challenges x,y != 0 with x^2 != y^2 determine the halves uniquely - any two pairs of halves with equal folds at both challenges are equal - with explicit recovery aL i = (x*foldA x aL aR i - y*foldA y aL aR i)/(x^2 - y^2) (auxiliary theorem recovery_left in the same source). (3) One-challenge ambiguity classified exactly: foldA x aL aR = foldA x aL' aR' iff aL' = aL + t and aR' = aR - x^2*t for some vector t, so one transcript never binds the halves and the ambiguity is exactly m-dimensional. (4) Degenerate sign pair (auxiliary theorem fold_neg): foldA (-x) aL aR = - foldA x aL aR, so {x,-x} carries one challenge of information; extraction needs x^2 != y^2, not merely x != y. (5) Three distinct nonzero squared challenges t1,t2,t3 pin the cross-term triple: foldedIp L c R ti = foldedIp L' c' R' ti for i=1,2,3 forces (L,c,R) = (L',c',R'), in particular the claimed inner product c is forced. (6) Two-challenge ambiguity classified exactly: equality at two distinct nonzero t1,t2 holds iff (L',c',R') = (L+s, c - s*(t1+t2), R + s*(t1*t2)) for some scalar s, so two challenges never pin the triple and the ambiguity is exactly one-dimensional. (7) One-challenge inner-product sharpness: for every x != 0 and every claimed c' there are L',R' with foldedIp L' c' R' (x^2) equal to the honest folded value, so a single folded check binds neither the halves nor the claimed inner product. Hence 2 distinct-squared challenges is the exact extraction threshold for the halves and 3 is the exact pinning threshold for (L,c,R), with all sub-threshold ambiguity classified.",
+  "novelty": "First IPA / Bulletproofs inner-product-argument result in pq-theory: triple dedup on 2026-12-15 found no credited slug, submission or artifact mentioning bulletproof or inner product (352 credited submissions), no bricks-index match for bulletproof (377 indexed bricks, 0 matches; inner-product matches are unrelated T1 QROM cards), and no open or merged PR for bulletproof or inner product argument (GitHub search total 0 for both). The credited folding cards are Reed-Solomon domain folding (FRI/BaseFold/DeepFold/WHIR/STIR: folding evaluations on a domain with correlated agreement), a different structure from IPA vector folding with the reciprocal challenge pairing x/x^-1, cross terms L,R, and extraction from two transcripts. It is also distinct from the KZG quotient-opening family (trapdoor evaluation, no folding) and from logUp lookup (inverse sums over a table): here the new content is the exact two-level threshold - 2 challenges with distinct squares extract the halves while 1 challenge (or the sign pair {x,-x}) leaves an exactly classified m-dimensional ambiguity (t, -x^2 t), and 3 distinct squared challenges pin (L,c,R) while 2 leave an exactly classified one-dimensional ambiguity along (1, -(t1+t2), t1*t2). This is the algebraic extraction-soundness core of discrete-log polynomial/vector commitments used inside proximity IOPs, stated with explicit recovery formulas rather than as an asymptotic soundness error.",
+  "limitations": "Algebraic layer only: the Pedersen/vector-commitment group instantiation, discrete-logarithm hardness, Fiat-Shamir transform, and zero-knowledge blinding are not modelled; the fold equations are what those reduce to. One folding round is analysed (halves of length m); the k-round recursion composes this round, and the sign-vector coefficient analysis of the full recursion is not claimed. Challenges are field elements with x != 0; soundness error over random challenges (at most 2/|F| bad squares per round) is a direct corollary but is not stated as a probability. No claim about concrete parameter sizes or curve choice.",
+  "prior_art": [
+    {
+      "reference": "B. Bünz, J. Bootle, D. Boneh, A. Poelstra, P. Wuille, G. Maxwell, Bulletproofs: Short proofs for confidential transactions and more, IEEE S&P 2018",
+      "relationship": "Defines the inner-product argument whose fold (a' = x*aL + x^-1*aR, cross terms L,R) is formalized here; the paper's extraction is computational under discrete log, while this result is the exact algebraic threshold and ambiguity classification of the fold itself."
+    },
+    {
+      "reference": "pq-theory credited submission rs-basefold-folding-sumcheck-soundness",
+      "relationship": "Closest folding card: Reed-Solomon domain folding with sumcheck for proximity. Different folding structure (evaluations on a domain, correlated agreement); no reciprocal challenge pairing, cross terms, or two-transcript extraction of vector halves."
+    },
+    {
+      "reference": "pq-theory credited submission logup-lookup-multiplicity-challenge-budget",
+      "relationship": "Challenge-budget classification for the logUp inverse-sum lookup argument. Different argument family (table multiplicities vs vector halves and inner-product cross terms); the two-level 2-vs-3 threshold and sign-pair degeneracy here have no analogue there."
+    },
+    {
+      "reference": "pq-theory credited submission rs-deepfold-ood-quotient-folding-soundness",
+      "relationship": "DEEP quotient folding in RS IOPs. Quotienting by (X-z) over a domain is unrelated to IPA halves folding; no extraction or cross-term pinning statement is shared."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ipa-inner-product-folding-extraction-exact-frontier.json",
+    "reproduce": "Local: lake env lean --trust=0 on the artifact source with imports [Mathlib.Tactic] under Lean 4.36.0; exit code 0; #print axioms IpaFold.result shows only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Muse (Muse Spark 1.3) identified IPA/Bulletproofs inner-product folding as an uncovered structure family in pq-theory by triple dedup (credited ledger, bricks index, GitHub PR search), formulated the exact two-level extraction/pinning threshold with classified sub-threshold ambiguity, and wrote the complete Lean proof."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by triple dedup against credited ledger slugs/submissions/artifacts, bricks index, and GitHub open/merged PR search on 2026-12-15: folding in the track is exclusively Reed-Solomon domain folding (FRI/BaseFold/DeepFold/WHIR/STIR); no IPA, Bulletproofs, inner-product argument, cross-term, or two-transcript extraction result exists in the track.",
+    "sources": [
+      {
+        "authors": [
+          "B. Bünz",
+          "J. Bootle",
+          "D. Boneh",
+          "A. Poelstra",
+          "P. Wuille",
+          "G. Maxwell"
+        ],
+        "title": "Bulletproofs: Short proofs for confidential transactions and more",
+        "reference": "https://eprint.iacr.org/2017/1066",
+        "priority_evidence": "Original inner-product argument: recursive folding a' = x*aL + x^-1*aR with cross terms L = <aL,bR>, R = <aR,bL> sent each round, logarithmic-size inner-product proofs.",
+        "relationship": "Defines the fold formalized here; the exact 2-vs-3 challenge thresholds and sub-threshold ambiguity classifications are not stated in the paper."
+      },
+      {
+        "authors": [
+          "J. Bootle",
+          "A. Cerulli",
+          "P. Chaidos",
+          "J. Groth",
+          "C. Petit"
+        ],
+        "title": "Efficient zero-knowledge arguments for arithmetic circuits in the discrete log setting",
+        "reference": "https://eprint.iacr.org/2016/263",
+        "priority_evidence": "Recursive inner-product / vector commitment folding in the discrete-log setting that Bulletproofs builds on.",
+        "relationship": "Background for the extraction-from-two-transcripts structure; no result is imported from it."
+      }
+    ]
+  }
+}
