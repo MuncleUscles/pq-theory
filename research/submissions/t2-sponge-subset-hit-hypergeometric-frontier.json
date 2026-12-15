@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge subset-hit frontier: hypergeometric support, mean-blind second-moment deficit, all-hit certainty iff q>a (formal)",
+  "claim": "SH.result proves in Lean 4.36.0 with Mathlib imports (root statement over Nat.choose, Nat.descFactorial and Finset.sum) the exact subset-hit law for the ideal-permutation sponge distinguisher (Summit T2.5, tightness of the sponge bound). Fix a subset S of rate values; q distinct one-block absorb queries give an ordered injective q-tuple of states, with a=s*C hit states (rate part in S, s=|S|, C the capacity alphabet size) and b=(R-s)*C miss states. cnt q a b t = q.choose t * a.descFactorial t * b.descFactorial (q-t) counts tuples with exactly t hits. Proved for all q,a,b,t: (1) exact support 0<cnt q a b t iff t<=q, t<=a and q-t<=b; (2) total over t is (a+b).descFactorial q; (3) first moment sum cnt*t = q*a*(a+b-1).descFactorial (q-1), so the mean hit count matches the random function exactly (the test is mean-blind); (4) second factorial moment sum cnt*t*(t-1) = q*(q-1)*(a*(a-1))*(a+b-2).descFactorial (q-2), the exact finite-population deficit against the random function; (5) first-query recursion cnt (q+1) a b (t+1) = a*cnt q (a-1) b t + b*cnt q a (b-1) (t+1); (6) all-hit count cnt q a b q = a.descFactorial q, which is 0 iff a<q: at q=s*C+1 queries an all-hit transcript is impossible for the sponge while the random function produces it with probability (s/R)^q>0, an exact certainty threshold; (7) two-query normalized deficit exactly a*(a+b)*b, i.e. (a+b)^2*cnt 2 a b 2 + a*(a+b)*b = (a+b).descFactorial 2 * a^2, strict iff both pools are nonempty. Consequence: subset-hit counting is a mean-blind distinguisher whose advantage is exactly the second-moment deficit, with a sharp query threshold q=s*C+1 for certainty.",
+  "novelty": "Subset-hit counting is a distinct sponge distinguisher statistic from those already on this ledger: collision/birthday tests record only whether two rate outputs coincide, the parity test records the hit count modulo 2 for a half-size subset, the additive-sum test records the sum of rate values in ZMod R, and the output-difference test records one pair difference. Here the full hit-count distribution for an arbitrary subset S is determined exactly: support iff, total, first moment (mean identical to the random function, so no first-moment test can work), second factorial moment with exact deficit, first-query recursion, and the all-hit certainty threshold q>s*C with the exact two-query deficit a*(a+b)*b. The parity readout is the mod-2 shadow of the s=R/2 case; the full law, arbitrary s, moment deficit and certainty threshold are not implied by any single prior test and are proved here in one statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1505",
+      "relationship": "Open: sponge parity-test frontier, odd query counts blind. Records hit count mod 2 for one parity bit; no full distribution, arbitrary subset, moments or certainty threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1781",
+      "relationship": "Open: sponge additive-sum frontier in ZMod R, coprime queries blind. Sum statistic over the rate group; subset-hit counts are a different statistic with different support and threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1711",
+      "relationship": "Open: two-query sponge output-difference distinguisher, exact pair counts. One pair difference; here q-query hit-count law for arbitrary q and subset size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Closed: exact advantage of the all-pairs sponge birthday distinguisher. Collision existence among outputs; hit counts against a fixed subset are not determined by collision data."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Closed: threshold where the output-collision test is the optimal distinguisher for aligned sponge probes. Optimality of the collision test, not the subset-hit distribution or its mean-blindness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/366",
+      "relationship": "Closed: sponge capacity collision-count moments, first and second factorial moments of collisions. Moments of the collision count, not of subset hits; no support iff or all-hit threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Closed: explicit sponge capacity birthday distinguisher, advantage >=1/3 at q^2 ~ 2|C|. Birthday collision mechanism; subset-hit advantage is second-moment deficit with certainty only at q>s*C."
+    }
+  ],
+  "research_direction": "Summit T2.5: explicit sponge distinguisher and tightness of the sponge bound via exact subset-hit hypergeometric law.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Chosen after our pq-theory #1457 (single chi-row conditional-differential budget) was merit-rejected 2026-12-15 as off-ladder: Summit T2 requires multi-round trail-weight bounds or companion sponge distinguishers, so this candidate is a T2.5 sponge distinguisher with exact frontier. Duplicate check 2026-12-16: refreshed credited research slugs on the research branch (446 slugs) scanned for subset, hypergeometric, hit, occupancy, binomial (no subset-hit/hypergeometric slug); GitHub PR searches in MuncleUscles/pq-theory for 'sponge hypergeometric', 'sponge subset hit count', 'sponge binomial variance distinguisher', 'sponge output count in subset', 'sampling without replacement sponge' all returned no matching PR; nearest records are the prior_art entries (parity, additive-sum, output-difference, birthday/collision tests), each distinguished in novelty. Verified this author had 0 open pq-theory PRs before opening (track open limit 1). Formalized from scratch with Mathlib Nat.choose/Nat.descFactorial/Finset.sum root statement: support iff, Vandermonde total, first and second factorial moments by term-shift identities, first-query recursion, all-hit threshold, two-query deficit."
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-sponge-subset-hit-hypergeometric-frontier.json",
+    "kind": "formal",
+    "reproduce": "Locally the artifact source compiles with Lean 4.36.0 --trust=0 exit 0 against Mathlib v4.36.0, no sorry/native_decide/bv_decide, and #print axioms SH.result reports exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "AI-assisted: duplicate check against credited slugs and open/closed pq-theory PRs; subset-hit hypergeometric frontier design (support, moments, recursion, certainty threshold, two-query deficit); Mathlib formalization over Nat.choose/Nat.descFactorial/Finset.sum.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a"
+  },
+  "limitations": "Ideal-permutation sponge model with q distinct one-block absorb queries; no Keccak-specific structure beyond the state pool split a=s*C, b=(R-s)*C is used. At feasible query counts the advantage is the exact second-moment deficit (birthday scale in the pool size), and the certainty threshold q>s*C+1 is impractical at Keccak-256 parameters; the result quantifies the exact law and threshold rather than giving a practical attack. Multi-block/adaptive query strategies and squeeze-phase statistics are not covered."
+}
