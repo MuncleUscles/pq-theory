@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Bent existence exact dichotomy anchored to EthLib Keccak chi: bent iff even dimension, chi coordinate Walsh peak exactly 256",
+  "claim": "Summit T2 (Keccak differential/linear territory): when do bent Boolean functions exist, and how large is the linear-approximation bias of Keccak's only nonlinear layer? The root theorem is a three-part conjunction with 0 hypotheses. (1) Anchor to the pinned upstream declaration: for every EthLib.Cryptography.Hash.Keccak.State A, (chi A).a0 = A.a0 ^^^ (~~~A.a1 &&& A.a2), the lane-0 formula of EthLib's Keccak chi. (2) Exact bent existence dichotomy: with W the Walsh transform (W n f a = sum over the boolean cube of (-1)^(f x + a.x), proved in the source) and Bent n f meaning every Walsh value squares to 2^n, no bent function exists in any odd dimension 2m+1 (for every m and every f), and the inner-product function ip x = x1x2 + x3x4 + ... is bent in every even dimension 2m. So bent functions exist if and only if the variable count is even, with the extremal construction named. (3) Exact Walsh peak of the chi coordinate bit chiBit x = x0 xor ((not x1) and x2), the bit form of the anchor lane formula: every mask a in grid 5 has W 5 chiBit a squared at most 256, and 256 is attained; max |W| = 16 on 5 bits, correlation exactly 1/2. The source also proves the Parseval identity and the bent characterization used internally, but the root claim is the existence dichotomy plus the chi coordinate peak.",
+  "novelty": "Rescanned 2026-12-15 across all open pq-theory PR titles: Walsh work on this track prices the chi row spectrum (#423), iterated chi spectrum (#1399), plateaued support size (#1518), nonlinearity/bent optimality (#1389), RM covering radius (#930) and BLR acceptance (#936). None states the bent existence parity classification - no bent function in any odd dimension, explicit inner-product bent function in every even dimension - and none prices the Walsh peak of the single chi coordinate bit anchored to EthLib's chi lane formula. This submission is that exact dichotomy (existence iff even, 0 hypotheses) plus the exact chiBit peak 256 (correlation 1/2), binding the classification to Keccak's nonlinear layer for T2 linear cryptanalysis. It is not a parameter variant, census, or restatement of the plateaued or nonlinearity frontiers: those take a spectrum or a nonlinearity quantity as given, while this classifies for which dimensions a flat Walsh spectrum can exist at all and names the extremizer.",
+  "prior_art": [
+    {
+      "reference": "Open PR #1389: Boolean nonlinearity Walsh-Parseval frontier (Parseval, max-correlation nonlinearity, affine iff, bent optimality)",
+      "relationship": "Closest neighbor: prices nonlinearity and bent optimality given a function. It does not classify existence by dimension parity (no odd-dimension impossibility, no even-dimension construction) and does not price the chi coordinate bit peak. This root deliberately omits the Parseval/nonlinearity conjuncts to avoid duplicating #1389."
+    },
+    {
+      "reference": "Open PR #1518: plateaued Walsh spectrum exact support frontier, bent case full support",
+      "relationship": "Abstract list-of-coefficients support law: plateaued amplitude A with Parseval total forces support size, bent case full support. It assumes a plateaued spectrum exists; it does not prove bent functions cannot exist in odd dimension or construct them in even dimension, and has no chi coordinate statement."
+    },
+    {
+      "reference": "Open PR #423: exact Walsh spectrum of the Keccak chi row, interval-mask dichotomy (correlation 1/2 vs 1/4)",
+      "relationship": "Spectrum of the full 5-bit chi row map (vectorial). This submission prices the single coordinate bit chiBit peak (max |W| = 16, squared 256) and the general bent existence dichotomy; neither statement implies the other."
+    },
+    {
+      "reference": "Open PR #1399: exact Walsh spectrum of two iterated Keccak chi layers, maximum correlation 3/4",
+      "relationship": "Iterated chi o chi row spectrum. Different map (two layers, vectorial) and no bent existence classification."
+    },
+    {
+      "reference": "Open PR #930: exact covering radius of RM(1,2t) via Walsh Parseval, bent words attain the radius",
+      "relationship": "Covering radius of first-order Reed-Muller codes; bent functions appear as extremal words in even dimension 2t. It does not prove odd-dimension nonexistence or the chiBit peak."
+    },
+    {
+      "reference": "Open PR #936: exact BLR linearity test on the binary cube, cubic Walsh acceptance identity",
+      "relationship": "Property-testing acceptance identity. No bent existence classification and no chi coordinate spectrum."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak linear cryptanalysis: bent existence parity classification and exact Walsh peak of the chi coordinate bit.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-15 all open pq-theory PR titles for bent/walsh/parseval: hits #1518, #1389, #1399, #936, #930, #919, #815, #423, each distinguished in prior_art; credited slugs (352) and merged title search for bent/parseval/nonlinearity had zero hits in the earlier scan. The dichotomy and chiBit peak were derived directly in core Lean; the anchor conjunct restates the pinned EthLib Keccak chi lane-0 formula (EthLib@7e6e4b91). Search limits: titles and slugs only, not full PR bodies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bent-walsh-exact-frontier.json",
+    "reproduce": "Bundle imports [EthLib.Cryptography.Hash.Keccak] under Policy v7 pins (Lean 4.36.0). Core part verified locally with elan lean --trust=0 (exit 0, about 5 seconds; axioms only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide); chiBit peak is a decide over the 32 masks. Anchor conjunct is definitional (rfl) from EthLib's chi definition. Hosted checker reruns the full bundle."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65B6599f5afa83eaff02f81367F2Cbe01C97fE85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the bent existence dichotomy statement (odd-dimension impossibility for all f, inner-product construction in every even dimension) and the exact chi coordinate Walsh peak, anchored the root to EthLib's Keccak chi lane formula, wrote the complete Walsh/Parseval proof in core Lean, and verified it locally with lean --trust=0."
+  },
+  "limitations": "The Walsh model is over List Bool assignments with the recursive transform W (bridge to the cube-sum form is proved in the source); it is not stated over EthLib lane words, so applying the chiBit peak inside a full Keccak-f[1600] linear trail needs the usual bit-slicing transport. Bent existence is classified by parity only; enumeration/classification of bent functions within an even dimension and plateaued spectra are covered by other work (#1518, #1389), not here. The chiBit peak is for the single coordinate bit, not the vectorial chi row spectrum (#423) or iterated layers (#1399)."
+}
