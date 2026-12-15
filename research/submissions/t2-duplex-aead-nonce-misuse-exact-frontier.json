@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: duplex AEAD nonce-misuse exact frontier over pinned EthLib Keccak sponge State lanes, keystream reuse, tag separation and transplant dichotomy",
+  "claim": "Summit T2 sponge-companion result anchored to pinned EthLib@7e6e4b91 EthLib.Cryptography.Hash.Keccak (imports [EthLib.Cryptography.Hash.Keccak]): the duplex AEAD mode whose initial rate/capacity pair is read off lanes a0/a1 of a pinned EthLib Keccak-f[1600] sponge State (nonce in the rate lane, key in the capacity lane), pi any permutation of the rate/capacity pair with inverse, associated-data blocks xored into the rate part followed by pi, encryption squeezing one rate block as keystream and the capacity part as tag. Theorem Contribution.duplex_aead_nonce_misuse_frontier: (1) nonce reuse with the same associated data reuses the keystream exactly: c xor c' = p xor p', one known plaintext recovers the other, and c = c' iff p = p'. (2) Keystream-and-tag equality is equivalent to equality of the pre-squeeze absorbed states, so a keystream collision between distinct absorbed states is always separated by the tag. (3) Distinct initial lane pairs with the same associated data diverge at the absorbed state for every associated-data length, hence any keystream collision across distinct nonces/keys has distinct tags. (4) The last associated-data block is bound exactly: absorbed states after a common prefix agree iff the final blocks agree. (5) A ciphertext/tag pair transplants to another initial state, associated data and plaintext (same plaintext) only if the absorbed states agree, so transplant across distinct nonces is impossible.",
+  "novelty": "Exact nonce-misuse frontier for the duplex/Keyak-style AEAD mode on the T2 sponge-companion rung, anchored to the pinned EthLib Keccak sponge State: credited sponge work bounds distinguishing advantage (incl. credited pq-duplex-inverse-probe-optimal-advantage) and open #1199 states a duplex AEAD nonce-reuse frontier (prefix xor leakage, rate-offset merge iff, capacity non-merge, core-only); this anchored version packages instead the exact keystream-reuse identity, known-plaintext recovery, tag-separation iff, absorbed-state divergence for distinct initial lane pairs, last-block binding and transplant impossibility as one frontier with no probability or asymptotic loss. This replaces the earlier core-only statement of the same result (cap-closed PR #1239) with a root theorem over pinned EthLib declarations.",
+  "prior_art": [
+    {
+      "reference": "Cap-closed pq-theory PR #1239 t2-duplex-aead-nonce-misuse-exact-frontier (same authors, core-only root)",
+      "relationship": "Earlier core-only version of this exact frontier; superseded before claiming by this EthLib-anchored root so the root statement uses a pinned upstream declaration. Do not claim both."
+    },
+    {
+      "reference": "Credited pq-theory sponge/duplex slugs and open sponge-distinguisher PRs (T2/T2.5)",
+      "relationship": "Sponge advantage bounds treat security of the underlying sponge; this result is the exact AEAD nonce-misuse layer above it."
+    },
+    {
+      "reference": "MonkeyDuplex/Keyak duplex AEAD constructions (Keccak team)",
+      "relationship": "External constructions define the duplex mode formalized here; the exact misuse frontier over pinned EthLib State lanes is proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1199",
+      "relationship": "Open competing duplex AEAD nonce-reuse exact frontier: prefix xor leakage, rate-offset merge iff, capacity non-merge (core-only root, no EthLib). Distinct clauses here: keystream/tag equality iff absorbed-state equality (tag separation), divergence for distinct EthLib State lane pairs at every AD length, last-block binding iff, and transplant impossibility across distinct initial states, over pinned EthLib Keccak State lanes a0/a1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1112",
+      "relationship": "Closed unmerged duplex AEAD nonce-reuse frontier; earlier same-mode attempt, not credited and not EthLib-anchored."
+    },
+    {
+      "reference": "Credited pq-theory slug pq-duplex-inverse-probe-optimal-advantage",
+      "relationship": "Credited duplex distinguishing-advantage bound; security advantage of the duplex permutation layer, not the exact AEAD nonce-misuse identities proved here."
+    }
+  ],
+  "research_direction": "Summit T2: sponge distinguishers - exact duplex AEAD nonce-misuse frontier over EthLib Keccak State",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keyak.html",
+        "title": "Keyak / MonkeyDuplex duplex AEAD",
+        "relationship": "Defines the duplex mode whose nonce-misuse frontier is formalized over pinned EthLib Keccak State lanes.",
+        "priority_evidence": "Keyak predates this work and specifies the mode; exact misuse identities are not machine-checked there.",
+        "authors": [
+          "Keccak team"
+        ]
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib",
+        "title": "Pinned EthLib Keccak-f[1600] State",
+        "relationship": "Pinned sponge State whose a0/a1 lanes carry nonce/key in the root theorem.",
+        "priority_evidence": "Pinned upstream declaration; the frontier theorem is new.",
+        "authors": [
+          "ethereum"
+        ]
+      }
+    ],
+    "discovery_basis": "Re-anchoring of cap-closed reserve PR #1239 after keccak #1422 target-rule rejection (root must use pinned upstream non-stdlib declaration); same family, EthLib-anchored root, new PR required after claim #1236 is decided (cap)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-duplex-aead-nonce-misuse-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t2-duplex-aead-nonce-misuse-exact-frontier.json --lean with the pinned Policy v7 verifier; locally verified under Lean 4.36.0 --trust=0, axioms only propext, Classical.choice, Quot.sound (or a subset)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup, authored the exact frontier statement and complete Lean proof, re-anchored the root to pinned EthLib Keccak State lanes, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Abstract duplex model over pinned EthLib State lanes with pi an arbitrary permutation of the rate/capacity pair; it does not instantiate pi as EthLib keccakF, prove Keccak-f invertibility, or bound distinguishing advantage. It proves the exact nonce-misuse identities and separation frontier, not AEAD security under fresh nonces."
+}
