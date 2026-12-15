@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Reed-Solomon batch opening: exact challenge frontier, prescribed bad sets, seed restriction and reuse bounds",
+  "claim": "Reed-Solomon batch-opening exact challenge frontier over the upstream CompPoly.ReedSolomon.Domain (evaluation points injective by Domain.node_injective), at every finite field F and every batch size m>0. A verifier batches m evaluation claims about a committed Reed-Solomon message polynomial into one power-challenge check; with claim errors e:Fin m->F, e nonzero, BO.result proves: (1) the bad challenges are exactly the roots of the error polynomial sum_i e_i r^i=0 and there are at most m-1 of them; (2) sharpness with prescribed bad set: every set S of fewer than m field elements is exactly the bad-challenge set of some nonzero error vector; (3) a uniform vector challenge accepts on exactly q^(m-1) of q^m challenges (q=|F|), so the one-element seed of the power challenge costs the factor m-1 against the m-element vector seed; (4) challenge reuse across t batches accepts on at most t*(m-1) challenges, while independent challenges accept on at most (m-1)^t challenge tuples; (5) seed restriction: for a challenge drawn from a seed set S, at most min(|S|,m-1) seeds are bad for any nonzero error vector, and this is exact: some nonzero error vector has exactly min(|S|,m-1) bad seeds in S. Self-contained, dependencies [].",
+  "novelty": "No batch-opening / evaluation-claim challenge result exists on this track: bricks queries (batch opening evaluation claims challenge roots, polynomial batching seed length soundness reuse, random linear combination evaluation claims Reed Solomon, challenge reuse batch opening frontier) all matched 0 on 2026-12-15, and GitHub full-text search of pq-theory for batch opening evaluations, evaluation claims random combination, Schwartz-Zippel batching, DEEP FRI out of domain sampling and quotient polynomial opening soundness returned 0 PRs for batch opening. Closest work batches words, not evaluation claims: same-seed Reed-Solomon word batching and binary folding challenge counts (#326), local linear batching rigidity at a proximity threshold (#179), sumcheck correlated-agreement batching (#915), and tensor batching of 2^m words (#143) all concern joint agreement of batched words under a seed, not the exact bad-challenge set of a batch of evaluation claims. The exact frontier package -- prescribed bad-challenge sets of every size below m, the q^(m-1) vector-challenge count against the m-1 power-challenge count, reuse t*(m-1) versus independent (m-1)^t, and the exact min(|S|,m-1) seed-restriction law -- is new for the T5 Reed-Solomon proximity ladder and pins the challenge-size and challenge-reuse soundness of batch opening, the evaluation-claim primitive underneath FRI/PCS proximity proofs. The polynomial root bound is classical and disclosed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/326",
+      "relationship": "Closed: sharp distinct challenge count for same-seed Reed-Solomon word batching and binary folding without a common agreement support. Word-batching/correlated-agreement observable; no evaluation-claim error polynomial, no prescribed bad-challenge sets, no vector-challenge q^(m-1) count, no seed-restriction min(|S|,m-1) law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/179",
+      "relationship": "Closed: rigidity of local linear batching encoders preserving one Reed-Solomon joint agreement threshold. Encoder-classification observable for batched words; this result is the exact challenge frontier for batching m evaluation claims into one check."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/915",
+      "relationship": "Open: cyclic-subgroup univariate sumcheck with correlated-agreement sumcheck batching. Sumcheck batching of words; no batch-opening challenge root set, reuse-versus-independent tuple bound, or seed-set restriction law."
+    },
+    {
+      "reference": "research/submissions/rs-power-batch-sharpness.json (credited, pq-theory research ledger)",
+      "relationship": "Credited: sharp power-batching correlated agreement for a batch of words, exceptional challenge sets of size r-1 for joint agreement on a support. Word-batching observable: challenges where the batched word agrees with a codeword. This result batches evaluation claims: challenges where the error polynomial vanishes, with prescribed bad sets, vector-challenge count, reuse and seed-restriction laws."
+    },
+    {
+      "reference": "Ben-Sasson et al., DEEP-FRI (2019) and FRI proximity proofs; polynomial root bound (Schwartz-Zippel) is classical",
+      "relationship": "Classical context: Reed-Solomon proximity proofs batch evaluation claims with random challenges, and a nonzero degree-(m-1) error polynomial has at most m-1 roots. Disclosed; novelty claimed only for the exact frontier package (prescribed bad sets, vector-versus-power seed cost, reuse versus independent bounds, exact seed-restriction law) formalized over the upstream CompPoly Reed-Solomon domain for T5."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: batch-opening challenge frontier, seed restriction and reuse",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/326",
+        "title": "Sharp distinct challenge count and square-sum criterion for Reed-Solomon batching and binary folding with one seed",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest batching result on the track; batches words under a seed for joint agreement, not evaluation claims into one challenge check.",
+        "priority_evidence": "PR #326 closed on pq-theory; bricks and GitHub searches 2026-12-15 for batch opening / evaluation claims / Schwartz-Zippel batching returned 0 matches on pq-theory."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2019/132/",
+        "title": "DEEP-FRI: Sampling Outside the Box Improves Soundness",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Lior Goldberg",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "T5 ladder context: FRI/PCS proximity proofs batch evaluation claims with random challenges. No priority claimed over the classical root bound.",
+        "priority_evidence": "Published 2019; only the exact challenge frontier package for batch opening is claimed."
+      }
+    ],
+    "discovery_basis": "Track scan 2026-12-15 for a second pq-theory reserve avoiding sponge/MAC and coded-DAS/RS spot-check families: chi-differential, DEEP quotient, correlated-agreement and folding faces are occupied by open PRs, while bricks queries and GitHub search for batch opening evaluation claims matched 0; the exact challenge frontier is formalizable with Mathlib polynomial roots and linear algebra, anchored to CompPoly.ReedSolomon.Domain."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-batch-opening-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5, CompPoly pin afb9b136: prepend the two imports to the artifact source and compile with lake env lean -DwarningAsError=true --trust=0; kernel check passes and #print axioms BO.result gives [propext, Classical.choice, Quot.sound]. Locally: pnp format both JSON files, then pnp check research/submissions/pq-theory-batch-opening-frontier.json (static)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Batch-opening challenge model over the upstream CompPoly Reed-Solomon domain, bad-challenge root characterization and m-1 bound, prescribed bad-set sharpness construction, exact q^(m-1) vector-challenge count via rank-nullity, challenge-reuse and independent-tuple bounds, exact min(|S|,m-1) seed-restriction law with sharpness, and the full Lean formalization were produced for this submission. The polynomial root bound is classical prior art and disclosed as such."
+  },
+  "limitations": "The frontier is for the challenge check itself: m evaluation claims with a nonzero error vector, power challenge sum e_i r^i, vector challenge sum e_i r_i, and seed restriction to a subset S of the field. It does not model the commitment scheme, oracle access to the committed word, proximity of the underlying word to the Reed-Solomon code, or Fiat-Shamir derivation of the challenge; those layers compose with this exact challenge soundness. Counts are exact finite-field counts, not asymptotic bounds."
+}
