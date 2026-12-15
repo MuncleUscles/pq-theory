@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 Feldman VSS verification frontier exact: claimed share passes iff it is the Shamir share, no dealer equivocation (formal)",
+  "claim": "Summit T5 Feldman verifiable-secret-sharing frontier exact for Reed-Solomon/Shamir sharing. Coefficients a : Fin k -> F define the share share a x = sum j, a j * x^j at a point x. Commitments are commit phi a j = phi (a j) for an injective F-linear exponent map phi : F -> G into an additive group G (multiplicatively g^(a j)), and a claimed share s passes at x iff it satisfies the Feldman verification equation phi s = sum j, (x^j) * commit phi a j in scalar-action form (multiplicatively g^s = prod j, C_j^(x^j)). The right side collapses by linearity to phi (share a x), so injectivity gives the exact frontier: s passes iff s = share a x. Exactly one claimed share passes at every point and every forged share fails; equal commitments force equal coefficients and equal shares at every point, so a dealer cannot equivocate between two sharings under one commitment vector; and the scheme is homomorphic, commitments and shares both adding and scaling. The secret is the share at 0, namely a 0 when k >= 1, so at threshold k = 16 the verification equation pins every claimed share at its own point while 15 is one below the reconstruction threshold.",
+  "novelty": "Absent from this track: search of pq-theory PRs on 15 Dec 2026 has Feldman, verifiable secret and VSS all zero. Nearest #1366 cheater identification for RS/Shamir sharing (ambiguity budget, not a commitment verification equation), #1170 packed RS sharing privacy and Byzantine frontier, #1133 proactive-refresh epoch frontier, #537 ramp Shamir leakage spectrum, #759 commitment hiding-binding tradeoff in T1. None states the Feldman equation over an injective exponent map, the passes-iff-share frontier, or dealer non-equivocation under one commitment vector. The joint frontier is the contribution.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1366",
+      "relationship": "Cheater identification for RS/Shamir sharing; no Feldman commitments."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1170",
+      "relationship": "Packed RS sharing privacy, reconstruction and Byzantine frontier; not VSS verification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1133",
+      "relationship": "Proactive-refresh RS/Shamir epoch frontier; not commitment binding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/537",
+      "relationship": "Ramp Shamir leakage spectrum; privacy thresholds, not Feldman equation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/759",
+      "relationship": "T1 commitment hiding-binding tradeoff; abstract commitment, not Shamir VSS."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon/Shamir sharing: exact Feldman verification frontier, forged-share rejection and dealer non-equivocation.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Verifiable_secret_sharing",
+        "title": "Verifiable secret sharing (Feldman scheme)",
+        "authors": [
+          "Paul Feldman 1987, exposition"
+        ],
+        "relationship": "Feldman commitments g^(a j) and share verification g^s = prod C_j^(x^j); the exact passes-iff-share frontier formalized here.",
+        "priority_evidence": "Search pq-theory PRs 2026-12-15: Feldman 0, verifiable secret 0, VSS 0."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-15 over pq-theory (search: Feldman 0, verifiable secret 0, VSS 0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/feldman-vss-verification-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/feldman-vss-verification-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact) in about 7 seconds, sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved in Lean: verification right side collapses to phi (share a x), passes iff s = share a x under injective phi, honest share passes and forged shares fail, equal commitments give equal coefficients and shares, homomorphic addition and scaling of commitments and shares, secret is share at 0. No credited dependency reused. AI-assisted."
+  },
+  "limitations": "The exponent map phi is an abstract injective F-linear map into an additive group, so discrete-log hardness, group generation and the computational hiding of commitments are not modelled; only the exact verification and binding frontier is proved. Reconstruction from k shares and privacy below k are the standard Shamir facts already covered in this track and are not reproved; the threshold pin is arithmetic only."
+}
