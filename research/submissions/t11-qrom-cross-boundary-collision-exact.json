@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1: QROM collision straddling query support S (outside vs inside) has exact probability leaf-mass/|Y|",
+  "claim": "Summit T1.1 (quantum collision bound), stated directly over the pinned VCVio declarations Quantum.qromSpec, Quantum.qromEvalDistMap, Quantum.QueriesWithin and QuantumComp.Lossless. Let X, Y be finite types with Y a finite additive group, x a lossless quantum program against the additive QROM oracle for a uniform random H : X -> Y, rho its input substate, and S a set of inputs. Assume every oracle call of x, for every H, receives an operator supported on query inputs in S (QueriesWithin I x S H rho for all H): the program may make arbitrarily many adaptive queries inside S. The program reports through its classical leaf a pair of points a(p), b(p). Then the probability that a(p) lies outside S, b(p) lies inside S, and H(a(p)) = H(b(p)) -- a genuine collision straddling the query-support boundary, so a(p) != b(p) automatically -- is exactly 1/|Y| times the leaf mass of straddling pairs, and in particular at most tr(rho)/|Y|, with no constant-factor loss and no dependence on the number of queries inside S. The proof translates H by each constant c : Y outside S: the translated oracle agrees with H on S, so by the upstream EqOn joint-post-state theorem every leaf weight is unchanged, H(b(p)) is unchanged for b(p) in S, exactly one translation makes a straddling pair collide, and averaging over all H gives the exact value. This is the sharp support-boundary baseline underneath the T1.1 q-query collision bounds: one side of the collision was never queried, so the collision probability is exactly 1/|Y| conditional on the reported pair straddling S.",
+  "novelty": "Upstream VCVio proves the zero-query single-point guessing law (qromEvalDistMap_guess_zero) and separately the EqOn invariance of joint post-states for programs querying within S (jointPost_additiveOracleRuntime_eq_of_eqOn), but does not combine them into a collision statement for a leaf-dependent pair straddling S. The enrolled T1.1 milestone and credited collision results are q-query upper bounds with polynomial-in-q constant factors (e.g. C(q+2)^3/|Y|) and tightness lower bounds of order q^3/|Y| for programs querying anywhere; they do not give the exact support-restricted value for a collision with one point outside and one point inside the queried set, which here is independent of the query count inside S. Operation-name and title-concept searches (QueriesWithin collision, cross-boundary collision QROM, collision outside query support, straddling collision oracle support, inside outside support collision exact) over open/closed/merged pq-theory PRs return no same statement; the nearest are fixed-finset unqueried multicollision/injectivity laws (both points unqueried, fixed set) and the q-query collision bound. The new step is constant translation of H outside S against EqOn leaf-weight invariance with the inside value H(b(p)) held fixed, giving an equality for a leaf-dependent straddling pair, not a bound for a fixed pair or a fixed finset event.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned upstream VCVio QROM model: qromEvalDistMap_guess_zero gives exact single-point guessing only for zero-query programs, and jointPost_additiveOracleRuntime_eq_of_eqOn gives leaf-weight invariance under changes of H outside the queried set S. The present submission combines them by constant translation outside S to get the exact collision probability for a leaf-dependent pair straddling S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1",
+      "relationship": "Enrolled T1.1 q-query collision upper bound C(q+2)^3/|Y| for programs querying anywhere. The present result is the exact support-boundary baseline: if all query support lies in S, a reported pair with one point outside and one inside S collides with probability exactly leaf-mass/|Y| regardless of query count inside S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/355",
+      "relationship": "Credited T1.1 tightness lower bound of order q^3/|Y| for q-query collision finders. That is a lower bound for unrestricted querying; the present submission is an exact equality under a query-support restriction (QueriesWithin S for every H), for a leaf-dependent straddling pair."
+    }
+  ],
+  "research_direction": "Summit T1.1: exact collision probability for a leaf-dependent pair straddling the query support S.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1008.0931",
+        "title": "Random Oracles in a Quantum World",
+        "authors": [
+          "Dan Boneh",
+          "Ozgur Dagdelen",
+          "Marc Fischlin",
+          "Anja Lehmann",
+          "Christian Schaffner",
+          "Mark Zhandry"
+        ],
+        "relationship": "Defines the quantum random-oracle model in which H is uniform and queried in superposition; here a collision straddling the query support S occurs with exact probability leaf-mass/|Y|.",
+        "priority_evidence": "Classical QROM reference; no discovery claimed for the model. The exact support-boundary collision formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying qromSpec, qromEvalDistMap, QueriesWithin and the EqOn joint-post-state invariance used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the translation-averaging exact law is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-16: operation-name searches (QueriesWithin collision, qromEvalDistMap collision exact) and title-concept searches (cross-boundary collision QROM, collision outside query support, straddling collision oracle support, inside outside support collision exact) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states the exact collision probability for a leaf-dependent pair straddling the query support."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t11-qrom-cross-boundary-collision-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromCrossBoundaryCollision.main; Lean 4.36.0 compile against pinned VCVio (VCVio.Quantum.Oracle.Model) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only lossless programs whose every call is supported inside S for every oracle H (QueriesWithin for all H), reporting a pair through the classical leaf, are treated. Collisions with both points inside S, both outside S, and lossy programs are not treated; the exact value is for the straddling-pair collision event."
+}
