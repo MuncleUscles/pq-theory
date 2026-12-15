@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "/- T5 RS/FRI binary-quaternary folding schedule frontier.\n   A folding schedule uses x binary (2-to-1) folds and y quaternary\n   (4-to-1) folds: t = x+y rounds, log2 domain shrinkage s = x+2y,\n   total fold arity work w = 2x+4y. Exact classification: (t,s) is\n   attainable iff t <= s <= 2t, the schedule is then unique\n   (y = s-t, x = 2t-s), and w = 2s for every schedule, so arity work\n   is schedule-invariant at fixed shrinkage. Core Lean, imports []. -/\nnamespace RsFoldingSchedule\n\ntheorem rs_binary_quaternary_folding_schedule_frontier :\n    (∀ t s : Nat, (∃ x y : Nat, x + y = t ∧ x + 2 * y = s) ↔\n      t ≤ s ∧ s ≤ 2 * t)\n    ∧ (∀ t s x y : Nat, x + y = t → x + 2 * y = s →\n        y = s - t ∧ x = 2 * t - s ∧ 2 * x + 4 * y = 2 * s)\n    ∧ (∀ t : Nat, (∃ x y : Nat, x + y = t ∧ x + 2 * y = t) ∧\n        (∃ x y : Nat, x + y = t ∧ x + 2 * y = 2 * t)) := by\n  refine ⟨?_, ?_, ?_⟩\n  · intro t s\n    constructor\n    · rintro ⟨x, y, ht, hs⟩; omega\n    · rintro ⟨h1, h2⟩\n      exact ⟨2 * t - s, s - t, by omega, by omega⟩\n  · intro t s x y ht hs\n    exact ⟨by omega, by omega, by omega⟩\n  · intro t\n    exact ⟨⟨t, 0, by omega, by omega⟩, ⟨0, t, by omega, by omega⟩⟩\n\nend RsFoldingSchedule\n",
+  "theorem": "RsFoldingSchedule.rs_binary_quaternary_folding_schedule_frontier",
+  "dependencies": []
+}
