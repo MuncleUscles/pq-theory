@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact one-row Keccak trail-weight frontier, spread weight 22 and one-row trail total at least 24",
+  "claim": "Summit T2.1/T2.2 refinement over pinned EthLib KeccakBits: let lam a = pi (rho (theta a)) and let wt a be the sum over the 320 chi rows (y,z) of the standard restriction row weight of the row pattern x |-> lam a x y z (popcount 0,1,2,3,4,5 maps to 0,2,3,4-if-three-consecutive-cyclic-else-3,4,4), all written explicitly in the root statement. One committed bundle proves: (1) wt a <= 1280, wt a = 0 iff lam a is identically false, and wt a != 1; (2) exact one-row spread frontier: if a state difference b is supported on a single chi row (y0,z0) with nonzero row pattern q, then 22 <= wt b, with equality iff q has exactly one true coordinate (patterns of popcount at least 2 in fact give wt b >= 30); (3) one-row trail consequence: for every round index ir and base X, if lam a is supported on one chi row (y0,z0) and nonzero there, and b is the one-round output difference round ir (X xor a) xor round ir X, then 24 <= wt a + wt b, with equality iff wt a = 2 and the output row pattern of b on (y0,z0) has exactly one true coordinate. Thus a trail whose lambda image is confined to one chi row cannot approach the general two-state minimum 8: it costs at least 24, with exact equality classification.",
+  "novelty": "Merged T2 work gives the general two-state minimum 8 (keccak-f1600-2round-diff-weight) and the six-state bound 74 (keccak-f1600-six-state-weight-74), but neither restricts to one-row lambda support nor computes the exact spread weight of a one-row difference. The closest open work is #1234, which counts active chi rows after lambda for a one-row difference; this bundle instead proves the exact restriction weight (22, equality iff singleton pattern, at least 30 otherwise) and the resulting one-row trail total at least 24 with equality iff, which active-row counts alone do not imply. Open #1336 tracks truncated active lanes for a one-active-bit two-round trail and open #613 censuses the chi-row DDT; neither states a restriction-weight frontier or trail-total classification. Collision check: all 407 merged pq-theory submission/artifact records in the local snapshot were surveyed at title/claim level for Keccak trail/weight/chi/theta/sponge topics, plus targeted read-only checks of the nearest open PRs (#1234, #1336, #613); GitHub search API rate-limited on 2026-12-15, so broad keyword search was not exhaustive after that point.",
+  "prior_art": [
+    {
+      "reference": "pq-theory merged keccak-f1600-2round-diff-weight (T2.1+T2.2 exact differential trail weight law, tight 2-round bound >= 8)",
+      "relationship": "Establishes the canonical restriction-weight semantics and the unrestricted two-state minimum 8. This bundle restricts to one-row lambda support and proves the much stronger exact frontier 22/24 with equality classification, which the general bound does not imply."
+    },
+    {
+      "reference": "pq-theory merged keccak-f1600-six-state-weight-74 (Summit T2 six-state trail weight at least 74)",
+      "relationship": "The multi-round summit bound. No one-row spread weight or one-row trail-total classification is stated there; this is a T2.1/T2.2 structural refinement, not a competing multi-round bound."
+    },
+    {
+      "reference": "pq-theory open PR #1234 (exact Keccak wide-trail active-row spectrum for a one-row difference)",
+      "relationship": "Closest neighbour: it counts active chi rows after lambda by row Hamming weight. This bundle proves a different quantity, the exact restriction weight (22 iff singleton, at least 30 otherwise), plus the one-row trail total >= 24 with equality iff; active-row counts do not determine restriction weight."
+    },
+    {
+      "reference": "pq-theory open PR #1336 (truncated-differential lane frontier for two Keccak rounds from one active bit)",
+      "relationship": "Tracks active rows/lanes in a truncated two-round trail from a single active bit. No restriction-weight value, no general one-row pattern frontier, and no trail-total equality classification."
+    },
+    {
+      "reference": "pq-theory open PR #613 (exact Keccak chi-row DDT spectrum 676/176/120/20)",
+      "relationship": "Row-level differential distribution census. This bundle uses only chi-row difference nonvanishing and proves a lambda-spread/trail-weight statement, not a DDT spectrum."
+    },
+    {
+      "reference": "pq-theory merged keccak-chi-joint-differential-spectrum (joint chi-row kernel spectrum 750/120/60)",
+      "relationship": "Two-differential row ambiguity infrastructure. Different quantity; no theta/rho/pi spread weight or trail total."
+    },
+    {
+      "reference": "pq-theory merged keccak-theta-kernel-exact-classification (theta kernel, 3200 weight-2 minimizers)",
+      "relationship": "Classifies lambda-zero/kernel states and weight-2 minimizers, adjacent to the wt = 0 and wt != 1 clauses here. It does not compute one-row spread weight 22 or the one-row trail total 24."
+    },
+    {
+      "reference": "Pinned EthLib KeccakBits model (EthLib.Cryptography.Models.KeccakBits: State, xy, zcoord, column, theta, rhoOffset, rho, pi, chi, iota, round) and FIPS 202 Algorithms 1-6",
+      "relationship": "Upstream definitions used load-bearingly in the root statement (pi (rho (theta a)) and round) and throughout the proof. The one-row frontier itself is not stated upstream."
+    }
+  ],
+  "research_direction": "Summit T2.1/T2.2: exact one-row Keccak differential trail-weight frontier over EthLib KeccakBits",
+  "provenance": {
+    "discovery_basis": "Summit T2 ladder (T2.1 trail-weight definition, T2.2 two-round bound) from pqtheory-config README/AGENTS. Surveyed all 407 merged pq-theory submissions/artifacts in the local snapshot for Keccak trail/weight/chi/theta/sponge content and targeted the nearest open PRs #1234 (active-row spectrum), #1336 (truncated lane frontier) and #613 (chi DDT) read-only; GitHub search API hit rate limit on 2026-12-15 14:09 UTC, so later broad keyword search was not exhaustive. The exact one-row restriction-weight frontier (22 iff singleton) and trail total 24 were derived from the theta two-slice Hamming count 9*pop+trans and pairwise-distinct rho offsets, and checked computationally over all one-row patterns before formalization.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-low-weight-trail-frontier.json",
+    "reproduce": "Run the pinned pnp check on the submission JSON for keccak-low-weight-trail-frontier with --lean (Lean 4.36.0); imports = [EthLib.Cryptography.Proofs.Models.KeccakBits], selected theorem LowWeight.keccak_low_weight_trail_frontier, source contains no import lines. Honest local-verification note: the imported EthLib version could not be compiled locally in this environment, so local checking used a core-only analogue with the KeccakBits definitions copied verbatim (State, xy, zcoord, column, theta, rhoPosition, rhoOffset, rho, pi, chi, registerStep, rc, roundConstantBit, iota, round) and the identical proof body; upstream declaration text was checked against the pinned snapshot in ethlib-7e6e/EthLib/Cryptography/Proofs/Models/KeccakBits.lean. Core analogue compiled under Lean 4.36.0 in about 8.4s with no sorry/native_decide; #print axioms gave exactly propext, Classical.choice, Quot.sound. Hosted Lean on the pinned imported stack still needs to run after submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x349a406b43fC8A71e4BB23212806478e45226Ec0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the exact restriction-weight spread of a one-row Keccak difference through theta/rho/pi: theta of a one-row pattern q has Hamming weight 9*pop(q)+trans(q) supported on two slices, rho offsets are pairwise distinct so each chi row receives at most one bit from each slice, giving wt >= 13*pop(q)+2*trans(q) for pop(q)>=2 and exactly 22 for singleton q via 11 distinct active rows. Combined this with XOR-linearity of lambda, iota cancellation in the round difference, and chi-row difference nonvanishing to obtain the one-row trail total >= 24 with equality iff. AI-assisted formalization; statement and proof machine-checked in the core-only analogue described in reproduce."
+  },
+  "limitations": "One-row lambda support only: this does not improve the general two-state minimum 8, the six-state bound 74, or any multi-round bound, and it does not classify all minimizers (a,X) of the trail total, only the equality conditions wt a = 2 and singleton output row pattern. Restriction weight is the accepted chi-row weight model; no claim is made about differential probability summed over trails (hull effect) or about a sponge distinguisher. The imported EthLib version was not compiled locally in this environment (see reproduce); hosted Lean on the pinned stack still has to run, and the jury may judge adjacency to open PR #1234 (active-row spread) as splitting despite the different quantity proved here."
+}
