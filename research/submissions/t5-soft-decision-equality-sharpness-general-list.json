@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: soft-decision RS list bound equality classification and general-L pair-fiber sharpness (formal)",
+  "claim": "Equality classification and general-list sharpness for the soft-decision Reed-Solomon list bound of merged #1128, in its exact SoftRS terms (dependency pr-1128-e69db51ac232-5d714383c1df; theorem SoftSharp.result, Lean 4.36.0, axioms propext, Classical.choice, Quot.sound). (1) Sharpness at every list size: for every L, k, W there are an alphabet size q, a soft centre w of total weight W at every one of the n = L^2*(k-1) positions, and L words with pairwise agreement at most k-1 whose total soft score attains the #1128 bound W*(n + C(L,2)*(k-1)) exactly, and every two distinct words agree in exactly k-1 positions. The construction is the pair-fiber family: positions form L^2 blocks of size k-1 indexed by ordered pairs (a,b); on an active block a<b the two words a, b share the pair symbol carrying all the weight W, every other word takes a unique symbol, and on inactive blocks the weight sits on word 0's unique symbol. (2) Equality classification: conversely, for W > 0, any family attaining the bound W*(n + C(L,2)*(k-1)) must have every two distinct words agreeing in exactly k-1 positions, and at every position the present symbols must carry the full weight W (presentSum = W) with per-position score exactly W*(pairsAt + 1), i.e. no slack anywhere in the per-position or pair-counting steps of #1128. In particular the bound is attained at every L, including the k=1 case, and equality forces the pairwise agreements to saturate the budget uniformly.",
+  "novelty": "Live recheck 2026-12-15 over the 800 most recent pq-theory PRs (titles and bodies): 'soft decision' hits are merged #1128 itself, open #1217 (Koetter-Vardy multiplicity bound, a different Cauchy-type frontier with pencil sharpness), open #1275/#1266 (multiplicity-2 correlated agreement / weighted Hamming, different models) and closed #1141; 'pair-fiber'/'pair fibre' return zero hits. Merged #1128 (+150) proves the bound and two-word sharpness, stating verbatim in its limitations: 'the general-L pair-fiber attainment at n=C(L,2)*(k-1) (and the k=1 attainment by constant words) is described in the claim but not formalised'. This submission formalises attainment at every L and adds the converse equality classification (uniform pairwise agreement exactly k-1 plus per-position saturation), which #1128 does not state. The originally hunted iota-LFSR candidate was found already taken by open signed #1298, so this pivot was chosen from the stated limitation of a recently merged result instead.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1128",
+      "relationship": "Merged exact soft-decision Reed-Solomon list frontier (+150): score sum at most W*(n + C(L,2)*(k-1)) for words with pairwise agreement at most k-1, sharp unique-decoding threshold, and two-word sharpness. Its limitations state the general-L pair-fiber attainment is described but not formalised. This submission depends on its credited SoftRS bundle, formalises attainment at every L, and proves the equality classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1217",
+      "relationship": "Open soft-decision frontier of a different shape: a Koetter-Vardy multiplicity/Cauchy bound with pencil sharpness. It does not attain or classify equality for the #1128 score-sum bound, and the pair-fiber family here is not its pencil family."
+    }
+  ],
+  "research_direction": "Summit T5 soft-decision list frontier: equality cases and sharpness at every list size.",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found by mining the stated limitations of recently merged pq-theory results on 2026-12-15: #1128 explicitly leaves the general-L pair-fiber attainment unformalised, and the equality classification follows from slack analysis of its two proof steps. Novelty was checked over the 800 most recent pq-theory PR titles and bodies; GitHub search was rate-limited, so full-text search beyond that window is a stated limit.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1128",
+        "title": "Summit T5: exact soft-decision Reed-Solomon list frontier: score sum <= W(n + C(L,2)(k-1)), sharp unique-decoding threshold (formal)",
+        "authors": [
+          "rojinasharkar55-eng"
+        ],
+        "relationship": "Gap source and credited dependency: #1128 credits the score-sum bound and two-word sharpness, stating the general-L pair-fiber attainment is not formalised. This submission closes that stated gap at every L and adds the converse equality classification.",
+        "priority_evidence": "Merged and credited on the pq-theory research branch before this submission (2026-12-15)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-soft-decision-equality-sharpness-general-list.json",
+    "reproduce": "Run pnp check research/submissions/t5-soft-decision-equality-sharpness-general-list.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-1128-e69db51ac232-5d714383c1df",
+      "use": "SoftRS.score, SoftRS.agree, SoftRS.pairAgree, SoftRS.choose2, SoftRS.sumRange, SoftRS.lsum, SoftRS.presentSum and SoftRS.pairsAt state the result; SoftRS.result.1 is the credited bound, and SoftRS.per_position, SoftRS.presentSum_le, SoftRS.pairs_total_le, SoftRS.lsum_sumRange, SoftRS.filter_length_eq_lsum and the sumRange/lsum lemmas drive the equality classification.",
+      "importance": "It supplies the exact soft-decision model and the bound whose equality cases are classified; without it the statement would restate the model and reprove the per-position and pair-counting bounds instead of isolating the new sharpness and equality content."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): pair-fiber construction at every list size with exact pairwise agreement, and equality classification via slack analysis of the per-position and pair-counting bounds."
+  },
+  "limitations": "The construction uses n = L^2*(k-1) positions (ordered-pair blocks, inactive blocks included) rather than the minimal n = C(L,2)*(k-1) described in #1128; attainment at the minimal length and a classification of the weight distribution at a saturated position beyond presentSum = W and per-position score W*(pairsAt+1) are not claimed. The equality classification needs W > 0 (at W = 0 every family attains trivially) and is stated for the abstract pairwise-agreement model of #1128, not for explicit polynomial codewords. No decoder or proximity-gap claim is made."
+}
