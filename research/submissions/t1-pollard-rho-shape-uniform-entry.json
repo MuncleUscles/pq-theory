@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: exact Pollard-rho shape law, cycle-entry position uniform, collision share t/(t+1) at first repeat",
+  "claim": "T1RhoShape.result: fix N >= 1 points, a start a, and t >= 0. A fresh-answer rho trail is the uniform tuple w : Fin (t+2) -> Fin N in VCVio's ProbComp uniform sample, where w 0 is the start and w 1, ..., w (t+1) are the successive oracle answers at the queried points w 0, ..., w t (independent uniform exactly while those queried points are distinct). closesAt a mu w says w 0 = a, the first t+1 points w 0, ..., w t are pairwise distinct, and the closing point w (t+1) first repeats the trail point at position mu. Then for every mu in Fin (t+1), Pr[closesAt a mu w] = (N-1).descFactorial t / N^(t+2), the same for all mu: conditional on the first repeat occurring at step t+1, the cycle-entry position mu is uniform over the t+1 trail positions. Consequently Pr[first repeat at step t+1] = (t+1)*(N-1).descFactorial t / N^(t+2) and Pr[first repeat at step t+1 with mu != 0] = t*(N-1).descFactorial t / N^(t+2), so exactly the fraction t/(t+1) of first repeats at step t+1 have mu != 0 and therefore extract a collision from the two distinct predecessors of the repeated point, while the remaining 1/(t+1) close the cycle at the start. No range hypothesis on t is needed: for t >= N the descending factorial is 0, matching impossibility of t+1 distinct points.",
+  "novelty": "Open pq-theory work on iteration collision search is deterministic or counts distinct answers to chosen queries: #638 proves the first-repeat dichotomy for a fixed oracle (cycle at the start or an extracted collision) with no distribution over trails; #1204/#1303 classify Floyd/Brent meeting and mu recovery for a fixed function; #563 counts oracles with pairwise distinct answers to q adaptively chosen queries, where the query points are chosen by the strategy rather than being the previous answers. None states the shape distribution of an iteration trail. This gives the exact law: at first-repeat step t+1 the entry position is uniform over t+1 positions, with the exact collision-extracting share t/(t+1) and exact probabilities in falling-factorial form, for every N and t including the impossible range. Collision searches 2026-12-15 over open and credited pq-theory work (pollard, rho shape, cycle entry, random mapping, first repeat, tail length, uniform entry, entry position, iteration trail) found only the deterministic neighbours above; slug absent from research.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/638",
+      "relationship": "Open deterministic memoryless-iteration dichotomy: first repeat within N steps, cycle at the start or extracted collision, for a fixed oracle. It does not distribute the entry position or price the two branches; this proves the exact uniform-entry law and the t/(t+1) collision share."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1204",
+      "relationship": "Open Floyd tortoise-hare frontier for a fixed function: meeting iff t >= mu and lambda divides t, mu recovery, collision extraction iff mu >= 1. Deterministic cycle detection; this is the distribution of mu itself over fresh-answer trails."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/563",
+      "relationship": "Open classical adaptive collision-search count: oracles with pairwise distinct answers to q strategy-chosen queries number |Y|^(|X|-q) * fall |Y| q. There the query points are chosen; here each query point is the previous answer, and the object is the first-repeat entry position, not distinctness of chosen-query answers."
+    }
+  ],
+  "research_direction": "Summit T1.1: classical and quantum collision search, exact iteration-trail (Pollard rho) shape laws feeding the collision-extraction budget.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/638",
+        "title": "Summit T1.1: memoryless iteration collision dichotomy, first repeat within N steps, cycle or extracted collision, sharp",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Nearest deterministic dichotomy whose two branches this result prices exactly; distinguished because it states no trail distribution.",
+        "priority_evidence": "Open on pq-theory before this submission; title and body checked 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Trails closing at a prescribed entry position mu are in bijection with ordered t-tuples of distinct non-start middle points (the closing point is forced to repeat position mu), giving (N-1).descFactorial t trails for every mu; entry positions give disjoint events since the first t+1 points are distinct, so the first-repeat and collision-extracting counts are (t+1) and t times the common per-position count. Dividing by the N^(t+2) uniform answer tuples in VCVio's ProbComp gives the stated probabilities."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-pollard-rho-shape-uniform-entry.json",
+    "reproduce": "pnp check research/submissions/t1-pollard-rho-shape-uniform-entry.json with the track-pinned tools. No dependencies. Imports: VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic. Selected theorem T1RhoShape.result packages the uniform cycle-entry law, the exact first-repeat probability, and the exact collision-extracting probability. Local Lean 4.36.0 compile against real VCVio+Mathlib of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the Pollard-rho shape law as the distributional companion to the deterministic first-repeat dichotomy, derived the uniform cycle-entry count via the middle-points bijection, wrote and compiled the Lean proof. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fresh-answer tuple model: w is the uniform tuple of successive oracle answers at the queried points, which is the exact law while those points are distinct; the statement is not phrased as a count over a fixed oracle function space, and it does not cover distinguished-point stopping, parallel trails, expected running time, or any quantum query model. One trail from one start; the collision conclusion for mu != 0 is the standard two-predecessor extraction, priced here but not reproved as a separate conjunct."
+}
