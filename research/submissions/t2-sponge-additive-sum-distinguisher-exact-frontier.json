@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact additive-sum sponge distinguisher frontier - divisor resonances, blind at coprime q (formal)",
+  "claim": "Exact law for the additive (sum-zero) sponge distinguisher. Selected theorem SpongeAddSum.result: for a sponge with R rate values and C capacity values (states Fin R x Fin C) and q ordered distinct states (an injective tuple, as produced by q distinct ideal-permutation outputs), cnt R C q counts the tuples whose rate values sum to 0 in ZMod R. For every R>0, C, q: R * cnt R C q = (R*C).descFactorial q + sum over divisors d of R with 2<=d and d|q of term R C q d, where term R C q d = phi(d) * q! * choose(R*C/d, q/d) * (-(-1)^d)^(q/d). So the sum-zero acceptance probability cnt/(R*C).descFactorial q deviates from the random-function value 1/R exactly by those divisor resonance terms: a resonance at exact character order d occurs only when d divides both R and q, with multiplicity phi(d). In particular, if Nat.Coprime R q then R * cnt R C q = (R*C).descFactorial q exactly - the additive test is perfectly blind at every query count coprime to R, for every capacity C. Keccak-256 instance, anchored to EthLib upstream (EthLib.Cryptography.Hash.Keccak.DIGEST_LEN_256, RATE_256, ROUNDS, keccak256): at odd q, 2^(8*DIGEST_LEN_256) * cnt (2^(8*DIGEST_LEN_256)) (2^(1600-8*DIGEST_LEN_256)) q = (2^1600).descFactorial q, i.e. the sum of q distinct 256-bit digest values (as integers mod 2^256, the remaining 1344 state bits hidden) is exactly uniform at every odd q; RATE_256 = 136 with 8*RATE_256 + 512 = 1600, ROUNDS = 24, and every keccak256 digest has size DIGEST_LEN_256 bytes.",
+  "novelty": "Closest prior work tests equality/parity, not the full additive sum over ZMod R. Credited #11/#127 are capacity/all-pairs birthday (rate-collision) distinguishers; #513/#658 are output-collision test optimality; #896 is a three-block squeeze advantage; none counts sum-zero rate tuples or gives a divisor-resonance formula. Open #1505 is the one-bit parity test (the R=2, balanced-pool signed count, blind at odd k); the present result is the general-R additive law: exact count for every R, C, q, resonances indexed by exact character orders d|R with d|q and multiplicity phi(d), and exact blindness at every q coprime to R (for Keccak-256 digest sums, every odd q) - not a restatement of the parity case, whose pool recursion and signed-count dichotomy are different objects. The proof is by additive-character orthogonality grouped by exact order (phi(d) characters of order d), evaluating each character sum through the state generating product (1-(-X)^d)^(R*C/d). Dedup 2026-12-15: 1546 pq-theory PRs (691 open, 429 merged) titles - additive hits are T5 additive-coset/code work, sum-zero 0 hits, character sum 0 hits, rate sum 0 hits; 403 credited submission slugs on research (sponge slugs are birthday/transcript/squeeze/reseed laws, no additive-sum); pnp bricks queries additive-sum and character-sum 0 matches among 377 indexed bricks (sponge 14 matches, all birthday/transcript/quantum/preimage laws); GitHub code search SpongeAddSum / t2-sponge-additive-sum / additive-sum-distinguisher 0 hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Credited T2.5 capacity birthday distinguisher: advantage from capacity collisions. Equality statistic; no additive sum over rate values, no divisor-resonance count, no coprime blindness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Credited exact advantage of the all-pairs sponge birthday distinguisher. Pairwise rate equality; the present test is the ZMod R sum of all q rate values, with an exact count for every R, C, q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1505",
+      "relationship": "Open exact sponge parity-test frontier: one parity bit, balanced pool, signed count blind at odd k and (-1)^m D at even k. This is the R=2 shadow only; it does not treat general R, exact character orders d|R, phi(d) resonance multiplicities, arbitrary capacity split Fin R x Fin C, or blindness at every q coprime to R."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited exact threshold for output-collision test optimality in aligned random-function sponge probes. Collision statistic, not the additive-sum statistic or its exact acceptance count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/896",
+      "relationship": "Credited exact optimal advantage of a three-block sponge squeeze. Squeeze transcript advantage; no sum-zero tuple count and no character-order resonance formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/366",
+      "relationship": "Open sponge capacity collision-count moments (first/second factorial moments). Collision moments, not the additive character sum or the exact sum-zero count."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: exact additive-sum (sum-zero) acceptance law and coprime-query blindness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard (Keccak sponge, rate/capacity, Keccak-256 parameters)",
+        "relationship": "Source of the Keccak-256 parameters instantiated here (136-byte rate, 512-bit capacity, 24 rounds, 32-byte digest, 1600-bit state). It contains no additive-sum distinguisher count.",
+        "priority_evidence": "FIPS 202 defines the sponge parameters only; the exact sum-zero count, divisor resonances and coprime blindness are not stated there.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      },
+      {
+        "reference": "https://keccak.team/files/SpongeDuplex.pdf",
+        "title": "Bertoni-Daemen-Peeters-Van Assche, Sponge Functions (Eurocrypt 2008 workshop)",
+        "relationship": "Background for the sponge model with rate/capacity split and ideal-permutation distinct-state outputs. The exact additive-sum acceptance formula proved here is not in that work.",
+        "priority_evidence": "Used only for the sponge distinguisher model convention; all exact counts are proved in the artifact.",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-15 against 1546 pq-theory PR titles (691 open, 429 merged), 403 credited submission slugs on the research branch, pnp bricks queries (additive-sum, character-sum: 0 matches among 377 indexed; sponge: 14 matches, all birthday/transcript/quantum/preimage), and GitHub code search (SpongeAddSum, t2-sponge-additive-sum, additive-sum-distinguisher: 0 hits). Closest prior #11/#127/#1505/#513/#896/#366 disclosed in prior_art. Search limits: PR titles, credited slugs, bricks and code search; unmerged work without those keywords could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-additive-sum-distinguisher-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-sponge-additive-sum-distinguisher-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing EthLib.Cryptography.Hash.Keccak, Mathlib.RingTheory.RootsOfUnity.Complex, Mathlib.Algebra.Polynomial.Roots, Mathlib.Data.Nat.Totient, Mathlib.Data.Fintype.Perm; #print axioms SpongeAddSum.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide; estimated statement 8785 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed PRs, credited slugs, bricks and code search; derived the exact additive-sum count by character orthogonality grouped by exact order, the coprime blindness corollary and the Keccak-256 odd-q digest-sum instance anchored to EthLib DIGEST_LEN_256/RATE_256/ROUNDS/keccak256; formalized in Lean and verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "Ideal-permutation sponge model: q ordered distinct states from Fin R x Fin C, acceptance is rate values summing to 0 in ZMod R; the count formula is exact for every R>0, C, q (including q>R*C, where both sides vanish appropriately). No multi-block absorb transcript, capacity leakage, duplexing, quantum queries or concrete Keccak round claim: the Keccak-256 conjunct instantiates the state-space split (256-bit digest value, 1344 hidden bits) and EthLib parameter values, it does not prove keccak256 outputs are distinct states. Blindness is proved at coprime q (odd q for Keccak-256); at non-coprime q the deviation is exactly the displayed divisor resonance sum, which can still vanish for particular parameters (e.g. when choose(R*C/d, q/d)=0), so no iff is claimed there."
+}
