@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: EthLib Keccak double absorb lane-injection cancellation iff frontier, 0 hypotheses",
+  "claim": "Theorem Contribution.keccak_xorlane_double_absorb_cancellation_frontier (Lean 4.36.0, imports EthLib.Cryptography.Hash.Keccak and EthLib.Cryptography.Hash.Keccak.State from pinned EthLib). With 0 hypotheses, for every EthLib Keccak State A, lane indices i j and words v w, (A.xorLane i v).xorLane j w = A if and only if either i = j and (25 <= i or v = w), or i != j and (25 <= i or v = 0) and (25 <= j or w = 0). State.xorLane is the pinned EthLib sponge absorb / iota primitive: it XORs a word into one lane, and an index of 25 or more names no lane and leaves the state unchanged. So two absorb injections cancel exactly in the classified cases: same-lane injections must be out of range or carry equal words (in particular two iota-style lane-0 injections cancel iff their constants agree), while distinct-lane injections must each be out of range or zero. The boundary is sharp in both directions with no side hypotheses on indices or words.",
+  "novelty": "New exact classification on this track for the pinned EthLib absorb primitive itself. Credited iota work proves differential transparency of iota and round-constant separation for a transcribed round, not a cancellation frontier for State.xorLane; overwrite/duplex and pad10*1 sponge results classify history erasure and padding, not when two lane injections compose to the identity. The out-of-range no-op semantics (index >= 25) is EthLib-specific and is exactly where the frontier has its extra branches: an invisible injection can pair with anything only in the same-lane case, and distinct-lane cancellation forces every in-range word to vanish. Three-way check 2026-12-15: credited research slugs (410 submissions on the research branch) have zero xorLane/xor-lane hits and one iota slug (iota-rc-separation); bricks index (1136 bricks, generated 2026-12-11) has zero xorLane/iotaWith/lane-injection hits; open+merged PR title search has zero xorLane/iotaWith/State.xorLane hits. The originally prepared lambda linear-layer exact-order-1536 reserve was abandoned after open PR #1560 claimed the same exact period over pinned EthLib lambda; this submission is a different sponge-absorb family.",
+  "limitations": "Two injections only: no classification of longer absorb sequences, of overwrite, or of cancellation through theta/rho/pi/chi or a full round. The statement is about the pinned EthLib State.xorLane semantics, including its out-of-range no-op branch; it makes no claim about other Keccak formalizations where lane indices are Fin 25. Local verification used a partial stub transcribing the used EthLib declarations verbatim (State, State.xorLane, State.getD and companions); the hosted checker against real pinned EthLib is authoritative.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1560",
+      "relationship": "Open PR: Keccak linear layer lambda exact period 1536 over pinned EthLib lambda. This is why the prepared lambda-order reserve was dropped; the present result is about sponge absorb lane injections, not lambda iteration."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-keccak-iota-rc-separation.json",
+      "relationship": "Credited: iota differential transparency and round-constant separation spectrum for transcribed Keccak-f[1600]. It does not classify when two State.xorLane injections cancel, and has no out-of-range index branch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/894",
+      "relationship": "Open PR: overwrite-sponge collapse, rate history erased. Overwrite replaces rate lanes; xorLane XORs one word into one lane, and the cancellation frontier here is a different operation and question."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1145",
+      "relationship": "Closed PR: overwriting-duplex history-erasure frontier. Duplex overwrite merging, not double lane-injection cancellation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/459",
+      "relationship": "Open PR: sponge pad10*1 suffix domain-separation dichotomy. Padding structure, not absorb injection algebra."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1158",
+      "relationship": "This account's merit-rejected chi linear-hull claim. Chi-row mask morphology, deliberately avoided; the present family is the linear absorb/iota injection boundary."
+    }
+  ],
+  "research_direction": "T2 sponge: exact double-absorb cancellation frontier over pinned EthLib xorLane",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak-f[1600] state and step mappings, pinned",
+        "authors": [
+          "ethereum"
+        ],
+        "relationship": "Defines State (25 UInt64 lanes) and State.xorLane, the absorb/iota primitive classified here; also theta/rho/pi/chi/iota/round. Root statement references State and State.xorLane directly.",
+        "priority_evidence": "Pinned commit 7e6e4b9152463e04e21d1597bcfcd17cd3c; declarations read via GitHub API contents at that ref on 2026-12-15."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3c/EthLib/Cryptography/Hash/Keccak/State.lean",
+        "title": "EthLib Keccak state lane access, pinned",
+        "authors": [
+          "ethereum"
+        ],
+        "relationship": "Defines State.getD/State.get/State.ofFn used in the proof to read lanes; State.overwrite docstring identifies lane replacement with duplex absorb.",
+        "priority_evidence": "Pinned commit 7e6e4b9152463e04e21d1597bcfcd17cd3c; read via GitHub API contents at that ref on 2026-12-15."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3c/EthLib/Cryptography/Hash/Keccak/Steps.lean",
+        "title": "EthLib Keccak pi lane map and iotaWith, pinned",
+        "authors": [
+          "ethereum"
+        ],
+        "relationship": "Defines iotaWith rc A = A.xorLane 0 rc, so the lane-0 case of the frontier is exactly cancellation of two iota-style constant injections.",
+        "priority_evidence": "Pinned commit 7e6e4b9152463e04e21d1597bcfcd17cd3c; read via GitHub API contents at that ref on 2026-12-15."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "Morris J. Dworkin",
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600], the 5x5 lane state, iota, and the sponge absorb phase whose lane injections are classified.",
+        "priority_evidence": "FIPS 202 published August 2015; DOI 10.6028/NIST.FIPS.202 as cited by NIST."
+      }
+    ],
+    "discovery_basis": "Reserve repair 2026-12-15: the prepared lambda exact-order-1536 candidate (imports []) was rechecked against the target rule and current PRs; open PR #1560 already claims exact period 1536 for pinned EthLib lambda (EthLib.Cryptography.Hash.Keccak.Rounds.lambda = pi (rho (theta A))), so that family was dropped instead of duplicated. Pivoted within Summit T2 sponge territory to the untouched pinned absorb primitive State.xorLane. Three-way check: research-branch credited slugs (410) zero xorLane/xor-lane, bricks (1136, 2026-12-11) zero xorLane/iotaWith, PR titles zero xorLane/iotaWith/State.xorLane; nearest credited iota-rc-separation and open overwrite/pad sponge PRs distinguished in prior_art. Proof by a private lane-read characterization of xorLane (own match/rfl cases, no unfolding upstream match into simp), state extensionality by lanes, and UInt64 xor cancellation; single bidirectional iff with 0 hypotheses and no conjunct parts. Local core Lean 4.36.0 --trust=0 exit 0 against a partial verbatim stub of the used EthLib declarations, axioms [propext, Quot.sound]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-xorlane-double-absorb-cancellation-frontier.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/keccak-xorlane-double-absorb-cancellation-frontier.json with --lean under the pinned policy image; bundle imports are EthLib.Cryptography.Hash.Keccak and EthLib.Cryptography.Hash.Keccak.State. Locally verified 2026-12-15 with Lean 4.36.0 lean --trust=0 exit 0 against a partial stub transcribing State, State.xorLane, rotl, theta, rho, pi, lambda, iotaWith and State.getD/get/ofFn verbatim from EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3c (module headers and unused declarations omitted; hosted checker authoritative), axioms [propext, Quot.sound], no sorry/native_decide/bv_decide/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x569C543DDF84726c5Ddc4623c4eABcBd8d072841",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent work: target-rule and collision recheck that retired the lambda-order reserve after open PR #1560, three-way prior-art screening (credited slugs, bricks, PR titles), selection of the pinned EthLib absorb primitive, Lean proof of the exact double-injection cancellation frontier, local stub compile and axiom check, and submission record preparation."
+  }
+}
