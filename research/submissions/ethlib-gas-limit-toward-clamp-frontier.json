@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "EthLib gasLimitToward frontier: exact clamp to [p-s, p+s], reachable interval, frozen iff p < 2048",
+  "claim": "Anchored to the pinned EthLib definition EthLib.Base.gasLimitToward, which moves a parent gas limit p toward a target t by a step s = p / 1024 - 1 (truncated subtraction). GL.main proves jointly for every p: (1) the result always lies in [p - s, p + s]; (2) the result equals the target if and only if the target already lies in that interval; (3) a target below the interval is clamped up to exactly p - s, and a target above it is clamped down to exactly p + s; (4) the reachable set over all targets is exactly the interval [p - s, p + s], no value outside is attainable and every value inside is; (5) the map is monotone in the target; (6) it is idempotent, reapplying it toward its own output changes nothing; (7) it is frozen at p for every target if and only if p < 2048; (8) the step s is 0 if and only if p < 2048. So one block can move the gas limit exactly within the stated interval and nowhere else, with the frozen regime characterised exactly.",
+  "novelty": "Live search of pq-theory on 2026-12-15 for gasLimitToward and gasLimit finds no entry. EthLib upstream (EthLib.Base.Proofs.GasLimit) proves the bounds (1) and the sufficiency half of (2) separately; the new content is the joint exact frontier: necessity of the fixed-point condition, exact endpoint clamping, the reachable set being exactly the interval, monotonicity and idempotence in the target, and the frozen-regime threshold p < 2048 as an iff, packaged as one statement about the pinned gasLimitToward definition.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Base.GasLimit (pinned upstream definition) and EthLib.Base.Proofs.GasLimit",
+      "relationship": "Defines gasLimitToward with step p / 1024 - 1 and proves it stays within one step of p and equals any target already within one step. The fixed-point iff, endpoint clamping, exact reachable interval, monotonicity, idempotence and frozen threshold are not stated there."
+    }
+  ],
+  "research_direction": "Exact one-block clamp frontier for EthLib.Base.gasLimitToward: bounds, fixed points, reachable set, monotonicity, frozen threshold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Live pq-theory search on 2026-12-15 for the anchor name found no same-topic entry (near neighbours distinguished in prior_art). The statement is anchored to the pinned upstream definition named in the claim; the exact joint frontier and proof were worked out independently with AI assistance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-gas-limit-toward-clamp-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on GL.main with imports ['EthLib.Base.GasLimit', 'Mathlib.Tactic.SplitIfs']."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local full compile check against the pinned upstream libraries, with AI assistance."
+  },
+  "limitations": "Scope is the one-block Nat-level step function gasLimitToward. The UInt64 maxGasLimitAfter wrapper and its overflow error, multi-block iteration toward a fixed target, and any consensus validity check that consumes the limit are not modelled; the statement is the exact one-step reachable frontier those consumers rely on."
+}
