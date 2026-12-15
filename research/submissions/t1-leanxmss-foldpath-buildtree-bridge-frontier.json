@@ -1,0 +1,44 @@
+{
+  "title": "Summit T1: pinned leanXMSS foldPath/buildTree exact bridge, sibling levels below height sharp",
+  "claim": "Contribution.result, over pinned leanEthereum/leanVM@b813e679, proves the exact bridge between the two pinned Merkle constructions leanXMSS is built from: HashSig.OverPermutation.foldPath (the authentication-path fold instantiated by LeanXmss.Verification.treeFold) and HashSig.OverPermutation.buildTree (the tree build instantiated by LeanXmss.KeyGenerationAndSigning.treeNode/treePath). (1) Completeness at every height and index: for arbitrary leaf and node functions, folding leaf idx with siblings buildTree at level j of node (idx/2^j) xor 1 for j<l yields exactly buildTree at level l of node idx/2^l. (2) Locality: a height-l fold depends only on siblings at levels j<l. (3) Sharpness: every sibling level j<l is essential - some node function and two sibling sequences differing only at level j fold to different roots, so the dependence frontier is exact. (4) Pinned root: for every LeanXmss.LeafIndex key, folding its leaf with buildTree siblings to LeanXmss.logLifetime yields buildTree root node 0. No collision assumption is used; the bridge is an identity of the pinned definitions.",
+  "novelty": "Credited and open T1 Merkle work prices binding, canopy storage, multiproof size, duplicate-last ambiguity and auth-path direction flipping, all over self-contained tree models. None states or proves the bridge between the pinned upstream foldPath and buildTree themselves, although every leanXMSS signature's verification (treeFold) and key generation (treeNode/treePath) meet exactly there: treePath supplies siblings (key/2^level) xor 1 and treeFold consumes them, with no upstream lemma that the fold reconstructs the built root. This result proves that reconstruction identity for arbitrary leaf/node functions at every height and index, plus the exact dependence frontier (levels below the height matter, levels at or above do not, each below-height level essential), and instantiates it at the pinned LeanXmss.logLifetime/LeafIndex root. Scans 2026-12-15: foldPath/buildTree/treePath/treeFold/sibling hit 0 of 404 credited slugs, 1550 PR titles and 377 live bricks.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@b813e679 formal/Statement/HashSignatures.lean HashSig.OverPermutation.foldPath/buildTree/nodePayload; formal/Statement/LeanXmss.lean treeFold/treeNode/treePath",
+      "relationship": "Pinned definitions only: foldPath folds a leaf with siblings, buildTree builds nodes bottom-up, treePath reads sibling (key/2^level) xor 1. Upstream states no lemma connecting fold and build; that bridge, its locality and its sharpness are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 554, Merkle multiproof size exact frontier",
+      "relationship": "Counts nodes in multiproofs over a self-contained tree model. It does not relate the pinned foldPath/buildTree definitions or prove root reconstruction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 905, Merkle canopy storage exact frontier",
+      "relationship": "Prices canopy storage and recomputation for sequential signing. No fold/build identity and no sibling-level dependence frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR 1232, XMSS auth-path direction-binding frontier",
+      "relationship": "When flipping an index bit transplants a path. A binding property assuming paths fold to roots; the pinned reconstruction identity itself is proved here."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS: pinned foldPath/buildTree reconstruction, authentication-path dependence frontier.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own prior-art search 2026-12-15: research-branch tree lists 404 credited submission slugs; 689 open + 861 closed PR titles scanned for foldPath, buildTree, treePath, treeFold, sibling, completeness, signing order and exposure (foldPath/buildTree/sibling zero everywhere); live pnp bricks index 377 pq-theory bricks, symbol queries foldPath and buildTree matched 0. Anchored declarations read verbatim from pinned leanEthereum/leanVM@b813e679 formal/Statement/HashSignatures.lean and LeanXmss.lean. Closest items in prior_art."
+  },
+  "limitations": "The bridge is proved in the pure (Id) instantiation, which is how the pinned definitions compose as functions of leaf/node values; in an effectful monad buildTree recomputes subtrees while foldPath receives sibling values, so no effectful equality is claimed. It is a reconstruction identity, not a binding or unforgeability result: it assumes no collision resistance and proves none. Essentiality witnesses use a node function chosen to detect the level-j sibling, showing the dependence frontier cannot be narrowed for arbitrary node functions.",
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-foldpath-buildtree-bridge-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-leanxmss-foldpath-buildtree-bridge-frontier.json with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory; bundle imports [Statement.LeanXmss], theorem Contribution.result. Locally the identical proof script was compiled with Lean 4.36.0 --trust=0 against a core model copying the pinned HashSig foldPath/buildTree/nodePayload and LeanXmss logLifetime/LeafIndex definitions verbatim; axioms propext/Classical.choice/Quot.sound only."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and open/merged PR title searches; identified the missing pinned foldPath/buildTree bridge between leanXMSS verification and key generation; proved completeness by height induction with exact index arithmetic, locality by induction, and level essentiality by explicit detecting node functions; assembled the bundle. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  }
+}
