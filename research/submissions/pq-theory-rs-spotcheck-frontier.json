@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Reed-Solomon proximity spot-checking: exact minimax frontier, uniform sampling optimal, sampled-list threshold q^(k-s)",
+  "claim": "Reed-Solomon proximity spot-checking exact minimax frontier over the upstream CompPoly.ReedSolomon.Domain (block length n=D.n, evaluation points the domain nodes D.val[i], injective by Domain.node_injective), at every finite field F and all parameters 0<k<=n, a,s<=n at once. A spot-check samples s of n coordinates and accepts iff all sampled coordinates agree with a candidate codeword whose agreement set has size a. SP.result proves: (1) uniform s-subset sampling accepts on exactly C(a,s) of C(n,s) samples; (2) minimax optimality: every probability distribution over s-subsets has an agreement set of size a on which its acceptance probability is at least C(a,s)/C(n,s), and uniform sampling attains exactly C(a,s)/C(n,s) on every agreement set, so no sampling distribution beats uniform in the worst case; (3) without-replacement beats with-replacement: C(a,s)/C(n,s) <= (a/n)^s with equality iff s<=1 or a=0 or a=n; (4) acceptance strictly decreases in s while s<a<n, is 0 for s>a and 1 for a=n; (5) sampled-list threshold for Reed-Solomon codewords over F (q=|F|, coefficient vector c:Fin k->F evaluated at the domain nodes D.val[i]): for s<=k exactly q^(k-s) codewords match any prescribed values on s sampled coordinates, and sampled values on at least k coordinates determine the codeword uniquely; (6) sharpness: every agreement set of size a is realized by some received word against any given codeword. Self-contained, dependencies [].",
+  "novelty": "No proximity spot-check / sampling-minimax result exists on this track: bricks queries (proximity spot check sampling minimax, uniform sampling agreement test optimal, random subset agreement probability Reed Solomon, minimax query test proximity, sampling without replacement agreement) all matched 0 on 2026-12-15, and GitHub full-text search of pq-theory for proximity sampling test acceptance, random sampling agreement test, FRI query soundness sampling and spot check Reed Solomon returned 0 PRs. Closest work is the adaptive query-budget result for Reed-Solomon proximity tests (#389, threshold acceptance and adaptivity versus the subset budget, no minimax optimality of uniform sampling, no exact acceptance ratio or equality classification) and local-list query frontier (#1153, decoder list bound under partial observation, not the exact q^(k-s) sampled-value fiber count). The minimax statement that uniform sampling is worst-case optimal among all distributions over s-subsets, packaged with the exact acceptance ratio, the with-replacement gap equality classification, monotonicity, and the q^(k-s) sampled-list threshold, is new as a package for the T5 Reed-Solomon proximity ladder: it pins the exact soundness of coordinate spot-checking against a codeword at agreement a, the sampling primitive underneath proximity-gap and correlated-agreement testing. Hypergeometric sampling and Vandermonde interpolation are classical and disclosed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/389",
+      "relationship": "Open: exact adaptive query budget for Reed-Solomon proximity tests, threshold acceptance and adaptivity cannot beat the subset budget. Query-budget/adaptivity observable; no minimax optimality over sampling distributions, no exact C(a,s)/C(n,s) acceptance ratio, no with-replacement equality classification, no sampled-list fiber count. This result proves uniform sampling is minimax optimal with exact acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1153",
+      "relationship": "Open: exact Reed-Solomon local-list query frontier, partial-observation decoder list at most C(q,k) with equality classification. Decoder-list observable under partial observation; this result counts exactly q^(k-s) codewords matching prescribed values on s sampled coordinates for s<=k and uniqueness at s>=k, a different fiber count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1267",
+      "relationship": "Open (same author): coded data-availability sampling exact rank frontier, reconstruction iff coefficient vectors span, count prod (q^s-q^i). Random linear-combination sampling for reconstruction; this result is coordinate spot-checking for proximity acceptance with minimax-optimal uniform sampling, a disjoint observable."
+    },
+    {
+      "reference": "Ben-Sasson et al., Proximity Gaps for Reed-Solomon Codes (FOCS 2021); hypergeometric sampling and Vandermonde interpolation are classical",
+      "relationship": "Classical context: Reed-Solomon proximity gaps and correlated agreement (T5 ladder) motivate coordinate sampling tests; the hypergeometric acceptance probability and interpolation uniqueness are textbook. Disclosed; novelty claimed only for the exact minimax-optimality package (worst-case optimality of uniform sampling among all s-subset distributions, equality classification for the with-replacement gap, monotonicity, q^(k-s) sampled-list threshold) formalized for T5."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: spot-check sampling minimax frontier and sampled-list threshold",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/389",
+        "title": "Exact adaptive query budget for Reed-Solomon proximity tests",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest proximity-testing result on the track; adaptive query budget, not sampling-distribution minimax optimality or exact acceptance ratio.",
+        "priority_evidence": "PR #389 open on pq-theory; bricks and GitHub searches 2026-12-15 for proximity spot check / sampling minimax / uniform sampling agreement returned 0 matches on pq-theory."
+      },
+      {
+        "reference": "https://eccc.weizmann.ac.il/report/2020/179/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "T5 ladder context: proximity gaps and correlated agreement for Reed-Solomon codes. No priority claimed over classical sampling or interpolation facts.",
+        "priority_evidence": "Published 2020/2021; only the exact minimax frontier package for coordinate spot-checking is claimed."
+      }
+    ],
+    "discovery_basis": "Track scan 2026-12-15 after #986 merit rejection (off-ladder companion MAC game): T5 ladder is Reed-Solomon proximity gaps / correlated agreement; bricks queries for spot-check sampling minimax matched 0 and GitHub search returned 0 PRs, while the exact minimax acceptance frontier plus q^(k-s) sampled-list threshold is formalizable with Mathlib counting and Vandermonde."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-rs-spotcheck-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5, CompPoly pin afb9b136: prepend the four imports to the artifact source and compile with lake env lean -DwarningAsError=true --trust=0; kernel check passes and #print axioms SP.result gives [propext, Classical.choice, Quot.sound]. Locally the CompPoly domain was stubbed with the exact pinned signatures (Domain, Domain.n, Domain.node_injective verified verbatim against pin source). pnp format both JSON files, then pnp check research/submissions/pq-theory-rs-spotcheck-frontier.json (static)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proximity spot-check model over the upstream CompPoly Reed-Solomon domain, uniform acceptance count, minimax optimality of uniform sampling by averaging over agreement sets, with-replacement gap with equality classification, monotonicity and boundary values, exact q^(k-s) sampled-list fiber count and k-coordinate uniqueness via Vandermonde, agreement-set sharpness construction, and the full Lean formalization were produced for this submission. Hypergeometric sampling and Vandermonde interpolation are classical prior art and disclosed as such."
+  },
+  "limitations": "Spot-check acceptance is measured against a fixed candidate codeword agreement set of size a; the minimax is over distributions on s-subsets versus worst-case agreement sets of that size, not over adaptive testers that choose coordinates based on answers or over list-decoding soundness against all codewords simultaneously. Reed-Solomon codewords are coefficient vectors evaluated at injective points over a finite field; no claim about a specific deployed proximity protocol, FRI folding, or correlated-agreement seed bounds. Probabilities are exact rationals from counting."
+}
