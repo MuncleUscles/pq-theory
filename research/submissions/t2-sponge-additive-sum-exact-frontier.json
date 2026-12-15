@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge additive-sum frontier - coprime queries blind, q=2 deficit RC, q=4 excess 3(RC)^2-18RC (formal)",
+  "claim": "Exact additive-sum law for ideal-permutation sponge outputs, advancing Summit T2.5 (tightness of the sponge bound / explicit sponge distinguisher). For rate size R, capacity size C and q distinct output states (ordered injective q-tuples of Fin R x Fin C), cnt R C q counts those whose rate values sum to 0 in ZMod R; the random-function value is descFactorial (R*C) q / R. Selected theorem SpongeAddSum.result proves: (1) for 0<R, R*cnt R C q = descFactorial (R*C) q + sum over divisors d of R with 2<=d and d|q of term R C q d, where term R C q d = phi(d) * q! * choose (R*C/d) (q/d) * (-(-1)^d)^(q/d), the exact contribution of additive characters of exact order d; (2) if gcd(R,q)=1 the correction vanishes exactly, so the additive-sum test is exactly blind (acceptance equals the random-function value); (3) if 2|R then at q=2, R*cnt R C 2 = descFactorial (R*C) 2 - R*C, a strict deficit; (4) if 4|R then at q=4, R*cnt R C 4 = descFactorial (R*C) 4 + 3*(R*C)^2 - 18*(R*C), an excess for R*C>6, so the signed advantage flips sign between q=2 and q=4; (5) for Keccak-256 parameters R=2^(8*RATE_256)=2^1088 and C=2^512 (RATE_256=136 from EthLib), every odd q is exactly blind. The statement is anchored to EthLib's upstream Keccak state (imports EthLib.Cryptography.Hash.Keccak and EthLib.Cryptography.Hash.Keccak.State): enc r c builds the EthLib State (State.ofFn) whose first 17 lanes are the 64-bit chunks of r and last 8 lanes are the chunks of c, rd A k n reads k lanes of A starting at lane n back as an integer via State.getD, and the theorem proves rd (enc r c) 17 0=r and rd (enc r c) 8 17=c for r<2^1088, c<2^512 (so enc is injective on that range); so the Fin R x Fin C model at Keccak-256 parameters is exactly the rate/capacity coordinate split of EthLib states.",
+  "novelty": "Closest prior work uses different statistics. Open #1505 is the sponge parity test: the signed count of the xor of one output parity bit over distinct outputs, proved by a two-pool recursion; it is the single order-2 character, whereas here the statistic is the full integer sum of rate values modulo R, all additive characters are summed and grouped by exact order d with totient weights phi(d), giving the divisor-sum formula, coprime-q blindness for every R (not only odd q), and the q=2 deficit / q=4 excess sign flip. #366 computes moments of the capacity collision-pair count, #127 and #11 are birthday/collision-equality distinguishers, #503 is a squeeze support threshold, and #1355 is an affine-line squeeze test; none determines the rate-sum distribution. The new steps are the exact-order character grouping with the injective-tuple character evaluation q! * choose (R*C/d) (q/d) * (-(-1)^d)^(q/d), the resulting coprime blindness criterion, and the EthLib rate/capacity coordinate anchor at Keccak-256 parameters. Dedup 2026-12-15 fresh: 1576 pq-theory PR titles (692 open, 433 merged) - additive hits are T5 additive-code/coset work plus this account's own cap-closed reserve attempts #1573/#1574/#1576 of weaker variants, sum-zero/character-sum/rate-sum 0 hits; 406 credited submission slugs on research (sponge slugs are birthday/transcript/squeeze/reseed laws, no additive-sum); live pnp bricks queries (sponge additive, additive sum sponge, SpongeAddSum, parity sponge: 0 matches among 377 indexed pq-theory bricks).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1505",
+      "relationship": "Open sponge parity-test frontier: signed count of the xor of one output parity bit, odd q blind and even q alternating closed form via a two-pool recursion. That is the single order-2 character of one bit; the present result is the full rate sum modulo R, summing all additive characters grouped by exact order with totient weights, with coprime-q blindness for general R and q=2/q=4 signed corrections."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/366",
+      "relationship": "Exact first and second factorial moments of the sponge capacity collision-pair count in the random-function model. Collision-count moments, not the rate-sum distribution; no additive-character divisor formula and no blindness criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/127",
+      "relationship": "Exact signed advantage of the all-pairs sponge birthday distinguisher detecting rate repeats across two phases. Equality/collision statistic, not integer rate sum modulo R."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/11",
+      "relationship": "Explicit sponge capacity birthday distinguisher with advantage at least 1/3 at q^2 ~ 2|C|. A capacity-collision bound, not an exact additive-sum law or blindness frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/503",
+      "relationship": "Sharp support-test threshold for long sponge squeezes (least transcript mass). Support/distinctness statistic for squeeze transcripts, not the sum of rate values of distinct output states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1355",
+      "relationship": "Sponge affine-line squeeze exact advantage: squeezed rates pairwise distinct on one affine line. A geometric line statistic over squeezes from one state, not the additive sum over distinct permutation output states."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguisher tightness: exact additive-sum rate-sum frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard (Keccak sponge, rate and capacity)",
+        "relationship": "Source of the Keccak-256 sponge parameters: 1600-bit state, rate 1088 bits (136 bytes) and capacity 512 bits, matching EthLib RATE_256=136 and the 17-lane rate / 8-lane capacity split used in the anchor. It contains no additive-sum count formula.",
+        "priority_evidence": "FIPS 202 defines the sponge parameters only; the divisor-sum formula, coprime blindness and q=2/q=4 corrections are not stated there.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      },
+      {
+        "reference": "https://keccak.team/files/SpongeFunctions.pdf",
+        "title": "Sponge functions (Bertoni, Daemen, Peeters, Van Assche)",
+        "relationship": "Background for the sponge construction and the ideal-permutation versus random-function distinguishing framework (Summit T2.5 tightness). The exact additive-sum statistic and its formula are not in that literature.",
+        "priority_evidence": "Used only for the sponge distinguisher setting; all exact counts are proved in the artifact.",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-15 fresh against 1576 pq-theory PR titles (692 open, 884 closed, 433 merged), 406 credited submission slugs on the research branch, and live pnp bricks queries (sponge additive / additive sum sponge / SpongeAddSum / parity sponge: 0 matches among 377 indexed pq-theory bricks). Additive PR-title hits are T5 additive-code/coset work plus this account's own cap-closed weaker reserve attempts #1573/#1574/#1576; closest prior #1505/#366/#127/#11/#503/#1355 are disclosed in prior_art with the differences. Search limits: PR titles, credited slugs and bricks index; unmerged work without those keywords could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-additive-sum-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-sponge-additive-sum-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.State, Mathlib.RingTheory.RootsOfUnity.Complex, Mathlib.Algebra.Polynomial.Roots, Mathlib.Data.Nat.Totient and Mathlib.Data.Fintype.CardEmbedding; #print axioms SpongeAddSum.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide; estimated statement 11255 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed PRs, credited slugs, bricks and code search; derived the exact-order additive-character grouping for injective sponge output tuples, the coprime blindness criterion and the q=2 deficit / q=4 excess corrections; formalized in Lean with the character identity proved in a Galois field containing a primitive R-th root and lifted to integers by choosing the characteristic larger than the difference, anchored to EthLib's Keccak State rate/capacity lanes via enc/rateOf/capOf; verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "Model scope: q distinct output states of an ideal permutation (ordered injective tuples), rate read as an integer modulo R; this is not an adaptive absorb/squeeze transcript law and not a security statement about the concrete Keccak-f[1600] permutation. The general formula and coprime blindness hold for all R,C,q with 0<R; explicit sign corrections are proved at q=2 (2|R, deficit) and q=4 (4|R, excess for R*C>6), and no sign claim is made for general even q. The EthLib anchor identifies the Keccak-256 rate/capacity coordinates of states; it does not formalize absorb/squeeze dynamics."
+}
