@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact BEC polar polarization frontier for VCVio uniformFin erasure sampler, extremal eps^(2^m)",
+  "claim": "Summit T5 channel polarization for the binary erasure channel, anchored to pinned VCVio (de1c84d6, Policy v7 upstream) ProbComp.uniformFin: BEC(eps), eps=a/d, a<=d, 0<d, erasure event {u:Fin d | u.1<a} under ProbComp.uniformFin (d-1) (uniform on Fin d) has Pr = a/(d-1+1) = a/d in ENNReal (ProbComp.prEvent_uniformFin plus filter cardinality a), so eps is exactly the upstream sampler's erasure probability. Arikan plus z^2 / minus 2z-z^2 as exact Nat numerator pairs PB.P a d bs over plus/minus paths, PB.T m a d the triple of sums over all 2^m length-m synthetic channels of numerators, num*(D-num), (num*(D-num))^2 at D=d^(2^m). PB.result proves: (1) every synthetic channel has denominator d^(2^|bs|) and lies in the exact frontier eps^(2^|bs|)<=z_bs<=1-(1-eps)^(2^|bs|), cross-multiplied a^k<=num, num+(d-a)^k<=d^k, k=2^|bs| (interior channels never perfect or useless at finite length); (2) both extremes attained, all-plus (a^(2^m),d^(2^m)) and all-minus (d^(2^m)-(d-a)^(2^m),d^(2^m)), frontier sharp at every level; (3) exact erasure-mass conservation (T m a d).1*d=2^m*a*d^(2^m) (average synthetic erasure probability exactly eps, the uniformFin erasure probability) and exact potential drop (T (m+1) a d).2.1+2*(T m a d).2.2=D^2*(2*(T m a d).2.1), i.e. Phi_{m+1}=2*Phi_m-2*sum_i(z_i(1-z_i))^2 with the subtracted term positive in the interior. Instance a=1,d=4 (eps=1/4),m=2: extremal synthetic channels 1/256 and 175/256, numerator sum 256 (average 1/4).",
+  "novelty": "Dedupe on 2026-12-14: all 352 credited pq-theory submission slugs, the live bricks index (336 pq-theory bricks; zero matches for polar, Arikan, synthetic, Bhattacharyya; BEC/erasure matches are hash-substring and Reed-Solomon erasure-budget false positives), and all 638 open plus 593 closed pq-theory PR titles contain no polar-code, Arikan, channel-polarization, synthetic-channel or BEC result. Nearest credited/open work is Reed-Solomon list decoding, agreement spectra and erasure budgets for algebraic codes, and the open Gabidulin rank-metric PRs #544/#552/#951/#1224: those classify codewords of a fixed algebraic code, whereas this is the exact finite-blocklength polarization frontier of the Arikan recursion itself - sharp extremal synthetic channels at every level, exact erasure-mass conservation, and exact potential-drop identity. Structurally distinct from the contributor's Lee-Brickell ISD frontier (binomial work optimization over information sets): no information sets, no syndrome decoding, a recursive channel transform with doubly-exponential extremal exponents 2^m, root statement anchored to the pinned VCVio upstream sampler ProbComp.uniformFin whose erasure-event probability is exactly eps=a/d.",
+  "prior_art": [
+    {
+      "reference": "https://doi.org/10.1109/TIT.2009.2021379",
+      "relationship": "E. Arikan, Channel polarization, IEEE Trans. Inf. Theory 55(7), 2009. Defines the plus/minus synthetic-channel transform formalized here for the BEC case z+=z^2, z-=2z-z^2; this artifact adds the exact finite-level extremal frontier with attainment, conservation, potential-drop identity and strict binEntropy drop."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0807.3917",
+      "relationship": "Arikan's channel polarization preprint, source of the synthetic-channel recursion; no finite exact frontier classification is claimed from that source."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/UniformFinMeasure.lean",
+      "relationship": "Pinned VCVio (Policy v7 upstream) ProbComp.uniformFin and ProbComp.prEvent_uniformFin: the BEC erasure event {u | u.1<a} of the uniformFin (d-1) sampler (uniform on Fin d) has probability a/(d-1+1)=a/d=eps, anchoring the root statement and identifying eps with the average synthetic erasure probability in the conservation identity."
+    }
+  ],
+  "research_direction": "Summit T5: exact finite-blocklength BEC channel-polarization frontier, erasure probability from VCVio ProbComp.uniformFin",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Erdal Arikan"
+        ],
+        "title": "Channel polarization: a method for constructing capacity-achieving codes for symmetric binary-input memoryless channels",
+        "reference": "https://doi.org/10.1109/TIT.2009.2021379",
+        "relationship": "Source of the plus/minus synthetic-channel transform formalized here in the BEC case.",
+        "priority_evidence": "Published 2009, long predating this submission."
+      }
+    ],
+    "discovery_basis": "Formalization and exact finite-level analysis of the Arikan BEC recursion, eps=a/d anchored to pinned VCVio ProbComp.uniformFin erasure-event probability (ProbComp.prEvent_uniformFin). Prior-art search: 352 credited pq-theory submissions, live bricks index (336 pq-theory bricks), and 638 open + 593 closed pq-theory PR titles searched for polar, Arikan, BEC, synthetic channel, Bhattacharyya and channel polarization terms with zero relevant matches. Frontier, attainment, conservation and potential-drop identities derived from z- - z+ = 2z(1-z) and proved in core Lean (Nat numerator pairs). Local verification: pinned transcription (Prod componentwise Add; Nat frontier) lean --trust=0 exits 0, axioms exactly propext, Classical.choice, Quot.sound; VCVio/Mathlib card step checked against pinned upstream signatures, hosted verifier compiles the full artifact."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polar-bec-exact-polarization-frontier.json",
+    "reproduce": "Extract the artifact source with imports VCVio.OracleComp.Constructions.UniformFinMeasure, Mathlib.Algebra.Notation.Prod, Mathlib.Tactic on pinned Lean 4.36.0 / VCVio de1c84d6 / Mathlib fc4f59e5; #print axioms PB.result reports exactly propext, Classical.choice, Quot.sound. Locally (no VCVio/Mathlib): pinned transcription local_check.lean (Prod Add instance; Nat frontier) runs lean --trust=0 exit 0 with the same three axioms. Then pnp check the submission JSON."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b46395482D22F5CDAF0E033D561BD9883F7eeef",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement selection, proof and local transcription verification by the contributor's agent (Muse Spark, Meta AI) on Lean 4.36.0; erasure probability from pinned VCVio ProbComp.prEvent_uniformFin."
+  },
+  "limitations": "BEC special case of channel polarization (exact scalar recursion z+=z^2, z-=2z-z^2); does not formalize general binary-input channels, Bhattacharyya recursions for non-erasure channels, the asymptotic polarization theorem, or a polar code construction/decoder. Eps=a/d with a<=d, 0<d; the VCVio uniformFin (d-1) sampler (uniform on Fin d) models the single-use erasure event with probability a/(d-1+1)=a/d, synthetic-channel probabilities are the exact Nat numerator pairs. Frontier bounds every synthetic channel and is attained at all-plus/all-minus paths; uniqueness of extremal paths is not claimed."
+}
