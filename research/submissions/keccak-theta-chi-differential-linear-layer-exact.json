@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak theta-chi differential-linear correlation is exactly 0 or ±1, with 154^320 perfect layer pairs and 154^5 perfect slice pairs (formal)",
+  "claim": "Exact differential-linear law for Keccak chi layers, with the theta-chi slice census proved in the same bundle. Selected theorem KeccakDLCT.result: for a list of n chi rows with row differences a and output masks v (equal lengths, all entries <32), the signed differential-linear count layerDL a v (product of the row signed counts, each row count being 2*(number of row values with even masked derivative parity)-32) lies in {0, 32^n, -32^n} — the differential-linear correlation is exactly 0 or ±1, never partial — and it is nonzero iff every row pair is perfect, i.e. (a.zipWith perfectB v).all id = true, where perfectB a v says the mask annihilates every bilinear second derivative bilin a t. Perfect pairs are counted exactly: perfectCount n = 154^n for every n, where perfectCount n is the n-th power of the number of perfect row pairs, in particular 154^320 for the full 320-row chi layer. The selected statement is anchored to EthLib's upstream Keccak step mapping EthLib.Cryptography.Hash.Keccak.chi (imports EthLib.Cryptography.Hash.Keccak and EthLib.Cryptography.Hash.Keccak.State): its third conjunct proves, for every row r<32, chiRow r = dec (chi (enc r)), where enc r is the EthLib State whose lane (x,0) is bit x of r (all other lanes zero) and dec reads the first row back as a 5-bit row; so the chi rows in the layer law and census are exactly the rows of the upstream chi step mapping. The bundle also proves: layerDL equals the sum over all row-value tuples of the product of row signs (32^n times the correlation); for theta-then-chi on a z-invariant slice the signed count is 0 or ±32^5, nonzero iff all five theta-transformed row pairs are perfect; the number of perfect slice difference/mask pairs, counted by explicit summation over all slice differences and masks, is exactly 154^5 — theta coupling does not change the count; and one row has exactly 154 perfect pairs, 91 with both difference and mask nonzero.",
+  "novelty": "Closest prior work is single-row or different-equation. #427 gives the exact DLCT of one chi row (perfect-or-zero with interval-mask counts); it does not lift to a chi layer, does not treat theta coupling, and does not count perfect layer/slice pairs. #1249 is the DLCT frontier of the second chi iterate chi^2, a different map with partial correlations |DLCT|<=8; here one theta-chi / chi-layer connection has no partial correlation at all. #625/#626 count vanishing second-derivative direction pairs (a,t) with bilin a t = 0 (also 154 per row, from the same bilinear annihilator), not differential-linear difference/mask pairs (a,v): they prove no correlation dichotomy, no perfect-iff characterization for masks, and no theta-slice census. #413 is a theta-chi restriction-weight budget, #381 the theta kernel, #481 chi order/fixed rows, #815 stationary-layer Walsh parity costs; none is a differential-linear correlation law. The new steps are the layer lift with perfect-iff characterization, the exact 154^n / 154^320 census, and the theta-slice result that the coupled count is still exactly 154^5, proved by reindexing slice differences through the bijection c -> c xor thetaD c rather than by enumerating 32^10 slice pairs. Dedup 2026-12-15: 1366 pq-theory PRs (759 open, 383 merged) titles, 367 credited submission slugs, pnp bricks queries differential-linear/DLCT/theta-chi (0 matches among 353 indexed bricks), and GitHub code search for KeccakDLCT / thetaCorr / countThetaPerfect (0 hits) show no prior theta-chi or chi-layer differential-linear exact law or census.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/427",
+      "relationship": "Exact DLCT of a single Keccak chi row: perfect-or-zero dichotomy with interval-mask counts. Single row only; no chi-layer lift, no theta coupling, no 154^n/154^320 layer census and no 154^5 theta-slice census. The present bundle uses the row dichotomy only as the base case of the layer/slice law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1249",
+      "relationship": "Exact DLCT frontier of the second chi iterate chi^2, where partial correlations occur (|DLCT| at most 8 away from perfect cases). Different map: here a single theta-chi slice / chi layer connection is exactly 0 or perfect ±1 with an exact perfect-pair census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/625",
+      "relationship": "Exact second-derivative census of one Keccak round: 154^320 vanishing direction pairs (a,t) and 30^320 full-weight pairs. That counts direction pairs for the bilinear second derivative, not differential-linear difference/mask pairs; it proves no correlation dichotomy or mask perfect-iff law and no theta-slice differential-linear census. The shared constant 154 comes from the same bilinear annihilator but the pair space and conclusion differ."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+      "relationship": "Theta-chi restriction-weight budget w(a)+w(theta a)>=8 on slices. A weight inequality for restrictions, not a differential-linear correlation law; it does not determine when theta-chi correlation is 0 or ±1 nor count perfect pairs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/481",
+      "relationship": "Exact chi-layer order four and fixed rows for chi alone. Iteration/fixed-point equation, not differential-linear correlation; no masks, no theta coupling, no perfect-pair census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/815",
+      "relationship": "Stationary-layer Walsh parity costs. Linear (Walsh) parity analysis of stationary layers, not differential-linear correlation of theta-chi/chi layers and no 154^n census."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600]: exact differential-linear law for theta-chi slices and chi layers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202: SHA-3 Standard (Keccak theta and chi step mappings)",
+        "relationship": "Source of the standard theta (column-parity correction D[x]=C[x-1] xor C[x+1]) and chi (row x[x] xor ((not x[x+1]) and x[x+2])) definitions, specialized to z-invariant slices and row lists. It contains no differential-linear correlation law or census.",
+        "priority_evidence": "FIPS 202 defines the step mappings only; the 0-or-±1 dichotomy, perfect-iff characterization and 154^n/154^5 counts are not stated there.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      },
+      {
+        "reference": "https://arxiv.org/pdf/1907.05986",
+        "title": "Differential-linear connectivity table (DLCT) definition literature",
+        "relationship": "Standard DLCT / differential-linear correlation definition background: signed count over inputs of (-1)^(mask . (F(x xor a) xor F(x))). The Keccak theta-chi/chi-layer exact values and censuses proved here are not in that literature.",
+        "priority_evidence": "Used only for the correlation definition convention; all Keccak-specific exact results are proved in the artifact.",
+        "authors": [
+          "Differential-linear cryptanalysis literature (DLCT)"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-15 against 1366 pq-theory PR titles (759 open, 383 merged), 367 credited submission slugs on the research branch, pnp bricks queries (differential-linear, DLCT, theta-chi: 0 matches), and GitHub code search (KeccakDLCT, thetaCorr, countThetaPerfect, differential-linear layer: 0 hits). Closest prior #427/#1249/#625/#413/#481/#815 are disclosed in prior_art with the differences. Search limits: PR titles, credited slugs/claims and code search; unmerged work without those keywords could exist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-chi-differential-linear-layer-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-theta-chi-differential-linear-layer-exact.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing EthLib.Cryptography.Hash.Keccak and EthLib.Cryptography.Hash.Keccak.State (EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c); #print axioms KeccakDLCT.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide; estimated statement 11075 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed PRs, credited slugs, bricks and code search; derived the perfect-iff bilinear-annihilator characterization, the layer lift and 154^n census, and the theta-slice 154^5 census via the c -> c xor thetaD c reindexing; formalized all of it in Lean over EthLib's upstream Keccak chi (EthLib.Cryptography.Hash.Keccak.chi, with the enc/dec row bridge in the selected statement) and verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "Selected theorem covers a chi layer as a list of independent rows (any n, including 320) with equal-length difference/mask lists and entries <32; the theta-chi slice dichotomy and 154^5 census are proved in the bundle (theta_trichotomy, countThetaPerfect_eq) but are not part of the selected statement, to keep the statement within budget. Rho, pi and iota are not formalized: rho/pi permute mask/difference coordinates and iota is a constant, but that transport is not proved here, so no full 1600-bit one-round or two-round differential-linear hull statement is claimed. This is one theta-chi / chi-layer connection, not a multi-round DL trail bound and not the T2 differential trail weight bound >=74. Correlation means signed count divided by 32^n."
+}
