@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Recover Reed-Solomon list error supports from Boolean puncture tests, with a sharp one-swap threshold",
+  "claim": "Fix x and a code of distance at least d, in particular RS(n,k) with d=n-k+1. The only test answer for a deletion set D is whether some codeword disagrees with x at most r times outside D. Let D pass, |D|=h, and restoring a in D fail. If h+2r+1<d, then the accepting codeword p has exactly r surviving errors. Recover its ENTIRE original error support with one Boolean probe per position. For i in D report error iff restoring i fails. For i outside D report error iff replacing a by i in D passes. Other deletions in D need not be essential.\nConversely, for every p at distance r+h with h>=1 and h+2r+1<d there exists such a pivoted mask recovering p's support. Thus all answers for masks of size at most H with H+2r+1<d determine exactly the support family in shells r+1 through r+H after discarding reconstructed supports of weight <=r and deduplicating. At equality h+2r+1=d, from a failing mask M of size h-1 the passing single-site extensions are a disjoint union of surviving error sets of decoders with exactly r+1 surviving errors. Lean proves the unique owner equivalence for each such site and exhibits false positives of the swap rule for every r>=0 and h>=1 at equality.",
+  "novelty": "Unique decoding on the h-punctured word alone needs d>h+2r. That does not guarantee that a positive replacement probe uses the same decoder. The extra unit pins the owner even when the deletion set changes. The proof needs only one critical deletion and recovers errors hidden among noncritical deletions too. The converse constructs witnesses by peeling h actual disagreements and uses distance to exclude a different decoder on restoration. At equality two successful extensions can have different owners despite uniqueness on each puncture. For n=2r+h+1 take the repetition code, r+1 zeroes, r+1 ones and h-1 twos. Delete the twos and a single one. Swapping that one for a zero changes the successful constant from zero to one. The probe incorrectly marks a clean zero. This gives an unbounded sharp family.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/690",
+      "relationship": "Analyzes the code obtained by puncturing or shortening RS. Here the observable is a family of Boolean proximity answers for one received word."
+    },
+    {
+      "reference": "research/submissions/rs-two-decoder-query-subset-budget.json",
+      "relationship": "Counts query subsets covered by two specified agreement masks. Here masks are unknown, the codebook arbitrary, and the tests tolerate residual errors."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/604",
+      "relationship": "Packs radius-t decoder supports at distance 2t-1. The puncture oracle here identifies individual supports through a pivot and describes the change to disjoint unions at the boundary."
+    }
+  ],
+  "research_direction": "Summit T5.2: inverse list geometry of punctured Reed-Solomon proximity tests from one-bit answers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reviewed PQ Theory records and open titles for puncturing, subset budgets, support packing and Steiner results, searched for related puncture and error support work, and derived the pivot rule and sharp family directly. No claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-puncture-deck.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-puncture-deck.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x083f342c872b945e7f1c6ecbf9c4bb0fa66ff5b8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex designed the theorem, wrote the Lean proof and record, and independently checked 40,154 strict-gap pivot instances in Python on RS(5,1), RS(5,2), RS(7,3) and RS(7,4) over the corresponding prime fields."
+  },
+  "limitations": "Lean assumes a separated codebook on a duplicate-free site list. The RS specialization uses the usual polynomial root bound. The equality example in Lean uses all natural-valued constants. Relabel 0,1,2 in any field with at least max(3,n) elements, where other constants still fail after pivot restoration. This is RS dimension one. Sharpness is for the specified swap procedure. No impossibility for every algorithm is claimed. The theorem recovers disagreement positions, not field values or decoder labels. Locating a pivot by exhaustive search may require exponentially many queries. The linear query count applies once a pivoted mask is known."
+}
