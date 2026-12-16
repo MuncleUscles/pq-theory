@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2: the exact Reed-Solomon list at the top agreement level for a codeword with s arbitrary edits, every s and every domain (formal, on #1091)",
+  "claim": "Theorem SparseList.result (Lean 4.36.0, Mathlib, one dependency: credited PR #1091). The exact Reed-Solomon list at the top agreement level for a codeword with s arbitrary edits, for every s, every evaluation domain, every base codeword and every edit pattern.\n\nSetting: F any field, D a finite subset of F with n = |D|, the code the evaluations on D of the polynomials of degree below k, k >= 1. The codeword p is edited at a set S of s sites inside D: the received word f equals p off S and differs from p at every site of S. The site a is any member of S, e(x) = f(x) - p(x), nod Z is the monic polynomial with root set Z (Mathlib's Lagrange.nodal) and pz Z x its value at x. The statement names Mathlib constants only: each definition it uses, the bundle's own and #1091's agree, edited and alternative, is bound by a let at its head with its body written out.\n\n1. Frontier (credited #1091, applied by its selected theorem): no word other than p agrees with f at more than k-1+s places; p agrees at exactly n-s places.\n2. Exact top-level list: a word q of degree below k agrees with f at k-1+s places or more if and only if either q = p and n >= k-1+2s, or q = p + c * nod Z for a (k-1)-element Z inside D minus S with pz Z x * e(a) = pz Z a * e(x) for every x in S, the scalar being c = e(a) / pz Z a. The condition at a is trivial, so s-1 bind. Distinct Z give distinct words, each of agreement exactly k-1+s.\n3. Exact list size: the number of words of degree below k with agreement at least k-1+s is the number of such Z, plus one when n >= k-1+2s.\n4. Factorisation of every non-base decoder: a word q of degree below k other than p that agrees with p on a set Z inside D minus S has |Z| <= k-1 and equals p + h * nod Z with deg h + |Z| < k. Read with part 1 this fixes the shape of the words at the levels below the top, where fewer than k-1 points off S agree or fewer than s sites are matched; that reading is interpretation, not a conjunct of the theorem, which states the factorisation alone.\n5. One edited site: the conditions are vacuous, so the list is exactly C(n-1, k-1) words, plus one when n >= k+1.\n6. Sharpness: for every (k-1)-element Z inside D minus S and every nonzero c, editing p to p + c * nod Z on S gives a word for which Z meets the conditions of part 2 with exactly that scalar, and (by #1091) p + c * nod Z then has agreement k-1+s.\n\nSummit T5.2 (beyond-Johnson Reed-Solomon list size): an exact list size at the top agreement level k-1+s for the whole sparse-edit family, with the words below it described but not counted.",
+  "novelty": "New here:\n1. The exact top-level list for every number s of edited sites at once, any domain, base codeword and edit pattern. The new step is the anchored normalisation pz Z x / pz Z a, which turns the s-1 independent edit-matching equations into simultaneous products over a (k-1)-subset, uniformly in s, the pattern and the domain; credited #1497 has its two-site case on the full field, by the substitution x = 1/(1-t) for the sites 0 and 1. For s >= k the top level holds at most one word besides p (q-p is fixed by its values on S), and credited #1084 already gives that list exactly; the new range is s <= k-1.\n2. The condition n >= k-1+2s under which the base codeword is itself in the top list, so the list loses one word on short domains. It is one line of arithmetic from #1091's exact base count n-s, and no credited record states it for s < k (at s = k, #1084's test is exactly n >= k-1+2s).\n3. The factorisation of every non-base decoder (part 4). Part 6 adds to #1091's sharpness, which already states the agreement of the edited word, only that the root set it builds satisfies the simultaneous conditions and carries exactly the scalar this parametrisation assigns it.\n4. Reusable lemmas: factor, nod_inj, root_card, top_iff, ncard_param.\n\nReused, not proved again: credited #1091 (another account, the declared dependency) for the frontier k-1+s, the base agreement n-s and the agreement in part 6, applied through its selected theorem. Its limitations say it \"does not compute the full agreement spectrum or exact list cardinality below that boundary for arbitrary f\"; this record determines the list at the boundary itself and factorises the words below it without counting them. Credited #773 is the one-site case (full field, base word zero), its count C(q-1, k-1) + 1 being part 5 here on any domain; credited #1497 is the two-site case there with the sites 0 and 1; credited #1031 is the k = 2 all-ones case, where this law is degenerate.",
+  "limitations": "A closed form is given only at the top level k-1+s. Part 4 factorises the words at the levels below but does not count them; a count there needs algebra specific to each s and each edit pattern, as #1599's limitations say of its slice counts. The theorem does not state the decomposition of an agreement count into agreements off S and matched sites, so reading part 4 as a statement about those levels rests on that decomposition, which is left to the reader.\n\nThe size in part 3 is that of an explicitly described family of (k-1)-subsets, not a formula in n, k, s and the edit values. For s = 1 the family is all of them, giving C(n-1, k-1); for s >= 2 its size is a subset-product fibre count, depending on the multiplicative structure of F.\n\nPart 6 gives, for each admissible Z and nonzero scalar, one edit word putting Z in the list; it does not show that every list size between 0 and C(n-s, k-1) occurs.\n\nAgreement is counted on D only: nothing is claimed about the Johnson radius, correlated agreement, bursts, erasures or indels, nor a centre that is not a sparse edit of a codeword.\n\nThe literature could not be consulted from the working environment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1091",
+      "relationship": "Credited PR #1091 (another account) and the declared dependency: the sparse-edit frontier k-1+s, the base agreement n-s and one boundary decoder for each admissible root set. Its limitations name the exact list cardinality below that boundary as not computed; this record determines the boundary level itself and factorises the words below it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/773",
+      "relationship": "Credited PR #773 (another account): the point-indicator word against RS(q,k) on the full field, with the list C(q-1, k-1) + 1 at agreement k. The one-site case of this law with base word zero; part 5 states it for any domain and base codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1497",
+      "relationship": "Credited PR #1497 (another account): the two-edit word on the full field with sites 0 and 1 and base word zero, counted in every dimension as marked subsets of product r. That is the s = 2 case of part 2 after the anchored normalisation; this record covers any s, domain, base codeword and edit pattern."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1493 and https://github.com/MuncleUscles/pq-theory/pull/1538",
+      "relationship": "Credited PRs #1493 and #1538 (other accounts): three-site perturbations of the parabola against the dimension-two code, and radius-three decoder multiplicities for a degree q-3 monomial centre. In both the perturbed word is not a codeword of the code, so they are neighbours of this law, not cases of it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1031",
+      "relationship": "Credited PR #1031 (another account): the complete RS(q,2) spectrum of the indicator word of an arbitrary m-subset on the full field, at agreement levels 0 to 2, with the cliffs and the collision regimes. That word is the zero codeword edited at every site of the subset with every edit value 1, so it is the k = 2, zero base, all-ones edit, full-domain case of this law. Here it is degenerate: at the top level m+1, for m at least 2 no root set meets the conditions, so the list is the base codeword alone when q >= 2m+1 and empty otherwise, matching #1031's bound of 2 on a non-constant line."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1723 and https://github.com/MuncleUscles/pq-theory/pull/1084",
+      "relationship": "Credited PRs #1723 and #1084 (other accounts, credited after this record was first written): words that switch between two codewords, a line L1 on a set S and a line L2 off it against RS(q,2) on the full field (#1723), and zero on a block A and a codeword on a block B at every threshold of at least 2k-1, on any field (#1084). Every edit at s <= k sites takes a codeword's values, and for s >= k a word other than p reaches the top level k-1+s only then, so #1084 settles this record's top-level list for every s >= k, and #1723 is its k = 2 case. What is new here is the range 1 <= s <= k-1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1823",
+      "relationship": "PR #1823 (another account; open when this record was written): the spike-word agreement census, 1 + C(q-1, k-1) codewords agreeing in at least k places on the full field. The same count as the one-site case here, with no law for two or more edited sites and no punctured domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/601",
+      "relationship": "Our credited PR #601: the exact Reed-Solomon list size at every agreement a <= k for every word. The complementary regime: the list of this record lives at agreement k-1+s, above k for s >= 2."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-1091-ce8fe6b7ded6-b582fedb15f3",
+      "use": "Its selected theorem SparseCentre.result supplies the frontier (no word other than the base agrees more than k-1+s times), the base agreement n-s, the degree and distinctness of the boundary decoder of each admissible root set, and the agreement of the edited word in part 6. The statement writes out the bodies of its definitions agree, edited and alternative (nodal as Mathlib's Lagrange.nodal Z id, the same polynomial), and the proof uses them unchanged.",
+      "importance": "Supplies the upper bound that makes the count exact: the top level can hold nothing else. The parametrisation of the list, the simultaneous product conditions, the base-codeword condition and the factorisation are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5.2 (Reed-Solomon list size): the exact list at every agreement level for words that are sparse edits of a codeword",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-16 the titles of all 1,895 pq-theory pull requests and the claim, novelty and limitations of all 476 credited records were searched for sparse edits, edit sites, agreement spectrum, list size, punctured domain, Moebius maps, marked subsets and subset products. Only #1091, #773, #1497 and #1031 state part of the law, and no open pull request states a count for a general number of edits. The statement was then checked by brute force over every polynomial of degree below k in plain Python: 717 cases over F_5 to F_13, k from 1 to 4, one to four edited sites, nonzero base codewords and random punctured domains, with no mismatch. That found the condition n >= k-1+2s of part 2. Re-checked on 2026-12-18 against the records credited since: #1084 settles the top-level list for every s >= k and #1723 is its k = 2 case (prior_art); none states it for s < k."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/exact-rs-list-law-s-arbitrary-edits-every-domain.json",
+    "reproduce": "pnp check research/submissions/exact-rs-list-law-s-arbitrary-edits-every-domain.json --lean"
+  }
+}
