@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact EthLib KeccakBits squeezeBytes frontier - equality iff first 8n state bits agree, state recoverable iff n>=200",
+  "claim": "Summit T2.5 sponge readout frontier, subject the pinned EthLib function KeccakBits.squeezeBytes (EthLib@7e6e4b91, Policy v7) with outputByte/stateBit/index. SQ.result proves with no hypotheses: (1) bit j of outputByte a i is exactly stateBit a (8*i+j) for j<8; (2) squeezeBytes n a = squeezeBytes n b iff a and b agree on the first 8*n state bits; (3) squeezeBytes n is injective, i.e. the full 1600-bit Keccak state is recoverable from the squeezed bytes, iff 200 <= n, sharp below 200 via an explicit one-bit witness state at linear position 8*n invisible in the first 8*n squeezed bits; (4) stateBit is 1600-periodic in its index and stateBit a (index x y z) = a x y z, so the first 200 squeezed bytes are the whole state in FIPS 202 linear order. A sponge squeeze shorter than 200 bytes provably cannot identify the state and 200 bytes always can: the identification frontier of the pinned readout is exact.",
+  "novelty": "Dedupe 2026-12-16: live bricks index for pq-theory has 478 indexed bricks; symbol searches for squeezeBytes, outputByte and stateBit each match 0. All 1926 pq-theory PRs (362 open, 1564 closed, 508 merged) searched by title: squeezeBytes, outputByte, stateBit and state bit each 0 hits; squeeze hits are advantage/support tests for abstract permutation transcripts, not the pinned readout function. The 352 credited submission slugs in the research clone contain three squeeze results (sponge-squeeze-support-threshold, three-block-squeeze-optimal-advantage-dichotomy, pq-hidden-start-two-block-squeeze-optimal), all optimal-test advantage laws over a uniform permutation; none states the exact fiber or injectivity frontier of the pinned EthLib squeezeBytes/outputByte/stateBit functions, which is the subject here. Nearest open work: #1660 squeeze-heal-squeeze lane identification and #1856 pinned absorb rate frontier; this is the complementary output-side readout classification with the sharp 200-byte threshold, a different pinned function and mechanism.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited sponge-squeeze-support-threshold",
+      "relationship": "Closest credited squeeze result: support-test threshold for long abstract sponge squeezes over a uniform permutation. It does not classify the pinned EthLib squeezeBytes function, its exact equality fiber, or the 200-byte state-recovery frontier proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited three-block-squeeze-optimal-advantage-dichotomy and pq-hidden-start-two-block-squeeze-optimal",
+      "relationship": "Credited optimal-advantage laws for abstract squeeze transcripts. Distinct subject (distinguisher advantage vs pinned readout function) and distinct conclusion (exact injectivity iff n>=200); no result reused."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1660 squeeze-heal-squeeze identification threshold",
+      "relationship": "Open lane-based squeeze-heal-squeeze fiber count. Different mechanism (healing between lane squeezes) and no statement about squeezeBytes/outputByte/stateBit; not a competing claim on this function."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1856 pinned EthLib KeccakBits absorb rate frontier",
+      "relationship": "Open input-side classification of pinned absorb (image, fibers, block recoverable iff rate at most 1600). This submission is the output-side counterpart for squeezeBytes; different pinned function, different frontier (200 bytes)."
+    },
+    {
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "relationship": "FIPS 202 defines the Keccak state bit ordering (section 3.1) and sponge squeeze (section 4) that EthLib KeccakBits formalizes; the exact fiber and 200-byte frontier are derived here, not in that source."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact fiber and identification frontier of pinned EthLib KeccakBits squeezeBytes readout",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "relationship": "Source of the Keccak state ordering and sponge squeeze formalized by pinned EthLib KeccakBits; exact frontier derived here.",
+        "priority_evidence": "Published 2015, long predating this submission."
+      }
+    ],
+    "discovery_basis": "Grep of pinned EthLib@7e6e4b91 KeccakBits for definitions with no upstream theorem: squeezeBytes/outputByte/stateBit/index had zero bricks matches and zero PR-title hits on 2026-12-16. Byte-value weighted-sum lemma by finite bit case analysis, bit extraction, linear-index coordinate arithmetic (div/mod), equality iff first 8n bits, injectivity frontier via one-bit witness below 200 bytes and coordinate recovery at or above 200. Local verification: pinned transcription local_check.lean, Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verifier compiles the real EthLib import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-keccakbits-squeezebytes-exact-frontier-200-bytes.json",
+    "reproduce": "Extract artifact source with imports EthLib.Cryptography.Proofs.Models.KeccakBits and Mathlib.Tactic on pinned Lean 4.36.0 / Policy v7; check SQ.result, #print axioms SQ.result within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Locally without EthLib: pinned transcription local_check.lean (State/xy/zcoord/index/stateBit/outputByte/squeezeBytes verbatim from EthLib@7e6e4b91) plus the same source, lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b46395482D22F5CDAF0E033D561BD9883F7eeef",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by three-source dedupe, exact-frontier statement, Lean proof and pinned-transcription local verification by the contributor's agent."
+  },
+  "limitations": "Classification of the pinned EthLib KeccakBits readout functions squeezeBytes/outputByte/stateBit/index only: no claim about the Keccak permutation, absorb/padding, distinguisher advantage, or quantum queries. Injectivity is over the full 1600-bit state space; rate-limited squeezes in deployed sponge instances read fewer bytes and are covered by the equality-iff-first-8n-bits component."
+}
