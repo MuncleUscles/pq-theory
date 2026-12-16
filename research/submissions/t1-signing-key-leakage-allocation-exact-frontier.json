@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact signing-key leakage allocation frontier: H+1 <= forgeable <= 2^H, spread vs concentrated classified",
+  "claim": "T1 hash-based strong-unforgeability under signing-key leakage, exact finite allocation frontier in core Lean 4.36 (imports []). A one-time key has n hash chains; after leakage (plus any signature already seen) the adversary can hash forward h_i steps on chain i, so the forgeable digit vectors are those componentwise at most h, counted by F = prod_i (h_i+1), with total leaked forward reach H = sum h_i. Leakage.result proves for every headroom list: (1) H+1 <= F <= 2^H, so a leakage budget H buys at most 2^H forgeable digit vectors and at least H+1; (2) the lower end is attained iff leakage is concentrated on at most one chain, and the upper end iff it is spread at most one step per chain; (3) with per-chain cap w, F <= (w+1)^n with equality iff every chain is fully leaked; (4) both ends are attained for every budget: H spread one-step leaks on n>=H chains give F=2^H, and H concentrated on one chain give F=H+1. Hence spreading signing-key leakage is exponentially more damaging than concentrating the same total forward reach, with the exact damage frontier and both extremal allocations classified.",
+  "novelty": "First signing-key leakage result on this track: 352 credited slugs contain no leakage family, and GitHub PR search on 2026-12-15 for signing-key leakage / leakage allocation / chain leakage / WOTS leakage returned 0 PRs (key leakage hits are duplex-AEAD nonce-reuse plaintext leakage, a different quantity). Credited/open neighbours bound WOTS+C/XMSS forgery without leakage, Lamport/HORS key reuse across signatures, FORS subset cover, and chain inversion query budgets; none quantifies over leakage allocations of a fixed total forward reach or classifies the spread-versus-concentrated extremal allocations. The exact two-sided frontier H+1 <= F <= 2^H with both equality classifications, the per-chain cap, and attaining allocations for every budget are the contribution.",
+  "prior_art": [
+    {
+      "reference": "a4-wots-c-qrom-unforgeability (credited)",
+      "relationship": "QROM one-time unforgeability of WOTS+C with no signing-key leakage; does not model leaked forward headroom or allocation damage."
+    },
+    {
+      "reference": "Lamport key-reuse exact forgery frontier (open PR #1168) and Lamport reuse frontier (open PR #1157)",
+      "relationship": "Forgery after multiple signatures under a reused one-time key; leakage here is a single allocation of forward reach across chains, with spread/concentrated extremal classification, not signature-count reuse."
+    },
+    {
+      "reference": "HORS few-time exact forgery frontier (open PR #1184) and FORS subset-cover frontier (open PR #523)",
+      "relationship": "Subset-cover forgery counts for few-time schemes; no leakage budget, no per-chain headroom product, no allocation optimum."
+    },
+    {
+      "reference": "tagged-winternitz-qrom-chain-inversion (credited)",
+      "relationship": "Quantum chain-inversion query budget for Winternitz chains; here the adversary already holds leaked chain positions and the exact forgeable count as a function of allocation is determined."
+    },
+    {
+      "reference": "capacity-leakage sponge distinguishing frontier (open PR #1296)",
+      "relationship": "Sponge capacity leakage distinguishing advantage; different primitive and quantity from signing-key leakage allocation damage."
+    }
+  ],
+  "research_direction": "T1 QROM strong-unforgeability under signing-key leakage: exact finite leakage-allocation frontier for hash-based one-time keys.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Signing-key leakage allocation frontier for hash-based one-time keys",
+        "authors": [
+          "mimkhan154665-eng"
+        ],
+        "relationship": "Exact two-sided allocation frontier with extremal classifications derived and formalized here; no prior track result states it.",
+        "priority_evidence": "352 credited slugs contain no leakage family; GitHub PR search 2026-12-15 for signing-key leakage/leakage allocation/chain leakage/WOTS leakage returned 0."
+      }
+    ],
+    "discovery_basis": "Scanned credited slugs and GitHub PR search on 2026-12-15 across candidate families (fault injection, tampering, leakage, feedback decoding, slide/algebraic attacks); signing-key leakage was blank and on the T1 ladder, unlike off-ladder quantum-information families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-signing-key-leakage-allocation-exact-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 (imports []); exit 0, zero output, and #print axioms Leakage.result lists only propext, Classical.choice, Quot.sound. Or pnp check research/submissions/t1-signing-key-leakage-allocation-exact-frontier.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5865a35F12D555d6C9857d8dA097FECE2384bE6E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed signing-key leakage family after credited/open scans, stated the exact two-sided allocation frontier with extremal classifications, wrote and locally verified the core-Lean proof."
+  },
+  "limitations": "Finite digit-vector counting form: forgeable vectors are those componentwise at most the leaked headroom, without the WOTS+C constant-sum checksum restriction (which only removes vectors) and without a quantum query model for obtaining the leakage. Leakage is measured in total forward chain steps; bit-level leakage functions and side-channel extraction cost are not modelled. The upper end 2^H needs at least H chains to attain; with fewer chains the per-chain cap bound applies instead."
+}
