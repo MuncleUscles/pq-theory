@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: post-compromise healing frontier - deterministic refresh never heals, fresh entropy heals iff injective, ambiguity never regrows (formal)",
+  "claim": "Exact post-compromise healing frontier for stateful one-time-leaf signing, the leanXMSS key schedule after a signing-state compromise at state s. A refresh update U s e mixes in a value e, after which the state evolves deterministically. One theorem proves: (1) deterministic refresh never heals - if e is a function of the compromised state, the healed key is a function of s alone and an adversary holding s computes it exactly; (2) fresh-entropy dichotomy - either U s is injective in e, so distinct fresh entropies give distinct healed keys from the same compromised state and any single adversary guess is correct for at most one entropy value, or two distinct entropies collide to one healed key, so healing capacity is exactly injectivity in e; (3) persistence is exact - healed keys stay distinct through k deterministic steps for all entropy pairs iff U s is injective in e and the k-step evolution is injective on the healed image; (4) ambiguity never regrows - once two healed keys collide at step k they collide at every later step, so deterministic evolution can only destroy healing, never create it; both extremes occur - identity evolution preserves healing at every step, constant evolution destroys it in one step even for a perfectly injective refresh; (5) independent jointly injective refreshes compose pair-injectively, so entropy budgets add across refreshes.",
+  "novelty": "Post-compromise / healing / compromise-recovery themes have zero hits for the leanXMSS key-schedule form among pq-theory credited slugs, bricks, and all open+merged PR titles (searched 2026-12-15; the closest hits are sponge reseeding after compromise (#1125, a T2.5 capacity/rate cap), authentication-path refresh, and compressed-oracle/Fiat-Shamir challenge refresh, all distinguished in prior_art). The new step is the future-direction compromise classification for the XMSS one-time-leaf schedule: forward security asks whether past leaves survive compromise, whereas healing asks whether future leaves can recover after compromise, and the answer is an exact frontier - recovery is possible exactly when fresh entropy enters injectively, deterministic refresh provably never recovers, persistence through later deterministic evolution is equivalent to injectivity on the healed image, and lost ambiguity never regrows. This is not past-key reachability, not path maintenance, not oracle recording, and not entropy extraction.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1104 t1-forward-secure-chain-compromise-frontier (reserve, same author)",
+      "relationship": "Past direction: a past leaf key is reachable from a compromised chain state iff it is periodic. Here the direction is reversed - future recovery after compromise via entropy refresh, classified by injectivity in the fresh entropy, with persistence and no-regrowth laws that have no analogue in the past-reachability result."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1125 sponge reseeding after state compromise heals at most c/r, exact cap for any fresh blocks",
+      "relationship": "Sponge (T2.5) reseeding cap: healing after compromise is bounded by the capacity/rate ratio for fresh absorbed blocks. Here the object is the leanXMSS one-time-leaf key schedule, not a sponge state; the frontier is injectivity of the refresh update in fresh entropy, deterministic-refresh impossibility, persistence through deterministic evolution, and no-regrowth of ambiguity - none of which is a capacity/rate cap."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1089 t1-xmss-authpath-refresh-exact-frontier",
+      "relationship": "Authentication-path refresh frontier (path maintenance for XMSS signing); no compromise model, no entropy injection, and no healed-key ambiguity classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#745 exact compressed-oracle overlap under independent coordinate refresh; #573 adaptive Fiat-Shamir challenge refresh with recorded-mass accounting",
+      "relationship": "Refresh there is an oracle-database or Fiat-Shamir challenge event inside QROM recording bounds; here refresh is signing-state key evolution after compromise, and the frontier is injectivity of the update in fresh entropy, not recording mass."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#757 leftover-hash extraction exact collision identity, entropy threshold necessary and attained",
+      "relationship": "Entropy threshold for hash extraction collision deviation; no compromised signing state, no deterministic-refresh impossibility, and no persistence/no-regrowth classification for healed keys."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#889 hash-chain checkpoint pebbling exact frontier",
+      "relationship": "Storage/recomputation tradeoff for traversing a hash chain; no compromise, entropy refresh, or future-key recovery question."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: post-compromise healing of one-time-leaf key evolution via fresh entropy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Post-Quantum Cryptographic Theory track territory and T1 summit ladder",
+        "authors": [
+          "MuncleUscles/pq-theory contributors"
+        ],
+        "relationship": "Defines the T1 territory: leanXMSS/WOTS one-time-leaf signing whose state-compromise recovery this frontier analyzes.",
+        "priority_evidence": "Track README and open-policy on main, read 2026-12-15."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-15: pq-theory research-branch submission slugs, bricks index pq-theory entries, and all open+merged PR titles via GitHub API and gate.py. Post-compromise/healing/compromise-recovery keyword families returned zero hits; closest prior cards are listed in prior_art and distinguished there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-post-compromise-healing-entropy-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/t1-post-compromise-healing-entropy-frontier.json --lean` on the pinned Policy v7 verifier; selected theorem is `PostCompromiseHealing.result`, core Lean only (imports []), locally verified with lean --trust=0 -DwarningAsError=true, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Abstract update/evolution-function model: healing capacity is measured by healed-key ambiguity (injectivity in fresh entropy), not by a QROM query bound, hash preimage hardness, or concrete leanXMSS parameters. A concrete instantiation must additionally show its refresh update is injective in the injected entropy and that later evolution does not collapse the healed image."
+}
