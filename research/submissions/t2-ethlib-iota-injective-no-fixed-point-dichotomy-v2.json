@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: EthLib Keccak iota exact dichotomy - injective every round, fixed point iff round constant vanishes, none in 24 rounds",
+  "claim": "IotaExact.result is anchored directly on EthLib's iota and RC (imports [EthLib.Cryptography.Hash.Keccak.State]). For every round ir : Fin ROUNDS and all EthLib states A B: iota ir A = iota ir B if and only if A = B (iota is injective, since it XORs the round constant into lane 0 only and fixes the other 24 lanes); and iota ir A = A if and only if RC[ir] = 0, while in fact RC[ir] is nonzero for every one of the 24 rounds, so iota has no fixed point in any round. This is the exact symmetry-breaking boundary of the Keccak round: the iota step alone can never merge two states and never leaves a state unchanged, for every round index with no extra hypotheses.",
+  "novelty": "Anchored exact classification of the EthLib iota step on Summit T2: injectivity iff, fixed-point iff round-constant vanishing, and emptiness of the fixed-point set over all 24 rounds. Deduplication 2026-12-15: credited slugs and PR titles searched for iota (round-constant period/linear complexity #1298 and RC separation are credited/open, pricing the constant sequence, not the state-map injectivity/fixed-point dichotomy of EthLib iota). Reserve v2 (2026-12-16): the author's earlier PR #1605 with the identical root statement was cap-closed unjudged; this version removes simp-unfolding of EthLib iota (definitional structure-update form only) so no EthLib equation lemmas are generated. A later open PR #1860 (2026-12-15T22:20Z, after #1605) states a related iota fixed-point iff with composition/difference preservation; the injectivity plus fixed-point dichotomy here is as first filed in #1605.",
+  "research_direction": "Summit T2 Keccak round steps: EthLib iota injectivity and fixed-point exact dichotomy",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited pq-theory slugs and GitHub PR titles for iota on 2026-12-15; nearest neighbours distinguished in novelty. Formalized in Lean 4.36.0 over EthLib.Cryptography.Hash.Keccak.State, compiled locally --trust=0, axioms propext/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-ethlib-iota-injective-no-fixed-point-dichotomy-v2.json",
+    "reproduce": "Extract the artifact source, prepend imports ['EthLib.Cryptography.Hash.Keccak.State'], compile with Lean 4.36.0 --trust=0 against the pinned track stack; theorem IotaExact.result, axioms propext/Classical.choice/Quot.sound only. Then run pnp format on both JSON files and pnp check research/submissions/t2-ethlib-iota-injective-no-fixed-point-dichotomy-v2.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCF56067f4884E9F716c057C94437fC817377B69a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved EthLib iota injectivity lane-wise, the fixed-point iff, and nonvanishing of all 24 round constants; formalized in Lean 4.36.0."
+  },
+  "limitations": "The iota step alone; composition with theta/rho/pi/chi and full-permutation fixed points are not claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1298",
+      "relationship": "Open iota round-constant sequence period and linear complexity. Here the iota state map itself: injectivity and fixed-point dichotomy over EthLib states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1860",
+      "relationship": "Later open EthLib iota differential frontier including a fixed-point iff (filed after the author's #1605). Here iota injectivity iff plus fixed-point iff round-constant vanishing and emptiness over 24 rounds."
+    }
+  ]
+}
