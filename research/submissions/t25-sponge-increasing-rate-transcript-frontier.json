@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: EthLib sponge increasing-rate transcript beats random function iff 2<=q<=rate size (exact frontier)",
+  "claim": "Summit T2.5 (sponge distinguisher), stated directly over the pinned EthLib sponge declaration SpongeState (EthLib.Cryptography.Proofs.Sponge.Basic). Fix a rate alphabet Fin (2^r) with r>=1, a trivial second rate component and a capacity alphabet Fin C with C>=1, so an EthLib sponge state has 2^r*C values. For q distinct queries to a uniform permutation of these states the answer transcript is an injective map f : Fin q -> state. The number of injective transcripts whose rate (digest) outputs are strictly increasing is exactly choose(R+2,q)*C^q, out of exactly ((R+2)*C)_q injective transcripts. Cross-multiplied against the random-function proportion choose(R+2,q)/(R+2)^q for independent uniform rates, the permutation proportion is strictly larger if and only if 2<=q<=R+2: at q<=1 the increasing test is blind (equality), for 2<=q<=R+2 it has strictly positive advantage, and for q>R+2 it never accepts. The transcript types IncCard/TotCard are defined directly over the pinned SpongeState type. The consequence is a sharp query-count cliff for the order statistic: sorting of sponge digests leaks permutation structure exactly in the window 2<=q<=R+2 and at no other query count.",
+  "novelty": "Credited/open T2.5 sponge distinguishers use other statistics: no-fixed-point derangement transcripts for keccakF (#1533), alternating rate-bit runs (open #2071), absorb block-order commutativity (#1631), state-fork twin squeezes (#1552) and reseeding/capacity-leakage caps (#1671/#1629). None counts strictly increasing rate outputs or gives the exact window 2<=q<=R+2 where the order test beats a random function, with blindness at q<=1 and zero acceptance past the rate alphabet size. Upstream EthLib supplies SpongeState, absorb, absorbAll and absorb_injective but no transcript count or distinguisher frontier. Operation-name searches (SpongeState StrictMono, absorbAll injective transcript, orderEmbOfFin sponge) and title-concept searches (sponge increasing transcript, increasing rate sponge, monotone transcript sponge, sorted output sponge permutation, order statistics sponge distinguisher) over open/closed/merged pq-theory PRs return no same statement. The new step is the exact increasing-transcript count choose(R+2,q)*C^q via the order-embedding of the rate image, against the falling-factorial total, giving a two-sided sign dichotomy in the single parameter q.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Sponge/Basic.lean",
+      "relationship": "Pinned upstream EthLib sponge model: SpongeState with its rate/capacity split. The present submission counts increasing-rate injective transcripts over these states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1533",
+      "relationship": "Credited T2.5 derangement distinguisher: no-fixed-point transcripts beat a random function iff q>=2. The present result uses the strictly-increasing rate order statistic instead, with the additional sharp upper cliff q<=2^r past which acceptance is zero."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+      "relationship": "Credited T2.5 absorb block-order frontier (commutativity/associativity of absorbs). The present submission is a transcript-counting distinguisher for the order of rate outputs, not an absorb algebra law."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact increasing-rate sponge transcript distinguisher frontier in the query count q.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/sponge_duplex.html",
+        "title": "The sponge and duplex constructions",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the sponge construction whose rate/capacity state split is modelled by the pinned EthLib SpongeState used in the statement.",
+        "priority_evidence": "Classical sponge reference; no discovery claimed for the construction. The exact increasing-rate transcript frontier over pinned EthLib is the contribution."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib",
+        "title": "EthLib: Ethereum in Lean",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned library supplying SpongeState, absorb and absorbAll used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the transcript count and sign dichotomy are the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-17: operation-name searches (SpongeState StrictMono, absorbAll injective transcript, orderEmbOfFin sponge) and title-concept searches (sponge increasing transcript, increasing rate sponge, monotone transcript sponge, sorted output sponge permutation, order statistics sponge distinguisher, sponge distinguisher exact frontier) over open/closed/merged pq-theory PRs, near neighbours (#1533 derangement, #2071 alternating runs, #1631 absorb order) read at statement level; none states the exact increasing-rate transcript count or its 2<=q<=2^r advantage window."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sponge-increasing-rate-transcript-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongeIncreasingRate.main; Lean 4.36.0 compile against pinned EthLib (EthLib.Cryptography.Proofs.Sponge.Basic) is clean with standard axioms only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Ideal-permutation transcript model over EthLib sponge states with rate Fin (2^r), trivial second rate component and capacity Fin C; distinct one-block queries from one initial state. No multi-block absorb, capacity leakage, duplexing, quantum queries, concrete Keccak round claim, or optimality claim among all tests; advantage is the exact cross-multiplied proportion comparison, not a real-valued probability theorem."
+}
