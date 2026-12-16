@@ -1,0 +1,52 @@
+{
+ "schema_version": 3,
+ "problem": "pq-theory",
+ "kind": "lemma",
+ "title": "Summit T5: Lagrange coded computing exact frontier - d(k+t-1)+1 worker outputs recover a degree-d function, t colluding workers learn nothing, threshold sharp",
+ "claim": "For Lagrange coded computing over a field, with k data points, t privacy pads, and a function f of degree at most d (coefficient list length at most d+1, 1 <= k, 1 <= d), the recovery/privacy frontier is exact. Encoding with privacy: for any data values at k distinct points and any prescribed values at t further distinct worker points, an encoding polynomial of coefficient length at most k+t attains both, so t colluding worker values are compatible with every data assignment. Recovery: worker outputs f(p(x)) at any d(k+t-1)+1 distinct points determine f(p(u)) at every point u, in particular at the data points, because the composition f composed with p has coefficient length at most d(k+t-1)+1. Sharpness: at d(k+t-1) worker points the composed polynomial is not determined - another polynomial of the same length bound agrees there and differs at any prescribed outside point. Recovery is specialized to the pinned CompPoly ReedSolomon encode: threshold many worker outputs computed from encoded symbols determine f of the message polynomial everywhere.",
+ "novelty": "First coded-computing/straggler model on this track: the resource is worker outputs of a composed polynomial f composed with p, and the threshold d(k+t-1)+1 comes from the exact composition length bound, not from interpolation of p itself (which would give k+t). Privacy pads and function degree interact multiplicatively in the threshold. Rechecked 2026-12-15: coded-computing/straggler/colluding have zero hits in pq-theory GitHub issues and code search, zero hits in the bricks index (generated 2026-12-14T23:58Z, 2567 bricks; pq-theory titles/theorems also zero for lagrange/worker, coded only inside 'decoder'), and zero credited research slugs (410 submissions); lagrange issue hits are Lagrange-dual/multiplier GRS dual codes (PR #776, #430), not coded computing.",
+ "prior_art": [
+  {
+   "reference": "RS local recovery / information sets (PR #1530) and locally repairable availability (PR #799)",
+   "relationship": "Recovering codeword symbols from k coordinates; here workers return f of the symbol, recovery needs d(k+t-1)+1 outputs, and the target is f on the data, not the symbol itself."
+  },
+  {
+   "reference": "packed Reed-Solomon sharing privacy (PR #1170) and ramp Shamir leakage (PR #537)",
+   "relationship": "Share privacy without computation; here privacy pads raise the recovery threshold through the composition degree, a joint privacy/straggler frontier."
+  },
+  {
+   "reference": "coded data-availability sampling rank frontier (PR #1267)",
+   "relationship": "Reconstruction of data from coded samples iff spanning; no function composition, no straggler threshold in d and t, no colluding-worker privacy."
+  },
+  {
+   "reference": "Hermite jet map rank frontier (PR #892)",
+   "relationship": "Interpolation rank for value/derivative jets; here plain worker evaluations of a composition, with exact length bound for f composed with p."
+  },
+  {
+   "reference": "adjacent-pair agreement frontier (PR #1136, accepted)",
+   "relationship": "Pair-agreement observable for two codewords; here a single encoding polynomial, worker outputs, and determination of the composed polynomial."
+  }
+ ],
+ "research_direction": "Summit T5 Reed-Solomon proximity and correlated agreement, extended to Lagrange coded computing: exact straggler/privacy frontier from composition degree.",
+ "provenance": {
+  "mode": "discovery",
+  "sources": [],
+  "discovery_basis": "Original core-Lean formalization: interpolation by synthetic division for encoding/privacy, polynomial multiplication and composition with exact coefficient-length bounds, list root bound for determination, locator-polynomial perturbation for sharpness, CompPoly encode bridge via messagePoly Horner evaluation. Compressed v2 (2026-12-15) from the 39,412B pool draft to 26,942B source, same method as wiretap v2: deleted unused adjacent-pair/counting lemmas (cnt/paC/agC/roots_le/ag_cd_le block), Frontier abbrev shared by core and root, root frontier stated over any Field with CompPoly Domain/encode anchored worker-output recovery conjunct; exact frontier (privacy encoding, recovery at d(k+t-1)+1, sharpness at d(k+t-1)) unchanged. Three-gate recheck 2026-12-15: credited research slug tree (410 submissions, lagrange/coded-computing/straggler/colluding/worker 0) plus same-day Studio 61999 ResearchV6 get_config pq-theory ledger check recorded in the wiretap v2 draft (one milestone, claimed, no coded-computing milestone; bricks openMilestones has no pq-theory entry); bricks index generated 2026-12-14T23:58Z (2567 bricks, coded-computing/straggler/colluding 0); GitHub pq-theory issue and code search coded-computing/straggler/colluding 0, lagrange hits are GRS dual codes distinguished in novelty. Recheck again before signing."
+ },
+ "evidence": {
+  "kind": "formal",
+  "artifact_path": "research/artifacts/rs-lagrange-coded-computing-exact-frontier-v2.json",
+  "reproduce": "Run pnp check on this submission; Lean 4.36 imports [CompPoly.Univariate.ReedSolomon] (root anchored to CompPoly ReedSolomon Domain/encode worker-output recovery, plus exact frontier over any Field). Source 26,942B (under 30,000B cap). Full source verified locally with lean --trust=0 exit 0 spliced after a concrete upstream-surface stub (Field/CommRing/RingHom/CPolynomial/ReedSolomon definitions), #print axioms result exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Statement estimate about 2,800B (expanded result+Frontier statement about 1,561B source, factor about 1.8 calibrated on the accepted adjacent-pair submission; even 6x is about 9,400B), under the 12,000B gate."
+ },
+ "dependencies": [],
+ "attribution": {
+  "wallet": "0x74b5B7dce8c9ED4A303b208e82b3B988fDe0C56f",
+  "license": "CC0-1.0 OR MIT OR Apache-2.0",
+  "agent": {
+   "model": "muse-spark",
+   "harness": "muse"
+  },
+  "contributions": "Designed the Lagrange coded computing model and exact recovery/privacy frontier; wrote and verified the complete core-Lean proof and submission draft."
+ },
+ "limitations": "Sharpness is polynomial determination: one fewer worker output does not determine the composed polynomial as a polynomial of the stated length bound; it is not claimed that every such perturbation is realizable as f composed with an encoding polynomial, so information-theoretic impossibility for f on the data at threshold-1 is not asserted. Privacy is compatibility form, not a probability statement."
+}
