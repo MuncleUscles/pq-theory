@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact truncation frontier of the CompPoly NTT Reed-Solomon encoder: forward NTT equals truncated encoding, sharp k<=n threshold (formal)",
+  "claim": "For every field F, radix-2 NTT domain D of size n=D.n in pinned CompPoly@afb9b136, message length k and message msg : Vector F k, with trunc the first n coefficients of msg zero-padded: (1) NTT.Forward.forwardImpl D (ReedSolomon.messagePoly msg).val = (ReedSolomon.encode (ReedSolomon.nttDomainToRS D) trunc).toArray, with no hypothesis on k; (2) the forward NTT equals the full encoding encode (nttDomainToRS D) msg iff at every NTT node i the message polynomial evaluates to its degree-<n truncation sum sum_{j<n} coeff_j(msg) * (D.node i)^j, i.e. exactly when the tail beyond coefficient n-1 vanishes on the whole domain; (3) equality for every message of length k holds iff k <= n. Upstream forwardImpl_eq_encode proves equality only under the hypothesis k <= D.n and does not state what the encoder computes for k > n, the tail-vanishing iff, or sharpness of its hypothesis; the witness for sharpness is the monomial message X^n, whose forward NTT is zero while its encoding is the all-ones word. This is the exact input-side specification of the NTT Reed-Solomon encoder used on the T5 proximity/correlated-agreement ladder: oversized messages are silently truncated, never aliased or folded.",
+  "novelty": "Triple dedup 2026-12-16: credited research-branch tree 481 submission slugs, ntt/forward/encoder 0 (truncat only Keccak chi and qrom truncation, alias only leanXMSS tweak addressing, cyclic 0); live pnp bricks pq-theory 480 indexed, symbol forwardImpl 0, nttDomainToRS 0, vanishingNTT 0, queries 'NTT encoder truncation' and 'forward NTT encode' matchedCount 0; GitHub PR search in MuncleUscles/pq-theory for forwardImpl, nttDomainToRS, 'NTT encoder', vanishingNTT and theorem name rs_ntt_encoder_truncation_exact_frontier each 0, and all 1985 open+closed PR titles scanned (ntt 0, forwardimpl 0, nttdomain 0). Nearest neighbours itemised in prior_art. Keyword search may miss differently-worded work.",
+  "prior_art": [
+    {
+      "reference": "CompPoly@afb9b136 CompPoly/Univariate/ReedSolomon/NTTEncode.lean: forwardImpl_eq_encode, nttCodeword_eq_encode",
+      "relationship": "Upstream proves the forward NTT equals the RS encoding only under k <= D.n. This submission removes the hypothesis: exact truncated-encoding identity for all k, tail-vanishing iff for equality with the full encoding, and iff sharpness of k <= n."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 1335 (closed): CompPoly ReedSolomon encode agreement spectrum frontier, encode injective iff k<=n",
+      "relationship": "Agreement spectrum and injectivity of the definitional encoder on a general domain; it does not mention the NTT encoder, truncation, or tail vanishing on root-of-unity nodes."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 919 (closed): complete aliasing lifecycle on coset FRI domains",
+      "relationship": "Aliasing/folding of arbitrary-degree evaluations on coset domains; the pinned NTT forward transform instead truncates coefficients, and the exact truncation identity plus sharpness threshold for forwardImpl/nttDomainToRS is not stated there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 1616 and 1868 (open): Gao decoder list bridge / rational reconstruction over Gao nodal modulus",
+      "relationship": "Decoder-side Gao results over the nodal modulus; neither specifies the NTT encoder input behaviour for oversized messages."
+    }
+  ],
+  "research_direction": "T5 RS proximity/correlated agreement: exact NTT Reed-Solomon encoder specification, truncation identity and sharp message-length threshold",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://ethpq.org/research/",
+        "title": "ETHPQ technical brief (T5 Reed-Solomon proximity ladder)",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Swastik Kopparty"
+        ],
+        "relationship": "Reed-Solomon encoding on root-of-unity domains is the input layer for proximity/correlated-agreement tests; the exact behaviour of the pinned NTT encoder beyond its stated hypothesis is the formal content here.",
+        "priority_evidence": "Pinned CompPoly source inspection plus track triple dedup found no NTT encoder truncation submission, brick, or slug."
+      }
+    ],
+    "discovery_basis": "Triple dedup 2026-12-16: credited research-branch tree 481 submission slugs (ntt/forward/encoder 0); bricks live 480 indexed, symbol forwardImpl/nttDomainToRS/vanishingNTT 0 and two queries matchedCount 0; GitHub search forwardImpl/nttDomainToRS/NTT encoder/vanishingNTT/theorem name 0 and 1985 PR titles scanned (388 open). Upstream NTTEncode.lean states forwardImpl_eq_encode only for k<=D.n; forwardSpec sums only coefficients below n, giving truncation. Keyword search may miss differently-worded work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-ntt-encoder-truncation-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/rs-ntt-encoder-truncation-exact-frontier.json --lean; locally Lean 4.36.0 (lake env lean --trust=0 in pinned EthLib workspace) compiles proof and artifact-reconstructed source exit 0, axioms propext, Classical.choice, Quot.sound only, no sorry/native_decide/bv_decide; canonical statement measured 8291 bytes replicating export.py semantics rendering, below 32768."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xadF9aa1e77337fD7D255a592cCbFf7450dADAf95",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization: coefficient formula for messagePoly via ofArray recovery, forwardSpec coefficient-window invariance giving the truncation identity for all k, node-wise evaluation iff via encode_get on the induced NTT domain, and sharpness witness X^n; compiled locally Lean 4.36.0."
+  },
+  "limitations": "The domain is a radix-2 NTT domain (size a power of two) as pinned in CompPoly; the statement is about the natural-order forwardImpl encoder, not the bit-reversed NTTFast variant, and does not claim a proximity-gap or list-decoding bound beyond the exact encoder specification and its sharp length threshold."
+}
