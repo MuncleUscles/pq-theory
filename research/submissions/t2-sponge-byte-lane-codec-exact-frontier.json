@@ -1,0 +1,48 @@
+{
+  "attribution": {
+    "contributions": "Selected upstream-anchored codec target after three-gate sweep, stated and proved the exact window/fiber/inverse frontier in Lean over pinned EthLib declarations, verified compilation and axioms, prepared bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF89E30D5A51254d3074a76079Ebf89E951527696"
+  },
+  "claim": "Over pinned EthLib@7e6e4b91 Keccak (Internal.laneAt, Internal.bytesOfLane, Lanes4.read, Lanes4.bytes, Internal.squeeze256 via dig256, packBytes, byteAtOrZero), Contribution.result classifies the sponge byte-lane codec with 0 hypotheses, for all buffers, offsets, four-lane values, states and lanes: (1) laneAt b o = laneAt b' o' iff the zero-extended 8-byte windows agree byte for byte; (2) bytesOfLane is injective and laneAt inverts it on the packed bytes at offset 0; (3) Lanes4.read b o = Lanes4.read b' o' iff the zero-extended 32-byte windows agree; (4) Lanes4.bytes is injective: equal serializations iff equal lanes; (5) Lanes4.read (packBytes w.bytes) 0 = w, and byte j of a read is exactly the zero-extended buffer byte at o+j; (6) squeeze256 fiber: dig256 A = dig256 B iff A and B agree on lanes a0,a1,a2,a3, the other 21 lanes free; (7) dig256 A equals a read's bytes iff the 32-byte window equals the digest bytes. Axioms propext, Classical.choice, Quot.sound; single import EthLib.Cryptography.Hash.Keccak.State.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-sponge-byte-lane-codec-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Compile bundle source with Lean 4.36.0 against EthLib@7e6e4b91 (import EthLib.Cryptography.Hash.Keccak.State): lean --trust=0 exits 0; #print axioms Contribution.result reports propext, Classical.choice, Quot.sound. Hosted: pnp check on the submission record."
+  },
+  "kind": "lemma",
+  "limitations": "Codec layer only: the Keccak permutation, padding, absorb phase and capacity security are not analyzed, so window/fiber equality here does not by itself bound sponge distinguishing advantage. Buffers are read zero-extended past their end exactly as pinned laneAt/byteAtOrZero define; squeeze256 is exposed as dig256, a 32-byte vector definitionally equal to Internal.squeeze256.",
+  "novelty": "New family: exact classification of the pinned EthLib sponge byte-lane codec itself (laneAt/bytesOfLane/Lanes4.read/Lanes4.bytes/squeeze256 window, fiber and inverse frontiers). Three-gate sweep 2026-12-16: 356 credited pq-theory slugs (zero codec/Lanes/bytesOfLane/laneAt/byte-lane/squeeze256), bricks index 1136 (zero bytesOfLane/laneAt/squeeze256; the only Lanes hit is an unrelated verified-ethereum codeword brick), and all 2028 open+closed pq-theory PR titles (zero codec/Lanes/bytesOfLane/laneAt/byte-lane/squeeze256). Nearest open work classifies squeeze512 fibers (#1950), squeezeBytes (#1929), xorBlockByte absorb (#1990) and absorbBlocks (#2010); none states the laneAt/Lanes4 window iff, bytesOfLane injectivity/inverse, or the squeeze256 four-lane fiber with read-window equality.",
+  "prior_art": [
+    {
+      "reference": "pq-theory open PR #1950 (EthLib Keccak-512 squeeze exact fiber classification)",
+      "relationship": "Digest equality iff first eight lanes for squeeze512. This record is the codec layer: laneAt/Lanes4.read window iff at arbitrary offsets, bytesOfLane and Lanes4.bytes injectivity with read inverse, and the squeeze256 four-lane fiber plus read-window equality; no squeeze512 statement is reused."
+    },
+    {
+      "reference": "pq-theory open PR #1929 (EthLib KeccakBits squeezeBytes frontier)",
+      "relationship": "Equality iff first 8n state bits agree for a bit-string squeeze. Here the objects are the pinned byte-lane maps laneAt/bytesOfLane/Lanes4.read/Lanes4.bytes on buffers with zero extension past the end, classified by exact byte windows."
+    },
+    {
+      "reference": "pq-theory open PR #1990 (EthLib Keccak xorBlockByte exact absorb dichotomy) and #2010 (absorbBlocks exact frontier)",
+      "relationship": "Absorb-side byte injection and block absorption. This record proves no absorb statement; it classifies the read/serialize/squeeze codec maps and their fibers and inverses."
+    },
+    {
+      "reference": "pq-theory closed PR #1617 (EthLib Keccak State.overwrite exact classification)",
+      "relationship": "Overwrite merging iff capacity agreement. Different pinned map: no overwrite is used here; equality is classified for laneAt and Lanes4.read windows and for the squeeze256 digest."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+      "relationship": "Pinned Internal.laneAt, Internal.bytesOfLane, Lanes4.read, Lanes4.bytes and Internal.squeeze256 used unchanged as the root declarations; State and packBytes/byteAtOrZero come from the same pinned EthLib commit."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "After imports[] target-rule failures, re-anchored on pinned EthLib Keccak codec declarations. Three-gate sweep 2026-12-16 (356 credited slugs, 1136 bricks, 2028 PR titles) found no codec/Lanes/bytesOfLane/laneAt family. Proved window iffs via byte extraction from laneAt, injectivity via 8-byte reassembly, read inverse on packed bytes, and squeeze256 fiber, Lean 4.36.0 --trust=0.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2.5 Keccak sponge: exact byte-lane codec window, fiber and inverse frontier",
+  "schema_version": 3,
+  "title": "Summit T2.5: EthLib Keccak sponge byte-lane codec exact frontier - window iff, bytes injective, squeeze256 fiber (formal)"
+}
