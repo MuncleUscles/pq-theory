@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon over dual numbers F[e]/(e^2) with zero-divisor points: agreement sets are exactly unions of at most k-1 residue classes (formal)",
+  "claim": "Theorem DualRS.result (Lean 4.36.0, Mathlib only, no dependencies; axioms propext, Classical.choice, Quot.sound). Let F be any field, R = DualNumber F = F[e]/(e^2), k a natural number and D a finite set of evaluation points in R containing two distinct points with the same residue (x.fst = y.fst), so some difference of points is a zero divisor. Codewords are messages c : Fin k -> R evaluated as sum_i c_i x^i (polynomials of degree below k); the Lean statement binds this sum as a local let (word) and uses Mathlib declarations only.\n1. Residue-class bound. For any two distinct messages c != c' there is a set A of at most k-1 field elements such that every point x of D where the two codewords agree has residue x.fst in A. So two distinct codewords agree only on a union of at most k-1 full residue classes of D.\n2. Exactness. Conversely, for every set A of at most k-1 field elements there are two distinct messages whose codewords agree on D exactly at the points with residue in A.\nConsequences (stated here, immediate from 1 and 2): the minimum distance of the code on D is exactly |D| - max_{|A| <= k-1} |{x in D : x.fst in A}|, which is strictly below the field value |D|-k+1 as soon as a chosen class has two points; and if D meets at most k-1 residue classes the evaluation map is not injective (two distinct messages give the same word).\nProof. Write f = f0 + e f1 by residues of coefficients. If the residue polynomial f0 is nonzero, f(x) = 0 forces f0(x.fst) = 0 because taking residues is a ring homomorphism, so x.fst is one of the at most k-1 roots of f0. If f0 = 0, every coefficient lies in eF and e^2 = 0 gives f(x) = e f1(x.fst), so x.fst is a root of the nonzero polynomial f1 of degree below k. Applied to f = c - c', this gives 1. For 2, the witness e * prod_{a in A}(X - a) has degree |A| < k, is nonzero (leading coefficient e), and evaluates to e * prod (x.fst - a), which vanishes exactly when x.fst is in A.",
+  "novelty": "New argument: the residue split f = f0 + e f1 (reduce mod e; if the residue polynomial vanishes, e^2 = 0 turns f into e times a field polynomial evaluated at residues), which places every zero set of a nonzero degree-below-k polynomial over F[e]/(e^2) inside at most k-1 residue classes, with every such union realized. This closes the gap named in the limitations of credited record commutative-ring-rs-proximity-trichotomy (#1531): that record proves that regular (non-zero-divisor) differences are necessary and sufficient for the root bound k-1, and shows that one zero-divisor difference already breaks it, but states it does not give 'a codeword-distance formula in the zero-divisor regime, where a vanishing witness polynomial can still evaluate to the zero word'. Here, for the dual-number ring, the zero-divisor regime gets its exact frontier: agreement sets are precisely unions of at most k-1 residue classes, the distance is |D| minus the largest such union, and the zero-word collapse happens exactly when D meets at most k-1 classes. The hypothesis that D has two points in one residue class excludes the unit-separated (field-like) case, where the statement would reduce to #1531's regular-regime root bound; no credited proof body is reused and there are no dependencies.",
+  "limitations": "Only the dual numbers F[e]/(e^2) over a field are treated, not general rings with nilpotent ideals (for example Z/p^3 or F[e]/(e^3), where higher nilpotency gives finer zero sets). The theorem is a distance and agreement-set classification (unique-decoding frontier); it gives no list-decoding bound beyond it, no correlated-agreement or proximity-gap statement for lines or batches over R, and no decoding algorithm. The distance formula is stated in the record as a consequence of parts 1 and 2 rather than as a separate Lean conjunct. Evaluation points are arbitrary elements of R; no specific protocol domain is analysed.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/commutative-ring-rs-proximity-trichotomy.json (credited #1531)",
+      "relationship": "Proves for arbitrary commutative rings that regular differences are equivalent to the root bound k-1 and unit differences to unique interpolation, and that a zero-divisor difference yields a nonzero polynomial vanishing at k positions. Its limitations leave the distance formula in the zero-divisor regime open; this record gives it exactly for dual numbers with a different argument (residue split). Not used as a dependency."
+    },
+    {
+      "reference": "G. Quintin, M. Barbier, C. Chabot, On generalized Reed-Solomon codes over commutative and noncommutative rings, IEEE Transactions on Information Theory 59(9), 2013.",
+      "relationship": "Defines GRS codes over rings and proves MDS-type distance when the differences of evaluation points are units. This record treats the complementary case where points share residues (zero-divisor differences), where the code is no longer MDS, and determines its exact agreement sets and distance."
+    }
+  ],
+  "research_direction": "Summit T5: exact Reed-Solomon distance and agreement frontiers over rings with zero divisors",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the limitations of credited #1531 (ring-valued Reed-Solomon), chose the dual-number ring as the simplest zero-divisor family, found the residue-class description of zero sets and its matching witness by hand, and proved both directions in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/dual-number-rs-zero-divisor-distance.json",
+    "reproduce": "Run pnp check research/submissions/dual-number-rs-zero-divisor-distance.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier (Wave 2 Policy v7 pq-theory image f6831fe2). Selected theorem: DualRS.result, no dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Chose the zero-divisor gap named by #1531, found the residue-class law and its witness, and proved the residue-split zero bound and exactness in Lean. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
