@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: pinned EthLib KeccakBits absorb rate frontier is exact - image, fibers and fixed points classified, block recoverable iff rate at most 1600",
+  "claim": "Over the pinned EthLib KeccakBits model (EthLib@7e6e4b91, EthLib.Cryptography.Proofs.Models.KeccakBits: State, Block, index, stateBit, absorb), the absorb map is classified exactly in one conjunction for every rate r: (1) stateBit (absorb a block) i = xor (stateBit a i) (block[i % 1600] if i % 1600 < r else false); (2) a state bit flips iff its index is below r and that block bit is true; (3) image exact: some block absorbs a to b iff b agrees with a at every coordinate of index at least r; (4) fibers exact: absorb a b1 = absorb a b2 iff b1 and b2 agree on all bits below both r and 1600; (5) absorb a block = a iff all those bits are false; (6) sharp threshold: the block is recoverable from the absorbed state for every a iff r <= 1600, so block bits at index 1600 and above are exactly dropped and no rate above 1600 is recoverable.",
+  "novelty": "No prior pq-theory result classifies the pinned KeccakBits absorb map: GitHub PR search on 2026-12-15 in MuncleUscles/pq-theory returns 0 for 'absorb KeccakBits', 'KeccakBits.absorb' and 'keccakbits_absorb'; the slug is absent from the 352 research-branch slugs (the only absorb slug is two-absorb-quantum-simulation, a quantum simulation result); pq-theory bricks (336) have 0 hits for KeccakBits.absorb. The exact image/fiber/fixed-point classification plus the sharp recoverability threshold at rate 1600 is the rate-region frontier underneath sponge absorption, distinct from absorb-order commutativity, capacity-fiber counting, padding and squeeze readout.",
+  "prior_art": [
+    {
+      "reference": "PR #1562 (closed 2026-12-15, own, pq-theory, merit-rejected 0 pts): pinned EthLib Keccak-256 streaming hasher chunking exact (Hasher256.absorb/digest/empty, lane implementation)",
+      "relationship": "Streaming chunking of the lane-implementation hasher. This reserve is the bit-model absorb map itself: which states are reachable, when two blocks collide, and the exact rate threshold for block recoverability. Different pinned module and declarations; no chunking, pending residue or digest statement."
+    },
+    {
+      "reference": "PR #1631 (open): exact sponge absorb block-order frontier - commutativity iff capacity-separated translation, associativity iff identity; PR #1568 (closed): absorb-order anagram frontier",
+      "relationship": "Order/commutativity properties of abstract sponge absorption. This result makes no commutativity or associativity claim; it classifies the pinned absorb map's image, fibers and fixed points and proves recoverability iff r <= 1600."
+    },
+    {
+      "reference": "PR #499 (open): exact sponge capacity fiber budget, squeeze fibers capacity-sized in an abstract Fin r x Fin c sponge",
+      "relationship": "Abstract squeeze-fiber counting with a permutation between blocks. This is the concrete pinned absorb map with no permutation: exact fibers are agreement below min(r,1600), with the 1600 truncation sharp."
+    },
+    {
+      "reference": "Local reserve keccakbits-squeeze-readout-frontier-exact (pq-theory, unsubmitted): squeeze readout period/minimal complete readout",
+      "relationship": "Output-side readout of the same pinned model. This reserve is input-side absorption: rate-region reachability and block recoverability. Opposite sponge direction, disjoint declarations (absorb/Block vs squeezeBytes/outputByte/ofString)."
+    },
+    {
+      "reference": "research slug two-absorb-quantum-simulation (credited)",
+      "relationship": "Quantum simulation of two absorb queries. No pinned absorb-map classification, image/fiber characterization or rate threshold."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge: exact rate-region frontier of the pinned EthLib KeccakBits absorb map.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-15 and rechecked 2026-12-16: 352 research-branch slugs, bricks (336), GitHub PR search in MuncleUscles/pq-theory for slug and KeccakBits absorb (0 hits). Closest prior results distinguished in prior_art. Search limited to track records and keyword variants, not proof of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccakbits-absorb-rate-frontier-exact.json",
+    "reproduce": "Fetch ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c KeccakBits model, build olean with Lean 4.36.0, then ELAN_HOME=~/workspace/ethpq/.elan LEAN_PATH=~/workspace/ethpq/ethlib-pinned/build flock ~/workspace/ethpq/state/lean.lock ~/workspace/ethpq/.elan/bin/lean --trust=0 ~/workspace/ethpq/proofs/keccakbits-absorb-rate-frontier-exact.lean (exit 0, axioms propext/Classical.choice/Quot.sound). Bundle imports carry EthLib.Cryptography.Proofs.Models.KeccakBits; source has no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x21Ec313ec0fcD2E91593f5F2Eae9577e12c0112F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact image/fiber/fixed-point classification of pinned EthLib KeccakBits absorb map for every rate r, with block recoverability iff r<=1600 and sharp 1600 truncation, in one conjunction over pinned declarations."
+  },
+  "limitations": "Only the pinned KeccakBits absorb map (absorb/Block/index/stateBit) is classified, for arbitrary rate r including r > 1600 where the pinned definition drops block bits past the state width. Nothing is claimed about the permutation between blocks, padding, squeezing, block order, or any security bound."
+}
