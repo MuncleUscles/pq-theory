@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: reseeding target trichotomy exact - full fiber r^s, rate c*r^s, capacity r^(s+1) never heals; Keccak-256 ratios 2^-1088, 2^-576, 1 (formal)",
+  "claim": "ReseedTargets.result proves the exact target trichotomy for sponge reseeding after state compromise in Lean 4.36/Mathlib, standard axioms only. The state is R x C (rate alphabet R an additive group, r=|R|, capacity alphabet C, c=|C|), P is any public permutation, the compromised state x is known exactly, and s+1 fresh uniform blocks are absorbed by adding each block to the rate and applying P. (1) Full-state target: at most r^s of the r^(s+1) tuples reach any prescribed final state, so the guessing ratio is at most 1/r, and r^s is attained (identity permutation, tuples summing to 0). (2) Rate target: at most c*r^s tuples reach any prescribed next rate block, ratio at most c/r. (3) Capacity target: all r^(s+1) tuples can keep the compromised capacity, ratio exactly 1, for every s: capacity never heals however many fresh blocks are absorbed. Anchors: Keccak-256/SHAKE256 (r=2^1088, c=2^512) full/rate ratios at most 2^-1088 and 2^-576; SHAKE128 (r=2^1344, c=2^256) at most 2^-1344 and 2^-1088; capacity ratio 1 in all cases.",
+  "novelty": "Nearest neighbours price only the rate target: #1125 proves the c/r rate cap and its one-block attainment, #1629 shows that cap is not attained with two or more fresh blocks, and #1671 prices a leakage label of the final capacity at m/r. None decides the other two guessing targets. Here the same reseeding model is priced for all three targets at once: the full state heals to exactly r^s (ratio 1/r, attained), the rate to c*r^s, and the capacity does not heal at all (fiber r^(s+1), ratio 1 for every s). The new content is the separation: fresh rate entropy buys full-state and rate secrecy at the stated exact rates, but buys zero capacity secrecy in the worst case over the public permutation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1125",
+      "relationship": "Sponge reseeding after state compromise: rate fiber at most min(r^(s+1), c*r^s), cap c/r attained at one block; does not price full-state or capacity guessing targets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1629",
+      "relationship": "Reseeding with two or more fresh blocks never attains the rate cap c*r^s of #1125; rate target only, no capacity/full-state trichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1671",
+      "relationship": "Reseeding under capacity leakage heals at most m/r for the rate conditioned on a leakage label; leakage of capacity, not guessing the capacity itself."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguisher/reseeding: exact healing frontier by guessing target",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PR titles on 2026-12-16 for reseeding trichotomy, capacity never heals, reseeding capacity/full-state guessing and squeeze-heal (only #1125, #1629, #1671 merged and #1660 on state identification) and read those records. The prefix/last-block injection and identity-permutation extremals were derived and proved independently in Lean 4.36/Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-reseed-target-trichotomy.json",
+    "reproduce": "pnp check research/submissions/t2-5-reseed-target-trichotomy.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA5eE33573828351E97e7aDe8E074e8597bBaa924",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unpriced guessing targets from the duplicate search, derived the exact trichotomy and extremals, stated the packaged theorem and wrote the Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Worst case over the public permutation in the abstract R x C reseeding model with uniform fresh rate blocks and a fully known compromised state; no claim about Keccak-f[1600] itself, partial compromise, or non-uniform/adaptive fresh entropy. The rate cap c*r^s is the #1125 bound, reproved here only to state the trichotomy in one record; the new exact content is the full-state cap with attainment and the capacity non-healing."
+}
