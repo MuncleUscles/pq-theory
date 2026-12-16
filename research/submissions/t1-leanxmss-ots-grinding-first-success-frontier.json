@@ -1,0 +1,58 @@
+{
+  "title": "Summit T1: pinned leanXMSS randomizer grinding exact first-success frontier, sharp 2^32 budget (formal)",
+  "claim": "Contribution.result, over pinned leanEthereum/leanVM@b813e679, characterizes the pinned leanXMSS signer search KeyGenerationAndSigning.otsSignFrom (over Verification.messageDigest and Codeword.decode, for every permutation pi read in Id) as an exact first-success search. For every parameter, leaf key, seed, message, randomizer base, budget and starting trial: the search returns none iff every trial in the budget is invalid (the codeword decoder rejects the message digest at that randomizer); if it returns some (r, values) then r is the randomizer of the first valid trial in the budget, with every earlier trial invalid; conversely a first valid trial at offset j within the budget makes the search return some signature values at exactly that randomizer. Hence a first valid trial at offset j is reached iff the budget exceeds j (sharp), enlarging the budget never changes a success, and at the pinned budget randomizerAttemptLimit = 2^32 signing failure is exactly that all 2^32 trials are invalid.",
+  "novelty": "Credited and open T1 work prices QROM strong unforgeability (including stopping-time and grinding-seed variants over abstract games), the WOTS+C codeword antichain and transfer graph, chain-walk boundaries and tweak-address separation; none states the exact behaviour of the pinned otsSignFrom search itself. That search is where signer completeness and the stopping-time accounting meet the deployed code: the QROM bound charges the signer as returning the least valid randomizer and failing only after the full 2^32 budget, and this result proves both properties exactly, in both directions, for the pinned messageDigest/Codeword.decode composition rather than an abstract trial predicate. The budget threshold is sharp (offset j needs budget > j) and success is stable under budget enlargement, so no off-by-one or re-randomization channel remains at this layer.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean KeyGenerationAndSigning.otsSignFrom/otsSign, Verification.messageDigest, Codeword.decode, randomizerAttemptLimit",
+      "relationship": "Pinned definitions only: the signer tries randomizers base+trial until the message digest decodes as a WOTS+C codeword, with no upstream lemma characterizing failure, first success, budget sharpness or stability."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited slug t1-leanxmss-upstream-stopping-time-qrom-suf",
+      "relationship": "Prices strong unforgeability with stopping-time accounting in an abstract game. It does not characterize the pinned otsSignFrom search, its failure event, or the exact 2^32 budget threshold proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR 1123, exact WOTS+C target-sum grinding frontier",
+      "relationship": "Counts valid codeword digits and optimal target sum (how often a trial succeeds). Different question: given the pinned decoder, exactly which trial the deployed search returns and when it fails, for every trial-validity pattern."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1845, leanXMSS incomparable encoding exact capacity frontier",
+      "relationship": "Target-sum antichain capacity of encodings. It does not address the signer's randomizer search order, first-success randomizer, or failure budget."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1829, exact leanXMSS chain-walk boundary frontier",
+      "relationship": "Signer/verifier chain split composition at 3 steps. Different layer: chain values after a valid encoding is found, not the grinding search that finds it."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS: pinned randomizer grinding first-success exact frontier, sharp signing budget.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanVM Statement LeanXmss pinned source",
+        "authors": [
+          "leanEthereum"
+        ],
+        "relationship": "Pinned upstream definitions this contribution characterizes exactly; no lemma there states the result proved here.",
+        "priority_evidence": "Source pinned at commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the pq-theory track policy; definitions read directly from that revision."
+      }
+    ],
+    "discovery_basis": "Own prior-art search 2026-12-16 via GitHub API: research-branch tree lists 459 credited submission slugs and 1855 PR titles (357 open + 1498 closed, 488 merged) were scanned; otsSignFrom/randomizerAttemptLimit/otsSign/Codeword.decode/messageDigest/randomizer hit 0 slugs and 0 PR titles, and code search in MuncleUscles/pq-theory for otsSignFrom, randomizerAttemptLimit, otsSign, Codeword.decode and messageDigest each returned total_count 0. Closest work (stopping-time SUF slug, grinding digit census PR 1123, antichain PR 1845, chain-walk PR 1829) is distinguished in prior_art."
+  },
+  "limitations": "This is the deterministic search layer only, for a fixed permutation read in Id: it proves exactly which trial the pinned otsSignFrom returns and when it fails, not the probability that a trial is valid, not that verification accepts the returned values, and not the QROM bound. The returned chain values are existentially quantified; their correctness is the chain-walk layer. Trial validity is the pinned Codeword.decode of Verification.messageDigest, so no independence or uniformity of trials is assumed or proved.",
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-ots-grinding-first-success-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-leanxmss-ots-grinding-first-success-frontier.json with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory; bundle imports Statement.LeanXmss and proves Contribution.result. Locally the same proof script was checked with Lean 4.36.0 lean --trust=0 over a core model with pinned names/types (messageDigest/decode/otsSecrets/chainWalk as typed stubs, otsSignFrom copied verbatim; the script unfolds only otsSignFrom), axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, code-search and open/merged PR title searches; identified the uncharacterized pinned randomizer-grinding search between leanXMSS signing completeness and stopping-time QROM accounting; proved the exact failure/first-success/sharp-budget/stability characterization by induction on the budget."
+  }
+}
