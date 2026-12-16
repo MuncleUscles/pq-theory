@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge capacity-key loading cancellation dichotomy exact for EthLib Keccak states - rate key cancellable, capacity key uncancellable",
+  "claim": "For EthLib Keccak states, key placement in a sponge is an exact cancellation dichotomy. A key loaded into the rate lanes a0-a16 is cancellable by one chosen absorbed block: ex P (ab s k) (k::bs) = ex P (P s) bs for every permutation P, key k, state s and continuation bs, so two rate-loaded keys agree after their cancelling blocks. A key loaded into the capacity lanes a17-a24 is uncancellable: for every injective P, distinct capacity keys give distinct full states after every common block list, ex P (ck k1 s) bs != ex P (ck k2 s) bs whenever cp k1 != cp k2, and no choice of first blocks b1, b2 on the two sides cancels them in one block. Loading is exact on both sides: ck k1 s = ck k2 s iff cp k1 = cp k2, and ab s k1 = ab s k2 iff rt k1 = rt k2. The dichotomy instantiates at keccakF under its injectivity, with an explicit distinct-capacity key pair.",
+  "novelty": "Prior keyed-sponge results price forgery and commitment: key-commitment iff key count at most capacity (open #1119), multi-user keyed sponge MAC optimal forgery (open #677), related-key tag collisions (open #1578), KMAC input framing (open #1479), capacity fiber budgets (open #499), double-absorb lane-injection cancellation (open #1623), rate-only extension determination (open #1821), and the credited derangement distinguisher (#1533). None classifies key placement itself. This submission proves the placement dichotomy: rate-loaded keys are exactly cancellable by a chosen block under every permutation and continuation, while capacity-loaded keys are uncancellable under every injective permutation, every common continuation, and every pair of chosen first blocks, with both loading maps exact iff the loaded lanes agree. The statement is bound to EthLib's pinned Keccak State lanes a0-a16 versus a17-a24 and instantiates at keccakF. Three-gate search found zero capacity-key, key-loading, cancellable, slug, or theorem-name hits in credited slugs, bricks, and open+closed PR titles.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1119 (open): exact key-commitment frontier of a keyed sponge MAC, commitment iff key count at most capacity, partitioning fiber at least K/C sharp",
+      "relationship": "Key commitment of a MAC as a function of key count versus capacity. This submission does not count keys or tags; it classifies where a key is loaded, proving rate loading is block-cancellable and capacity loading is not, for every permutation."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #677 (open): multi-user keyed sponge MAC, copy-most-frequent tag always optimal for fresh-user forgery",
+      "relationship": "Optimal forgery strategy against a multi-user keyed sponge MAC. No forgery or tag is modelled here; the result is the deterministic cancellation dichotomy between rate-loaded and capacity-loaded keys."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1578 (open): related-key keyed-sponge tag collision frontier, exact pair count, balanced/concentrated extremal fibres",
+      "relationship": "Counts related-key tag collisions. Here distinct capacity keys are shown to never merge at the full-state level under any injective permutation or chosen first blocks, while rate keys merge exactly after cancelling blocks; no collision count is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1623 (open): EthLib Keccak double absorb lane-injection cancellation iff frontier, 0 hypotheses",
+      "relationship": "Closest cancellation result: absorbing a lane injection twice cancels. This submission is the key-placement classification built on that xor fact in one direction and its failure in the other: rate keys cancel under every permutation and continuation, capacity keys cannot be cancelled by any common continuation or chosen first blocks under any injective permutation, and both loading maps are exact iff the loaded lanes agree."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1479 (open): exact KMAC-style sponge input framing frontier, length field injective, dropped-field ambiguity classified, fibre size n+1",
+      "relationship": "Input framing and length-field injectivity for KMAC-style absorption. Framing does not decide key placement; this dichotomy is about which lanes a key is xored into before absorption begins."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #499 (open): exact sponge capacity fiber budget, squeeze fibers capacity-sized, absorb fibers r^k full-state vs c*r^k rate-only",
+      "relationship": "Fiber cardinalities of squeeze and absorb maps. Fiber sizes do not classify cancellability of a loaded key; the iff and non-merging statements here are about forced equality and inequality of full states, not counts."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1821 (open): sponge rate-only extension determination dichotomy exact for EthLib Keccak states, determined for all injective maps iff capacity lanes equal",
+      "relationship": "Whether rate-only extension is determined by the rate, classified by capacity equality of two states. This submission fixes one state and varies key placement: a rate-loaded key can be removed by a chosen block, a capacity-loaded key cannot be removed by any chosen first blocks or common continuation."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1533 (merged, credited): sponge permutation derangement frontier for EthLib keccakF, no-fixed-point proportion beats random function iff q>=2",
+      "relationship": "Counting fixed-point-free query transcripts of a uniform permutation. This submission is a deterministic structural classification of key loading on EthLib Keccak states, with no transcript counting or random-function comparison."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge capacity-key loading cancellation dichotomy exact for EthLib Keccak states: rate key cancellable, capacity key uncancellable",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak reference, version 3.0",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Classical sponge theory: the capacity part of the state is hidden from rate input and output, which is why keyed sponge modes load key material so that it reaches the capacity. This submission formalizes the exact placement boundary in Lean over EthLib's pinned Keccak State lanes: a rate-loaded key is cancellable by one chosen absorbed block under every permutation and continuation, a capacity-loaded key is uncancellable under every injective permutation, and both loading maps are exact iff the loaded lanes agree. The capacity-hiding intuition is classical; the dichotomy, both exactness iffs, and EthLib lane instantiation are formalized here.",
+        "priority_evidence": "Keccak team reference version 3.0 (2011), sponge construction and capacity security discussion."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-16: credited ledger research slugs on MuncleUscles/pq-theory research branch (452 submissions), ethpq.org/bricks.json pq-theory bricks (448, generated 2026-12-15T19:10:44.491Z), and GitHub PR titles+heads (358 open, 1465 closed of which 481 merged) searched for capacity-key, key-loading, key loading, cancellable, uncancellable, key placement, capacity-loaded, rate-loaded, keyed sponge, cancellation, KMAC, capacity fiber, and sponge. Capacity-key, key-loading, cancellable, uncancellable, key placement, slug, and theorem name: zero hits at all three gates. Closest hits #1623 double-absorb cancellation, #1119 key-commitment, #677/#1578 keyed-sponge MAC, #1479 KMAC framing, #499 capacity fiber, #1821 rate-only extension, #1533 derangement; none states the key-placement cancellation dichotomy."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-capacity-key-loading-cancellation-dichotomy-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-capacity-key-loading-cancellation-dichotomy-exact.json --lean. Locally the proof compiles against real EthLib@7e6e4b91 oleans with Lean 4.36.0 --trust=0, imports [EthLib.Cryptography.Hash.Keccak], and #print axioms gives propext and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+closed PR collision scans, theorem statement, complete Lean proof (rate/capacity lane projections, rate absorb, capacity key loading, block-list extension, xor cancellation and injectivity preservation, both loading exactness iffs, EthLib keccakF instantiation), local Lean 4.36.0 --trust=0 compilation against EthLib@7e6e4b91 oleans and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "Key loading is modelled as xoring the key lanes into the rate lanes a0-a16 or the capacity lanes a17-a24 of an EthLib Keccak state before absorbing a block list with a permutation applied after each block, matching the Keccak-256 rate/capacity split. The capacity direction assumes the permutation is injective, and the keccakF conjunct assumes keccakF injectivity rather than reproving it. Non-merging is stated for a common continuation block list and for one chosen first block on each side; with different multi-block continuations an adversary who knows the permutation could in principle steer states together, and no such claim is made. Padding, domain-separation suffixes, squeezing, tags, and forgery or commitment probabilities are not modelled; this is the deterministic key-placement frontier underlying keyed sponge modes, not a MAC security bound."
+}
