@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2 exact Keccak complement trail: chi defect identity, weight census 1:10/3:20/5:2, one-round weight 1280 (formal)",
+  "claim": "KeccakChiComplement.result proves, in core Lean 4.36.0 with imports [] and no dependencies, the exact one-round transition law of the all-ones (complement) differential trail through Keccak-f[1600], at the only nonlinear step: the FIPS 202 section 3.2.5 chi row chi(a)[x] = a[x] xor ((not a[x+1]) and a[x+2]), indices mod 5, with the pinned row equations and mod-5 wrap in the statement itself. Writing defect(a)[x] = a[x+1] xor a[x+2] for the cyclic adjacent-difference vector, the theorem is the conjunction of: (1) the exact defect identity chi(not a) = (not chi(a)) xor defect(a) for every row a; (2) the output difference under the all-ones input difference is exactly all-ones xor defect(a); (3) complement symmetry chi(not a) = not chi(a) holds iff a is constant (00000 or 11111); (4) the all-ones output difference survives chi iff a is constant; (5) the output-difference weight is always odd, 1, 3 or 5, with defect weight the complementary even number; (6) the exact census over all 32 rows: weight 5 on 2 rows, weight 3 on 20 rows, weight 1 on 10 rows, weights 0, 2, 4 never. Trail reading for Summit T2: theta, rho, pi and iota preserve complement pairs (theta because the column parity over 5 lanes flips and the theta correction is complement-invariant), so over the 320 chi rows of a Keccak-f[1600] state the all-ones difference survives one full round iff every row is constant: exactly 2^320 of 2^1600 states, i.e. the complement trail has exact one-round weight 1280, with the full per-row output-weight distribution above. This is a concrete differential-trail weight datum for the T2 ladder, not a lower bound toward the 6-round weight-74 target and not a security claim about Keccak.",
+  "novelty": "Checked 2026-12-16 against this track's open, merged and closed PRs and code: searches for 'complement trail', 'chi defect', 'all-ones difference', 'complement defect' and code search 'complement_defect' returned zero hits, so the complement-trail transition law is untouched here. Nearest neighbour is closed PR #1231 (chi row affine automorphism group exactly C5: no complement symmetry), which asserts non-symmetry but gives no defect formula, no output-weight census and no trail weight; this result quantifies that failure exactly. Other chi-row results (#1963 boomerang spectrum, differential uniformity 8, #1613 branch number 2) concern other input differences. The new step is the defect identity chi(not a) = (not chi(a)) xor defect(a) with its iff-constant characterisation, the exact census 1:10 / 3:20 / 5:2, and the resulting exact one-round complement-trail weight 1280 over the 320 rows of Keccak-f[1600].",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1231 (closed): Keccak chi row affine automorphism group is exactly C5: no translation, reflection or complement symmetry",
+      "relationship": "Closest prior art: establishes absence of complement symmetry for the chi row. This submission quantifies the failure exactly with the defect identity, iff-constant characterisation, output-weight census and trail weight, none of which #1231 states."
+    },
+    {
+      "reference": "FIPS 202, SHA-3 Standard, section 3.2.5 (chi step mapping of Keccak-f[1600])",
+      "relationship": "Pinned specification transcribed into the Lean statement: chi(a)[x] = a[x] xor ((not a[x+1]) and a[x+2]) with indices mod 5. The theorem is about this exact row map."
+    }
+  ],
+  "research_direction": "Summit T2: machine-checked Keccak-f[1600] differential trail weights; exact complement-trail transition law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 chi step mapping of Keccak-f[1600]",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Pinned specification transcribed into the Lean statement: chi(a)[x] = a[x] xor ((not a[x+1]) and a[x+2]), indices mod 5, over each 5-bit row at fixed (y, z).",
+        "priority_evidence": "FIPS 202 section 3.2.5 equation for the chi step; row count 5*64=320 for Keccak-f[1600] (b=1600, w=64) from section 3.3."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1231",
+        "title": "Keccak chi row affine automorphism group is exactly C5: no translation, reflection or complement symmetry (formal)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Closest prior art on this track (closed, unmerged): absence of complement symmetry without defect formula, census or trail weight.",
+        "priority_evidence": "PR #1231 title and closed state checked 2026-12-16 via gh pr view."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory open/merged/closed PRs and code on 2026-12-16 for complement trail, chi defect, all-ones difference, complement defect and complement_defect: zero hits. Derived the defect identity by Bool algebra on the FIPS 202 chi equations and verified the census by brute force over the 32 rows before formalising in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-complement-trail-defect.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-complement-trail-defect.json --lean. Source also compiles standalone with Lean 4.36.0 core, imports [], no sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x03ff5df98782c62ea5368c7587151681fcf18bf1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the chi complement defect identity and census, formalised the proof in core Lean 4.36.0 (coordinate Bool lemma plus finite row census), checked novelty against track PRs, and prepared this submission with AI assistance (Muse)."
+  },
+  "limitations": "The Lean theorem is about one FIPS 202 chi row; the 320-row / weight-1280 trail reading is the stated arithmetic consequence using complement preservation of theta, rho, pi and iota, which is argued in the claim text, not formalised over a 1600-bit state. It is one exact trail transition, not a bound on all trails and not progress by itself toward the T2 6-round weight >= 74 lower bound. No claim about Keccak security, sponge distinguishers, or any deployed hash function."
+}
