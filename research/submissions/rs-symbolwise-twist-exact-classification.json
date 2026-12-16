@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: symbolwise twists of CompPoly RS(D,2) exactly: preservation iff additive domain-linear, affine iff full domain, dimension one sharp",
+  "claim": "Let F be a field, D a CompPoly.ReedSolomon.Domain whose points include 0, 1 and a third point c different from 0 and 1, and phi : F -> F a symbol map applied coordinatewise to codewords. The Lean theorem proves three exact statements about CompPoly.ReedSolomon.encode. (1) Classification: phi sends every dimension-two codeword encode D msg (msg : Vector F 2) to a dimension-two codeword if and only if phi = psi + beta for a constant beta and a map psi that is additive, psi (x+y) = psi x + psi y, and homogeneous for every domain multiplier, psi (d*x) = d * psi x for every domain point d and every x. The forward direction is the Jensen equation forced at the third domain point c by the images of affine line words; the converse sends the line beta0 + alpha0*d to (psi beta0 + beta) + psi alpha0 * d. (2) Full-domain frontier: if every field element occurs as a domain point, preservation holds if and only if phi is affine, phi x = alpha*x + beta. (3) Sharpness: at dimension one every phi preserves the constant code, so dimension two is the exact threshold. The classification is genuinely wider than affine on a proper subdomain: over F_9 with D = {0,1,2} inside F_3, Frobenius x^3 preserves RS(D,2) but is not affine over F_9 (brute-force sanity check, not part of the Lean proof); exhaustive checks over F_5 (full domain) and F_7 (D = {0,1,3}) confirm preservers equal the classified family exactly (25 and 49 maps).",
+  "novelty": "The new structural family is symbolwise (coordinatewise) twists of the code itself, classified exactly: the obstruction to a symbol relabelling preserving Reed-Solomon proximity structure is precisely additivity plus domain-multiplier homogeneity, collapsing to affinity exactly on a full-length domain, with dimension one as the sharp degenerate threshold. This is not a centre spectrum, not a parameter variant of monomial/trace/norm/Joukowski/Cauchy centres, and not list recovery under an unknown relabelling: it characterizes which relabellings are symmetries of the dimension-two code at all, and identifies the subfield/Frobenius twists that survive on proper subdomains as the exact gap between additive and affine. The root theorem is anchored on the pinned CompPoly declarations CompPoly.ReedSolomon.encode, encode_get, messagePoly and messagePoly_degree_lt/messagePoly_ofFn_coeff (CompPoly afb9b136), with source about 10.4kB and only a handful of simp calls, avoiding the checker-limit failure of the previous 18.6kB candidate.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #933 (closed/merged): unknown symbol-relabeling RS list recovery collapses exactly at centre fibre size k, sharp at k-1",
+      "relationship": "Closest symbol-relabeling prior art, but it is list recovery of a centre under an unknown relabelling, governed by centre fibre size; it does not classify which symbol maps preserve the code, has no additive/domain-homogeneous characterization, no full-domain affine frontier, and no dimension-one sharpness."
+    },
+    {
+      "reference": "pq-theory PR #1849 (open): two-anchor affine-normalized sketch of CompPoly RS words, affine fibre, agreement cap k-1",
+      "relationship": "Also CompPoly-anchored and affine-flavoured, but it is a readout/sketch of codewords (normalized coordinates) with an agreement cap; here a symbol map is applied to codeword values and preservation of the code itself is classified iff additive domain-linear."
+    },
+    {
+      "reference": "pq-theory PR #1160 (closed/merged): RS dimension-two monomial automorphisms are exactly Mobius maps with denominator multiplier; PR #434 (closed): RS permutation automorphisms at every dimension",
+      "relationship": "Coordinate permutation/monomial automorphisms of the code (permuting positions, with multipliers), not symbolwise value maps applied identically at every coordinate; no Jensen/additivity classification."
+    },
+    {
+      "reference": "pq-theory PR #490 (closed): GRS codes fix their multipliers up to one scalar; PR #1555 (closed): biconstacyclic multiplier rigidity for RS/MDS codes",
+      "relationship": "Multiplier rigidity (coordinatewise scaling by a fixed word), a different twist: here the same nonlinear symbol map phi acts on values at all coordinates, and the classified family is additive domain-linear maps, including Frobenius-type twists on subdomains."
+    },
+    {
+      "reference": "pq-theory PR #924 (closed/merged): Frobenius centre x^p vs RS(p^2,k), p > (k-1)^2, list/cliff spectrum; PR #849 (closed/merged): Frobenius-centre spectrum for RS(q,2)",
+      "relationship": "Frobenius as a centre word whose agreement spectrum is computed; here Frobenius appears only as an example of a preserving symbolwise twist on a proper subdomain, inside an iff classification of all preserving twists."
+    },
+    {
+      "reference": "pq-theory PR #1602 (closed, invalid checker-limit, own previous candidate): Cauchy pole-spike centre 1/(x^2+1) vs RS(q,2)",
+      "relationship": "Previous own candidate, a rational centre spectrum with 18.6kB source that failed verifier stderr limits and had no upstream anchor; the present candidate is a different family (symbolwise twist classification), CompPoly-anchored, about 10.4kB source, few simp calls."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity gaps and correlated agreement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-16: (1) credited ledger: research-branch submission slugs (477) contain no 'symbol', 'twist' or 'relabel' slug; 'additive' hits are additive-folding/coset-FRI/QROM only. (2) pnp bricks pq-theory: query 'symbolwise twist additive relabeling preservation Reed Solomon' matchedCount 0 of 468 indexed bricks; 'symbol relabeling fibre' also 0. (3) GitHub PR search repo:MuncleUscles/pq-theory: 'symbolwise' open 0 and merged 0, 'symbolwise twist' 0, theorem name rs_symbolwise_twist_exact_classification 0, 'relabeling preserves' 0, 'preserves code affine' 0, 'Frobenius preserves code' 0, 'Jensen affine functional' 0; nearest hits #933 symbol-relabeling list recovery, #1849 affine-normalized sketch, #1160/#434 automorphisms, #490/#1555 multiplier rigidity, #924/#849 Frobenius centres, distinguished item by item in prior_art. Upstream signatures verified in Verified-zkEVM/CompPoly at afb9b1363984a70f10e24bd597f6ff40ebc8afbb: CompPoly/Univariate/ReedSolomon.lean defines namespace CompPoly.ReedSolomon with Domain, messagePoly, messagePoly_degree_lt, messagePoly_ofFn_coeff, encode, encode_get; CPolynomial eval/coeff/degree lemmas checked in CompPoly/Univariate/ToPoly/Impl.lean, Basic.lean and ToPoly/Degree.lean. Brute-force sanity: F_5 full domain and F_7 D={0,1,3} exhaustive over all symbol maps, preservers exactly equal classified family (25/49); F_9 D={0,1,2} Frobenius preserves and is not affine, x^2 does not preserve."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-symbolwise-twist-exact-classification.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-symbolwise-twist-exact-classification.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xaF4302ef09eE9C7458A584b584Cd8E4bBD2720bd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Selected the target after ledger, bricks and GitHub collision checks, wrote the Lean proof against the pinned CompPoly ReedSolomon signatures, verified the classification by exhaustive finite-field enumeration, and prepared this submission; full Lean compilation is left to the hosted verifier as no pinned library is installed locally."
+  },
+  "limitations": "Dimension is fixed at k = 2: for k > 2 the image of a line word need only have degree < k, so the Jensen step does not apply and the classification for higher dimension is not claimed. The domain must contain 0, 1 and a third point c != 0, 1 (after an affine change of domain coordinates this is any domain with at least three points, but that normalization is not formalized). Preservation is exact (full agreement), not a quantitative proximity/stability bound: how close phi must be to additive domain-linear when images are merely close to codewords is not proved. The F_9 Frobenius example and finite-field exhaustive checks are sanity evidence in the claim text, not Lean theorems. Local verification is limited: this machine has no Mathlib/CompPoly library, so lean --trust=0 fails at the CompPoly import; the proof was checked against the pinned CompPoly source signatures (encode_get, messagePoly_degree_lt, messagePoly_ofFn_coeff, CPolynomial eval/coeff/degree lemmas) and Mathlib lemma names used by existing pq-theory submissions, but full compilation awaits the hosted verifier or a pinned-library workspace."
+}
