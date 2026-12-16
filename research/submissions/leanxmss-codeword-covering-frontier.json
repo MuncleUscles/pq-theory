@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 leanXMSS WOTS+C codeword covering frontier exact: L1 radius 133 unique deep hole, Hamming radius 45, second tier 44 iff digit sum 1-3",
+  "claim": "XmssCodewordCovering.result proves, in Lean 4.36.0 importing Statement.LeanXmss (leanVM pin b813e6792f81be77b6b6bef8baae539a0426fe48), the exact covering frontier of the leanXMSS WOTS+C codeword: encodings are LeanXmss.Encoding (64 base-4 digits, one per hash chain) and a codeword has HashSig.digitSum exactly LeanXmss.targetSum = 133. For every encoding x, the L1 distance (total chain steps) to the nearest codeword is exactly |digitSum x - 133|, attained by a monotone correction (digits only increase when the sum is at most 133, only decrease when at least 133), and every L1 attainer is monotone in that sense; the L1 covering radius is 133 with unique deep hole the all-zero encoding. In Hamming distance (chains touched) every encoding is within 45 of a codeword and 45 is exact: the all-zero encoding is the unique deep hole at distance exactly 45, every nonzero encoding is within 44, distance at least 44 holds exactly for digit sums 1, 2, 3 in the sense that those sums force at least 44 while digit sum at least 4 gives a codeword within 43 (sharp at digit sum 4 by the budget below), digit sum at least 133 gives a codeword within 20, and digit sum at least 191 forces at least 20. In all cases |digitSum x - 133| <= 3 * ham x y for every codeword y, and the same bound with l1 in place of 3 * ham. The asymmetry is structural: target sum 133 sits above the middle sum 96, so low-sum digests are the far ones and their nearest codewords must open chains further forward, the direction a forger can walk.",
+  "novelty": "Surveyed 2026-12-17 all 2,073 pq-theory PRs (#1-#2073, 430 open, 1,643 closed) by title and body. Searches for covering radius, deep hole, nearest codeword, Hamming distance, L1 distance, monotone correction, digit sum and target-sum found no covering or nearest-codeword result for the leanXMSS codeword: the covering-radius and deep-hole hits are Reed-Solomon and other codes, the L1 hit is dimension-two Reed-Solomon lines (#1171, closed), and the leanXMSS codeword hits are decode acceptance (#1992, open), transfer-graph diameter between codewords (#1700, open), target-sum antichain capacity (#1845, closed), leaf-reuse forgeable box (#1295, closed) and target-sum grinding census (#1123, closed). None states a distance from an arbitrary encoding to the nearest codeword, a covering radius in either metric, a deep-hole classification, or the second Hamming tier. New step: the exact two-metric covering frontier over the pinned LeanXmss.Encoding/targetSum/digitSum, with monotone L1 attainers characterized, unique deep hole in both metrics, and the sharp 45/44/43 and high-side 20 tiers.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1992 (open): leanXMSS codeword decode exact frontier, acceptance iff digit sum 133",
+      "relationship": "Characterizes which digests decode to a codeword. It does not measure distance from a non-codeword encoding to the nearest codeword; this bundle proves that covering frontier in L1 and Hamming distance."
+    },
+    {
+      "reference": "pq-theory PR #1700 (open): WOTS+C codeword transfer graph exact diameter 59",
+      "relationship": "Distance between two codewords in the transfer graph. This bundle is distance from an arbitrary encoding to the codeword set, with covering radius and deep holes, a different quantity."
+    },
+    {
+      "reference": "pq-theory PR #1845 (closed): leanXMSS incomparable encoding exact capacity frontier, target-sum antichain",
+      "relationship": "Antichain capacity of target-sum encodings. No nearest-codeword distance, covering radius, or tier classification is stated there."
+    },
+    {
+      "reference": "pq-theory PR #1295 (closed): exact WOTS/leanXMSS leaf-reuse frontier, forgeable box above the componentwise meet",
+      "relationship": "Forgeable encodings above the meet of two signatures. The monotone direction is shared, but this bundle characterizes monotone nearest-codeword corrections for every encoding and both covering radii."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM unforgeability: WOTS+C codeword geometry, nearest-codeword distance and covering radius of the target-sum encoding",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement: chainCount, targetSum, Encoding",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines LeanXmss.chainCount = 64, LeanXmss.targetSum = 133 and LeanXmss.Encoding, the codeword space whose covering frontier is proved here.",
+        "priority_evidence": "Pinned LeanVM revision b813e679 named in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+        "title": "Hash-based signatures shared definitions: WinternitzDigit, digitSum",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines HashSig.WinternitzDigit (base-4 digit) and HashSig.digitSum, the sum a codeword fixes at targetSum.",
+        "priority_evidence": "Pinned LeanVM revision b813e679 named in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-17 across all 2,073 pq-theory PR titles and bodies (#1-#2073): covering radius, deep hole, nearest codeword, Hamming/L1 distance and monotone correction searches found no leanXMSS codeword covering result; nearest records are decode acceptance, transfer diameter, antichain capacity, leaf-reuse box and grinding census. The two-metric covering frontier, unique deep hole and sharp tiers over the pinned encoding are the formalization contributed here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-codeword-covering-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 -DwarningAsError=true with the listed imports (Statement.LeanXmss at leanVM pin b813e679, Mathlib at the Policy v7 pin); zero sorry/admit/native_decide/axiom declarations, and the axiom report for XmssCodewordCovering.result lists only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD29C8D9A14baa2139C81fdBc5f458874302858C1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: identification of the unformalized leanXMSS codeword covering frontier, exact L1 nearest-codeword distance with monotone attainer characterization, Hamming covering radius 45 with unique deep hole, second-tier 44 classification by digit sum, high-side 20 tier, Lean formalization over pinned LeanXmss.Encoding/targetSum and HashSig.digitSum, and full-corpus duplicate survey."
+  },
+  "limitations": "The result is codeword geometry of the target-sum encoding only: it does not bound the randomizer grinding probability, hash-chain inversion, or QROM unforgeability, and it treats an arbitrary encoding rather than the distribution of digest digits under the tweakable hash. Hamming distance counts chains touched, not signature bytes changed; the exact Hamming distance for intermediate digit sums depends on the digit profile and is bounded here by the sharp tiers and the |sum - 133| <= 3 * ham budget rather than a closed form."
+}
