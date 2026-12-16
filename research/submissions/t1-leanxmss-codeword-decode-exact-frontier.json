@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "leanXMSS codeword decode exact frontier: acceptance iff digit sum 133, image exactly target-sum encodings, fiber unique",
+  "claim": "Over the pinned leanVM@b813e679 declarations LeanXmss.Codeword.decode, LeanXmss.targetSum (=133), LeanXmss.chainCount (=64), HashSig.digestDigits and HashSig.digitSum, with zero hypotheses, four exact facts: (1) acceptance is exact: Codeword.decode d = some e iff digitSum e = targetSum and e = digestDigits d, so signer grinding and verifier decoding accept precisely the target-sum encodings and nothing else; (2) refusal is exact: Codeword.decode d = none iff digitSum (digestDigits d) != targetSum; (3) the image is exact: an encoding e is decoded from some digest iff digitSum e = targetSum, every target-sum encoding is realised by an explicit digest (its base-4 value) and no other encoding is; (4) the fiber is unique: if Codeword.decode d is not none and Codeword.decode d = Codeword.decode d' then d = d', so no second digest encodes the same accepted opening. Together: the WOTS+C codeword gate of leanXMSS is a bijection between accepted digests and target-sum encodings.",
+  "novelty": "First exact acceptance/image/fiber classification of the pinned LeanXmss.Codeword.decode gate. Credited and open T1 work proves QROM strong unforgeability of leanXMSS, counts target-sum encoding capacity, and classifies signature serialization fibers; none classifies which encodings the pinned codeword decoder can output, or whether two digests can decode to the same accepted encoding. The new step is the exact frontier of the gate itself: image equals exactly the digitSum = 133 encodings (constructive base-4 realisation), refusal is the exact complement, and the accepted fiber is a singleton because the 64 base-4 digits are all 128 digest bits. This is the signer/verifier agreement boundary that grinding (otsSignFrom) and verification (otsLeaf) both rely on, stated over the pinned declarations rather than a self-contained model.",
+  "prior_art": [
+    {
+      "reference": "PR #1845 (in judging, this track): leanXMSS incomparable encoding exact capacity frontier",
+      "relationship": "Counts target-sum digit vectors and classifies the capacity-maximising target sum in a self-contained model. Different object: this classifies the pinned Codeword.decode gate over HashSig.digestDigits/digitSum - its exact image and fiber - and does not count encodings."
+    },
+    {
+      "reference": "PR #1749 (open, this track): pinned leanXMSS signature/public-key serialization exact fiber",
+      "relationship": "Byte serialization fibers of SignatureFields/PublicKeyFields at 1556 bytes. Different layer: this is the codeword acceptance gate inside verification, not signature byte encoding; no malleable re-encoding of bytes is claimed here."
+    },
+    {
+      "reference": "Credited t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability (research branch)",
+      "relationship": "QROM strong unforgeability over Statement.LeanXmss. It assumes the codeword gate; it does not classify decode acceptance, image, or fiber exactness."
+    },
+    {
+      "reference": "Credited wotsc-tagged-extraction (research branch)",
+      "relationship": "Chain endpoint binding and forgery extraction for target-sum WOTS+C in a self-contained chain model. No statement about the pinned digestDigits/Codeword.decode declarations or their image/fiber."
+    },
+    {
+      "reference": "PR #1554 (merit-rejected, this track): Keccak chi orbit classification",
+      "relationship": "T2 chi dynamics, unrelated object and rejected as light census; this reserve is a T1 pinned-declaration acceptance frontier with constructive image realisation."
+    }
+  ],
+  "research_direction": "T1 leanXMSS codeword gate: exact acceptance, image and fiber frontier of pinned Codeword.decode",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-16: 464 credited slugs full scan, bricks decode/codeword queries, open+merged PR title search zero hits for Codeword.decode/digitSum. Nearest distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-codeword-decode-exact-frontier.json",
+    "reproduce": "Imports [Statement.LeanXmss, Mathlib.Tactic], theorem Contribution.result, dependencies []. Locally verified against a verbatim mirror of the pinned declarations (digitSum mirrored as List.ofFn sum; proof never unfolds digitSum): Lean 4.36.0 lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide, no unfold of upstream definitions. Source 8201 bytes including packaging header; strip the two import lines when building the bundle artifact (imports field carries them)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after three-gate dedup (464 credited research-branch slugs, bricks queries decode/codeword, open+merged PR title search), exact acceptance/image/fiber statement over pinned LeanXmss.Codeword.decode and HashSig.digestDigits/digitSum, base-4 reconstruction lemmas and proof, mirror verification."
+  },
+  "limitations": "Classification of the codeword gate only: no QROM unforgeability bound, no grinding success probability, and no count of target-sum encodings is proved. The bijection is between accepted digests and target-sum encodings; it says nothing about hash collisions in chain walking or Merkle paths. Stated over the pinned Statement.LeanXmss/HashSignatures declarations (chainCount 64, targetSum 133); if upstream parameters change, the statement tracks the declarations but the base-4 reconstruction uses 64 digits filling the 128-bit digest."
+}
