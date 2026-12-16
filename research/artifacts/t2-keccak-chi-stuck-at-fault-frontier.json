@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Hash.Keccak"
+  ],
+  "source": "namespace Contribution\ndef rot (x k : Nat) : Nat := ((x <<< k) ||| (x >>> (5 - k))) &&& 31\ndef chi (x : Nat) : Nat := (x ^^^ ((31 ^^^ rot x 4) &&& rot x 3)) &&& 31\ndef pc : Nat → Nat → Nat\n  | 0, _ => 0\n  | k + 1, n => n % 2 + pc k (n / 2)\ndef fd (i s x : Nat) : Nat :=\n  chi ((x &&& (31 ^^^ (1 <<< i))) ||| (s <<< i)) ^^^ chi x\ndef cnt (g : Nat → Nat) (i s v : Nat) : Nat :=\n  ((List.range 32).filter fun x => g (fd i s x) == v).length\ndef rw (A : EthLib.Cryptography.Hash.Keccak.State) : Nat :=\n  [A.a0, A.a1, A.a2, A.a3, A.a4].foldr (fun a acc => a.toNat % 2 + 2 * acc) 0\nabbrev u (n : Nat) : UInt64 := UInt64.ofNat n\ndef mk (x : Nat) : EthLib.Cryptography.Hash.Keccak.State :=\n  ⟨u (x % 2), u (x / 2 % 2), u (x / 4 % 2), u (x / 8 % 2), u (x / 16 % 2),\n   0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0⟩\n/-- Chi stuck-at fault frontier, anchored to EthLib pinned chi: forcing\ninput bit i to s is invisible iff x already has bit i = s (exactly 16 of\n32 rows, fault coverage exactly 1/2), with output-difference weight\ncensus 16/4/8/4 at weights 0/1/2/3 and 0 above 3. -/\ntheorem chi_stuck_at_fault_frontier :\n    (∀ x < 32, chi x = rw (EthLib.Cryptography.Hash.Keccak.chi (mk x))) ∧\n    (∀ i < 5, ∀ s < 2, ∀ x < 32,\n      fd i s x = 0 ↔ (x >>> i) &&& 1 = s) ∧\n    (∀ i < 5, ∀ s < 2, cnt id i s 0 = 16) ∧\n    (∀ i < 5, ∀ s < 2,\n      cnt (pc 5) i s 0 = 16 ∧ cnt (pc 5) i s 1 = 4 ∧ cnt (pc 5) i s 2 = 8 ∧\n      cnt (pc 5) i s 3 = 4 ∧ ∀ w < 6, 3 < w → cnt (pc 5) i s w = 0) := by\n  refine ⟨by decide, by decide, by decide, by decide⟩\nend Contribution\n",
+  "theorem": "Contribution.chi_stuck_at_fault_frontier",
+  "dependencies": []
+}
