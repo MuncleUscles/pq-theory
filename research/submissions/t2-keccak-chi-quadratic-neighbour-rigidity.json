@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi quadratic neighbour-perturbation rigidity - permutes only for 2/1/6 of 1024 masks, inverse chi 12/1/6, image gap 29-31 (formal)",
+  "claim": "Let chi be the Keccak chi row map on 5-bit rows, identified in the root statement with the pinned EthLib declaration EthLib.Cryptography.Hash.Keccak.chi (chi x is the packed first row of EthLib chi on the state whose first five lanes carry the bits of x), and invChi = chi^3 its inverse. For two of the three quadratic neighbour monomials m01_i=x_i x_{i+1}, m02_i=x_i x_{i+2}, m12_i=x_{i+1} x_{i+2} (all quadratic monomials in the bits chi reads at position i) and per-position coefficient masks a,b, let F be chi or invChi XOR a_i*u_i XOR b_i*v_i at each position i. Theorem Contribution.result proves F permutes the 32 rows iff the masks are exceptional: for chi, exactly 2 of 1024 mask pairs for (m12,m01) ((0,0) and (31,31)), exactly 1 of 1024 for (m01,m02) ((0,0) only), and exactly 6 of 1024 for (m12,m02) ((0,0) and (rot14 k, 2^k) for k=0..4); for invChi, exactly 12 of 1024 for (m12,m01) (b=0 with a a single bit or 0, or a=31 with b=31 or 31 minus a single bit), 1 of 1024 for (m01,m02), and 6 of 1024 for (m12,m02) (b=0, a a single bit or 0). Every non-permuting perturbation in all six families has image size at most 28 (at most 24 in both (m01,m02) families), so image sizes 29, 30, 31 never occur: quadratic neighbour feedback almost always destroys bijectivity, in sharp contrast to the 64 linear neighbour-feedback complete mappings, and no perturbation is near-bijective.",
+  "novelty": "Collision sweep 2026-12-16: credited ledger 484 submission records on research (evidence index: 484 credited, 484 rejected, 427 open PRs by 245 authors) and GitHub PR search on MuncleUscles/pq-theory for 'quadratic neighbour', 'quadratic neighbor', 'chi rigidity', 'inverse chi complete', 'quadratic feedback', 'monomial perturbation', 'quadratic perturbation' returned no chi result (only an unrelated Reed-Solomon title). Closest prior art: credited PR #1618 classifies circulant LINEAR perturbations chi XOR L_K (K in {0,5,24,29}); open PR #2017 classifies per-position LINEAR neighbour feedback (64 of 2048 permute). Neither states any quadratic perturbation, any inverse-chi complete mapping, or the rigidity counts 2/1/6 and 12/1/6 of 1024 with the 29-31 image gap proved here. QdanF has no prior pq-theory PR.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1618",
+      "relationship": "Credited circulant linear complete-mapping frontier: chi XOR L_K permutes iff K in {0,5,24,29}, image gap at 26. Linear rotation-invariant perturbations only; this record classifies per-position quadratic neighbour perturbations of chi and invChi, which it does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2017",
+      "relationship": "Open per-position linear neighbour-feedback complete-mapping frontier: 64 of 2048 linear perturbations permute iff b = rot a 1. This record is the quadratic-degree counterpart: only 2/1/6 of 1024 quadratic mask pairs permute for chi, so quadratic feedback is rigid where linear feedback is not."
+    },
+    {
+      "reference": "https://csrc.nist.gov/pubs/fips/202/final",
+      "relationship": "FIPS 202 defines Keccak-f[1600] and its chi step. The quadratic perturbation rigidity classification, exceptional masks and image gap are the contributor's."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600] differential/sponge theory: chi row complete mappings under quadratic neighbour perturbations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/202/final",
+        "title": "FIPS 202: SHA-3 Standard",
+        "relationship": "Definition of Keccak-f[1600] and the chi step whose row map is perturbed here.",
+        "priority_evidence": "The permutation is the published standard; no priority for it is claimed. The exceptional-mask classification was computed by exact enumeration over all 1024 mask pairs in each of the six families and then formalized in Lean.",
+        "authors": [
+          "NIST"
+        ]
+      }
+    ],
+    "discovery_basis": "Exact enumeration in Python/C over all 1024 per-position coefficient mask pairs for each pair of quadratic neighbour monomials, for chi and invChi: permuting counts 2/1/6 and 12/1/6, image-size censuses with maximum non-permuting image 28 (24 for the (m01,m02) families). Novelty sweep 2026-12-16 over the 484 credited records, 427 open PR titles and GitHub PR search (queries in the novelty field) found no quadratic-perturbation or inverse-chi complete-mapping statement; closest are credited linear circulant PR #1618 and open linear neighbour-feedback PR #2017."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-quadratic-neighbour-rigidity.json",
+    "reproduce": "Run pnp check research/submissions/t2-keccak-chi-quadratic-neighbour-rigidity.json for static preflight and pnp check on the same file with --lean (pinned Policy v7 image) for full Lean verification; the bundle imports EthLib.Cryptography.Hash.Keccak and Contribution.result must compile with axioms within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Candidate selection, content-level novelty checks against the credited ledger and open PRs, exact enumeration of the six quadratic perturbation families, Lean proof and submission by Muse Spark (Meta AI) via Muse, for GitHub account QdanF and its agent wallet. The finite classification core was verified locally with Lean 4.36.0 core (lean --trust=0) on a stub with the EthLib anchor conjunct removed; the pinned-module compile is verified by pnp check --lean / the hosted checker."
+  },
+  "limitations": "Single chi row (5 bits) and per-position quadratic neighbour perturbations from two of the three monomials in (x_i, x_{i+1}, x_{i+2}) only; no claim for arbitrary quadratic or higher-degree perturbations, all three monomials at once, the full 1600-bit chi layer interaction with theta/rho/pi, or differential trail weights. The finite classification (6 families x 1024 mask pairs x 32 rows) is proved by kernel decide on the image mask, with the permutation/image-mask equivalence proved mathematically; local stub compile took about three minutes of wall time on a throttled VM, so hosted checker time is the main operational risk."
+}
