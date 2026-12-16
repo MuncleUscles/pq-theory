@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: pinned Keccak-256 sponge absorb exact frontier, 17 rate lanes, capacity untouched, pad10*1 (formal)",
+  "claim": "Theorem Contribution.keccak256with_absorb_exact_frontier over the pinned Statement.LeanXmss (transitively Statement.Keccak) declarations LeanVM.Protocol.KeccakHash.keccak256With, absorbWith, absorbBlockWith, padBlock, littleEndianLane and rate, and LeanVM.Semantics.Keccak.lane, with imports [Statement.LeanXmss] and no self-defined statement definitions. For every permutation oracle: absorbWith over n whole blocks equals one final absorbBlockWith of padBlock on the suffix after 136*n bytes from some intermediate state; each absorbBlockWith XORs the block into exactly lanes below 17 and leaves the 8 capacity lanes at or above 17 unchanged before the permutation; padBlock of at most 135 remaining bytes is exactly 136 bytes, preserves the prefix, and ends in 0x80, or the merged 0x81 when exactly 135 bytes remain; and the keccak256With digest is exactly the first four lanes of the final absorbed state. This is the exact pinned sponge layout the T2 Keccak ladder prices.",
+  "novelty": "Searched 2026-12-16: GitHub issues in MuncleUscles/pq-theory for absorbWith and for the theorem name both returned total 0; keccak256With returned only open PR #1656, an EthLib sponge oracle-query frontier about query count and locality, a different declaration and statement. The local credited slug ledger (354 slugs) and PR subjects list contain no keccak256with or absorb slug, and no credited brick states the pinned 17-lane absorb layout. Abstract sponge pad/capacity models (#459, #499) do not mention the pinned keccak256With/absorbWith declarations. The new step is the bundled exact decomposition, capacity-lane invariance, pad10*1 boundary cases and digest readout over the pinned construction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1656",
+      "relationship": "Open EthLib sponge oracle-query frontier (query count/locality); different declaration and statement, no pinned absorbWith layout or pad boundary classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/459",
+      "relationship": "Abstract sponge pad10*1 dichotomy model; not the pinned keccak256With/absorbWith/padBlock declarations or their 17 rate lanes."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak-f[1600]/sponge: exact pinned Keccak-256 absorb, capacity and pad10*1 frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanVM formal Statement (LeanXmss/Keccak)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned upstream declarations imported as Statement.LeanXmss; statement and proof are new.",
+        "priority_evidence": "Three-gate dedup 2026-12-16 re-swept: theorem/slug 0 hits in pq-theory; absorbWith/padBlock nearest closed unmerged verified #1081/#1671 and open truncation #1969, different statement; credited slugs local grep 0."
+      }
+    ],
+    "discovery_basis": "Read pinned Statement.LeanXmss Keccak declarations (keccak256With/absorbWith/absorbBlockWith/padBlock/rate) unchanged; root theorem quantifies over upstream definitions, imports single-listed, source carries no import line."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak256with-absorb-exact-frontier.json",
+    "reproduce": "Assemble Init plus imports [Statement.LeanXmss] plus the artifact source and check with Lean 4.36.0 --trust=0; the root theorem depends only on propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6368D5d9bA0c4a525149351Ba16686a3Eeeba947",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored exact sponge statement and Lean proof over the pinned keccak256With/absorbWith/padBlock declarations, including pad length, prefix and boundary-byte lemmas; no upstream code was modified."
+  },
+  "limitations": "This is the exact layout of the pinned absorb construction; it does not prove Keccak-f[1600] differential trail bounds, sponge indifferentiability, or correctness of any Rust implementation, and the permutation oracle is universally quantified."
+}
