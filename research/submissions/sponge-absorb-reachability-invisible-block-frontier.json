@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge absorb reachability frontier - invisible block iff capacity slice, two-block injective iff slice map injective (formal)",
+  "claim": "Summit T2.5 sponge absorb reachability, Lean 4.36 over the pinned upstream EthLib Keccak-256 sponge (imports [EthLib.Cryptography.Hash.Keccak]): a sponge absorb step XORs a rate block into the rate part of a (rate, capacity) state and applies a bijective permutation f, absorb f s x = f (s.1 ^^^ x, s.2), and seq f s xs absorbs a block list in order. Main theorem SpongeAbsorbReach.absorb_reachability_frontier proves the exact reachability frontier for every bijective f: (1) one block reaches y from s, absorb f s A = y, iff the preimage u of y under f lies in the capacity slice of s, u.2 = s.2, and A is the forced block s.1 ^^^ u.1 - reachability is never automatic and the reaching block is unique; (2) an invisible block with absorb f s A = s exists iff the preimage of s lies in its own capacity slice, and the zero block is invisible iff s is a fixed point of f; (3) the two-block absorb map from s is injective iff the capacity-output slice map x -> (f (x, s.2)).2 is injective; (4) at every length the fiber over y is parametrized exactly by the prefixes xs ending in the capacity slice of the preimage of y, seq f s (xs ++ [B]) = y iff u.2 = (seq f s xs).2 with forced last block B = (seq f s xs).1 ^^^ u.1; (5) both extremes are sharp - the capacity-separated translation f (r, c) = (r ^^^ c, c) has the nonzero invisible block A = s.2 at every state, while the rate/capacity swap f (r, c) = (c, r) has injective two-block absorb and an invisible block exactly at diagonal states s.1 = s.2; (6) Keccak-256 anchor to the pinned upstream EthLib.Cryptography.Hash.Keccak.RATE_256 (=136), .blockCount and .pad (EthLib@7e6e4b91): m full rate blocks pad to exactly m+1 absorbed blocks, blockCount RATE_256 (RATE_256*m) = m+1, and every message satisfies (pad RATE_256 msg).size = RATE_256 * blockCount RATE_256 msg.size. No sorry/native_decide/bv_decide; axioms propext and Quot.sound only.",
+  "novelty": "Credited and open T2.5 sponge work covers capacity-collision distinguishers and birthday advantage, squeeze/absorb optimal tests, duplex inverse probes and replay, keyed-sponge MAC forgery, herding diamonds, Sakura tree framing, expandable messages, feed-forward absorb (open PR #1178), the inner-collision dichotomy (open PR #578), absorb/squeeze fiber budgets (open PR #499), indifferentiability programming (open PR #1105), one-block second-preimage (closed PR #1244) and absorb block-order commutativity (credited PR #1631, 225 pts) and capacity-as-complete-invariant merging (open PR #1698, disclosed below). None of them classifies absorb reachability itself: which states one block can reach, when a block can be invisible at a state, when two-block absorb is injective, or how multi-block fibers are parametrized. The new content is that complete capacity-slice classification - one-block reachability iff the target preimage lies in the capacity slice with forced unique block, invisible block iff the state preimage lies in its own slice, zero block invisible iff fixed point, two-block injectivity iff the capacity-output slice map is injective, and the every-length fiber parametrization by admissible prefixes with forced last block - as one Lean theorem over arbitrary bijective permutations, with sharp witnesses at both extremes, anchored to the pinned upstream EthLib Keccak-256 RATE_256/blockCount/pad block counts. Prior-art search 2026-12-15: all 411 credited submission slugs on the pq-theory research branch, all 1638 open+closed PR titles (694 open, 944 closed, 438 merged) via the authenticated GitHub API, and the bricks index (2567 bricks, generated 2026-12-14) were scanned for invisible block, no-op, free prefix, absorb fiber, capacity/state recovery, variable-length and absorb/message injectivity; no absorb-reachability or invisible-block result was found (invisible hits were Reed-Solomon and projection-gap results only).",
+  "prior_art": [
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, Keccak sponge function family (sponge absorb/squeeze construction)",
+      "relationship": "Classical sponge construction whose absorb step XORs a rate block into the rate part before applying the permutation; no priority for the construction is claimed. This submission classifies exactly which states absorb can reach, when a block is invisible, and how absorb fibers are parametrized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+      "relationship": "Our credited absorb block-order frontier (225 pts): block-order commutativity iff capacity-separated affine, associativity iff identity. That classifies permutation laws under reordering; here the question is reachability, invisible blocks and fiber parametrization, with the capacity-output slice map - not commutativity - as the exact injectivity criterion. The one-step collision condition is reused only as an internal step."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Sponge capacity fiber budget: squeeze fibers are capacity-sized and absorb fibers are r^k full-state versus c*r^k rate-only. That counts fiber sizes in a finite rate/capacity model; here fibers over an arbitrary bijective permutation are parametrized exactly by admissible prefixes with a forced last block, and reachability/invisibility are decided by a capacity-slice iff, with no counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1244",
+      "relationship": "One-block sponge second-preimage exact frontier. The uniqueness of a reaching block overlaps that one-block setting and is disclosed as such; the new content is the capacity-slice reachability iff for arbitrary targets, the invisible-block classification, the two-block injectivity dichotomy and the every-length fiber parametrization, none of which a one-block second-preimage statement contains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/578",
+      "relationship": "Sponge collision dichotomy: inner capacity collision or immediate capacity separation for sponge hashing. That dichotomy concerns hash collisions across messages; part (3) here is the exact two-block absorb collision condition and the injectivity classification of the two-block absorb map, and the main content is reachability and invisible blocks, which the dichotomy does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1698",
+      "relationship": "Open competing capacity-complete-invariant frontier: for arbitrary (not assumed bijective) pi, states reachable in q>=1 blocks depend only on initial capacity and one-block merging iff capacities agree. Disclosed overlap: both use capacity-slice reasoning for reachability. New here, for bijective f: exact target reachability iff preimage in capacity slice with forced unique block, invisible-block iff, two-block injectivity iff slice map injective, and every-length fiber parametrization - none stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1105",
+      "relationship": "Sponge indifferentiability programming frontier: simulator assignment exists iff every hash fibre is at most the capacity. That is a simulator/programming criterion; here no simulator is built - absorb reachability, invisible blocks and fiber parametrization are classified directly, and the fiber description is a parametrization by prefixes rather than a size bound."
+    },
+    {
+      "reference": "EthLib@7e6e4b91 EthLib/Cryptography/Hash/Keccak.lean (EthLib.Cryptography.Hash.Keccak.RATE_256, .blockCount, .pad)",
+      "relationship": "Pinned upstream Keccak-256 sponge definitions used as the root-statement anchor: rate 136 bytes, blockCount rate len = len/rate+1, pad10*1 padding, verified verbatim via the authenticated GitHub API at the pinned commit. Upstream defines these objects; it does not state the absorb reachability classification. This submission proves the classification and the exact bridge from rate-block counts to upstream padded block counts."
+    }
+  ],
+  "research_direction": "T2.5: exact sponge absorb reachability, invisible blocks and fiber parametrization for sponge distinguishers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned all 411 credited submission slugs on the pq-theory research branch and all 1638 open+closed PR titles (694 open, 944 closed, 438 merged) via the authenticated GitHub API plus the bricks index (2567 bricks, generated 2026-12-14) on 2026-12-15; invisible block, no-op, free prefix, absorb fiber, capacity/state recovery, variable-length and absorb/message injectivity matched no absorb-reachability result. Statement designed from the standard sponge absorb step, proved in Lean 4.36.0 by XOR algebra and anchored to the pinned upstream EthLib@7e6e4b91 Keccak-256 definitions RATE_256/blockCount/pad (module EthLib.Cryptography.Hash.Keccak, verified verbatim via the GitHub API at the pinned commit, identical to the local clone); verified locally with lean --trust=0 against a verbatim stub of those upstream definitions; axioms propext/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-absorb-reachability-invisible-block-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-absorb-reachability-invisible-block-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the sponge absorb reachability model, proved the one-block capacity-slice reachability iff with forced unique block, the invisible-block classification and zero-block fixed-point iff, the two-block collision injectivity dichotomy by the capacity-output slice map, the every-length fiber parametrization by admissible prefixes with forced last block, sharp witnesses at both extremes, and the bridge to the pinned upstream EthLib Keccak-256 RATE_256/blockCount/pad block counts in Lean 4.36.0 (lean --trust=0, axioms propext/Quot.sound). AI-assisted formalization."
+  },
+  "limitations": "Operator-algebra theorem only: the state is modelled as a (rate, capacity) pair of natural numbers with XOR absorb into the rate part and an arbitrary bijective permutation, so it classifies absorb reachability for every such permutation rather than computing a distinguishing advantage for Keccak-f[1600] itself; in particular an invisible block exists only when the full state including capacity is known and the capacity-slice condition holds, so this is not a length-extension attack on Keccak-256, and it does not decide the slice condition for the concrete Keccak permutation. Part (6) formalises the Keccak-256 rate-block/padding identification (padded length = RATE_256 * blockCount); identifying abstract rate blocks with concrete absorbed Keccak-256 message blocks remains by the absorb model."
+}
