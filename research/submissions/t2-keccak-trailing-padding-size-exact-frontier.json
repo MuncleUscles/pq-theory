@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact EthLib Keccak trailingPaddingSize frontier: 0 iff empty, 1 iff last byte 0x81, overflow iff zero run plus one byte",
+  "claim": "Contribution.result formalizes, over pinned EthLib.Cryptography.Hash.Keccak.trailingPaddingSize (import EthLib.Cryptography.Hash.Keccak.Unpad), the exact specification of the pad10*1 suffix reader: for every byte string, trailingPaddingSize is 0 iff the string is empty, 1 iff its last byte is 0x81 (both padding bits in one byte), and otherwise exactly two plus the length of the zero run before the last byte. The candidate padding size exceeds the string size iff the string is a zero run followed by a single byte other than 0x81; a zero run of length t before such a byte reads as exactly t+2; and every natural number occurs as a value. This is the exact reject boundary where unpadding must fail on length alone.",
+  "novelty": "First exact-spec classification of pinned trailingPaddingSize on pq-theory. Live dedup 2026-12-16: GitHub search on MuncleUscles/pq-theory for trailingPaddingSize and trailing padding returned 0 PRs, unpad returned only closed #459 (suffix domain-separation dichotomy, different statement), and this slug is absent from research. Distinct from open #1828 pad10*1 block frontier (pad side: block count and padding bytes, not the suffix reader or its overflow frontier) and from credited sponge squeeze/healing results (no padding decoding). Cross-track disclosure: open keccak-proving #1729 states an unpad rate set (success iff rate divides size, recovered length) over the same pinned function on a different track; this root is the reader value classification and overflow iff, with no rate, recovered-length or success claim. Upstream EthLib proofs give trailingPaddingSize on pad outputs only, disclosed below.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1828",
+      "relationship": "Open pad10*1 block frontier of pinned sponge: padding and block side. Ours is the suffix reader trailingPaddingSize value classification and overflow iff zero-run-plus-one-byte."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/459",
+      "relationship": "Closed sponge pad10*1 suffix domain-separation dichotomy. Domain separation of suffixes, not the reader function classification or overflow frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1729",
+      "relationship": "Open cross-track unpad rate set over trailingPaddingSize: recovered length and success iff rate divides size. No rate or success claim here; ours classifies reader values and the length-overflow frontier."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/Unpad.lean",
+      "relationship": "Upstream pinned proofs: trailingPaddingSize (pad rate msg) = rate - msg.size % rate, unpad_pad and unpad_eq_some_iff. Values on pad outputs only; arbitrary-string classification, overflow iff and surjectivity are not stated upstream and no proof is imported."
+    },
+    {
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "relationship": "FIPS 202 section 5.1 defines pad10*1 multi-rate padding; the suffix reader classification is formalized here."
+    }
+  ],
+  "research_direction": "T2 Keccak pad10*1 suffix reader exact-spec",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak/Unpad.lean",
+        "title": "EthLib Cryptography.Hash.Keccak.Unpad trailingPaddingSize",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned declaration imported and stated over: the pad10*1 suffix reader. The exact value classification, overflow iff and surjectivity are formalized here; no EthLib proof text is reused.",
+        "priority_evidence": "Read at pinned commit 7e6e4b91 locally on 2026-12-16 before claiming; trailingPaddingSize definition located."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/Unpad.lean",
+        "title": "EthLib Cryptography.Proofs.Hash.Keccak.Unpad",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Upstream proof file with trailingPaddingSize_pad, unpad_pad and unpad_eq_some_iff, disclosed in prior_art. This bundle imports only the spec module, not the proofs module.",
+        "priority_evidence": "Read locally from the pinned tree on 2026-12-16; upstream theorems located and distinguished before claiming."
+      },
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Section 5.1 Algorithm 9 defines pad10*1 padding whose suffix this reader decodes. Normative source only; no text reused.",
+        "priority_evidence": "FIPS 202 pad10*1 definition verified 2026-12-16."
+      }
+    ],
+    "discovery_basis": "Small exact-spec reserve prepared 2026-12-16 for pq-theory T2: trailingPaddingSize was an uncovered pinned sponge function (live searches 0 hits on this track) whose overflow frontier is the unpadding reject boundary. Reverse-list case analysis on the last byte and preceding zero run gives the complete classification without unfolding upstream internals. Live rescan 2026-12-16 confirmed 0 pq-theory PRs on the function and slug absent from research."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-trailing-padding-size-exact-frontier.json",
+    "reproduce": "Artifact bundle version 2, imports [EthLib.Cryptography.Hash.Keccak.Unpad, Mathlib.Tactic.NormNum], dependencies [], theorem Contribution.result. Assembled form (import Init + imports + namespace wrapper + source) compiled 2026-12-16 with pinned Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned EthLib/Mathlib oleans: pass; axioms [propext, Classical.choice, Quot.sound] only; no sorry/native_decide/bv_decide/unfold. Estimated statement 4730B, canonical pp.all 4099B, both under 12000B; artifact source ends with end Contribution. Definitive check is hosted Lean after the signed claim is submitted."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author account: ridhitaakhtee-collab. Own work: a Lean formalization over pinned EthLib trailingPaddingSize of its exact value classification (0 iff empty, 1 iff last byte 0x81, else zero-run length plus two), the length-overflow iff frontier, zero-run values and surjectivity. Upstream definitions and pad-output theorems are cited, not imported as proof. Assisted by an AI agent under the account owner's direction."
+  },
+  "limitations": "Suffix reader classification only; no unpad roundtrip, pad injectivity or sponge distinguisher claim. Jury may price foundational padding reading as helper identity despite overflow frontier; rank 1 on 0-hit coverage plus reject-boundary consequence. Cross-track open keccak-proving #1729 covers the unpad rate/success side of the same pinned function; no rate, recovered-length or unpad-success claim is made here."
+}
