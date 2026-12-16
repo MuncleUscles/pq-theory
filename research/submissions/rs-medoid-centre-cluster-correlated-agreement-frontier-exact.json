@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1: exact medoid-centre cluster frontier for RS lists: codeword centre extracted from list, score floor/cap and cluster bound sharp",
+  "claim": "One Lean theorem, MedoidCentre.result, core-only (imports []), no dependencies. A concrete list fs of L words at n positions with pairwise agreement at most k-1, exactly the budget distinct dimension-k Reed-Solomon codewords have, every word agreeing with a centre y in at least a positions. score n fs f = sum over list words g of ag n f g is the internal agreement score; closeCount n fs f r counts list words agreeing with f in at least r positions. Conclusions: (1) Medoid extraction: some list word m maximises the score over the list, is itself a-close to y, and satisfies the exact score floor L*a*a <= n*score n fs m, so a codeword in the list has average agreement at least a*a/n with the whole list. (2) Score cap score n fs m <= n + (L-1)*(k-1). (3) Exact cluster frontier: for every threshold r, score n fs m <= n + (L-1)*(r-1) + (closeCount n fs m r - 1)*(k-r); hence when r < k a large medoid score forces a large cluster of list words agreeing with the single codeword m in at least r positions, the correlated-agreement cluster step. (4) Sharpness: the three weight-one words of length 3 with k=2, a=2, centre 000 have medoid score 5, attaining equality in (2) and in (3) at r=1 (closeCount 3) and r=2 (closeCount 1). No disjointness or enumeration hypothesis: centre hits, symbol bins, scores and the cluster count are concrete and counted in the proof. Checked locally: Lean 4.36.0 --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide.",
+  "novelty": "Johnson/list frontiers on this track bound a list around a given centre, extract a non-codeword plurality centre, or charge off-centre collisions through an alphabet; none extracts a centre that is itself a list word. The medoid is a new object here: the score-maximising codeword of the list, proved a-close to the given centre, with the exact score floor L*a*a <= n*score m coming from centre-hit energy, the cap n+(L-1)*(k-1), and the cluster frontier converting score into a count of list words close to that one codeword at any threshold r<k. Searches on 2026-12-16 of credited research slugs, the bricks index, and all pq-theory PR titles for medoid return no hits at all, and code searches for MedoidCentre/medoid/internalAgreement return 0; nearest prior art is cut in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-soft-decision-list-frontier-exact.json",
+      "relationship": "Credited #1128 soft-decision list frontier for a given centre with reliability weights. No list word is extracted, there is no internal agreement score, and no cluster of words close to a codeword is counted."
+    },
+    {
+      "reference": "Open PR #1848, exact small-field alphabet Johnson frontier for Reed-Solomon lists",
+      "relationship": "Given-centre frontier charging off-centre pair collisions through alphabet size q. The present theorem has no alphabet parameter; its object is the score-maximising list word and its cluster frontier."
+    },
+    {
+      "reference": "Open PR #1947, exact plurality-centre correlated-agreement frontier for RS lists",
+      "relationship": "Extracts a per-position plurality centre, which need not be a codeword, and bounds its energy/median agreement. Here the extracted centre is a list word itself, optimality is by internal agreement score rather than per-position vote, and the conclusion is a cluster count around that codeword, not dominance over all centres."
+    },
+    {
+      "reference": "Open PR #1751, Reed-Solomon list recovery: exact Johnson frontier for arbitrary list size",
+      "relationship": "Per-coordinate candidate lists around a given received word. No medoid, no internal score, no cluster extraction."
+    },
+    {
+      "reference": "Open PR #1799, second-moment Johnson frontier: heterogeneous agreement bound with equality rigidity",
+      "relationship": "Heterogeneous agreement counts to a given centre. The centre is an input there; here a codeword centre is extracted from the list and its score/cluster frontier is bounded."
+    },
+    {
+      "reference": "Open PR #1674, exact multi-centre Reed-Solomon proximity frontier",
+      "relationship": "One codeword scored against m given centres. Here L list words are scored against each other and the maximiser's cluster is extracted; no centres are given beyond the a-close word y."
+    },
+    {
+      "reference": "Closed PR #1539, majority-of-three centres exact proximity cap, 1-median classification",
+      "relationship": "Majority vote over exactly three given centres. The medoid here maximises internal agreement over an arbitrary list of L codewords with pair budget k-1, with score floor/cap and cluster frontier at every threshold r."
+    }
+  ],
+  "research_direction": "Summit T5.1: exact medoid codeword-centre extraction, score floor/cap and cluster frontier for Reed-Solomon correlated agreement.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked 481 credited research-branch slugs (972 tree paths, truncated=false; medoid/sublist/common-hit/agreement-subset slug hits 0, slug absent with 404 on research), the bricks index (generated 2026-12-11; medoid/internal agreement/cluster frontier hits 0), and all 1994 pq-theory PR titles (396 open, 509 merged; medoid hits 0) plus code searches (MedoidCentre, medoidCentre, medoid, internalAgreement, clusterFrontier: all 0) on 2026-12-16: no medoid-centre frontier exists on the track. A falling-factorial common-subset angle was eliminated during selection because credited rs-agreement-factorial-moments and open #1788 (k-subset Johnson bound) already occupy it. The medoid extraction, score floor/cap, cluster frontier and sharpness example were derived and formalised in core-only Lean 4.36.0 before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-medoid-centre-cluster-correlated-agreement-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MedoidCentre.result (core-only, imports []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, sharpness construction and local verification, with AI assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The theorem is stated for a concrete list of words with pairwise agreement at most k-1, exactly the property distinct dimension-k Reed-Solomon codewords have; polynomial evaluation is not formalised and no alphabet-size bound is assumed, so the score floor is the centre-hit-energy bound L*a*a <= n*score m rather than a bound using off-centre symbol bins. The cluster frontier forces a large cluster only when r < k and the medoid score exceeds n + (L-1)*(r-1); at r >= k it reduces to a cap-type bound. Sharpness is attained in this pair-budget model by the three weight-one words at n=3, L=3, k=2, a=2; those words are not claimed to be Reed-Solomon codewords of a length-3 dimension-2 code, so equality for genuine RS lists at other parameters is not claimed."
+}
