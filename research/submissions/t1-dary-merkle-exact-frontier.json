@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: d-ary Merkle exact frontier - (d-1)h proof hashes, (d-1)*internal+1=d^h, binary proof-optimal d>=3, h=10 anchors 10/1023 vs 20/29524 (formal)",
+  "claim": "DAryMerkle.result proves the exact arity frontier of complete d-ary Merkle trees (binary leanXMSS trees are d=2) in Lean 4.36/Mathlib, standard axioms only: (1) for every arity d>=2 and height h, the internal-node count is the geometric census internal d h = sum_{i<h} d^i, with (d-1)*internal d h + 1 = d^h leaves and total-node law (d-1)*(d^h + internal d h) + 1 = d^(h+1); (2) one authentication path carries exactly proofHashes d h = (d-1)*h sibling hashes, at least h, with equality iff d=2 or h=0; (3) at equal leaf count 2^a = d^b with d>=3 and b>0, the d-ary tree is strictly shorter (b<a) and stores strictly fewer internal nodes, yet its proof is strictly larger, proofHashes 2 a < proofHashes d b, because d < 2^(d-1); binary arity is the unique proof-size optimum, and higher arity only trades proof size for height and storage; (4) height-10 anchors: binary proof 10 hashes and 1023 internal nodes, ternary proof 20 hashes and 29524 internal nodes. This prices the arity choice that the T1 leanXMSS Merkle layer fixes at d=2.",
+  "novelty": "Nearest neighbours are binary-only: Merkle multiproof size exact (#554, ancestor-count formula for binary trees), Merkle canopy storage frontier (#905, balanced binary canopy recomputation) and XMSS L-tree compression frontier (#1615, l-1 hash calls for binary L-trees). None varies the arity. Here d is a free parameter: the internal census, total-node law and (d-1)h proof size are exact for every d>=2, and the new content is the strict tradeoff at equal leaf count 2^a=d^b (d>=3): shorter height and fewer internal nodes but strictly larger proofs, so binary arity is proof-optimal and no higher arity beats it on proof size. A title search for ary/arity Merkle in pq-theory returned no prior PR.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/554",
+      "relationship": "Exact binary Merkle multiproof ancestor-count formula and extremals; arity fixed at 2, no (d-1)h proof law or binary-optimality comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/905",
+      "relationship": "Balanced binary Merkle canopy storage/recomputation frontier; storage schedule at d=2, not the arity tradeoff between height, internal nodes and proof size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1615",
+      "relationship": "XMSS L-tree compression frontier with l-1 binary hash calls; leaf-count compression at d=2, does not determine d-ary census or proof optimality."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS Merkle layer: exact arity, proof-size, height and storage frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PR titles on 2026-12-16 for ary Merkle, Merkle arity, hash-tree arity, ternary/quaternary Merkle (all zero hits) and read the nearest binary Merkle frontiers #554, #905 and #1615. The d-ary census and the d<2^(d-1) optimality mechanism were derived and proved independently in Lean 4.36/Mathlib."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-dary-merkle-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-dary-merkle-exact-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA5eE33573828351E97e7aDe8E074e8597bBaa924",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the uncovered arity parameter from the duplicate search, derived the exact census/tradeoff frontier, stated the packaged theorem and wrote the Lean proof and record. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Complete d-ary trees only: the census and proof-size laws are for perfect trees of height h with d^h leaves, not ragged/promoted trees, multiproofs, or hash-function security; binding still rests on collision resistance of the underlying hash, which is not formalized here."
+}
