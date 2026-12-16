@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: exact RS(p,2) list-recovery agreement-2 frontier p^2-p+2 over the CompPoly Reed-Solomon encoder, two-parallel-lines extremals (formal)",
+  "claim": "Theorem RS2Anchored.rs2_agreement2_frontier_anchored: over ZMod p (p prime) with CompPoly ReedSolomon Domain D of size p, for input lists L x with |L x|<=2, the number of CompPoly RS(p,2) codewords encode D (Vector.ofFn ![b,a]) agreeing with the lists in at least 2 domain positions is at most p^2-p+2, and equality holds iff there are a,b and delta != 0 with L x = {a*x+b, a*x+b+delta} for all x. The statement is anchored on the pinned CompPoly.ReedSolomon encoder (encode/messagePoly/Domain); the proof bridges encode to affine lines via encode_get and the messagePoly evaluation formula, then applies the moment-weight argument (first/second moments plus the pointwise weight (A-2)(q-A)>=0).",
+  "novelty": "Same exact frontier as the in-judging claim PR #1645, restated over the pinned CompPoly Reed-Solomon encoder so the root statement uses upstream pinned declarations (CompPoly.ReedSolomon.encode/Domain) instead of candidate-local definitions. PR #1645 states the identical bound and extremal classification over a self-defined agreement count; this anchored form is the replacement candidate if #1645 fails the target rule on statement form. Against the closest distinct prior work, the moment/packing frontier (#1144) bounds #{A>=2} only by the pair count P2<=2q^2-2q and classifies equality for the packing bound; the exact bounded-list maximum q^2-q+2 and its two-parallel-lines extremals need the joint moment weight used here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1645",
+      "relationship": "Same-author in-judging claim of the identical agreement-2 frontier and extremal classification, stated over candidate-local agreement definitions. This anchored submission restates it over the pinned CompPoly ReedSolomon encoder for target-rule compliance and is intended as its replacement only if #1645 is judged invalid on statement form; the mathematics is unchanged and no double credit is sought."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+      "relationship": "Open moment/packing frontier for arbitrary list sizes: exact factorial moments and packing bound #{A>=t}*C(t,k)<=sum of k-subset products. At k=2,t=2 this gives only #{A>=2}<=P2<=2q^2-2q and classifies equality for the packing bound; it does not give the exact bounded-list maximum q^2-q+2 or its two-parallel-lines extremals, which need the joint moment weight used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1143",
+      "relationship": "Open square-root fibre list recovery: exact agreement spectrum for the single fixed list family {y: y^2=x}. Different problem: no maximisation over bounded input lists and no extremal list-family classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/847",
+      "relationship": "Open list-recovery boundary with unequal per-site budgets. Different regime (unequal budgets) and no exact agreement-2 count frontier for uniform bound |L x|<=2 with extremal classification."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon list recovery: exact bounded-list frontiers and extremal list families for RS(q,2)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1144",
+        "title": "Reed-Solomon list-recovery exact frontier: binomial moments to order k, packing bound with equality classification",
+        "relationship": "Closest open prior work; distinguished in prior_art: packing bound is weaker than the exact agreement-2 maximum proved here.",
+        "priority_evidence": "Open PR #1144 on MuncleUscles/pq-theory, created 2026-12-14; claim text inspected 2026-12-15.",
+        "authors": [
+          "pq-theory contributor (PR #1144)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1143",
+        "title": "Square-root fibre list recovery for RS codes",
+        "relationship": "Fixed fibre list family spectrum; different input model from maximisation over bounded lists.",
+        "priority_evidence": "Open PR #1143 on MuncleUscles/pq-theory, created 2026-12-14; body inspected 2026-12-15.",
+        "authors": [
+          "pq-theory contributor (PR #1143)"
+        ]
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "relationship": "Background only for the Keccak sponge context of the pq-theory summit; the list-recovery result itself is proved from first principles in the artifact.",
+        "priority_evidence": "NIST FIPS 202, published 2015.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      }
+    ],
+    "discovery_basis": "Three-gate search on 2026-12-15: credited ledger scan of 352 theory research submissions (zero credited list-recovery results; nearest credited cards are single-centre factorial moments and the agreement-3 cubic list size), pnp bricks query for list recovery (0 matches), and GitHub title search for list-recovery PRs (open #1144, #1143, #847, #109; closed #1096), each inspected and distinguished in prior_art. Small-field exhaustive enumeration at q=3,5 and targeted search at q=7 confirmed the frontier value and extremal shape before formalisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs2-agreement2-list-recovery-frontier-anchored.json",
+    "reproduce": "Lean 4.36.0 (Policy v7): compile the artifact source with the bundle imports (CompPoly.Univariate.ReedSolomon, Mathlib.Tactic, Mathlib.Data.Vector.Basic); local lean --trust=0 exit 0 and #print axioms RS2Anchored.rs2_agreement2_frontier_anchored = [propext, Classical.choice, Quot.sound]. pnp check syntax-pass with estimatedStatementBytes within limit and no self-defs-in-statement warning. Numerical confirmation: exhaustive M(2)=8 (q=3), 22 (q=5), extremal 44 (q=7), all extremals two parallel lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact frontier and extremal classification via the joint first/second moment weight, verified it by exhaustive small-field enumeration, and formalised the complete proof in Lean 4.36.0 (moments, pointwise weight, equality analysis, parallelism argument)."
+  },
+  "limitations": "Prime field ZMod p with the full evaluation domain (D.n = p); the counting core is field-general but the anchored statement fixes the CompPoly encoder over ZMod p. Agreement threshold is exactly 2 and input lists have size at most 2; larger agreements or list sizes are separate rungs. This is a replacement-form reserve for PR #1645, not an independent second claim on the same result."
+}
