@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi neighbour-feedback complete-mapping frontier - permutes iff b = rot a 1, exactly 64 of 2048",
+  "claim": "Let chi be the Keccak chi row map on 5-bit rows, chi(x)_i = x_i XOR ((NOT x_{i+1}) AND x_{i+2}) (indices mod 5), identified in the root statement with the pinned EthLib declaration EthLib.Cryptography.Hash.Keccak.chi: for every row x, chi x is the packed first row of EthLib chi applied to the state whose first five lanes carry the bits of x. For t in {0,1} and 5-bit masks a, b let F t a b be chi with position-dependent neighbour feedback: bit i of F t a b x is chi(x)_i XOR t*(x_i XOR x_{i+3}) XOR a_i*x_{i+1} XOR b_i*x_{i+2}, so the feedback reads exactly the two neighbours chi itself reads but with a separate coefficient at every position. Theorem ChiNeighbour.result proves F t a b permutes the 32 rows iff b = rot a 1, i.e. b_i = a_{i-1} at every position: the second-neighbour coefficient at each position is forced to equal the first-neighbour coefficient one step back. Exactly 64 of the 2048 perturbations (t, a, b) permute. The coupling is the translation-conjugacy condition: when it holds, F is chi (or its base-term variant) precomposed with a row translation, up to a constant.",
+  "novelty": "The credited circulant classification (t2-keccak-chi-circulant-complete-mapping) classifies rotation-invariant linear perturbations chi XOR L_K, K in {0,5,24,29}, and its limitations explicitly leave non-circulant linear maps unclaimed. This result breaks rotation invariance in the direction chi itself reads: per-position neighbour-feedback coefficients (a_i, b_i) plus the optional circulant base term t*(x_i XOR x_{i+3}). The new content is the exact coupling law b_i = a_{i-1} as a necessary and sufficient condition, the count 64 of 2048. The four credited circulant cases are exactly the constant-mask corners (t,a,b) in {(0,0,0),(1,0,0),(0,31,31),(1,31,31)} of this family, disclosed here; no circulant-only statement is reclaimed. Three-gate collision check 2026-12-16: credited research-branch 481 slugs (circulant/complete-mapping/neighbour-feedback: only the credited circulant slug), bricks index (complete-mapping/orthomorphism/circulant/neighbour: 0), and 405 open PR titles plus GitHub issue search (chi neighbour feedback / position-dependent linear perturbation: 0; chi complete mapping: only the credited circulant PR and unrelated differential-linear work).",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory t2-keccak-chi-circulant-complete-mapping (PR #1618)",
+      "relationship": "Nearest neighbour, disclosed: classifies rotation-invariant circulant perturbations chi XOR L_K iff K in {0,5,24,29}. Its limitations leave non-circulant linear maps unclaimed. The present family has per-position neighbour coefficients; the four circulant cases are its constant-mask corners and are not reclaimed as new."
+    },
+    {
+      "reference": "Credited pq-theory keccak-chi-joint-differential-spectrum; open PR #14 chi differential uniformity",
+      "relationship": "Difference distribution of chi; complete-mapping failure under linear feedback is not a DDT statement and the coupling law is not stated there."
+    },
+    {
+      "reference": "Open pq-theory PR #1926 chi derivative dichotomy, #1887 chi masked-component normality, #1842 chi width-parity injectivity",
+      "relationship": "Derivative, normality and width-parity properties of chi components/rows; none classifies which neighbour-feedback perturbations preserve bijectivity."
+    },
+    {
+      "reference": "FIPS 202, Keccak chi step mapping (section 3.2.4)",
+      "relationship": "Source of the chi row formula formalized here and anchored to the pinned EthLib declaration in the root statement."
+    }
+  ],
+  "research_direction": "T2 Keccak-f[1600] differential/sponge theory: chi row complete mappings under position-dependent neighbour-feedback linear perturbations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-16 over credited research-branch slugs, the bricks index, open PR titles and GitHub issue search as detailed in novelty; nearest credited record read in full (claim, novelty, limitations). The coupling law was found by exact enumeration of the 2048 perturbations and verified in Lean; the finite classification core is kernel decide over the 2048 parameter triples, with the permutation/image-mask equivalence proved mathematically."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-neighbour-feedback-complete-mapping.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-keccak-chi-neighbour-feedback-complete-mapping.json --lean. Locally: Lean 4.36.0 lean --trust=0 on the bundle source with the listed imports exits 0; #print axioms ChiNeighbour.result is exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the neighbour-feedback family from the credited circulant classification's stated limitation, found the coupling law b = rot a 1 by enumeration, and formalized the exact frontier in Lean 4.36.0 anchored to the pinned EthLib chi declaration."
+  },
+  "limitations": "Single chi row (5 bits) and neighbour-feedback perturbations of the stated form only (per-position coefficients on x_{i+1}, x_{i+2} plus the optional circulant base term); no claim for arbitrary 5x5 linear maps, the full 1600-bit chi layer interaction with theta/rho/pi, or differential trail weights. The finite classification core (2048 parameter triples) is proved by kernel decide; the equivalence between permuting the 32 rows and the image mask being full is proved mathematically. This is a complete-mapping frontier for the chi row, not a trail-weight lower bound."
+}
