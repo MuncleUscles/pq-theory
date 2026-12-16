@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Pinned EthLib Keccak absorbBlocks exact frontier: monadic split law, gated read set, blind iff rate<8, exact call count",
+  "claim": "Summit T2.5 sponge absorb, over the pinned EthLib Internal.absorbBlocks/absorbBlock themselves (EthLib 7e6e4b91), with no hypotheses on rate, start, reader or permutation: (1) exact monadic split law in every lawful monad - absorbing a+b blocks equals absorbing a blocks then b blocks from start+a*rate, so the effectful permutation query sequence composes at every cut with no extra or missing call; (2) gated read set - in every monad the result depends on the reader only at start+j*rate+8*i for j<n, i<25 and 8*i+8<=rate, the lanes wholly inside each rate block, never on capacity lanes, straddling lanes or bytes outside the blocks; (3) sharp blindness threshold - one pinned absorbBlock is reader-independent for all readers if and only if rate<8, and at rate>=8 lane 0 already separates the zero reader from the constant-one reader; (4) exact permutation-call count - a counting StateM permutation is called exactly n times for n blocks, for every underlying state map, rate, reader, start and initial counter. Together this is the exact query/read accounting of the pinned sponge absorbing phase used by sponge distinguisher and indifferentiability arguments: which reader positions can matter, when none can, how runs compose, and exactly how many permutation queries a run makes.",
+  "novelty": "Fresh refresh 2026-12-16 (open 405, closed 1604, merged 509, research paths 967, bricks 480, own open none): absorbBlocks, absorbBlock, blockLane, split law, reader locality, call count, monadic absorb and the slug have zero hits in open, merged, bricks titles/theorems and research paths. Credited and open sponge work studies abstract (rate,capacity) absorb steps or other pinned functions: block-order commutativity (#1631), affine multi-block closed form (#1916), reachability (#1987), pad10*1 block frontier (#1828), byte-absorb xorBlockByte (#1942), KeccakBits absorb rate (#1856). None states the split law, gated lane read set, rate<8 blindness iff or exact call count of the pinned monadic absorbBlocks recursion itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+      "relationship": "Merged: exact sponge absorb block-order frontier, commutativity iff capacity-separated translation, over abstract rate/capacity steps. It does not split the pinned absorbBlocks recursion, classify its reader positions, or count its permutation calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1916",
+      "relationship": "Open: multi-block sponge absorb closed form under capacity-separated affine permutations, core-only abstract block list. Here the permutation is an arbitrary effectful computation in any monad and the object is the pinned EthLib recursion with its lane gate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1987",
+      "relationship": "Open: sponge absorb reachability frontier for bijective abstract permutations, invisible blocks and two-block injectivity. Reachability of states, not composition, read set, blindness threshold or query count of absorbBlocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1828",
+      "relationship": "Open: pad10*1 block frontier of the pinned sponge, padding length and endpoint bytes. Padding only; it says nothing about absorbing the blocks, reader locality or permutation calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1942",
+      "relationship": "Open: pinned Internal.xorBlockByte byte-absorb frontier, rate gate iff, involution and commutation for one byte. This result is the block recursion absorbBlocks/absorbBlock: split at every cut, all gated lanes, blindness iff rate<8 and exact calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1856",
+      "relationship": "Open: pinned KeccakBits absorb rate frontier, bit-level image, fibers and fixed points, block recoverable iff rate at most 1600. Different pinned model and axis; no monadic split law or call accounting for Hash.Keccak absorbBlocks."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: exact query and read accounting of pinned EthLib Keccak absorbing",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Hash Keccak at pinned pq-theory revision",
+        "authors": [
+          "ethereum"
+        ],
+        "relationship": "Defines Internal.absorbBlocks, absorbBlock and blockLane, the pinned declarations anchoring the root; upstream runs the permutation once per block but does not state this frontier.",
+        "priority_evidence": "Pinned EthLib 7e6e4b91 per pq-theory Policy v7 libraries; Keccak module compiled locally."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+        "title": "Exact sponge absorb block-order frontier",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest credited absorb record, abstract block order, distinguished above.",
+        "priority_evidence": "Collision refresh 2026-12-16: open 405, closed 1604, merged 509, paths 967, bricks 480; key-function terms zero hits."
+      }
+    ],
+    "discovery_basis": "Theory was re-scanned after the open wave was judged: padding, unpad, byte-absorb, squeeze and abstract absorb axes were found occupied (#1828, #1942, #1987, #1916), while the pinned monadic absorbBlocks recursion itself had zero hits. Its query accounting is what sponge distinguisher proofs consume, and it closes exactly: composition at every cut in any lawful monad, dependence only on gated lanes, blindness exactly below one lane, and one permutation call per block measured in a counting monad."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-absorb-blocks-exact.json",
+    "reproduce": "Lean 4.36.0; pinned EthLib 7e6e4b91 Keccak module on LEAN_PATH, lean --threads=1 --trust=0 on bundle import plus source exits 0; axioms propext, Quot.sound; no sorry/native_decide/bv_decide; source has no import lines; root signature about 1.2k B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6041FE09842361cA35dA0031820BD257DFBDe7C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof prepared by a Muse agent for sritybissas903-art: refreshed credited, bricks, open and merged collision checks, identified the unoccupied pinned absorbBlocks recursion, proved the monadic split law, gated read set, rate<8 blindness iff and exact call count, and verified against pinned EthLib."
+  },
+  "limitations": "The read-set conjunct is the dependence direction (agreement on gated lanes forces equality); per-lane sharpness for every gated lane is not claimed, sharpness is the exact rate<8 blindness threshold. The split law needs a lawful monad; locality holds in every monad. No security bound, indifferentiability or distinguisher advantage is claimed - this is the exact query/read accounting such arguments consume. Triviality under the fixed basic-tactic list was not measured locally."
+}
