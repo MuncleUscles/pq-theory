@@ -1,0 +1,68 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: Boura-Canteaut-De Canniere algebraic degree bounds and full 24-round EthLib Keccak-f[1600] zero-sum distinguishers (2^1579 and 2^27 x 2^1573)",
+  "claim": "KeccakBCCZeroSum.result (zero self-defs in signature; direct over pinned EthLib.Cryptography.Hash.Keccak.{keccakF, round, State, State.bit, ROUNDS}, verified with --trust=0 and axioms [Classical.choice, Quot.sound, propext]). Proves four theorems in one signature: (1) General Boura-Canteaut-De Canniere (FSE 2011, Theorem 2) algebraic degree composition bound: for any m parallel s-bit S-boxes S with degree profile delta(k) <= k*delta_1, s - k <= gamma*(s - delta(k)), delta(k) <= s, composing any F : (Fin m x Fin s -> ZMod 2) -> ZMod 2 of ANF degree <= d with S^(x m) has ANF degree <= min(d*delta_1, m*s - ceil((m*s - d)/gamma)). (2) Unconditional r-round forward (gamma = 3, delta_1 = 2) and backward (gamma = 2, delta_1 = 3) BCC zero-sum bounds for arbitrary round lists l : List (Fin ROUNDS) of EthLib.Cryptography.Hash.Keccak.round: l-round encryption is bijective, every D-dimensional affine derivative vanishes whenever fwdStep^[l.length] 1 < D (giving degrees 1, 2, 4, ..., 1536, 1578, 1592, 1597, 1599), and every D-dimensional affine derivative of any right-inverse vanishes whenever bwdStep^[l.length] 1 < D (giving degrees 1, 3, 9, ..., 1545, 1572, 1586, 1593, 1596, 1598, 1599). (3) Full 24-round EthLib.Cryptography.Hash.Keccak.keccakF zero-sum distinguishers: (a) universal 2^1579 affine zero-sum — for every middle-state affine space a + span(v) of dimension 1579 after 11 rounds, the preimage g and output keccakF o g are both zero-sum on all 1600 bits; (b) sharpened 2^27-coset 2^1573 zero-sum partition — there exists a bijection P : (Fin 27 -> Bool) x (Fin 1573 -> Bool) -> State such that all 2^27 disjoint cosets P c of size 2^1573 are simultaneously zero-sum at input P c and output keccakF o P c, together with a bijection pi : State -> State for which some coset pi o P c is not zero-sum (separating keccakF from general permutations on State). (4) Exact algebraic degree sharpness on EthLib.Cryptography.Hash.Keccak.round for all round indices: 1-round forward degree = 2 (nonzero 2nd derivative), 2-round forward degree = 4 (nonzero 4th derivative), and 1-round inverse degree = 3 (nonzero 3rd derivative).",
+  "novelty": "No prior credited submission or open PR on pq-theory formalizes the Boura-Canteaut-De Canniere algebraic degree bound or any full 24-round Keccak-f[1600] zero-sum distinguisher; existing Summit T2 formalizations treat differential/linear trail weight lower bounds and idealized sponge collision/indifferentiability bounds. This contribution delivers the first end-to-end machine-checked formalization directly over pinned EthLib.Cryptography.Hash.Keccak.keccakF (the actual 25-lane UInt64 8-round-unrolled specification rather than a toy model): (a) proves ANF Mobius inversion, exact degree <-> higher-order derivative equivalence over ZMod 2, and the general BCC composition theorem; (b) verifies exact degree profiles [0,2,4,4,4,5] (gamma = 3) and [0,3,3,4,4,5] (gamma = 2) and adjacent vs non-adjacent pair dichotomy for Keccak's 5-bit chi and chi^-1; (c) establishes exact F2-vector-space isomorphism and affinity/bijectivity of EthLib's theta, rho, pi, iota, and 320-row chi, bridging the 8-round-unrolled keccakF definition via WellFounded.Nat.fix_eq; (d) proves both the universal 2^1579 distinguisher (11 backward + 13 forward rounds) and a sharpened 2^27-coset 2^1573 zero-sum partition by placing the split before round-11 chi and fixing 27 bits (rows 315..319 plus 2 bits of row 314), applying BCC to the 314 active rows (degree <= 1558) plus 3 free bits of row 314 (degree <= 1558 + 3 = 1561 < 1573), and explicitly constructing a separating bijection pi; (e) exhibits concrete round-independent sharpness witnesses for 1r (= 2), 2r (= 4), and 1r^-1 (= 3) on EthLib.Keccak.round.",
+  "prior_art": [
+    {
+      "reference": "Boura, Canteaut, and De Canniere (FSE 2011): Higher-Order Differential Properties of Keccak and Luffa (LNCS 6733, pp. 252-269)",
+      "relationship": "Introduces the general BCC algebraic degree bound (Theorem 2) and applies it to 24-round Keccak-f[1600] zero-sum distinguishers. Here we formally verify the general BCC theorem, the chi/chi^-1 degree profiles, and both the universal 2^1579 and partitioned 2^27 x 2^1573 24-round zero-sum distinguishers directly on pinned EthLib.Cryptography.Hash.Keccak.keccakF."
+    },
+    {
+      "reference": "Aumasson and Meier (2009): Zero-sum distinguishers for reduced Keccak-f and for the core functions of Luffa and Hamsi; Boura and Canteaut (INDOCRYPT 2010): A zero-sum property for the Keccak-f permutation with 18 rounds",
+      "relationship": "Originates the zero-sum distinguisher framework for Keccak-f[1600] by splitting rounds backward and forward from an intermediate state; formalized here end-to-end for all 24 rounds of EthLib.Keccak.keccakF."
+    },
+    {
+      "reference": "Duan and Lai (2012): Improved zero-sum distinguisher for full round Keccak-f permutation (Chinese Science Bulletin / ePrint 2011/023)",
+      "relationship": "Further reduces zero-sum dimension on 24-round Keccak-f[1600] via linear-layer alignment across the middle round; noted here as tighter literature work beyond the 2^1573 partition proved in this artifact."
+    },
+    {
+      "reference": "Credited Summit T2 submissions on MuncleUscles/pq-theory (PR #92, #493, #571, #607, #684, #932): Keccak-f[1600] differential and linear trail lower bounds",
+      "relationship": "Those submissions prove trail weight lower bounds for reduced- and full-round Keccak-f[1600] over EthLib.Cryptography.Models.KeccakBits. This submission addresses the complementary Summit T2.5 direction: algebraic degree bounds and explicit full 24-round permutation zero-sum distinguishers directly over EthLib.Cryptography.Hash.Keccak.keccakF."
+    }
+  ],
+  "research_direction": "Summit T2.5: Machine-checked Keccak-f[1600] algebraic degree bounds and full 24-round permutation zero-sum distinguishers over EthLib",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1007/978-3-642-21702-9_15",
+        "title": "Higher-Order Differential Properties of Keccak and Luffa",
+        "authors": [
+          "Christina Boura",
+          "Anne Canteaut",
+          "Christophe De Canniere"
+        ],
+        "relationship": "Primary theoretical source for Theorem 2 (the BCC algebraic degree composition bound) and its application to 24-round Keccak-f[1600] zero-sum distinguishers.",
+        "priority_evidence": "Published at FSE 2011 (LNCS 6733, pp. 252-269); this submission claims the first end-to-end machine-checked Lean 4.36 formalization directly against EthLib.Cryptography.Hash.Keccak.keccakF, including the 2^27-coset 2^1573 partition, bijection separation, and 1r/2r/1r^-1 sharpness witnesses."
+      },
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Normative specification of Keccak-f[1600] implemented by pinned EthLib.Cryptography.Hash.Keccak.",
+        "priority_evidence": "Published August 2015; pinned upstream specification."
+      }
+    ],
+    "discovery_basis": "Audited credited pq-theory bricks and open PRs on 2026-12-17; found zero prior formalizations of BCC algebraic degree bounds or full 24-round Keccak-f[1600] zero-sum distinguishers. Authored the complete self-contained Lean 4.36 formalization against pinned EthLib@7e6e4b91 and verified locally with --trust=0 -DwarningAsError=true, Policy v7 fle.audit/semantics (0 self-defs, 23,010 B statement, axioms [Classical.choice, Quot.sound, propext]), all six independent checkers (leanchecker, leanchecker-paranoid, lean4lean, nanoda_bin, con-leche, con-ron), and IntakeProbe.lean (6 EthLib target declarations, 0 trivial conjuncts)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-bcc-degree-zerosum.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-bcc-degree-zerosum.json --lean under Policy v7. The theorem KeccakBCCZeroSum.result imports pinned EthLib.Cryptography.Hash.Keccak, EthLib.Cryptography.Hash.Keccak.State, and Mathlib ZMod/Finset/Fintype modules (0 self-defs in signature, 23,010 B canonical statement) and passes all 6 independent kernels with --trust=0 and axioms [Classical.choice, Quot.sound, propext]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized the ZMod 2 ANF/Mobius library, general BCC composition theorem, chi and chi^-1 degree profiles, EthLib Keccak-f[1600] bit-level isomorphism and 8-round-unrolled equivalence, universal 2^1579 and partitioned 2^27 x 2^1573 24-round zero-sum distinguishers with bijection separation, and 1r/2r/1r^-1 degree sharpness witnesses, and verified locally across all six Policy v7 checkers."
+  },
+  "limitations": "Zero-sum distinguishers are structural non-randomness properties of the unkeyed 24-round Keccak-f[1600] permutation requiring 2^1573 (partitioned) or 2^1579 (universal) evaluations; they do not imply any collision, preimage, or second-preimage attack on SHA-3 or Keccak-256. Tighter zero-sum dimensions from middle-round linear-layer alignment (e.g., Duan-Lai) and exact algebraic degree lower bounds for >= 3 rounds remain outside this artifact."
+}
