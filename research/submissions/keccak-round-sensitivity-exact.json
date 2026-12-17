@@ -1,0 +1,70 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark 1.3"
+    },
+    "contributions": "tanyinan66 contributes the exact sensitivity/dependency analysis and Lean proof (model Muse Spark 1.3, harness Muse). Keccak round definitions attributed to the Keccak team / NIST FIPS 202.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA6bB1818158111D2d5EC0aB2A8f9Cb8af850613A"
+  },
+  "claim": "For one Keccak-f[1600] round without the iota constant (theta, rho, pi, chi; xoring the round constant into one lane cannot change any flip sensitivity), fix an arbitrary output bit position (x,y,z). Each of the three chi input bits is a theta parity: the rho-pi preimage lane bit xored with the two neighbouring column parities, hence the xor of exactly 11 input bits (its own lane bit, five bits of the previous column at the same slice, five bits of the next column at the previous slice). The three 11-bit supports are pairwise disjoint: the preimage columns are three consecutive columns, and the rho offsets of the three lanes satisfy the five offset separations that keep the overlapping columns at distinct slices, checked for all 25 output lanes. Therefore the output bit depends on exactly 33 input bits, listed explicitly as dep with length 33, and a position is influential for some input state iff it lies in dep. Writing U, V, W for the three chi input parities in order, flipping an input bit in the first support always flips the output, flipping one in the second support flips it iff W is true, and flipping one in the third support flips it iff V is false; no other flip matters. Hence the sensitivity at every input state is exactly 11 + (11 if W else 0) + (0 if V else 11), so the only sensitivity values are 11, 22 and 33, the maximum 33 is attained iff V is false and W is true, and every one of the 33 influential bits is simultaneously sensitive exactly in that regime.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/keccak-round-sensitivity-exact.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/keccak-round-sensitivity-exact.json --lean. Selected theorem K.result; locally verified with Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "One theta-rho-pi-chi round only, at an arbitrary single output bit; the iota round constant is omitted because xoring a constant into a lane does not change flip sensitivity or dependency. Sensitivity and dependency are exact Boolean-function quantities for that output bit; no multi-round diffusion, differential trail weight, linear correlation, or full-permutation statement is claimed, and the 33-bit dependency list is the one-round support, not a claim about later rounds.",
+  "novelty": "Searched 2026-12-14, three gates: (1) all 356 credited research-branch submission slugs, (2) the bricks index (1136 bricks, 71 on pq-theory), (3) all 1181 pq-theory PR titles (606 open, 356 merged). Queries sensitivity, influence, dependency, diffusion and avalanche return no Keccak result in any gate. The closest prior work is all about the chi row alone or other round quantities: #423 Walsh spectrum of the chi row, #1140 chi SAC/BIC/propagation, #427 chi differential-linear table, #655 chi linear structures, #1191 round Jacobian rank, #1111 algebraic degree growth, #786 theta branch number, #1117 theta-chi stationary slices. None gives the dependency support or sensitivity of a full theta-rho-pi-chi output bit. The new step is the disjointness of the three 11-bit theta supports forced by the rho offsets, which turns the output bit into a chi combination of three disjoint parities and yields the exact 33-bit dependency list and the exact sensitivity formula with its extremal regime; the chi row alone has sensitivity at most 3, so this is not a chi-row property restated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Open PR: Walsh spectrum of the 5-bit chi row. Row-level correlation only; no theta/rho/pi, no output-bit dependency support or sensitivity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1140",
+      "relationship": "Open PR: chi SAC/BIC/propagation criteria for the chi row. Derivative balance of the row, not the 33-bit support or sensitivity formula of a full round output bit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1191",
+      "relationship": "Open PR: Jacobian of one Keccak round, singular iff a chi row is constant. Derivative rank of the whole round map, not single-output-bit dependency or sensitivity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1111",
+      "relationship": "Open PR: algebraic degree at most doubles per round, exact at rounds one and two. Degree growth, not which input bits influence an output bit or how many flips change it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/786",
+      "relationship": "Open PR: theta Hamming branch frontier. Weight diffusion of the linear theta step alone, without rho-pi offset disjointness or the chi combination."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1117",
+      "relationship": "Open PR: theta-chi stationary slices are the 32 constant-row slices. Fixed slices of a restricted map, not dependency/sensitivity of an arbitrary output bit of the full round."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "FIPS 202 defines theta, rho, pi, chi, iota and the rho offset table used verbatim in the Lean model; the sensitivity/dependency frontier is proved here, not stated there."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Wrote a round output bit as chi of three theta parities and noticed the rho offsets make the three 11-bit parity supports pairwise disjoint for every output lane; sensitivity then counts blockwise, with the middle block active iff the last parity is true and the last block active iff the middle parity is false.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "priority_evidence": "FIPS 202, SHA-3 Standard: theta/rho/pi/chi/iota step definitions and rho offset table (Table 2).",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "relationship": "Round step definitions and rho offsets transcribed into the Lean model; iota omitted as a constant xor that cannot affect flip sensitivity.",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions"
+      }
+    ]
+  },
+  "research_direction": "Summit T2 Keccak-f[1600] round structure: exact dependency, sensitivity and diffusion frontiers of round output bits.",
+  "schema_version": 3,
+  "title": "Summit T2: exact sensitivity and dependency frontier of one Keccak round output bit, 33 influential bits (formal)"
+}
