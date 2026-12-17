@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 exact duplex-overwrite width frontier: overwriteBlock bijective iff k=17, terminal pad block iff k>=17",
+  "claim": "For the pinned EthLib Keccak-256 duplex overwrite block overwriteBlock A k (the rate block absorbed by overwriting the first k state lanes), the exact width frontier is: it is injective iff k<=17, surjective onto all 1088-bit rate blocks iff 17<=k, bijective iff k=17, and it realizes a terminal pad10*1 block (exists M msg beta, keccakPadding.pad msg = beta ++ [overwriteBlock A k M]) iff 17<=k. Below rate width an overwrite step is separated from every terminal padded absorb by the last rate bit; at exactly the 17-lane rate the separation collapses uniquely; above it every block is realized but capacity-lane freedom is invisible, so injectivity fails. Zero self-definitions; statement over pinned overwriteBlock and keccakPadding only.",
+  "novelty": "New exact iff frontier for the pinned overwriteBlock, with zero hits for overwriteBlock/rateLastBit in 494 credited slugs, 2938 bricks, and GitHub pq-theory PR search. Upstream EthLib proves only the two one-directional halves (injective for k<=17, no terminal pad block for k<=16); it does not state surjectivity for k>=17, non-injectivity for k>=18, bijectivity exactly at k=17, or terminal-pad realizability iff k>=17. Neighbouring overwrite classification (closed PR #1617) classifies State.overwrite itself (merging, injectivity k<=25) with no rate block or padding statement; absorb capacity-invariant (#1698) and pad10*1 block frontier (#1828) state neither. Not a parameter variant, census, gated/masked variant, textbook restatement, or split result: both directions at the single rate-width threshold.",
+  "prior_art": [
+    {
+      "reference": "ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Cryptography/Proofs/Hash/Keccak/Overwrite.lean: overwriteBlock, overwriteBlock_injective (k<=17), pad_ne_append_overwriteBlock (k<=16), rateLastBit_of_pad, spongeEquiv_overwrite",
+      "relationship": "Pinned definitions and the two one-directional halves, disclosed; this candidate proves the converses and the combined exact frontier (surjective/terminal iff k>=17, bijective iff k=17), none stated upstream."
+    },
+    {
+      "reference": "Closed PR #1617 MuncleUscles/pq-theory: EthLib Keccak State.overwrite exact classification, merging iff capacity agreement, injective iff k<=25",
+      "relationship": "Classifies the overwritten state, not the absorbed rate block overwriteBlock; no surjectivity onto rate blocks, no pad10*1 terminal-block statement, different threshold (25 vs 17)."
+    },
+    {
+      "reference": "Open PR #1698 sponge absorb capacity invariant; open PR #2053 pinned Keccak-256 sponge absorb frontier; open PR #1828 pad10*1 block frontier, MuncleUscles/pq-theory",
+      "relationship": "Absorb reachability/merging and padding block shape; none mentions overwriteBlock or the duplex overwrite width threshold."
+    },
+    {
+      "reference": "Credited t2-sponge-capacity-birthday-distinguisher and sponge optimal-advantage family, MuncleUscles/pq-theory",
+      "relationship": "Distinguishing advantage bounds for abstract sponges; no deterministic overwrite-width separation or its exact collapse at rate width."
+    }
+  ],
+  "research_direction": "T2.5 sponge distinguishers (B3): exact duplex-overwrite width vs pad10*1 terminal-block separation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup 2026-12-17: 494 credited slugs on research head 6787f378 (recursive tree 998, not truncated), overwrite/bijective/terminal 0 slug hits; bricks.json generated 2026-12-17T12:51:55Z, 2938 bricks, overwrite/overwriteBlock 0 matches; GitHub PR search via gh.py overwriteBlock 0, rateLastBit 0, neighbours #1617/#1698/#1828/#1902/#2053 checked individually. Pin: EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c (pq-theory Policy v7), module and declarations read via gh.py contents API. Core mirror Lean 4.36.0 exit 0, axioms [propext, Quot.sound]; pinned wrapper unverified locally, hosted preflight and pnp estimate required before claiming."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-overwrite-width17-bijective-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-overwrite-width17-bijective-frontier.json --lean. Locally verified with Lean 4.36.0: exit 0, axioms within propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf0f6Ec128A1a6d824D5640972f292e99AbA91EDf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI agent working for the contributor chose the target after triple dedup (credited slugs, bricks index, open+merged PR titles/theorem names), stated the exact frontier, wrote the plain-Lean proof, and verified it locally with Lean 4.36.0 including the axiom check. No credited dependency bundles are reused."
+  },
+  "limitations": "Deterministic separation frontier for the pinned overwriteBlock only: no distinguishing-advantage bound, no differential trail weight claim, and no statement about overwriting after a permutation call. Pinned wrapper not compiled locally (no EthLib/Mathlib checkout); core mirror verified with Lean 4.36.0. Merit risk medium: upstream proves the k<=17 injective and k<=16 pad-separation halves, so novelty rests on the exact converses and bijective-at-17 collapse."
+}
