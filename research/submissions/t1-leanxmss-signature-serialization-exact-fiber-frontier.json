@@ -1,0 +1,48 @@
+{
+  "title": "Summit T1: pinned leanXMSS signature/public-key serialization exact fiber, no malleable re-encoding at 1556 bytes (formal)",
+  "claim": "Contribution.result, over pinned leanEthereum/leanVM@b813e679, proves the pinned leanXMSS byte encodings are exact inverses with singleton fibers. For signatures: every LeanXmss.SignatureFields tuple f satisfies f.toSignature.fields = f, and every LeanXmss.Signature byte string s satisfies s.fields.toSignature = s, with signatureByteCount = 1556 and f.toBytes.length = signatureByteCount. For public keys: every LeanXmss.PublicKeyFields tuple satisfies f.toPublicKey.fields = f and every LeanXmss.PublicKey p satisfies p.fields.toPublicKey = p. Consequently s.fields = t.fields iff s = t and f.toSignature = g.toSignature iff f = g: no distinct byte string re-encodes the same signature fields, and no distinct field tuple encodes to the same signature bytes. The proof goes through the pinned HashSig.littleEndianBytes/ofLittleEndianBytes inverse at every byte width and the HashSig.digestsPayload/digestsOfPayload inverse at every digest count, then the exact 4/16/1024/512-byte segment layout of the signature.",
+  "novelty": "Credited and open T1 work prices QROM unforgeability, WOTS+C codeword/reuse frontiers, Merkle binding, tweak-address separation and chain-walk boundaries, all over abstract games or self-contained models; none states the fiber structure of the pinned serialization itself. That layer is where strong unforgeability can fail independently of the QROM bound: Verification.verify reads Signature.fields while KeyGenerationAndSigning.sign writes SignatureFields.toSignature, so any nontrivial encoding fiber would turn a returned signature into a distinct valid byte string for the same message. This result closes that channel exactly, in both directions, for signatures and public keys, at the pinned 1556-byte length, rather than assuming the layout is faithful. The little-endian and digest-payload inverses are proved at all widths/counts as the mechanism, not as a standalone readout.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM@b813e679 formal/Statement/LeanXmss.lean SignatureFields.toBytes/toSignature, Signature.fields, PublicKeyFields.toBytes/toPublicKey, PublicKey.fields; formal/Statement/HashSignatures.lean littleEndianBytes/ofLittleEndianBytes/digestsPayload/digestsOfPayload",
+      "relationship": "Pinned definitions only: signing writes fields to bytes and verification reads them back, with no upstream lemma that the two directions are inverse or that fibers are singletons. That exact-fiber classification is proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1628, leanXMSS tweak-address exact separation frontier",
+      "relationship": "Classifies collisions of hash-call tweak addresses (node wrap-aliasing). Different layer: it does not address signature/public-key byte serialization or malleable re-encoding of a returned signature."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1535, leanXMSS chain-walk boundary frontier",
+      "relationship": "Signer/verifier chain split composes at 3 steps and collapses past it. About WOTS chain walks, not about the byte encoding that carries chain values and path digests."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 802, ML-DSA 18-bit z unpacking round-trip and injectivity",
+      "relationship": "Pack/unpack round-trip for a different scheme (ML-DSA coefficients). No leanXMSS fields, digest payloads, leaf-index segment or 1556-byte layout."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR 1700, WOTS+C codeword transfer graph exact diameter 59",
+      "relationship": "Geometry of valid codeword digit vectors. It assumes encodings are read faithfully and does not classify serialization fibers."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS: pinned signature/public-key serialization exact fiber, malleability-free byte encoding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own prior-art search 2026-12-15: research-branch tree lists 423 credited submission slugs; 527 open + 1183 closed (425 merged) PR titles scanned; serialization, SignatureFields, toSignature, littleEndianBytes and 1556 hit zero slugs and zero titles (malleability: one closed duplex-AEAD PR 1112, unrelated); live pnp bricks index 418 pq-theory bricks, symbol queries SignatureFields, serialization, malleability, littleEndianBytes and toSignature each matched 0. Anchored declarations read verbatim from pinned leanEthereum/leanVM@b813e679 formal/Statement/LeanXmss.lean and HashSignatures.lean. Closest items in prior_art."
+  },
+  "limitations": "This is the serialization layer only: it proves byte encodings of fields are bijective, not that verification accepts, that the QROM bound holds, or that distinct fields give distinct verification outcomes (a hash collision could still identify outcomes). The little-endian inverse is at exact byte width: shorter byte strings are zero-padded by ofLittleEndianBytes and longer ones truncated by the fixed-width read, which is precisely why the pinned fixed lengths (1556 signature bytes, 32 public-key bytes) are part of the statement.",
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-signature-serialization-exact-fiber-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-leanxmss-signature-serialization-exact-fiber-frontier.json with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory; bundle imports [Statement.LeanXmss], theorem Contribution.result. Locally the identical proof script was compiled with Lean 4.36.0 --trust=0 against a core model copying the pinned HashSig little-endian/digest-payload and LeanXmss signature/public-key field definitions verbatim; axioms propext/Classical.choice/Quot.sound only."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and open/merged PR title searches; identified the unproved pinned serialization layer between leanXMSS signing and verification; proved the little-endian and digest-payload inverses at all widths/counts and assembled the exact 4/16/1024/512 segment layout into both-direction fiber classification for signatures and public keys; assembled the bundle. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  }
+}
