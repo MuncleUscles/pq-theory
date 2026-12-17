@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak rho offset-difference frontier - every relative slice shift occurs except the half-turn 32",
+  "claim": "For the pinned EthLib Keccak rho rotation-offset table RHO (25 lanes), a relative slice shift d < 64 occurs between two lanes, i.e. exists i j : Fin LANES with (RHO[i].toNat + d) % 64 = RHO[j].toNat, iff d != 32. The half-turn shift 32 is the unique missing relative rotation across the rho layer; every other shift is attained, so the exclusion is sharp. Exclusion proof is algebraic: offsets are triangular numbers n(n+1)/2 mod 64 (n <= 24, FIPS 202 Algorithm 2 walk), and a half-turn difference forces (m-n)(m+n+1) = 64 (mod 128) with opposite-parity factors bounded by 24 and 49, hence 64 dividing a positive factor below 64, impossible. Sharpness is a finite decide over the pinned table. Summit T2 relevance: rho is the slice-dispersion step of Keccak-f[1600]; which relative slice alignments two lanes can have across rho constrains rotational/slice-aligned differential trail shapes, and the missing half-turn is an exact structural obstruction, with all other alignments realizable.",
+  "novelty": "New structural family for this account on pq-theory: not Merkle collision extraction (stopped, open #1740), not wide-trail census (#1234 closed), not direct-product textbook. Root statement is anchored to upstream EthLib RHO/LANES per the 2026-12-16 Target-rule failures on keccak #1365 / pqsig #1743 (core-only imports [] rejected at intake, no merit judgment).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1807 (open, keccak-rho-offset-table-exact)",
+      "relationship": "Closest neighbour: proves RHO table equals Algorithm 2 walk, offsets pairwise distinct, lane 0 sole zero offset, max 62, rho fixes lane (0,0). Does not state or imply the difference-set classification (which shifts occur); distinctness alone gives only d=0 iff i=j. This candidate's iff (all d != 32 attained, 32 missing) is a different exact frontier; if #1807 merges first, jury increment risk rises (see risks)."
+    },
+    {
+      "reference": "ethereum/EthLib@7e6e4b91 EthLib/Cryptography/Hash/Keccak.lean (LANES/RHO/rho) and Hash/Keccak/Steps.lean (piTarget/piSource/iotaWith)",
+      "relationship": "Pinned upstream declarations read directly at policy commit; upstream states no offset-difference result. Internal.rhoOffsets (same file) generates offsets as (t+1)(t+2)/2 mod 64 along the walk, the triangular form used in the exclusion proof."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open #1661 (theta o pi o rho dispersion), #2011 (rho-pi invariant differentials), #1560 (lambda period 1536)",
+      "relationship": "Adjacent rho/lambda trail-structure work; none classifies pairwise rho offset differences."
+    }
+  ],
+  "research_direction": "Keccak rho slice-offset difference structure for rotational differential trails",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/AGENTS.md",
+        "title": "pq-theory track brief",
+        "relationship": "Defines track territory and pinned upstream libraries; root statement uses a pinned upstream declaration.",
+        "priority_evidence": "Collision check 2026-12-16 recorded in novelty/prior_art: theorem name, key functions and slug searched in open/merged PRs, code and research-branch artifacts.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "New structural family for this account on pq-theory: not Merkle collision extraction (stopped, open #1740), not wide-trail census (#1234 closed), not direct-product textbook. Root statement is anchored to upstream EthLib RHO/LANES per the 2026-12-16 Target-rule failures on keccak #1365 / pqsig #1743 (core-only imports [] rejected at intake, no merit judgment)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rho-offset-difference-frontier.json",
+    "reproduce": "Local assembly check: Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 against verbatim stub of pinned EthLib LANES/RHO (EthLib@7e6e4b91); axioms propext, Quot.sound; no sorry/native_decide/bv_decide. Real pinned EthLib module compile is verified by hosted Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf59006F05C1Be901155553bf2eA5F360EF1D9737",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate collision check, proved the exact statement in Lean 4.36, and verified locally with --trust=0; AI agent assisted with collision search, proof drafting and local verification.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Exact difference-set classification of the pinned RHO table; no trail-weight bound is claimed. Sharpness components use finite decide on the literal table. Local verification used a stub; hosted verifier re-checks against the real module."
+}
