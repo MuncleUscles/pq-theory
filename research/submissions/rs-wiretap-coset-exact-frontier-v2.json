@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon wiretap coset exact frontier - pad dimension s hides the message from s coordinates, s+1 leak, unique decoding to 2e <= n-k",
+  "claim": "For a Reed-Solomon codeword whose coefficient list splits as a length-s random pad followed by a length-(k-s) message (1 <= s < k < n), secrecy and reliability have exact joint thresholds. Secrecy: for every set of at most s distinct coordinates, every observation on them, and every message, some pad realizes that observation with that message, so the observation is compatible with all messages. Leakage: for every set of more than s distinct coordinates there are two messages and an observation attainable under one and unattainable under the other. Reliability: two encodings each agreeing with a received word in at least n-e positions coincide on the whole domain whenever 2e <= n-k. Sharpness: two encodings agree in exactly k-1 positions, so the distance n-k+1 and both thresholds cannot be improved. The secrecy statement is specialized to the pinned CompPoly ReedSolomon encode: for any message vector and at most s domain coordinates, a message vector with the same suffix (message) coefficients attains any prescribed values there.",
+  "novelty": "First wiretap/coset-coding model on this track: the message lives in the quotient by the pad subcode and the adversary observes codeword coordinates, dual to Shamir-style share privacy where the secret is interpolated from shares. The exact frontier is joint: secrecy threshold exactly s coordinates (interpolation for the pad, leading-coefficient root bound for leakage at s+1), reliability threshold exactly 2e <= n-k, with an agreement-(k-1) pair certifying sharpness. Rechecked 2026-12-15: wiretap/eavesdropper have zero hits in pq-theory GitHub issues and code search, zero hits in the bricks index (generated 2026-12-14T23:58Z, 2567 bricks), and zero credited research slugs (410 submissions); coset hits are coset-folding IOPP/FRI only.",
+  "prior_art": [
+    {
+      "reference": "ramp Shamir leakage spectrum (PR #537) and packed Reed-Solomon sharing privacy (PR #1170)",
+      "relationship": "Share-privacy models: shares are evaluations and the secret is a coefficient/value recovered by interpolation. Here the message is the suffix of the coefficient list, the pad is the prefix subcode, and the adversary sees codeword coordinates; the joint secrecy-plus-unique-decoding frontier is not stated there."
+    },
+    {
+      "reference": "RS erasure threshold and perfect privacy (PR #536)",
+      "relationship": "Erasure/privacy fibre counting for shares; no wiretap coset encoding, no leakage dichotomy at s+1 coordinates, and no reliability radius in the same frontier."
+    },
+    {
+      "reference": "errors-and-erasures unique-decoding frontier (PR #1496)",
+      "relationship": "Reliability alone for plain codewords; here unique decoding is coupled to the pad/message split and the secrecy threshold, with the same agreement-(k-1) pair certifying both."
+    },
+    {
+      "reference": "adjacent-pair agreement frontier (PR #1136, merit-rejected 0 pts)",
+      "relationship": "Agreement counted over adjacent coordinate pairs; here the observable is an arbitrary coordinate subset seen by an eavesdropper plus Hamming agreement with a received word."
+    },
+    {
+      "reference": "Shannon perfect secrecy bounds (PR #938)",
+      "relationship": "Abstract key/ciphertext space bounds; here an explicit Reed-Solomon coset construction attains the bound with exact coordinate threshold."
+    },
+    {
+      "reference": "RS coset-folding proximity/IOPP (credited PR #28, #49; open coset-folding PRs) and coset-leader syndrome frontier (closed unmerged PR #1592, #1537)",
+      "relationship": "Coset folding for proximity testing and syndrome coset leaders for decoding; here coset coding for secrecy: pad subcode quotient, eavesdropper coordinate threshold s versus s+1, jointly with unique-decoding radius. No folding, no syndrome leader enumeration."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity and correlated agreement, extended to wiretap coset coding: exact secrecy/reliability frontier for nested Reed-Solomon codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original core-Lean formalization: interpolation by synthetic division for pad secrecy, leading-coefficient root bound for leakage, agreement counting for unique decoding, locator-polynomial pair for sharpness, CompPoly encode bridge via messagePoly Horner evaluation. Compressed v2 (2026-12-15) from the 43,829B pool draft to 29,515B source: deleted unused adjacent-pair/counting lemmas, subP/mulLin rebuilt on addP, Frontier abbrev shared by core and root, root frontier stated over any Field with CompPoly Domain/encode anchored secrecy conjunct; statement and frontier unchanged. Three-gate recheck 2026-12-15: Studio 61999 ResearchV6 get_config on pq-theory ledger (one milestone, claimed, no wiretap milestone) plus credited research slug tree (410 submissions, wiretap/eavesdropper 0, coset only folding); bricks index generated 2026-12-14T23:58Z (2567 bricks, wiretap/eavesdropper 0); GitHub pq-theory issue and code search wiretap/eavesdropper 0, coset titles distinguished in prior_art. Recheck again before signing. Rechecked 2026-12-16 before claim: GitHub pq-theory search wiretap/eavesdropper/rs-wiretap-coset 0 hits; pq-theory slot freed by credited chi-weight PR #1553 merge 2026-12-15T21:01Z."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-wiretap-coset-exact-frontier-v2.json",
+    "reproduce": "Run pnp check on this submission; Lean 4.36 imports [CompPoly.Univariate.ReedSolomon] (root anchored to CompPoly ReedSolomon Domain/encode with same-suffix message specialization, plus exact frontier over any Field). Source 29,515B (under 30,000B cap). Full source verified locally with lean --trust=0 exit 0 spliced after a concrete upstream-surface stub (Field/CommRing/RingHom/CPolynomial/ReedSolomon definitions), #print axioms result exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Statement estimate about 3,200B (expanded result+Frontier statement about 1,741B source, factor about 1.8 calibrated on the accepted adjacent-pair submission; even 6x is about 10,500B), under the 12,000B gate; confirm with pnp check before claiming."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x74b5B7dce8c9ED4A303b208e82b3B988fDe0C56f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Designed the wiretap coset model and exact secrecy/leakage/reliability frontier; wrote and verified the complete core-Lean proof and submission draft."
+  },
+  "limitations": "Secrecy is stated in compatibility form (every observation at <= s coordinates is attainable under every message), not as a probability or fibre-count equality over a finite field. Reliability concludes codeword agreement on the domain, not coefficient-list equality of pad/message. No claim about list decoding beyond the unique-decoding radius. Pool draft v2 only: replaces the oversized 43,829B draft, no PR opened, not signed or claimed; recheck three gates and pnp check before submission."
+}
