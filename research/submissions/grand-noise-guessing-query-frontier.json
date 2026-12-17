@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GRAND noise-guessing decoding query frontier exact: Hamming-ball volume queries necessary and sufficient inside the unique-decoding radius, sharp at d = 2e",
+  "claim": "grand_noise_guessing_query_frontier proves in core Lean 4.36.0 with imports [] the exact query frontier of GRAND (guessing random additive noise decoding) for binary codes (Summit T5). Patterns are n-bit words, weight is popcount, a query z hits a candidate error x when z xor x is a codeword, and the code is xor-closed with minimum distance at least d. Inside the unique-decoding radius 2e < d, one query hits at most one weight-at-most-e candidate, so every query list hitting all such candidates has length at least the Hamming ball volume (the exact candidate count sum_{i<=e} C(n,i), stated as the filtered candidate list length), and querying every candidate attains it: the minimum number of noise guesses is exactly the ball volume, for every code and every n, e, d with 2e < d. Because an adaptive guessing decoder on its all-miss path is exactly a fixed query list, the lower bound covers all adaptive noise-guessing strategies, not only weight-ordered GRAND. The radius condition is sharp: for 1 <= e, 1 <= d <= n and d <= 2e there is an xor-closed code of distance at least d and a single query hitting two distinct weight-at-most-e candidates, so query-uniqueness fails exactly past the radius. This prices the fundamental query cost of noise-guessing decoding, the decoder family dual to syndrome/information-set decoding, with both directions exact.",
+  "novelty": "First GRAND / noise-guessing result on this track: 'grand' (as a decoder), 'noise guessing', 'guessing random additive' and 'orbgrand' have zero hits in credited slugs, the bricks index (only GKR grand-product false positives) and GitHub open+merged PR titles and search-API bodies (checked 2026-12-15). Prior decoder frontiers price other mechanisms: Lee-Brickell information-set decoding work (#1101), cyclic-shift permutation decoding (#1131), GMD/Chase reliability trials (#1226, #1186), Welch-Berlekamp interpolation (#421) and peeling (#1148). None guesses noise patterns and tests codeword membership. The new content is the exact query complexity of that mechanism: ball-volume lower bound for every adaptive guessing strategy inside the radius, attainment by exhaustive candidate querying, and a sharpness witness showing one query can cover two candidates exactly when d <= 2e. It is not the sphere-packing bound (#764, which counts codewords against ambient volume) nor the error-and-erasure frontier (#1099, which classifies unique decodability, not guessing queries): here the code is fixed and arbitrary, and the priced resource is the number of membership queries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1101",
+      "relationship": "Open PR exact Lee-Brickell ISD work frontier, Prange optimal iff 2w <= r+1. Information-set decoding guesses positions; GRAND guesses noise patterns and tests membership. Different mechanism and exact quantity (ball-volume query count)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1131",
+      "relationship": "Open PR cyclic-shift permutation decoding frontier k*t < n. Permutes coordinates into an error-free information set; no noise-pattern queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1226",
+      "relationship": "Open PR GMD reliability-ordered erasure trials frontier. Erasure trials ordered by reliability; not additive-noise guessing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Open PR Welch-Berlekamp key-equation agreement budget. Algebraic interpolation decoding; no query model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/764",
+      "relationship": "Open PR exact sphere-packing frontier for Reed-Solomon codes. Counts codewords times ball volume against ambient space; here the ball volume itself is the exact query minimum for a fixed arbitrary code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1099",
+      "relationship": "Open PR joint error-and-erasure unique-decoding frontier 2e + s < d for MDS codes. Classifies when decoding is unique; this submission prices how many noise guesses any guessing decoder needs and shows query-sharing opens exactly at d <= 2e."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon / code decoding algorithms; GRAND noise-guessing query complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Credited ledger slugs (358), bricks index (1136) and GitHub open+merged PR titles (1294) searched 2026-12-15 for grand/noise-guessing/orbgrand terms (zero relevant hits), plus GitHub search-API body checks ('noise guessing', 'GRAND decoder', 'guessing random additive', 'orbgrand': all zero). The original reserve candidate (RS syndrome linear complexity) needs Mathlib Field/Polynomial imports, unavailable locally, so this core-Lean decoder family was selected instead. Candidate counts and the sharpness construction were verified by an own brute-force script for n <= 7 before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grand-noise-guessing-query-frontier.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem grand_noise_guessing_query_frontier. Then run pnp format and pnp check on research/submissions/grand-noise-guessing-query-frontier.json with the track main-branch .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger, bricks-index, and open+merged PR deduplication; derived the proof, formalized it in core Lean with imports [], and verified locally with Lean 4.36.0 --trust=0 (axioms propext, Classical.choice, Quot.sound only)."
+  },
+  "limitations": "Binary codes only, stated for xor-closed codes with a minimum-distance lower bound d (linear codes and Reed-Solomon codes over GF(2^m) viewed bitwise are instances only after fixing a binary image; the q-ary ball volume sum C(n,i)(q-1)^i is not claimed). Queries are exact noise-pattern guesses with a membership test; soft-information variants (ORBGRAND logistic-weight ordering, SGRAND) and early-abandon heuristics are outside the statement. The ball volume is stated as the filtered candidate-list length, equal to sum_{i<=e} C(n,i); no closed form is asserted in the theorem. Sharpness assumes 1 <= e and 1 <= d <= n."
+}
