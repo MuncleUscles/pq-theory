@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: keyed sponge MAC verification-oracle exact frontier - observed tag suppressed, optimal guesses exclude it (formal)",
+  "claim": "Contribution.sponge_mac_verification_oracle_frontier proves the exact online-forgery frontier for a keyed sponge MAC with a verification oracle, at EthLib Keccak-256 sponge parameters: rate alphabet size r = 2^(8*RATE_256) and capacity alphabet size c = 2^(8*(LANES*8-RATE_256)). The adversary sees the tag a of one message and submits a guess set G for the tag of a fresh message; outcomes are the two-point marginal of the uniform permutation on rate-by-capacity states, i.e. ordered pairs of distinct outputs (x,y) with x.1 = a. The exact success count is c*(|G|*c - [a in G]) out of an exact total of c*(r*c-1). Hence the success count attains the sharp bound c*|G|*c if and only if a is not in G: the already-observed tag is suppressed for a fresh message by permutation exclusion, so every optimal verification strategy excludes it, and copying the seen tag loses exactly c outcomes. Certainty holds if and only if G is the whole rate alphabet. Proof: fibre counting over the first output (c choices with rate a) and the second output (|G|*c choices with rate in G, minus the one forbidden equal state exactly when a in G). Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-16 against all 1977 pq-theory PR titles (389 open, 507 merged), the 308 credited-ledger slugs in contrib-pq-theory/research/submissions/, and the bricks index (1970 entries): zero hits for verification oracle, online forgery, tag guessing, suppressed/observed tag. Prior keyed-sponge MAC results bound forgery after tag queries with a single guess or full primitive rows, multi-user copy-most-frequent-tag optimality for fresh-user forgery, key commitment, and duplex replay; none treats a verification oracle with a guess set for a fresh message after seeing one tag. The new structural point is the exclusion dichotomy: the seen tag is the unique suppressed guess, optimal iff excluded, with exact counts and certainty iff the guess set is everything. This is the T2.5 sponge-distinguisher ladder at pinned EthLib Keccak-256 rate/capacity parameters.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/644",
+      "relationship": "Closed: exact optimal single-guess forgery success c/(rc-d) after q tags and full primitive rows. Here the adversary instead spends a verification-oracle guess set G on a fresh message after one seen tag; the exact count c*(|G|*c-[a in G]) and the exclude-the-seen-tag optimum are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/677",
+      "relationship": "Open: multi-user keyed sponge MAC, copying the most frequent seen tag is optimal for fresh-user forgery. Opposite regime: single user, fresh message, verification guesses; copying the seen tag is strictly suboptimal here, optimal iff excluded."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/986",
+      "relationship": "Closed: multi-user least-frequent tag optimal for existing-user new-message forgery. No verification oracle, no guess-set count, no exclusion dichotomy."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "FIPS 202 defines the Keccak sponge construction and Keccak-256 rate/capacity parameters instantiated via EthLib RATE_256 and LANES."
+    }
+  ],
+  "research_direction": "T2.5 sponge distinguishers: keyed sponge MAC verification-oracle online forgery frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the sponge construction and Keccak-256 parameters (rate 1088 bits, capacity 512 bits) instantiated here through EthLib RATE_256 and LANES.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      },
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak reference, version 3.0",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Describes the sponge duplex/keyed modes whose MAC verification-oracle forgery frontier is formalized.",
+        "priority_evidence": "Published by the Keccak team as version 3.0 in January 2011."
+      }
+    ],
+    "discovery_basis": "In the two-point marginal of a uniform permutation, conditioned on the first output having rate a, the second output is uniform over the remaining rc-1 states. Its rate therefore hits a guess set G in exactly c*(|G|*c-[a in G]) of the c*(rc-1) outcomes: the seen tag a has only c-1 completions instead of c, because the equal state is forbidden. So optimal verification guesses exclude a, and certainty needs every rate value."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-mac-verification-oracle-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/sponge-mac-verification-oracle-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The model is the two-point marginal of a uniform permutation on rate-by-capacity states for one seen tag and one fresh message, with a non-adaptive guess set; adaptive verification with accept/reject feedback, multiple seen tags, truncated tags, and the concrete Keccak-f[1600] permutation are not claimed. The count is exact in this marginal, which is the exact distribution of the two relevant permutation outputs; no bound for adversaries with primitive queries is asserted."
+}
