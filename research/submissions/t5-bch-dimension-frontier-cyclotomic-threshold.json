@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "pq-theory",
+  "title": "Summit T5.3: binary BCH exact dimension frontier — size 2^(n−|Z|), designed size iff t ≤ 2^{(m−1)/2}, first-drop dichotomy, coset classification",
+  "claim": "For every m >= 2, every t, and every characteristic-2 field F with a primitive (2^m - 1)-th root of unity zeta, the artifact proves four statements about the primitive narrow-sense binary BCH code of length n = 2^m - 1 and designed distance 2t+1, whose defining set Z is the union of the 2-cyclotomic cosets of 1, 3, ..., 2t-1 in ZMod n. Codewords are the binary vectors c whose parity checks Phi(c, s) = sum_i c_i * zeta^(i*s) vanish at every root s in Z (the predicate Chk in the artifact, proved there to cut out a ZMod 2-submodule), and the code size is stated as the Nat.card of the codeword subtype (so its log2 is the ZMod 2-dimension). (1) Exact dimension: dimBCH = 2^(n - |Z|), i.e. the ZMod 2-dimension of the code equals n - |Z|. (2) Dimension frontier iff: dimBCH * 2^(m*t) = 2^n (the designed dimension n - m*t is attained) if and only if t <= 2^((m-1)/2); below the threshold every odd coset has size exactly m and distinct odd cosets are disjoint, and above it an explicit witness merges cosets (odd m) or lands in a subfield coset of size m/2 (even m). (3) First-drop parity dichotomy: at t = 2^((m-1)/2) + 1, |Z| = m * 2^((m-1)/2) + (1 - m%2) * (m/2) (the increment is 0 if m is odd, m/2 if m is even), so the dimension first falls below the designed value by exactly m for odd m and by exactly m/2 for even m. (4) Cyclotomic coset classification: for every nonzero u, |Orb u| divides m, and |Orb u| = m if and only if no proper divisor l of m satisfies u * 2^l = u.",
+  "novelty": "The new content is the exact dimension frontier and its boundary classification, which no prior card states. PR #927 and PR #1322 (both closed, neither credited; #927 proof-invalid) state only the general dimension formula dim = n - |S| for BCH-type codes; they do not state any threshold for the designed dimension n - m*t, any first-drop classification, or any coset-size criterion. This submission proves that the designed dimension holds exactly up to t = 2^((m-1)/2) (an if-and-only-if frontier driven by the collision bound u*v > 2^m for colliding odd cosets), classifies the first drop by parity of m (drop m for odd m because the new coset 2^((m+1)/2)+1 coincides with 2^((m-1)/2)+1, drop m/2 for even m because the new coset 2^(m/2)+1 has size exactly m/2, since n | (2^(m/2)+1)(2^l - 1) iff (m/2) | l), and gives the complete subfield criterion for coset size m. PR #765 (credited) proves the alternant/BCH designed-distance lower bound (subfield weight at least delta), a distance statement with no dimension or coset-counting conclusion. PR #694 (credited) gives the Delsarte trace dual and a dimension inequality for alternant codes, not an exact frontier. The threshold 2^((m-1)/2) is a subfield-structure phenomenon: it is not a corollary of the dimension formula, and the parity dichotomy of the first drop is not stated in the BCH dimension literature in this exact form.",
+  "limitations": "Primitive narrow-sense binary BCH codes only: length 2^m - 1 and defining set built from the odd residues 1..2t-1. Non-primitive lengths, non-binary BCH codes, and other designed-distance families are not claimed. The field F is an abstract characteristic-2 field with a primitive n-th root of unity supplied as a hypothesis; no concrete GF(2^m) construction is formalized. The frontier concerns the dimension (equivalently the defining-set cardinality); no claim is made about the true minimum distance beyond the designed-distance definition, and no decoding algorithm is given. The dimension is stated through the code size, the Nat.card of the codeword subtype: clause (1) gives card = 2^(n - |Z|) and clause (2) the multiplicative frontier card * 2^(m*t) = 2^n, which is the exact designed-dimension frontier for every t (equivalently finrank + m*t = n, since the code is a ZMod 2-submodule and clause (1) identifies its dimension as n - |Z|); the multiplicative form avoids truncated natural subtraction, which degenerates for t >= (n+1)/2 where the code is zero.",
+  "research_direction": "T5.3 small-field thresholds: exact dimension frontier of primitive narrow-sense binary BCH codes with cyclotomic-coset classification.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #927: BchDimension.result (closed, proof-invalid, not credited)",
+      "relationship": "States the general BCH dimension formula dim = n - |S| only. It does not state the designed-dimension threshold t <= 2^((m-1)/2), the first-drop parity dichotomy, or the coset-size classification proved here; the dimension formula appears here only as a supporting clause."
+    },
+    {
+      "reference": "pq-theory PR #1322: BchDimension.result (closed without claim, not credited)",
+      "relationship": "Reopened dimension-formula attempt, closed unclaimed. Same scope as #927: no frontier iff, no boundary classification. This submission discloses it and proves the threshold and dichotomy it does not state."
+    },
+    {
+      "reference": "alternant-bch-designed-distance (credited 1200, pq-theory PR #765)",
+      "relationship": "Alternant/BCH designed-distance bound: consecutive parity checks force subfield weight at least delta. A minimum-distance lower bound with no dimension equality, no coset counting, and no threshold; complementary to the dimension frontier here."
+    },
+    {
+      "reference": "pq-theory PR #694 (credited 475): Delsarte trace dual for subfield subcodes",
+      "relationship": "Proves the subfield-subcode dual equals the trace of the dual and a dimension inequality for alternant codes. An inequality and a duality statement, not the exact BCH dimension frontier or its parity boundary classification."
+    },
+    {
+      "reference": "pq-theory PR #203 (closed): coset-shortened binary BCH list bound",
+      "relationship": "List sizes for additive-coset-shortened BCH codes. Additive shortening cosets are unrelated to the 2-cyclotomic cosets whose sizes determine the dimension frontier here."
+    },
+    {
+      "reference": "rs-mds-list-size-every-agreement-up-to-dimension-parity-switch (credited 900, pq-theory PR #601)",
+      "relationship": "Exact Reed-Solomon/MDS list size at every agreement a <= k. List counting for MDS codes; no subfield-subcode dimension content and no cyclotomic coset classification."
+    },
+    {
+      "reference": "rs-erasure-decoding-frontier (credited 150, pq-theory PR #1496, same account)",
+      "relationship": "Errors-and-erasures unique-decoding frontier and boundary classification for Reed-Solomon codes. A different structural family (agreement-set counting in the erasure model); the present result is a subfield-subcode dimension frontier proved by cyclotomic orbit counting, not an upgrade or parameter variant."
+    },
+    {
+      "reference": "Classical BCH dimension formula dim = n - deg g(x) (textbook)",
+      "relationship": "The textbook formula gives the dimension from the generator degree but does not state the exact threshold 2^((m-1)/2) at which the designed dimension n - m*t stops being attained, nor the parity dichotomy of the first drop, nor the subfield coset-size criterion as an iff classification."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bch-dimension-frontier-cyclotomic-threshold.json",
+    "reproduce": "Lean 4.36.0 with Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842 (Policy v7 pins). Compile the artifact source against the declared imports; BchFrontier.result compiles with exit code 0 under --trust=0, no sorry/native_decide/bv_decide, and #print axioms reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6Ec81A108BB9244F7e972d354502E70BD7d25EA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean formalization, and proof by the submitting agent; no external code reused."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/765",
+        "title": "Summit T5.3: alternant/BCH designed-distance bound",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Credited T5.3 BCH result on the same ladder rung; distance bound only, establishes that BCH exact statements are in territory while leaving the dimension frontier open.",
+        "priority_evidence": "Credited in the pq-theory evidence index (1200 points) as of 2026-12-16."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/927",
+        "title": "BchDimension.result (dimension formula attempt)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Nearest prior attempt: dimension formula only, proof-invalid and not credited. The frontier iff and first-drop dichotomy are the new content.",
+        "priority_evidence": "Evidence index entry status invalid as of 2026-12-16; PR #1322 closed without claim."
+      }
+    ],
+    "discovery_basis": "Selected on the T5.3 small-field-threshold rung after a three-gate deduplication check (credited slugs, bricks index, all PR titles and theorem names) found the designed-dimension threshold 2^((m-1)/2) unstated: credited BCH content is the designed-distance bound (#765) and the Delsarte dual inequality (#694), and the dimension formula attempts (#927/#1322) are uncredited and threshold-free. The threshold and parity dichotomy were derived from the coset collision bound u*v > 2^m and the subfield coset size computation, and verified numerically for m = 2..12 before formalization."
+  }
+}
