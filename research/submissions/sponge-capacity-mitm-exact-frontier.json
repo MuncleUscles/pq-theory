@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Sponge capacity meet-in-the-middle: exact table-probe product frontier, gapless both sides",
+  "claim": "For a sponge of capacity c=s+t, split a capacity target into (y1,y2), y1<2^s, y2<2^t, componentwise xor. A meet-in-the-middle search storing M forward table entries and running T backward probes, meeting a target when table and probe xor to it in both components, covers every capacity target only if 2^(s+t)<=M*T, for arbitrary table/probe functions. The bound is exact: bit-split table i|->(i,0) with probes j|->(0,j) covers all targets at M*T=2^s*2^t=2^(s+t). Frontier is gapless on both sides: covering with M<2^s forces T>2^t, and covering with T<2^t forces M>2^s. No hypotheses on s,t, zero included.",
+  "novelty": "Meet-in-the-middle is absent from pq-theory credited slugs (353), PR titles (811) and bricks queries (2026-12-14/15): the T2 sponge attack surface has Hellman chains and single-block probes but no table-probe product law. This is the exact joint frontier, not a one-sided bound: matching bit-split construction, bidirectional gaplessness (either side below its bit-split size forces the other strictly above), zero hypotheses including degenerate s=0/t=0, and a lower bound quantifying over arbitrary table/probe functions rather than describing one construction.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR 1088, Hellman/rainbow time-memory tradeoff",
+      "relationship": "Chained TMTO covering keyspace with collision/merge losses. Here bidirectional meet-in-the-middle xor-cover of capacity targets: lossless exact product lower bound plus bit-split attainment and two-sided Pareto gaplessness. Different structure and frontier."
+    },
+    {
+      "reference": "pq-theory PR 1073, one-block sponge preimage probe",
+      "relationship": "Optimality of probe direction/structure on one side. Here joint table-size x probe-count product frontier and forced strict excess on either side below bit-split size. Not a one-sided probe result."
+    },
+    {
+      "reference": "pq-theory PR 797, multi-block quantum sponge preimage",
+      "relationship": "Quantum query complexity. Here classical deterministic exact cover, no quantum queries or success probability; no BHT-type bound claimed."
+    }
+  ],
+  "research_direction": "Sponge capacity cryptanalysis: meet-in-the-middle frontiers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way search 2026-12-14/15: credited research-branch slugs, bricks index queries, and GitHub open+closed PR titles on pq-theory; closest items distinguished in prior_art. Reserve prepared locally 2026-12-16, re-verify three-way dedup immediately before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-capacity-mitm-exact-frontier.json",
+    "reproduce": "Core Lean 4.36, imports []. Run lean --trust=0 on the bundle source; theorem Contribution.sponge_capacity_mitm_exact_frontier, axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x69d3f440CA63A7fbf33dE925b9eF38C442329F12",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the proof, exact frontier statement, and submission record with AI assistance."
+  },
+  "limitations": "Deterministic exact cover of all capacity targets in the xor-cover model: table/probe are arbitrary functions, so the lower bound holds for any forward/backward strategy, but attainment is the bit-split construction inside this model and does not claim a concrete Keccak permutation realizes that table/probe. No probabilistic success, collision/merge loss, quantum bound, or round-function structure."
+}
