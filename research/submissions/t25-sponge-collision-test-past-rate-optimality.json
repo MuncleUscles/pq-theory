@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge collision test past the rate is optimal iff rate one, constant-transcript witness",
+  "claim": "T25CollisionPastRate.result: in the aligned random-function sponge probe model with q = |I| distinct prefixes, hidden capacities h : I -> C and a domain-separated second-stage random function g : C -> R sampled uniformly in VCVio ProbComp (transcript g o h, ideal transcript uniform on I -> R), c = |C| >= 1 and r = |R|, suppose q > r. Then the output-collision test (accept iff two outputs agree) maximises the real-minus-ideal acceptance advantage over every transcript test if and only if r = 1. For r >= 2 the collision test accepts every transcript in both worlds, so its advantage is exactly zero, while the constant-transcript test has strictly positive advantage, with cleared gain r^c * (sum over h of r^(q - |image h|) - c^q) > 0: every summand is at least 1 and a constant hidden-capacity table contributes r^(q-1) >= 2.",
+  "novelty": "The credited aligned-probe threshold (pq-theory #513) decides exactly when the output-collision test is optimal for 2 <= q <= r, namely iff c^q <= (c)_q + r (c)_(q-1), and its limitations state explicitly that it does not decide q > r. This closes that stated regime with the opposite qualitative answer: past the rate the collision test is degenerate (it accepts every transcript in both worlds, advantage exactly zero) and is optimal only in the trivial rate-one case; for every r >= 2 and every capacity size c >= 1 the constant-transcript test strictly beats it, by the exact image-size gain formula. It is not the multi-user keyed-sponge threshold (#658, permutation squeeze, U - 1 <= r), not a fixed birthday-test advantage, and not an optimal-test classification in the q <= r regime. Collision searches 2026-12-16 over open and credited pq-theory work (collision test optimality, aligned sponge probes, constant transcript sponge, output-collision optimal threshold) found only #513 and #658; slug absent from research (404).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited exact threshold for output-collision test optimality in aligned random-function sponge probes for 2 <= q <= r; limitations state q > r is not decided. This is the q > r phase: optimal iff r = 1, with the constant-transcript witness and exact gain formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/658",
+      "relationship": "Credited multi-user keyed sponge (uniform permutation, U - 1 <= r) exact optimal advantage and collision-test threshold. Here the model is the two-table random-function aligned probe of #513 and the regime is q > r, where the collision test degenerates."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge distinguishing frontiers; exact optimal tests and thresholds for aligned random-function sponge probes in every query regime.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+        "title": "Summit T2.5: exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited q <= r threshold whose limitations explicitly leave q > r undecided; this result closes that regime formally.",
+        "priority_evidence": "Credited on pq-theory before this submission; limitations checked 2026-12-16."
+      }
+    ],
+    "discovery_basis": "When q > r every transcript has a repeated output, so the collision test is the whole transcript space in both worlds and its advantage is zero. A constant transcript is produced by exactly sum_h r^(c - |image h|) pairs (h, g), since g is forced on the image of h and free elsewhere; clearing denominators gives gain r^c * (sum_h r^(q - |image h|) - c^q), positive for r >= 2 because each of the c^q summands is at least 1 and constant h contributes r^(q-1) >= 2. At r = 1 there is only one transcript, so optimality is trivial."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sponge-collision-test-past-rate-optimality.json",
+    "reproduce": "pnp check research/submissions/t25-sponge-collision-test-past-rate-optimality.json with the track-pinned tools. No dependencies. Imports: VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic. Selected theorem T25CollisionPastRate.result is the past-rate collision-test optimality iff. Local Lean 4.36.0 compile against real VCVio+Mathlib of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the q > r regime stated as undecided in the credited aligned-probe threshold limitations, derived the degeneracy of the collision test and the exact constant-transcript gain formula, wrote and compiled the Lean proof. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Aligned random-function two-table probe model only, as in the credited threshold result; no claim about the untagged permutation sponge, padding, quantum queries, or concrete Keccak-f. The regime is q > r; the q <= r threshold is the credited result and is not restated. Optimality is over transcript tests for the fixed aligned probe schedule, not over probe schedules."
+}
