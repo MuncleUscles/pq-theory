@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: EthLib Keccak-512 squeeze exact fiber classification - digest iff first eight lanes, fiber 2^(64*17), seventeen lanes free",
+  "claim": "Over pinned EthLib Keccak declarations (EthLib@7e6e4b915246, Internal.squeeze512/State.get/DIGEST_LEN_512), Contribution.result proves: digest byte 8i+j equals lane i byte j for i,j<8; two states have equal squeeze512 iff their first eight lanes agree; every digest fiber has exactly 2^(64*17) states; and any assignment to the last seventeen lanes is realized by a state with the same digest. The Keccak-512 digest determines exactly 8 of 25 lanes and carries no information about the other 17.",
+  "novelty": "New T2 Keccak-512 squeeze exact-fiber family anchored to pinned Internal.squeeze512/State.get: exact fiber cardinality 2^(64*17) with iff characterization and arbitrary hidden-lane realization. Upstream proves only a squeeze256 fiber upper bound; no squeeze512/keccak512 result exists upstream or in pq-theory PRs (search 2026-12-16: 0 hits). Distinct from capacity-guessing (#1902, overwrite+keccakF certainty), overwrite classification (#1617) and RS encode classification (#1580).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1902",
+      "relationship": "Our judging capacity-guessing classification: overwrite+keccakF guessing certainty. Different function (squeeze512 output fiber), no guessing threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1617",
+      "relationship": "Our merit-rejected EthLib State.overwrite classification. No squeeze, no fiber cardinality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1542",
+      "relationship": "Closed pad10*1 block frontier mentioning RATE_512. Padding, not squeeze512 fiber."
+    },
+    {
+      "reference": "EthLib upstream Proofs squeeze256 fiber upper bound (card_squeeze256_fiber_le)",
+      "relationship": "Different digest length (256 vs 512), only an upper bound, no iff, no exact cardinality, no hidden-lane realization."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak sponge squeeze exact fiber classification anchored to pinned EthLib Internal.squeeze512.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak/State.lean",
+        "title": "EthLib Keccak State (pinned)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned State.overwrite/State.ofFn/State.get declarations the root statement is over; capacity-guessing classification proved here.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 libraries (EthLib 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c)."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/Rounds.lean",
+        "title": "EthLib Keccak rounds proofs (pinned)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned keccakP_bijective/keccakP_last giving keccakF injectivity used in the proof.",
+        "priority_evidence": "Same pinned EthLib commit."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-16: credited ledger pq-theory 353 slugs + bricks 353: guessing/length-extension/overwrite 0, capacity only unrelated slugs (t2-sponge-capacity-birthday-distinguisher etc.); GitHub helper search repo:MuncleUscles/pq-theory: 'length-extension guessing' 0, 'State.overwrite keccakF' 0, slug 0, 'capacity guessing' 8 nearest #1671/#829 distinguished, 'length extension' nearest merged #1102 distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-ethlib-keccak512-squeeze-exact-fiber-classification.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 against pinned EthLib@7e6e4b915246 and imports; check #print axioms Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBD2e00286459F841Fb2e3989B7cca970f184B939",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof, dedup search and local compile check, with AI assistance."
+  },
+  "limitations": "Classifies the squeeze512 output map on a single state; does not claim preimage resistance of the full Keccak-512 hash (absorb+permutation), nor any bound for squeeze256/384."
+}
