@@ -1,0 +1,40 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the chain-pair seed-split target after three-way collision audit, derived the fibre/reconstruction/independence frontier and the 32-to-64 bijection, wrote and checked the Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact seed-split frontier of pinned leanXMSS one-time key derivation (Statement.LeanXmss chainPair, hashHalfForChain, upperHalfOfHash; HashSig truncateHash), the step where otsSecrets derives the 64 WOTS+C chain starts from 32 tweakable-hash outputs, chains 2t and 2t+1 taking the two halves of derivation t. (1) Fibre exactness: chainPair i = t iff i = 2t or i = 2t+1, so every derivation serves exactly two chains and no chain is served twice. (2) Reconstruction: the odd half concatenated with the even half is the whole 256-bit output, hashHalfForChain 1 o ++ hashHalfForChain 0 o = o. (3) Independence: every pair of 128-bit halves is realised by some output, so the two chain starts of a pair range over all pairs with no shared or constrained bit. (4) No loss: equal even and odd halves force equal outputs. (5) Headline bijection: the map sending the 32 derivation outputs to the 64 chain starts, i |-> hashHalfForChain i (outputs (chainPair i)), is bijective; the 32x256 derivation bits and the 64x128 chain-start bits carry exactly the same information, sharp at the pinned parameters chainCount=64, digestBits=128.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-chain-pair-seed-split-frontier.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles chainPair fibre exactness, half reconstruction, half independence, no-loss injectivity and the 32-output/64-start bijection, anchored in Statement.LeanXmss chainPair/hashHalfForChain/upperHalfOfHash and HashSig truncateHash. Locally verified Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines."
+  },
+  "kind": "lemma",
+  "limitations": "Structural exactness of the pinned split only: it does not by itself bound QROM forgery advantage, which additionally needs the tweakable-hash derivation outputs to behave as independent random 256-bit strings; what is proved is that the split step loses, shares and constrains no bit, so any such bound transfers through otsSecrets with no entropy discount. Parameters are the pinned chainCount=64 and digestBits=128.",
+  "novelty": "New structural family for T1: the exact information frontier of the leanXMSS chain-pair seed split itself. Credited and open leanXMSS work covers codeword decode (digit sum 133), WOTS+C transfer diameter, weighted checksum coverage, chain-walk signer/verifier split, L-tree aliasing, randomizer grinding and QROM unforgeability; none states that the 32-to-64 seed split is a bijection, that its fibres are exactly the chain pairs, or that paired chain starts are fully independent halves. Three-way collision check 2026-12-16: 480 research-branch slugs, 405 open PR titles, GitHub search for hashHalfForChain/chainPair/upperHalfOfHash all zero hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1992",
+      "relationship": "Open leanXMSS codeword decode frontier (acceptance iff digit sum 133). That is the message encoding; here the key-derivation seed split feeding the chains, a disjoint pinned function pair (chainPair/hashHalfForChain)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1829",
+      "relationship": "Open chain-walk boundary frontier (signer/verifier split composes at 3 steps). That walks one chain; here the exact bijection between derivation outputs and all 64 chain starts before any walk."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2000",
+      "relationship": "Open XMSS L-tree cross-length root-aliasing frontier. That is tree compression above the leaves; here the one-time-key seed derivation below the leaf, with fibre/reconstruction/independence exactness."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-16: fresh research tree (480 submission slugs), 405 open PR titles, GitHub issue search hashHalfForChain/chainPair/upperHalfOfHash zero hits, otsSecrets only in closed full-scheme SUF PRs #78/#576. Chi/sponge/XMSS/RS-proximity axes otherwise occupied open/closed; chain-pair seed split is the uncovered pinned-function frontier."
+  },
+  "research_direction": "T1 leanXMSS QROM: exact seed-derivation structure of WOTS+C one-time keys feeding unforgeability.",
+  "schema_version": 3,
+  "title": "T1: exact leanXMSS chain-pair seed-split frontier: 32 derivation outputs biject with 64 chain starts, no bit shared or lost"
+}
