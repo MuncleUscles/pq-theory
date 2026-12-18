@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark 1.3"
+    },
+    "contributions": "tanyinan66 contributes the separation-law argument, sharpness construction and Lean formalization (model Muse Spark 1.3, harness Muse).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA6bB1818158111D2d5EC0aB2A8f9Cb8af850613A"
+  },
+  "claim": "InsRs.result (root statement fully inlined, no candidate-defined declarations, per noSelfDefsInStatement) proves the exact list frontier for Reed-Solomon proximity (T5) under one unknown insertion plus e substitutions. For any field F, injective evaluation points x : Fin n -> F, received word y : Nat -> F, dimension k <= n and 2e < n-k+1, the codewords c of degree < k explaining y after deleting one position p <= n and changing at most e coordinates inject into Fin (floor(n/(n-k+1-2e))+1); hence at most floor(n/(n-k+1-2e))+1 such codewords exist. The mechanism is a separation law proved in the file: deletion representatives p<q of two distinct listed codewords satisfy q-p >= n-k+1-2e, because the two deletion candidates agree outside [p,q), so the codewords agree in at least n-(q-p)-2e positions, while distinct degree-<k codewords agree in at most k-1 positions (polynomial root bound). Equal-quotient representatives p/(n-k+1-2e) therefore force equality of the codewords, giving the injection. The bound is sharp at k=2,e=0: over Q with points x_i=i and insertion word y_j=j, every listed codeword for n>=3 is exactly one of the two lines i|->i (delete position n) and i|->i+1 (delete position 0), attaining floor(n/(n-1))+1=2; the same two extremal lines are distinct listed codewords over the pinned EthLib BLS scalar field ZMod EthLib.Cryptography.Bls.Fr.modulus whenever the modulus exceeds 1. This prices the combined insertion-plus-substitution channel that the indel frontier PR #1509 explicitly left open (substitutions combined with indels not priced, list size not censused): a single unknown insertion does not merely destroy unique decoding, its list size with e substitutions is capped exactly by the separation budget n-k+1-2e. Verified locally with Lean 4.36.0 --trust=0 against a signature stub of the pinned EthLib.Cryptography.Bls.Fr.modulus; axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide; source contains no import lines.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-rs-insertion-substitution-list-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t5-rs-insertion-substitution-list-frontier.json --lean. Selected theorem InsRs.result."
+  },
+  "kind": "lemma",
+  "limitations": "One insertion only, with e substitutions and 2e<n-k+1; multiple insertions, deletions combined with substitutions, and sharpness for general k,e beyond the k=2,e=0 extremal lines (small-field probes attain the cap but no general extremal family is formalized) remain open. The EthLib Fr component assumes 1<Fr.modulus, true for the pinned BLS scalar field.",
+  "novelty": "Three-check dedup 2026-12-16: local pq-theory research slugs (356) and credited slugs contain no insertion/indel-substitution record; GitHub PR title sweep of all 2015 pq-theory PRs (open+merged) and search queries 'insertion reed-solomon', 'insertion channel list decoding', 'deletion reed-solomon list' return only the indel-collapse family #1509 (open; closed copies #1483/#1480/#1478/#908) as nearest neighbour. #1509 proves unique decoding iff no unknown indel and at least d+1 codewords for d indels, and states in its limitations that substitutions combined with indels are not priced and list size is not censused. This result is the complementary exact census for one insertion with e substitutions: the separation law q-p >= n-k+1-2e and the list cap floor(n/(n-k+1-2e))+1, sharp at k=2,e=0. Other channel neighbours are different channels: deletion-only list frontier for RS(p,2) (#1169), transposition proximity (#911), Z-channel threshold (#1213), quantized proximity (#1622); none bounds the combined insertion-plus-substitution list.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1509",
+      "relationship": "Open PR: RS indel proximity collapse, unique decoding iff no unknown indel, at least d+1 codewords for d indels; limitations state substitutions combined with indels are not priced and list size is not censused. This result gives the exact list cap and separation law for one insertion plus e substitutions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1169",
+      "relationship": "Closed PR: deletion-channel list frontier for RS(p,2) only, dimension two and no substitutions. Different channel and no general k,e separation budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/911",
+      "relationship": "Closed PR: Reed-Solomon transposition proximity, coordinate swaps landing in the code. Different channel (adjacent swaps, no insertion or substitution budget)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1213",
+      "relationship": "Closed PR: RS(p,2) Z-channel exact threshold, asymmetric substitutions only in dimension two. No insertion, no general list cap."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Agreement counting: deletion candidates at positions p<q agree outside [p,q); with e substitutions each, distinct degree-<k codewords agree at most k-1 times, forcing q-p>=n-k+1-2e. Representatives then inject by quotient into Fin(floor(n/(n-k+1-2e))+1). Sharpness probed computationally on small fields (max list equals the cap for (p,n,k)=(5,3,2),(7,4,3),(7,4,2),(7,5,3),(11,6,4)) and proved at k=2,e=0 by the two lines over Q and over pinned EthLib Fr. Dedup: 356 local slugs, 2015 PR titles, GitHub search insertion/indel queries, 2026-12-16.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Open PR #1509 on pq-theory, checked 2026-12-16.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1509",
+        "relationship": "Nearest prior art; its stated limitations (substitutions combined with indels not priced, list size not censused) are the gap this result fills.",
+        "title": "RS indel proximity collapses: known erasures iff s<=n-k, one unknown indel gives d+1 disjoint codewords (PR #1509)"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity gaps and list decoding under combined channels: exact list caps from separation budgets for insertions, deletions and substitutions.",
+  "schema_version": 3,
+  "title": "Summit T5: Reed-Solomon one-insertion plus e-substitution list frontier exact, separation n-k+1-2e, cap floor(n/(n-k+1-2e))+1 sharp (formal)"
+}
