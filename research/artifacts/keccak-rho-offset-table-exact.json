@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.Keccak",
+    "Mathlib.Logic.Function.Iterate"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace Contribution\n\nopen VCVio.Algorithms.Keccak\n\nprivate theorem rotl_zero (v : UInt64) : State.rotl v 0 = v := by\n  have h64 : v >>> 64 = v := by\n    apply UInt64.eq_of_toBitVec_eq\n    show v.toBitVec >>> ((64 : UInt64) % 64).toBitVec = v.toBitVec\n    rw [show (64 : UInt64) % 64 = 0 from by decide]\n    simp\n  simp [State.rotl, UInt64.shiftLeft_zero, h64, UInt64.or_self]\n\n/-- The FIPS 202 Keccak rho rotation-offset table of VCVio, exact: the FIPS 202\nAlgorithm 2 walk generates exactly the `rhoLUT` table; the 25 offsets are\npairwise distinct, so rho rotates every lane by a different amount; lane 0\nis the only lane with offset 0, so it is the only lane rho leaves unrotated;\nevery offset is below 64 with maximum 62; and rho fixes lane (0, 0)\npointwise. The walk is stated as iteration of VCVio's `piLUT`: the Algorithm 2\nstep (x, y) ↦ (y, (2x + 3y) mod 5) is exactly the pi step, so the lane reached\nafter `t` steps from lane (1, 0) is `piLUT` iterated `t` times from index 1\n(`Nat.iterate`).\nFoundation for T2 differential trail weight accounting, where rho is a pure\nper-lane rotation with no lane merging. -/\ntheorem keccak_rho_offset_table_exact :\n    (∀ t : Fin 24,\n      rhoLUT[(Nat.iterate (fun i : ℕ => piLUT[i]!) t.val 1)]!\n        = (t.val + 1) * (t.val + 2) / 2 % 64)\n    ∧ (∀ i j : Fin 25, rhoLUT[i.val]! = rhoLUT[j.val]! → i = j)\n    ∧ Function.Injective (fun i : Fin 25 => rhoLUT[i.val]!)\n    ∧ (∀ i : Fin 25, rhoLUT[i.val]! = 0 ↔ i = 0)\n    ∧ (∀ i : Fin 25, rhoLUT[i.val]! < 64)\n    ∧ (∀ i : Fin 25, rhoLUT[i.val]! ≤ 62 ∧ rhoLUT[2]! = 62)\n    ∧ (∀ A : State, (State.rho A).a0 = A.a0) := by\n  refine ⟨by decide, by decide, ?_, by decide, by decide, by decide, ?_⟩\n  · intro a b h\n    exact (by decide : ∀ i j : Fin 25, rhoLUT[i.val]! = rhoLUT[j.val]! → i = j) a b h\n  · intro A\n    simp [State.rho, rotl_zero]\n\nend Contribution\n",
+  "theorem": "Contribution.keccak_rho_offset_table_exact",
+  "dependencies": []
+}
