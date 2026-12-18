@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: EthLib sponge constant-rate transcript is suppressed iff q>=2, zero past capacity (exact frontier)",
+  "claim": "Summit T2.5 (sponge distinguisher), stated directly over the pinned EthLib sponge declaration SpongeState (EthLib.Cryptography.Proofs.Sponge.Basic). Fix a rate alphabet Fin (R+2) with R>=0 (a sponge rate of r>=1 bits is R+2=2^r), a trivial second rate component and a capacity alphabet Fin C with C>=1. For q distinct queries to a uniform permutation of these states the answer transcript is an injective map f : Fin q -> state. The number of injective transcripts whose rate (digest) outputs are all equal is exactly (R+2)*C.descFactorial q: choose the common rate, then the capacities must be pairwise distinct because the states are. Out of exactly ((R+2)*C).descFactorial q injective transcripts, cross-multiplied against the random-function proportion 1/(R+2)^(q-1) for independent uniform rates, the permutation proportion is strictly smaller if and only if q>=2 (for 1<=q<=(R+2)*C): at q=1 the constant-rate test is blind (equality), for 2<=q<=C it is suppressed by the capacity falling factorial, and for q>C it never accepts, since q distinct states cannot share one rate with only C capacities. The transcript types ConstCard/TotCard are defined directly over the pinned SpongeState type. The consequence is a sharp sign cliff for the constant-rate statistic: equal sponge digests are evidence against a permutation exactly from the second query on, with a hard capacity support cutoff at q=C.",
+  "novelty": "Credited/open T2.5 sponge distinguishers use other statistics or models: no-fixed-point derangement transcripts for keccakF (#1533), alternating rate-bit runs (open #2071), strictly increasing rate outputs (open #2074), absorb block-order commutativity (#1631), the credited joint rate-capacity collision spectrum (#1273, counting transcripts with all capacities distinct, b=R^q*C.descFactorial q), and the aligned-probe output-collision optimality threshold (#513, extended past the rate in open #2105, where hidden capacities feed a second-stage random function and the constant transcript is amplified). None counts constant-rate injective permutation transcripts over EthLib SpongeState or gives the suppression sign iff q>=2 with zero acceptance past the capacity size C. Upstream EthLib supplies SpongeState, absorb, absorbAll and absorb_injective but no transcript count or distinguisher frontier. Operation-name searches (SpongeState constant rate, ConstCard sponge, descFactorial sponge transcript) and title-concept searches (sponge constant rate transcript, sponge all equal rate, constant transcript sponge, sponge suppressed transcript) over open/closed/merged pq-theory PRs return no same statement. The new step is the exact constant-rate count (R+2)*C.descFactorial q via the common-rate/capacity-embedding equivalence, against the state falling-factorial total, giving a one-sided sign dichotomy in the single parameter q with the capacity support cliff.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Sponge/Basic.lean",
+      "relationship": "Pinned upstream EthLib sponge model: SpongeState with its rate/capacity split. The present submission counts constant-rate injective transcripts over these states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1533",
+      "relationship": "Credited T2.5 derangement distinguisher: no-fixed-point transcripts beat a random function iff q>=2. The present result uses the constant-rate statistic instead, which is suppressed iff q>=2 and has zero acceptance past the capacity size."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1273",
+      "relationship": "Credited joint rate-capacity collision spectrum: counts injective transcripts with all capacities distinct (and all rates distinct), with certainty thresholds q>R and q>C. The present submission counts the opposite extreme, all rates equal, over pinned EthLib SpongeState, and gives its random-function suppression sign iff q>=2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/513",
+      "relationship": "Credited aligned-probe output-collision optimality threshold. The present submission is in the uniform-permutation transcript model over EthLib states, counts all-equal rates exactly, and gives the suppression sign and capacity cutoff, not collision-test optimality."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact constant-rate sponge transcript suppression frontier in the query count q.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/sponge_duplex.html",
+        "title": "The sponge and duplex constructions",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the sponge construction whose rate/capacity state split is modelled by the pinned EthLib SpongeState used in the statement.",
+        "priority_evidence": "Classical sponge reference; no discovery claimed for the construction. The exact constant-rate transcript suppression frontier over pinned EthLib is the contribution."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib",
+        "title": "EthLib: Ethereum in Lean",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned library supplying SpongeState, absorb and absorbAll used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the transcript count and sign dichotomy are the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-18: operation-name searches (SpongeState constant rate, ConstCard sponge, descFactorial sponge transcript) and title-concept searches (sponge constant rate transcript, sponge all equal rate, constant transcript sponge, sponge suppressed transcript) over open/closed/merged pq-theory PRs, near neighbours (#1533 derangement, #513 aligned collision optimality, #2105 constant-transcript witness in the aligned model, #2074 increasing rate) read at statement level; none states the exact constant-rate injective transcript count or its q>=2 suppression with capacity cutoff."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sponge-constant-rate-transcript-suppression.json",
+    "reproduce": "Run the pinned Policy v7 verifier on SpongeConstantRate.main; Lean 4.36.0 compile against pinned EthLib (EthLib.Cryptography.Proofs.Sponge.Basic) is clean with standard axioms only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Ideal-permutation transcript model over EthLib sponge states with rate Fin (R+2), trivial second rate component and capacity Fin C; distinct one-block queries from one initial state, 1<=q<=(R+2)*C. No multi-block absorb, capacity leakage, duplexing, quantum queries, concrete Keccak round claim, or optimality claim among all tests; advantage is the exact cross-multiplied proportion comparison, not a real-valued probability theorem."
+}
