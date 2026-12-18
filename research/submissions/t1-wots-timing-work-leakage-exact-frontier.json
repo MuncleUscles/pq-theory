@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Winternitz signing-work timing leakage exact frontier - masking delay hides iff it covers the digit-sum gap (formal)",
+  "claim": "Exact timing-leakage frontier for Winternitz (WOTS/WOTS+C) signing work, the chain-step count a timing observer measures, stated only with pinned-baseline constants (total work is the digit sum). For L hash chains with digit cap c: (1) an additive masking delay bounded by R hides a family of digit vectors (some delay choice per signing makes every pair's observed work equal) iff R covers every pairwise digit-sum gap, so the constant-sum codebook is exactly the zero-delay (R=0) hiding point and any delay below a pair's gap provably fails to hide that pair; (2) total work identifies the digit vector on the whole box iff L<=1 or c=0 - with at least two chains and cap at least one, moving one chain step between chains is timing-invisible, so total-work timing leaks exactly the digit sum and never the vector.",
+  "novelty": "Masking-delay and constant-time countermeasure themes have zero hits among pq-theory credited bricks and open+merged PR titles (searched 2026-12-16). The new step is the exact countermeasure frontier for the work channel: masking delay is characterised by an iff against pairwise digit-sum gaps, which makes the WOTS+C constant-sum design point a proved necessity at zero delay rather than a design heuristic, and the total-work identification dichotomy (injective iff L<=1 or c=0) pins exactly what the channel can and cannot leak. The nearest credited work, on the sibling post-quantum-signatures track, censuses the concrete w=16 signing-work digit-sum bucket; it states no masking threshold, no family hiding criterion, and no identification dichotomy, all of which are proved here for all L, c, R and all families.",
+  "prior_art": [
+    {
+      "reference": "Credited post-quantum-signatures result: WOTS+ signing work at w=16 leaks the digit-sum bucket (work a multiple of 15 from 15 to 960, flat in blocks of 16)",
+      "relationship": "Concrete-parameter census of which digit-sum buckets w=16 signing work reveals. This result is the general countermeasure classification the census does not state: for all L, c, R and all digit-vector families, bounded masking delay hides the family iff R covers every pairwise digit-sum gap, constant sum is the exact zero-delay point, and total work identifies the vector iff L<=1 or c=0. No bucket values are computed here."
+    },
+    {
+      "reference": "Credited WOTS+C constant-sum codebook results (counts, sharp completion, quadratic-work laws on the constant-sum layer)",
+      "relationship": "Those count the constant-sum codebook and optimise work on it. Here work is the adversary's timing observation: the masking-delay iff against the digit-sum gap and the zero-delay necessity of constant sum are new, and no codebook count is proved."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#555 tagged WOTS+C multi-chain forgery extraction and target-sum necessity; #478 Winternitz checksum incomparability antichain iff",
+      "relationship": "Target-sum/checksum necessity there is about forgery resistance (incomparability of codewords). Here constant sum is characterised as the exact zero-leak point of the timing channel, a different adversary and a different iff; no forgery or antichain statement is made."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#78 leanXMSS with target-sum grinding and seed-derived keys, QROM SUF; #1737 open weighted-checksum coverage frontier",
+      "relationship": "Grinding/checksum-coverage results concern hitting the target sum and forwarding forgery. This result assumes a digit vector is given and classifies what its signing-work timing reveals and what delay masks it; grinding trials and checksum coverage are untouched."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1817 open exact signing-key leakage allocation frontier",
+      "relationship": "That leakage is key-material leakage allocation (how much secret leakage still bounds forgeable messages). This leakage is the timing/work side channel of honest signing, with masking-delay countermeasure thresholds; no secret bits leak here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1784 exact leanXMSS signer-state frontier (s-bit state signs at most min(2^s,2^h) leaves)",
+      "relationship": "State-size limits for reuse-free signing. Here the state is unrestricted and the frontier is observation leakage of work, not state compression or leaf reuse."
+    },
+    {
+      "reference": "Leaf-reuse forgery dichotomy for constant-sum XMSS/WOTS (same author, post-quantum-signatures reserve)",
+      "relationship": "That classifies new forgeable codewords after two reveals at one leaf via meet deficit. This result has one honest signing, no reuse and no forgery; the shared object is only the digit-sum work quantity, used here as a timing observable with masking thresholds."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: timing/work side-channel leakage of Winternitz signing and exact masking-delay countermeasure frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement's total-work digit sum is Mathlib's Finset.sum over Fin L, imported via Mathlib.Algebra.BigOperators.Fin. No self-defined constants appear in the statement.",
+        "priority_evidence": "pq-theory AGENTS.md Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Hash-based signature background for WOTS+ chain-step work semantics.",
+        "priority_evidence": "FIPS 205 WOTS+ chain construction."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-16: pq-theory bricks index (336 entries), credited slugs, and open+merged PR titles via GitHub API across timing/constant-time/masking-delay/work-leakage/side-channel keyword families, all zero relevant hits; closest prior cards are listed in prior_art and distinguished there. Adjacent occupied families (tweak-address separation #1628, rollback/clone, checksum, grinding, signer-state) were checked and avoided."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-timing-work-leakage-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Algebra.BigOperators.Fin (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms Timing.result lists only propext, Classical.choice, Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Work is modelled as exact chain-step count (digit sum) with additive bounded masking delay; no concrete timing distribution, cache/microarchitectural channel, hash-cost heterogeneity between chains, or QROM query bound is claimed. The statement references only pinned-baseline constants (Mathlib digit sum); no signature-size or parameter-fit component is claimed."
+}
