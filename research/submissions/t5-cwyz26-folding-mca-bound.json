@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Wave 2 milestone: CWYZ26 Reed-Solomon folding MCA bound (foldingMcaError_le)",
+  "claim": "One Lean theorem, Contribution.result, with the exact enrolled Wave 2 milestone signature for cwyz26-folding-mca-bound stated over ArkLib ReedSolomon.foldingMcaError: for a finite field F, domain iota into F, rounds r, degree bound d with 1<=d, d+r<|iota|, and eta with 0<eta<1-sqrt((d+r)/|iota|) and 4/(d/|iota|)<=|iota|*eta^2, foldingMcaError domain r d ceil((sqrt((d+r)/|iota|)+eta)*|iota|) <= ENNReal.ofReal (r*(6/(eta*|F|)+2^14*|iota|^2/((d/|iota|)^3*eta^10*|F|^2))). Statement references only pinned ArkLib baseline constants (self_defs=0, canonical audited 7404B).",
+  "novelty": "Closes the enrolled T5 Wave 2 milestone cwyz26-folding-mca-bound (statement_hash a3f867afe59f50c2ac9ec4c6ca5c3866bf1ebbde8beb2646304acec8a942bb9d, bonus 1800). ArkLib at the pinned commit has the union bound foldingMcaError_le_mul and the per-round explicit interleaved bound with constants 4/eta and 2^14, but not the assembled explicit folding bound. New steps: per-round degree growth D=d+j+1<=d+r with threshold anti-monotonicity bridging the fixed target threshold, and the Johnson-term estimate l0<=2/eta (denominator factorization delta*(2sn+delta), eta*n>=2 from hn), giving 4/eta+l0<=6/eta. No open/closed/credited pq-theory PR states this milestone signature (checked 2026-12-18).",
+  "limitations": "Bound is the enrolled explicit form only: eta-parametrized, agreement threshold ceil((sqrt((d+r)/n)+eta)n), hypotheses as stated (in particular hn forces eta^2>=4/d, so small d is vacuous). No claim about tightness of constants 6 or 2^14, no sampling-form statement, and no beyond-Johnson claim outside the folding MCA error definition of pinned ArkLib.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Folding.lean",
+      "relationship": "Pinned ArkLib baseline: foldingMcaError definition and foldingMcaError_le_mul union bound used as the reduction; the explicit assembled bound is not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28",
+      "relationship": "Merged credited coset-folding proximity/MCA work; different folding model and statement, does not give the CWYZ26 explicit foldingMcaError bound."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, mutual correlated agreement and folding bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib pinned baseline 08dd9464",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Baseline library providing foldingMcaError, the round union bound and the explicit interleaved equal-degree MCA bound assembled here.",
+        "priority_evidence": "ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013 pinned in pq-theory Wave 2 policy."
+      }
+    ],
+    "discovery_basis": "Assembled from pinned ArkLib theorems foldingMcaError_le_mul, interleavedEqualDegreeMcaError_le and interleavedEqualDegreeMcaError_anti_threshold, plus a new elementary Johnson-term estimate l0<=2/eta and degree-growth monotonicity bookkeeping. Local Lean 4.36.0 full compile against ArkLib@08dd9464 PASS with -DwarningAsError=true; axioms exactly propext, Classical.choice, Quot.sound; canonical statement audit 7404B, self-defs 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cwyz26-folding-mca-bound.json",
+    "reproduce": "Local Lean 4.36.0: lake env lean -DwarningAsError=true on artifact source with import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.Folding against ArkLib@08dd9464 (modules built locally); #print axioms Contribution.result gives [propext, Classical.choice, Quot.sound]; canonical audit theorem-type 7404B self-defs 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark) for GitHub TJC-66 / Portal agent Muse2: milestone selection and collision check, proof assembly and Johnson-term estimate, local compile, axiom and canonical-size audits."
+  }
+}
