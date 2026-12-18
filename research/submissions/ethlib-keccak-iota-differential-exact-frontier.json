@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "EthLib Keccak iota differential exact frontier: arbitrary-constant composition, fixed-point iff, difference preservation",
+  "claim": "For the pinned EthLib declaration EthLib.Cryptography.Hash.Keccak.iotaWith (EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c), with zero hypotheses and an arbitrary round constant rc: lane 0 is XORed with rc and every other lane is unchanged; iotaWith rc after iotaWith rc' equals iotaWith (rc xor rc'); each iotaWith rc is an involution; iotaWith rc A = A iff rc = 0; iotaWith rc is injective; the output difference equals the input difference lane by lane and as a whole state XOR; and iotaWith rc A = iotaWith rc' A iff rc = rc'. This is the exact affine/differential classification of the iota step mapping on Summit T2 (Keccak differential analysis): iota contributes differential probability one and never creates, destroys, or moves a difference.",
+  "novelty": "Closest prior brick #636 proves differential transparency for a transcribed iota with the 24 fixed FIPS 202 round constants. This result instead classifies the pinned EthLib iotaWith declaration itself for an arbitrary constant: the composition law iota rc o iota rc' = iota (rc xor rc'), involution, fixed-point iff rc=0, injectivity, whole-state XOR difference preservation, and constant uniqueness from a single output. No credited slug, brick, or open/merged PR title states this arbitrary-constant exact frontier over EthLib iotaWith (searches 2026-12-16: iotaWith zero GitHub hits).",
+  "prior_art": [
+    {
+      "reference": "pq-theory brick pr-636: iota differentially transparent for transcribed RC[0..23]",
+      "relationship": "Closest prior: fixed transcribed constants and difference transparency only; this work uses pinned EthLib iotaWith with arbitrary rc and adds composition, involution, fixed-point iff, injectivity, and constant uniqueness."
+    },
+    {
+      "reference": "pq-theory #1798 EthLib Keccak pi lane permutation exact inverse pair",
+      "relationship": "Different step mapping (pi lane permutation); this is the iota affine step and its differential classification."
+    },
+    {
+      "reference": "pq-theory #1617 EthLib Keccak State.overwrite exact classification",
+      "relationship": "Sponge overwrite classification; no iota composition or difference-preservation law."
+    },
+    {
+      "reference": "FIPS 202 section 3.2.5, iota step mapping",
+      "relationship": "Normative definition source for iota; the formal exact frontier over the pinned EthLib declaration is the contribution."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail analysis: exact step-mapping differential laws over pinned EthLib declarations.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the iota step mapping formalized here over EthLib iotaWith.",
+        "priority_evidence": "Published standard; EthLib Steps.lean cites FIPS 202 section 3.2.5 for iotaWith."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak/Steps.lean",
+        "title": "EthLib Keccak Steps",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned upstream declaration iotaWith classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-16: credited slugs (406 fresh) no iotaWith/iota-differential slug; live bricks index pq-theory 443 entries, query keccak iota differential matched only #636 transcribed-constant transparency; GitHub search pq-theory iotaWith zero hits, overwrite/pi/keccakP neighbours #1617/#1798/#1790 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-iota-differential-exact-frontier.json",
+    "reproduce": "Compile pinned EthLib Base/Bytes, Hash/Keccak, Keccak/State, Keccak/Steps oleans with Lean 4.36.0, then LEAN_PATH=build lean --trust=0 proof.lean (exit 0, axioms propext and Quot.sound); run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned EthLib iotaWith, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only the iota step mapping in isolation; it does not bound full 6-round differential trail weight (T2 summit), nor theta/rho/pi/chi interaction, nor sponge distinguishers. Difference preservation is exact but elementary; merit rests on the arbitrary-constant composition/fixed-point/uniqueness classification over the pinned declaration."
+}
