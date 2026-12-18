@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.2 exact two-round Keccak trail minimizer classification: weight 8 iff a1=lambda a0 is a two-bit column trail, 3200 minimizers, 0 hypotheses",
+  "claim": "For a Keccak-f[1600] state a, define wt(a) as the sum over the 320 rows p=(y,z) (y in Fin 5, z in Fin 64) of the restriction weight of the row of lambda(a) at p: a 5-bit row d of Hamming weight n contributes 0 if n=0, 2 if n=1, 3 if n=2, 4 if n=3 and d contains three cyclically consecutive ones and 3 otherwise, and 4 if n>=4. This is the trail restriction weight of PR #6 (roundDiffWeight). The theorem keccak_f1600_two_round_minimizer_classification proves, with no hypotheses beyond those stated: (1) Two-round bound with exact equality case: for all round indices r0 r1 and states a0 a1 a2 with a0 != 0, if a1 is reachable from a0 by one round transition (there is X with round r0 (X xor a0) xor round r0 X = a1) and a2 is reachable from a1 likewise at round r1, then wt(a0)+wt(a1) >= 8, and wt(a0)+wt(a1) = 8 if and only if lambda(a0) = a1 and a1 is a single-column two-bit difference: there exist x in Fin 5, distinct y1 y2 in Fin 5, and z in Fin 64 such that for all x' y' z', bit a1 x' y' z' = true iff x'=x, z'=z, and y' is y1 or y2. Since lambda is bijective, a0 is forced by a1, so there are exactly 5*10*64 = 3200 minimizers. (2) Sharpness: for every pair of round indices r0 r1 there exist a0 a1 a2 X Y with a0 != 0, both transitions as above, and wt(a0)+wt(a1) = 8.",
+  "novelty": "PR #6 on this track proved the two-round bound wt(a0)+wt(a1) >= 8 and exhibited one minimizer, but did not determine the equality case. The credited three-round records (weight 24/28/29) and the Trail20 machinery reused here bound the non-kernel case by >=20 and the kernel case by 4+4, again without analysing equality. This submission closes the two-round frontier exactly: equality holds iff lambda(a0)=a1 and a1 is a two-bit single-column difference, giving a complete census of the 3200 minimizers, and sharpness is proved for every pair of round indices rather than by a single example. The weight is the ladder's own restriction weight (PR #6 rowWeight semantics), so the classification is an exact frontier statement for Summit T2.2 differential trails, not a statistic of states. The open one-row frontier PR #1861 bounds a lambda-row-restricted class by >=24 and its extremals are two-row configurations, disjoint from the two-bit column minimizers classified here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-2round-diff-weight.json",
+      "relationship": "Credited PR #6 record: defines the restriction weight wt (rowWeight) and proves wt(a0)+wt(a1)>=8 for two-round trails with one existence witness. It does not characterize equality; this submission proves the iff classification of all 3200 minimizers and sharpness for every round pair."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-3round-weight-24.json",
+      "relationship": "Credited PR #19 record (bundle 0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556), reused here as the sole dependency: Trail20 machinery including outside20 (>=20 outside the theta kernel), kernel_left4/kernel_right4 (>=4+4 inside), slice_separate and on_transport. Those are lower bounds without equality analysis; the equality census (two active rows of cost 2, slice separation forcing a two-bit column, rowRel forcing lambda(a0)=a1) is new here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-3round-weight-29.json",
+      "relationship": "Credited three-round record improving the outside-kernel two-round bound to >=21 and the three-round bound to >=29. It concerns stronger lower bounds for longer trails; it does not classify two-round minimizers at weight 8."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1861",
+      "relationship": "Open PR #1861: one-row frontier bounding lambda-single-row-supported trails by >=24, with two-row extremals. The class and extremal shape are disjoint from the unrestricted two-round minimizers classified here (lambda(a0)=a1 with a1 a two-bit column difference)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1708",
+      "relationship": "Open PR #1708: chi-layer row-uniformity bound. Row uniformity of the chi layer is a different quantity from the two-round trail restriction weight; it does not determine trail minimizers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1963",
+      "relationship": "Open unconditional (DDT,BCT) joint spectrum of the chi row with restriction-weight classes and a two-layer budget of at least 4. This submission classifies the equality case of the two-round trail bound wt(a0)+wt(a1)>=8 under lambda composition across rounds (3200 minimizers, sharpness at every round pair); single-layer DDT/BCT counts do not determine two-round minimizers."
+    }
+  ],
+  "research_direction": "Summit T2.2 Keccak differential trails: exact two-round restriction-weight frontier and minimizer classification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-2round-diff-weight.json",
+        "title": "Credited pq-theory record keccak-f1600-2round-diff-weight (PR #6)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Defines the restriction weight wt and proves the two-round lower bound >=8 that this submission refines into an exact iff classification.",
+        "priority_evidence": "Credited on the pq-theory research branch before this submission (PR #6); its statement gives >=8 plus an existence witness, with no equality classification."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-f1600-3round-weight-24.json",
+        "title": "Credited pq-theory record keccak-f1600-3round-weight-24 (PR #19, bundle 0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Sole formal dependency: Trail20 lemmas outside20, kernel_left4, kernel_right4, slice_separate, on_transport, rowRel/unchanged_bit and lambda bijectivity are reused; the equality analysis on top of them is proved here.",
+        "priority_evidence": "Credited before this submission; wired via pnp snap as pr-19-db6d813b0ca7-007216188c2e with bundle hash 0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556."
+      }
+    ],
+    "discovery_basis": "Equality analysis: outside the theta kernel the weight is >=20 (outside20), so equality forces the kernel case with both chi-weights equal to 4. A weight-4 census gives exactly two active rows of cost 2; kernel membership forces the two rows to share a slice and row pattern; lambda slice separation (slice_separate + on_transport) identifies active rows of lambda(b) with bits of b, forcing exactly two bits, hence a two-bit column pattern; rowRel with unchanged_bit then forces the two rows of a to carry the same pattern, giving lambda(a0)=a1. The converse is a direct row census (each weight is 4). Sharpness for arbitrary round indices uses lambda bijectivity to pull back a two-bit column state and a chi-row correction e4 so that round transitions realize it at every round pair."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-two-round-trail-minimizer-classification.json",
+    "reproduce": "Run Policy v7 verification for research/submissions/keccak-two-round-trail-minimizer-classification.json. Selected theorem: keccak_f1600_two_round_minimizer_classification. wt is defined inline in the statement (row-weight sum of lambda a, PR #6 semantics); the proof reuses credited bundle 0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556 (PR #19 Trail20) declared in dependencies."
+  },
+  "dependencies": [
+    {
+      "id": "pr-19-db6d813b0ca7-007216188c2e",
+      "use": "Reuses PR #19 Trail20 bundle (0242d270cfd97c7d87a708d622bee91571a44558339f5b07d4749b43c16d7556) for outside20, kernel_left4/kernel_right4, slice_separate, on_transport, rowRel/unchanged_bit and lambda bijectivity inside the equality analysis of the two-round weight-8 frontier.",
+      "importance": "The dependency supplies the kernel/non-kernel split and lambda slice separation that reduce equality to a two-bit column census; without it the >=20 outside bound and kernel row machinery would have to be reproved, and the iff classification rests directly on those lemmas."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x3D662d74Ffe9A4179C86431CD369C30740d88c22",
+    "contributions": "Proved the exact two-round Keccak trail frontier: wt(a0)+wt(a1)>=8 with equality iff lambda(a0)=a1 and a1 is a two-bit single-column difference (3200 minimizers), plus sharpness for every round pair. The equality census combines a weight-4 active-row classification, theta-kernel row-pattern forcing, lambda slice separation to count bits, and rowRel/unchanged_bit to identify a=lambda(a0) with a1; sharpness uses lambda bijectivity with an explicit chi-row correction. Reused PR #19 Trail20 bounds (outside20, kernel_left4/right4) as the sole dependency; all equality-case and sharpness arguments are new.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Two rounds only: the exact three-round minimum (conjectured 32) is not determined, and longer trails are out of scope. The classified quantity is the restriction weight wt of PR #6 semantics (sum of row weights of lambda a); the theorem classifies trails attaining the restriction-weight bound 8 and does not by itself bound differential probabilities beyond the restriction semantics. The count 3200 enumerates the minimizer second-round differences a1 (5 choices of x, 10 unordered row pairs, 64 slices); a0 is then forced by lambda(a0)=a1. Transitions are stated for arbitrary round indices r0 r1 with an arbitrary reachable a2; no claim is made about trails whose second transition is constrained further."
+}
