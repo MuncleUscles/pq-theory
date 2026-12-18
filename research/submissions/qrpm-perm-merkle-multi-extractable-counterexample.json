@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "T1 Wave 2 counterexample: PermMerkle.perm_merkle_multiExtractable_target (qrpm-perm-merkle-multi-extractable) is false as stated",
+  "research_direction": "T1 QRPM multi-extractability of shared-oracle Merkle commitments over the compressed permutation oracle (VCVio#1547, Q1b)",
+  "claim": "PermMerkleRefutation.not_perm_merkle_multiExtractable_target proves the negation of the enrolled statement of PermMerkle.perm_merkle_multiExtractable_target (milestone qrpm-perm-merkle-multi-extractable, hash 91f1e7c6), stated verbatim with the same opens and universe parameters. For every choice of constants c1..c4, cCap > 0 there is an instance (S = Fin 2 x Fin 2, Rate = Cap = Digest = Msg = Fin 2, dig = Prod.fst, k = 2, plainLen = 1, dmax = 1, kc = 0, Stmt = Unit) satisfying every hypothesis, including PermRoundIVSound and the kc tree bound, for which PermIsMultiExtractableWith fails: its P2 field PermComBound is violated at t = 0.",
+  "novelty": "At kc = 0 and t = 0 the bundled commutation error permMerkleErrors.com 0 = min 4 (c4 * (0 + 2*0) / Ndig) = 0 for every c4, so PermComBound forces the digest-read / extraction commutator J U_ME - U_ME J to vanish on the initial state |empty database>. The CM26 digest-read projector C_x Q C_x has a nonzero entry from |empty> to the one-entry database |x -> y> (compressPermAt maps |empty> to amplitude |S|^(-1/2) on each |x -> y>), so the commutator vanishing forces ME.extract to agree on the empty database and on a nonempty one. PermRoundShapeRule.ivExtract has no locality constraint and PermRoundIVSound only constrains it when ivValid accepts, so an ivExtract that distinguishes the empty database (when ivValid rejects) changes the extracted round shape and breaks the bound. This is the permutation-oracle analogue of the shared-oracle counterexample in pq-theory #2155, with the projector computation redone for compressPermAt.",
+  "limitations": "Refutes the enrolled statement as written; it does not say the intended security property fails. Suggested repairs: a database-locality hypothesis on ivExtract in PermRoundShapeRule / PermRoundIVSound, or a positive com error at t = 0. Checked on VCVio@27feb655 with VCVio#1547 (PermMultiExtractable.lean unchanged since cc9eba74).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of the enrolled statement and all definitions; the target is sorry there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2155",
+      "relationship": "Same failure mode for the shared random-oracle variant SharedMerkle.shared_isMultiExtractableWith; this submission adapts it to the two-sided compressed permutation oracle and its CM26 digest-read projector."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked the enrolled QRPM Merkle target for degenerate parameters after the shared-oracle variant was shown false, found that the same zero-query commutation obligation applies, and proved the off-diagonal entry of the permutation read projector directly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-perm-merkle-multi-extractable-counterexample.json",
+    "reproduce": "pnp check research/submissions/qrpm-perm-merkle-multi-extractable-counterexample.json --lean"
+  }
+}
