@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: SLH-DSA batch verification exact minimax frontier (n-k)/n, sharp for cyclic intervals",
+  "claim": "Contribution.result. Fix upstream SLHDSA parameters vp, primitives prims (VCVio HashSig.SLHDSA.GeneralScheme at the Policy v7 pin), batch size n>0 and budget k<=n. A randomised batch verifier is a list L of outcomes, each outcome a subset S of batch indices that it fully verifies with SLHDSA.GeneralScheme.verifyInternal, accepting iff every sampled signature verifies. (1) Impossibility / lower bound: if every outcome samples at most k indices, some index i is avoided by at least a (n-k)/n fraction of outcomes, i.e. (n-k)*|L| <= n*avoid(L,i); for a batch valid at every j!=i and invalid at i (validity = verifyInternal), the acceptance count is exactly avoid(L,i), so some single forged signature is accepted with probability at least (n-k)/n and soundness eps forces k >= (1-eps)n full verifications - no sublinear batch verification for non-homomorphic hash-based signatures. (2) Sharpness: the n cyclic intervals of length k each have size exactly k and avoid every index in exactly n-k of n outcomes, attaining the frontier for every single forgery simultaneously.",
+  "novelty": "Three-gate crowding check 2026-12-15: (1) credited bricks index (377 bricks, pq-theory) queries 'batch verification' and 'sampling verifier' matched 0; 'minimax' matched only the T2 sponge simulation PR #567. (2) research-branch slugs (384) contain no batch-verification, threshold or distributed-signing family; GitHub search for batch verification XMSS / batch WOTS / aggregate XMSS returned total=0. (3) Nearest credited T1 results bound forgery probability for a single signature or many users (QROM SUF, multi-user XMSS, WOTS+C extraction); none is a verifier-side query lower bound. The new content is the exact minimax frontier for batch verification of SLH-DSA/leanXMSS: the averaging lower bound (n-k)/n for some single forgery, the acceptance-count identity tying it to upstream verifyInternal, and the cyclic-interval family attaining it for all forgeries at once.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/567",
+      "relationship": "Only bricks hit for 'minimax': exact one-round quantum sponge simulation minimax (Summit T2). Different summit, object and mechanism; no batch signature verification or sampling lower bound."
+    },
+    {
+      "reference": "pq-theory credited T1 QROM strong-unforgeability and multi-user XMSS submissions (research slugs t1-xmss-qrom-strong-unforgeability, t1-4-compressed-oracle-mu-xmss)",
+      "relationship": "Bound an adversary's forgery advantage against one or many keys under full verification. They do not model a batch verifier that samples k of n signatures, nor prove that some single forgery is accepted with probability at least (n-k)/n."
+    },
+    {
+      "reference": "pq-theory credited WOTS+C extraction submissions (wotsc-tagged-extraction, wots-c-qrom-forgery-tightness)",
+      "relationship": "Single-signature forgery extraction/collision reductions for WOTS+C. No batch acceptance count, no verifier sampling model, no cyclic-interval sharpness family."
+    },
+    {
+      "reference": "VCVio HashSig.SLHDSA.GeneralScheme verifyInternal (Policy v7 pin 27feb655)",
+      "relationship": "Upstream FIPS 205 Algorithm 20 internal verification used as the validity predicate in the acceptance-count identity; the minimax frontier over batch verifiers built on it is the formal content here."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS/SLH-DSA QROM strong unforgeability: verifier-side batch verification frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio HashSig/SLHDSA/GeneralScheme.lean at 27feb655b193341c6405d05ec4b0028284b44779",
+        "title": "VCVio SLH-DSA general internal scheme (FIPS 205 Algorithms 18-20)",
+        "relationship": "Defines verifyInternal, the upstream validity predicate anchoring the batch acceptance count.",
+        "priority_evidence": "Policy v7 pin in pq-theory .open-math/open-policy.json lists VCVio 27feb655; GeneralScheme.lean defines verifyInternal as the deterministic interpretation of verifyInternalM.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Scouted 2026-12-15: T1 families in 384 research slugs cover QROM preimage/collision, compressed-oracle recording, WOTS+C SUF/extraction, XMSS/hypertree/multi-user/adaptive SUF and Merkle binding, with no batch-verification family; bricks queries 'batch verification' and 'sampling verifier' matched 0 of 377. The verifier-side sampling frontier is orthogonal to the covered forgery-side bounds and is proved by double counting (sum over indices of avoid counts) plus the cyclic-interval extremal family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-slhdsa-batch-verification-minimax-frontier.json",
+    "reproduce": "Hosted Lean verification on the PR after the signed claim is submitted (6 checkers, pinned Policy v7 stack), plus Open-Mathematics-Check static preflight. Locally compile-checked with Lean 4.36.0 --trust=0 against a same-shape stub of the SLHDSA types and verifyInternal: exit 0, no sorry/native_decide/bv_decide, axioms exactly propext, Classical.choice, Quot.sound, no dependencies. The submitted artifact imports only VCVio.HashSig.SLHDSA.GeneralScheme and its root statement genuinely uses SLHDSA.GeneralScheme.verifyInternal."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb3B5B5c3fAE43c33eC1bc1AA1dc41669F4dF2905",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "Muse app",
+      "effort": "default"
+    },
+    "contributions": "Original Lean proof of the exact batch-verification minimax frontier for SLH-DSA/leanXMSS over upstream verifyInternal: averaging lower bound (n-k)/n for some single forgery, acceptance-count identity, and cyclic-interval sharpness. Three-gate crowding checked 2026-12-15."
+  },
+  "limitations": "Verifier model is sampling-based full verification of a subset per outcome (randomisation = outcome list); it does not rule out algebraic batch verification using homomorphic structure, which SLH-DSA/leanXMSS does not provide, nor interactive or proof-carrying batch schemes. Single-forgery worst case; multi-forgery acceptance is bounded by the same avoid counts but not separately optimised."
+}
