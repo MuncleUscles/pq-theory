@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: tweakable-hash input framing exact frontier - prefix recoverable, address/payload boundary iff fixed length",
+  "claim": "Anchored on pinned LeanVM (b813e679) HashSig.PublicParameter/HashInput/littleEndianBytes/hasherInput from Statement/HashSignatures.lean, the input prefix||address||payload of Truncate_16(H(.)) shared by leanXMSS and leanSPHINCS. Root theorem Contribution.hasher_input_framing_frontier proves, for all public parameters P,P' and all address/payload byte lists a,a',p,p' with no hypothesis, jointly: (1) length is exactly 16+a.length+p.length, the first 16 bytes are exactly littleEndianBytes 16 P and the remaining bytes are exactly a++p; (2) hasherInput P a p = hasherInput P' a' p' iff P=P' and a++p=a'++p', so the public-parameter prefix is exactly recoverable (littleEndianBytes is injective at every byte count) while the address/payload split is not part of the framed input; (3) under the fixed-address-length condition a.length=a'.length, equality of framed inputs recovers P=P', a=a' and p=p' separately; (4) sharpness: for every byte b, hasherInput P (a++[b]) p = hasherInput P a (b::p) with (a++[b]).length=a.length+1 and not (a++[b]=a and p=b::p), an explicit one-byte boundary-shift collision family, so domain separation rests entirely on each scheme's fixed address length and not on the framing itself. No sorry/native_decide/bv_decide; axioms exactly propext/Classical.choice/Quot.sound; Lean 4.36.0 --trust=0 -DwarningAsError=true exits 0 on a same-name/same-signature stub of the pinned upstream declarations (real-import compile pending library build).",
+  "novelty": "The exact framing theory of the pinned tweakable-hash input, as opposed to QROM unforgeability, tweaked-target preimage, serialization-fiber and related-key tag results already on the ledger, which use addressed hash calls but do not classify what the framing itself determines. The new content is the dichotomy with both directions sharp: the 16-byte prefix is recoverable and split recovery holds iff address length is fixed, while without that condition a one-byte shift across the address/payload boundary gives collisions for every prefix, address and payload. This isolates exactly which part of domain separation is supplied by hasherInput and which part must be supplied by each scheme's address layout.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1749",
+      "relationship": "Pinned leanXMSS signature/public-key serialization exact fiber at 1556 bytes: classifies re-encoding of serialized keys/signatures. It does not classify equality of hasherInput framings, prefix recovery, or the address/payload boundary-shift collision."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1870",
+      "relationship": "Related-key sponge tag-difference frontier: forced iff encodings equal in a sponge related-key setting. Different construction and vocabulary; no HashSig.hasherInput prefix/split dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1479",
+      "relationship": "Closed KMAC-style sponge input framing frontier (same title as closed #1259): a sponge length-field encoding, length field injective with dropped-field ambiguity and fibre size n+1. Different construction and vocabulary: no HashSig.hasherInput, no 16-byte public-parameter prefix, and no address/payload boundary; here there is no length field at all, prefix recovery is exact, and split recovery holds iff address length is fixed, with a one-byte boundary-shift collision."
+    },
+    {
+      "reference": "credited slug t1-qrom-tweaked-target-preimage",
+      "relationship": "QROM tweaked-target preimage bound for tweakable hashing: a security bound using addressed calls. It does not determine when two framed inputs are equal or whether the address/payload split is recoverable."
+    },
+    {
+      "reference": "Statement/HashSignatures.lean (leanEthereum/leanVM@b813e679)",
+      "relationship": "Upstream definitions PublicParameter, HashInput, littleEndianBytes and hasherInput supply the anchored vocabulary; littleEndianBytes injectivity, the equality iff, fixed-length split recovery and the boundary-shift sharpness family are new."
+    }
+  ],
+  "research_direction": "Summit T1.5 WOTS+C/leanXMSS tweakable-hash theory: exact input-framing frontier underlying domain separation of addressed hash calls in the QROM model.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/commit/b813e6792f81be77b6b6bef8baae539a0426fe48",
+        "title": "leanVM HashSig hasher input framing (Statement/HashSignatures.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines the pinned HashSignatures statement interface the framing frontier is anchored to.",
+        "priority_evidence": "Pinned upstream commit cited in the claim text."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-16: credited-slugs.txt 353 slugs (no hasher/framing/payload/digit slug; nearest t1-qrom-tweaked-target-preimage distinguished in prior_art); fresh open-PR title scan of pq-theory base research, 365 open titles (no hasherInput/payload/endian/tweak/framing title; nearest #1749 serialization fiber and #1870 related-key sponge tag distinguished); quoted PR searches completed for padBlock/pad10/sponge-padding families (occupied, abandoned) before GitHub search rate limit (403) stopped further quoted searches, so a quoted hasherInput search must be re-run before opening any PR. Upstream signatures checked verbatim against pinned LeanVM b813e679 formal/Statement/HashSignatures.lean in the local checkout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-5-hasher-input-framing-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact framing-frontier formulation, core-only Lean 4.36 proof over pinned LeanVM HashSig declarations, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Exact equality/recovery classification of the framed byte input only; it proves no hash-function security, no QROM bound and no statement about either scheme's concrete address layout beyond the fixed-length condition isolated here. Stub-verified locally; real-import compile against the pinned LeanVM build (module Statement.HashSignatures) remains to be confirmed by preflight/hosted Lean, quoted hasherInput PR search re-run 2026-12-16 returned 0; quoted input-framing hits are the closed KMAC sponge pair #1479/#1259 distinguished in prior_art."
+}
