@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact boundary leakage mass of the compressed-oracle size projector under one-cell compression",
+  "claim": "For a finite address set X, finite nonempty alphabet Y, address x and truncation t, let sizeProj t be the database-register projector onto databases of size at most t (the database factor of Quantum.sizeProjector). The squared Frobenius mass of its commutator with one-cell compression Quantum.compressAt Y x, summed over all output and input databases, is exactly 2 * C(|X|-1, t) * |Y|^t.",
+  "novelty": "Only boundary columns contribute: from an empty cell x in a size-t database, compression always crosses to size t+1 with total mass 1, and there are C(|X|-1,t)|Y|^t such databases; from an occupied cell x in a size-(t+1) database, compression crosses back only through the empty output, with mass 1/|Y|, and there are exactly |Y| times as many such databases. The two crossings contribute equally, giving twice the boundary count. This is the exact leakage calibration behind database-size truncation on the T1 ladder, for every t including the saturating regime where the binomial coefficient vanishes.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Basic and Truncation (pinned Wave 2 stack)",
+      "relationship": "Uses Quantum.compressAt, Quantum.cellCompress and Quantum.Database.size directly; sizeProj is the database factor of Quantum.sizeProjector. The proof derives the entry formula, the per-column boundary contribution, and both boundary counts."
+    },
+    {
+      "reference": "pq-theory #2131",
+      "relationship": "Gives the one-cell size-transition mass split for a basis database. Here those column masses are summed against the size projector over the whole register, yielding the exact commutator Frobenius mass as a boundary count."
+    },
+    {
+      "reference": "pq-theory #1802",
+      "relationship": "Counts the truncated register dimension sum_{k<=t} C(|X|,k)|Y|^k. Here the count is the single boundary layer C(|X|-1,t)|Y|^t and the invariant is commutator leakage mass, not dimension."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact truncation boundary leakage calibration",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived the per-column boundary contribution and both boundary database counts, whose contributions are equal. Screened pq-theory open (441) and credited (501) titles/slugs on 2026-12-19 for sizeProj, boundary leakage, projector commutator and Frobenius truncation; nearest neighbours are the one-cell size law and the truncated-register dimension count, neither stating this commutator mass. No global priority claim or credited proof import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-sizeproj-boundary-leakage-mass.json",
+    "reproduce": "Run pnp check research/submissions/qrom-sizeproj-boundary-leakage-mass.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One cell is compressed and the projector is on the database register alone; the joint query register, multi-query leakage accumulation and operator-norm (rather than Frobenius) bounds are not claimed. The result is a library calibration for truncation arguments, not a concrete signature security bound."
+}
