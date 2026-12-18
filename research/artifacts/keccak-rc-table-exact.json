@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.Keccak",
+    "Mathlib.Logic.Function.Iterate"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace Contribution\n\nopen VCVio.Algorithms.Keccak\n\n/-- The FIPS 202 Keccak round-constant table of VCVio, exact: the FIPS 202\nAlgorithm 6 LFSR generates exactly the `roundConstants` table (the 8-bit\nregister starts at 1 and steps by the x^8 + x^6 + x^5 + x^4 + 1 feedback,\neach round constant taking the register's low bit at bit positions\n2^j - 1 for j = 0..6); every round constant has bits only at positions\n0, 1, 3, 7, 15, 31 and 63, as Algorithm 6 step 3 allows; and every round\nconstant is nonzero, so iota always flips lane (0, 0). The LFSR is stated\nas iteration of the step function (`Nat.iterate`), the same shape as the\nAlgorithm 2 walk in the rho offset-table proof.\nFoundation for T2 differential trail weight accounting, where iota is the\nonly step that touches the round constant. -/\ntheorem keccak_rc_table_exact :\n    (∀ t : Fin 24,\n      roundConstants[t.val]!.toNat =\n        (List.range 7).foldl\n          (fun acc j =>\n            acc + (Nat.iterate\n              (fun w : ℕ => ((w * 2) ^^^ (if 128 ≤ w then 0x71 else 0)) % 256)\n              (7 * t.val + j) 1) % 2 * 2 ^ (2 ^ j - 1)) 0)\n    ∧ (∀ i : Fin 24, roundConstants[i.val]! &&& 0x800000008000808B = roundConstants[i.val]!)\n    ∧ (∀ i : Fin 24, roundConstants[i.val]! ≠ 0) := by\n  refine ⟨by decide, by decide, by decide⟩\n\nend Contribution\n",
+  "theorem": "Contribution.keccak_rc_table_exact",
+  "dependencies": []
+}

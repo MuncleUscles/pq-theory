@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 foundation: VCVio Keccak round-constant table exact, Algorithm 6 LFSR generation, seven bit positions, nonzero",
+  "claim": "The selected theorem proves the exact round-constant table of Keccak as VCVio defines it in VCVio/Algorithms/Keccak/Lanes.lean: the FIPS 202 Algorithm 6 LFSR generates exactly the roundConstants table (the 8-bit register starts at 1 and steps by the x^8 + x^6 + x^5 + x^4 + 1 feedback, each round constant taking the register low bit at bit positions 2^j - 1 for j = 0..6); every round constant has bits only at positions 0, 1, 3, 7, 15, 31 and 63, as Algorithm 6 step 3 allows; and every round constant is nonzero, so iota always flips lane (0, 0). For T2 differential trail accounting this pins down that the iota step always acts nontrivially and only at the seven legal bit positions.",
+  "novelty": "Searched pq-theory open and merged PRs and credited research slugs on 2026-12-19: no PR or credited record proves the RC table, its Algorithm 6 generation from the LFSR, the seven-position bit law, or the nonvanishing of every round constant. Merged PR #636 states that Keccak iota is differentially transparent with round constants repeating exactly twice and a separation spectrum; it does not prove the table equals the Algorithm 6 computation, the bit-position law, or nonvanishing. Our own earlier PR #1808 stated the same mathematical content over EthLib but was auto-closed by the cap bot before any claim and would fail verification the same way #1807 did on 2026-12-18 (unknown module prefix EthLib, which the pq-theory verifier does not include); this PR restates the table over VCVio's pinned Keccak library (VCVio.Algorithms.Keccak, one of the track's five baseline libraries, shipped by the verifier), so the statement uses only pinned upstream declarations. The mathematics is classical FIPS 202; the new step is the machine-checked exact statement over the pinned VCVio definitions, grouped as one theorem rather than split lemmas.",
+  "prior_art": [
+    {
+      "reference": "FIPS 202, SHA-3 Standard, section 3.2.5 (iota step mapping and round constants), Algorithm 6",
+      "relationship": "Defines the round constants by Algorithm 6 from the LFSR and restricts their set bits to positions 2^j - 1; this contribution formalizes that table and its generation over VCVio's pinned encoding, it does not claim the classical definition as new."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@27feb655 VCVio/Algorithms/Keccak/Lanes.lean (roundConstants, State.iota, State.round)",
+      "relationship": "The exact pinned definitions the theorem is about; no upstream proof that the literal roundConstants table equals the Algorithm 6 LFSR computation exists in VCVio."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR #636: Keccak iota differentially transparent; round constants repeat exactly twice, separation spectrum 2/9/42/79/77/50/15/2",
+      "relationship": "Nearest track result on the same table: a differential-transparency and repetition statement. It does not prove the table equals the LFSR computation, the seven-position bit law, or that every constant is nonzero."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #1808: T2 foundation, EthLib Keccak round-constant table exact",
+      "relationship": "Our own earlier attempt at the same table over EthLib; it was auto-closed by the per-contributor cap bot before any claim was prepared, and its EthLib import would fail verification the same way #1807 did. This PR restates the same table over the track's pinned VCVio library, which the verifier ships."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #2223 (merit-rejected 0 pts, 2026-12-19): T2 foundation, VCVio Keccak rho rotation-offset table exact",
+      "relationship": "Nearest track precedent: same T2-foundation shape (exact structure of a pinned Keccak step mapping, finite decide over Fin 24/25, stated strictly over VCVio), but for the rho offset table, not the round constants; it proves nothing about the RC table, the LFSR, or the bit-position law."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trail weight bounds: exact round-constant foundation for iota layers",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 SHA-3 Standard",
+        "relationship": "Section 3.2.5 and Algorithm 6 define the iota round constants whose VCVio table is formalized here.",
+        "priority_evidence": "FIPS 202 published 2015, long before this submission; round-constant generation is classical.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Keccak/Lanes.lean",
+        "title": "VCVio Keccak roundConstants, State.iota, State.round",
+        "relationship": "Pinned definitions under proof; the theorem imports exactly this module (via VCVio.Algorithms.Keccak).",
+        "priority_evidence": "VCVio commit 27feb655 is the Policy v7 pin for this track's libraries.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-19: gh search prs on MuncleUscles/pq-theory for round constant table, roundConstant, and RC bit positions (only merged PR #636 on iota transparency/repetition); plus credited research slug scan; no table-generation or bit-law result found. Classical FIPS 202 mathematics, formalized over pinned VCVio definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rc-table-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-rc-table-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched prior art, selected the exact statement, wrote the Lean proof (finite decide over Fin 24 with the Algorithm 6 LFSR as Nat.iterate of the feedback step), and verified it locally with Lean 4.36.0 against the pinned VCVio library built from source. AI-assisted."
+  },
+  "limitations": "This is a foundation lemma only: it does not prove any differential trail weight bound, does not treat theta/rho/pi/chi, and does not by itself advance the T2 summit bound. Credit, if any, is for the exact machine-checked round-constant structure over the pinned VCVio definitions that later T2 trail accounting can cite instead of re-deriving iota constants."
+}
