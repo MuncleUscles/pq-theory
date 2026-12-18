@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.CollisionPotential"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nopen Quantum Matrix Finset\n\nnamespace Contribution\n\ntheorem collision_potential_calibration_exact_frontier (t : ℕ) (ht : 0 < t) (N : ℝ) (hN : 0 < N) :\n    collisionPotential t 0 0 = 0 ∧\n    (∀ c : ℕ, collisionPotential t t c = 0) ∧\n    (∀ (n c : ℕ), 0 ≤ collisionPotential t n c) ∧\n    (∀ n : ℕ, Monotone (collisionPotential t n)) ∧\n    (∀ {n : ℕ} (hn : n < t) (c : ℕ),\n      (c : ℝ) + collisionPotential t (n + 1) (c + 1) ≤ collisionPotential t n c + (t : ℝ) / 2) ∧\n    (∀ {n : ℕ} (hn : n < t) (c : ℕ),\n      ((t : ℝ) / (n + 1)) * c + collisionPotential t (n + 1) c ≤ collisionPotential t n c + (t : ℝ) / 2) ∧\n    (∀ {n : ℕ} (hn : n < t) (c : ℕ),\n      collisionPotential t (n + 1) c ≤ collisionPotential t n c) ∧\n    (∀ n : ℕ, 0 ≤ collisionRate t n N) ∧\n    (∑ n ∈ Finset.range t, collisionRate t n N = (7 * (t : ℝ) + 5) / (2 * N)) ∧\n    (∀ w : ℝ,\n      (∑ n ∈ Finset.range t, collisionRate t n N) * ((t : ℝ) / 2 * min w (t : ℝ)) =\n        (7 * (t : ℝ) + 5) * (t : ℝ) * min w (t : ℝ) / (4 * N)) := by\n  refine ⟨collisionPotential_zero t,\n    fun c ↦ collisionPotential_terminal t c,\n    fun n c ↦ collisionPotential_nonneg t n c,\n    fun n ↦ collisionPotential_mono t n,\n    fun {n} hn c ↦ collisionPotential_growth hn c,\n    fun {n} hn c ↦ collisionPotential_stay hn c,\n    fun {n} hn c ↦ collisionPotential_idle hn c,\n    fun n ↦ collisionRate_nonneg t n hN.le,\n    sum_collisionRate ht N,\n    fun w ↦ sum_collisionRate_mul_charge ht N w⟩\n\nend Contribution\n",
+  "theorem": "Contribution.collision_potential_calibration_exact_frontier",
+  "dependencies": []
+}
