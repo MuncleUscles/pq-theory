@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact alternating-runs sponge distinguisher frontier - blind iff k=1, positive iff 2<=k<=2a, sharp support k>2a",
+  "claim": "Summit T2.5 explicit sponge distinguisher, anchored to pinned EthLib KeccakBits (Policy v7): query k distinct one-block sponge inputs, observe rate bit stateBit s 0 of each answer state, accept iff the observed bits strictly alternate. Alt.result proves the transcript-level law: trs k pool enumerates the ordered injective without-replacement answer transcripts from a pool of pinned states and altN counts the accepted ones; for a pool with a even-bit and b odd-bit states, altN (2m+1) = (a)_{m+1}(b)_m + (b)_{m+1}(a)_m and altN (2m+2) = 2(a)_{m+1}(b)_{m+1} (falling factorials), totN k = (a+b)_k. For a balanced pool a=b the signed advantage numerator altN*2^k - 2*totN against a random function (acceptance 2/2^k) is zero iff k=1 and positive iff 2<=k, for 1<=k<=2a, and altN k = 0 iff k>2a (sharp support). Balanced pools of pinned states are constructed explicitly up to a=2^1599 (observable bit plus index in bits 1..1599), the Keccak-1600 half-pool size. No extra hypotheses.",
+  "novelty": "Dedupe 2026-12-17: live pq-theory bricks index 484, query alternating 0, stateBit 0, altN 0 (runs matches 1 unrelated WOTS+C brick). All 2069 pq-theory PRs (430 open) searched: 'runs test' 0, altN 0, alternating 11 hits all alternating-sum/chi/RS sign patterns, none a sponge runs distinguisher; local merged clone 352 submissions full-text alternating hits are alternating-sum/RS only. Nearest work: credited all-pairs birthday and three-block squeeze optimal tests (collision / squeeze-cell statistics, different query pattern and statistic), open additive-sum distinguisher #1897 (sum statistic, coprime-blind), and our rejected parity test #1505 (xor statistic, recursion not connected to transcripts). Here the statistic is adjacency alternation and the count is proved equal to the enumerated injective transcript count inside the root theorem, with an exact sign dichotomy.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited t2-sponge-all-pairs-exact-birthday-advantage",
+      "relationship": "Exact advantage of the all-pairs rate-collision birthday distinguisher. Different statistic (any repeat) and query pattern (reset extensions); no alternation count or sign dichotomy reused."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited three-block-squeeze-optimal-advantage-dichotomy",
+      "relationship": "Optimal test for a three-block squeeze from a hidden start, cell law diagonal/pair/distinct. Different pattern (squeeze chain) and statistic (equality cells); not an injective-transcript runs count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1897 exact sponge additive-sum frontier",
+      "relationship": "Open additive-sum statistic distinguisher, blind at coprime query counts. Different statistic (sum of rate values vs adjacency alternation of one rate bit) and opposite frontier shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1505 sponge parity-test frontier (rejected)",
+      "relationship": "Our earlier parity (xor) statistic whose signed-count recursion was not proved equal to a transcript enumeration. This submission uses a different statistic and proves the enumerated-transcript count law in the root theorem."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-21040-2_1",
+      "relationship": "Bertoni et al., Sponge functions: rate/capacity split and ideal-permutation distinguisher model used here; the alternating-runs exact frontier is not in that source."
+    },
+    {
+      "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+      "relationship": "FIPS 202 fixes the Keccak-f[1600] state and bit ordering formalized by pinned EthLib KeccakBits State/stateBit, the observable used by the distinguisher."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact alternating-runs sponge distinguisher frontier over pinned EthLib KeccakBits states",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "title": "Sponge functions",
+        "reference": "https://doi.org/10.1007/978-3-642-21040-2_1",
+        "relationship": "Source of the sponge construction and ideal-permutation distinguisher model; alternating-runs frontier derived here.",
+        "priority_evidence": "Published 2007/2011, long predating this submission."
+      }
+    ],
+    "discovery_basis": "Three-source dedupe 2026-12-17 (bricks 484, PRs 2069, merged clone 352) showed no runs/alternating sponge distinguisher. Transcript enumeration over pinned EthLib KeccakBits states with observable stateBit 0; pool-count recursion proved equal to enumerated altN by first-answer decomposition and erase count lemmas; closed falling-factorial forms by two-step induction; advantage sign by coefficient comparison induction. Local verification: pinned transcription local_check.lean, Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound; hosted verifier compiles the real EthLib import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sponge-alternating-runs-distinguisher-exact-frontier.json",
+    "reproduce": "Extract artifact source with import EthLib.Cryptography.Proofs.Models.KeccakBits on pinned Lean 4.36.0 / Policy v7; check Alt.result, #print axioms Alt.result within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, no import lines in source. Locally without EthLib: pinned transcription local_check.lean, lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b46395482D22F5CDAF0E033D561BD9883F7eeef",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by three-source dedupe, distinguisher and transcript-count statement, Lean proof and pinned-transcription local verification by the contributor's agent."
+  },
+  "limitations": "Ideal-permutation balanced-pool model: answers are uniform injective transcripts from a pool with a even-bit and a odd-bit pinned states (explicit pools constructed up to a=2^1599); one observed rate bit per query, distinct one-block queries. No multi-block absorb, capacity leakage, duplexing, quantum queries, concrete-round differential claim, or optimality claim among all tests; advantage is the exact signed numerator altN*2^k-2*totN, not a real-valued probability theorem."
+}
