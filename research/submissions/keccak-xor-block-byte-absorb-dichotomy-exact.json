@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: EthLib Keccak xorBlockByte exact absorb dichotomy - identity and collision iff, sharp RATE_256/RATE_512 byte thresholds",
+  "claim": "For the pinned EthLib Keccak byte-absorb primitive Internal.xorBlockByte, absorption of byte b at block position p into state S is classified exactly with no hypotheses. When the byte lane lies wholly in the rate, 8*(p/8)+8 <= rate, the result is State.xorLane S (p/8) (b.toUInt64 <<< (8*(p%8)).toUInt64); otherwise it is S unchanged. The result equals S iff rate < 8*(p/8)+8 or 25 <= p/8 or b = 0, and two byte values b and c give the same absorbed state iff rate < 8*(p/8)+8 or 25 <= p/8 or b = c, so inside the rate a nonzero byte always moves the state and distinct bytes never collide. At the deployed rates the thresholds are sharp: xorBlockByte RATE_256 S p b = S iff 136 <= p or b = 0, and xorBlockByte RATE_512 S p b = S iff 72 <= p or b = 0.",
+  "novelty": "Prior sponge results classify absorb programs, reachability, merging and query transcripts, and the double-absorb lane-injection cancellation frontier (open #1623) prices absorbing a lane injection twice. None gives the exact specification of EthLib's pinned single-byte absorb primitive itself. This submission proves its complete dichotomy: the active formula when the byte lane is wholly in the rate, identity outside it, identity iff and byte-collision iff with the exact three-way cause split (outside rate, lane index at least 25, zero byte), and the sharp deployed thresholds p<136 for RATE_256 and p<72 for RATE_512. Three-gate search on 2026-12-16 found zero xorblockbyte or block-byte hits in credited slugs, bricks, and open+closed PR titles.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1623 (open): EthLib Keccak double absorb lane-injection cancellation iff frontier, 0 hypotheses",
+      "relationship": "Closest lane-injection result: absorbing the same lane injection twice cancels. This submission is about the single-byte primitive xorBlockByte: when a byte is absorbed at all, when the result is the identity, and when two byte values collide, with sharp rate thresholds; no double absorption is modelled."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1856 (open): pinned EthLib KeccakBits absorb rate frontier is exact, image, fibers and fixed points classified",
+      "relationship": "Bit-level absorb model frontier. Here the object is the pinned EthLib byte function Internal.xorBlockByte itself and its exact identity/collision dichotomy at byte positions, not the bit-level image or fibers."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1881 (open): exact sponge absorb reachability frontier, invisible block iff capacity slice",
+      "relationship": "Reachability of states under block absorption. This submission classifies one byte absorption step: active iff the byte lane is wholly in the rate, with identity and collision iff."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1828 (open): exact pad10*1 block frontier of pinned EthLib Keccak sponge",
+      "relationship": "Padding block frontier. Padding bytes are not modelled here; the classification is of absorbing an arbitrary byte at an arbitrary position and rate."
+    }
+  ],
+  "research_direction": "Summit T2.5 EthLib Keccak xorBlockByte exact absorb dichotomy: identity and collision iff, sharp RATE_256/RATE_512 thresholds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Classical sponge absorption xors message bytes into the rate part of the state only. This submission formalizes the exact byte-level consequence for EthLib's pinned Internal.xorBlockByte: a byte is absorbed iff its lane lies wholly in the rate, identity and byte-collision are classified by an exact three-way dichotomy, and the RATE_256/RATE_512 thresholds are sharp at p=136 and p=72. The sponge intuition is classical; the pinned-function dichotomy is formalized here.",
+        "priority_evidence": "FIPS 202 (2015), sponge construction and Keccak-f[1600] specification."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-16: credited ledger research slugs on MuncleUscles/pq-theory research branch (479 submissions), ethpq.org/bricks.json pq-theory bricks (478, generated 2026-12-16T01:52:31.376Z), and GitHub PR titles+heads (364 open, 1567 closed of which 508 merged) searched for xorblockbyte, block-byte, xorlane, lane-injection, blocklane, absorbblock, slug, and theorem name. xorblockbyte, block-byte, blocklane, absorbblock, slug, and theorem name: zero hits at all three gates. Closest hits #1623 double-absorb cancellation, #1856 KeccakBits absorb frontier, #1881 absorb reachability, #1828 pad10*1 frontier; none states the xorBlockByte identity/collision dichotomy."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-xor-block-byte-absorb-dichotomy-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-xor-block-byte-absorb-dichotomy-exact.json --lean. Locally the proof compiles against real EthLib oleans with Lean 4.36.0 --trust=0, imports [EthLib.Cryptography.Hash.Keccak], and #print axioms gives propext and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+closed PR collision scans, theorem statement, complete Lean proof (xorLane identity and cancellation iff over all 25 lanes and beyond, shifted-byte injectivity, xorBlockByte active/inactive dichotomy, identity and collision iff, RATE_256 and RATE_512 sharp thresholds), local Lean 4.36.0 --trust=0 compilation against EthLib oleans and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "This is the exact specification of one byte-absorption step of the pinned EthLib implementation, for every rate, state, byte position and byte value, with no hypotheses. It does not model padding, squeezing, multi-block absorption order, the permutation, or any distinguishing or forgery probability; the identity/collision dichotomy is the deterministic primitive-level fact those analyses build on. Rates above 200 bytes are included in the classification through the 25 <= p/8 case, where the named lane does not exist and absorption is the identity."
+}
