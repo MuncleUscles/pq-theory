@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "AES xtimes in GF(2^8): exact period 51 frontier, five 51-cycles, inverse and weight spectrum (formal)",
+  "claim": "Over the pinned EthLib definition EthLib.Cryptography.Aes.xtimes (multiplication by x in GF(2^8), FIPS 197), let T be its byte map on Nat, U(b)=(b>>>1) xor (141 if b odd else 0) its explicit inverse, it k the k-fold iterate of T, and wt the Hamming weight. Contribution.result proves, anchored on the upstream declarations: (1) for every n<256, (xtimes n).toNat=T n, (mul n 2).toNat=T n and (mul n 3).toNat=(T n) xor n; (2) U(T b)=b, T(U b)=b and T b,U b<256 for b<256, so T is a permutation with explicit inverse (division by x); (3) it 51 b=b for every byte b, and no nonzero byte returns earlier: it k b=b with k<51 forces k=0; (4) exactly, for nonzero b and arbitrary k, it k b=b iff 51 divides k; (5) T is injective on bytes; (6) census: exactly 1 fixed point and exactly 255 bytes of period exactly 51, i.e. the action splits GF(2^8) as {0} plus five 51-cycles; (7) exact weight-change spectrum of T: wt(T b)-wt(b) takes values -3,-1,0,+1,+3 with counts exactly 16,48,128,48,16; (8) the xor over a full 51-orbit is 0, T b=0 iff b=0, and it 8 b=(mul b 27).toNat. So the multiplicative order of x in GF(2^8) under the pinned AES polynomial is exactly 51, with the full cycle, inverse and weight classification, not a sampled bound.",
+  "novelty": "New family for this track, distinct from the Keccak chi family already present (chi derivative rank/image classification, inverse-chi component normality, chi/inverse-chi masked noise stability): those study the nonlinear 5-bit Keccak chi layer, its derivatives, component normality and noise stability over 64-bit lanes. This result is about a different map in a different structure: the GF(2)-linear AES xtimes map (multiplication by x in GF(2^8)) anchored on EthLib.Cryptography.Aes.xtimes/mul, and its invariant is dynamical, not differential: exact period 51 for every nonzero byte, the iff 51|k for arbitrary k, the {0}+five 51-cycles decomposition, the explicit inverse U, and the exact Hamming-weight change spectrum 16/48/128/48/16. No chi derivative, rank, normality or stability statement implies or is implied by this period classification. Priority scan 2026-12-16: pq-theory GitHub search aes xtimes / xtimes / gf256 multiplicative order all 0 hits; bricks index grep xtimes/aes 0 hits; local credited-slug and ledger files re-grepped 2026-12-18 for aes/xtimes: 0 hits. Re-scan credited ledger, bricks and open PR titles immediately before claiming.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory keccak-chi-derivative-rank-image-classification (chi derivative rank reserve/PR family)",
+      "relationship": "Keccak chi nonlinear layer: derivative rank and image classification over lanes. Different map (chi vs AES xtimes), different invariant (derivative rank vs exact period 51 and cycle decomposition); neither statement implies the other."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory keccak-chi-masked-noise-stability-frontier-exact and inverse-chi normality family",
+      "relationship": "Masked noise stability / component normality of chi and inverse-chi. This submission classifies iteration period, inverse and weight spectrum of the linear GF(2^8) xtimes map; no noise-stability or normality claim is made or reused."
+    },
+    {
+      "reference": "FIPS 197 AES specification, section 4.2 (xtimes / GF(2^8) arithmetic)",
+      "relationship": "Classical definition of xtimes and the AES field polynomial. The exact period-51 frontier, five-cycle census, explicit inverse and weight spectrum over the pinned EthLib definition are formalized here; FIPS 197 states no such classification."
+    }
+  ],
+  "research_direction": "Exact-spec classification of pinned EthLib AES GF(2^8) xtimes dynamics: period, cycles, inverse, weight spectrum",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "pq-theory research ledger and pull requests",
+        "relationship": "Priority scan target: credited slugs, bricks index and PR titles searched for aes/xtimes and the chi family before choosing this target.",
+        "priority_evidence": "2026-12-16 GitHub search pq-theory aes xtimes/xtimes/gf256 multiplicative order: 0 hits; bricks grep xtimes/aes: 0. 2026-12-18 local credited-slug/ledger files re-grepped aes/xtimes: 0 hits. Re-scan immediately before claiming.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/197/final",
+        "title": "FIPS 197 Advanced Encryption Standard",
+        "relationship": "Defines AES GF(2^8) arithmetic and xtimes (section 4.2); the period classification is proved here over the pinned EthLib formalization.",
+        "priority_evidence": "Classical standard; no priority claim over FIPS 197 itself, only over the formalized exact period classification in this track.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      }
+    ],
+    "discovery_basis": "Chi family in pq-theory is saturated/competitive; EthLib pins an AES module with xtimes/mul declarations and no credited period classification was found in the 2026-12-16/18 scans, so the exact xtimes period frontier was formalized as a non-chi reserve."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/aes-xtimes-gf256-period-frontier-exact.json",
+    "reproduce": "Run pnp check research/submissions/aes-xtimes-gf256-period-frontier-exact.json; hosted Lean verifies the bundle (imports [EthLib.Cryptography.Aes.Block]) over Lean 4.36.0. Locally the source was compiled with lean --trust=0, exit 0, axioms [propext, Quot.sound], no sorry/native_decide/bv_decide, against a faithful stub of EthLib xtimes/mulAux/mul; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the non-chi AES xtimes gap in the ledger/bricks/PR scan, formalized the exact period-51 frontier with explicit inverse, cycle census, weight spectrum and orbit xor over the pinned EthLib xtimes/mul, with AI assistance."
+  },
+  "limitations": "Bytes only (GF(2^8) under the pinned AES polynomial): no MixColumns, S-box, full AES round, branch-number or cryptanalytic claim is made. The weight spectrum is for one xtimes step, not iterated weight growth; period statements are for the xtimes map itself, not for multiplication by other field elements beyond the stated mul anchors (2, 3 and it 8 = mul 27)."
+}
