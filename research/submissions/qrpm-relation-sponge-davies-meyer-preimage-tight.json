@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Bidirectional QRPM bounded-degree relation, 1-block sponge preimage, and Davies-Meyer preimage security with matching Grover tightness",
+  "claim": "Proves six unified non-asymptotic upper and matching Grover lower bounds in the pinned VCVio@27feb655 / QuantumFoundations@5ecbeec2 bidirectional Quantum Random Permutation Model (`qrpmSpec S`, `qrpmEvalDistMap`; theorem `QrpmPreimageSecurity.qrpm_relation_sponge_davies_meyer_preimage_tight`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Master Bidirectional QRPM Bounded-Degree Relation Upper Bound: for every finite `[AddCommGroup S]`, every `LocalSig.{u,v}` interpretation `I`, every `SubState A`, every relation `R : S -> S -> Prop` with out-degree `<= dOut` and in-degree `<= dIn`, and every adaptive `t`-query bidirectional QRPM adversary `𝒜.IsTotalQueryBound t` (zero side conditions), `Pr[R (out p) (φ (out p))] <= min 1 ((4*dOut + 16*t^2*(dOut + dIn)) / |S|)`; (2) Bidirectional QRPM Davies-Meyer / Feed-Forward Multi-Target Preimage Upper Bound: for every regular `dig : S -> Digest` and `T : Finset Digest`, `Pr[dig (φ (out p) + out p) ∈ T] <= min 1 ((4 + 32*t^2) * |T| / |Digest|)`; (3) Bidirectional QRPM 1-Block Sponge Multi-Target Preimage Upper Bound: for every regular `(split : S ≃ Rate × Cap, dig)` and initial state `init`, `Pr[dig (φ (split.symm (init.1 + out p, init.2))) ∈ T] <= min 1 ((4 + 16*t^2)*|T|/|Digest| + 16*t^2/|Cap|)`; (4) Matching Davies-Meyer Grover Lower Bound: in the standard regime `8*(t+1)^2*|T| <= |Digest|`, `8*|Digest| <= |S|*|T|`, an explicit `t`-query adversary achieves `Pr[dig (φ (out p) + out p) ∈ T] >= t^2 * |T| / (16 * |Digest|)`; (5) Matching 1-Block Sponge Forward Grover Lower Bound: for `8*(t+1)^2*|T| <= |Digest|`, `8*|Digest| <= |Rate|*|T|`, forward Grover achieves `>= t^2 * |T| / (16 * |Digest|)`; (6) Matching 1-Block Sponge Inverse Grover Lower Bound: for `8*(t+1)^2 <= |Cap|`, `8*|Cap| <= |T|*(|S|/|Digest|)`, an explicit `.inverse`-query Grover algorithm with 1 readout `.inverse` query achieves `>= t^2 / (64 * |Cap|)`, proving the capacity-dependent `t^2 / |Cap|` term in the bidirectional sponge preimage bound is sharp and unavoidable.",
+  "novelty": "First machine-checked Lean 4 formalization of both general bidirectional QRPM relation-finding upper bounds (covering arbitrary adaptive bidirectional adversaries with forward and inverse queries) and matching non-asymptotic Grover lower bounds for both 1-block permutation sponges (forward digest term AND inverse capacity term) and Davies-Meyer feed-forward hashing directly in VCVio's `qrpmSpec` runtime. Key proof techniques: (a) a swap-bijection resampling argument (`ψ = φ * Equiv.swap x (φ.symm y)`) combined with VCVio's square-root hybrid theorem (`rpow_inv_two_outcomeLawWith_le'`) and an elementary matrix parallelogram-identity proof of the 2-point oracle disagreement bound (avoiding operator-norm/spectral-calculus blowup); (b) a purely algebraic Grover rotation recurrence (`groverAlpha`/`groverBeta`) with exact Householder state preparation and 2-query phase oracle over any finite `AddCommGroup`; (c) a bidirectional `.inverse`-query Grover attack with 1 readout `.inverse` query establishing `Omega(t^2 / |Cap|)` tightness for 1-block sponges; and (d) a local feed-forward unitary `|x, y⟩ -> |x, y + x⟩` plus exact negative-correlation variance `Var(K_DM) <= |B|` for Davies-Meyer preimages.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Permutation/Model.lean, VCVio/Quantum/Comp/Hybrid.lean, and QuantumFoundations@5ecbeec2",
+      "relationship": "Defines qrpmSpec, qrpmEvalDistMap, permutationRuntime, IsTotalQueryBound, and the square-root hybrid bound rpow_inv_two_outcomeLawWith_le' used to establish our bidirectional QRPM master relation upper bound."
+    },
+    {
+      "reference": "J. Czajkowski, C. Majenz, C. Schaffner, S. Zur (CRYPTO 2019 / EUROCRYPT 2021) and C. Majenz, C. Schaffner, M. Tahmasbi (2021)",
+      "relationship": "Quantum security of permutation-based sponges and Davies-Meyer / compression functions in the bidirectional QRPM; here formalized with unified non-asymptotic constants and matching forward/inverse Grover tightness directly in VCVio."
+    },
+    {
+      "reference": "L. K. Grover (STOC 1996) and Summit T1.2 QROM preimage tightness",
+      "relationship": "Extends Grover preimage tightness from QROM to bidirectional QRPM permutation sponges (both forward digest-search and inverse capacity-search) and Davies-Meyer feed-forward hashing."
+    }
+  ],
+  "research_direction": "Summit T1 bidirectional QRPM relation, 1-block sponge, and Davies-Meyer preimage security with matching forward/inverse Grover tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived to establish sharp non-asymptotic upper and matching Grover lower bounds for bidirectional QRPM bounded-degree relation finding, 1-block permutation sponge preimages (both digest and capacity terms), and Davies-Meyer feed-forward preimages directly in VCVio@27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-relation-sponge-davies-meyer-preimage-tight.json",
+    "reproduce": "Run pnp check research/submissions/qrpm-relation-sponge-davies-meyer-preimage-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem QrpmPreimageSecurity.qrpm_relation_sponge_davies_meyer_preimage_tight has statement_hash 657ddc9427c2186d96c734dd8eb7e626b326d3c9a5da1b4be67097e8478a881b, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the bidirectional QRPM swap-hybrid relation bound, sponge and Davies-Meyer upper bounds, algebraic Grover forward/inverse/Davies-Meyer lower bounds, exact hypergeometric and feed-forward moment concentration, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The upper bounds hold unconditionally for all finite `[AddCommGroup S]` and all query counts `t` with explicit constants (`4`, `16`, `32`). The sponge bounds cover 1-block absorption `dig (φ (split.symm (init.1 + m, init.2)))`; multi-block sponge preimage security is out of scope here. The Grover lower bounds hold in the standard sub-constant regimes with moderate domain ratios sufficient for Chebyshev concentration and non-asymptotic constants (`1/16`, `1/64`)."
+}
