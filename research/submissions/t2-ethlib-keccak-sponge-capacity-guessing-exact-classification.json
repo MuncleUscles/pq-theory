@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: EthLib Keccak sponge capacity-guessing exact classification - certainty iff q >= 2^(64(25-k)), Keccak-256 needs 2^512 (formal)",
+  "claim": "Over the pinned EthLib Keccak declarations (EthLib@7e6e4b915246, State.overwrite/State.ofFn/State.get and keccakF, with keccakP_bijective/keccakP_last), Contribution.result proves for every k<=25 and every rate block M of k lanes: the extended state keccakF((State.ofFn cap-state).overwrite k M), where the unknown capacity assignment cap ranges over the remaining 25-k lanes, is injective in cap; q guessed extended states cover at most q of the 2^(64*(25-k)) capacity assignments; and certainty (a list of q guesses covering every cap) holds iff q>=2^(64*(25-k)), the bound attained. At the Keccak-256 rate k=17 certainty needs 2^512 guesses and 2^128 never suffice; at k=25 the whole state is overwritten and one guess always succeeds (length-extension collapse).",
+  "novelty": "New T2 sponge length-extension capacity-guessing family anchored directly to pinned EthLib State.overwrite/State.ofFn/keccakF: all-k exact guessing-certainty classification q>=2^(64*(25-k)) with both boundaries (k=17 Keccak-256 needs 2^512, 2^128 insufficient; k=25 collapse to one guess). Guessing/length-extension/overwrite occur 0 times in credited ledger slugs and bricks; GitHub search 'length-extension guessing' 0, 'State.overwrite keccakF' 0, slug 0. Not an EthLib single-function overwrite classification (our #1617, merit-rejected: merging/difference/injectivity of overwrite alone, no permutation, no guessing count), not RS encode zero-pattern/agreement (our #1580/#1335), not a census/helper/readout/gated variant: the count is over all capacity assignments with a two-way certainty iff.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1617",
+      "relationship": "Our merit-rejected EthLib State.overwrite classification: merging iff, difference support, injectivity k<=25 of overwrite alone. No keccakF permutation, no capacity-assignment counting, no guessing-certainty iff, no 2^512 bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/894",
+      "relationship": "Closed unmerged abstract overwrite-sponge collapse (imports []): c+1 states force a collision, fiber = capacity class in a self-defined model. No pinned EthLib declarations, no all-k exact count 2^(64*(25-k)), no certainty iff for q guesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/829",
+      "relationship": "Closed unmerged sponge squeeze next-block prediction: least-frequent rate optimal, certainty iff output length=(r-1)... in an abstract model. Prediction of squeeze output, not guessing the extended state after overwrite+keccakF over pinned declarations; no 2^512 capacity count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1102",
+      "relationship": "Merged sponge expandable-message length frontier: every length in [k,k+2^k-1] at a fixed final state. Message lengths, not capacity guessing; no pinned overwrite/keccakF statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1671",
+      "relationship": "Open sponge reseeding under capacity leakage heals at most m/r. Leakage/reseeding rate bound, not exact guessing certainty over all capacity assignments of the pinned construction."
+    },
+    {
+      "reference": "credited slug t2-sponge-capacity-birthday-distinguisher",
+      "relationship": "Credited capacity birthday distinguisher; collision/distinguishing advantage, not length-extension guessing certainty classification over pinned EthLib overwrite+keccakF."
+    }
+  ],
+  "research_direction": "Summit T2: Keccak sponge/duplex length-extension capacity guessing anchored to pinned EthLib State.overwrite and keccakF - exact certainty classification.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak/State.lean",
+        "title": "EthLib Keccak State (pinned)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned State.overwrite/State.ofFn/State.get declarations the root statement is over; capacity-guessing classification proved here.",
+        "priority_evidence": "Pinned in pq-theory Policy v7 libraries (EthLib 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c)."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Keccak/Rounds.lean",
+        "title": "EthLib Keccak rounds proofs (pinned)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned keccakP_bijective/keccakP_last giving keccakF injectivity used in the proof.",
+        "priority_evidence": "Same pinned EthLib commit."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-16: credited ledger pq-theory 353 slugs + bricks 353: guessing/length-extension/overwrite 0, capacity only unrelated slugs (t2-sponge-capacity-birthday-distinguisher etc.); GitHub helper search repo:MuncleUscles/pq-theory: 'length-extension guessing' 0, 'State.overwrite keccakF' 0, slug 0, 'capacity guessing' 8 nearest #1671/#829 distinguished, 'length extension' nearest merged #1102 distinguished."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-ethlib-keccak-sponge-capacity-guessing-exact-classification.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 against pinned EthLib@7e6e4b915246 and Mathlib fc4f59e, imports as in artifact; lean --trust=0 exits 0 (verified locally against verbatim transcription of the pinned State/overwrite/keccakF/keccakP_bijective declarations plus Mathlib Fintype imports); #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xBD2e00286459F841Fb2e3989B7cca970f184B939",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof, dedup search and local compile check, with AI assistance."
+  },
+  "limitations": "This classifies guessing the full extended state after duplex overwrite of a known rate block plus keccakF, over all capacity assignments and all k<=25; it does not claim a digest-guessing bound (squeeze output is not injective in capacity), a full sponge indifferentiability bound, or a distinguisher advantage for the complete Keccak construction."
+}
