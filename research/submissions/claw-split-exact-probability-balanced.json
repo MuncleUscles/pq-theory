@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 claw finding: exact success probability of a non-adaptive query split, balanced split uniquely optimal iff |Y| >= 3 (closing #1513's probability gap)",
+  "claim": "Theorem Contribution.result (Lean 4.36.0, imports Mathlib.Tactic, Mathlib.Data.Fintype.Pi, Mathlib.Algebra.BigOperators.Ring.Finset, Mathlib.Logic.Equiv.Fin.Basic; no dependencies). Model: independent uniform random f, g into Y with |Y| = N; a non-adaptive split queries a distinct points of f and b distinct points of g, i.e. the outcome is a uniform pair (A, B) in Y^a x Y^b. noClaw N a b counts outcomes with no claw (A i != B j for all i, j) and clawProb N a b = 1 - noClaw N a b / N^(a+b) is the exact probability that a claw f x = g y is found. The theorem statement uses Mathlib declarations only (Wave 2 rule): it binds noClaw and clawProb by equality to these explicit definitions; result_core states the same result with the named definitions Contribution.noClaw and Contribution.clawProb. (1) Exact formula: noClaw N a b = sum over A in Y^a of (N - |image A|)^b. (2) Strict exchange: for N >= 3 and a < b, clawProb N a (b+1) < clawProb N (a+1) b, i.e. moving one query from the longer side to the shorter side strictly raises the exact success probability. (3) Exact optimum: for N >= 3, a split (a, b) maximizes clawProb among all splits of a + b iff it is balanced (a = b or |a - b| = 1). (4) Degenerate codomains: for N <= 2, all splits with a, b >= 1 of the same budget have exactly the same success probability, so no unique optimum exists there.",
+  "novelty": "New argument (exchange plus symmetrisation): moving one query from g to f changes the claw-free count by the sum over claw-free (A, B) of miss(A) - miss(B), where miss counts codomain values a query vector does not hit; splitting the longer side as B = (B', B'') with |B'| = |A| gives miss(B) <= miss(B'), and the rest, the sum over disjoint (A, B') of (miss B' - miss A) * miss(A)^|B''|, is antisymmetric under A <-> B', so it is minus half of a sum of rearrangement terms (x - y)(x^c - y^c) >= 0; one outcome using three values makes it strict iff N >= 3. This closes the limitation of credited #1513 (t1-claw-query-split-exact-frontier), which counts the a*b candidate pairs but 'does not by itself give a success-probability bound for random f,g'. The exact probability is not a function of a*b (it involves the image-size law of both sides), so #1513's maximisation does not imply it; #1513's a*b statements are not restated. Not the union bound: we prove the exact optimum, with the N <= 2 tie regime. Distinct from open #1702 (deterministic meet-in-the-middle table-matching guarantee iff a+b > N, fibre-product pair count: no random functions, no split optimisation), closed #1283 (overlap multiplicity of fixed p- and q-sets, claw-free count C(m-p,q): set counting, not random-function images or splits), closed #1122 (earlier version of #1513) and open #2061 (lists of distinct digests as uniform subsets: hypergeometric law C(N-a,b)/C(N,b), balanced optimal for every N): with random functions repeated values change the law, the subset exchange does not apply, and the optimum is not unique for N <= 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1513",
+      "relationship": "Credited claw-finding query-split frontier: candidate pairs a*b, maximised exactly by balanced splits. Its limitations leave the success probability for random f, g open; this record gives the exact probability and proves its optimal split with a new exchange/symmetrisation argument. Same split notation (a + b = q); not used as a dependency and its a*b theorem is not restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1702",
+      "relationship": "Open meet-in-the-middle table-matching frontier: deterministic match identity and guarantee iff a+b > N. Here random functions and the exact success probability as a function of the split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1283",
+      "relationship": "Closed claw-finding recording frontier on fixed sets (multiplicity range, claw-free count C(m-p,q)); no random images and no split optimisation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2061",
+      "relationship": "Open chosen-prefix list frontier with distinct digests (uniform subsets, hypergeometric no-collision law, balanced split optimal). Here outputs of random functions may repeat, so the claw-free law depends on both image-size distributions; the optimum is unique exactly when N >= 3 and all splits tie for N <= 2."
+    },
+    {
+      "reference": "Stirling-number form of the same count: noClaw N a b = sum_k S(a,k) N^(k falling) (N-k)^b; total positivity of the Stirling matrix (Brenti 1995) would give the non-strict exchange",
+      "relationship": "Our proof avoids total positivity: it uses only the avoid-count formula, a pointwise image inclusion and a swap symmetrisation, and it pins down strictness exactly (N >= 3)."
+    }
+  ],
+  "research_direction": "T1 claw/collision rungs: exact classical claw-finding probability and optimal query allocation between two hash functions",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Asked what #1513's named gap looks like for the exact probability: exact enumeration of the claw-free count for N <= 8, q <= 15 showed the balanced split is the unique optimum for every N >= 3 and that all splits with a, b >= 1 tie for N <= 2. Searched GitHub PRs (all states) for claw, claw-finding, query split, meet-in-the-middle, image disjoint: only #1513/#1122, #1283, #1702 are related."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/claw-split-exact-probability-balanced.json",
+    "reproduce": "Run pnp check research/submissions/claw-split-exact-probability-balanced.json --lean and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: Contribution.result (no dependencies; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found the frontier by exact enumeration, the exchange/symmetrisation argument, and proved avoid_card, step_strict, step_split, step_sym, exchange, optimum_iff, small_const and Contribution.result. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Classical, non-adaptive splits of distinct query points with independent uniform f, g; probabilities are exact counts over Y^a x Y^b divided by N^(a+b), not a measure-theoretic construction. Adaptive strategies (choosing the next query side from earlier answers) are not covered, and nothing is claimed for quantum claw finding or for concrete hash functions. The exact formula is given as a sum over the f-values (image-size form); a closed form in Stirling numbers and asymptotic estimates are not stated."
+}
