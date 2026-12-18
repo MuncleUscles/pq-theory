@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: puncturable leanXMSS signing-key cover frontier exact, anchored in EthLib XMSSLeafCounter",
+  "claim": "Anchored in EthLib (ethereum/EthLib@7e6e4b91, EthLib.Cryptography.Xmss.Leaves): for every height h, every upstream XMSSLeafCounter, and every perfect XMSS tree t of height h whose punctured (used) leaf count p t equals counter.nextLeafIndex.toNat = s, the punctured signing key -- the cover by maximal unpunctured subtree roots (Puncture.puncturable_xmss_cover_frontier) -- satisfies s <= 2^h; cover size <= 2^h - s; for s >= 1 cover size <= 1 + s*(h-1); the cover is empty iff s = 2^h; and it is a single root when s = 0. Both frontiers are attained: a counter at 1 (one punctured leaf) leaves a cover of exactly h nodes, attaining 1+s(h-1) at s=1, and alternating punctures in height h+1 give s = cov = 2^h, attaining the leaf bound cov = 2^h - s. This is the exact key-size frontier for retiring used leanXMSS leaves (every leaf below nextLeafIndex may be used and must never sign again) while every other leaf remains signable.",
+  "novelty": "Crowding check 2026-12-14: research-branch slugs, bricks index and GitHub search over MuncleUscles/pq-theory for puncturable return zero hits. Closest work is forward-secure hash-chain key evolution, XMSS auth-path refresh, canopy and Merkle multiproof size: those concern chain compromise, authentication paths or proof size, not the punctured signing-key cover of the surviving leaves, its 1+s(h-1) frontier, or the alternating-puncture sharpness of the leaf bound. The indexed perfect-tree model with exact cover recursion is new here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR: forward-secure hash-chain key evolution compromise frontier",
+      "relationship": "Hash-chain key evolution and past-leaf reachability. Different mechanism: a linear chain, not a Merkle tree cover of unpunctured leaves or its exact size frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited xmss-canopy and open Merkle multiproof size exact frontier",
+      "relationship": "Authentication-path / multiproof node counts for verifying signatures. This result instead sizes the retained signing key after puncturing used leaves, a cover of the complement, with different bounds and extremal configurations."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR: t1-xmss-authpath-refresh-exact-frontier",
+      "relationship": "Refreshing authentication paths across signing steps. Adjacent stateful-XMSS key management, but it does not puncture leaves or bound the maximal-subtree cover of surviving leaves."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS stateful signing: puncturable signing-key cover size frontier for used-leaf retirement.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited research slugs, bricks index, and GitHub issues/PRs (open and closed) on 2026-12-14 for puncturable, key reuse, forward-secure, canopy, multiproof and auth-path angles; puncturable had zero hits. The exact cover frontier was then formulated over an indexed perfect-tree model and proved from scratch in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-puncturable-xmss-cover-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-puncturable-xmss-cover-frontier.json --lean. Locally, the identical proof script was verified on a same-shape stub transcription of EthLib XMSSLeafCounter (structure copied verbatim from the pinned commit 7e6e4b91; getNextXmssLeafIndex omitted as it needs EthLib.Base.Uint64 and is not referenced) with Lean 4.36.0 core --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound; EthLib oleans are not installed locally, so the real source (imports [EthLib.Cryptography.Xmss.Leaves]) awaits the hosted Lean check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched credited ledger, bricks index and open/merged PRs for collisions; designed the exact frontier statement; wrote and locally verified the core-Lean proof (Lean 4.36.0, --trust=0, axioms propext/Classical.choice/Quot.sound only)."
+  },
+  "limitations": "Combinatorial key-size frontier over an abstract perfect tree indexed by the upstream leaf counter: it does not prove QROM strong unforgeability of the punctured scheme, nor model hash-function security of subtree root derivation. The 1+s(h-1) bound is attained at s=1; the exact maximum for intermediate s is smaller and is not classified here."
+}
