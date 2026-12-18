@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: sponge reseeding with two fresh blocks, exact worst case for every capacity size: fiber c(r-1) for c <= r, no healing (r^2) for c > r",
+  "claim": "Theorem ReseedTwo.two_block_exact (Lean 4.36.0, Mathlib only, no dependencies), in the post-compromise reseeding model of credited #1125 and #1629: state R x C with R a finite additive group (r = |R|, c = |C|), public permutation P of R x C, known compromised state x, fresh blocks absorbed in order by y := P (y.1 + a_i, y.2) (stated with Fin.foldl), next squeezed rate = first component of the final state. For every c >= 2: (1) for all P, x, v and s, the number of (s+2)-block inputs a : Fin (s+2) -> R reaching rate v is at most r^s * min(r^2, c*r - min(c, r)); (2) for every v there are P and x whose two-block fiber equals min(r^2, c*r - min(c, r)) exactly. So with two fresh blocks the worst-case fiber is exactly c(r-1) when c <= r and r^2 (zero healing) when c > r. This settles the two-block case of the question left open by #1629 (which proves fiber <= c*r - 1 at two blocks) for every capacity size, and lowers its bound for s+2 blocks from c r^(s+1) - r^s to c r^(s+1) - c r^s when c <= r.",
+  "novelty": "#1125 prices the cap min(r^(s+1), c r^s) and shows it is attained with one block; #1629 shows that with two or more blocks the cap is never attained (fiber <= c r^(s+1) - r^s) and states in its limitations that the exact worst-case fiber with two or more blocks is not determined. Credited #2093 determines it for c = 2 (r^m + (r-2)^m) by a two-state linear recursion and leaves c >= 3 open; the recursion does not extend to c >= 3, where the row-transition matrix is no longer determined by one parameter. This record determines the two-block worst case for every c and r by a different, row-saturation argument: writing the two-block fiber from row w as the sum over t' of K(rho t'), where K t counts states of row w sent to capacity t and rho t' is the row of the preimage of (v, t'), either no term reaches r (sum <= c(r-1)), or row w is sent wholly into one capacity rho0, in which case some t' has its preimage outside row rho0 (via the column filled by row w, or via the rate-v column when rho0 = w), giving r(c-1). The extremal permutations are built by extending a partial injection (row w to capacity rho0 except at rate v, and c chosen rates of row rho0 onto the rate-v column; for c > r all of row rho0 onto the rate-v column avoiding capacity rho0). Exhaustive checks outside Lean over all permutations for (r, c) in {(2,2),(2,3),(3,2),(2,4),(3,3)}, and over all row-transition patterns for (c, r) with c from 3 to 5 and r from 2 to 7 (11 size pairs, including c > r), agree with the formula. At c = 2 the two-block value 2(r-1) coincides with the m = 1 case of credited #2093; the case c >= 3 and the c > r no-healing threshold are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-reseed-healing-capacity-frontier.json",
+      "relationship": "Credited #1125: the reseeding model and the cap min(r^(s+1), c r^s), attained with one block. The model is restated; no lemma is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/reseed-healing-multiblock-strict.json",
+      "relationship": "Credited #1629: fiber <= c r^(s+1) - r^s for s+2 blocks and the open question of the exact worst case. This record answers it at two blocks for every c and improves the bound for all s when c <= r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-5-reseed-binary-capacity-exact-fiber.json",
+      "relationship": "Credited #2093 (merged 2026-12-19): exact worst case r^m + (r-2)^m for c = 2 and every number of blocks; its limitations leave c >= 3 open. Overlaps this record only at c = 2 with two blocks, where both give 2r - 2."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge reseeding after state compromise -- exact worst-case healing for general capacity size.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/reseed-healing-multiblock-strict.json",
+        "title": "T2.5: sponge reseeding with two or more fresh blocks never attains the capacity cap c*r^s of #1125",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Its open question (the exact worst-case fiber with two or more blocks) is answered here at two blocks for every capacity size.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-18."
+      }
+    ],
+    "discovery_basis": "Reducing the fiber to capacity-row counts shows that the two-block fiber is a sum over the c target capacities of how many states of the start row feed the row holding each preimage of the rate-v column. Each term is at most r, and a term equal to r forces the whole start row into one capacity, which leaves one preimage outside that row. Brute force over small permutations confirmed the resulting value c r - min(c, r)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-reseed-two-block-exact-any-capacity.json",
+    "reproduce": "pnp check research/submissions/t2-reseed-two-block-exact-any-capacity.json --lean with the track-pinned tools (Policy v7). Mathlib only, no dependencies. Selected theorem ReseedTwo.two_block_exact; the statement uses only Mathlib and core constants (Finset.card, Finset.filter, Fin.foldl, Equiv, Fintype.card, min), with no bundle definitions. Local Lean 4.36.0 compile against Mathlib fc4f59e5: exit 0 in a few seconds, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Found the row-saturation argument for the two-block upper bound, the extremal constructions for c <= r and c > r, and formalized the result in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Two fresh blocks only are settled exactly; for s+2 >= 3 blocks the record gives the upper bound r^s * min(r^2, c r - min(c, r)), which is not tight (for c = 2 the exact value is r^(s+1) + (r-2)^(s+1) by credited #2093, and for c = 3 exhaustive search gives values with no closed form found here). Worst case over the public permutation, as in #1125 and #1629; nothing is claimed for Keccak-f. Fresh blocks are uniform and unknown, the compromised state is known exactly; no partial leakage or quantum queries."
+}
