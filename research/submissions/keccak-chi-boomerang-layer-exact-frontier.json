@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi boomerang layer exact frontier - row uniformity 16, weight suppression 12/2, layer bound sharp (formal)",
+  "claim": "Summit T2 (Keccak-f[1600] differential trail territory, boomerang companion): what is the exact boomerang uniformity of Keccak's chi layer, and how does input-difference weight suppress it? Root theorem, five conjuncts. (1) Anchor to the pinned upstream declaration: for every EthLib.Cryptography.Hash.Keccak.State A, (chi A).a0 = A.a0 xor ((not A.a1) and A.a2), the lane-0 formula of EthLib's Keccak chi. The packed 5-bit row map c is proved in the source (bridge lemma) to equal the chi formula cf (bit i: x_i xor ((not x_{i+1}) and x_{i+2})), with iv = cf^3 and wt the Hamming weight. (2) Exact row frontier for all nonzero differences a,b: the boomerang connectivity count bc a b = #{x : iv(c x xor b) xor iv(c (x xor a) xor b) = a} is at most 16 (probability 1/2; the source row lemma gives the exact spectrum {0,2,4,8,12,16} on 5-bit differences, and outside the 5-bit range the count collapses to 0); the maximum 16 is attained only at weight-1 a; weight at least 2 suppresses the count to at most 12 (3/8), weight at least 4 to at most 2 (1/16); and two iterated chi rows (c o c, no linear layer between) have boomerang uniformity at most 24. (3) Exact layer frontier: a layer of parallel chi rows with act active rows (a,b both nonzero) has boomerang count L <= 16^act * 32^(rows-act), i.e. boomerang probability at most 2^(-act); if every input difference has weight 0 or at least 2 the bound improves to 12^act * 32^(rows-act) (probability at most (3/8)^act), and weight 0 or at least 4 to 2^act * 32^(rows-act) (probability at most (1/16)^act). For the full 320-row Keccak chi layer this prices every boomerang trail through the nonlinear layer by its active-row count and input weight. (4) Sharpness: k extremal rows (a=1,b=4) attain L = 16^k, so the layer bound is exact. (5) Iterated-chi witness bc2 1 17 = 24: uniformity rises from 16 to 24 (probability 3/4) without the linear layer, so boomerang suppression in Keccak must come from the linear layer spreading difference weight, not from iterating chi.",
+  "novelty": "Rescanned 2026-12-16: 354 open pq-theory PR titles, 464 merged research submissions, and merged-title search - boomerang/rectangle hits are only the Ascon S-box frontier (#1512, different permutation, single S-box). Keccak chi differential work on this track prices the DDT (differential uniformity 8, #14/#1708), branch number (#1613), joint kernel spectra (#1663), differential hull clustering over two chi steps (#1718), one-row trail weight (#1861) and wide-trail active-row spread (#1234); none states a boomerang connectivity count for chi, its exact spectrum {0,2,4,8,12,16}, the weight-1-only extremal classification, the 12/2 weight-suppression thresholds, or the resulting exact layer frontier L <= 16^act * 32^(rows-act) with sharpness and the two weight regimes. The iterated-chi contrast (uniformity rises 16 to 24 without the linear layer) is also new here. This is not a parameter variant, census readout, or restatement of the DDT results: boomerang counts are quartet counts through chi and its inverse, not pair transition counts, and the conclusion is transported to the full chi layer as an exact probability bound per active row, the quantity a T2 boomerang trail bound consumes.",
+  "prior_art": [
+    {
+      "reference": "Open PR #1512: Ascon S-box exact frontier - differential uniformity 8, Walsh max 16, boomerang 16",
+      "relationship": "Only boomerang hit on the track, but for the Ascon S-box, a different permutation, and a single S-box value. It does not price Keccak chi, its spectrum, weight suppression, or any layer bound."
+    },
+    {
+      "reference": "Open PRs #14/#1708: Keccak chi row differential uniformity exactly/at most 8, trail weight at least 2",
+      "relationship": "DDT pair-transition counts for chi. Boomerang connectivity counts are quartet counts through chi and chi inverse; neither bound implies the other, and the DDT work has no weight-suppression or layer statement."
+    },
+    {
+      "reference": "Open PR #1718: exact differential hull clustering frontier for two Keccak chi steps",
+      "relationship": "Hull probability versus best trail for ordinary differentials over two chi steps. Different attack object (pair differentials, not boomerang quartets) and no bc spectrum or layer frontier."
+    },
+    {
+      "reference": "Open PR #1613: exact differential branch number of the Keccak chi row is 2, extremal transitions classified",
+      "relationship": "Input/output weight tradeoff for single DDT transitions. This submission prices boomerang counts and shows extremal boomerang input differences are exactly weight 1, a different extremal structure."
+    },
+    {
+      "reference": "Open PR #1861: exact one-row Keccak trail-weight frontier, spread weight 22, one-row trail total at least 24",
+      "relationship": "Differential trail weight through a full round restricted to one row. This submission is the boomerang companion at the chi layer: exact quartet probability per active row in three weight regimes, sharp."
+    },
+    {
+      "reference": "Open PR #1234: exact Keccak wide-trail active-row spectrum (one active chi row spreads to 11/20-22/... active rows)",
+      "relationship": "Counts how active rows spread through the linear layer. Combined with this layer bound (probability at most 2^(-act), (3/8)^act once weight spreads), it is the complementary half of a boomerang trail estimate; neither statement implies the other."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak boomerang cryptanalysis: exact chi-layer boomerang frontier by active rows and input-difference weight.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-16 all 354 open pq-theory PR titles (max #1863), the 464 merged research submissions on the research branch, and merged-title search for boomerang/rectangle/differential-linear/rotational/zero-sum/integral: boomerang hits only #1512 (Ascon). The row spectrum, weight thresholds and iterated-chi uniformity were computed directly and then proved in core Lean (finite row checks by decide, layer bound by induction); the anchor conjunct restates the pinned EthLib Keccak chi lane-0 formula (EthLib@7e6e4b91). Search limits: titles and slugs only, not full PR bodies."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-boomerang-layer-exact-frontier.json",
+    "reproduce": "Bundle imports [EthLib.Cryptography.Hash.Keccak] under Policy v7 pins (Lean 4.36.0). Verified locally by stub assembly (import Init + stub State/chi with the pinned lane-0 formula + artifact source) with elan lean --trust=0: exit 0 in about 11 seconds, axioms only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide/macro, no import lines or open in source. Row spectrum and iterated-chi bound are decide +kernel finite checks over the 32x32 difference pairs, extended to arbitrary differences by collapse lemmas; layer bound and sharpness are inductions. Anchor conjunct is definitional (rfl) from EthLib's chi definition. pnp check estimatedStatementBytes 6270. Hosted checker reruns the full bundle against pinned EthLib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65B6599f5afa83eaff02f81367F2Cbe01C97fE85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the boomerang axis after rescanning open/merged pq-theory work, computed the exact chi row boomerang spectrum and weight-suppression thresholds, designed the layer frontier statement (active-row bound in three weight regimes, sharpness, iterated-chi contrast), anchored the root to EthLib's Keccak chi lane formula, wrote the complete proof in core Lean, and verified it locally with lean --trust=0."
+  },
+  "limitations": "The layer count L is defined as the product of row boomerang counts, which is the exact quartet count for parallel chi rows because rows act on disjoint bits; the root does not formalize the tuple-count factorization or a full Keccak round with theta/rho/pi/iota, so applying the bound inside a multi-round boomerang trail still needs the usual linear-layer difference propagation (e.g. active-row spread) between chi layers. The anchor is the lane-0 chi formula; the row map c is proved equal to the chi bit formula, but no lane-word to row-bit transport inside EthLib State is formalized. Boomerang probability readings (count/32 per row) are the standard quartet interpretation stated in the claim, not a separate probabilistic formalization."
+}
