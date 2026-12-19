@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: VCVio SHA-2 MGF1 exact frontier - exact size, prefix consistency across blocks, one counter block appended at a time",
+  "claim": "For the VCVio MGF1 mask expansions with SHA-256 (32-byte blocks) and SHA-512 (64-byte blocks), for every seed and output length: the output size is exactly the requested length; a shorter output is exactly the initial extract (prefix) of every longer output, including across block boundaries; and extending by one full block appends exactly the hash of the seed concatenated with the big-endian 32-bit block counter, with no other bytes.",
+  "novelty": "Upstream VCVio Sha2 defines mgf1 and mgf1Sha512 as counter-mode hash expansions and proves only the digest sizes of the underlying hashes. The exact output size at every length, prefix consistency between different requested lengths, and the one-block append recursion identifying each block as the hash of seed and big-endian counter are not stated upstream.",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms.Sha2 module",
+      "relationship": "Upstream definitions of sha256, sha512, u32be, mgf1 and mgf1Sha512 with digest-size lemmas only; MGF1 output size, prefix consistency and block append recursion are not stated upstream."
+    },
+    {
+      "reference": "RFC 8017 Appendix B.2.1 (MGF1)",
+      "relationship": "Specification of counter-mode mask generation; no formal statement about the VCVio implementation, its exact sizes or prefix behaviour."
+    },
+    {
+      "reference": "SHAKE/XOF squeeze prefix-consistency results (pq-theory)",
+      "relationship": "Prefix laws for Keccak sponge squeezing at arbitrary rates; no SHA-2 counter-mode expansion, no seed-plus-counter block identification."
+    },
+    {
+      "reference": "Credited SLH-DSA / hash-based signature pieces (research branch)",
+      "relationship": "Scheme-level security statements using SHA-2 instantiations; the deterministic MGF1 size, prefix and block recursion laws for arbitrary seeds and lengths are not stated there."
+    }
+  ],
+  "research_direction": "T1 hash-based signatures: exact size, prefix and counter-block frontier of the VCVio SHA-2 MGF1 expansions.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Upstream MGF1 definitions had no size, prefix or block-recursion lemmas; the counter fold characterization was missing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-sha2-mgf1-prefix-block-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-sha2-mgf1-prefix-block-frontier.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: collision scan, formalization and proof."
+  },
+  "limitations": "Deterministic expansion laws only: no pseudorandomness, collision-resistance or unforgeability claim. Block counters are truncated to 32 bits exactly as in the upstream definition, so counters differing by a multiple of 2^32 produce the same block input."
+}
