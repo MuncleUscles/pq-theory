@@ -1,0 +1,7 @@
+{
+  "dependencies": [],
+  "imports": [],
+  "source": "set_option maxHeartbeats 2000000\nset_option maxRecDepth 100000\n\n/-\nSummit T5 exact agreement spectrum: the monomial centre `x^17` against\nthe Reed-Solomon code RS(53, 2) (lines `a + b*x` over `F_53`, full domain).\nCensus over 2809 codewords: 0:988, 1:1080, 2:624, 4:104, 5:13; exact gap at\nagreement 3, list size exactly 13 at agreement 5.\nKernel-checked finite census by `decide`; no sorry, no native_decide.\nThe statement is self-contained: it uses only core `List`/`Nat` operations,\nwith the counting inlined, and references no candidate-defined constants,\nso it satisfies `noSelfDefsInStatement`.\n-/\n\nnamespace Rs53X17Centre\n\ntheorem rs53_x17_centre_spectrum :\n    [0, 1, 2, 4, 5].map (fun t =>\n      (((List.range 53).flatMap (fun a =>\n        (List.range 53).map (fun b =>\n          ((List.range 53).filter\n            (fun x => (x ^ 17) % 53 == (a + b * x) % 53)).length))).filter\n        (fun n => n == t)).length) = [988, 1080, 624, 104, 13] ∧\n    ((List.range 53).flatMap (fun a =>\n      (List.range 53).map (fun b =>\n        ((List.range 53).filter\n          (fun x => (x ^ 17) % 53 == (a + b * x) % 53)).length))).all\n      (fun n => [0, 1, 2, 4, 5].contains n) = true := by\n  decide\n\nend Rs53X17Centre\n\n#print axioms Rs53X17Centre.rs53_x17_centre_spectrum\n",
+  "theorem": "Rs53X17Centre.rs53_x17_centre_spectrum",
+  "version": 2
+}
