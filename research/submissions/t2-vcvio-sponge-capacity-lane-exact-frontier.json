@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: VCVio Keccak sponge capacity-lane exact frontier: lane determined by one squeeze block iff 8(j+1) <= rate",
+  "claim": "Contribution.sponge_capacity_lane_exact_frontier proves the exact capacity-lane determination frontier of the pinned VCVio Keccak sponge squeeze (VCVio.Algorithms.Keccak.squeeze, Policy v7 VCVio@de1c84d6) with no private wrapper definition in the root statement. Conjunct 1 (exact dichotomy, no extra hypotheses): for every rate and every 25-lane state s and lane j < 25, lane j is determined by one squeeze block of rate bytes (every 25-lane state t with squeeze t rate = squeeze s rate has t[j]! = s[j]!) iff the whole lane lies inside the rate, 8*(j+1) <= rate; a partially leaked lane is never determined, witnessed by flipping the first unleaked byte of the lane. Conjunct 2 (concrete capacity boundary): at the SHAKE256/Keccak-256 rate 136 exactly lanes j < 17 are determined and the 8 capacity lanes 17..24 are hidden; at the SHAKE128 rate 168 exactly lanes j < 21 are determined and the 4 capacity lanes 21..24 are hidden. This is the exact per-block information boundary behind the T2 sponge distinguisher capacity ledger: one squeeze block leaks precisely the rate lanes and nothing of any capacity or boundary lane.",
+  "novelty": "Candidate review dated 2026-12-16 (three gates): live bricks queries on the pq-theory track (482 indexed bricks) for Keccak.squeeze and capacity-lane returned 0 matches (squeeze returned 5 abstract sponge-squeeze bricks, none over the pinned VCVio Keccak squeeze); GitHub PR search in MuncleUscles/pq-theory for VCVio.Algorithms.Keccak and for Keccak.squeeze returned 0 results; the local merged-submission ledger snapshot (620 items) contains no VCVio squeeze lane-determination result. Closest prior work: open PR #1988 (abstract EthLib rate/capacity squeeze-orbit recovery dichotomy) and open PR #1649 (EthLib free-start slice-image frontier at Keccak-256 rate/capacity); neither classifies, over the pinned VCVio squeeze function itself, exactly which of the 25 lanes one squeeze block determines at every rate, including the sharp partial-lane boundary and the concrete SHAKE128/SHAKE256 capacity-lane counts. The upstream VCVio module proves only squeeze_size and prefix consistency (KeccakPrefix), no determination frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1988",
+      "relationship": "Open abstract EthLib sponge squeeze-orbit recovery frontier: two outputs recover the state iff the rate output of the permutation separates capacities. Abstract rate/capacity states and orbit observations; this bundle classifies lane determination by a single block of the pinned VCVio.Algorithms.Keccak.squeeze at every rate, with the partial-lane sharp boundary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1649",
+      "relationship": "Open EthLib free-start slice-image frontier at Keccak-256 rate/capacity over abstract Fin R x Fin C states. Fibre/slice counting for controlled slices; not the exact determined-lane classification of the concrete VCVio squeeze, and no SHAKE128 rate-168 boundary."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Algorithms/KeccakPrefix.lean",
+      "relationship": "Upstream prefix consistency of multi-block SHAKE output (take_toList_squeezeXof/shake256/shake128). Prefix stability only; no lane determination or capacity-hiding classification."
+    }
+  ],
+  "research_direction": "Summit T2: exact capacity-lane determination frontier of the pinned VCVio Keccak sponge squeeze at every rate, SHAKE128/SHAKE256 capacity boundary.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Reviewed the pq-theory T2 territory (Keccak differential/sponge distinguishers) and ran the three dedup gates on 2026-12-16: live bricks queries (Keccak.squeeze/capacity-lane: 0 of 482 indexed bricks), GitHub PR search (VCVio.Algorithms.Keccak: 0 results), and the local merged-submission ledger snapshot (no match). Proof written from scratch in Lean 4.36.0 importing VCVio.Algorithms.Keccak, verified locally against the pinned VCVio checkout (de1c84d6): lean --trust=0 exit code 0, axioms propext, Classical.choice, Quot.sound only. The upstream squeeze definition is used through its byte equation; no upstream match is unfolded.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Keccak sponge rate/capacity parameters (SHAKE128 rate 168, SHAKE256 rate 136) whose exact lane-determination boundary this bundle formalizes over the pinned VCVio squeeze.",
+        "priority_evidence": "Published 2015, predating this submission."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-vcvio-sponge-capacity-lane-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t2-vcvio-sponge-capacity-lane-exact-frontier.json --lean. The selected theorem is Contribution.sponge_capacity_lane_exact_frontier. Locally verified against the pinned VCVio checkout (de1c84d6) with Lean 4.36.0 --trust=0 (exit code 0; #print axioms gives propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1D455d22292785FDFcbb275c5d89B4c82F32C0Aa",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Selected the uncovered VCVio Keccak squeeze capacity-lane determination frontier after dated dedup review across live bricks, GitHub PR search and the merged ledger; wrote the full Lean proof (byte extraction, first-unleaked-byte flip witness for the sharp boundary, byte-wise lane reconstruction inside the rate, SHAKE128/SHAKE256 capacity instances) and verified it locally under Lean 4.36.0 --trust=0 with the allowed axiom set."
+  },
+  "limitations": "Single squeeze block only: multi-block squeezeXof output after f1600 permutation steps, absorb/padding behaviour, differential trail weights and QROM security of a concrete scheme are not addressed. Determination is exact equality of the lane among all 25-lane states with the same squeeze block; states are required to have size exactly 25, matching the Keccak-f[1600] state geometry. Reserve package held locally under the intake cap while PR #1789 is in adjudication; not yet opened as a PR."
+}
