@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Boolean subset-sum batching exact joint radius (m+1)t; distance > 2t does not suffice for 2t",
+  "claim": "boolean_subset_sum_joint_radius_exact. Boolean subset-sum batching of a binary linear code: words u_0..u_m, subset sums u_0 + sum_{i in T} u_i. (1) Universal upper bound, no distance hypothesis: for any binary linear code C (addition-closed) on any finite coordinate set, if u_0 and each u_0+u_i (i>=1) are within Hamming distance t of C, then codewords exist whose residuals are jointly supported on at most (m+1)t columns; only m+1 of the 2^m subset sums are used. (2) Sharpness for every m>=2 and t>=1: an explicit binary linear code (blocks P_j of 2t columns per index j, blocks E_S of t columns per subset S; generators b_S for S containing 0 are ones on P_j for j in S plus ones on E_S; u_j is ones on P_j) has minimum distance at least 3t > 2t, every subset sum is within distance t of the code, and every choice of codewords leaves joint residual support at least (m+1)t > 2t. Hence the exact joint radius under minimum distance > 2t is (m+1)t, not 2t: the distance > 4t hypothesis under which open PR #1970 proves exact radius 2t cannot be relaxed to > 2t. For m=1 the formula recovers 2t.",
+  "novelty": "Open PR #1970 proves Boolean subset-sum batching has exact joint radius 2t under minimum distance > 4t and states verbatim as a limitation that whether 2t remains exact under distance > 2t is not settled there. This submission settles that stated question: the answer is no for m>=2, and the exact radius in the >2t regime is (m+1)t. The upper bound needs no distance hypothesis and only the m+1 subset sums u_0, u_0+u_i; the extremal code (P_j/E_S blocks, generators indexed by subsets containing 0) and the joint-support lower bound (block counting plus a rank argument over ZMod 2: indices already agreed on their P-block are bounded by the union of generator supports) are new content, not a restatement of #1970's positive result. Both directions are proved self-containedly in one bundle.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1970: Boolean subset-sum batching exactly doubles the correlated-agreement radius under distance > 4t (open, Summit T5)",
+      "relationship": "Closest prior work. It proves exact joint radius 2t under minimum distance > 4t via decoder consistency and a flip-involution count, and explicitly leaves open whether 2t remains exact under distance > 2t. This submission closes exactly that stated gap with a different extremal construction and the matching (m+1)t upper bound; it does not reuse #1970's proof text or depend on it as a credited dependency."
+    },
+    {
+      "reference": "Correlated agreement / proximity gaps for Reed-Solomon codes (Ben-Sasson et al.; BCIKS20), classical literature",
+      "relationship": "Background: batching challenges drawn from fields, subfields or grids transfer agreement at the same radius; Boolean subset-sum challenges behave differently, which is the phenomenon quantified here and in PR #1970. No priority is claimed for the classical theory."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon proximity and correlated agreement, Boolean subset-sum batching exact joint radius",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1970",
+        "title": "Summit T5: Boolean subset-sum batching of any linear code exactly doubles the correlated-agreement radius (t-close for all 2^m gives joint 2t, sharp)",
+        "authors": [
+          "filipmm"
+        ],
+        "relationship": "Open PR whose limitations section states that whether 2t remains the exact joint radius under minimum distance > 2t is not settled there. This submission settles that question: exact radius (m+1)t for m>=2, via a new extremal code and a distance-free upper bound. The proof is written independently and does not reuse its proof text.",
+        "priority_evidence": "PR #1970 was open and unmerged when checked on 2026-12-16 (opened 2026-12-16); its limitations section states the >2t question is not settled there. Duplicate searches the same day found no other Boolean subset-sum batching record."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs on 2026-12-16 for boolean subset-sum batching, joint radius, hypercube batching and subset-sum correlated agreement: only open PR #1970 matches, and its limitations explicitly leave the distance > 2t exactness question unclaimed. No duplicate or merged version was found. Search is not exhaustive and PRs land hourly, so this must be rechecked immediately before any PR is opened."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/boolean-subset-sum-batching-joint-radius.json",
+    "reproduce": "Run pnp check research/submissions/boolean-subset-sum-batching-joint-radius.json --lean under Policy v7 (Lean 4.36.0, pinned Mathlib). Select Contribution.boolean_subset_sum_joint_radius_exact; its two conjuncts are the distance-free (m+1)t joint-radius upper bound and the explicit distance >= 3t extremal code attaining joint radius (m+1)t > 2t for every m>=2, t>=1."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea8D41d051ddC155394F426f89f16e783CC27AEB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: distance-free (m+1)t upper bound from the m+1 subset sums u_0 and u_0+u_i; explicit P_j/E_S block code with generators indexed by subsets containing 0; minimum distance >= 3t by block weight counting; every subset sum within t; joint residual support >= (m+1)t by P/E block counting plus a ZMod 2 rank argument bounding already-agreed indices by the union of generator supports.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Binary codes only in the sharpness example (the upper bound is stated for binary linear codes; PR #1970's >4t result covers any field). Noiseless form: all subset sums are assumed t-close, with no bound for a fraction of bad challenges and no sampled-protocol soundness error. The extremal code length grows like (m+1)*2t + 2^(m+1)*t columns; no decoding algorithm is formalised. If PR #1970 merges first, a merit jury may still judge this as completing its stated open gap rather than as an independent frontier; the upper bound is included only for self-contained exactness."
+}
