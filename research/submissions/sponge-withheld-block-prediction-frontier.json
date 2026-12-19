@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-withheld-block-prediction-frontier.json",
+    "reproduce": "Run the trusted open-agent Lean checker on the artifact bundle; locally verified with Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: exact joint law, optimal-guess classification and posterior success probability for a withheld middle squeeze block given both observed neighbours, with pinned VCVio SHAKE256 instantiation."
+  },
+  "title": "T2 sponge distinguisher (B3): exact withheld-block prediction frontier - optimal guess avoids both neighbours, success c/(rc-2) (formal)",
+  "claim": "T2 sponge distinguisher ladder (B3): three consecutive squeeze states of a sponge with rate alphabet Fin r and capacity alphabet Fin c are pairwise distinct (permutation orbit). The observer sees the rate blocks a and d of the first and third states; the middle rate block b is withheld. The formal result proves the exact prediction frontier: the joint count of completions is c(c-1)(c-2) when a=b=d, c^2(c-1) when exactly one equality holds among a=b, b=d, a=d, and c^3 when all three blocks differ; for c>=2 the optimal guess is exactly any value different from both neighbours a and d (strictly better than guessing a neighbour), and the optimal posterior success probability is exactly c/(rc-2), independent of whether the neighbours are equal, beating blind guessing 1/r by exactly 2/(r(rc-2))>0 for r>=3. Instantiated at the pinned VCVio SHAKE256 parameters (rate 1088 bits, capacity 512 bits) the advantage is 2^512/(2^1088*(2^1088*2^512-2)). So a withheld squeeze block leaks exactly this much to a two-sided neighbour observer: neighbour values are never optimal guesses.",
+  "novelty": "First exact two-sided withheld-block prediction frontier for sponge squeezing. Prior sponge distinguisher results price transcript tests (capacity birthday, duplex/feedback/state-fork advantage, reseeding healing, preimage probes) or one-sided next-block prediction from a single observed block. Here both neighbours of a withheld middle block are observed, the joint completion law is exact in all three equality regimes, the optimal guesses are classified exactly (precisely the values different from both neighbours), and the posterior success probability c/(rc-2) is shown independent of neighbour equality - a cancellation no one-sided or transcript-test result gives.",
+  "prior_art": [
+    {
+      "reference": "Sponge squeeze next-block prediction exact frontier (own PR #829, closed unmerged)",
+      "relationship": "That was one-sided: predict the next block from one observed block, least-frequent rate optimal. Here the middle block is withheld with both neighbours observed; the optimum is any non-neighbour value and success c/(rc-2) is independent of neighbour equality."
+    },
+    {
+      "reference": "Sponge capacity birthday distinguisher and joint rate-capacity collision spectrum (merged pq-theory)",
+      "relationship": "Those bound collision/distinguishing success over many absorb queries. This is exact single-block prediction from two-sided squeeze observations, with a classified optimal strategy."
+    },
+    {
+      "reference": "Sponge state-fork / feedback-duplex torsion advantage frontiers (own credited pq-theory)",
+      "relationship": "Those compute optimal distinguisher advantage for fork/feedback transcript experiments. No transcript test here: the object is the posterior law of one withheld block given its two neighbours."
+    },
+    {
+      "reference": "Sponge reseeding/healing capacity frontier (merged pq-theory)",
+      "relationship": "That prices entropy injection after compromise. Here nothing is compromised or reseeded; the leak is purely from observing both squeeze neighbours of a withheld block."
+    },
+    {
+      "reference": "One-block sponge preimage probe exact frontier (merged pq-theory, T2.5)",
+      "relationship": "That prices inverting one observed block. This prices predicting an unobserved middle block from its two observed neighbours, a different experiment with a different exact law."
+    }
+  ],
+  "research_direction": "Summit T2 sponge distinguisher (B3): exact squeeze-observation prediction frontiers in the random-permutation model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-19: local novelty index queries sponge withheld block prediction / withheld neighbours guessing (nearest merged preimage-probe and reseeding frontiers, different experiments); GitHub PR search on MuncleUscles/pq-theory for sponge withheld, sponge interpolation, squeeze predict (0 hits) and sponge prediction (only own closed unmerged one-sided #829, distinguished in prior_art); slug sponge-withheld-block-prediction-frontier unoccupied. Anchor VCVio.Algorithms.Keccak.shake256_size in live policy libraries (VCVio pin 27feb655)."
+  },
+  "limitations": "Ideal-permutation model: the three squeeze states are distinct orbit states with uniform capacity completions; including the pre-squeeze start state changes counts by the constant factor rc-3 and does not change the posterior. Optimality needs c>=2 and the strict advantage over blind guessing r>=3. No Keccak-specific structure beyond pinned SHAKE256 rate/capacity parameters."
+}
