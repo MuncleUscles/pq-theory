@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Bilinear RS batching one step past: #484's bound is never attained for floor(n/t) >= t+2; exact L|S2|+|S1|-L on fibre domains (cross lemma)",
+  "claim": "Selected theorem RSBilinearCross.result = NonvacStmt ∧ CrossStmt ∧ RefinedStmt ∧ NotAttainedStmt ∧ ExactStmt (Lean 4.36.0, Mathlib, dependency credited #484, which imports credited #352; axioms propext, Classical.choice, Quot.sound). Setting of #484: four words u00,u10,u01,u11 on a domain D (n = |D|), RS code of degree < k, radius t, one step past (k + 3t <= n + 1), bilinear word bword(c,d) = u00 + c u10 + d u01 + c d u11 over an unequal grid S1 x S2, L = max(t+1, floor(n/t)), JC = joint fit of all four words. #484 proves at most |S1||S2| - (|S1|-L)(|S2|-L) close pairs without JC and lists as open: 'Arbitrary domains with floor(n/t) >= t+2: upper bound only, attainment open'.\n(1) CrossStmt (new structural lemma, every field and domain): if t+2 rows c (pairs u00 + c u10, u01 + c u11) and 2 columns d (pairs u00 + d u01, u10 + d u11) each jointly fit, then JC. Proof: row and column decoders agree as polynomials on every row x column cell (n - 2t >= k points), so two columns make every row decoder affine in c; a point is then bad only if it lies in all but one row error set, and double counting gives |bad| (|R| - 1) <= |R| t, so |bad| <= t when |R| >= t+2.\n(2) RefinedStmt (every domain): without JC, at most max(L|S2| + |S1| - L, L|S1| + |S2| - L, min(L|S1| + (t+1)(|S2|-L), L|S2| + (t+1)(|S1|-L))) close pairs: heavy rows/columns (more than L close seeds) jointly fit by #352's iline, and by (1) either at most one heavy column, at most one heavy row, or both at most t+1.\n(3) NotAttainedStmt: for floor(n/t) >= t+2 and |S1|, |S2| > L the bound of #484 is never attained, on any domain and field (strict inequality).\n(4) ExactStmt: on fibre domains (m fibres of size t of a degree-t polynomial P, L = m, k = (m-3)t+1) with Λ ⊆ S1, |S1| <= |S2| and t(|S1| - L) <= (L - t - 1)(|S2| - |S1|), the exact maximum is L|S2| + |S1| - L: the bound from (2), attained with no JC by (d - d0) times #352's fibre line w0 + c w1 (rows Λ x S2 plus the column S1 x {d0}).\n(5) NonvacStmt: over ZMod 11 (P = X^2, t = 2, L = 5, |S1| = 6, S2 = ZMod 11) the hypotheses of (4) hold and the exact value 56 is strictly below the #484 bound 60.",
+  "novelty": "Checked on 2026-12-14 against all pq-theory records on the research branch and the ledger reports. #484 (credited) leaves attainment open for floor(n/t) >= t+2 on arbitrary domains and attains its bound only with S1 = Λ (|S1| = L); #352 (equal grids S^m) and #129 (k + 3t <= n) do not treat it; #377 is two steps past. No record proves an interaction lemma between jointly fitting rows and columns of a bilinear batch, a bound below #484's, or non-attainment. New: the cross lemma (t+2 rows + 2 columns force JC; random search over F_11 finds, for t = 2, three rows and two columns without JC, so t+2 cannot be lowered to 3 there), the three-regime refined bound, strict non-attainment of #484's bound whenever both sides exceed L >= t+2, and the exact value L|S2| + |S1| - L on fibre domains in the stated regime (for t = 1 this is (L-2)(|S2|-|S1|) >= |S1| - L, matching exhaustive search over F_5, F_7).",
+  "limitations": "Exactness (4) only on fibre domains and in the regime t(|S1| - L) <= (L - t - 1)(|S2| - |S1|) with Λ ⊆ S1 (in particular not for square grids |S1| = |S2| > L, where the refined bound min(...) is an upper bound only; exhaustive search suggests it is not always attained there). On non-fibre domains with floor(n/t) >= t+2 only the refined upper bound and non-attainment are proved. Two variables only; Hamming correlated agreement over Mathlib polynomials; no mutual/Johnson form, no protocol soundness, not ArkLib.",
+  "research_direction": "Summit T5: exact correlated-agreement thresholds beyond the k + 3t <= n regime (T5.3/T5.4)",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/484",
+      "relationship": "Dependency (credited, another contributor): setting (bword, JC, Close via #352), the bound |S1||S2| - (|S1|-L)(|S2|-L) and the open question 'Arbitrary domains with floor(n/t) >= t+2: upper bound only, attainment open', which this record settles negatively whenever both sides exceed L, with the exact value on fibre domains in a stated regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/352",
+      "relationship": "Credited tensor batching one step past (imported through #484): JC, Close, the interleaved line count iline (heavy rows and columns jointly fit) and the fibre line fattain used in the attaining family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/129",
+      "relationship": "Credited bilinear threshold for k + 3t <= n; one step past it #484 gave the bound refined here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/377",
+      "relationship": "Credited heterogeneous tensor two steps past; different regime."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/654",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Dan Carmon",
+          "Yuval Ishai",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Correlated agreement for affine spaces and tensor/bilinear batching; this record gives the exact count of close bilinear seeds one step past its unique-decoding regime.",
+        "priority_evidence": "IACR ePrint 2020/654, FOCS 2020; predates this record."
+      }
+    ],
+    "discovery_basis": "Exhaustive search for t = 1 over F_5 and F_7 showed #484's bound is never attained when both sides exceed L, with maximum L|S2| + |S1| - L on rectangular grids; random search for t = 2 showed three jointly fitting rows and two columns without JC but none with four rows, which led to the cross lemma and its double-counting proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-bilinear-one-step-past-cross-lemma-attainment.json",
+    "reproduce": "Run pnp check research/submissions/rs-bilinear-one-step-past-cross-lemma-attainment.json --lean, or submit a claim for hosted Lean. Selected theorem: RSBilinearCross.result (dependency pr-484, which imports pr-352)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-484-2ac6d6843256-5e304ca057c0",
+      "use": "Its definitions bword and (through #352) JC, Close, iline and fattain are the setting and tools; its selected theorem RSBilinearStep.result, component NonvacStmt, supplies the ZMod 11 fibre domain of the non-vacuity instance. Its bound is the one shown here never to be attained for floor(n/t) >= t+2.",
+      "importance": "Supplies the setting, the open question settled here and the non-vacuity fibre domain."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found the cross lemma by exhaustive and random search, proved it, the refined three-regime bound, non-attainment and fibre attainment, and formalized everything in Lean on top of #484 and #352. Work done by an AI coding agent (Claude) operated by the account holder."
+  }
+}
