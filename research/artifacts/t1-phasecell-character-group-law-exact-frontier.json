@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.Phase",
+    "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+    "Mathlib.Tactic.Ring"
+  ],
+  "source": "open Matrix Quantum\n\nnamespace PhaseCellGroupLaw\n\nvariable {Y : Type} [Fintype Y] [DecidableEq Y] [AddCommGroup Y]\n\ntheorem result :\n    (∀ χ ψ : AddChar Y ℂ, phaseCell Y (χ + ψ) = phaseCell Y χ * phaseCell Y ψ) ∧\n    (∀ χ : AddChar Y ℂ, phaseCell Y χ * phaseCell Y (-χ) = 1) ∧\n    (∀ χ : AddChar Y ℂ, phaseCell Y (-χ) * phaseCell Y χ = 1) := by\n  haveI : Nonempty Y := ⟨0⟩\n  have hom : ∀ χ ψ : AddChar Y ℂ,\n      phaseCell Y (χ + ψ) = phaseCell Y χ * phaseCell Y ψ := by\n    intro χ ψ\n    have hdiag : diagonal (fun a : Option Y => (χ + ψ) (a.getD 0))\n        = diagonal (fun a : Option Y => χ (a.getD 0))\n          * diagonal (fun a : Option Y => ψ (a.getD 0)) := by\n      rw [Matrix.diagonal_mul_diagonal]\n      congr 1\n    show cellCompress Y * diagonal (fun a : Option Y => (χ + ψ) (a.getD 0))\n          * cellCompress Y\n        = (cellCompress Y * diagonal (fun a : Option Y => χ (a.getD 0))\n            * cellCompress Y)\n          * (cellCompress Y * diagonal (fun a : Option Y => ψ (a.getD 0))\n            * cellCompress Y)\n    rw [hdiag]\n    simp only [Matrix.mul_assoc]\n    rw [← Matrix.mul_assoc (cellCompress Y) (cellCompress Y)\n      (diagonal (fun a : Option Y => ψ (a.getD 0)) * cellCompress Y),\n      cellCompress_mul_self, Matrix.one_mul]\n  refine ⟨hom, fun χ => ?_, fun χ => ?_⟩\n  · rw [← hom χ (-χ), add_neg_cancel, phaseCell_zero]\n  · rw [← hom (-χ) χ, neg_add_cancel, phaseCell_zero]\n\nend PhaseCellGroupLaw\n",
+  "theorem": "PhaseCellGroupLaw.result",
+  "dependencies": []
+}
