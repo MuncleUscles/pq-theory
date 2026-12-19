@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: expander-code unique-neighbor flip-decoding exact frontier: D|S|+|U| >= 2|N(S)| sharp, equality iff non-unique constraints exactly double (formal)",
+  "claim": "Exact unique-neighbor flip-decoding frontier for expander (Tanner) codes (theorem UniqueNeighbor.result). L = code positions, R = local constraints, adj l r = l participates in r, every position in exactly D constraints, S = error positions. Nbr adj S = constraints touching S; Uniq adj S = unique neighbors, incident to exactly one error. Exact frontier, 0 hypotheses beyond D-regularity: D*|S| + |Uniq adj S| >= 2*|Nbr adj S|, i.e. |Uniq adj S| >= 2*|Nbr adj S| - D*|S|; equality iff every non-unique neighbor is incident to exactly two errors; expansion 2*|Nbr adj S| > D*|S| forces a unique neighbor, and the threshold is sharp (K_{2,2} with S = L attains equality with no unique neighbor: expansion exactly D|S|/2 does not force flip progress). Flip detection: if local code C r has distance at least two at l0 (local codewords agreeing on every neighbor except possibly l0 agree on the whole constraint), w in C r, and received y differs from w at l0 but agrees on every other neighbor, then y not in C r: a unique-neighbor constraint always detects its single error, the progress step of Sipser-Spielman flip decoding. Expansion factor 1/2 is thus the exact frontier for guaranteed flip progress, equality classified as exactly-double incidence. Proof: edge counting D*|S| = sum of error incidences, 1 for unique neighbors, at least 2 otherwise. Verbatim Lean definitions and statement (inside namespace UniqueNeighbor, open Finset, variables {L R : Type*} [Fintype L] [Fintype R] [DecidableEq L] [DecidableEq R]):\n/-- Neighbour set of an error set `S` in a bipartite incidence graph. -/\ndef Nbr (adj : L → R → Prop) [DecidableRel adj] (S : Finset L) : Finset R :=\n  S.biUnion (fun l => univ.filter (adj l))\n\n/-- Unique neighbours: constraints incident to exactly one vertex of `S`. -/\ndef Uniq (adj : L → R → Prop) [DecidableRel adj] (S : Finset L) : Finset R :=\n  (Nbr adj S).filter (fun r => (S.filter (fun l => adj l r)).card = 1)\ntheorem result (adj : L → R → Prop) [DecidableRel adj] (D : ℕ)\n    (hdeg : ∀ l, (univ.filter (adj l)).card = D) (S : Finset L) :\n    D * S.card + (Uniq adj S).card ≥ 2 * (Nbr adj S).card\n    ∧ (D * S.card + (Uniq adj S).card = 2 * (Nbr adj S).card ↔\n        ∀ r ∈ Nbr adj S, r ∉ Uniq adj S →\n          (S.filter (fun l => adj l r)).card = 2)\n    ∧ (2 * (Nbr adj S).card > D * S.card → (Uniq adj S).Nonempty)\n    ∧ (∀ (C : R → Set (L → Bool)) (w y : L → Bool) (r : R) (l₀ : L),\n        (∀ u ∈ C r, ∀ v ∈ C r,\n          (∀ l, adj l r → l ≠ l₀ → u l = v l) → ∀ l, adj l r → u l = v l) →\n        w ∈ C r → adj l₀ r → y l₀ ≠ w l₀ →\n        (∀ l, adj l r → l ≠ l₀ → y l = w l) → y ∉ C r)\n    ∧ ∃ (adj' : Fin 2 → Fin 2 → Prop) (_ : DecidableRel adj'),\n        (∀ l, (univ.filter (adj' l)).card = 2) ∧\n        2 * (Finset.univ : Finset (Fin 2)).card + (Uniq adj' Finset.univ).card =\n          2 * (Nbr adj' Finset.univ).card ∧ (Uniq adj' Finset.univ) = ∅ := by :=",
+  "novelty": "We determine the exact expansion threshold at which an error set in an expander (Tanner) code is forced to have a unique-neighbor constraint, the progress step of Sipser-Spielman flip decoding: |Uniq| >= 2|Nbr| - D|S| with equality iff every non-unique neighbor sees exactly two errors, so expansion above D|S|/2 forces a single-error constraint and expansion exactly D|S|/2 does not (K_{2,2} attains equality with no unique neighbor), plus the matching statement that a distance-at-least-two local code always detects the single error at a unique neighbor. This is a different frontier from the open expander-code distance result (#1263), which bounds codeword support via expansion gamma and local distance delta and says nothing about decoding progress or unique neighbors, and from the expander mixing lemma (#1066), a spectral discrepancy bound with no incidence-count frontier or equality classification. It is also distinct from Reed-Solomon peeling (#1148, #1630), where stopping sets are classified for erasure decoding of one specific algebraic code; here the incidence graph and local codes are arbitrary, the quantity is the unique-neighbor count, and the equality case is exactly-double incidence. No credited slug or open/merged PR on this track mentions unique neighbors, flip decoding, or Sipser-Spielman decoding (checked 2026-12-15); the frontier is exact with no expansion, randomness, or local-distance hypothesis beyond D-regularity.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1263",
+      "relationship": "Open expander-code exact distance frontier: expansion gamma and local distance delta force empty support iff delta*gamma >= degree. A distance/support statement; it does not count unique neighbors, classify flip-decoding progress, or give the D|S|+|U| >= 2|N(S)| frontier or its exactly-double equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1066",
+      "relationship": "Closed expander mixing lemma: spectral gap bounds edge discrepancy. Spectral, not incidence-counting; no unique-neighbor frontier, no equality classification, no flip-detection statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1148",
+      "relationship": "Closed exact Reed-Solomon peeling frontier: stopping pair iff equal parity supports. Erasure peeling for one algebraic code; our result is for arbitrary D-regular incidence with arbitrary local codes and classifies unique-neighbor flip progress, not RS stopping sets."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Expander_code",
+      "relationship": "Expander codes and Sipser-Spielman flip decoding background: unique neighbors drive the flip algorithm. The exact threshold 2|Nbr| > D|S| with equality iff exactly-double incidence, formalized here, is not stated there."
+    }
+  ],
+  "research_direction": "T5 codes/proximity: exact unique-neighbor flip-decoding frontier for expander (Tanner) codes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1263",
+        "title": "Summit T5: expander-code exact distance frontier - expansion gamma and local distance delta force empty support iff delta*gamma >= degree (formal)",
+        "authors": [
+          "mahafuzamun943-design"
+        ],
+        "relationship": "Nearest open expander-code result on this track (distance frontier); unique-neighbor flip decoding is a different frontier.",
+        "priority_evidence": "Open pull request #1263 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Expander_code",
+        "title": "Expander code",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background for Sipser-Spielman expander codes and flip decoding; no formalized exact frontier.",
+        "priority_evidence": "Public reference page (checked 2026-12-15)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-15: credited submissions on pq-theory research branch (413 slugs) contain no unique-neighbor/flip/sipser/spielman/tanner slug; GitHub search in repo:MuncleUscles/pq-theory for 'unique neighbor', 'unique-neighbor', 'flip decoding expander' all 0 hits, 'Sipser Spielman' and 'expander code decoding' only #1263 (distance frontier), 'Tanner code' #1263 plus RS peeling #1148/#1630. Nearest neighbours distinguished above. Exhaustive enumeration over all D-regular bipartite incidence graphs with |L|,|R| <= 4 (all error sets S) confirms the frontier, equality classification, and forcing dichotomy before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-expander-unique-neighbor-flip-frontier.json",
+    "reproduce": "Run the pinned verifier on UniqueNeighbor.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms UniqueNeighbor.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Canonical statement size measured locally at 12,233 bytes (limit 32,768). Independent exhaustive enumeration over all D-regular bipartite incidence graphs with |L|,|R| <= 4 and all error sets agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "D-regular incidence only (every position in exactly D constraints) and the flip-detection component assumes the local distance-at-least-two property at the unique coordinate; no expansion hypothesis is made, so the result is the exact threshold for forced unique neighbors rather than a full flip-decoding radius for a specific expander family, and no quantitative near-equality stability is claimed."
+}
