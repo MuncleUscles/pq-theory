@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact ArkLib polyFold composition: two-step fold is product-arity fold iff second challenge is r^n",
+  "claim": "For the pinned ArkLib@08dd9464 polynomial fold Polynomial.FoldingPolynomial.polyFold (ArkLib/Data/Polynomial/SplitFold.lean, the FRI/STIR folding operation folding a message polynomial at arity n with challenge r, used by ProximityGap foldWord at arity 2^k), over any field F, for arities 0 < n and 2 <= m and challenges r s : F: (1) exact coefficient spec: for every f and e, (polyFold f n r).coeff e = sum over i : Fin n of r^i * f.coeff (e*n + i), the challenge-weighted sum of the e-th block of n coefficients; (2) exact composition classification: (for every message polynomial f, polyFold (polyFold f n r) m s = polyFold f (n*m) r) if and only if s = r^n. So iterated folding at arities n then m is exactly the single product-arity fold precisely under the challenge compatibility s = r^n, and no other second challenge works for all messages. Kernel-checked; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "GitHub issue/PR search in MuncleUscles/pq-theory (open and closed) for polyFold returns exactly one hit, merged PR #83 (rs-polynomial-map-folding-correlated-agreement), which proves correlated agreement for a self-defined fibre-interpolation fold along a polynomial map, not a statement about the pinned ArkLib polyFold; searches for splitNth, foldingPolynomial, polyFold composition and iterated folding return zero, and code search for polyFold/splitNth returns zero. The research-branch ledger (539 submissions) contains no polyFold/splitNth slug; its fold entries are soundness/agreement bounds for self-defined folds (e.g. pq-fri-higher-arity-fold-exact-bad-seeds, pq-fri-m-fold-product-criterion-exact-iff). Upstream ArkLib proves the splitNth form of one fold and degree bounds, but no coefficient formula for polyFold and no composition law. This is the exact multi-round folding algebra of the pinned operation itself: coefficient spec plus the sharp challenge-compatibility frontier s = r^n, with necessity witnessed by f = X^n.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/83 (merged, rs-polynomial-map-folding-correlated-agreement)",
+      "relationship": "Credited T5 correlated-agreement soundness for folding along any polynomial map, with the fold defined by fibre interpolation in the submission itself. Distinct: a proximity/soundness bound for a self-defined fold versus the exact algebraic composition law and coefficient spec of the pinned ArkLib polyFold operation; no polyFold composition or challenge-compatibility statement there."
+    },
+    {
+      "reference": "research/submissions/pq-fri-higher-arity-fold-exact-bad-seeds.json (research branch)",
+      "relationship": "Credited exact bad-seed count for one round of m-ary FRI folding of a far word. Distinct: one-round soundness counting over seeds for a self-defined foldM, versus two-step versus product-arity equality of the pinned polyFold for all messages and the iff on the second challenge."
+    },
+    {
+      "reference": "research/submissions/pq-fri-m-fold-product-criterion-exact-iff.json (research branch)",
+      "relationship": "Credited exact agreement iff for a specific m-fold FRI fold of a special rational form on split cyclic orbits. Distinct function, hypotheses and content: agreement threshold for one constructed family versus the unconditional composition classification of ArkLib polyFold at arbitrary arities and challenges."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: exact multi-round folding algebra of the pinned ArkLib polyFold (FRI/STIR fold).",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib Data/Polynomial/SplitFold.lean and FoldingPolynomial.lean: Polynomial.FoldingPolynomial.polyFold and Polynomial.splitNth at pinned commit 08dd9464",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The theorem is stated and proved directly over this pinned declaration, imported via the bundle imports array (ArkLib.Data.Polynomial.SplitFold): polyFold is the folding operation ProximityGap foldWord applies at arity 2^k in the T5 Reed-Solomon proximity-gap ladder.",
+        "priority_evidence": "ArkLib pin 08dd9464aa25b80202f3877103676d59f24aa013 in the track Policy v7 library set; SplitFold.lean polyFold_eq_sum_of_splitNth gives the one-fold split form, FoldingPolynomial.lean defines polyFold via foldingPolynomial (X^k)."
+      }
+    ],
+    "discovery_basis": "Multi-round FRI/STIR folding composes arities multiplicatively, but the challenge relation making two folds equal one product-arity fold is not stated upstream or in the credited ledger, whose fold results are one-round soundness bounds for self-defined folds. The coefficient formula for polyFold makes both directions exact: sufficiency by reindexing blocks k = j*n + i, necessity by testing f = X^n, which folds to X and then to C s versus C (r^n)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-polyfold-composition-exact.json",
+    "reproduce": "Bundle v2 with imports [ArkLib.Data.Polynomial.SplitFold]; compile source with Lean 4.36.0 against ArkLib@08dd9464 (with CompPoly@ab99722d and Mathlib@fc4f59e5) via lean --trust=0, exit 0, and check #print axioms Contribution.polyfold_composition_exact gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "The theorem classifies composition of the pinned polyFold at two arities n, m with 0 < n and 2 <= m over an arbitrary field; for m = 1 every second challenge works (arity-one fold is the identity), which is why m >= 2 is sharp. It is the algebraic folding identity underlying multi-round FRI/STIR, not itself a proximity-gap or correlated-agreement bound, which remain the T5 summit content."
+}
