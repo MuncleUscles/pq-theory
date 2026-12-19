@@ -1,0 +1,52 @@
+{
+  "attribution": {
+    "contributions": "Original formalization and proof of the Merkle authentication-path sibling-substitution exact dichotomy over the pinned Statement.LeanXmss node inputs, with prior-art differentiation against canopy storage, root-binding domain separation, address-tagged path binding and QROM path-binding results.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973"
+  },
+  "claim": "Summit T1 Merkle authentication-path sibling-substitution exact dichotomy over the pinned leanXMSS node hashing input (LeanVM b813e679, Statement.LeanXmss: LeanXmss.thInput, LeanXmss.hashDomainFields with the .node level/index domain, LeanXmss.PublicParameter). The artifact defines enc x s = (x.length zero bytes) ++ 1 :: (x ++ s), a unary length-prefixed ordered-pair payload, and authRoot par H x t, which folds an authentication path t of steps (side, level, index, sibling) by hashing, at each step, the pinned input thInput par (hashDomainFields (.node l i)) (enc left right) under an abstract hash H : List UInt8 -> List UInt8, where (left, right) is (sibling, current) or (current, sibling) according to the side bit. One conjunction, 0 hypotheses. (1) The step equation: authRoot on [] is the leaf, and on a cons step it is authRoot of H applied to exactly that pinned node input. (2) Leaf dichotomy with localized collision: if two leaves x, y fold along the same path t to the same root, then x = y, or there exist a level l, index i and distinct payloads p != p' with H (thInput par (hashDomainFields (.node l i)) p) = H (thInput par (hashDomainFields (.node l i)) p'): every failure of leaf binding along a fixed path is an H-collision at a single pinned node-domain input address. (3) Sibling substitution: replacing the sibling s by s' at the first step (either side, any level/index, same leaf and same remaining path) while keeping the root forces s = s' or the same localized node-input H-collision. (4) If H is injective, the leaf is uniquely determined by path and root. (5) Payload recovery and encoding injectivity: dropping 32 bytes of thInput par (hashDomainFields (.node l i)) (enc x s) recovers enc x s exactly, its length is exactly 32 + (enc x s).length, and enc x s = enc x' s' implies x = x' and s = s'. (6) Sharpness: for every public parameter there are an H, distinct leaves and distinct siblings with equal one-step roots, so the collision alternative in (2) and (3) cannot be removed without a hypothesis on H.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-merkle-authpath-sibling-substitution-exact-dichotomy.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0 with imports [Statement.LeanXmss] (pinned LeanVM b813e679): Contribution.result compiles clean under lean --trust=0 and #print axioms reports only propext and Quot.sound. Locally verified against a core-Lean stub replicating the pinned shapes used by the credited tweak-address proof (HashSig.littleEndianBytes with length n, LeanXmss.TweakFields/tweakFields/HashDomain/hashDomainFields with .node l i = tweakFields 3 0 l i, addressBytes of length 16, PublicParameter as the 16-byte parameter, thInput par f p = hasherInput par (addressBytes f) p with the 16-byte parameter prefix), since importing the full LeanVM library locally is memory-prohibitive. The pinned-input lemmas (drop 32 = payload, length = 32 + payload length) use the same simp shape as the credited PR #1628 proof."
+  },
+  "kind": "lemma",
+  "limitations": "H is an abstract arbitrary function List UInt8 -> List UInt8, not the scheme's concrete hash, and enc/authRoot are definitions in the artifact: the pinned part is the node input layout thInput par (hashDomainFields (.node l i)) payload, not a claim that leanXMSS verification serializes node payloads with this length-prefix encoding or folds paths with this exact function. The dichotomy is exact but conditional in content: without a collision-resistance/injectivity assumption on H it does not assert leaf or sibling uniqueness, and the constant-H witness shows that alternative is real. No QROM bound, no hypertree/layer composition, and no statement about distinct paths, distinct levels/indices, or node-address wrap-aliasing (classified separately in PR #1628) is made.",
+  "novelty": "First pq-theory statement folding a Merkle authentication path through the pinned leanXMSS node input itself: thInput and hashDomainFields have zero hits in the local open+closed pq-theory PR title/body corpus (1126 PRs) and zero hits in GitHub open-PR search for thInput (2026-12-16), no credited slug contains authpath/sibling/thInput/hashDomainFields, and 'sibling substitution' has zero local hits. The new step is the exact dichotomy with the collision localized to distinct payloads at one pinned .node (level, index) thInput address, the first-step sibling-substitution form on both sides, payload recovery from the pinned input layout, and the constant-H sharpness witness, rather than an abstract-tree binding statement or a QROM probability bound.",
+  "prior_art": [
+    {
+      "reference": "Merkle root binding iff leaf/node domain separation (pq-theory PR #529, open at local scan)",
+      "relationship": "That is an abstract Mathlib binary-tree model: injective leaf/node hashes with disjoint ranges make the root map injective, with pruning-fibre counts, and its fixed-path component assumes an injective node hash. This result is over the pinned thInput/hashDomainFields (.node l i) inputs, needs no injectivity or separation hypothesis, and concludes the exact alternative leaf-equal-or-localized-node-input-collision, plus sibling substitution, payload recovery and sharpness, none of which #529 states."
+    },
+    {
+      "reference": "Address-tagged Merkle full leaf-and-path binding and XMSS^MT hypertree extraction (pq-theory PR #618, open at local scan)",
+      "relationship": "That formalizes an abstract address-tagged Merkle model with collision localization and hypertree extraction in pure Lean. This result does not model a hypertree; its steps are literally the pinned Statement.LeanXmss node inputs thInput par (hashDomainFields (.node l i)) payload with a proved length-prefixed payload encoding and 32-byte prefix recovery, and it isolates the sibling-substitution dichotomy for that pinned input layout."
+    },
+    {
+      "reference": "Merkle canopy storage exact frontier (pq-theory PR #905, open at local scan; credited canopy slugs xmss-canopy, t1-adaptive-xmss-mt-public-canopy)",
+      "relationship": "Canopy work is about signer-state storage: antichains of stored nodes, dyadic block partitions and recomputation cost to produce an authentication path. This result is about binding of a given path: what equal roots force on the leaf and on a substituted sibling. No storage, block-size or cost statement is made or reused."
+    },
+    {
+      "reference": "Adaptive two-opening Merkle authentication-path binding in the QROM (pq-theory PR #25, closed; credited slug qrom-adaptive-merkle-path-binding)",
+      "relationship": "That is a quantum random-oracle probability bound for two adversarial openings. This result is deterministic and hypothesis-free for an arbitrary abstract H: equal roots along one fixed pinned-node path force leaf equality or an explicit collision at a pinned .node input. It proves no query bound and assumes no oracle model."
+    },
+    {
+      "reference": "XMSS auth-path direction-binding frontier (open pq-theory PR #1673) and sparse/dependency Merkle frontiers on the pinned EthLib tree (open PRs #1754, #1771)",
+      "relationship": "By title, #1673 varies the path direction/index bits (index flip transplants), while this result fixes side, level, index and the whole remaining path and varies only the sibling value or the leaf. #1754/#1771 concern the EthLib sparse Merkle tree (emptiness, non-membership, dependency counts), a different pinned tree from the leanXMSS .node tweakable-hash input used here."
+    },
+    {
+      "reference": "leanXMSS tweak-address separation/aliasing exact frontier (pq-theory PR #1628, credited)",
+      "relationship": "That classified addressBytes/hashDomainFields collisions and thInput prefix separation. This result reuses only the pinned input layout fact (32-byte prefix, payload recovery) as one component; its subject is the authentication-path fold over .node inputs and the leaf/sibling dichotomy, which #1628 does not state."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Search 2026-12-16: (1) local credited/tree slug corpus (scan_theory tree, 356 research slugs) - authpath 0, sibling 0, thInput 0, hashDomainFields 0, authentication-path 0; merkle 7 (qrom path-binding/tagged-binding, root-fresh-separation, first-rejoin, joint-decoder, trace-commutator, tagged-recording), canopy 2 (xmss-canopy, t1-adaptive-xmss-mt-public-canopy), dichotomy 4 (RS/three-block, unrelated). (2) local open+closed pq-theory PR titles+bodies (1126 PRs) - sibling substitution 0, thInput 0, hashDomainFields 0, authentication path 2 (#905 canopy storage, #529 root-binding domain separation), sibling 3 (#618 address-tagged path binding, #554 multiproof size, #25 QROM path binding), canopy 3. (3) GitHub open-PR search, authenticated helper, 3 queries: 'merkle sibling' 3 hits (#1754 sparse EthLib, #1771 EthLib dependency, #1673 auth-path direction-binding), 'authentication path' 3 hits (#1771, #1872 progressive-spine chunk, #1673), 'thInput' 0 hits. Closest prior cards differentiated in prior_art.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T1 Merkle authentication-path sibling-substitution exact dichotomy over pinned Statement.LeanXmss node inputs",
+  "schema_version": 3,
+  "title": "Summit T1: Merkle authentication-path sibling-substitution exact dichotomy on pinned leanXMSS node inputs (formal)"
+}
