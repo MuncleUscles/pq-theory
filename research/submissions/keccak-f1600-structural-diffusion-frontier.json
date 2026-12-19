@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak-f[1600] structural diffusion frontier, dependency cone 33 then 664-743 then full 1600 at three rounds",
+  "claim": "Proves `keccak_f1600_structural_diffusion_frontier` (core Lean only, imports []): with positions `(x*5+y)*64+z` and `preds` the structural predecessor relation of one Keccak-f[1600] round (theta, rho, pi, chi; iota does not change dependencies), `dep1/dep2/dep3` the iterated dependency masks and `pc` population count, every output position `o < 1600` satisfies `pc (dep1 o) = 33`, `664 <= pc (dep2 o) <= 743`, and `dep3 o = 2^1600 - 1`; both two-round extremes are attained, at lane (2,3) with 664 and lane (1,4) with 743. So structural diffusion is exactly 33 after one round, stays below half the state (at most 743/1600, at least 857 forced-zero input positions per output bit) after two rounds, and first becomes complete at exactly three rounds: no input bit is structurally forced to have zero differential effect on any output bit after three rounds, while after two rounds at least 857 positions per output are forced zero. This is the exact dependency-cone frontier underlying T2 differential-trail support restrictions.",
+  "novelty": "No credited slug and no open or merged PR title states the Keccak dependency-cone sizes or the full-diffusion round threshold: credited/open T2 work covers trail weights, theta kernel/branch, rho-pi orbits, rotational symmetry, chi spectra and chi-layer impossible differentials, none of which computes iterated predecessor cones. The new step is the exact three-round frontier with both two-round extremes, proved by (1) a slice-rotation equivariance theory for the predecessor relation and dependency masks (preds/dep1/dep2/dep3 commute with simultaneous z-rotation, population count is rotation-invariant), reducing all 1600 positions to 25 lane representatives; (2) a verified certificate table of the 25 two-round masks and counts (33; 664..743) checked by decide against the definitions; and (3) a chunkwise rotation certificate showing the three-round cone of every representative is the full mask, transported to all positions by equivariance.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory open PR #23, local diffusion around weight-five Keccak-f states",
+      "relationship": "Local diffusion near specific weight-five states; does not compute dependency cones of arbitrary output bits or the full-diffusion threshold."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #385, exact Keccak rho-pi orbit classification",
+      "relationship": "Orbit structure of rho-pi alone; the present result iterates the full theta/rho/pi/chi predecessor relation and counts cone sizes."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #620, Keccak rotational symmetry, iota sole breaker",
+      "relationship": "Slice-rotation symmetry of the round; here equivariance is proved for the dependency masks themselves and used to transport exact cone counts to all positions."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #396, exact Keccak chi-layer impossible-differential law",
+      "relationship": "One chi layer in isolation; the present forced-zero counts are for two full rounds and the sharp disappearance of forced zeros at three rounds."
+    },
+    {
+      "reference": "G. Bertoni, J. Daemen, M. Peeters, G. Van Assche, The Keccak reference / FIPS 202 SHA-3 standard",
+      "relationship": "Defines theta, rho, pi, chi, iota and the rho offsets used in the predecessor relation; no machine-checked dependency-cone frontier is given there."
+    }
+  ],
+  "research_direction": "Summit T2 (machine-checked Keccak-f[1600] differential trail bounds): exact structural diffusion / dependency-cone frontier constraining trail supports",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keccak_specs_summary.html",
+        "title": "The Keccak sponge function family: specifications summary",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Round function theta/rho/pi/chi/iota and rho offsets formalized as the predecessor relation.",
+        "priority_evidence": "Keccak team specification; FIPS 202 (2015)."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-structural-diffusion-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/keccak-f1600-structural-diffusion-frontier.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack (core Lean only, imports []); locally verified with lean --trust=0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E7D3E82746CBb2d11d50cA12Fe48321c5EB93F3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Designed the structural predecessor relation and dependency masks, proved slice-rotation equivariance and population-count invariance, generated and verified the two-round certificate table and three-round fullness check, and assembled the exact diffusion frontier theorem. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Structural dependency only: a position inside the cone is not guaranteed to influence the output for every input (nonlinear cancellations can occur), so the three-round statement is absence of structurally forced zeros, not a claim that every input bit flips every output bit; conversely positions outside the two-round cone are genuinely forced to have zero effect. Iota is omitted because it does not change dependencies. The two-round counts are certified by decide over the 25 lane representatives together with proved rotation equivariance, not by a closed-form formula in the lane coordinates."
+}
