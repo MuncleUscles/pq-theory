@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: truncated-digest sponge collision distinguisher, exact any-collision advantage iff 2<=q<=s, pair threshold q(q-1)~2stc (formal)",
+  "claim": "TruncatedDigest.truncated_digest_collision_distinguisher proves in core Lean 4.36.0 with imports [] and a baseline-only statement (falling products written out as core List.map/List.range/List.prod; no candidate-defined declaration in the statement) the exact advantage of the truncated-digest collision distinguisher (Summit T2.5). Model: q distinct single-block messages absorbed into a sponge of rate alphabet size s*t and capacity alphabet size c under a uniform random permutation give injective hidden states among s*t*c states; the distinguisher sees only the rate output projected to an s-symbol digest prefix, each prefix value having t*c preimage states, while the ideal random oracle answers independent uniform s-symbol values. (1) Any-collision test: sponge no-collision probability (s)_q*(t*c)^q/(s*t*c)_q versus ideal (s)_q/s^q; over the common denominator the advantage numerator is exactly (s)_q*((s*t*c)^q-(s*t*c)_q), positive iff 2<=q<=s (truncating below q symbols makes collision certain in both worlds and the test blind), and at least (s)_q*(s*t*c)^(q-1) in the positive regime. (2) Colliding-pair count: a fixed pair collides with probability (t*c-1)/(s*t*c-1) in the sponge world versus 1/s ideally, so the expected pair-count advantage is q(q-1)/2*(s-1)/(s*(s*t*c-1)), positive iff q>=2 and s>=2; it reaches 1 only once q(q-1)>=2*(s*t*c-1) and always once q(q-1)>=4*(s*t*c-1) for s>=2, so the birthday threshold sits at q~sqrt(s*t*c) however hard the digest is truncated, while the per-pair advantage (s-1)/(s*(s*t*c-1)) is strictly increasing in the retained alphabet size s. For a 256-bit truncated SHAKE128 digest (s=c=2^256, t=2^1088) the expected pair advantage is below 1 at q=2^799 and at least 1 at q=2^802.",
+  "novelty": "Checked live 2026-12-19 against the pq-theory corpus: 358 open PR titles against research (no truncated-digest collision distinguisher; truncation titles are CompPoly NTT #2062 and EthLib absorbBlock #2322), 573 merged research-branch submission slugs (exact slug zero; truncated slugs only keccak-chi truncated differential/inactive-budget), and GitHub search-API full-text queries (exact slug, \"truncated-digest collision\" sponge, \"truncated digest\" \"colliding pairs\", \"any-collision\" truncated sponge: 0 hits each in issues and code). The nearest items are distinguished in prior_art: the merged all-pairs birthday advantage uses full rate answers over 2q queries, the merged capacity-birthday distinguisher uses untruncated rate-reset extensions, and the closed keyed-sponge truncated-digest item #584 is a one-absorb public-probe optimal test, not a q-query collision statistic. No indexed duplicate found; recheck close to submission.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-all-pairs-exact-birthday-advantage.json",
+      "relationship": "Credited exact advantage of the all-pairs birthday distinguisher on full rate answers (2q answers, rate-reset extensions). Here the observable is a truncated s-symbol digest of q answers: the any-collision advantage gains the blindness dichotomy q>s, and the pair-count threshold is shown independent of the truncation level s."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-birthday-distinguisher.json",
+      "relationship": "Credited explicit 2q-query capacity-birthday distinguisher with untruncated outputs and an exponential lower bound. Here both statistics are exact cleared-denominator identities for truncated outputs, with iff positivity and a two-sided threshold window."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/584",
+      "relationship": "Closed keyed-sponge absorb under public permutation probes with a truncated digest: one absorbed block, optimal test over probe transcripts. Here there are no probes or key; q distinct queries and collision statistics of the truncated answers are classified exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1505",
+      "relationship": "Closed sponge parity-test frontier (odd query counts blind). A different statistic: here collision counts of a truncated digest, whose any-collision blindness is governed by q>s rather than parity of q."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: exact advantage of truncated-digest collision tests and its birthday threshold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own deduplication on 2026-12-19: gh API scan of 358 open pq-theory PR titles against research, research-branch tree listing of 573 merged submission slugs (exact slug zero), and search-API full-text queries (exact slug, truncated-digest collision sponge, truncated digest colliding pairs, any-collision truncated sponge; 0 hits each in issues and code); closest items distinguished in prior_art. Counting formulas verified by independent Python brute force over injective state tuples for (s,t,c,q) in {(2,2,2,2),(3,2,2,3),(2,3,2,3),(4,2,1,3)}: no-collision and expected colliding-pair ratios matched the stated closed forms exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-truncated-digest-collision-distinguisher.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 -DwarningAsError=true (imports []); theorem TruncatedDigest.truncated_digest_collision_distinguisher, axioms propext, Classical.choice, Quot.sound only, statement baseline-only with no candidate-defined declarations. Then run pnp format and pnp check on research/submissions/t2-sponge-truncated-digest-collision-distinguisher.json with the track main-branch .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after open-title, merged-slug and full-text deduplication; derived the exact any-collision advantage numerator and its 2<=q<=s dichotomy, the expected colliding-pair advantage with its two-sided birthday threshold and monotonicity in the retained alphabet size, and the 256-bit truncated SHAKE128 instantiation; verified the counting formulas by Python brute force, formalised the proof in core Lean with imports [] and a baseline-only statement, and verified locally with Lean 4.36.0 --trust=0 (axioms propext, Classical.choice, Quot.sound only). Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Single-block queries and a uniform prefix projection of the rate output only: multi-block messages, adaptive query choice, squeeze trajectories and non-uniform truncation fibers have additional structure not classified here. The any-collision advantage is stated as an exact cleared-denominator numerator and the pair statistic as an exact expectation; no variance, tail bound or optimal-test claim over all Boolean tests is made. The permutation is ideal and uniform and s, t, c are abstract alphabet sizes (256-bit truncated SHAKE128 instantiates s=c=2^256, t=2^1088); no assumption-free security claim for a real hash is made."
+}
