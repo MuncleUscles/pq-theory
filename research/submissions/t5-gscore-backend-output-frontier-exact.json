@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly Guruswami-Sudan gsCore exact backend output frontier - membership iff, empty dichotomy, witness soundness",
+  "claim": "For the pinned CompPoly Guruswami-Sudan core gsCore points ic rc params over any field F, for arbitrary pinned backends ic : GSInterpContext F and rc : GSRootContext F, all points and all parameters with 0 hypotheses: (1) if interpolation returns some Q then gsCore is exactly rc.rootsYDegreeLt Q params.messageDegree, and if interpolation returns none then gsCore is exactly #[]; (2) a message polynomial p is in the output list iff interpolation returns some Q with degreeLt p params.messageDegree and CBivariate.composeY Q p = 0; (3) every output p comes with a ValidInterpolationWitness Q for the points and parameters with degreeLt p params.messageDegree and composeY Q p = 0; (4) the output is empty iff interpolation fails or the interpolated Q has no degree-bounded root, and nonempty iff some interpolated Q has a degree-bounded root; (5) under DistinctXCoordinates, existence of a valid interpolation witness forces interpolation to succeed returning a valid witness. This is the exact deterministic output specification of the pinned GS list decoder for Reed-Solomon proximity/list-decoding, uniform over all backend implementations satisfying the pinned contracts.",
+  "novelty": "Three-gate search 2026-12-19 (574 credited slugs, 2454 open+closed PRs, bricks index): backend-output, output-frontier, gs-backend and guruswami-sudan-core are clean at all three gates; gscore/gsinterpcontext hit only bricks surface mentions from the credited Roth-Ruckenstein backend census, with no credited slug or PR stating a generic-backend output classification. The nearest credited work fixes the specific Roth-Ruckenstein root backend and counts its output list (Nodup, length = ncard of roots, length <= natDegreeY); it does not state, for arbitrary GSInterpContext/GSRootContext backends, the exact membership iff, the empty/nonempty output dichotomy, valid-witness soundness of every output, or interpolation completeness under distinct x-coordinates proved here. Imports are exactly the pair already merged on this track in PR 2003, whose modules are present in the isolated verifier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory merged PR 2003, Roth-Ruckenstein backend census (gsCore with rothRuckensteinRootContext: Nodup, length = Set.ncard of degree-bounded roots, length <= Q.natDegreeY)",
+      "relationship": "Closest credited work and the source of the proven import pair. It fixes one specific root backend and counts outputs; the present result is backend-uniform, classifying membership, emptiness and witness soundness for every GSInterpContext/GSRootContext pair, which the census does not state."
+    },
+    {
+      "reference": "CompPoly.GuruswamiSudan.gsCore, GSInterpContext, GSRootContext (pinned upstream definitions and contract fields)",
+      "relationship": "Upstream definitions and backend contracts used as the statement anchors and proof bridges. The exact output frontier combining both contracts is not stated upstream."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly Guruswami-Sudan gsCore exact backend-uniform output frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.799410",
+        "title": "Improved decoding of Reed-Solomon and algebraic-geometry codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Background for the Guruswami-Sudan list-decoding algorithm whose pinned CompPoly core output is classified exactly here. The mathematical content is the backend-uniform exact output frontier of the pinned gsCore function.",
+        "priority_evidence": "Classical Guruswami-Sudan interpolation-and-root-finding decomposition; the pinned-function exact specification is formalized here."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-19 with candidate_scan.py on MuncleUscles/pq-theory: 574 credited slugs, 2454 PRs (356 open), bricks index. Keywords backend-output, output-frontier, gs-backend, guruswami-sudan-core clean at all three gates; gscore hits only bricks mentions from merged PR 2003. Import modules verified present in the isolated verifier by merged PR 2003 artifact imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gscore-backend-output-frontier-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gscore-backend-output-frontier-exact.json --lean. Locally the proof compiles with Lean 4.36.0 --trust=0 against CompPoly oleans with imports [CompPoly.Bivariate.GuruswamiSudan.Core, CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness] and #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans and merged-import olean evidence check, theorem statement with baseline-only constants, complete Lean proof (backend reduction, membership iff via both root-backend contract directions, witness soundness, empty/nonempty dichotomy, interpolation completeness), local Lean 4.36.0 --trust=0 compilation and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The result classifies the pinned CompPoly gsCore output for arbitrary backends satisfying the pinned GSInterpContext/GSRootContext contracts, over any field, with no hypotheses on points or parameters except DistinctXCoordinates for the completeness conjunct. It does not bound list size, agreement radius or decoding radius, and does not claim any backend satisfies the contracts; it is the exact deterministic output specification that such bounds are stated over."
+}
