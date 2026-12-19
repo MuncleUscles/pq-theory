@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio FirstSuccess.indexed exact budget frontier - success iff first accepted draw in budget, exhaustion iff all reject (formal)",
+  "claim": "Summit T1 (WOTS+C/FORS+C grinding and retry budgets in the leanXMSS QROM programme): for the pinned VCVio bounded first-success search VCVio.Algorithms.FirstSuccess.indexed run purely (Id) on draws f 0, f 1, ... with acceptance test accept, the outcome at every budget is classified exactly, with no hypotheses. (1) Exhaustion: indexed accept budget f = exhausted [f 0, ..., f (budget-1)] iff every draw inside the budget is rejected, accept (f i) = none for all i < budget. (2) Success: indexed accept budget f = success v attempt consumed iff there is an index i < budget with attempt = i+1, consumed = [f 0, ..., f i], accept (f i) = some v, and every earlier draw rejected, accept (f j) = none for all j < i; so the successful attempt is exactly one plus the first accepted index and the consumed prefix is exactly the draws up to it. (3) Sharp budget persistence: a success at budget b is the identical success (same value, attempt and consumed prefix) at every larger budget b' >= b, so the minimal successful budget is exactly first-accepted-index + 1 and no larger budget changes the outcome. (4) Dually, exhaustion at a larger budget restricts to exhaustion at every smaller budget. Together: grinding succeeds within budget b iff some draw among the first b is accepted, the first such draw and the exact consumed prefix are determined, and the budget threshold is sharp on both sides.",
+  "novelty": "First result on the pinned VCVio.Algorithms.FirstSuccess.indexed function on pq-theory: fresh GitHub search 2026-12-19 returns zero PRs for 'FirstSuccess', 'indexed search attempt consumed' and 'bounded search exhaustion' on MuncleUscles/pq-theory. The pinned library proves only one-directional observations (indexed_id_observations: consumed is a prefix of length at most budget, attempt equals consumed length on success, exhaustion consumes the full budget) and monadic map/runWith laws; it does not prove the converse classification (success/exhaustion iff first-accepted/all-rejected), the exact attempt/consumed determination from the first accepted index, or budget persistence/sharpness. This theorem proves both directions for every budget with zero hypotheses, in the root statement using only the pinned indexed/Result declarations.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1866 (closed, unmerged) leanXMSS randomizer grinding exact first-success frontier, sharp 2^32 budget",
+      "relationship": "Same grinding genre but about the leanXMSS randomizer at a concrete 2^32 budget, not the pinned VCVio FirstSuccess.indexed function; it does not classify indexed outcomes, attempt/consumed metadata, or budget persistence for arbitrary accept/draws/budget. Disclosed to distinguish."
+    },
+    {
+      "reference": "VCVio.Algorithms.FirstSuccess.indexed_id_observations (pinned library theorem)",
+      "relationship": "One-directional: any outcome consumes an ordered prefix within budget, success attempt equals consumed length, exhaustion consumes the full budget. The present result is the exact converse classification plus sharp budget threshold, which the library does not state."
+    },
+    {
+      "reference": "VCVio OracleComp FirstSuccess Measure theorems (failureMass/successMass_runWith_eq_pow etc., pinned library)",
+      "relationship": "Probabilistic mass laws for runWith under a ProbComp runtime; no deterministic outcome classification of the indexed search, its attempt/consumed metadata, or budget persistence."
+    }
+  ],
+  "research_direction": "Summit T1 grinding/retry budget exactness: deterministic outcome classification and sharp minimal budget of pinned VCVio first-success search.",
+  "provenance": {
+    "discovery_basis": "Prior-art search 2026-12-19: fresh GitHub search on MuncleUscles/pq-theory for FirstSuccess (0), indexed search attempt consumed (0), bounded search exhaustion (0), grinding budget first success (only closed unmerged #1866 on leanXMSS randomizer), CompPoly Reed-Solomon/Gao (occupied open #2117/#2216/#2241/#2335), Keccak squeeze/piLUT/rhoLUT (occupied open #2276/#2056/#2223). Proof by induction on budget using pinned indexed_id_succ; assembled form (import VCVio.Algorithms.FirstSuccess.Basic + B_<hash> namespace wrapper) compiled locally with lake env lean --trust=0 against the pinned VCVio in EthLib/.lake, axioms propext/Classical.choice/Quot.sound only.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/first-success-indexed-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/first-success-indexed-budget-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by fresh dedup across pq-theory lenses (CompPoly RS/Gao, Keccak squeeze/tables occupied; FirstSuccess.indexed uncovered), derivation of the exact success/exhaustion iff classification with sharp budget persistence, formalization against the pinned VCVio declarations with no self-definitions in the root statement, local kernel verification in verifier assembled form (lean --trust=0, axioms checked), and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "The theorem is the deterministic (Id) outcome classification of the pinned indexed search for an arbitrary draw sequence and acceptance test; it does not by itself bound acceptance probability, QROM query complexity, or forgery advantage, and it does not reprove the library's probabilistic FirstSuccess mass laws. Draws are modelled as a fixed sequence f, so adaptive/stateful sampling is outside the statement."
+}
