@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact level-Merkle tweak-locality frontier - attained depths determine tree and openings, root hashes at subtree depth (formal)",
+  "claim": "Exact frontier for the pinned VCVio@27feb655 level-separated Merkle tree (AddressedMerkleTree.buildMerkleTreeLevel / getPutativeRootLevel), the per-level domain-separation discipline underlying leanXMSS-style authentication on Summit T1. For every tweakable hash, seed, two tweak schedules, skeleton, leaf data and leaf index, with 0 extra hypotheses: (1) tweak locality is exact - if the schedules agree on every attained subtree depth (tweakAt a.subtreeDepth = tweakAt' a.subtreeDepth for every internal index a), then the built trees are equal and every putative-root recomputation from any leaf value and authentication path is equal, so tweaks at unattained depths are invisible to building and verification; (2) honest authentication paths verify: recomputing from the honest leaf and generated proof returns the built root; (3) root recursion is exact: an internal root is th.eval at the tweak of the root subtree depth (Skeleton.internal l r).depth applied to the pair of subtree roots, so the root tweak is read at exactly one attained depth; (4) a leaf skeleton is tweak-independent: root and putative root are the leaf value for every schedule and proof; (5) oriented binding at the collision level: a forged opening with a different leaf verifying against the honest root yields an ancestor internal index and a distinct child pair with equal digest under the tweak of that index's subtree depth. Together: level separation depends on the schedule only through its values at attained subtree depths, and any binding failure is charged to exactly one such depth.",
+  "novelty": "Dedup 2026-12-19 fresh: pq-theory research tree 544 credited slugs (buildMerkleTreeLevel/getPutativeRootLevel/level-merkle/tweak-locality 0 hits); GitHub PR search in pq-theory buildMerkleTreeLevel 0, getPutativeRootLevel 0, putative root only unrelated RS titles; live pnp bricks pq-theory queries buildMerkleTreeLevel and getPutativeRootLevel 0 matches among 527 indexed bricks. Closest prior work is distinguished in prior_art: ancestor block-dependence over ArkLib nodeOfLevel, sibling-substitution dichotomy, sparse-Merkle and hash-query dependency frontiers all fix one hash discipline and vary leaves/paths; none characterizes dependence of the VCVio level-separated build and putative-root recomputation on the tweak schedule itself. Upstream VCVio Level.lean proves completeness and oriented binding by specialization but states no tweak-locality, root-depth recursion, or leaf-skeleton independence frontier; those are the new content, proved by induction over the addressed engine with the schedule agreement hypothesis quantified over attained subtree depths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Level.lean",
+      "relationship": "Pinned upstream buildMerkleTreeLevel/getPutativeRootLevel definitions and level completeness/oriented-binding specializations used directly in the root statement; no tweak-locality or root-depth recursion frontier is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2306",
+      "relationship": "Open Merkle ancestor block-dependence frontier over ArkLib MerkleTree.nodeOfLevel: which leaf blocks a node depends on under a fixed hash. It does not vary the tweak schedule or characterize attained-depth locality of the VCVio level-separated build/opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2025",
+      "relationship": "Open authentication-path sibling-substitution dichotomy on a pinned leanXMSS tree: substituting siblings in a fixed discipline. Different variable (path entries) and different tree; no schedule-agreement implication for built tree and all openings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1754",
+      "relationship": "Open sparse Merkle exact frontier on EthLib tree: empty-subtree defaults and root behavior. Fixed hash discipline, no per-level tweak schedule locality."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: exact tweak-locality of level-separated Merkle authentication",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Level.lean",
+        "title": "VCVio Addressed Merkle Level (pinned 27feb655): buildMerkleTreeLevel and getPutativeRootLevel",
+        "relationship": "Pinned upstream definitions anchored in the root statement; file verified byte-identical between local checkout and pin. Upstream proves completeness/oriented binding by specialization only.",
+        "priority_evidence": "Upstream file is 72 lines: two definitions and two specialization theorems; no tweak-locality, recursion-at-root-depth, or leaf independence statement.",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-19 against 544 credited pq-theory slugs, GitHub PR title search (buildMerkleTreeLevel/getPutativeRootLevel 0 hits), and live pnp bricks queries (0 matches / 527 indexed). Wave2 policy libraries ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly; VCVio Level.lean at pin 27feb655 verified identical to local source before proving."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-level-merkle-tweak-locality-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-level-merkle-tweak-locality-exact-frontier.json --lean. Locally verified with Lean 4.36.0 --trust=0 importing VCVio.CryptoFoundations.MerkleTree.Addressed.Level; #print axioms Contribution.t1_level_merkle_tweak_locality_exact_frontier = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E7A105ECFF46912E9f2eDB947c0d16fDe86C54F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Wave2 T1 target after dedup against credited slugs, PR titles and bricks; derived the attained-depth tweak-locality frontier for build and putative-root recomputation, root-depth recursion, leaf independence, and packaged completeness plus oriented binding at the collision level; formalized in Lean anchored to pinned VCVio buildMerkleTreeLevel/getPutativeRootLevel; verified locally with --trust=0 and #print axioms. AI-assisted."
+  },
+  "limitations": "This is the exact dependence frontier of the level-separated Merkle discipline, not a QROM strong-unforgeability bound for leanXMSS: it shows schedule values at unattained depths cannot affect building or verification and charges binding failures to one attained depth, but does not bound quantum query advantage. Tweak locality is stated as agreement on attained subtree depths implying equality; the converse can fail for a hash that ignores its tweak, which is exactly why the binding component is phrased as a collision at one level rather than root inequality."
+}
