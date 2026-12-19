@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: leanXMSS WOTS checksum antichain exact frontier over the 64 pinned chain secrets (formal)",
+  "claim": "Summit T1 WOTS checksum antichain exact frontier for the pinned leanXMSS one-time chains (LeanVM Statement.LeanXmss: LeanXmss.ChainIndex, LeanXmss.ChainPairIndex, LeanXmss.chainPair, LeanXmss.hashHalfForChain, HashSig.HashOutput, HashSig.Digest). One conjunction, 0 hypotheses, with cs w d = sum of (w-1-x) over the digit vector, le2 the componentwise forward order, and iter the iteration of a chain step. (1) Exact list frontier: for le2 d e with all digits < w, cs w d = cs w e iff d = e, cs w e < cs w d iff d != e, and quantitatively cs w d = cs w e + sum of the coordinate gaps (e_i - d_i): forwarding any digit strictly spends checksum budget by exactly the total advance. (2) Maximum frontier: cs w (replicate n 0) = n*(w-1), every length-n digit vector has cs <= n*(w-1), with equality iff every digit is 0. (3) Zero frontier: for 0 < w, cs w d = 0 iff every digit equals w-1. (4) Pinned 64-chain joint form: for every w, every assignment outputs of the 32 derivation outputs, every chain step function on Digest, and digit assignments d e : ChainIndex -> Nat bounded by w with d i <= e i for all 64 chains, the checksum over List.finRange 64 satisfies the same exact budget identity cs d = cs e + sum_i (e i - d i), checksum equality iff d = e, and strict checksum decrease iff d != e; moreover each chain endpoint iter step (w-1) of the pinned chain secret hashHalfForChain i (outputs (chainPair i)) is reached from the revealed position iter step (d i) of that secret in exactly w-1-d i further steps, and likewise for e, so the checksum is exactly the total remaining distance from the revealed positions of the 64 pinned chain secrets to their endpoints; and checksum equality forces the revealed positions themselves to coincide on every chain. This is the classical antichain core consumed by the T1 WOTS+C unforgeability ladder: a forger who can only walk the 64 chains forward from a revealed signature cannot preserve the checksum while advancing any digit.",
+  "novelty": "First pq-theory statement of the checksum antichain frontier jointly over the pinned leanXMSS 64 chain secrets themselves: the checksum is identified as the total remaining step distance from the revealed positions of hashHalfForChain i (outputs (chainPair i)) to their endpoints, with the exact quantitative budget identity (checksum drop = total coordinate advance), both iff directions (equality iff no advance, strict drop iff some advance), and the maximum/zero digit characterisations. No open or credited pq-theory work states this pinned joint form: abstract checksum work uses free chain counts and appended checksum digits or weighted coverage, single-chain work has no checksum, and the seed-split work classifies the derivation map without digits, checksum, or chain positions.",
+  "prior_art": [
+    {
+      "reference": "Winternitz chain endpoint binding trichotomy (open pq-theory PR #547)",
+      "relationship": "Single abstract chain: an endpoint-reaching value is the honest position, yields a hash collision, or extends backwards past the secret; it explicitly claims no checksum/antichain encoding analysis and no multi-chain composition. This result is the complementary 64-chain checksum statement over the pinned chain secrets: forward advance across all chains preserves the total remaining-distance checksum iff nothing advanced, with the exact budget identity. No collision extraction or backward extension is claimed here."
+    },
+    {
+      "reference": "Exact Winternitz checksum incomparability frontier (open pq-theory PR #478)",
+      "relationship": "Abstract L message chains plus l appended base-w checksum digit chains: the appended-digit encoding is an antichain iff L*(w-1) < w^l, with range attainment. This result has no appended checksum chains and no threshold in l; it fixes the pinned 64 leanXMSS chains and their hashHalfForChain secrets, proves the numeric checksum budget identity and both iff directions plus maximum/zero characterisations, and identifies the checksum with total remaining distance to the pinned-secret endpoints."
+    },
+    {
+      "reference": "Winternitz weighted-checksum coverage frontier (open pq-theory PR #1737) and target-sum exposure/grinding frontiers (open PRs #508, #1123)",
+      "relationship": "Those are abstract (imports []) weighted-coverage and target-sum counting/optimisation results: which chains a weighted checksum covers, optimal extra exposures, digit-sum census. This result is over the pinned Statement.LeanXmss declarations with the unweighted checksum of the actual 64 chains, exact advance-budget accounting, and endpoint-distance identification; no coverage, census, or grinding claim is made."
+    },
+    {
+      "reference": "leanXMSS keygen seed-derivation exact frontier (pq-theory PR #1888) and chain-pair seed-split frontier (open PR #2012)",
+      "relationship": "Those classify the derivation layer: keygen address injectivity/disjointness, the chainPair fibre i = 2t or 2t+1, even/odd half splitting, reconstruction, and bijectivity of the 32-outputs-to-64-secrets map. This result restates none of those: no parity halves, no fibre, no bijection, no reconstruction, no locality. It uses the pinned secrets only as the starting points whose revealed positions and remaining endpoint distances the checksum budgets."
+    },
+    {
+      "reference": "Credited WOTS+C / leanXMSS QROM strong-unforgeability submissions (e.g. one WOTS+C signature is unforgeable in the QROM, pq-theory PR #32 merged; t1 leanXMSS QROM SUF ladder)",
+      "relationship": "Those prove quantum unforgeability bounds consuming an antichain/incomparability hypothesis on the encoding. This result formalises that classical hypothesis itself, exactly and quantitatively, over the pinned 64 chain secrets; it claims no quantum bound."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS WOTS checksum antichain exact frontier over pinned Statement.LeanXmss",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Local pq-theory corpus (scan_theory open 554 + closed 572 PR titles/bodies, tree slugs): slug t1-wots-checksum-antichain-exact-frontier 0 hits; 'wots checksum' 0; 'checksum antichain' 1 (#547 endpoint trichotomy, single-chain, no checksum analysis); 'antichain' 7 PRs (RS poset, XMSS^MT, canopy, #547, #508, #478, binary WOTS+C SUF); 'checksum' 4 PRs (#547, #508, #478, #32); hashHalfForChain 0 in the local corpus. GitHub open-PR search 2026-12-16 (3 searches, authenticated helper): checksum 2 hits (#1737 weighted-checksum coverage, #2012 chain-pair seed-split); hashHalfForChain 1 hit (#2012 seed-split bijection); antichain+winternitz 0 hits. Closest prior cards differentiated in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-checksum-antichain-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 with imports [Statement.LeanXmss]: Contribution.result compiles clean under lean --trust=0 and #print axioms reports only propext and Quot.sound; root statement 1889 bytes, source has no import lines and no sorry/native_decide/bv_decide. Locally verified against a core-Lean stub replicating the pinned HashSig.HashOutput/Digest/truncateHash and LeanXmss ChainIndex (Fin 64), ChainPairIndex (Fin 32), chainPair, upperHalfOfHash, hashHalfForChain shapes, since importing the full LeanVM library locally is memory-prohibitive. The proof never unfolds a pinned definition: hashHalfForChain and chainPair are used only as the pinned secret derivation, so no simp/rfl shape against pinned bodies needs hosted re-verification beyond name/type resolution."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the leanXMSS WOTS checksum antichain exact frontier over the pinned Statement.LeanXmss chain secrets, with prior-art differentiation against the endpoint trichotomy, abstract checksum incomparability/coverage frontiers, seed-split frontiers, and credited WOTS+C QROM unforgeability proofs."
+  },
+  "limitations": "Classical checksum/position frontier only: the chain step is an arbitrary function on Digest, not the pinned tweakable-hash chain iteration, so no hash-collision extraction, grinding, or QROM unforgeability bound is claimed. The checksum is the numeric total remaining distance, not an appended base-w checksum-digit encoding, and no minimal-checksum-chains threshold is claimed. The 32-to-64 seed-splitting properties (parity halves, fibre, bijection) are neither restated nor used."
+}
