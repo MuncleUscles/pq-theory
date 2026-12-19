@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: row-functional detection bound |F| is exact, |F|+1 interleaved failures escape every functional",
+  "research_direction": "Summit T5 interleaving stability: sharpness of the pinned ArkLib row-functional avoidance bound for interleaved projection failures.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (module ArkLib.Data.CodingTheory.InterleavedCode.Projection), the pinned theorem Code.exists_rowFunctional_forall_notMem detects every listed interleaved projection failure with one row functional when the list has at most |F| entries. This bound is exact. For every field F and every row functional l : Fin 2 -> F, there is a coordinate x : Option F such that l lies in the pinned Code.goodRowFunctionals of the zero ModuleCode over Option F, the single interleaved word with column (1, a) at some a and column (0, 1) at none, projected to the singleton {x}. Each of the |F| + 1 singleton projections is a genuine failure (every column is nonzero, so no projection lies in the interleaved zero code), yet the functional is blind to one of them: the none column when l 1 = 0, and the column some (-l 0 / l 1) otherwise. Hence no single row functional detects all |F| + 1 failures, and the |F| bound cannot be improved.",
+  "novelty": "Dedup 2026-12-19 live: GitHub search in MuncleUscles/pq-theory for goodRowFunctionals, exists_rowFunctional and row functional sharp returns no PR stating this sharpness (only unrelated closed seed/list items #318/#1619); research-branch submission slugs (566) contain no row-functional/detection result; live bricks index ethpq.org/bricks.json (generated 2026-12-19T10:19Z, 3486 bricks) has no goodRowFunctionals brick. The pinned Projection module proves the avoidance direction (at most |F| failures are simultaneously detected) and only remarks in a docstring that the bound is sharp via lines through the origin; the sharpness is not formalized there or, per the searches above, in any credited/open/closed submission. Here it is formalized inside the pinned goodRowFunctionals definition with an explicit extremal word, giving the exact frontier of the detection count used in interleaving-stability MCA arguments.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/Projection.lean",
+      "relationship": "Pinned Code.goodRowFunctionals, mem_goodRowFunctionals_iff and exists_rowFunctional_forall_notMem (at most |F| projected failures detected by one functional); sharpness only remarked in the docstring, formalized here."
+    },
+    {
+      "reference": "Jo, Interleaving Stability for Mutual Correlated Agreement and Curve Decodability (2026), Corollary 4.5, as cited in the pinned module",
+      "relationship": "Source of the row-functional avoidance step in MCA interleaving stability; the exact detection threshold |F| is the frontier instantiated here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The pinned avoidance theorem bounds simultaneous detection by |F| and its docstring identifies the extremal configuration as the |F|+1 lines through the origin in F^2. Encoding those lines as singleton projections of one explicit interleaved word over Option F against the zero code turns the docstring remark into a formal sharpness statement in the pinned goodRowFunctionals language."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-row-functional-detection-bound-sharp.json",
+    "reproduce": "Run pnp check research/submissions/t5-row-functional-detection-bound-sharp.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned ModuleCode/projectedWord/projectedCodeSubmod/goodRowFunctionals declarations locally, axioms propext/Classical.choice/Quot.sound only. Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: exact sharpness of the pinned ArkLib row-functional detection bound, |F|+1 interleaved singleton-projection failures escaping every functional. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Sharpness is shown for the zero code with two rows and singleton projections, which is exactly the extremal line configuration; it does not claim a detection bound for other codes or row counts beyond the pinned avoidance theorem, whose |F| threshold it shows optimal."
+}
