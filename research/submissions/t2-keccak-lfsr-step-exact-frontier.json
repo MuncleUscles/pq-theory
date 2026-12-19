@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact EthLib Keccak lfsrStep frontier, byte permutation of exact order 255, rc period 255",
+  "claim": "Exact state-transition specification of the pinned EthLib Keccak round-constant LFSR (EthLib@7e6e4b91, FIPS 202 Algorithm 5): EthLib.Cryptography.Hash.Keccak.lfsrStep maps every byte value below 256, sends 0 to 0 and nothing else to 0, fixes only 0, is injective and surjective on the 256 byte values, and its 255-fold iterate is the identity on every byte while no smaller positive iterate (1 to 254) fixes the starting register 1, so the step has exact order 255; consequently EthLib.Cryptography.Hash.Keccak.rc has period 255. Canonical rendered theorem is about 4 KB, far below the 32768-byte limit.",
+  "novelty": "No lfsrStep result exists on this track or upstream: credited slug/artifact, open-PR and merged-PR searches for lfsrStep are empty, GitHub code search for lfsrStep in MuncleUscles/pq-theory returns zero, and in ethereum/EthLib the name occurs only at its definition. Existing iota work classifies round-constant separation, the RC table values, and (in a closed unmerged PR) the rc output sequence period and linear complexity in a self-contained model. The new step is the exact specification of the pinned EthLib state transition itself: byte permutation, unique fixed point 0, exact order 255 on all 256 states with minimality at the starting register, and the resulting rc period, stated directly over the pinned upstream declarations with a small canonical statement.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1298 (closed, unmerged, Keccak iota round-constant sequence exact period 255 and linear complexity 8)",
+      "relationship": "That work treats the rc output bit sequence in a self-contained model (period, recurrence, balance). Here the object is the pinned EthLib lfsrStep state transition: permutation of all 256 byte states, unique fixed point, exact order 255 on every state, minimality at register 1. The rc period is a corollary, not the main classification."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1808 (closed, unmerged, EthLib Keccak round-constant table exact) and credited slug t2-keccak-iota-rc-separation",
+      "relationship": "Those identify the RC table values and separation properties of the constants. They do not state injectivity, surjectivity, fixed points, or the exact order of the pinned lfsrStep transition."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1607 (closed, unmerged, T5 Berlekamp-Massey/LFSR reversibility frontier)",
+      "relationship": "A generic LFSR reversibility dichotomy on the T5 ladder. Here the specific pinned Keccak feedback polynomial transition is classified exactly, including order 255 and the rc period on Summit T2."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak iota: exact lfsrStep byte-permutation frontier of order 255 for round constants",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Section 3.2.5 Algorithm 5 defines rc(t) via the 8-bit LFSR with feedback taps at positions 0, 4, 5, 6, which EthLib implements as lfsrStep and rc; Algorithm 6 builds the iota round constants from rc.",
+        "priority_evidence": "Standardized Keccak permutation; the LFSR and rc notion are classical, the exact pinned-function specification and Lean formalization are contributed here."
+      }
+    ],
+    "discovery_basis": "On 2026-12-16 rescanned pq-theory research tree at head 7dce0446f38e6a7f24a13cd105b0d6abb9bf6ac2 (477 credited submission slugs and 477 artifacts; lfsr hits 0), GitHub code search in MuncleUscles/pq-theory for lfsrStep and lfsr (0), PR search for lfsrStep (0) and lfsr (closest closed #1298/#1808/#1607, disclosed in prior_art), and ethereum/EthLib code search showing lfsrStep only at its definition in EthLib/Cryptography/Hash/Keccak.lean at EthLib@7e6e4b91. Canonical statement size was measured by rendering the theorem type and reachable own definitions in the official semantics format: about 3977 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-lfsr-step-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t2-keccak-lfsr-step-exact-frontier.json --lean with the pinned Policy v7 tools; locally the same source checks under Lean 4.36.0 with axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCe7b1e13069F6Fab7a16719e7905b72b15f8115E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Rescanned credited slugs, bricks/artifacts index and open+merged PR titles, selected the uncovered pinned EthLib lfsrStep small function on Summit T2, derived its exact byte-permutation and order-255 specification with unique fixed point 0 and rc period 255, wrote the Lean formalization directly over the pinned upstream declarations, verified it locally under Lean 4.36.0 with --trust=0 and axioms only propext and Quot.sound (a subset of the allowed trio), and measured the canonical rendered statement at about 3977 bytes, far below 32768."
+  },
+  "limitations": "The result classifies the 8-bit LFSR state transition and the rc period; it does not reprove the RC table values, the rc linear recurrence or balance, or any differential trail weight bound for Keccak-f[1600]. Finite byte-state components are checked by decide over Fin 256; injectivity and surjectivity are derived from the exact order."
+}
