@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact Gram and isometry-defect frontier of the VCVio truncated compressed oracle (formal)",
+  "claim": "Theorem TruncatedDefect.truncatedOracle_defect_frontier: for finite X with DecidableEq X, finite Y with DecidableEq Y and AddCommGroup Y, writing N = |Y| and O^(t) for the pinned Quantum.truncatedOracle X Y t = P_size^(t) cO P_size^(t) on (X x Y) x Quantum.Database X Y: (1) entry formula: O^(t) p p' equals the compressed-oracle entry cO p p' when both databases have size at most t, else 0. (2) Gram diagonal law: ((O^(t))^H O^(t)) p p is 0 when the database of p has size above t, exactly N^-1 when it has size exactly t and the queried cell is empty, and 1 otherwise; a fresh query at a full database keeps exactly 1/N of its mass, the recording mass 1 - 1/N being cut. (3) trace defect: tr(1 - (O^(t))^H O^(t)) = C(|X|,t)(|X|-t) N^t (N-1) + |X| N sum_{k=t+1}^{|X|} C(|X|,k) N^k. (4) O^(t) is an isometry iff |X| <= t. (5) at |X| <= t, O^(t) = cO. (6) below saturation the 1/N boundary regime is attained. (7) the defect vanishes iff |X| <= t.",
+  "novelty": "Pinned VCVio@27feb655 (Quantum/Oracle/Compressed/Truncation.lean) defines Quantum.sizeProjector and Quantum.truncatedOracle and proves only that the truncated oracle is a contraction (posSemidef_one_sub_conjTranspose_truncatedOracle_mul_self) plus truncation invisibility for bounded-query programs; it computes no Gram entries, no column masses and no defect. This submission computes the standard-basis Gram diagonal exactly: the only mass a truncated query loses is the recording mass 1 - 1/N of a fresh query whose database is already full, proved from the pinned basis-state action compressedOracle_mulVec_single (the recording coefficient is cellAmp (delta - 1/N), of squared mass 1 - 1/N). Summing the diagonal over the exact boundary count C(|X|,t)(|X|-t) N^(t+1) and the above-cutoff count gives the closed-form trace defect, and the isometry threshold is exactly saturation t >= |X|. The credited dimension result for P_size^(t) (#1802) counts kept basis states and explicitly says nothing about mass; the phase-basis Gram of the truncated phase oracle (#1736, cap-closed unjudged) is a 0/1 projector and states neither the standard-basis 1/N boundary values nor the defect trace.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library (VCVio@27feb655). Quantum/Oracle/Compressed/Truncation.lean defines Quantum.sizeProjector and Quantum.truncatedOracle and proves the contraction inequality and truncation invisibility, but no Gram diagonal, column-mass or defect formula; Quantum/Oracle/Compressed/Action.lean proves compressedOracle_mulVec_single, the basis-state action used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1802",
+      "relationship": "Credited (475 pts): exact trace/dimension of P_size^(t), |X||Y| sum_{k<=t} C(|X|,k)|Y|^k, saturating at t=|X|. Distinguished: that counts kept basis states of the projector and states it says nothing about mass; this submission computes the Gram defect of the truncated oracle itself, a different operator quantity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1736",
+      "relationship": "Cap-closed without adjudication (2026-12-15): Gram of the truncated phase oracle as a 0/1 diagonal projector in the phase basis, plus isometry iff. Distinguished: this submission is the standard-basis Gram, whose boundary value is 1/N (not 0/1), together with the entry formula and the closed-form defect trace, none stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1878",
+      "relationship": "Closed unmerged: truncated oracle equals compressed oracle iff |X| <= t, as a bare dichotomy. Distinguished: no Gram values, no column masses and no defect quantification there; the saturation equality here is one clause of a quantitative defect frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1733",
+      "relationship": "Credited: exact pinching-constant frontier of the truncated compressed oracle (constants 8 and 6). Distinguished: commutator pinching bounds, not Gram diagonals or isometry defects."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2131",
+      "relationship": "Credited (150 pts): compressAt one-cell size-transition mass laws. Distinguished: masses of the one-cell compression operator, not the column Gram of the truncated oracle; the boundary mass 1 - 1/N here is derived for truncatedOracle columns via its basis-state action."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2148",
+      "relationship": "Credited (475 pts): compressAll amplitude closed form, sign and mass laws. Distinguished: all-cell compression amplitudes, not truncated-oracle Gram entries or defect traces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2407",
+      "relationship": "Open (same contributor): exact entry formula and support classification of the untruncated compressed oracle. Distinguished: this submission concerns the truncated oracle O^(t) = P cO P; its entry clause is the size-gated form, and the Gram/defect clauses have no analogue for cO, which is unitary."
+    }
+  ],
+  "research_direction": "T1.4 compressed-oracle truncation: exact Gram, column-mass and isometry-defect specifications of the truncated oracle",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by inspecting the pinned Truncation.lean: upstream proves only the contraction inequality for Quantum.truncatedOracle. The Gram diagonal was computed from the pinned basis-state action compressedOracle_mulVec_single: the recording coefficient from an empty queried cell is cellAmp (delta - 1/N), whose squared mass over the recorded value and answer is 1 - 1/N, so a fresh query at a full database keeps exactly 1/N. Boundary and above-cutoff state counts were derived by support fiberwise counting (C(|X|,t)(|X|-t) N^(t+1) boundary states), giving the closed-form trace defect and the saturation isometry threshold. Dedup on 2026-12-19: novelty_index.db 0 hits for sizeProjector/truncatedOracle; GitHub searches found #1802 (credited P_size dimension), #1736 (cap-closed phase-basis Gram), #1878 (closed equality dichotomy), none stating standard-basis Gram values or a defect trace.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/Truncation.lean, Action.lean, Size.lean, Basic.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.sizeProjector, Quantum.truncatedOracle, Quantum.compressedOracle_mulVec_single, Quantum.Database.size and the cellCompress entries, from which the Gram diagonal and defect are computed; upstream proves only the contraction inequality for the truncated oracle.",
+        "priority_evidence": "Pinned checkout VCVio@27feb655 inspected 2026-12-19: sizeProjector and truncatedOracle at Truncation.lean lines 81-135 with only conjTranspose/posSemidef/mul_self lemmas; compressedOracle_mulVec_single at Action.lean line 107; no Gram, mass or defect statement in Truncation.lean, Size.lean or Action.lean.",
+        "authors": [
+          "Quang Dao (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1802",
+        "title": "Summit T1.4: truncated compressed-oracle dimension is exactly |X||Y| sum_{k<=t} C(|X|,k)|Y|^k, saturating at t=|X|",
+        "relationship": "Nearest credited neighbour on the same projector; distinguished in prior_art: dimension of the kept space, not the truncated oracle's Gram defect.",
+        "priority_evidence": "PR #1802 merged 2026-12-18T11:49:02Z on MuncleUscles/pq-theory; artifact t14-size-projector-dimension-exact states the trace formula, t=0 value and saturation cliff for P_size^(t) only.",
+        "authors": [
+          "pq-theory contributor (PR #1802)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1736",
+        "title": "Summit T1.4: truncated compressed oracle is a partial isometry, exact Gram, isometry iff |X| <= t (formal)",
+        "relationship": "Nearest unjudged neighbour; distinguished in prior_art: phase-basis Gram projector, not standard-basis Gram values or defect trace.",
+        "priority_evidence": "PR #1736 cap-closed 2026-12-15 (bot cap-close comment, never adjudicated); artifact truncated-compressed-oracle-partial-isometry computes gram_truncatedPhaseOracle as a diagonal 0/1 projector in the phase basis.",
+        "authors": [
+          "pq-theory contributor (PR #1736)"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/truncated-oracle-defect-frontier.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.Truncation and Mathlib.Tactic in the VCVio@27feb655 lake env (lean --trust=0): exit 0 and #print axioms TruncatedDefect.truncatedOracle_defect_frontier = [propext, Classical.choice, Quot.sound]. Assembled-form proof gate (B_gatecheck wrap) PASS. pnp check syntax-pass with estimatedStatementBytes at most 12000, diagnostics warnings []."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the Gram/defect gap over pinned VCVio Quantum.truncatedOracle (upstream proves only a contraction inequality and truncation invisibility), computed the recording coefficient cellAmp (delta - 1/N) and its squared mass 1 - 1/N from compressedOracle_mulVec_single, proved the three-regime Gram diagonal law (0 above cutoff, 1/N at a full database with empty queried cell, 1 otherwise), counted the boundary and above-cutoff states by support fiberwise to obtain the closed-form trace defect, proved the isometry threshold at saturation t >= |X| with attainment of the boundary regime below it, and verified the assembled artifact at the current pin (compile exit 0, clean axioms)."
+  },
+  "limitations": "Finite cell set X with DecidableEq X and finite value type Y with DecidableEq Y and AddCommGroup Y (needed for Quantum.compressedOracle and the response drift). The Gram law is in the standard (database) basis; the phase-basis Gram is the Fourier conjugate projector treated in prior work. The boundary value 1/N is attained only below saturation with a full database and empty queried cell; in the trivial-group regime N = 1 the boundary value equals 1 and the defect comes only from above-cutoff states, as the closed form records. The result quantifies the one-query truncation defect; multi-query truncated-runtime laws follow upstream from the size invariant and are not restated."
+}
