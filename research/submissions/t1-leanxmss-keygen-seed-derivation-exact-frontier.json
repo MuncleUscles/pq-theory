@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: leanXMSS keygen seed-derivation exact frontier, 32 derivations biject to 64 chain secrets (formal)",
+  "claim": "Summit T1 seed-derivation exact frontier for the pinned leanXMSS key generation (LeanVM b813e679, Statement.LeanXmss: LeanXmss.keygenDomainFields, LeanXmss.chainPair, LeanXmss.hashHalfForChain, LeanXmss.upperHalfOfHash, HashSig.truncateHash). One conjunction over the pinned declarations, 0 hypotheses. (1) keygenDomainFields is injective: the parameter derivation (tag 5) and every one-time chain-pair derivation (tag 0, hi = pair index < 32, lo = leaf key < 2^32) have distinct tweak fields, and the fields determine the key and pair index exactly. (2) No keygen derivation address equals any verification hashDomainFields address (tags 1/2/3/12) or the randomizer-base address tweakFields 7 0 0 key: seed derivation is domain-separated from every signing/verification hash call. (3) Exact chain-pair fiber: chainPair i = t iff i = 2t or i = 2t+1. (4) The joint seed-splitting map is a bijection: the 32 derivation outputs (ChainPairIndex -> HashOutput) map injectively and surjectively to the 64 chain secrets (ChainIndex -> Digest) via i |-> hashHalfForChain i (outputs (chainPair i)), so the 32x256 derivation bits are exactly the 64x128 chain-secret bits with no loss, no forced reuse and no unreachable secret assignment. (5) Exact reconstruction at every even chain: outputs (chainPair i) as a natural equals the even chain secret plus 2^128 times the odd partner secret. (6) Exact locality: changing one pair derivation output changes no chain secret outside that pair, and the two secrets inside the pair jointly determine that output exactly (equality of both iff equality of the output). This is the seed-entropy frontier the T1 QROM strong-unforgeability ladder relies on when it treats the 64 one-time chain secrets of a leaf as independent 128-bit values derived from 32 addressed hash calls.",
+  "novelty": "First pq-theory submission on the pinned leanXMSS keygen seed-derivation layer itself: keygenDomainFields, chainPair and hashHalfForChain have zero hits in open+closed pq-theory PR titles and bodies, no credited pq-theory slug covers keygen/seed-derivation/chain-pair, and no pq-theory brick states the joint derivation-to-secrets map. The new step is the exact frontier of the whole layer: injectivity and cross-domain disjointness of the keygen addresses, the exact pair fiber, and the joint bijection between the 32 derivation outputs and the 64 chain secrets with exact reconstruction and locality, rather than a single-output half-splitting fact.",
+  "prior_art": [
+    {
+      "reference": "leanXMSS QROM strong-unforgeability submissions (credited, e.g. t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability, t1-mu-xmss-grinding-seed-keys-qrom-strong-unforgeability)",
+      "relationship": "Those prove unforgeability of the scheme with seed-derived keys inside the QROM model. This result proves the exact algebraic frontier of the pinned seed-derivation layer itself (address injectivity/disjointness and the 32-to-64 bijection), which none of them classify."
+    },
+    {
+      "reference": "leanXMSS tweak-address separation/aliasing exact frontier (pq-theory PR #1628, credited)",
+      "relationship": "That classified verification hashDomainFields addressBytes collisions, including node wrap-aliasing. This result is about the disjoint keygen domain (tags 0/5, never classified there) and the seed-splitting map to chain secrets; the only shared ingredient is that distinct tags give distinct fields."
+    },
+    {
+      "reference": "Sibling-track half-splitting and address-census bricks (post-quantum-signatures PR #953 hashHalfForChain/chainPair, tweak-address census bricks)",
+      "relationship": "Those state single-output facts (even chain takes the low half, odd chain the upper half, one output is determined by its two halves) and tag censuses in the signature-size track. This is the pq-theory T1 joint statement over all 32 derivations and 64 chains at once: bijectivity of the full secrets map, exact locality per pair, and keygen-vs-verification/randomizer disjointness, none of which the single-output bricks state."
+    },
+    {
+      "reference": "GGM seed-derivation tree compromise-exposure frontier (pq-theory PR #1527, closed unmerged)",
+      "relationship": "That was an abstract GGM tree model with no pinned leanXMSS declarations. This result is over the pinned Statement.LeanXmss keygenDomainFields/chainPair/hashHalfForChain themselves and classifies the actual derivation layer of the scheme."
+    },
+    {
+      "reference": "Randomizer grinding first-success frontier (open pq-theory PR #1866) and serialization fiber (open PR #1749)",
+      "relationship": "Those cover the otsSignFrom trial search and SignatureFields/PublicKeyFields byte encodings respectively. This result covers neither trials nor serialization; it is the keygen derivation addressing and secret splitting that precedes signing."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS keygen seed-derivation exact frontier over pinned Statement.LeanXmss",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-16: (1) credited ledger research-branch slugs (475 submissions) - no keygen/chain-pair/hashHalf slug, seed only in RS seed-spectrum slugs and t1-mu-xmss-grinding-seed-keys (QROM SUF, unrelated statement); (2) bricks index (2821 bricks, generated 2026-12-15T23:06Z) - keygenDomainFields/hashHalfForChain/chainPair appear only in sibling-track bricks (pqsig #953 single-output half-splitting, address censuses, XMSS/SPHINCS cross-scheme input comparisons), no pq-theory brick on the joint derivation-to-secrets map; (3) GitHub open+closed pq-theory PR search (titles and bodies) - keygenDomainFields 0, hashHalfForChain 0, chainPair 0, upperHalfOfHash 0, truncateHash 0. Closest prior cards differentiated in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-keygen-seed-derivation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 with imports [Statement.LeanXmss] (pinned LeanVM b813e679): Contribution.result compiles clean under lean --trust=0 and #print axioms reports only propext and Quot.sound. Locally verified against a core-Lean stub replicating the pinned HashSig.truncateHash and LeanXmss TweakFields/tweakFields/HashDomain/hashDomainFields/KeygenDomain/keygenDomainFields/chainPair/upperHalfOfHash/hashHalfForChain definitions verbatim, since importing the full LeanVM library locally is memory-prohibitive."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the leanXMSS keygen seed-derivation exact frontier over the pinned Statement.LeanXmss declarations, with prior-art differentiation against credited leanXMSS QROM SUF proofs, the tweak-address frontier, and sibling-track half-splitting bricks."
+  },
+  "limitations": "Derivation-layer frontier only: it classifies the addressing and bit-splitting of the 32 seed-derivation outputs into 64 chain secrets for arbitrary outputs, not the pseudorandomness of the hash outputs themselves, which is the QROM/random-permutation assumption of the T1 ladder. Bijectivity is exact entropy accounting (32x256 = 64x128), not a claim that chain secrets are independent in the real scheme beyond the hash assumption."
+}
