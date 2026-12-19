@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.1: exact OR-block hit Johnson frontier for RS lists: block energy/cap sharp (K4 1-factorisation)",
+  "claim": "One Lean theorem, OrBlockHit.result, core-only (imports []), no dependencies. The root statement is inlined over core List operations only (pairwise budget as List.countP over List.range (m*b); block hits as fs.countP of the Boolean block test (List.range b).any (fun s => decide (f (j*b+s) = y (j*b+s))); totals/energy as List.map/List.sum over List.range m; no candidate-defined declaration in the statement). Positions are partitioned into m blocks of b consecutive positions; fs is a concrete list of L words with pairwise agreement at most k-1, exactly the budget distinct dimension-k Reed-Solomon codewords have, and y is a centre word. The block hit count of block j counts words hitting y at at least one position of block j (the OR/existential block aggregate); tot sums it over blocks and en sums count*(count-b). The theorem proves (1) en <= b*(L*(L-1)*(k-1)); (2) tot*(tot-m*b) <= m*b*(L*(L-1)*(k-1)); (3) if every word hits y in at least a blocks then L*a <= tot and, when m*b <= L*a, L*a*(L*a-m*b) <= m*b*(L*(L-1)*(k-1)); (4) sharpness at m=3, b=2, k=2, L=4: the K4 1-factorisation words (blocks are the three perfect matchings {01,23}, {02,13}, {03,12}, centre 0, each word hits the centre exactly at its three pair-positions, pairwise agreement exactly 1) attain equality in both (1) (en=24) and (2) (12*6=72). No disjointness or enumeration hypothesis: block hits, pair collisions and the witness are concrete and counted in the proof. This is a T5.1 Johnson-regime correlated-agreement step for the coarse block observation a block-sampling proximity tester sees. Checked locally: Lean 4.36.0 --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide.",
+  "novelty": "Johnson/list frontiers on this track bound positionwise agreement with a given centre (or weights, alphabet size, candidate lists, or an extracted plurality/medoid centre, the latter two merit-rejected in #2232/#2233). This bounds the coarser OR-block aggregate: a word counts once per block however many positions it hits in that block, the dual aggregate to folded Reed-Solomon AND-block agreement (all positions in a block). The excess count-b per block, not count itself, is what pair collisions pay for, giving the b factor in (1) and the m*b threshold in (2); at b=1 it reduces to the ordinary Johnson frontier, and for b>1 the K4 witness shows the block frontier is attained where positionwise counting is strictly finer. Fresh searches on 2026-12-19 of pq-theory PRs (open+merged+closed) for OR-block, block hit, block-hit, pooling Johnson and existential block agreement, and code search OrBlockHit/blockHit, return no OR-block hit frontier (nearest hits are cut in prior_art).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-soft-decision-list-frontier-exact.json",
+      "relationship": "Credited #1128 soft-decision list frontier for a given centre with reliability weights: positionwise global score bound. No block aggregate and no existential block hits."
+    },
+    {
+      "reference": "Closed PRs #2232/#2233, plurality-centre and medoid-centre correlated-agreement frontiers for RS lists (merit rejected, 0 points)",
+      "relationship": "Both extract a centre/estimator from the list and bound it positionwise. Here the centre is given, nothing is extracted, and the object is the OR-block hit aggregate over consecutive blocks."
+    },
+    {
+      "reference": "Closed PR #1848, exact small-field alphabet Johnson frontier for Reed-Solomon lists (terminal invalid, noSelfDefsInStatement)",
+      "relationship": "Given-centre positionwise frontier charging off-centre collisions through alphabet size q. No blocks, no existential aggregate; the present root is fully inlined over core List operations."
+    },
+    {
+      "reference": "Closed PR #1407, folded Reed-Solomon AND-block factorial moment frontier",
+      "relationship": "The dual aggregate: a folded block counts when every position agrees. Here a block counts when at least one position hits the centre; the energy pays count-b per block, a different frontier with a different sharp witness (K4 1-factorisation)."
+    },
+    {
+      "reference": "Open PR #1751, Reed-Solomon list recovery: exact Johnson frontier for arbitrary list size",
+      "relationship": "Per-coordinate candidate lists around a received word, positionwise. No block partition and no OR-block hit counts."
+    },
+    {
+      "reference": "Open PR #1799, second-moment Johnson frontier: heterogeneous agreement bound with equality rigidity",
+      "relationship": "Global positionwise second-moment bound over the whole list. It does not aggregate hits existentially over blocks and gives no b factor or m*b threshold."
+    },
+    {
+      "reference": "Companion submission rs-hit-profile-fibre-complement-frontier-exact (per-position hit-profile frontier, same author)",
+      "relationship": "Positionwise fibre/complement caps at every single position for a given centre. The present result is the coarser block-level existential aggregate; neither statement implies the other for b>1."
+    }
+  ],
+  "research_direction": "Summit T5.1: exact OR-block hit energy/cap frontier for Reed-Solomon correlated agreement.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-19 before submission: slug absent on research (contents API 404 for both submission and artifact paths); GitHub PR search (open+merged+closed) for \"OR-block\", \"block hit\", \"block-hit\", pooling Johnson, existential block agreement returned only unrelated sponge/folding/locally-repairable hits; code search OrBlockHit/blockHit 0; local bricks index or-block/block-hit/pooling/existential terms 0. Original 2026-12-16 three-gate sweep of 480 credited slugs, 71 pq-theory bricks and all 1989 PR titles likewise found no OR-block hit frontier; nearest hits are cut in prior_art. The block energy/cap frontier and K4 equality case were derived and formalised in core-only Lean 4.36.0 before submission, root inlined for noSelfDefsInStatement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-or-block-hit-johnson-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on OrBlockHit.result (core-only, imports [], root inlined over core List.countP/List.range/List.map/List.sum, reachableDefinitions []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, sharpness construction and local verification, with AI assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Concrete list with pairwise agreement at most k-1 (the RS budget); no polynomial evaluation / ArkLib definitions (not pinned in the verifier image for this track, core-only precedent as credited #1128). Consecutive equal-size blocks only; unequal or overlapping block systems are not claimed. Sharpness at m=3, b=2, k=2, L=4, not for every parameter tuple. The b=1 case reduces to the ordinary Johnson frontier and is not claimed as new; novelty is the b>1 block aggregate frontier."
+}
