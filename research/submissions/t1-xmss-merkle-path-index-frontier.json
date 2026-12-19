@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact leanXMSS Merkle path index frontier - climb reaches ancestor j/2^h, root for all hashes iff j < 2^h",
+  "claim": "Exact index frontier of a leanXMSS Merkle authentication path over the pinned EthLib Merkle tree (Contribution.result). For every height h and leaf index j, and for every node hash and leaf assignment, climbing from leaf j with its height-h pinned path reaches exactly the level-h ancestor node at index j / 2^h. Consequently the climb reaches the pinned root for every hash and every leaf assignment if and only if j < 2^h: in-range indices reconstruct the root, and no out-of-range index is silently aliased onto an in-range leaf, since the index-valued hash (node value = its position index, leaf value = its index) separates the ancestor index j / 2^h >= 1 from the root index 0 whenever j >= 2^h. The root statement structurally cites the pinned EthLib Merkle climb, path, node, root and Position declarations; no security of a concrete hash is claimed, the statement is the exact index discipline that XMSS authentication-path verification must enforce before any QROM unforgeability bound applies.",
+  "novelty": "First exact index frontier for the pinned EthLib Merkle climb/path on this ledger: GitHub searches on 2026-12-16 for the slug, Merkle climb/path ancestor index frontier, auth-path index modulo and climb/path root alias returned no exact hit (slug 0). Nearest neighbours are the open sparse-Merkle frontier #1754, the open hash-query/dependency frontier #2028, and the open auth-path direction-binding frontier #1673, disclosed in prior_art; none states where an out-of-range leaf climb lands, nor the iff characterisation of root reconstruction over all hashes and leaf assignments. Upstream EthLib completeness covers only the in-range direction; the ancestor landing node and the sharpness witness are the new exact frontier here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1754",
+      "relationship": "Open: sparse Merkle exact frontier on the pinned EthLib tree (empty iff default, root binding iff, non-membership). Sparse-tree membership, not the dense-tree path index frontier or out-of-range climb landing node."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2028",
+      "relationship": "Open: exact hash-query/dependency frontier of the pinned EthLib Merkle tree (dependency exactly the leaf interval, query counts). Query/dependency accounting, not the root-reconstruction iff in the leaf index."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1673",
+      "relationship": "Open: XMSS auth-path direction-binding frontier (index flip transplants iff flipped layers are symmetric). Direction bits of an in-range path, not whether the index is in range at all or where an out-of-range climb lands."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM unforgeability infrastructure: exact Merkle authentication-path index discipline over the pinned EthLib tree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Tree.lean",
+        "title": "EthLib Merkle Tree (pinned Policy v7 EthLib 7e6e4b91)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines the pinned Position, node, root, siblings, path, ordered and climb declarations whose exact index frontier is proved here.",
+        "priority_evidence": "Pinned EthLib commit 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory open plus closed PRs on 2026-12-16 for the slug (0 hits), Merkle climb/path ancestor index frontier, auth-path index modulo, climb/path root alias, and Merkle path correctness; nearest neighbours #1754, #2028, #1673 disclosed. Theta-fixed, pi/rho-pi invariant, pad10*1 and WOTS checksum axes were checked and rejected as occupied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-merkle-path-index-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-xmss-merkle-path-index-frontier.json --lean; locally verified with Lean 4.36.0 --trust=0 against EthLib pin 7e6e4b91 (import EthLib.Cryptography.Merkle.Tree prepended to the artifact source, LEAN_PATH to the built EthLib), exit 0, axioms propext and Quot.sound only, no sorry, native_decide or bv_decide, artifact source contains no import line."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x84E033762a0386dF7F2434aA27ad071Bb03ba708",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after collision search against open plus closed pq-theory PRs (rejecting occupied theta/pi-rho/padding/WOTS axes); proved the ancestor landing node by induction over the pinned siblings/climb and the sharpness direction with the index-valued hash; verified locally with lean --trust=0."
+  },
+  "limitations": "This is the exact index discipline of the pinned Merkle climb/path for arbitrary hashes and leaf assignments; it does not prove collision resistance, second-preimage resistance or QROM unforgeability of leanXMSS, and for a fixed concrete hash an out-of-range climb could still collide with the root value. The iff is quantified over all hashes and leaf assignments, which is exactly the aliasing-free index frontier."
+}
