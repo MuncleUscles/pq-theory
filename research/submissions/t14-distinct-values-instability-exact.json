@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: distinct-values instability is exactly (|Y|-k+1)/|Y| iff 1<=k<=min(t,|X|,|Y|), else 0",
+  "claim": "Establishes the exact partition instability of the distinct-values event for Summit T1.4 reusable compressed-oracle library theorems over pinned VCVio@de1c84d6, with root theorem DistinctValuesInstability.result stated directly over the upstream declarations Quantum.Database.instability (ePrint 2025/2166 Definition 5.3) and Quantum.Database.values: at query budget t and uniform answers, the instability of the event that at least k distinct answers are already stored is exactly (|Y| - k + 1)/|Y| when 1 <= k <= t, k <= |X| and k <= |Y|, and exactly 0 otherwise. The value is attained by a database storing exactly k - 1 distinct values, flipped by any of the |Y| - k + 1 unstored answers; at k = 1 it is exactly 1, and for a byte-valued oracle at k = 2 it is 255/256. Consequence: unlike prescribed-target events costing 1/|Y|, tracking the distinct-answer count is maximally unstable at small k and decays only linearly, so instability-based commutator bounds are vacuous for this event until k is a constant fraction of |Y| -- the exact separation between events the instability machinery can charge and events it cannot.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Compressed.Instability (pinned de1c84d6) defines Quantum.Database.instability and computes it only for a constant labelling and budget t = 0; VCVio.Quantum.Oracle.Compressed.Collision defines Quantum.Database.values and bounds collision flip sets by stored values. Credited instability computations cover collision-type events and prescribed-target threshold events (value 1/|Y|). None computes the instability of the distinct-values event. This paper proves it is exactly (|Y|-k+1)/|Y| iff 1 <= k <= min(t,|X|,|Y|) and 0 otherwise: a three-parameter cliff with value 1 at k = 1 and 255/256 for byte answers at k = 2, as a reusable T1.4 library theorem directly over Quantum.Database.instability and Quantum.Database.values.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6, VCVio.Quantum.Oracle.Compressed.Instability + Compressed.Collision: Quantum.Database.instability, instability_eq_iSup, Quantum.Database.values, card_values_le",
+      "relationship": "Upstream Definition 5.3 instability, its supremum spelling, and the stored-values set. Here: exact instability of the distinct-values threshold event at every k, t."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited multicollision / reachable-collision instability and recorded-target threshold instability",
+      "relationship": "Exact instability for collision events (budget-growing) and prescribed-target events (1/|Y|). Here: distinct-values event with value (|Y|-k+1)/|Y| decaying linearly from 1; neither neighbour implies it."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable compressed-oracle library: exact partition instability of the distinct-values event over Quantum.Database.instability",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Compressed Oracle Instability and Collision)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies the pinned Quantum.Database.instability definition (Definition 5.3), its instability_eq_iSup characterization, and Quantum.Database.values used to compute the distinct-values value exactly.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6 in the pq-theory Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "Compressed-oracle / QROM framework behind the Summit T1 ladder whose exact base quantities are computed here.",
+        "priority_evidence": "ePrint 2025/2166, cited by the pinned upstream module."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-15/16: live GitHub PR search (open+closed+merged) for Database.instability and distinct-values instability returned only this contribution; credited pq-theory corpus screened for compressed-oracle instability/collision bounds, none computes the distinct-values instability exactly. Limits: search covers the pq-theory track corpus and pinned VCVio module, not all external literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-distinct-values-instability-exact.json",
+    "reproduce": "Run pnp check research/submissions/t14-distinct-values-instability-exact.json --lean under Policy v7. Select DistinctValuesInstability.result; conjuncts are the exact instability formula, the |Y| = 256, k = 2 value 255/256, the k = 1 value 1, and the nonzero characterization."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: stored-values update law at an empty cell, flip-needs-unstored-answer upper bound at exactly k - 1 stored values, attaining database with k - 1 distinct values via a finset equivalence, and the outside-cliff vanishing, packaged as DistinctValuesInstability.result over Quantum.Database.instability and Quantum.Database.values."
+  },
+  "limitations": "Instability of the distinct-values event itself, not a commutator or adversary bound; converting it into a query bound still needs the compressed-oracle commutator estimate. The event counts distinct stored answers, not multiplicities. Uniform answers assumed, matching instability_eq_iSup."
+}
