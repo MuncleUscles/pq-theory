@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: exact replay frontier for pinned VCVio caching oracle, handler-independent pure replay",
+  "research_direction": "T1.4 reusable oracle library: exact recorded-database replay law for VCVio withCaching",
+  "claim": "For the pinned VCVio QueryImpl.withCaching, every outcome z in the support of running any OracleComp computation oa from any initial QueryCache under any lawful exact-support handler so replays exactly: running oa again from the produced cache z.2 under an arbitrary other handler so' is the pure computation returning z, issuing no underlying query and never consulting the handler. The same pure replay holds from every cache extension cache1 >= z.2, returning (z.1, cache1) unchanged; the produced cache extends the initial cache; and every recorded entry is returned verbatim by a single query under any handler. Sharpness on pinned coinSpec: two constant handlers give different first-run outcomes from the empty cache, yet each produced cache replays its own outcome purely under the opposite handler, so first-run behaviour is handler-dependent while replay behaviour is exactly handler-independent.",
+  "novelty": "No credited pq-theory record or open/merged pq-theory PR states a replay, idempotence or handler-independence law for withCaching: GitHub searches for CachingOracle, withCaching, caching oracle and cache replay in MuncleUscles/pq-theory return no covering result, and the novelty index shows withCaching only as an internal proof tool in post-quantum-signatures cards (OptimalOTS generality, WOTS+C ROM separation), never as the characterized object. Upstream CachingOracle.lean proves one-step hit/miss laws, single-step and queryAll cache monotonicity, and forward query bounds, but no whole-computation replay theorem. The closest credited T1.4 cards (zero-query and unqueried-finset QROM guessing) are quantum guessing probabilities over QuantumComp; this is the classical recorded-database exact law for the pinned caching simulation that query accounting in oracle simulations relies on, with a coinSpec sharpness witness.",
+  "limitations": "This is the classical caching simulation law, not a quantum compressed-oracle theorem and not a security bound for any signature scheme; it characterizes exactly when a recorded QueryCache determines a computation (always, after one run, under any handler) and does not bound query counts of the first run beyond the upstream forward bounds.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/CachingOracle.lean (pinned baseline definitions)",
+      "relationship": "Defines QueryImpl.withCaching, cachingOracle and QueryCache with one-step hit/miss lemmas, cache monotonicity and forward query bounds. It states no whole-computation replay or handler-independence theorem; that exact frontier is what this submission adds."
+    },
+    {
+      "reference": "research/submissions/t14-qrom-unqueried-finset-guessing-exact.json (credited, pq-theory)",
+      "relationship": "Quantum T1.4 guessing law: queries supported in S learn nothing outside S. Different model and object (QuantumComp probabilities); it says nothing about classical QueryCache replay determinism."
+    },
+    {
+      "reference": "research/submissions/t14-qrom-zero-query-s-point-guessing-exact.json (credited, pq-theory)",
+      "relationship": "Zero-query QROM simultaneous guessing probability. A probability base case, not a recorded-database replay law for withCaching."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-vcvio-caching-oracle-replay-exact-frontier.json",
+    "reproduce": "Locally lean --trust=0 (Lean 4.36.0) on the artifact source with imports [VCVio.OracleComp.QueryTracking.CachingOracle] exits 0; proof_gate.py on the staged directory reports PASS, canonical exact render 15388 bytes, local_defs=0, triviality parts_fallen=0 of 2, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Selected the uncharacterized withCaching replay law after triple dedup (novelty index, GitHub PR title searches in MuncleUscles/pq-theory, credited slug scan), stated handler-independent pure replay with cache-extension stability and a coinSpec sharpness witness using only pinned baseline declarations in the root statement, and proved it in Lean 4.36.0 with only the allowed axioms.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Searched the novelty index for withCaching and caching replay (only post-quantum-signatures internal uses), GitHub issues/PRs in MuncleUscles/pq-theory for CachingOracle, withCaching, caching oracle, cache replay and the exact slug (no covering result), and read the pinned CachingOracle.lean source, which has no replay theorem, on 2026-12-19.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio OracleComp QueryTracking CachingOracle (pinned baseline)",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/CachingOracle.lean",
+        "relationship": "Pinned definitions characterized by this submission (QueryImpl.withCaching, QueryCache, coinSpec).",
+        "priority_evidence": "Definitions and one-step lemmas present at the pinned Wave 2 VCVio commit with no accompanying whole-computation replay characterization."
+      }
+    ]
+  }
+}
