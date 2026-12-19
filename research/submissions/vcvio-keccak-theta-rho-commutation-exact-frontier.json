@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 foundation: VCVio Keccak theta-rho commutation exact frontier, constant-correction dichotomy iff",
+  "claim": "For the pinned VCVio declarations VCVio.Algorithms.Keccak.State.theta and State.rho (VCVio@27feb655b193341c6405d05ec4b0028284b44779, Policy v7 library), with zero hypotheses: let c be the column parities of A, d their theta corrections, f the column parities of rho A (each lane first rotated by its rho offset), and e the theta corrections of f. Then theta (rho A) = rho (theta A) if and only if e = d componentwise and every correction d[x] is constant, i.e. d[x] = 0 or d[x] = 18446744073709551615 (all-ones). Lane (0,0) of the two composites is A.a0 xor e0 and A.a0 xor d0 respectively. The forward direction uses that the five rho offsets in each column force each correction to be fixed by rotation by one, hence constant; this is the exact commutation classification of the theta and rho step mappings on Summit T2 (Keccak differential analysis) over the policy-pinned library.",
+  "novelty": "Closest credited work classifies theta alone (theta kernel #381, theta-fixed dichotomy #1196, theta order/Jordan ladder #1149/#1174/#1197/#1255/#1830) and rho-pi layer invariants (#2011); none states theta-rho commutation. Our credited #2251 classifies iota commutation with rho/pi and theta iff rc = 0, a different step-mapping pair. Our theta-pi commutation #2391 was merit-rejected and is not resubmitted: pi transports parities between rows and columns, whereas rho rotates lanes inside each column, and the exact frontier here is the constant-correction dichotomy (each d[x] in {0, all-ones} and e = d), not correction-array constancy across columns. Open #2286 is the rho-pi commutator, #1661 theta-pi-rho dispersion weight; neither gives the theta-rho commutation iff. Searches 2026-12-20: credited research-branch submissions 594 contain no theta-rho slug; live bricks.json pq-theory 592 bricks contain no theta_rho theorem; GitHub vcvio_keccak_theta_rho zero hits, theta-rho neighbours only #1661/#2011/#2251/#2391.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #2251 / credited vcvio-keccak-iota-differential-exact-frontier, iota commutes with rho/pi, theta iff rc = 0",
+      "relationship": "Our credited iota commutation classification; different step-mapping pair. This work classifies theta-rho commutation, which #2251 does not state."
+    },
+    {
+      "reference": "pq-theory #2391 theta-pi commutation exact frontier (merit-rejected, closed)",
+      "relationship": "Our rejected theta-pi result, disclosed and not resubmitted. Rho acts by in-column lane rotation, unlike pi row-to-column transport; the frontier here is per-column correction constancy in {0, all-ones} plus e = d."
+    },
+    {
+      "reference": "pq-theory #381 credited keccak-theta-kernel-exact-classification; #1196 theta-fixed dichotomy; #1255 theta order 192",
+      "relationship": "Theta alone: kernel, fixed states, order. No rho interaction or commutation condition is stated there."
+    },
+    {
+      "reference": "pq-theory #2011 exact invariant differentials of the Keccak rho-pi layer; #2286 rho-pi commutator frontier (open)",
+      "relationship": "Rho-pi layer invariants/commutator; neither states theta-rho commutation or the constant-correction dichotomy."
+    },
+    {
+      "reference": "FIPS 202 sections 3.2.1 and 3.2.2, theta and rho step mappings",
+      "relationship": "Normative source for the step mappings VCVio State.theta and State.rho implement; the formal exact commutation frontier over the pinned declarations is the contribution."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail analysis: exact step-mapping commutation laws over Policy v7 pinned VCVio declarations.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the theta and rho step mappings that VCVio State implements.",
+        "priority_evidence": "Published standard; VCVio Keccak Lanes module cites FIPS 202 sections 3.1-3.4."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Keccak/Lanes.lean",
+        "title": "VCVio Keccak Lanes",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations State.theta and State.rho classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-20: credited research-branch submissions 594 fresh, no theta-rho commutation slug; live bricks.json (2026-12-19) pq-theory 592 bricks, no theta_rho theorem; GitHub search pq-theory vcvio_keccak_theta_rho zero hits, theta-rho neighbours #1661 dispersion, #2011 rho-pi invariants, #2251 iota, #2391 theta-pi (ours, merit-rejected, disclosed). Theorem name vcvio_keccak_theta_rho_commutation_exact_frontier zero hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-keccak-theta-rho-commutation-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio VCVio/Algorithms/Keccak/Lanes.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice and Quot.sound); assembled import+source form recompiles exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio State.theta and State.rho, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only theta-rho commutation in isolation over the pinned VCVio State; it does not bound full 6-round differential trail weight (T2 summit), does not restate the credited theta kernel/order classifications, and does not state the rho-pi commutator (#2286) or theta-pi commutation (#2391, merit-rejected). The condition is stated through let-bound column parities, rotated column parities and their theta corrections in the root statement; merit rests on the exact constant-correction dichotomy over the Policy v7 pinned declarations."
+}
