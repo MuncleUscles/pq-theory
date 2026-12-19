@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact frontier of the pinned EthLib Keccak lane byte codec - toLEBytes/ofLEBytes bijection, byte formula, XOR compatibility (formal)",
+  "claim": "For the pinned EthLib Keccak lane byte codec, KeccakLaneLEBytes.result proves: ofLEBytes (toLEBytes v) = v for every lane v; toLEBytes (ofLEBytes b) = b for every Bytes8 b; byte k of toLEBytes v is exactly (v >>> 8k).toUInt8; lane XOR is bytewise XOR of encodings, toLEBytes (a ^^^ b) = xorBytes (toLEBytes a) (toLEBytes b), and conversely ofLEBytes (xorBytes a b) = ofLEBytes a ^^^ ofLEBytes b; hence both toLEBytes and ofLEBytes are bijections UInt64 <-> Bytes8. Pinned EthLib.Cryptography.Hash.Keccak.Lanes declarations only, Lean 4.36.0, no sorry/native_decide/bv_decide/decide.",
+  "novelty": "Exact specification of the pinned toLEBytes/ofLEBytes lane byte codec, which had no merged or open exact-spec coverage on this track: both round trips, the byte-k formula, and XOR compatibility in both directions (lane XOR = bytewise XOR, the absorb interface), hence bijectivity. Distinct from merged/open Keccak work on pi/iota/overwrite/chi layers and from state serialization counts: this is the single-lane little-endian codec itself, stated only over pinned declarations with no self-invented model.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory",
+      "relationship": "T2 Keccak/sponge territory; merged and open work covers differential layers, pi/iota/overwrite and chi, not the toLEBytes/ofLEBytes lane codec."
+    }
+  ],
+  "research_direction": "T2 Keccak-f[1600] sponge foundations: the byte/lane interface of absorb and squeeze.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Exact frontier of the pinned EthLib Keccak lane byte codec (formal)",
+        "authors": [
+          "Iggy (formalization)"
+        ],
+        "relationship": "Statement and proof over the pinned EthLib.Cryptography.Hash.Keccak.Lanes declarations toLEBytes/ofLEBytes and EthLib.Base Bytes8/xorBytes; no self-invented model.",
+        "priority_evidence": "Screening 2026-12-16: pipeline.py screen pq-theory t2-keccak-lane-lebytes-exact-bijection verdict unclaimed (research submissions/artifacts 404, 375 open PRs scanned, no hits, admission open); merged research slugs (444) and open PR titles (375) checked for toLEBytes/ofLEBytes/laneIndex/bitIndex/byte-codec topics: no lane byte codec coverage (single byte-topic hit is leanXMSS serialization). Search cannot see unpushed local work."
+      }
+    ],
+    "discovery_basis": "Screening 2026-12-16: pipeline.py screen pq-theory t2-keccak-lane-lebytes-exact-bijection verdict unclaimed (research submissions/artifacts 404, 375 open PRs scanned, no hits, admission open); merged slugs and open PR titles checked semantically for the same function/module."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-lane-lebytes-exact-bijection.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-keccak-lane-lebytes-exact-bijection.json --lean (Lean 4.36.0, --trust=0); locally verified with the full local Lean candidate assembly, lean_exit=0, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA327beB65f7Fc9911889C272a2c015477671b632",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "For the pinned EthLib Keccak lane byte codec, KeccakLaneLEBytes.result proves: ofLEBytes (toLEBytes v) = v for every lane v; toLEBytes (ofLEBytes b) = b for every Bytes8 b; byte k of toLEBytes v is exactly (v >>> 8k).toUInt8; lane XOR is bytewise XOR of encodings, toLEBytes (a ^^^ b) = xorBytes (toLEBytes a) (toLEBytes b), and conversely ofLEBytes (xorBytes a b) = ofLEBytes a ^^^ ofLEBytes b; hence both toLEBytes and ofLEBytes are bijections UInt64 <-> Bytes8. Pinned EthLib.Cryptography.Hash.Keccak.Lanes declarations only, Lean 4.36.0, no sorry/native_decide/bv_decide/decide."
+  },
+  "limitations": "Single-lane codec only (8 bytes, little-endian per FIPS 202 Sections 3.1.2/B.1); no claim about full-state serialization, rate/capacity split, or padding, which are separate pinned functions."
+}
