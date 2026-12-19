@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: VCVio SHA-256 exact frontier - FIPS padding regions and least block size, family truncation from one initial state",
+  "claim": "For the VCVio SHA-256 padding and family engine, for every message: the padding is exactly the message, the 0x80 marker byte, a zero block of the exact prescribed length, and the 64-bit big-endian bit-length field, with no other bytes; the padded size is 64*((size+72)/64), the least multiple of 64 fitting the message plus nine bytes; and each of the four regions is recovered exactly by extraction at its prescribed offset. For every initial state and output length, the family output has size exactly min(outLen,32), and every shorter output is exactly the initial extract of the full 32-byte output from the same initial state.",
+  "novelty": "Upstream VCVio Sha2 defines pad and sha256Family as imperative loops and proves only the digest sizes of sha224 and sha256. The exact four-region padding decomposition, the least-block size formula, region-by-region extraction recovery, the capped family output size at arbitrary output lengths, and truncation consistency between different output lengths from one initial state are not stated upstream.",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms.Sha2 module",
+      "relationship": "Upstream definitions of pad, u64be and sha256Family with digest-size lemmas for sha224/sha256 only; padding decomposition, block-size formula, region extraction and family truncation laws are not stated upstream."
+    },
+    {
+      "reference": "FIPS 180-4 section 5.1.1 (SHA-256 padding)",
+      "relationship": "Specification of the marker, zero padding and 64-bit length field; no formal statement about the VCVio implementation, its exact zero-block length, least block size or region recovery."
+    },
+    {
+      "reference": "Keccak pad10*1 unique-decodability results (pq-theory)",
+      "relationship": "Injectivity and least-multiple length for sponge padding at arbitrary rates; no SHA-256 four-region decomposition, no 64-bit bit-length field, no family truncation law."
+    },
+    {
+      "reference": "MGF1 mask-expansion size and prefix results (pq-theory)",
+      "relationship": "Prefix consistency for counter-mode hash expansion across requested lengths; no message padding structure and no initial-state family truncation."
+    }
+  ],
+  "research_direction": "T1 hash-based signatures: exact padding regions, least block size and family truncation frontier of the VCVio SHA-256 engine.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Upstream padding and family definitions had no decomposition, size-formula, region-recovery or truncation lemmas; the loop characterization was missing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-sha256-pad-family-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-sha256-pad-family-frontier.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: collision scan, formalization and proof."
+  },
+  "limitations": "Deterministic padding and truncation laws only: no collision-resistance, injectivity or unforgeability claim. The bit-length field is the upstream 64-bit truncation of eight times the byte length, so it wraps for messages at or beyond 2^61 bytes, outside the standard SHA-256 domain; the decomposition and size laws hold for every message regardless."
+}
