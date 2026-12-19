@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.1 trail-weight: Keccak chi row differential count at most 8, equality iff single-bit input",
+  "claim": "Selected theorem ChiTrailWeight.result (Summit T2, rung T2.1 trail-weight component), over the pinned EthLib Keccak chi layer (bit_chi, EthLib.Cryptography.Proofs.Hash.Keccak.Linear). For a chi row x : Fin 5 -> Bool, row x i = x i xor ((not x (i+1)) and x (i+2)), which is exactly the pinned chi bit formula on every row of a Keccak state. For input difference a and output difference b, cnt a b counts the rows x with row x xor row (x xor a) = b, so cnt a b / 32 is the one-row differential transition probability and -log2 of it is the row trail weight. The result proves: (1) every nonzero input difference has cnt a b at most 8 for every b, i.e. every active chi row contributes trail weight at least 2; (2) input differences of weight at least 2 have cnt a b at most 4, i.e. row trail weight at least 3; (3) equality cnt a b = 8 holds if and only if a is a single-bit difference at some position j and b has the forced pattern b j = true, b (j+1) = b (j+2) = false. This is the exact equality classification of the chi-row trail-weight bound used by the T2.2-T2.4 multi-round trail bounds, not merely the uniformity bound.",
+  "novelty": "Checked 2026-12-16, three gates. Local credited ledger tracks/pq-theory/merged-submissions.txt has keccak-chi-joint-differential-spectrum (joint/full-layer spectrum) but no chi-row count equality classification; novelty index query for chi row differential count eight single-bit equality returns no direct hit, nearest are generalized-chi second-derivative collision notes (different derivative order and statement). Open PR #14 states chi-row differential uniformity = 8 (the at-most-8 bound alone, active-row weight at least 2); this submission adds the weight-at-least-2 input refinement cnt at most 4 and the exact iff classification of equality cnt = 8 (single-bit input difference plus forced output pattern), which #14 does not state. Bricks full-text search for chi-row returns one hit, the uniformity component. The proof is the affine form of the chi derivative plus fibre injection by determined coordinates, over the pinned bit_chi declaration.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/14",
+      "relationship": "Open PR: exact Keccak chi-row differential uniformity = 8, active-row weight at least 2 component toward T2.3. It states the at-most-8 bound only; it does not state the cnt at most 4 refinement for weight-at-least-2 input differences or the iff equality classification cnt = 8 iff single-bit input with forced output pattern proved here."
+    },
+    {
+      "reference": "research/submissions/keccak-chi-joint-differential-spectrum.json (credited, pq-theory ledger)",
+      "relationship": "Credited joint differential spectrum of the chi layer. Different statement (joint/full-layer spectrum); it does not give the one-row count bound with equality classification by input-difference weight proved here."
+    },
+    {
+      "reference": "EthLib pin 7e6e4b91, EthLib/Cryptography/Proofs/Hash/Keccak/Linear.lean (bit_chi)",
+      "relationship": "Pinned source for the chi bit formula used to identify the row function with the pinned Keccak chi layer on every state row. The differential count bound, refinement and equality classification are new here."
+    }
+  ],
+  "research_direction": "Summit T2 rung T2.1: Keccak chi row trail-weight bound with exact equality classification",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Pinned EthLib bit_chi row formula; affine derivative form of chi plus determined-coordinate fibre injection. Three-gate dedup 2026-12-16: credited ledger (chi joint spectrum distinguished), bricks full-text chi-row one hit (uniformity component), novelty index no direct hit, open PR #14 uniformity distinguished by the weight refinement and equality iff. Mechanism independent of in-judging rs-joukowski (T5 centre) and reserves gen-chi/lambda (Keccak layer companions): this is the T2.1 trail-weight rung component itself."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-row-trail-weight-equality-frontier.json",
+    "reproduce": "At EthLib root (pin 7e6e4b91): flock state/lean.lock lake env lean --trust=0 -DwarningAsError=true on bundle imports (EthLib.Cryptography.Proofs.Hash.Keccak.Linear, Mathlib.Data.Fintype.Card) + artifact source; theorem ChiTrailWeight.result, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Then pnp format both JSON files and pnp check the submission with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory and verifier tools/pnp-theory."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF7BfAEcfFAF7414236231a2701Df8c192311900A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Target selection after credited-ledger, bricks full-text and open/merged PR deduplication, statement design, Lean proof and submission text by the contributor's agent (Muse Spark, Meta AI)."
+  },
+  "limitations": "One chi row only: no multi-round trail bound (T2.2-T2.4), no lambda-layer active-row count, and no full differential spectrum (counts 2 and 4 are not classified by output pattern). The at-most-8 component overlaps open PR #14 uniformity; the new content is the weight-at-least-2 refinement to at most 4 and the exact equality iff. Row function is the pinned bit_chi formula; trail weight is read as -log2(cnt/32). Estimated statement bytes by pnp check recorded in REOPEN.md."
+}
