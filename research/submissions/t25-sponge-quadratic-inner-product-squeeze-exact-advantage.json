@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge quadratic inner-product squeeze exact advantage, positive for every rate width r>=1 and capacity C>=1 (formal)",
+  "claim": "T2.5 sponge distinguisher companion, exact finite frontier in core Lean 4.36 (imports []). Rate values are r-bit strings u, v in [0, 2^r), capacity has C values, and the quadratic test accepts a squeezed rate pair iff the GF(2) inner product of u and v is even. B is the number of accepting rate pairs, the random-oracle numerator for two independent uniform rate blocks. A is the number of accepting ordered pairs of distinct sponge states, written in the theorem as the rate-pair sum weighted by C*(C-1) on the diagonal u=v and C*C off it; this is the trajectory-pair count for two squeeze blocks from a uniform secret initial state under a uniform permutation, whose second state is uniform over the states distinct from the first. QuadSponge.result proves for every r>=1 and C>=1, with R=2^r: (1) 2*B = R*(R+1); (2) 2*A = C*R*(C*(R+1)-1); (3) 2*(A*R^2) = R*(R+1)*(R*C)*(R*C-1) + R^2*C. Hence in cleared denominators the sponge acceptance rate A/((R*C)*(R*C-1)) exceeds the random-oracle rate B/R^2 by exactly C/(2*(R*C)*(R*C-1)), which is positive for every r>=1 and every C>=1: the quadratic inner-product test is a genuine two-block squeeze distinguisher at every rate width and capacity, with exact advantage numerator R^2*C in the doubled cleared form, not merely an asymptotic bias.",
+  "novelty": "First quadratic/bilinear squeeze test on this track: dedup index refreshed 2026-12-19 (13,404 entries) returns 0 hits for inner product sponge, quadratic sponge, bilinear sponge, dot product squeeze, orthogonal squeeze, quadratic test sponge and Walsh sponge distinguisher, and GitHub PR full-text search the same day returns 0 for bilinear sponge and dot-product squeeze (inner-product hits are IPA folding, no-cloning and RS lines, none a sponge test). The nearest neighbours are linear or order statistics: the parity test and additive-sum test are linear in the rate pair, the zero-sum test is a 4-query affine condition, the affine-line test asks for an arithmetic progression, and the output-difference and monotone tests use difference and order. None states the even-inner-product acceptance counts B and A or the exact positive advantage above; the diagonal/off-diagonal weighting by capacity is what makes the quadratic bias survive at every C.",
+  "prior_art": [
+    {
+      "reference": "Sponge parity-test exact frontier (closed PR #1505)",
+      "relationship": "Linear parity statistic over query counts, blind at odd counts. Here the statistic is the bilinear GF(2) inner product of two squeezed rate blocks, with exact accepting counts and positive advantage at every r>=1, C>=1."
+    },
+    {
+      "reference": "Additive-sum sponge distinguisher exact frontier (closed PR #1574)",
+      "relationship": "Acceptance is a prescribed additive sum of outputs, with divisor resonances and blindness at coprime query counts. Here acceptance is even inner product, a quadratic condition with no resonance or blind parameter in range."
+    },
+    {
+      "reference": "Sponge zero-sum distinguisher exact frontier (open PR #2495)",
+      "relationship": "Four-query test passing for all inputs iff the permutation is affine. Here a two-block statistical test on a uniform permutation trajectory pair, quantified by exact counts rather than an all-inputs affine dichotomy."
+    },
+    {
+      "reference": "Sponge affine-line squeeze exact advantage (open PR #2424)",
+      "relationship": "Acceptance is squeezed rates lying on an affine line, positive iff a step of order >q exists. Here acceptance is even inner product of the two rate blocks; the frontier depends only on r>=1 and C>=1, with capacity entering the exact numerator."
+    },
+    {
+      "reference": "Sponge output-difference distinguisher (open PR #1711) and monotone-squeeze exact advantage (open PR #2426)",
+      "relationship": "Difference-suppression and strict-increase statistics on the squeeze trajectory. Here the statistic is quadratic and symmetric in the two blocks, and the exact counts separate the random-oracle numerator B from the distinct-state trajectory count A."
+    }
+  ],
+  "research_direction": "T2.5 sponge distinguisher ladder: exact advantage of the quadratic inner-product two-block squeeze test at every rate width and capacity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Sponge quadratic inner-product squeeze exact advantage",
+        "authors": [
+          "mimkhan154665-eng"
+        ],
+        "relationship": "Exact accepting counts and cleared-denominator advantage for the even-inner-product two-block squeeze test, derived and formalized here; no prior track result states it.",
+        "priority_evidence": "Dedup index refreshed 2026-12-19 (13,404 entries): 0 hits for inner product sponge / quadratic sponge / bilinear sponge / dot product squeeze / orthogonal squeeze; GitHub PR search 2026-12-19: 0 for bilinear sponge and dot-product squeeze; slug contents API 404."
+      }
+    ],
+    "discovery_basis": "Scanned credited slugs, open PR titles and GitHub PR full-text search on 2026-12-19 across T2 differential/sponge families (chi DDT/support/impossible-differential, theta branch number, sponge simulator/indifferentiability, multicollision, expandable message, capacity collision, squeeze parity/additive/zero-sum/affine-line/monotone/output-difference tests) and T5 folding/Johnson/list families; occupied and blacklisted families were avoided and the quadratic inner-product squeeze test was blank while staying on the T2.5 companion-distinguisher ladder."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-sponge-quadratic-inner-product-squeeze-exact-advantage.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 (imports []); exit 0, zero output, and #print axioms QuadSponge.result lists only propext and Quot.sound. Or pnp check research/submissions/t25-sponge-quadratic-inner-product-squeeze-exact-advantage.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5865a35F12D555d6C9857d8dA097FECE2384bE6E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed quadratic inner-product squeeze-test family after credited/open/GitHub scans, stated the exact accepting counts and cleared advantage, wrote and locally verified the core-Lean proof."
+  },
+  "limitations": "Finite two-block form: the initial state is uniform and secret and the second trajectory state is uniform over distinct states, matching a uniform secret initial state under a uniform permutation; there is no absorption between the two squeeze blocks, no known-initial-state conditioning, no multi-block or quantum query model, and the rate/capacity split is abstract (r-bit rate, C capacity values) rather than the pinned Keccak-f[1600] permutation. The advantage is exact but tiny, of order 1/(R^2*(R*C)^2) in the stated normalisation; this is a tightness/companion distinguisher, not a practical attack on Keccak sponge parameters."
+}
