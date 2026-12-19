@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Fiat-Shamir challenge-parity exact dichotomy: shared-nonce transcripts determine secret and nonce iff challenges differ in parity",
+  "claim": "T1 Fiat-Shamir signing game, exact finite frontier in core Lean 4.36 (imports []). A Schnorr-type linear response s = r + e*x is computed modulo 2^(k+1), where the Fiat-Shamir challenge e = H a depends on the message a at a fixed commitment and r is the shared commitment nonce. An adversary obtaining two responses s, t to messages a, b under the same nonce faces the extraction question. Over a field distinct challenges would suffice; over a 2-power modulus they do not. ParityFS.result proves, for every challenge hash H and every k with no further hypotheses: (1) the two transcripts jointly determine the secret x and the nonce r modulo 2^(k+1) -- every consistent pair (y, r') satisfies y = x and r' = r modulo 2^(k+1) -- if and only if H a + H b is odd, i.e. the two challenges differ in parity; (2) when the parities agree, the zero transcript pair admits the second secret 2^k, distinct from 0 modulo 2^(k+1), with an explicit attaining nonce r' satisfying both response equations. Hence the exact security boundary for shared-nonce Fiat-Shamir extraction modulo 2^(k+1) is challenge parity, not challenge distinctness: distinct same-parity challenges never determine the secret, and opposite-parity challenges always do.",
+  "novelty": "First challenge-parity extraction frontier on this track: dedup index refreshed 2026-12-19 (12,346 entries) returns 0 pq-theory hits for nonce reuse, reused nonce, same nonce, Schnorr, challenge parity, secret recovery, weak Fiat-Shamir and signature malleability, and GitHub PR full-text search the same day returns 0 for weak Fiat-Shamir and signature malleability. The nearest neighbour, closed PR #964, states special-soundness extraction over Rat where distinct challenges are necessary and sufficient; that criterion is false modulo 2^(k+1), where distinct same-parity challenges admit the second secret x + 2^k. This result determines the exact necessary-and-sufficient boundary in the 2-power modulus -- opposite challenge parity -- with the explicit same-parity attainer secret 2^k and attaining nonce. No credited or open pq-theory result states a Fiat-Shamir challenge-parity dichotomy.",
+  "prior_art": [
+    {
+      "reference": "Sigma-protocol special-soundness extraction budget (closed PR #964)",
+      "relationship": "Extraction over Rat: shared-nonce transcript pair determines secret and nonce iff challenges are distinct. Here the response ring is Z/2^(k+1), distinctness is not sufficient, and the exact boundary is challenge parity with explicit second secret x + 2^k at equal parity."
+    },
+    {
+      "reference": "T1 exact finite Fiat-Shamir forking frontier (own closed claims #1097/#1519)",
+      "relationship": "Forking-lemma counting bound A^2 <= q(F+A) for rewinding adversaries; here a shared-nonce two-transcript extraction dichotomy governed by challenge parity, a different game quantity with no rewinding."
+    },
+    {
+      "reference": "Adaptive Fiat-Shamir challenge refresh with recorded-mass accounting (open PR)",
+      "relationship": "QROM challenge-refresh recording bounds; here a classical finite extraction frontier for two responses under one nonce, quantified over all challenge hashes and transcript pairs."
+    },
+    {
+      "reference": "a4-wots-c-qrom-unforgeability (credited)",
+      "relationship": "WOTS+C strong unforgeability against quantum adversaries in the QROM; here the Fiat-Shamir linear-response signing game and the exact parity boundary for secret-and-nonce extraction from a shared nonce."
+    },
+    {
+      "reference": "Duplex AEAD nonce-reuse frontier (open PR #2109)",
+      "relationship": "Sponge-duplex AEAD nonce reuse: first-difference leak and remerging iff; here nonce reuse in Fiat-Shamir signing, where challenge parity decides secret extraction. Different primitive, game and quantity."
+    }
+  ],
+  "research_direction": "T1 Fiat-Shamir signing game: exact challenge-parity frontier for shared-nonce secret-and-nonce extraction modulo 2^(k+1).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Fiat-Shamir challenge-parity exact dichotomy",
+        "authors": [
+          "mimkhan154665-eng"
+        ],
+        "relationship": "Exact necessary-and-sufficient challenge-parity boundary for shared-nonce extraction modulo 2^(k+1), with explicit same-parity attainer, derived and formalized here; no prior track result states it.",
+        "priority_evidence": "Dedup index refreshed 2026-12-19 (12,346 entries): 0 pq-theory hits for nonce reuse / Schnorr / challenge parity / secret recovery / weak Fiat-Shamir; GitHub PR search 2026-12-19: 0 for weak Fiat-Shamir and signature malleability, nearest neighbour closed PR #964 over Rat distinguished above."
+      }
+    ],
+    "discovery_basis": "Scanned credited slugs, open PR titles and GitHub PR full-text search on 2026-12-19 across T2 sponge-distinguisher companions (derangement, birthday, output-difference, two-cycle and joint rate-capacity already credited or open) and T1 Fiat-Shamir/signing-game families (forking, challenge refresh, grinding, weak Fiat-Shamir, malleability, nonce reuse); occupied and blacklisted families were avoided and the 2-power challenge-parity extraction boundary was blank while staying on the T1 signing-game ladder."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fiat-shamir-challenge-parity-exact-dichotomy.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 (imports []); exit 0, zero output, and #print axioms ParityFS.result lists only propext and Quot.sound. Or pnp check research/submissions/t1-fiat-shamir-challenge-parity-exact-dichotomy.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5865a35F12D555d6C9857d8dA097FECE2384bE6E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed Fiat-Shamir challenge-parity family after credited/open/GitHub scans, stated the exact parity dichotomy with explicit same-parity attainer, wrote and locally verified the core-Lean proof."
+  },
+  "limitations": "Finite linear-response form: the commitment is abstracted to the shared nonce r and the challenge hash H is an arbitrary function of the message at that commitment; no group law, hash collision resistance, quantum query model or probability over challenges is modelled. The frontier is exact determinacy of secret and nonce modulo 2^(k+1) from two transcripts, not a forgery probability or a full strong-unforgeability bound. Fresh-nonce signing, where extraction does not arise, is outside the model."
+}
