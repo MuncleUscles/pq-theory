@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: cubic norm centre N_3(x)=x^(r^2+r+1) vs RS(r^3,2) exact spectrum {0,1,2,3,r^2+r+1}, list r-1 above Johnson, cliff 4..r^2+r empty",
+  "claim": "CubicNormCentreSpectrum.cubic_norm_centre_exact_spectrum. Let F be a finite field of characteristic p >= 3 with |F| = r^3, r = p^m, m >= 1, and w(x) = x * x^r * x^(r^2) = x^(r^2+r+1) the norm from the cubic extension to the r-fixed subfield. For the dimension-two Reed-Solomon code of affine lines a + bX on all of F against w, with agree a b = #{x : w(x) = a + b x} and lines i = #{(a,b) : agree a b = i}: every line has agreement in {0, 1, 2, 3, r^2+r+1}; agreement r^2+r+1 holds iff b = 0 and a is a nonzero r-fixed element, exactly r-1 lines, above the Johnson threshold r^(3/2); every nonconstant line agrees at most three times, because the agreement value t = a + b x is r-fixed and is a root of the single cubic (t-a)(t-a^r)(t-a^(r^2)) = w(b) t, so the cliff 4..r^2+r is empty; levels 0, 1 and 3 all occur (a nonfixed constant, the zero constant, and the line a=0, b=1 through x in {0,1,-1}); the level census satisfies the exact equations lines 0 + lines 1 + lines 2 + lines 3 + lines (r^2+r+1) = r^6, lines 1 + 2 lines 2 + 3 lines 3 + (r^2+r+1) lines (r^2+r+1) = r^6, and lines 1 + 4 lines 2 + 9 lines 3 + (r^2+r+1)^2 lines (r^2+r+1) + r^3 = 2 r^6, from the first two factorial moments; and lines i = 0 for every other i. The constant tier comes from the norm fibres: the image lies in the r fixed elements, every nonzero fibre equals the kernel fibre, and the kernel has at most r^2+r+1 elements by the root bound, forcing equality since r^3-1 = (r-1)(r^2+r+1). A final conjunct identifies the affine lines with the pinned CompPoly ReedSolomon dimension-two encoder: encode of a length-two message evaluates a0 + a1 X at every domain node.",
+  "novelty": "Checked 2026-12-16 against all 1845 pq-theory PR titles (open, merged and closed; norm hits are the quadratic norm centre x^(r+1) on F_(r^2), x-norm x^(r+2), norm-denominator and norm-trace variants on F_(r^2), and a punctured quadratic norm-fibre centre, none the cubic norm on F_(r^3)), PR body search for cubic norm centre / N_3(x) (no relevant hits; nearest is a cubic-extension Frobenius line with s^2+s+1 seeds), and the 930-path credited research tree (norm artifacts are norm-centre-rs2 and xnorm-centre-rs2 only). Open cubic neighbours are the trace Tr_3(x), its square, and the trace product Tr_3(x) Tr_3(theta x), all additive centres with resonant tiers; the multiplicative norm centre has a different level set {0,1,2,3,r^2+r+1} with no resonance, a level-3 tier from the agreement-value cubic, and the widest cliff of the cubic family, 4..r^2+r empty. Spectrum brute-force verified over GF(27), GF(125), GF(343) and GF(1331) (r = 3, 5, 7, 11) before formalizing; Lean core typechecks locally with --trust=0, no sorry, axioms propext/Classical.choice/Quot.sound only. Resubmission fixing PR 1853: the earlier submission carried a doc-comment immediately before `open CompPoly ... in private theorem encode_two`, which the isolated Lean verifier rejects (unexpected token 'open'); that doc-comment is removed here and nothing else in the statement or proof changes. Resubmission fixing PR 1892: the isolated verifier rejected the encode_two coefficient branches (unsolved goals (messagePoly a).coeff 0 = a.get 0 and coeff 1 = a.get 1, as terminally reported on PR 1891) because simp [CPolynomial.coeff_toPoly, coeff_msg] cannot match coeff_msg's coeff (j : Fin k) pattern against the literal coefficients 0/1; the two branches now close explicitly via simpa [← CPolynomial.coeff_toPoly] using coeff_msg at ⟨0, _⟩ / ⟨1, _⟩. Statement and all other proof content unchanged.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 732: norm centre x^(r+1) vs RS(r^2,2) exact spectrum {0,1,2,r+1}, list r-1, cliff 3..r empty",
+      "relationship": "Quadratic-extension norm. This result is the cubic-extension norm x^(r^2+r+1) on F_(r^3): the agreement-value equation is a cubic rather than a quadratic, creating the level-3 tier, the top list is r-1 at r^2+r+1, and the cliff widens to 4..r^2+r."
+    },
+    {
+      "reference": "Open PR 1640: cubic-extension trace centre Tr_3(x) vs RS(r^3,2) exact spectrum {0,1,r,r^2}, resonant list r^4 at r",
+      "relationship": "Additive cubic centre with a resonant nonconstant tier at agreement r. The norm centre is multiplicative, has no resonant tier, and every nonconstant line agrees at most 3 times."
+    },
+    {
+      "reference": "Open PR 1797: trace-product centre Tr_3(x)*Tr_3(theta x) vs RS(r^3,2) exact spectrum {0,1,2,r,r(r-1),r(2r-1)}",
+      "relationship": "Product of two additive trace forms with split constant tier and resonant tier. The norm centre has a single constant tier r^2+r+1 with list r-1 and no nonconstant agreement above 3."
+    },
+    {
+      "reference": "PR 1853: same theorem, doc-comment syntax failure in isolated verifier",
+      "relationship": "Identical statement and proof; this resubmission removes only the doc-comment before the CompPoly encode lemma that broke isolated parsing."
+    },
+    {
+      "reference": "PR 1892: same theorem, isolated-verifier unsolved coeff goals in encode_two",
+      "relationship": "Identical statement; this resubmission fixes only the two coefficient branches of the CompPoly encode lemma."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding above Johnson, exact agreement spectrum of the cubic norm centre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched all 1845 pq-theory PR titles and bodies for cubic norm / N_3 centres on 2026-12-16; listed the credited research tree (930 paths). Candidate centres screened the same run: Tr_3(x^2) and e2(x) (fibre counts are quadratic-form distribution over the fixed field, not elementary), x^(r+1) on F_(r^3) (top lines uncharacterized), quartic trace Tr_4 (routine degree bump of PR 1640), Frobenius centre x^(r^2) (conjugate of the known Frobenius family). The cubic norm centre was selected because its fibres are forced by the root bound plus r^3-1=(r-1)(r^2+r+1) and its agreement values are roots of one cubic, giving the exact level set, top list and cliff; the low-level census is given by the exact total and first two moment equations (the individual 0/1/2/3 counts depend on finer arithmetic and are not claimed)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cubic-norm-centre-rs3-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/cubic-norm-centre-rs3-spectrum.json under Policy v7. Select CubicNormCentreSpectrum.cubic_norm_centre_exact_spectrum; its conjuncts give the level set, the top constant tier with exact count r-1, occurrence of levels 0/1/3, the exact census moment equations, emptiness of all other levels, and the CompPoly ReedSolomon dimension-two encoder identification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The cubic norm exact agreement spectrum over RS(r^3,2), including the norm fibre count, the agreement-value cubic bound, and the moment census equations, is the contribution."
+  },
+  "limitations": "Dimension-two code on the full cubic field F_(r^3) only, r = p^m with p >= 3 and m >= 1. The individual counts at levels 0, 1, 2, 3 are not determined here: only the exact total, first-moment and second-moment equations and occurrence of levels 0, 1, 3 are claimed, since the level-2/3 counts depend on finer arithmetic (double-root/tangent lines). It does not treat norm centres from extensions of degree >= 4 or higher-dimensional RS codes."
+}
