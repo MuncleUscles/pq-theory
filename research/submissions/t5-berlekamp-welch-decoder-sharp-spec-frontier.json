@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Berlekamp-Welch decoder sharp specification frontier: some p iff degree<k and within e, none iff no candidate, radius condition optimal (formal)",
+  "claim": "For the pinned ArkLib BerlekampWelch.decoder e k ws f at ArkLib@08dd9464, over any field F with DecidableEq, in the regime 0<k<=n, 2e<n-k+1, ws injective: (1) decoder = some p iff p.natDegree<k and Hamming distance from f to p.eval o ws is at most e, so in particular every returned polynomial has degree <k; (2) decoder = none iff every degree-<k polynomial is at distance >e from f; (3) the returned polynomial is unique; (4) a word of Hamming weight at most e decodes to some 0; (5) success is monotone in the radius e inside the unique-decoding regime; (6) the radius condition is sharp: whenever n-k+1<=2e' there exist a received word and two distinct degree-<k polynomials both within e' of it, so unique correction at radius e' is impossible.",
+  "novelty": "Upstream ArkLib proves completeness (a close degree-<k polynomial is returned) and that none implies no close degree-<k polynomial, plus the distance bound for a returned polynomial, but it does not state that a returned polynomial has degree <k, nor the some/none if-and-only-if specification, nor optimality of the radius condition 2e<n-k+1. The degree bound is proved here from the decoder's own quotient construction: the error-locator polynomial solutionToE has natDegree exactly e and divides solutionToQ of natDegree at most e+k-1, so the quotient has degree <k. Sharpness is by an explicit two-candidate construction: split a set of n-k+1 disagreement positions into two parts of size at most e', take q vanishing exactly off that set (degree k-1) and a word agreeing with q on one part and with 0 on the other. PR #2285 attempted a decoder specification frontier and failed isolated verification on exactly this degree step, with no merit verdict and no successor; this is an independent proof with the added sharp-radius part.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/BerlekampWelch/BerlekampWelch.lean (decoder, decoder_eq_some, not_exists_of_decoder_eq_none, hammingDist_le_of_decoder_eq_some) and Condition.lean (solutionToE/Q natDegree lemmas)",
+      "relationship": "Pinned definition and upstream one-way completeness/soundness facts. This result adds the returned-degree bound, the full some/none iff specification, uniqueness, radius monotonicity and sharpness of the radius condition."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2285 (Berlekamp-Welch decoder exact specification frontier, closed 2026-12-19, isolated verification failed on the quotient degree rewrite, no merit verdict, no successor open)",
+      "relationship": "Same decoder surface attempted before; it never reached merit review. This bundle is an independent proof, fixes the degree step via natDegree of the product solutionToE * p = solutionToQ, and adds the sharp-radius two-candidate construction."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #421 (Welch-Berlekamp key-equation agreement budget, closed merit-rejected)",
+      "relationship": "Key-equation agreement forcing N=E*f, a different statement about the key equation, not the pinned decoder function's specification or radius optimality. Disclosed as the nearest merit-rejected neighbour."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2449 (Berlekamp-Welch error-locator root classification, open)",
+      "relationship": "Classifies roots of ElocPolyF and ElocPolyF=1 iff no errors, with no decoder, degree or radius statement (its own limitations say so). This result is the decoder some/none iff specification, returned-degree bound, uniqueness, monotonicity and radius sharpness; different statement."
+    }
+  ],
+  "research_direction": "Summit T5 Berlekamp-Welch decoder sharp specification frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check re-run 2026-12-20: GitHub PR search in MuncleUscles/pq-theory for BerlekampWelch/Berlekamp-Welch returned #2285 closed invalid (no merit verdict, no successor), #421 closed merit-rejected key equation, and #2449 open error-locator root classification (different statement, disclosed in prior_art); no merged Berlekamp-Welch decoder specification and no berlekamp slug on the research branch (slug paths 404). Read pinned ArkLib BerlekampWelch decoder and Condition natDegree lemmas to confirm the returned-degree bound and radius sharpness are absent upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-berlekamp-welch-decoder-sharp-spec-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-berlekamp-welch-decoder-sharp-spec-frontier.json --lean. Locally verified with Lean 4.36.0 against ArkLib@08dd9464; standard axioms only (propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Scouted pq-theory closed-invalid surfaces for a reserve target, selected the Berlekamp-Welch decoder specification after collision checks, proved the returned-degree bound from the quotient construction and the sharp-radius two-candidate construction, and verified compile and axioms locally."
+  },
+  "limitations": "The specification is stated inside the unique-decoding regime 0<k<=n and 2e<n-k+1 with injective evaluation points; outside it only the sharpness part applies, showing two candidates can both lie within e'. It does not bound decoder runtime or list-decoding behaviour beyond the unique radius."
+}
