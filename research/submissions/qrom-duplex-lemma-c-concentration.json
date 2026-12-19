@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Lemma C: QROM duplex-sponge concentration (formal)",
+  "claim": "Submitted for the enrolled Wave 2 target qrom-duplex-lemma-c-concentration: theorem lemmaC_concentration with exactly the enrolled binder list (no Zero or Nonempty instances on Rate/Cap; the empty-Cap and empty-Rate cases are proved separately in the wrapper), the theorem left with a sorry in Verified-zkEVM/VCVio PR #1547 (Quantum.lemmaC_concentration, DuplexSplitConcentration), over the pinned Policy v7 stack. A local audit with the worker audit/semantics code gave statement_hash c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139, exactly the enrolled hash. For finite Rate/Cap, L >= n-1, L >= 1, M >= 2 + (n+1)^2/|Cap|, pTreeBound L M <= 1/2, and any nonempty family BFam of at most 2^ell sets of (n+1)-tuples, the fraction of random functions h : Cap -> Rate x Cap for which some B in BFam has betaH B h above |B|/|Rate x Cap|^(n+1) + (n+1)^2/(2|Cap|) + M*sqrt((ell+lam) log 2/(2|Cap|)) + 2*pTreeBound L M*M is at most pTreeBound L M + 2^(-lam). The statement references only pinned baseline constants (Quantum.betaH, Quantum.pTreeBound, Mathlib); no self-defined constants in the statement, no sorry, axioms within propext/Classical.choice/Quot.sound.",
+  "novelty": "The final step was unwritten upstream: VCVio#1547 stops at the setup with a sorry, and its author reported the direct combes_union application timing out in elaboration (millions of heartbeats). We reproduced that timeout (deterministic timeout at whnf, 2,000,000 heartbeats) and isolated the cause: unification unfolding the concrete betaH. The new work is the whole final assembly (about 240 lines, including the empty-type wrapper that matches the enrolled binder list exactly): a core lemma abstracted over the function beta itself plus Y, p and ptree, with explicit F/c/eps and pre-typed Lipschitz hypothesis, so the elaborator never unfolds betaH; the event containment using avgY <= density + (n+1)^2/(2 rho) + p*M and p <= ptree; and the isolated Chernoff algebra (sum c = M, sum c^2 = M^2/rho, exponent -(ell+lam) log 2, |BFam| <= 2^ell giving 2^(-lam)). It compiles within even the default 200,000 heartbeats per command locally, with no set_option. No credited pq-theory record states this theorem. The audited statement_hash in a local proxy environment (verbatim upstream modules, worker audit/semantics code) is c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139, exactly the enrolled Wave 2 hash; the hosted verifier remains the final gate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "aryaethn's VCVio PR #1547 (head 60ceac56, pinned into the Wave 2 stack) supplied the exact statement, definitions betaH/concY/pTreeBound, every prerequisite (lemmaC_mean, betaH_bdd_diff, betaH_avgY_le, concY_complement_density_le, McDiarmid.combes_union) and the docstring recipe. Its file ends in a sorry before the combes_union application; only that final assembly and the timeout-avoiding abstraction are contributed here. No discovery credit for the statement or prerequisites is claimed."
+    },
+    {
+      "reference": "Aria Naraghi, Post-quantum soundness of leanVM, draft v0.10, section 7.8, Lemma C",
+      "relationship": "The paper source of Lemma C, as cited in the upstream module docstring. This submission formalizes the concentration half in Lean against the pinned VCVio definitions; the mathematics is the draft's and upstream's."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory (Wave 2 milestone qrom-duplex-lemma-c-concentration)",
+      "relationship": "Enrolls the Lemma C concentration statement as a T1 target (+1500, reserve 3500 bps) under statement_hash c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139. This record is submitted for that target, not as an off-ladder side lemma; a local audit with the worker audit/semantics code produced exactly that enrolled statement_hash, with the rendered formal_statement at 22,569 bytes."
+    }
+  ],
+  "research_direction": "Summit T1: QROM duplex-sponge concentration, Lemma C of the VCVio#1547 state-restoration ladder",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+        "title": "VCVio PR #1547: classical lemmas for Q2 in the one-random-function model",
+        "authors": [
+          "aryaethn"
+        ],
+        "relationship": "Statement, definitions, prerequisites and proof recipe; final concentration step left as sorry and written here.",
+        "priority_evidence": "Open PR created 2026-12-15, head 60ceac56e0d3e113d52c9f7182ab42102f337bf6, merged into the pinned pq-theory Policy v7 verifier stack with the sorry target stripped."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio pinned baseline 27feb655",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Pinned QROM/permutation modules imported by the bundle.",
+        "priority_evidence": "Policy v7 pin VCVio@27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-duplex-lemma-c-concentration.json",
+    "reproduce": "Run pnp check research/submissions/qrom-duplex-lemma-c-concentration.json --lean against the pinned pq-theory Policy v7 image. Exactly one import, VCVio.Quantum.Oracle.Permutation.DuplexSplitConcentration; lemmaC_concentration must compile with axioms within propext/Classical.choice/Quot.sound, no set_option heartbeat raise, and statement_hash c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x90890e09266e8BCC51542A94237B67826C16b5C5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Upstream aryaethn (VCVio#1547) authored the statement, definitions, prerequisites and recipe. Muse Spark (Meta AI) via Muse, for GitHub account QdanF, diagnosed the elaboration timeout empirically (whnf unfolding betaH), wrote the abstract-over-beta core lemma, event containment and Chernoff algebra closing the sorry, and verified it locally in verifier shape (import Init plus module, B_<hash> namespace, --trust=0, clean axioms) against verbatim upstream modules."
+  },
+  "limitations": "The upstream Lemma C concentration statement text in the classical one-random-function model: it does not prove the QROM/QRPM duplex state-restoration bounds, the commutator bound, or any Merkle extractability target, which remain open downstream rungs. Hypotheses are upstream's (pTreeBound <= 1/2, M >= 2 + (n+1)^2/|Cap|, family at most 2^ell); no stronger constant is claimed. Local verification used verbatim upstream modules in a minimal project, not the full verifier image oleans, and the six hosted kernel checkers are the final gate. The local proxy audit (verbatim upstream modules, worker audit/semantics code) matched the enrolled statement_hash c0d8fda966d069f66d1885f2f50b0351a37d046472248c1a59c11e029f72a139 exactly; the pinned-environment hosted audit and kernel checkers are still the deciding gate, and no points outcome is assumed."
+}
