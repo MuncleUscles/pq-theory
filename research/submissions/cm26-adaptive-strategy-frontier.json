@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: adaptive-strategy frontier of the CM26 compressed permutation oracle: exact fixed-point law, identity uniquely optimal",
+  "research_direction": "T1.4 compressed-oracle library: exact adaptive behaviour of the CM26 compressed permutation oracle (VCVio#1547)",
+  "claim": "CMAdaptive.result settles the adaptive two-query round trip of the pinned CM26 compressed permutation oracle (cpPermForward / cpPermInverse, VCVio#1547) for any finite additive group S with N = |S| >= 2 and x != 0. Query forward on |x,0> from the empty database, measure the answer y, then query inverse on |g y,0> where the strategy g : S -> S chooses the inverse input from the measured answer; success is the inverse query returning x. (1) Exact law: the success probability depends on the strategy only through its fixed-point count k = #{y | g y = y}, namely (k*(N^2-N+1)^2 + (N-k))/N^5; per measured answer a correct choice z = y contributes (N^2-N+1)^2/N^5 while any wrong choice z != y contributes exactly 1/N^5, the destructive-interference value, not the naive 1/N^2. (2) Frontier: the maximum over all strategies is ((N^2-N+1)/N^2)^2, attained if and only if g is the identity (the credited two-query law of #2167); the minimum is 1/N^4, attained if and only if g is fixed-point-free (e.g. the shift g y = y + x). (3) Every constant (non-adaptive) strategy is stuck at ((N^2-N+1)^2+N-1)/N^5, a factor ~N below the adaptive optimum: adaptivity to the measured answer is exactly what buys the round trip, and any deviation from following the answer is penalised at the exact per-answer rate above.",
+  "novelty": "Credited #2167 fixes the inverse input to the measured answer (z = y) and computes that one round-trip probability; it cannot express a strategy g that chooses the inverse input from the answer, nor the wrong-choice value 1/N^5 per answer, nor the optimisation over strategies. This record adds that model dimension: support collapse for a strategy-chosen input (the surviving forward database is one x z, determined by the chosen z, not by y), the exact fixed-point law, and the two-sided frontier with unique optimiser and exact minimisers, including the ~N gap of every non-adaptive constant strategy. Live duplicate check 2026-12-19 via GitHub search in MuncleUscles/pq-theory (is:pr, all states): \"cm26 adaptive\" 0, \"cpPerm strategy\" 0, \"CMAdaptive\" 0, \"permutation round-trip adaptive\" 0; \"cm26\" 2 (only #2167 and the unrelated #2159 counterexample); \"cpPermInverse\" 1 (only #2167). Adaptive compressed-oracle optima for other oracles (#323/#324/#329, closed) do not state the permutation round-trip strategy frontier.",
+  "prior_art": [
+    {
+      "reference": "Merged and credited PR #2167: exact two-query laws of the CM26 compressed permutation oracle (325 points)",
+      "relationship": "Dependency and proof engine: its bundle lemmas (fwd_apply, inv_apply, fwd_col, C_one_one, C_one_one_ne, colsum, support-collapse helpers) drive the amplitude computation for a strategy-chosen input, and cpPerm_two_query_laws is recovered as the identity-strategy optimum. #2167 fixes z = y; this record optimises over all strategies g."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of compressPermAt, cpPermForward, cpPermInverse, PermDatabase and cm26SimError; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2609.28469",
+      "relationship": "Carolan-Majenz two-sided compressed permutation oracle whose VCVio formalisation is analysed here; the adaptive strategy frontier is not stated there."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+        "title": "VCVio compressed permutation oracle (CM26)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Pinned definitions compressPermAt, cpPermForward, cpPermInverse, PermDatabase used in the statement; no text or code copied.",
+        "priority_evidence": "VCVio PR #1547 is the pinned Wave 2 pq-theory stack component (VCVio@27feb655 per research README, checked 2026-12-19) providing the CM26 oracle definitions."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2609.28469",
+        "title": "Carolan-Majenz compressed permutation oracle",
+        "authors": [
+          "Carolan",
+          "Majenz"
+        ],
+        "relationship": "Two-sided compressed permutation oracle construction analysed here; the exact adaptive strategy frontier is new and no text was copied.",
+        "priority_evidence": "arXiv:2609.28469, Definitions 3.4-3.6 define the oracle, as cited by credited #2167."
+      }
+    ],
+    "discovery_basis": "Simulated the pinned CM26 definitions exactly for N = 2..6 over all databases and strategies: per-answer contribution is (N^2-N+1)^2/N^5 for a correct adaptive choice and 1/N^5 for any wrong choice, so total success depends only on the fixed-point count. The Lean proof generalises the #2167 support collapse to a strategy-chosen inverse input z (surviving databases empty / one x z), computes the amplitude in closed form, sums normSq via the dependency colsum lemma, and optimises the resulting affine function of k."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cm26-adaptive-strategy-frontier.json",
+    "reproduce": "Verify CMAdaptive.result under Lean 4.36.0; dependency pr-2167-eb9b4ea6d81c-4d389efc8189 bundle lemmas are the proof engine (inv_apply referred to by full bundle name _root_.B_7bcb5fb63d292d9d2910f8fe46ce0abca66cf2800da8b32a52d7ebaeae098e1f.CMConsistency.inv_apply in the amplitude lemma; cpPerm_two_query_laws referred to first in the root proof by its full bundle name). Locally compiled Lean 4.36.0 hosted-stub model (upstream shapes + dependency bundle statements as axioms), exit 0, no sorry."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2167-eb9b4ea6d81c-4d389efc8189",
+      "use": "Bundle lemmas fwd_apply/inv_apply/fwd_col/C_one_one/C_one_one_ne/colsum and the one/erase support helpers are the proof engine for the strategy-chosen amplitude; cpPerm_two_query_laws is referred to first in the root proof by its full bundle name and gives the identity-strategy optimum conjunct.",
+      "importance": "Essential foundation: credited exact two-query laws (325 points) for the fixed choice z = y; this record proves the frontier over all adaptive strategies g, which #2167 cannot express."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent for Bagus Prasetyo / Pras454): formulated the adaptive-strategy frontier extending credited #2167 and formalized it in Lean; kernel-checked locally under Lean 4.36.0 in a hosted-stub model, no sorry."
+  },
+  "limitations": "Exact for the stated adaptive two-query round trip on basis inputs with x != 0 (at x = 0 the lookup convention gives a different value, not covered) and deterministic strategies g : S -> S; randomised strategies are convex combinations and inherit the same frontier, but are not formalised. The experiment is written as matrix entries of the pinned cpPermForward / cpPermInverse unitaries rather than through QuantumRuntime.evalDistMap; no q > 2, distinguishing-advantage, or cm26SimError claim is made."
+}
