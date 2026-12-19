@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact EthLib Keccak absorbBlock frontier - identity iff rate lanes zero, 136 sharp, digest-visible iff, involutive (formal)",
+  "claim": "SpongeAbsorbBlockFrontier.result is the exact frontier of the pinned EthLib Keccak sponge block-absorb step Internal.absorbBlock (FIPS 202 Algorithm 8 step 6, S xor (P_i || 0^c)) on the Summit T2.5 ladder. At every rate, absorbing a block read at start leaves the state unchanged iff every lane wholly inside the rate reads zero: for all i < 25 with 8i+8 <= rate, read (start+8i) = 0, so no nonzero rate lane is ever dropped and no capacity lane is ever touched. At RATE_256 = 136 this is exactly lanes 0 to 16: identity iff read (start+8i) = 0 for all i <= 16, so lanes 17 to 24 are the capacity and never move the identity boundary. The squeezed digest lanes Internal.squeezeLanes256 are unchanged iff the first four read lanes vanish (read start, start+8, start+16, start+24 all zero), so a block supported on lanes 4 to 16 changes the state without changing the digest lanes. The block absorb is involutive at every rate: absorbing the same block twice restores the state exactly. All three iff classifications and the involution are machine-checked against the pinned EthLib definitions.",
+  "novelty": "No absorbBlock result exists in the 1949 PR titles (open and closed, base research, pulled in full 2026-12-16): absorbBlock, blockLane and absorb-block have 0 title hits, the 479 merged research submission slugs contain no absorb-block slug (only sponge-absorb-order-commutativity-frontier and two-absorb-quantum-simulation), and GitHub code search on the repository for absorbBlock, blockLane and absorb-block returns 0 files each (theorem names in merged artifacts included). Closest neighbours, all distinct by object: credited #1631 sponge absorb block-order frontier over pinned EthLib (commutativity/associativity of whole-block absorb order, not the single-block identity iff, digest-visibility iff or involution of Internal.absorbBlock); open #1856 pinned EthLib KeccakBits absorb rate frontier (a different absorb formalisation, image/fibers/fixed points, not Internal.absorbBlock); closed unmerged #1623 double-absorb lane-injection cancellation (two injections cancelling, not the exact identity/digest-visibility frontier of one block); open #1942 byte-absorb frontier (single byte xorBlockByte step, not the block step); open #1828 pad10*1 block frontier (padding structure); our own open #1769 absorb-order anagram frontier (generic-permutation collision census). The exact identity iff at every rate with the 136 sharp form, digest-visibility iff and involution for Internal.absorbBlock are new on this track. No bundle is reused (dependencies: []).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+      "relationship": "Credited PR: exact sponge absorb block-order frontier over pinned EthLib Keccak. Whole-block order commutativity, not the single-block absorbBlock identity iff, digest-visibility iff or involution."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1856",
+      "relationship": "Open PR: pinned EthLib KeccakBits absorb rate frontier, image/fibers/fixed points. Different absorb formalisation, not Internal.absorbBlock."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1623",
+      "relationship": "Closed unmerged PR: EthLib Keccak double absorb lane-injection cancellation iff. Two-injection cancellation, not the one-block exact frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1942",
+      "relationship": "Open PR: Keccak sponge byte-absorb exact frontier. Single-byte step, not the block absorb step."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak reference (Bertoni et al.): defines the sponge absorb/squeeze construction and rate/capacity split. The absorbBlock frontier is derived in this submission, not quoted."
+    }
+  ],
+  "research_direction": "Summit T2.5 Keccak sponge ladder: exact block-absorb frontier of pinned EthLib Internal.absorbBlock, rate/capacity separation at rate 136.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/keccak.html",
+        "title": "The Keccak reference",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the sponge construction, absorb/squeeze phases and rate/capacity split. The absorbBlock frontier is derived here against the pinned EthLib formalisation.",
+        "priority_evidence": "Keccak team reference, keccak.team."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+        "title": "Summit T2.5: exact sponge absorb block-order frontier (credited PR)",
+        "authors": [
+          "Open Mathematics track contributors"
+        ],
+        "relationship": "Closest credited track neighbour over pinned EthLib Keccak; cited as prior art and distinguished in the novelty statement.",
+        "priority_evidence": "Merged PR #1631 on MuncleUscles/pq-theory, base research, credited 225 points."
+      }
+    ],
+    "discovery_basis": "Searched 1949 PR titles (open and closed, base research, pulled in full 2026-12-16) for absorbBlock, blockLane, absorb-block and absorb terms (absorbBlock/blockLane/absorb-block: 0 hits; neighbours #1631 credited, #1856/#1942/#1828 open, #1623 closed, #1769 own open distinguished above), the 479 merged research submission slugs (no absorb-block slug), and GitHub code search for absorbBlock, blockLane and absorb-block (0 files each, covering theorem names in merged artifacts). No exact EthLib absorbBlock frontier exists in any set. No global priority claim over classical sponge literature is made."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-ethlib-keccak-absorb-block-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t25-ethlib-keccak-absorb-block-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB0bd66E803EABcC7eb6c482F75323C10076619B2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "native Lean build against pinned EthLib module source and Mathlib, axiom audit"
+    },
+    "contributions": "Statement design, Lean formalization and proof (25-lane case analysis of the pinned absorbBlock/blockLane definitions, xor cancellation classification, rate boundary arithmetic at 136, digest-lane invariance), and prior-art search against the track ledger were performed by the contributing agent; no credited bundle is reused (dependencies: [])."
+  },
+  "limitations": "The frontier is exact for the pinned EthLib Internal.absorbBlock step: identity iff at every rate, the sharp lane range 0 to 16 and digest-lane visibility at RATE_256, and involution at every rate. It is a statement about one absorbed block into one state: multi-block absorption order, the permutation keccakF, padding, streaming hasher chunking and distinguishing advantage of full sponge transcripts are not claimed. Digest visibility is stated for the squeezed lanes of the same state, before any further permutation. This is the block-level absorb rung of the T2.5 sponge ladder, not a collision or preimage bound."
+}
