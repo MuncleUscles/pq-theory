@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact dual of a Reed-Solomon code is the Lagrange-multiplier GRS code, with dual distance k+1 (formal)",
+  "claim": "Summit T5 Reed-Solomon duality. Selected theorem RSDualExact.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Setup: F any field, x : Fin n -> F injective evaluation points, k <= n, rsCode x k the evaluations of polynomials of degree < k, mult x i = (prod_{j != i} (x i - x j))^{-1} the Lagrange multipliers, dotBilin the dot-product bilinear form. The theorem proves in one conjunction: (1) the orthogonal complement of rsCode x k under dotBilin is exactly the generalized Reed-Solomon code of Lagrange-weighted evaluations of polynomials of degree < n - k; (2) finrank of rsCode x k is k; (3) finrank of the dual is n - k; (4) elementwise parity-check characterization: w is in the dual iff w i = mult x i * g.eval (x i) for some g of degree < n - k; (5) every nonzero dual word has weight at least k + 1 (Singleton bound for the dual). The engine is the coefficient identity sum_i mult x i * p.eval (x i) = p.coeff (n - 1) for p.degree < n, read off Lagrange interpolation; inclusion plus a finrank count gives equality. This is the exact parity-check description that proximity-gap and correlated-agreement arguments on Summit T5 rewrite with.",
+  "novelty": "Searched all 300 merged pq-theory records (title+claim) and 259 open PR titles on the research base (2026-12-14): 'dual code' has zero hits in both; the only dual-adjacent records are Delsarte trace duality for subfield subcodes (subfield-subcode-trace-duality) and GRS coincidence/multiplier rigidity (grs-coincidence-mobius-classification, open #490), none of which states the orthogonal complement of an RS code, its Lagrange multipliers, or the dual distance. Schur-product records (open #409/#715) characterize products of RS codes, not the dual. No record states the coefficient identity sum_i mult x i * p.eval (x i) = p.coeff (n - 1) in this form.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/subfield-subcode-trace-duality.json",
+      "relationship": "Merged: Delsarte trace duality for subfield subcodes; different duality, does not characterize the RS dual or its multipliers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/490",
+      "relationship": "Open: GRS multiplier rigidity on a fixed evaluation set; assumes a GRS code, does not identify it as an orthogonal complement."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement; exact parity-check (dual) structure of RS codes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Generalized_Reed%E2%80%93Solomon_code",
+        "title": "Generalized Reed-Solomon code (dual code characterization)",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Classical statement that the dual of a GRS code is a GRS code with multipliers given by inverse Lagrange denominator products; formalized here from scratch for the unweighted RS code with explicit multipliers, dimensions, parity-check form and dual distance.",
+        "priority_evidence": "Classical coding-theory result predating this submission by decades."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Lagrange.lean",
+        "title": "Mathlib Lagrange interpolation (basis, basisDivisor)",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Pinned Mathlib Lagrange basis used to prove the coefficient identity; no RS duality statement exists there.",
+        "priority_evidence": "Pinned Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 in the pq-theory Policy v7 stack."
+      }
+    ],
+    "discovery_basis": "Keyword search 2026-12-14 over all 300 merged pq-theory records (title+claim) and 259 open PR titles: 'dual code' 0 hits in both; nearest neighbours are trace duality and GRS multiplier rigidity, neither stating the RS orthogonal complement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-theory-rs-dual-exact.json",
+    "reproduce": "Run pnp check research/submissions/pq-theory-rs-dual-exact.json --lean (Lean 4.36.0, Mathlib fc4f59e5). Locally verified with the pinned modules: lean exit 0, #print axioms RSDualExact.result = propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "williamscarried0-netizen, with Muse Spark. Statement and Lean proof original to this bundle; classical duality fact formalized from Lagrange interpolation and a finrank count."
+  },
+  "limitations": "(1) Evaluation points must be distinct (x injective) and k <= n; repeated points and the k > n regime are excluded. (2) The dual is taken under the standard dot product; other bilinear forms give multiplier-rescaled GRS codes, not stated here. (3) This is the exact dual structure and dual distance only; it does not by itself prove a proximity gap or correlated-agreement bound, which remain Summit T5 open territory."
+}
