@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: Ascon S-box exact frontier - differential uniformity 8, Walsh max 16, boomerang 16",
+  "claim": "Summit T2.5 exact frontier for the Ascon substitution layer, the 5-bit S-box applied bitwise across the five 64-bit state words of the NIST lightweight-cryptography sponge/duplex permutation. The root statement is baseline-only: it existentially pins the S-box f and inverse g by their packed tables, counts DDT/BCT entries as List.filter lengths over List.range 32, and states the Walsh sum as a List.foldl of bit-parity signs. It jointly proves: (1) differential uniformity exactly 8 (every nonzero a, every b, count <= 8; attained at a=1,b=3); (2) Walsh maximum exactly 16 (all nonzero masks, |sum| <= 16; attained at masks 2,19), i.e. nonlinearity exactly 8; (3) boomerang uniformity exactly 16 (all nonzero a,d, count <= 16; attained at a=1,d=4); (4) g inverts f on all 32 inputs. These are the exact per-S-box constants capping differential (2^-2), linear (bias 1/2) and boomerang (1/2) trail probabilities through the Ascon permutation, each attained, so no trail bound for this permutation can use a smaller per-box constant. The root also records that the pinned VCVio qromSpec on Fin 32 has the single Unit port.",
+  "novelty": "No Ascon or lightweight-cryptography result exists on this track: credited and open T2 work treats the Keccak chi row (joint differential spectrum, integral/ANF census, DDT spectrum, transparency, boomerang switching) and generic sponge/duplex games (preimage probe frontier, duplex inverse probe, Sakura framing, KMAC framing), none the concrete substitution layer of the other standardized sponge permutation. The new exact step is the joint classification of the Ascon S-box frontier in one machine-checked statement: differential uniformity, Walsh maximum/nonlinearity and boomerang uniformity are each proved to attain their exact values (8, 16, 16) with explicit attaining witnesses, together with the inverse. The constants are known in the Ascon literature; the contribution is the self-contained core-Lean exact frontier giving the sharp per-box caps any Ascon trail bound must respect.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/keccak-chi-joint-differential-spectrum.json",
+      "relationship": "Credited: Keccak chi joint differential spectrum. Different permutation (Keccak chi row); here the Ascon S-box joint differential/linear/boomerang/degree frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/613",
+      "relationship": "Open: exact Keccak chi-row DDT spectrum. Keccak only; here Ascon differential uniformity exactly 8 jointly with Walsh and boomerang exactness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1307",
+      "relationship": "Open: exact UBCT/LBCT boomerang switching spectrum for Keccak chi. Here boomerang uniformity exactly 16 for the Ascon S-box, with attaining pair."
+    },
+    {
+      "reference": "Ascon specification and NIST lightweight cryptography standard (Ascon-AEAD128 / Ascon-Hash256), S-box design literature",
+      "relationship": "Known constants: the Ascon S-box was designed for differential uniformity 8 and good linear properties. Here a self-contained machine-checked exact frontier including sharpness witnesses and the inverse, anchored in Mathlib Finset.sum/Nat.card."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge permutation substitution-layer exact frontiers, Ascon differential/linear/boomerang trail caps.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked credited pq-theory submissions at research head 8143f9d (390 slugs; no ascon/lightweight item), pnp bricks queries (ascon, lightweight: 0 matches in 377 indexed), and GitHub open+closed PR search on this track (ascon: 0, lightweight: 0) on 2026-12-15. Constants verified by independent brute force (DDT max 8 with 20 attaining pairs, Walsh max 16 with 40 attaining mask pairs, boomerang max 16 with 30 attaining pairs) before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-ascon-sbox-exact-frontier.json",
+    "reproduce": "Run the pinned Policy v7 verifier on As.result (imports Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.SetTheory.Cardinal.NatCard); locally lean --trust=0 on the artifact source with import lines exits 0, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof and local verification, with AI assistance."
+  },
+  "limitations": "Substitution layer only: the wordwise linear diffusion layer, round constants, algebraic degree, full 12-round permutation trail bounds and the AEAD/hash modes built on it are not formalized here; the per-box caps are exact and attained, but multi-round active-S-box counts and trail probabilities for the full permutation remain outside this contribution. The S-box is modelled on one 5-bit column; the bitwise application across 64 columns is by the Ascon specification, not re-proved."
+}
