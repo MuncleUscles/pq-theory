@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact dimension of Reed-Solomon code intersect reciprocal-domain code, max(1, 2k-n) (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity): let alpha be an evaluation domain of n points in a field, beta the reciprocal domain beta_i = (alpha_i)^{-1} (all alpha_i nonzero), and 1 <= k <= n. One Lean theorem over the pinned ArkLib ReedSolomon.code proves: (1) the intersection of the dimension-k Reed-Solomon code on alpha with the dimension-k Reed-Solomon code on beta has exact dimension max(1, 2k-n); (2) every constant word lies in the intersection; (3) at and beyond the threshold n >= 2k-1 the intersection is constants only. So the two codes share a large common subcode exactly in the high-rate regime 2k > n+1, of dimension 2k-n, and collapse to the one-dimensional constant code at n = 2k-1. Wave2 form: the root references only pinned-baseline constants (ArkLib ReedSolomon.code, Mathlib), no own definitions reachable. Lean 4.36.0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide.",
+  "novelty": "Exact intersection dimension for a Reed-Solomon code against its reciprocal-domain counterpart is uncarded: fresh GitHub PR search 2026-12-19 for reciprocal Reed-Solomon intersection returns 0 hits, and the local novelty index has no reciprocal-domain intersection dimension result. Nearest work: intersection of two GRS codes on a common domain (closed #910, multiplier variation, not domain inversion), reciprocal codeword agreement budget (closed #612, agreement of a codeword with its reciprocal, not the common subcode), palindromic list inversion orbits (open #1705, list symmetry), and minimum-weight classification on the same ArkLib code (merged #2207). The new invariant is the exact common-subcode dimension max(1, 2k-n) with the constants-only threshold at n = 2k-1, for arbitrary field and domain; the proof identifies the intersection with the kernel of the pair map (p, r) -> x^(k-1) p - r evaluated on the domain, whose range is the dimension-(2k-1) Reed-Solomon code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/910",
+      "relationship": "Closed: exact intersection of any two GRS codes on a common domain, varying multipliers and dimensions. Here the domain itself is inverted and both dimensions equal k; the common-subcode dimension max(1, 2k-n) is a different quantity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/612",
+      "relationship": "Closed: reciprocal Reed-Solomon codeword agreement budget. Agreement between a codeword and a reciprocal word, not the dimension of the intersection of the two codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2207",
+      "relationship": "Merged: exact minimum-weight codeword classification on the pinned ArkLib ReedSolomon.code. Weight extremals of one code; no intersection with a second domain and no dimension formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1705",
+      "relationship": "Open: palindromic Reed-Solomon list inversion orbits. List-decoding symmetry under inversion, not the exact common-subcode dimension or its constants-only threshold."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity: exact reciprocal-domain intersection dimension max(1, 2k-n).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1017/CBO9780511807077",
+        "title": "Fundamentals of Error-Correcting Codes",
+        "authors": [
+          "W. Cary Huffman",
+          "Vera Pless"
+        ],
+        "relationship": "Classical background on Reed-Solomon codes, their dimensions and evaluation-polynomial description; the exact reciprocal-domain intersection dimension over the pinned ArkLib code is proved here.",
+        "priority_evidence": "Dedup 2026-12-19: local novelty index pq-theory queries reciprocal/intersection/palindromic (nearest #910 common-domain GRS intersection, #612 reciprocal agreement, #1705 palindromic list orbits, #2207 minimum-weight classification) plus fresh GitHub PR search reciprocal Reed-Solomon intersection (0 hits)."
+      }
+    ],
+    "discovery_basis": "Local novelty index (17,833 docs) pq-theory reciprocal/intersection queries plus fresh GitHub PR search 2026-12-19; nearest neighbours distinguished in prior_art. Anchor module ArkLib.Data.CodingTheory.ReedSolomon is verifier-proven by merged #2207 (same imports) after the CompPoly.Univariate.ReedSolomon missing-olean stop on #2193."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-reciprocal-intersection-dimension-wave2.json",
+    "reproduce": "Run the pinned Wave2 pq-theory verifier on Contribution.result; locally lean --trust=0 (Lean 4.36.0, ArkLib pin 08dd9464 ReedSolomon module closure) exits 0 and #print axioms gives exactly propext, Classical.choice, Quot.sound. Root references only pinned ArkLib ReedSolomon.code and Mathlib constants (noSelfDefsInStatement/baselineOnlyStatement). Bundle source has no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9ea893741F162088fa122C665cFf68F1342a1815",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the reciprocal-intersection package (pair-map kernel identification via reflected representing polynomials, range equals the dimension-(2k-1) code, constants-only threshold), wrote and locally verified the full Lean proof, with AI assistance."
+  },
+  "limitations": "Equal dimension parameter k on both domains and all evaluation points nonzero (reciprocal domain defined); no statement for unequal dimensions, multiplier (GRS) variants, or list-decoding consequences. Requires 1 <= k <= n. The dimension formula is exact in every regime, including k = 1 and k = n."
+}
