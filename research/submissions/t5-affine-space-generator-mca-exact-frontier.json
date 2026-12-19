@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: affine-space generator MCA error exact frontier: vanishes iff n=0, delta<0 or top code, else >= |F|^-n attained",
+  "claim": "For the pinned ArkLib@08dd9464 CoreDefinitions.AffineSpaceGenerator F n (seed r in F^n, weights (1, r_1, ..., r_n), the affine batching generator) over any finite field F, finite coordinate type, F-module alphabet A and module code MC, at any real radius delta: (1) mcaError (AffineSpaceGenerator F n) MC delta = 0 if and only if n = 0, delta < 0, or MC = top; (2) quantization gap: the error is either 0 or at least ((|F|^n : Nat) : ENNReal)^-1, and at most 1, so no value in the open interval (0, |F|^-n) occurs; (3) the single-row family at a successor coordinate (U (succ i) = w not in MC, all other rows 0) has MCA event exactly {r | r i = 0}, of probability exactly (|F| : ENNReal)^-1 for every delta >= 0; (4) the quantization floor is attained exactly: for n >= 1, the diagonal family U 0 = 0, U (succ i) = Pi.single i 1 against the bottom code on Fin n at delta = 0 has generated word exactly r, MCA event exactly {r = 0}, and probability exactly ((|F|^n : Nat) : ENNReal)^-1. The affine-space generator is the remaining BCGM25 batching generator whose MCA error had no exact vanishing/quantization frontier: unlike the multilinear generator, whose floor is 1-(1-1/|F|)^t, its seed coordinates appear verbatim as weights, so the diagonal family attains the one-seed floor |F|^-n.",
+  "novelty": "Upstream ArkLib@08dd9464 proves zero evasion of the affine-space generator with error 1/|F| (prob_dotProduct_affineSpaceGenerator_eq_zero_le, isZeroEvadingGenerator_affineSpaceGenerator) and MCA upper bounds via the affine-line reduction (isMCAGenerator_affineSpaceGenerator_of_affineLineGenerator, card_filter_isMCA_affineSpaceGenerator_div_le), but no converse for the MCA error: it does not state when mcaError (AffineSpaceGenerator F n) vanishes, any quantization gap for it, the exact single-row event, or that the one-seed floor |F|^-n is attained by the diagonal family. Credited neighbours are different generators/notions: t5-curve-mca-error-exact-frontier (univariate powers), t5-multilinear-mca-error-exact-frontier (squarefree monomials, floor 1-(1-1/|F|)^t), t5-independent-generator-mca-exact-frontier (uniform weights, floor 1/|F|), t5-affine-scalar-mca-error-exact-frontier (CWYZ26 affine/scalar folding errors), and the Reed-Solomon affine-space correlated-agreement records (affine spaces of RS words, not this generator). The nearest open neighbour is #2457, the affine-space zero-evading exact spectrum (dot-product fibers), a different notion: this result is about the MCA error value, its vanishing iff and its attained quantization floor, and claims no zero-evasion statement. Dedup 2026-12-19: research tree 1168 paths / 579 submission slugs has no affine-space-generator record; GitHub PR search in MuncleUscles/pq-theory for AffineSpaceGenerator+mcaError and for the theorem name returned 0 hits (AffineSpaceGenerator alone returns only open #2457).",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Basic.lean: AffineSpaceGenerator, IsMCA, mcaError, mcaError_le_one",
+      "relationship": "Pinned definition and MCA error; upstream gives only the bound by 1 and monotonicity, no vanishing characterization for this generator."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/ZeroEvading.lean: prob_dotProduct_affineSpaceGenerator_eq_zero_le, isZeroEvadingGenerator_affineSpaceGenerator; ProximityGenerator/AffineGenerator.lean: isMCAGenerator_affineSpaceGenerator_of_affineLineGenerator",
+      "relationship": "Pinned zero-evasion bound and MCA upper-bound reduction; the MCA vanishing iff, quantization gap, exact single-row event and attained diagonal floor are new."
+    },
+    {
+      "reference": "Credited t5-curve-mca-error-exact-frontier, t5-multilinear-mca-error-exact-frontier, t5-independent-generator-mca-exact-frontier (pq-theory research branch)",
+      "relationship": "Same exact-frontier profile for the curve, multilinear and independent generators; this closes the affine-space generator, whose floor |F|^-n is attained by a diagonal family because seed coordinates are weights verbatim."
+    },
+    {
+      "reference": "Open pq-theory PR #2457 (affine-space generator zero-evading exact spectrum)",
+      "relationship": "Nearest open neighbour, different notion (zero-evasion dot-product fibers); it does not state the MCA error vanishing iff, quantization gap or attained floor claimed here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps / mutual correlated agreement: exact frontiers of ArkLib proximity generators (BCGM25) at the pinned Wave 2 baseline.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib proximity generators: affine-space generator, MCA error, zero evasion",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports (ProximityGenerator/ZeroEvading.lean, transitively Basic.lean and Probability/Instances.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6789310bef685a028fe1d16211f234aecf466297."
+      }
+    ],
+    "discovery_basis": "Screened credited exact-frontier records (curve, multilinear, independent, affine/scalar, folding) and open zero-evasion PRs (#2399 eq, #2457 affine-space, #2418 tensor) against the pinned generator families; the affine-space generator had no MCA vanishing characterization and no attained quantization floor."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-space-generator-mca-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-affine-space-generator-mca-exact-frontier.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact MCA vanishing iff, quantization gap with attained diagonal witness, and exact single-row event for the affine-space generator."
+  },
+  "limitations": "Exact frontier only: the MCA error value above the |F|^-n floor depends on the code geometry and is not computed; no upper bound beyond the upstream bound by 1 is claimed, and no zero-evasion statement is claimed (that spectrum is open PR #2457). Radius delta is a real number as in the pinned mcaError definition; the vanishing dichotomy covers delta < 0 and delta >= 0 with no gap. The diagonal floor witness needs n >= 1; at n = 0 the error vanishes identically."
+}
