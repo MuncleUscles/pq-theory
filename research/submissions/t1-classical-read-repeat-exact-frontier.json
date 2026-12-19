@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: classical-read repeat exact frontier, second read deterministic, cross-address commute, trace conserved",
+  "claim": "ClassicalReadRepeat.main, Lean 4.36, import VCVio.Quantum.Oracle.ClassicalRead (VCVio@27feb655). For every finite port type P, input registers In, emulated oracle E : Quantum.EmulatedOracle P In, address and answer types Addr Ans with Ans finite, projective classical answers H : Quantum.ProjectiveClassicalAnswers E Addr Ans, addresses x x', answers a b, and positive semidefinite operator rho on the private register, the exact frontier holds: (1) repeat dichotomy, branch b after branch a of (H.instrument x) applied to rho equals branch a applied to rho if a = b and equals the zero operator if a differs from b; (2) cross-address commutation, branch b at x' after branch a at x equals branch a at x after branch b at x', on rho; (3) trace conservation, the trace of the sum over all answers c of branch c of (H.instrument x) applied to rho equals rho.trace; (4) single-answer bound, the real part of the trace of branch a applied to rho is at most the real part of rho.trace; (5) runtime form, for every reference register B and every operator sigma on B times the private register, branch b after branch a of the runtime read Quantum.EmulatedOracle.read H x B applied to sigma equals branch a applied to sigma if a = b and zero otherwise. No other hypotheses.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-19) returns 0 PRs for ProjectiveClassicalAnswers, 0 for classicalRead, and 0 for instrument_branch; local novelty index likewise 0 for ProjectiveClassicalAnswers and classicalRead. Pinned upstream VCVio.Quantum.Oracle.ClassicalRead defines the projective answers, the instrument and the runtime read, and proves branch forms (instrument_branch, read_branch) and losslessness (lossless_instrument, lossless_read), but states no composition law for two reads. The exact repeat dichotomy (agree: unchanged, differ: zero), exact cross-address commutation of read branches, trace conservation of the answer branches, the single-answer trace bound, and the runtime-read repeat dichotomy with arbitrary reference register are the missing repeatability layer consumed when classical reads of the compressed-oracle register are replayed or reordered in T1 QROM arguments.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalRead.lean",
+      "relationship": "Pinned upstream: defines Quantum.ProjectiveClassicalAnswers, its instrument and Quantum.EmulatedOracle.read; proves instrument_branch, read_branch and losslessness of single reads. Present result is the missing two-read layer: exact repeat dichotomy, cross-address branch commutation, trace conservation and single-answer trace bound, including the runtime read with reference register."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Collision.lean",
+      "relationship": "Pinned upstream compressed-oracle collision event: collisionLabel and flip-set bounds for the database register that classical reads inspect. Present result is about projective read branches on an emulated oracle private register (repeatability and order-freedom), not the collision event or its flip population."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1648",
+      "relationship": "Exact flip-set dichotomy of the compressed-oracle collision event (empty if already bad, exactly the stored values if collision-free). Present result concerns compositions of classical-read answer branches, a different declaration family (ProjectiveClassicalAnswers.instrument / EmulatedOracle.read) with no flip set."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: classical reads of the compressed-oracle register, repeatability and order-freedom of projective answer branches",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-19 before submission: local novelty index ProjectiveClassicalAnswers/classicalRead 0 plus GitHub all-state issue search repo:MuncleUscles/pq-theory ProjectiveClassicalAnswers 0; nearest neighbours distinguished in prior_art. proof_gate PASS rerun 2026-12-19 (stmt 880B, axioms propext/Classical.choice/Quot.sound) after fixing gate getElem false positive on instance binders. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalRead.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-classical-read-repeat-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-classical-read-repeat-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Oracle.ClassicalRead']) compiles with lean --trust=0 and #print axioms ClassicalReadRepeat.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact classical-read repeat frontier over Quantum.ProjectiveClassicalAnswers.instrument and Quantum.EmulatedOracle.read: second-read dichotomy (same answer unchanged, different answer zero) for the bare instrument and for the runtime read with any reference register, exact commutation of read branches at two addresses, trace conservation over all answer branches, and the single-answer trace bound for positive semidefinite inputs; swept pq-theory PRs and the local novelty index for ProjectiveClassicalAnswers/classicalRead prior art."
+  },
+  "limitations": "Branch-level operator identities for projective classical answers only: the statement characterizes compositions of read branches and their traces, not outcome probabilities of a full program run, and it assumes the answers are exactly projective (Hermitian, orthogonal, complete, commuting) as in Quantum.ProjectiveClassicalAnswers; approximate or noisy reads are not covered."
+}
