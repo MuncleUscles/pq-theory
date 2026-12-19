@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.2: QROM preimage candidate outside query support S hits a fixed target with exact probability leaf-mass/|Y|",
+  "claim": "Summit T1.2 (quantum preimage bound), stated directly over the pinned VCVio declarations Quantum.qromSpec, Quantum.qromEvalDistMap, Quantum.QueriesWithin and QuantumComp.Lossless. Let X, Y be finite types with Y a finite additive group, x a lossless quantum program against the additive QROM oracle for a uniform random H : X -> Y, rho its input substate, and S a set of inputs. Assume every oracle call of x, for every H, receives an operator supported on query inputs in S (QueriesWithin I x S H rho for all H): the program may make arbitrarily many adaptive queries inside S. The program reports through its classical leaf a candidate point a(p) and y0 : Y is a fixed target. Then the probability that a(p) lies outside S and H(a(p)) = y0 is exactly 1/|Y| times the leaf mass of candidates outside S, and in particular at most tr(rho)/|Y|, with no constant-factor loss and no dependence on the number of queries inside S. The proof translates H by each constant c : Y outside S: the translated oracle agrees with H on S, so by the upstream EqOn joint-post-state theorem every leaf weight is unchanged, exactly one translation makes an outside candidate hit y0, and averaging over all H gives the exact value. This is the sharp support-restricted preimage baseline underneath the T1.2 q-query bounds: a candidate the program never queried is a preimage of a fixed target with probability exactly 1/|Y| conditional on lying outside the queried support.",
+  "novelty": "Upstream VCVio proves the zero-query single-point guessing law (qromEvalDistMap_guess_zero) and separately the EqOn invariance of joint post-states for programs querying within S (jointPost_additiveOracleRuntime_eq_of_eqOn), but does not combine them into a preimage statement for a leaf-dependent candidate point. Credited T1.2 results are q-query upper bounds with constant factors (e.g. 8|S|(q+1)^2/|Y| for multi-target preimage search anywhere) and tightness lower bounds of order q^2/|Y|; they do not give the exact support-restricted value for a candidate outside the queried set, which here is independent of the query count inside S. Operation-name and title-concept searches (QueriesWithin preimage, unqueried preimage, support-restricted preimage, candidate outside queried) over open/closed/merged pq-theory PRs return no same statement. The new step is constant translation of H outside S against EqOn leaf-weight invariance, giving an equality for a leaf-dependent candidate, not a bound for a fixed point.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned upstream VCVio QROM model: qromEvalDistMap_guess_zero gives exact single-point guessing only for zero-query programs, and jointPost_additiveOracleRuntime_eq_of_eqOn gives leaf-weight invariance under changes of H outside the queried set S. The present submission combines them by constant translation outside S to get the exact preimage probability for a leaf-dependent candidate outside S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3",
+      "relationship": "Credited T1.2 multi-target preimage upper bound 8|S|(q+1)^2/|Y| for q-query programs searching anywhere. The present result is the exact support-restricted baseline: if all query support lies in S, a candidate outside S hits a fixed target with probability exactly leaf-mass/|Y| regardless of query count inside S."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/7",
+      "relationship": "Credited T1 preimage bound for input-dependent (tweaked) targets. That is a q-query upper bound; the present submission is an exact equality under a query-support restriction (QueriesWithin S for every H), for a fixed target and a leaf-dependent candidate outside S."
+    }
+  ],
+  "research_direction": "Summit T1.2: exact preimage probability for a leaf-dependent candidate outside the query support S.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1008.0931",
+        "title": "Random Oracles in a Quantum World",
+        "authors": [
+          "Dan Boneh",
+          "Ozgur Dagdelen",
+          "Marc Fischlin",
+          "Anja Lehmann",
+          "Christian Schaffner",
+          "Mark Zhandry"
+        ],
+        "relationship": "Defines the quantum random-oracle model in which H is uniform and queried in superposition; here a candidate outside the query support S is a preimage of a fixed target with exact probability leaf-mass/|Y|.",
+        "priority_evidence": "Classical QROM reference; no discovery claimed for the model. The exact support-restricted preimage formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying qromSpec, qromEvalDistMap, QueriesWithin and the EqOn joint-post-state invariance used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the translation-averaging exact law is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-15: operation-name searches (QueriesWithin preimage, qromEvalDistMap preimage exact) and title-concept searches (unqueried preimage, support-restricted preimage, candidate outside queried, preimage outside support exact) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states the exact preimage probability for a leaf-dependent candidate outside the query support."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t12-qrom-preimage-outside-query-support-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromPreimageOutside.main; Lean 4.36.0 compile against pinned VCVio (VCVio.Quantum.Oracle.Model) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only lossless programs whose every call is supported inside S for every oracle H (QueriesWithin for all H), reporting a candidate through the classical leaf, and a fixed target y0, are treated. Candidates inside S, input-dependent targets, multi-target lists and lossy programs are not treated; the exact value is for the outside-support preimage event."
+}
