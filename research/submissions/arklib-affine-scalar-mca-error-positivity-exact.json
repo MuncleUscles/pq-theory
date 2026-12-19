@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib affine/scalar MCA errors attain their quantization bounds at zero loss — explicit positivity frontier (formal)",
+  "claim": "Theorem Contribution.affine_scalar_mca_error_positivity_exact: over any finite field F with q = |F|, for every evaluation domain domain : ι ↪ F, degree bound d and agreement threshold A with A ≤ d+2 ≤ |ι|: (1) the affine MCA error satisfies ENNReal.ofReal (1/q^2) ≤ affineMcaError domain d A 0; (2) the scalar MCA error satisfies ENNReal.ofReal (1/q) ≤ scalarMcaError domain d A 0. The proof exhibits one received-word pair (f, g) = (0, G-eval) with G = X^(d+1) - σ•X^d, σ the sum of d+2 distinct domain points, and candidates P = X•G - ∏(X - xⱼ) at affine challenge (0,1) and P = 0 at scalar challenge 0; both are exceptional because any loss-0 witness would force a polynomial of degree at most d+1 to vanish at d+2 distinct domain points. Verified locally with Lean 4.36.0, axioms exactly propext, Classical.choice, Quot.sound; no sorry, no native_decide, no bv_decide.",
+  "novelty": "First positivity lower bound for the pinned ArkLib affine/scalar MCA errors: in the s = 0, A ≤ d+2 ≤ n regime the errors actually attain their quantization bounds (≥ q^-2 affine, ≥ q^-1 scalar), proved with one explicit witness pair. It is not implied by the merged affine/scalar frontier (PR #2164), which proves zero characterization, quantization (0 or ≥ q^-2/q^-1), monotonicity and vanishing but states no nonzero lower bound for any parameters — its limitations name exactly this gap, and quantization alone does not say which value occurs. It differs from the open equal-degree frontier (PR #2320): that is equalDegreeMcaError over (θ,α,β) challenges with q^-3 quantization and both witnesses deg < d, a different error function with no positivity leg either. The folding MCA frontier's fourth leg is a positivity bound for foldingMcaError (r-round folding), a different object; it is the method precedent (same witness shape), not a collision. The scalar leg is the second conjunct of the same submission, not a separate claim.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 AffineCombiner/Basic.lean: affineMcaError, scalarMcaError, IsAffineExceptional, IsScalarExceptional, le_affineMcaError, le_scalarMcaError (CWYZ26 affine combiners)",
+      "relationship": "Pinned upstream definitions and one-word-pair lower bounds used unchanged as the statement vocabulary. Upstream states no positivity lower bound for either error at s = 0; this result is the first such bound."
+    },
+    {
+      "reference": "t5-affine-scalar-mca-error-exact-frontier (merged, PR #2164)",
+      "relationship": "Same pair of error functions; proves zero iff, quantization gap, antitonicity, vanishing and scalar ≤ q * affine. It contains no positivity lower bound — its limitations explicitly leave a nonzero lower bound for specific parameters unproved. This submission fills exactly that named gap with a new explicit witness."
+    },
+    {
+      "reference": "t5-equal-degree-mca-error-exact-frontier (open PR #2320)",
+      "relationship": "Same-shaped frontier (zero/quantization/monotonicity, no positivity) for equalDegreeMcaError, a different error function over (θ,α,β) challenges with q^-3 quantization and different witness degree bounds. Different object, and in adjudication, not credited."
+    },
+    {
+      "reference": "arklib-folding-mca-error-frontier-exact (merged)",
+      "relationship": "Positivity leg for foldingMcaError (r-round folding error), a different object from the one-round combiner errors proved here. Method precedent: its fourth leg uses the same x^(d+1)-style witness shape; the present witness and degree-counting argument are new for the affine/scalar pair."
+    },
+    {
+      "reference": "cwyz26-folding-mca-bound (credited, pr-2141)",
+      "relationship": "Enrolled Wave 2 T5 milestone upper bound for foldingMcaError. This result proves no such bound and no CWYZ26 milestone bound; it only characterizes the underlying one-round combiner errors from below at zero loss."
+    },
+    {
+      "reference": "t5-curve-mca-error-exact-frontier (merged, pr-2229) and t5-multilinear-mca-error-exact-frontier (merged)",
+      "relationship": "Exact frontiers for mcaError with curve/multilinear generators, not affine/scalar combiner errors. Different error functions, different challenge spaces and quantization regimes; neither states an affine/scalar positivity bound."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: positivity of ArkLib affine/scalar MCA errors at zero loss",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Basic.lean",
+        "title": "ArkLib AffineCombiner Basic (pinned 08dd9464)",
+        "relationship": "Defines affineMcaError, scalarMcaError, IsAffineExceptional and IsScalarExceptional used unchanged as the statement vocabulary.",
+        "priority_evidence": "Pinned upstream definitions predate this work; the positivity lower bounds at s = 0 are proved here.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Three-gate screen 2026-12-19 (jury-route-2026-12-19.md): credited ledger 1103 contributions, research-branch slug sweep (570 slugs), GitHub search for affineMcaError/scalarMcaError (1 hit each, merged PR #2164) plus newest 200 open PR titles; no open PR states a positivity bound for either error. Proof by explicit witness plus polynomial root counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-affine-scalar-mca-error-positivity-exact.json",
+    "reproduce": "Run pnp check research/submissions/arklib-affine-scalar-mca-error-positivity-exact.json --lean with the pinned Policy v7 verifier; locally verified assembled form under Lean 4.36.0 --trust=0 exit 0, axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0BC19c965E2aC61ad775096dc8a50C2bAa78d68C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after the three-gate collision screen (credited ledger, research-branch slugs, GitHub open/merged PR search), designed the explicit witness pair (G = X^(d+1) - σ•X^d, P = X•G - ∏(X - xⱼ) for affine, P = 0 for scalar), and wrote the complete Lean proof: coefficient cancellation for deg P ≤ d, agreement on d+2 points, and two root-counting no-witness arguments. The scalar leg is about ten lines; the affine interpolation construction is the main proof work. Work done by an AI coding agent (Muse Spark) operated by the account holder."
+  },
+  "limitations": "Lower bounds only: the result proves the affine error is at least 1/q^2 and the scalar error at least 1/q in the s = 0, A ≤ d+2 ≤ n regime. It does not prove the CWYZ26 folding milestone bound, any upper bound, or the exact value of either error. The scalar leg is short (zero candidate, one root-counting step) and rides on the same witness pair as the affine leg; it is a second conjunct of one submission, not an independent result."
+}
