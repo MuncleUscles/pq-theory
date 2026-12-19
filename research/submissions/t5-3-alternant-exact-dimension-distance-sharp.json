@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: alternant code exact dimension n-min(n,r), designed distance r+1 sharp at every r<n (formal)",
+  "claim": "Theorem AlternantExact.result (Lean 4.36.0, Mathlib only, no CompPoly/EthLib imports, no dependencies), stated baseline-only with zero submission-defined symbols. For a field F, distinct nodes a : Fin n -> F (injective), nonzero multipliers v, and r parity checks, the alternant code is the kernel of the explicit Vandermonde-type parity matrix (j,i) |-> v i * (a i)^j, i.e. codewords c satisfy sum_i c i * v i * (a i)^j = 0 for all j < r. The theorem proves the conjunction: (1) exact dimension: finrank of that kernel equals n - min n r for every r (including r >= n, where the code is zero); (2) designed-distance bound: if r < n, every nonzero codeword has support cardinality (Nat.card of {i // c i != 0}) at least r+1; (3) sharpness: if r < n, some codeword has support cardinality exactly r+1. Hence the full-field alternant/GRS parity code is MDS with exact parameters [n, n-r, r+1] when r < n, and the dimension formula remains exact past the boundary r >= n.",
+  "novelty": "Merged #765 proves only the designed-distance lower bound for alternant/BCH subfield codes and its limitations explicitly exclude exact dimension and sharpness; merged #694 gives a dimension bound for the subfield subcode via Delsarte trace duality, not the exact full-field dimension. No merged or open pq-theory record gives the exact dimension n-min(n,r) together with attainment of weight r+1. Closed #2274 attempted this frontier but failed checker intake because its CompPoly.Univariate.ReedSolomon olean was absent from the checker image, before any merit verdict; this is an independent reconstruction with a Mathlib-only baseline statement (explicit parity matrix kernel, support cardinality), own namespace, lemmas and proof (moment-vanishing induction on nodes, rank-nullity, kernel on r+1 nodes), no code copied from the unmerged PR. AI-assisted formalization disclosed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2274",
+      "relationship": "Closed unmerged alternant exact-frontier attempt; tracker checker-failed only because CompPoly.Univariate.ReedSolomon olean was missing from the checker image, merit never assessed, no credit. Independent Mathlib-only reconstruction here; no code copied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/765",
+      "relationship": "Merged T5.3 alternant/BCH designed-distance bound: consecutive parity checks force subfield weight at least delta. Its limitations exclude exact dimension and sharpness, which this record supplies for the full-field code: dimension exactly n-min(n,r) and weight r+1 attained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+      "relationship": "Merged T5.3 Delsarte trace duality giving an alternant (subfield subcode) dimension bound. A bound for the subfield subcode, not the exact full-field dimension n-min(n,r) nor sharp distance attainment proved here."
+    }
+  ],
+  "research_direction": "T5.3 alternant exact parameters: dimension, designed distance, sharpness",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/765",
+        "title": "Merged T5.3 alternant/BCH designed-distance bound",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Designed-distance bound whose limitations exclude exact dimension and sharpness supplied here.",
+        "priority_evidence": "Merged into pq-theory research (2026-12-14), checked live 2026-12-19."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/694",
+        "title": "Merged T5.3 Delsarte trace duality, alternant dimension bound",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Subfield-subcode dimension bound; exact full-field dimension proved here.",
+        "priority_evidence": "Merged into pq-theory research (2026-12-14), checked live 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Salvage audit of checker-failed pq-theory leads (2026-12-19): #2274 failed intake solely on a missing CompPoly olean with no merit verdict, and twin search found merged #765 (designed distance only, limitations exclude dimension/exact) and #694 (subfield dimension bound), leaving exact dimension plus sharpness open. Reconstructed independently from the moment equations: Vandermonde moment-vanishing by induction on nodes (consecutive-moment differences rescale multipliers by node differences), rank-nullity with an embedded min(n,r)-dimensional column space for exact dimension, support bound from the same moment lemma, and sharpness from a nonzero kernel vector on r+1 nodes. Kernel-checked locally Lean 4.36, standard axioms only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-3-alternant-exact-dimension-distance-sharp.json",
+    "reproduce": "Run pnp check research/submissions/t5-3-alternant-exact-dimension-distance-sharp.json --lean on the pinned verifier, or comment Open-Mathematics-Check on the PR for hosted preflight. Theorem AlternantExact.result; axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x49B84407d6a9a2434cc02B19811E5E8F16f93caD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Independent reconstruction of the alternant exact frontier: Mathlib-only baseline statement, moment-vanishing induction, exact dimension via rank-nullity, designed-distance bound and sharp weight-(r+1) codeword. AI-assisted formalization; no code copied from unmerged PRs.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Full-field alternant/GRS parity code only: exact dimension and sharp distance are for codewords over the same field F as the nodes; the subfield-subcode dimension (the #694/#765 setting) is not determined here and remains bounded, not exact. No proximity-gap or correlated-agreement statement is claimed; this is the exact-parameter base case on the T5 ladder. Nodes must be distinct and multipliers nonzero; r >= n gives the zero code by the same dimension formula, with no nonzero codeword claimed."
+}
