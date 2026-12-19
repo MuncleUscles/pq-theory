@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact subspace-design profile of Reed-Solomon message spaces over a finite field: common-root identity, sharp bound, equality iff (formal)",
+  "claim": "Theorem T5RsSubspaceDesign.t5_rs_subspace_design_exact_profile (Lean 4.36.0, Mathlib only, baseline-only statement with zero submission-defined symbols; the statement uses only Finset counting, Polynomial.eval/natDegree and Fintype.card). Over a finite field F with q = |F|, for a finite evaluation set D and 1 <= r <= k <= |D|, every r-dimensional subspace A of degree-<k polynomials, presented elementwise as a finset closed under addition and scalar multiplication with |A| = q^r (the Reed-Solomon message space RS(D,k) before evaluation, evaluation being injective in this regime), satisfies the exact identity sum_{i in D} #{p in A : eval i p = 0} = |D| q^(r-1) + #{common roots of A in D} (q^r - q^(r-1)): at each position exactly q^(r-1) elements vanish, except at common roots where all q^r vanish. Hence the sharp subspace-design bound |D| q^(r-1) + (k-r)(q^r - q^(r-1)), i.e. profile tau(r) = 1 - 1/r + (k-r)/(r|D|) at alphabet size s = 1 after dividing by q^r, with equality iff A has exactly k-r common roots in D; and the bound is attained, by g times the degree-<r polynomials for g the product of (X - C i) over any k-r points of D. No extra hypotheses. This is a lightweight restatement of the same result previously submitted as PR #2300 in Submodule/finrank form, which stopped at the 32 KB canonical statement limit without a merit judgement; the finite-field counting form keeps the canonical statement small.",
+  "novelty": "Wave 2 ArkLib@08dd9464 adds CodingTheory.IsSubspaceDesign and proves FRS/UM codes are subspace designs, and the enrolled GG25 milestone consumes a design profile tau; but the exact s = 1 Reed-Solomon profile itself is not determined there or in credited pq-theory work (research slugs re-swept 2026-12-19: 573 submissions, subspace/design hits only alternant-bch-designed-distance, arklib-subspace-design-profile-frontier-exact and rs-subspace-polynomial-lists-beyond-johnson, none computing the plain-RS profile; GitHub pq-theory search for the theorem name: 0 hits; 'common roots subspace': only this author's own PR #2300 and two closed Gabidulin/inverse-Frobenius items). Open #2279 classifies general IsSubspaceDesign profiles, open #2146/#2313 target the GG25 curve MCA bound, and open #2450 computes a first profile value for folded Reed-Solomon; none computes the plain-RS exact profile. The new step is the exact identity, not just a bound: each position contributes q^(r-1) plus q^r - q^(r-1) exactly at common roots, and common roots are capped at k-r because A is contained in g times the degree-<(k-|S|) polynomials, a set of q^(k-|S|) elements. PR #2300 (same slug, same author) stated this with Submodule/finrank/kernel-dimension language and was stopped invalid at the 32768-byte canonical statement limit with no merit judgement; this resubmission is the identical mathematical content in finite-field counting language with a small canonical statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2279",
+      "relationship": "Open: exact profile frontier of general ArkLib CodingTheory.IsSubspaceDesign (tau 0 free, antitone in code, constant profile 1 universal and pointwise optimal). General-code classification; it does not compute the Reed-Solomon s = 1 profile, the common-root identity, or its sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2146",
+      "relationship": "Open GG25 subspace-design curve MCA bound attempt consuming a design profile tau at radius 1 - tau((ell+1)t) - 3/(2t). This record supplies the exact plain-RS profile input at s = 1 rather than the curve MCA bound."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib.Data.CodingTheory.SubspaceDesign (CodingTheory.IsSubspaceDesign, subspaceDesign_tau_lower, isSubspaceDesign_frsCode/umCode)",
+      "relationship": "Pinned Wave 2 definition and FRS/UM design theorems, with profile lower bound tau r >= rho - 1/n. This theorem determines the exact profile for the underlying Reed-Solomon message space in Mathlib vocabulary (Polynomial.leval, degreeLT), including equality classification and attainment."
+    },
+    {
+      "reference": "Goyal-Guruswami, Optimal Proximity Gaps for Subspace-Design Codes and (Random) Reed-Solomon Codes (GG25), via enrolled milestone gg25-subspace-design-curve-mca",
+      "relationship": "Motivating T5 ladder rung: subspace-design profiles feed correlated-agreement bounds. This is the exact s = 1 profile step, not the GG25 curve bound itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2300",
+      "relationship": "Same author's earlier submission of this exact result in Submodule/finrank form; stopped invalid 2026-12-19 at the 32768-byte canonical statement limit, explicitly not judged on merit. This PR is the lightweight finite-field counting restatement under the same slug (slug free on research)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2450",
+      "relationship": "Open: exact first subspace-design profile value of folded Reed-Solomon. Folded code, single profile value; does not compute the plain-RS s = 1 exact identity, sharp bound for all r, or equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2313",
+      "relationship": "Open GG25 subspace-design curve MCA bound via degree-ell curve pinning. Consumes a design profile; does not determine the plain-RS profile supplied here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity / subspace designs: exact s=1 design profile feeding GG25 MCA",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned Policy v7 objective (T5 ArkLib folding/subspace-design/FRS/UM MCA) and ArkLib SubspaceDesign module: IsSubspaceDesign profile with tau lower bound rho - 1/n and FRS/UM sharp forms, but no plain-RS exact profile. For s = 1, evaluation at i on an r-dimensional A has exactly q^(r-1) vanishing elements away from common roots by equal fibres of the evaluation map, and q^r at common roots, giving the identity; common roots S satisfy A contained in g * {degree < k-|S|} for g = prod_{i in S}(X-C i), capping |S| at k-r by counting; g * {degree < r} over k-r chosen points attains it. Restated in counting language after PR #2300 hit the canonical statement limit. Dedup 2026-12-19: 573 research slugs, theorem-name GitHub search 0 hits, closest open #2279/#2146/#2313/#2450 disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-subspace-design-exact-profile.json",
+    "reproduce": "Lean 4.36.0 lean --trust=0 on the artifact imports plus source: exit 0, zero warnings; #print axioms T5RsSubspaceDesign.t5_rs_subspace_design_exact_profile gives only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Also pnp check research/submissions/t5-rs-subspace-design-exact-profile.json for static diagnostics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8cF6Aae069f861a1D4F2eAdE2f72297aA6c3B217",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact s=1 Reed-Solomon subspace-design profile: common-root identity, sharp bound, equality iff, and attainment witness, with kernel-checked Lean proof. AI-assisted (Muse)."
+  },
+  "limitations": "Plain Reed-Solomon message space over a finite field at alphabet size s = 1 and regime 1 <= r <= k <= |D| only; it does not prove the FRS/UM design profiles, the GG25 curve MCA bound, or any proximity-gap statement beyond supplying the exact s = 1 profile input. A is a subspace of degree-<k polynomials presented elementwise (|A| = q^r plus closure); identification with a code subspace uses injectivity of evaluation when k <= |D|."
+}
