@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact compression-phase cross trace at one address",
+  "claim": "For finite address set X, finite additive answer group Y, address x and character chi, let phaseAt x chi be the database-register operator applying Quantum.phaseCell Y chi at cell x and the identity elsewhere. The cross trace trace(Quantum.compressAt Y x * phaseAt x chi) is exactly (|Y| - 1) * (|Y| + 1) ^ (|X| - 1) when chi is trivial, and exactly 0 for every nontrivial chi: compression at the queried cell annihilates the overlap with every nontrivial phase query at that cell.",
+  "novelty": "At one cell, compression followed by a phase query has trace |Y| - 1 for the trivial character and 0 otherwise: the empty cell contributes nothing because compression kills it, each occupied cell contributes chi(y) * (1 - 1/|Y|), and character orthogonality decides the total. On the whole database register the other cells contribute only their dimension. This sharp dichotomy calibrates how compression and phase queries interact at a shared address in compressed-oracle recording arguments on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase and Basic (pinned Wave 2 stack)",
+      "relationship": "Uses Quantum.cellCompress, Quantum.compressAt, Quantum.phaseCell and Quantum.piKron directly. The proof cancels one compression factor against the phase-cell conjugation and lifts by the pi-tensor trace product."
+    },
+    {
+      "reference": "pq-theory #2326",
+      "relationship": "Gives the commutator mass of one-cell compression and a phase query. Here the invariant is the cross trace itself, with a trivial-versus-nontrivial character dichotomy, not noncommutation mass."
+    },
+    {
+      "reference": "pq-theory #2378",
+      "relationship": "Gives the Gram separation of two phase queries at one address. Here one operator is compression and the other a phase query; the overlap vanishes for nontrivial characters rather than reducing to the empty-cell term."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact compression-phase cross trace",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived the one-cell cross trace from the occupied-cell weights chi(y) * (1 - 1/|Y|) and character orthogonality, lifted by the pi-tensor trace product. Screened pq-theory open and credited work on 2026-12-20 for compression-phase trace, compressAt phaseAt inner product and cellCompress phaseCell trace; nearest neighbours are the compression-phase commutator mass and the phase-query Gram separation, neither stating this cross-trace dichotomy. No global priority claim or credited proof import."
+  },
+  "limitations": "One address and one character on the database register alone, cross trace rather than operator norm; multi-address accumulation and concrete signature security bounds are not claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-compression-phase-cross-trace.json",
+    "reproduce": "Run pnp check research/submissions/qrom-compression-phase-cross-trace.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
