@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge monotone-squeeze exact advantage, positive iff q>=2 and q rates lie above the initial rate (formal)",
+  "claim": "For a sponge with rate set Fin R and capacity set Fin C, initial state s0, and q squeeze steps with no absorption between squeezes, consider the test that accepts iff the squeezed rates at steps 0..q are strictly increasing in the natural order on Fin R. The exact number of accepting permutations of the R*C states is C(R-1-s0.1,q)*C^q*(R*C-q)!, and the exact number of accepting functions is C(R-1-s0.1,q)*C^q*(R*C)^(R*C-q), for every R, C, q and s0 with no hypotheses. In cleared-denominator form, the permutation acceptance probability strictly exceeds the function acceptance probability iff 2<=q and q<=R-1-s0.1, i.e. iff at least two steps are taken and at least q rates lie strictly above the initial rate; the sign is independent of the capacity size C. Theorem MonotoneSqueeze.monotone_squeeze_exact, Lean 4.36.0, Mathlib only, no dependencies.",
+  "novelty": "New order-statistic transcript test for the T2.5 sponge distinguisher ladder: instead of rate repetition, an affine-line rate pattern, a parity or additive-sum statistic, or a support threshold, acceptance is strict increase of the squeezed rates. The frontier is position-dependent in a way the earlier tests are not: the exact tuple count is C(R-1-s0.1,q)*C^q, so the test is blind exactly when the initial rate is too close to the top of the rate order to leave q rates above it, however large the capacity is, and the advantage is positive iff additionally q>=2. No credited slug or brick states a monotone squeeze-trajectory count; the closest open PR, #2074 (increasing-rate transcript over distinct queries), is differentiated in prior_art.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1206 (credited, this account): fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r.",
+      "relationship": "Same abstract rate/capacity sponge model and trajectory-tuple fibre method, but the test there is pairwise distinctness of duplex rates under repeated fixed-input absorption; here there is no absorption, the test is strict increase of squeeze rates, and the exact count and frontier depend on the position of the initial rate, C(R-1-s0.1,q), not only on q<r."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2103 (open, this account; originally #1701): sponge affine-line squeeze exact advantage, positive iff q>=2 and a step of order >q exists.",
+      "relationship": "Closest sibling: same squeeze trajectory, but acceptance there is lying on an affine line s0.1+i*d in an additive rate group; here rates carry the natural order of Fin R, acceptance is strict increase with arbitrary gaps, the tuple count is a binomial coefficient in the headroom above s0.1 rather than a count of high-order steps, and no group structure is assumed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2074 (open, unclaimed relay): EthLib sponge increasing-rate transcript over q distinct queries, injective transcripts counted as choose(R+2,q)*C^q, permutation proportion beats function iff 2<=q<=R+2.",
+      "relationship": "Closest competitor, same increasing-rate statistic but a different experiment and frontier: there q distinct queries give an injective transcript with no distinguished initial state and the cliff is the rate-alphabet size; here a single squeeze trajectory includes the initial rate, acceptance is strict increase along the trajectory, the exact accepting counts carry the trajectory fibre factor (R*C-q)! / (R*C)^(R*C-q), and positivity depends on the headroom R-1-s0.1 above the initial rate, so the test is blind near the top of the rate order at every q>=2. Neither statement implies the other."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1347 (closed): sponge squeeze-repeat advantage for every length, blind at l<=2, positive iff 3<=l<=R.",
+      "relationship": "Distinctness/repetition of squeeze rates; the monotone test has a different acceptance set (a chain in the rate order), a different exact count, and a headroom frontier q<=R-1-s0.1 instead of the length frontier l<=R."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1505 (open) sponge parity-test frontier and #1581 (closed) sponge additive-sum frontier.",
+      "relationship": "Parity and additive-sum statistics of the transcript; neither counts strictly increasing rate transcripts nor gives the initial-rate headroom dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#503 (credited): sharp support-test threshold for long sponge squeezes; #896 (credited): exact optimal advantage of a three-block sponge squeeze.",
+      "relationship": "Support-size and fixed three-block optimal-test results; the present result is an exact count and sign dichotomy for the monotone test at every squeeze length q, rate size, capacity size and initial state."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge distinguishers; exact monotone-squeeze transcript frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate collision scan on 2026-12-16: (1) all 481 credited research-branch slugs (research tree, not truncated): monotone/increasing/decreasing/order-pattern/ranking 0 slugs, squeeze slugs only hidden-start two-block, multi-squeeze quantum simulation, support threshold and three-block optimal advantage; (2) live bricks index generated 2026-12-16T06:03:59Z, 2855 bricks: 'monotone squeeze' and 'increasing squeeze' 0 matches, 'strictly increasing' only WOTS+C digit-cost bricks on another track; (3) all 2019 open+merged+closed PR titles (410 open, 509 merged) scanned for monotone, increasing, decreasing, order pattern, ranking, sorted/up-down/alternating squeeze: increasing/decreasing/order-pattern/ranking 0 hits, monotone only #390 (QRPM commutator) and #953 (Erdos-Szekeres), and the closest sponge transcript tests #1206/#1701/#1347/#1505/#1581/#503/#896 are differentiated in prior_art. Avoids this account's credited #1206 and in-flight #1701/#1724 topics. Fresh re-scan 2026-12-19 before claiming: research tree 502 credited submission slugs, monotone/increasing/decreasing/order-pattern/ranking/sorted 0, squeeze only the same 4 known slugs; GitHub PR search monotone/increasing squeeze and monotone sponge 0, strictly-increasing sponge found open #2074/#2196 (differentiated in prior_art; #2196 is constant-rate suppression); bricks index keyword counts 0. Root statement inlined over baseline declarations only for Policy v7 noSelfDefsInStatement/baselineOnlyStatement (policy 45d4a230)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-monotone-squeeze-exact-advantage.json",
+    "reproduce": "Run pnp check research/submissions/t2-sponge-monotone-squeeze-exact-advantage.json; locally compiled with Lean 4.36.0 --trust=0 -DwarningAsError=true against the pinned Mathlib, exit 0, axioms only propext, Classical.choice, Quot.sound; artifact source contains no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbC480bc18a15f4e3dBf35B923FB731222a536619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and open/merged PR collision scans; derived the monotone-squeeze tuple count C(R-1-s0.1,q)*C^q, the shared permutation/function fibre counts and the headroom sign dichotomy; stated and proved it in Lean 4.36.0 with Mathlib only and no dependencies. Prepared with AI agent assistance."
+  },
+  "limitations": "Abstract rate/capacity sponge model (Fin R x Fin C) with squeeze-only trajectory and the natural order on rates, in the same Mathlib-only form as this track's credited duplex rate-repeat result #1206; it is not a statement about the concrete Keccak-f[1600] permutation, gives no optimal-test claim over all transcript tests, and the cleared-denominator inequality is the exact sign statement proved (acceptance probabilities are the displayed counts divided by (R*C)! and (R*C)^(R*C) respectively)."
+}
