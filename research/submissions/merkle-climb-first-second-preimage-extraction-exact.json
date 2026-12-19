@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 Merkle climb first-failure exact: second-preimage extraction iff first bad level, honest-or-extract, first-merge collision",
+  "claim": "Exact first-failure extraction frontier for a Merkle climb against the honest tree on the T1.3 ladder, anchored to pinned EthLib declarations findSecondPreimage, SecondPreimage.Valid, climb, node, ordered, siblings and Position.ancestor (EthLib@7e6e4b91). Level k of a climb from b at position p with siblings t is bad when the ordered pair hashed there differs from the honest children of the ancestor k+1 levels up yet hashes to that honest ancestor. (1) EthLib findSecondPreimage returns some w iff a first bad level k exists, and then w is exactly the ancestor position p.ancestor (k+1) with the ordered pair hashed at level k, and w is a valid second preimage. (2) It returns none iff no level is bad. (3) A climb reaching the honest ancestor is either the honest opening, with search none, or extraction fires at the exact first bad level. (4) False-alarm first merge: two distinct starts with the same siblings reach one top iff they first merge at an exact level k>=1, where distinct ordered pairs hash to one parent.",
+  "novelty": "Upstream EthLib proves findSecondPreimage_valid (a returned witness is valid, at an ancestor, level at most p.level + t.length) and climb_binding_node (honest opening or search isSome), but neither gives the exact level, the exact witness, firstness, the converse, or the none classification. This bundle closes that gap with a two-way exact frontier: some w iff a first bad level exists with w given in closed form, none iff no level is bad, and reaching the honest ancestor is honest-or-extract at the first bad level. It also bridges the rainbow-table false-alarm merge calculus to EthLib climbs: distinct starts with identical siblings reach one top iff they first merge at an exact level where distinct ordered pairs collide at the parent position. This is the deterministic extraction step any T1.3 second-preimage or leanXMSS SUF reduction must invoke, with first-failure precedence and no extra hypotheses.",
+  "prior_art": [
+    {
+      "reference": "EthLib upstream Proofs.Merkle.Binding.SecondPreimage: findSecondPreimage_valid, findSecondPreimage_honest, climb_binding_node (EthLib@7e6e4b91)",
+      "relationship": "Closest prior work and the anchor: upstream shows a returned witness is valid at some ancestor with a level bound, and a climb reaching the honest node is honest or the search isSome. It does not state the exact first bad level, the closed-form witness, firstness, the extraction converse, or the none-iff classification proved here."
+    },
+    {
+      "reference": "Credited a3-qrom-second-preimage-bound, qrom-parallel-second-preimage, qrom-second-preimage-grover-tightness; open PR #1348 T1.3 parallel-depth QROM second-preimage tightness",
+      "relationship": "Quantum query-probability bounds for second-preimage search on the T1 ladder. This result is the deterministic extraction classification for one Merkle climb that such bounds compose with; it claims no probability or query bound."
+    },
+    {
+      "reference": "Open PR #618 address-tagged Merkle full leaf-and-path binding and multi-layer XMSS^MT hypertree SUF-CMA extraction; credited qrom-tagged-merkle-binding and t1-leanxmss-duty-lifted-leaf-binding-qrom-suf",
+      "relationship": "Binding/extraction at the signature-scheme level with tagged hashing. This result is the single-climb exact first-failure calculus for the pinned EthLib search itself, including the none-iff and first-merge collision, not a hypertree SUF theorem."
+    },
+    {
+      "reference": "Open PR #1175 Hellman chain-table coverage frontier and #1515 Merkle climb invariants (T5)",
+      "relationship": "#1175 counts fixed-length chain coverage and merge waste for preimage tables; component (4) here is the false-alarm first-merge collision for two EthLib climbs with identical siblings. #1515 is a T5 FRI folding result mentioning climb invariants, not second-preimage extraction."
+    }
+  ],
+  "research_direction": "T1.3 second-preimage extraction: exact first-failure frontier for EthLib Merkle climbs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ethereum"
+        ],
+        "priority_evidence": "Policy v7 pin EthLib@7e6e4b91 predates this contribution.",
+        "reference": "https://github.com/ethereum/EthLib",
+        "relationship": "Pinned declarations findSecondPreimage, SecondPreimage.Valid, climb, node, ordered, siblings, Position.ancestor and lemmas findSecondPreimage_cons/valid/honest, climb_binding_node, climb_append, climb_take_succ, ordered_inj that the theorem is stated over and proved from.",
+        "title": "EthLib Cryptography Merkle Tree and Proofs.Merkle.Binding.SecondPreimage at 7e6e4b91"
+      },
+      {
+        "authors": [
+          "Philippe Oechslin"
+        ],
+        "priority_evidence": "CRYPTO 2003 proceedings, LNCS 2729, pp. 617-630. Long predates this contribution.",
+        "reference": "https://doi.org/10.1007/978-3-540-45146-4_36",
+        "relationship": "Source of rainbow-table merges and false alarms in time-memory tradeoff; component (4) is the analogous first-merge classification for Merkle climbs. The exact extraction frontier proved here is new formalization.",
+        "title": "Making a Faster Cryptanalytic Time-Memory Trade-Off"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-15 local snapshots: credited pq-theory slugs (405, state/credited-pqtheory-slugs-fresh.txt) and open PR titles (693, state/open-prs-pqtheory-fresh.txt) for rainbow/distinguished/false-alarm/first-failure (0 hits both), climb (0 credited, open #1515 T5 disclosed), merge (0 credited, open #1175/#1199/#1095 disclosed), second-preimage (credited a3/parallel/grover bounds and open #1348 disclosed), extraction (credited t5-deep-fri/wotsc-tagged and open #618/#757/#1204 disclosed). No local pq-theory bricks index exists (only state/bricks-blueprints.txt); bricks and merged-PR theorem-name search must be re-run before claiming. Title/slug search cannot exclude uncredited full-text overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-climb-first-second-preimage-extraction-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merkle-climb-first-second-preimage-extraction-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact first-bad-level classification of pinned EthLib findSecondPreimage (extraction iff, none iff, honest-or-extract dichotomy with exact level and witness, false-alarm first-merge collision), from upstream findSecondPreimage_cons/valid/honest, climb_binding_node, climb_append, climb_take_succ and ordered_inj. Axioms propext/Classical.choice/Quot.sound only. Agent-assisted formalization."
+  },
+  "limitations": "Deterministic extraction classification for a fixed node hash H (position-tweaked, as in EthLib) and fixed honest leaves: no QROM probability bound, no query-count bound and no XMSS unforgeability theorem is claimed. The result classifies exactly where the upstream search fires and what it returns; turning the extracted second preimage into a concrete T1.3 security bound is the separate credited a3-style step."
+}
