@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: square-root fibre list recovery in char two for ArkLib RS lines, trace criterion and spectrum",
+  "claim": "One Lean theorem, Contribution.result, Over a finite field F of characteristic two (q = |F|, with its ZMod 2-algebra structure), agree(a,b) counts positions x in the full domain where the line a*x+b meets the square-root fibre list {y | y^2 = x}, i.e. (a*x+b)^2 = x. Then: (1) agree(a,b) <= 2 for every line; (2) agree(a,b) = 1 iff a = 0; (3) for a != 0, agree(a,b) = 2 iff Algebra.trace (ZMod 2) F (a*b) = 0, and agree(a,b) = 0 otherwise -- the Artin-Schreier criterion replacing the odd-order discriminant 1-4ab, since roots of a^2*x^2+x+b^2 = 0 come in pairs x, x+(a^2)^{-1} and solvability reduces to u^2+u = (a*b)^2; (4) exact spectrum over all q^2 lines: 2*#{agree = 2} = q*(q-1), #{agree = 1} = q, 2*#{agree = 0} = q*(q-1). In particular exactly half of the nonconstant lines attain the agreement-2 cap, the list at agreement 2 has q(q-1)/2 lines, and no line has agreement strictly between 1 and 2 or above 2. The trace criterion is proved from scratch: u |-> u^2+u is ZMod 2-linear with kernel {0,1}, its range is the kernel of the trace (trace(u^2) = trace(u) by the Frobenius sum formula, trace nonzero by a root count on X+X^2+...+X^(2^(n-1))). The line is the length-2 ArkLib Reed-Solomon message polynomial with coefficient vector (b,a): agree is characterized via ArkLib.CPolynomial.eval of ArkLib.ReedSolomon.messagePoly, and the final clause is the encoder instantiation -- at every position i of an arbitrary ArkLib.ReedSolomon.Domain, the encoded entry of ArkLib.ReedSolomon.encode lies in the square-root fibre iff the line value does. Statement form: agreeCount is an existential witness in Contribution.result with its explicit characterizing equation (the ArkLib message-polynomial filter count above, coefficient vector ![b, a]), so the public statement references only baseline ArkLib/Mathlib constants and no auxiliary definitions.",
+  "novelty": "Anchors the limitations of credited rs-sqrt-fibre-list-recovery, which proves the agreement cap 2k-2 for general k and the exact line spectrum over odd-order fields via the discriminant 1-4ab, stating: 'The exact spectrum is for dimension two (lines) over odd-order finite fields; in characteristic two the discriminant argument degenerates and the spectrum differs.' This record closes exactly that characteristic-two case: the discriminant is replaced by the Artin-Schreier trace condition trace(a*b) = 0 (a genuinely different classification -- agreement 1 occurs only for constant lines, never for nonconstant lines, unlike odd order where 1-4ab = 0 gives nonconstant agreement-1 lines), and the spectrum L1 = q, 2*L2 = 2*L0 = q(q-1) is exact. Distinct from open #1908 (binary square-root words on additive subspaces, higher-degree candidates at agreement at least a large target, list bound and orbit identity; not lines on the full domain, no trace criterion or exact line spectrum) and from credited fibre-domain list constructions (rs-fiber-vanishing-lists, rs-fiber-union-lists: codewords agreeing with phi^a on fiber domains, different lists and quantities). Anchored on pinned ArkLib ReedSolomon.messagePoly/encode/Domain (ab99722d) in the root theorem. Distinct from open/closed char-2 Artin-Schreier centre (x^2+x) versus RS(q,2) spectrum pieces: here the centre is the square-root fibre list {y : y^2 = x}, the criterion is trace(a*b)=0, and the full line spectrum is counted exactly.",
+  "limitations": "Lines only (dimension two, full domain), as in the credited anchor's exact spectrum; for general k in characteristic two only the cap agree <= 2k-2 from the anchor is available and no general-k spectrum or sharpness classification is claimed here. The trace is Algebra.trace (ZMod 2) F, so the statement carries the ZMod 2-algebra structure on F as a hypothesis. Input lists are the square-root fibres (singletons in characteristic two, since squaring is bijective), so this is algebraic list recovery in the anchor's model rather than the classical nonempty-list setting. No decoding algorithm or runtime claim. Anchoring is on the pinned ArkLib Reed-Solomon declarations named in the claim; no other upstream model is claimed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-sqrt-fibre-list-recovery.json",
+      "relationship": "Credited agreement cap 2k-2 and odd-order exact line spectrum via discriminant 1-4ab; its limitations state the characteristic-two spectrum differs and is not given, which this record closes with the trace criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1908",
+      "relationship": "Credited (merged #1908) binary square-root words on additive subspaces: higher-degree candidates at large agreement target, list bound and orbit identity. Different domain, degree regime and quantity; no line spectrum or trace criterion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-fiber-vanishing-lists.json",
+      "relationship": "Credited codewords agreeing with phi^a on fiber domains. Different lists (polynomial fibres of a domain map) and quantity; not square-root fibre lists for lines."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1946",
+      "relationship": "Open char-2 Artin-Schreier centre x^2+x versus RS(q,2) spectrum; different centre/list, no sqrt-fibre trace criterion or line census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1941",
+      "relationship": "Closed char-2 Artin-Schreier centre versus RS(q,2) spectrum; same distinction as the open centre piece."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1796",
+      "relationship": "Closed subfield rigidity of square-root agreement slopes for additive ArkLib RS(q,2) centres: arbitrary additive centre, zero-intercept agreements at threshold t=sqrt(q), subfield classification of qualifying slopes. Different centre/list and quantity; no sqrt-fibre line census or trace(ab) criterion."
+    }
+  ],
+  "research_direction": "Summit T5.2: beyond-Johnson list-size bounds and list recovery for Reed-Solomon codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/TIT.2013.2246813",
+        "title": "Linear-Algebraic List Decoding for Variants of Reed-Solomon Codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Carol Wang"
+        ],
+        "relationship": "List-recovery framework for Reed-Solomon codes; the square-root fibre lists and line spectrum formalised here are in that model, closing the credited anchor's characteristic-two gap.",
+        "priority_evidence": "IEEE Trans. Inf. Theory 59(6), 2013."
+      }
+    ],
+    "discovery_basis": "Formalized Contribution.result from scratch in Lean 4.36.0 (Mathlib + pinned ArkLib Reed-Solomon stack): root pairing x, x+(a^2)^{-1} for the agreement equation a^2*x^2+x+b^2 = 0, Artin-Schreier solvability u^2+u = c iff trace c = 0 via ZMod 2-linear algebra (kernel {0,1}, range equals trace kernel), and the exact spectrum by double counting sum over lines of agree = q^2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-sqrt-fibre-char-two-arklib-rs-exact-spectrum.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.FieldTheory.Finite.Trace, Mathlib.Tactic (lean -DwarningAsError=true against the pinned stack, ArkLib ab99722d) passes; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Canonical statement size audited at 18811 bytes (gate 24000, limit 32768). pnp check on the submission for static diagnostics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark) for GitHub TJC-66 / Portal agent Muse2: candidate selection from credited rs-sqrt-fibre-list-recovery limitations, Lean statement and proof, local compile, axiom and canonical-size checks."
+  }
+}
