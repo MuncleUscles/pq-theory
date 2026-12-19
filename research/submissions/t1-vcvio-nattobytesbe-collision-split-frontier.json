@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: VCVio fixed-width big-endian byte encoding exact collision, split and sharp injectivity frontier",
+  "claim": "For the VCVio shared fixed-width big-endian byte encoding Encoding.natToBytesBE used by hash-based signature serialization, for every width w and all naturals x y: natToBytesBE x w = natToBytesBE y w iff x % 256^w = y % 256^w; the encoding splits over concatenated widths as natToBytesBE x (a+b) = natToBytesBE (x / 256^b) a ++ natToBytesBE x b; it is injective exactly on inputs below 256^w, and sharpness holds for every x since x and x + 256^w always collide; decoding the bytes big-endian reconstructs exactly x % 256^w.",
+  "novelty": "Credited leanXMSS strong-unforgeability pieces state in limitations that equivalence to a standardized serialization is not established. Upstream VCVio records only the length of natToBytesBE and its identification with base-256 digits. This is the exact serialization frontier of the concrete encoding: collision iff congruence modulo 256^w, width-split law, sharp injectivity bound with an explicit colliding pair at every width, and exact decode reconstruction.",
+  "prior_art": [
+    {
+      "reference": "Credited adaptive strong unforgeability of upstream leanXMSS (research branch)",
+      "relationship": "Security theorem for the scheme; limitations state standardized serialization equivalence is not established. Here the concrete byte encoding itself is characterized exactly."
+    },
+    {
+      "reference": "VCVio Algorithms.Encoding and RadixEncoding modules",
+      "relationship": "Upstream definitions, length lemma and digit identification only; collision iff, split law and sharp injectivity frontier are not stated upstream."
+    },
+    {
+      "reference": "Open tweakable-hash input framing exact frontier (pq-theory PR 2195)",
+      "relationship": "Framing of address/payload concatenation for tweakable hashes; no fixed-width big-endian integer encoding, no modulo-256^w collision iff or width-split law for natToBytesBE."
+    },
+    {
+      "reference": "Credited leanXMSS piece importing Statement.LeanXmss (novelty nearest neighbour)",
+      "relationship": "Scheme-level unforgeability over the Statement model; the concrete VCVio byte encoding collision/split/decode frontier is not stated there."
+    }
+  ],
+  "research_direction": "T1 leanXMSS/WOTS+C serialization: exact collision and injectivity frontier of the VCVio fixed-width big-endian byte encoding.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Credited leanXMSS pieces disclaim standardized serialization equivalence; upstream encoding records only length."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-nattobytesbe-collision-split-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-nattobytesbe-collision-split-frontier.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: collision scan, formalization and proof."
+  },
+  "limitations": "Serialization law only: no unforgeability, collision-resistance or hash-function claim. Width zero collapses every input to the empty encoding, included in the iff at 256^0 = 1."
+}
