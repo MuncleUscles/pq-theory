@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon.Folded",
+    "Mathlib.LinearAlgebra.FiniteDimensional.Basic",
+    "Mathlib.LinearAlgebra.Dimension.Constructions",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Tactic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nset_option autoImplicit false\n\nnamespace Contribution\n\nopen ReedSolomon\n\ntheorem result {ι F : Type*} [Fintype ι] [Field F] (domain : ι ↪ F) (k s : ℕ) (ω : F)\n    (hadm : Folded.Admissible (Finset.univ.map domain) s ω) (hω : ω ≠ 0) :\n    Folded.frsCode domain k s ω = ⊤ ↔ s * Fintype.card ι ≤ k := by\n  have hdim := Folded.dim_frsCode_eq_min domain k s ω hadm hω\n  have hamb : Module.finrank F (ι → Fin s → F) = s * Fintype.card ι := by\n    simp [Module.finrank_pi_fintype, Nat.mul_comm]\n  constructor\n  · intro htop\n    rw [htop] at hdim\n    have htoprank : Module.finrank F (⊤ : Submodule F (ι → Fin s → F))\n        = s * Fintype.card ι := by\n      rw [← hamb]; simp\n    omega\n  · intro hk\n    apply Submodule.eq_top_of_finrank_eq\n    rw [hdim, hamb, min_eq_right hk]\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
