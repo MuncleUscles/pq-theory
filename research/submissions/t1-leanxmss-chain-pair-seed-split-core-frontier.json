@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the chain-pair seed-split target after three-way collision audit, derived the fibre/reconstruction/independence/bijection frontier, wrote and checked the Lean proof, and rewrote it core-inline after #2012 proof-invalid.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact seed-split frontier of pinned leanXMSS one-time key derivation. The pinned definitions are inlined verbatim as let-bindings because the Wave2 pq-theory verifier stack has no Statement library: chainPair i = <i.val / 2, _> (Fin 64 -> Fin 32) and hashHalfForChain n o = if n % 2 = 0 then o.extractLsb' 0 128 else o.extractLsb' 128 128, i.e. truncateHash / upperHalfOfHash at digestBits=128, chainCount=64; otsSecrets derives the 64 WOTS+C chain starts from 32 tweakable-hash outputs, chains 2t and 2t+1 taking the two halves of derivation t. (1) Fibre exactness: chainPair i = t iff i = 2t or i = 2t+1, so every derivation serves exactly two chains and no chain is served twice. (2) Reconstruction: the odd half concatenated with the even half is the whole 256-bit output. (3) Independence: every pair of 128-bit halves is realised by some output, so the two chain starts of a pair range over all pairs with no shared or constrained bit. (4) No loss: equal even and odd halves force equal outputs. (5) Headline bijection: the map sending the 32 derivation outputs to the 64 chain starts, i |-> hashHalfForChain i (outputs (chainPair i)), is injective and surjective; the 32x256 derivation bits and the 64x128 chain-start bits carry exactly the same information, sharp at the pinned parameters. This is the core-inline repair of own PR #2012, which was proof-invalid only because it imported Statement.LeanXmss, a module absent from the Wave2 theory stack; no merit verdict was reached.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leanxmss-chain-pair-seed-split-core-frontier.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles chainPair fibre exactness, half reconstruction, half independence, no-loss injectivity and the 32-output/64-start bijection, with pinned chainPair/hashHalfForChain definitions let-inlined verbatim (imports=[] for the Wave2 theory stack). Locally verified Lean 4.36.0 lean --trust=0 -DwarningAsError=true exit 0, axioms exactly propext/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines."
+  },
+  "kind": "lemma",
+  "limitations": "Structural exactness of the pinned split only: it does not by itself bound QROM forgery advantage, which additionally needs the tweakable-hash derivation outputs to behave as independent random 256-bit strings; what is proved is that the split step loses, shares and constrains no bit, so any such bound transfers through otsSecrets with no entropy discount. Parameters are the pinned chainCount=64 and digestBits=128; the pinned definitions are inlined verbatim because the Wave2 pq-theory verifier stack has no Statement library (own #2012 was proof-invalid for that import alone).",
+  "novelty": "New structural family for T1: the exact information frontier of the leanXMSS chain-pair seed split itself. Credited and open leanXMSS work covers codeword decode (digit sum 133), WOTS+C transfer diameter, weighted checksum coverage, chain-walk signer/verifier split, L-tree aliasing, randomizer grinding, chain-payload identity and QROM unforgeability; none states that the 32-to-64 seed split is a bijection, that its fibres are exactly the chain pairs, or that paired chain starts are fully independent halves. Collision recheck 2026-12-19: GitHub pq-theory search hashHalfForChain / chainPair hits only own closed #2012 (proof-invalid, unknown module Statement, no merit verdict) and open #2026 checksum antichain mentioning the symbols; seed-split / chain-pair searches show no other open or credited seed-split frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2012",
+      "relationship": "Own earlier submission of this frontier importing Statement.LeanXmss; closed proof-invalid 2026-12-19 (unknown module prefix Statement on the Wave2 theory stack), decided with no penalty and no merit verdict. This record is the same frontier with the pinned chainPair/hashHalfForChain definitions inlined verbatim and imports=[]."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2107",
+      "relationship": "Open chain-payload identity frontier (one suffix byte separates the 64 chains under one tweak address). That is per-step hash-input separation; here the key-derivation seed split that produces the 64 chain starts before any walk."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2026",
+      "relationship": "Open WOTS checksum antichain frontier over the 64 pinned chain secrets, mentioning chainPair/hashHalfForChain. That is checksum acceptance geometry; here the exact bijection between derivation outputs and chain starts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1829",
+      "relationship": "Open chain-walk boundary frontier (signer/verifier split composes at 3 steps). That walks one chain; here the exact bijection between derivation outputs and all 64 chain starts before any walk."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Seed-split frontier first audited 2026-12-16 (480 research slugs, 405 open PR titles, hashHalfForChain/chainPair searches zero hits); submitted as #2012 and closed proof-invalid 2026-12-19 solely for importing Statement.LeanXmss absent from Wave2 theory stack. Rechecked 2026-12-19: hashHalfForChain/chainPair hits only own #2012 and open #2026; pinned definitions re-read verbatim from Statement LeanXmss/HashSignatures sources and inlined."
+  },
+  "research_direction": "T1 leanXMSS QROM: exact seed-derivation structure of WOTS+C one-time keys feeding unforgeability.",
+  "schema_version": 3,
+  "title": "T1: exact leanXMSS chain-pair seed-split frontier, core-inline: 32 derivation outputs biject with 64 chain starts"
+}
