@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact Hilbert-Schmidt Gram law for compressed-oracle phase queries at two addresses",
+  "claim": "For a finite address set X, a finite additive answer group Y, addresses x and y, and nontrivial characters chi and psi, let phaseAt x chi be the database-register operator applying Quantum.phaseCell Y chi at cell x and the identity elsewhere (the database block of the VCVio phase oracle at query (x,chi)). The Hilbert-Schmidt inner product trace((phaseAt x chi)^H * phaseAt y psi) is exactly (|Y|+1)^|X| when x=y and chi=psi, exactly (|Y|+1)^(|X|-1) when x=y and chi differs from psi, and exactly (|Y|+1)^(|X|-2) when x differs from y, independently of the two nontrivial characters.",
+  "novelty": "The one-cell Gram matrix of phase cells is 1 off the diagonal and |Y|+1 on it: the empty cell contributes 1 to every pair, while the occupied answers contribute the character orthogonality sum. Tensoring over the database register, each untouched cell contributes its full dimension |Y|+1, a singly-queried cell contributes trace 1 for a nontrivial character, and a doubly-queried cell contributes the one-cell Gram entry. Hence same-address distinct characters lose exactly one dimension factor and distinct addresses lose exactly two, a sharp locality calibration for phase-query overlaps on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase (pinned Wave 2 stack)",
+      "relationship": "Uses Quantum.phaseCell, Quantum.piKron and the phase-oracle block form directly; the proof derives the one-cell trace and Gram entries from the cellCompress conjugation and tensors them over addresses."
+    },
+    {
+      "reference": "pq-theory #1472",
+      "relationship": "Computes empty-cell return after pinching one fresh phase query. Here no measurement or pinching occurs; the exact overlap of two phase-query operators at arbitrary addresses and characters is computed."
+    },
+    {
+      "reference": "pq-theory #1899 and #2131",
+      "relationship": "Give the subset-compression group law and the one-cell size-transition law for standard compression. Here the operators are phase queries, and the invariant is their Hilbert-Schmidt Gram entry as a function of address equality and character equality."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact phase-query overlap and locality calibration",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived the one-cell Gram entries from character orthogonality plus the empty-cell contribution, then tensored over addresses. Screened pq-theory open (441) and credited (501) titles/slugs on 2026-12-19 for phaseCell, Gram, orthogonality, trace and locality; nearest neighbours are the fresh-query pinching return, subset-compression group law and one-cell size law, none stating this two-address Gram law. No global priority claim or credited proof import."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-phase-query-gram-law.json",
+    "reproduce": "Run pnp check research/submissions/qrom-phase-query-gram-law.json --lean with the pinned v7 verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Both characters are nontrivial and the operators act on the database register alone; trivial-character blocks, query-register superpositions and multi-query accumulation are not claimed. The result is a library calibration for phase-query overlaps, not a concrete signature security bound."
+}
