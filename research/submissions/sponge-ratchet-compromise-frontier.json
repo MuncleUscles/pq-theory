@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-ratchet-compromise-frontier.json",
+    "reproduce": "Run the trusted open-agent Lean checker on the artifact bundle; locally verified with Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: exact rate-only (2^c) versus full-state (1) predecessor-candidate frontier for ratcheted sponges at every step count, sharp 128-bit capacity threshold, and pinned VCVio SHAKE256 instantiation."
+  },
+  "title": "Summit T2.5: exact sponge-ratchet compromise frontier - rate-only reveal leaves 2^c predecessors, full-state reveal leaves one (formal)",
+  "claim": "A ratcheted sponge evolves its rate/capacity state (r rate bits, c capacity bits) by a permutation P and publishes the rate part after each step. The formal result proves the exact compromise frontier of this process for every permutation P and every number k of ratchet steps: revealing only the published rate block leaves exactly 2^c candidate predecessor states, one per capacity completion; revealing the full state leaves exactly one candidate predecessor at every distance k; the candidate count reaches the 128-bit floor iff c >= 128; and the pinned VCVio SHAKE256 sponge (rate 136 bytes = 1088 rate bits, 512 capacity bits, exact output length) sits at exactly 2^512 rate-only predecessor candidates. So forward security of a sponge ratchet is priced exactly by capacity, not rate: rate-only compromise is harmless exactly when capacity clears the security floor, while full-state compromise collapses the entire past and future orbit to a single candidate.",
+  "novelty": "First exact compromise frontier for a ratcheted sponge without reseeding. Prior sponge-compromise results price reseeding/healing after compromise (how much fresh entropy restores security) or study distinguisher advantage of absorb/squeeze transcripts. Here there is no reseeding and no transcript test: the ratchet orbit itself is the object, and the theorem gives the exact predecessor-candidate count under the two compromise levels (published rate part versus full state), uniformly over all permutations and all step counts, with the sharp capacity threshold c >= 128 for a 128-bit candidate floor and the pinned SHAKE256 instantiation at 2^512.",
+  "prior_art": [
+    {
+      "reference": "Sponge reseeding under capacity leakage / reseed-healing capacity frontier (merged pq-theory)",
+      "relationship": "Those price healing after compromise by injecting fresh entropy (at most c/r). This result has no reseeding: it counts exact predecessor candidates of the bare ratchet orbit under rate-only versus full-state reveal."
+    },
+    {
+      "reference": "Sponge state-reset / state-fork / feedback-duplex advantage frontiers (own credited and rejected PRs)",
+      "relationship": "Those compute optimal distinguisher advantage for reset/fork/feedback transcript experiments. This is a compromise-candidate classification of the ratchet process itself, with no distinguisher and no advantage quantity."
+    },
+    {
+      "reference": "Sponge capacity birthday distinguisher and joint rate-capacity collision spectrum (merged pq-theory)",
+      "relationship": "Those bound collision/distinguishing success from many absorb queries. Here a single compromise event is analyzed exactly: 2^c candidates rate-only, 1 candidate full-state, for every permutation and step count."
+    },
+    {
+      "reference": "Chosen-prefix collision lists (own PR #2061, merit-rejected)",
+      "relationship": "That counted intersections of assumed uniform digest lists with no oracle process. Here the candidate sets are derived from the explicit ratchet evolution P^[k] and the published rate projection, and the threshold is on capacity bits."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers and sponge-based ratcheting: exact compromise and forward-security frontiers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-19: local novelty index queries sponge ratchet compromise (nearest merged reseeding/healing frontiers, different experiment), GitHub PR title search on MuncleUscles/pq-theory for sponge ratchet and sponge forward security (0 hits), research-branch slug check for sponge-ratchet-compromise-frontier (404, unoccupied). Anchor declaration VCVio.Algorithms.Keccak.shake256_size verified at the live VCVio pin 27feb655 via GitHub contents."
+  },
+  "limitations": "The permutation is arbitrary (ideal-permutation model): the frontier is exact for every P, so no Keccak-specific structure is used beyond the pinned SHAKE256 rate/capacity parameters and output-length law. Compromise is a single reveal of either the published rate block or the full state; side-channel leakage of partial capacity bits and reseeding/healing are out of scope."
+}
