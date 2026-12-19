@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact cell-update dynamics of the VCVio compressed-oracle database: four-case size formula, lookup ambiguity iff, empty/full characterisations (formal)",
+  "claim": "Theorem DatabaseCellUpdate.database_cell_update_exact: for a VCVio compressed-oracle database D : Quantum.Database X Y over a finite cell set X with DecidableEq X, recording one cell gives the exact size dynamics Database.size (Function.update D x u) = D.size + (if D x = none and u.isSome then 1 else 0) - (if (D x).isSome and u = none then 1 else 0), i.e. the size changes by +1 exactly when an empty cell is filled, by -1 exactly when a filled cell is emptied, and by 0 otherwise. The same theorem gives the exact lookup ambiguity D.lookup x = y iff D x = some y or (y = 0 and D x = none) (lookup returns 0 both for an empty cell and for a cell holding 0), the extremal characterisations D.size = 0 iff D = Quantum.Database.empty and D.size = Fintype.card X iff D tabulates a total function (exists H, D = Quantum.Database.ofFun H), and sharpness: both the +1 and the -1 cases are attained. The root statement is anchored on the pinned VCVio declarations Quantum.Database.size, Quantum.Database.lookup, Quantum.Database.empty and Quantum.Database.ofFun.",
+  "novelty": "Pinned VCVio (Quantum/Oracle/Compressed/Basic.lean) proves only the one-sided bound size_update_le: size (update D x u) <= size D + 1, plus size_empty and the ofFun API. It states no exact update formula, no lookup characterisation, and no size-extremal iff. This submission supplies the exact four-case size dynamics of one recorded cell (the quantity every compressed-oracle collision/preimage bound budgets as database size after q queries), the exact lookup ambiguity iff (the defect that checked reads exist to fix: an unchecked read cannot distinguish an empty cell from a recorded 0), sharp empty/full characterisations, and attained +1/-1 cases, so the formula is an exact specification rather than a bound. Against the nearest ledger neighbour pr-482 (coherent allocation separation), Database.size appears there only as a hypothesis (size < q) inside a recording-separation statement; no cell-update formula is stated. The open joint-law claims bound the database size probabilistically (at most q nonempty cells almost surely) and likewise do not state the deterministic one-cell dynamics proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library. Quantum/Oracle/Compressed/Basic.lean defines Quantum.Database, Database.size, Database.lookup, Database.empty and Database.ofFun and proves only size_update_le (size after one update is at most size + 1), size_empty and lookup_ofFun. No exact update formula, lookup iff, or extremal characterisation is stated upstream; this submission proves those exact specifications over the same pinned declarations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1795",
+      "relationship": "Open compressed-oracle joint-law claim: the recorded database has at most q nonempty cells almost surely after q queries. Probabilistic global bound; it does not state the deterministic exact size change of a single cell update, the lookup ambiguity, or the empty/full characterisations proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1470",
+      "relationship": "Open sparsity-threshold claim about global compression behaviour of recorded databases. Different statement: a global threshold phenomenon, not the exact one-cell size dynamics, lookup iff, or extremal characterisations proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2139",
+      "relationship": "Open compressed-oracle support frontier: cellCompress/compressAll amplitude is zero iff a shared empty cell or the |Y|=1 singleton diagonal occurs. Different statement family: amplitude support of compression, not the deterministic Database.size one-cell update formula, lookup iff, or empty/full extremal characterisations proved here; no clause of this submission mentions cellCompress or compressAll."
+    }
+  ],
+  "research_direction": "T1.4 compressed-oracle library theorems: exact database size and lookup specifications for quantum query recording",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/Basic.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.Database.size/lookup/empty/ofFun and of the one-sided bound size_update_le that this exact specification sharpens.",
+        "priority_evidence": "Pinned checkout inspected 2026-12-16: size_update_le at Basic.lean lines 119-127 is the only update-size result; no exact formula, lookup iff, or extremal iff present.",
+        "authors": [
+          "Quang Dao (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1795",
+        "title": "Compressed-oracle joint law (database at most q cells almost surely)",
+        "relationship": "Nearest open probabilistic neighbour; distinguished in prior_art: global almost-sure bound, no deterministic cell-update formula.",
+        "priority_evidence": "Open PR #1795 on MuncleUscles/pq-theory; identified in the 2026-12-16 three-gate scan of 1,963 PR titles.",
+        "authors": [
+          "pq-theory contributor (PR #1795)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1470",
+        "title": "Compressed-oracle sparsity threshold",
+        "relationship": "Nearest open global-compression neighbour; distinguished in prior_art: threshold phenomenon, not one-cell dynamics.",
+        "priority_evidence": "Open PR #1470 on MuncleUscles/pq-theory; identified in the 2026-12-16 three-gate scan of 1,963 PR titles.",
+        "authors": [
+          "pq-theory contributor (PR #1470)"
+        ]
+      }
+    ],
+    "discovery_basis": "Three-gate search on 2026-12-16 (small-target scan, pq-theory T1.4): (a) credited ledger via pnp list offsets 0..950, 959 records / 480 credited, keyword grep Database.size|size_update|database size: 0 claim hits (re-verified same day: the single Database.size occurrence is pr-482, where size appears only as a hypothesis size < q in a coherent-allocation separation, not a cell-update formula); (b) pnp bricks --track pq-theory, 478 bricks: 0 hits; (c) GitHub PR titles, 1,963 PRs state=all: only unrelated T5 logUp hits for lookup, nearest T1 neighbours #1795/#1421 (joint law) and #1470 (sparsity), each inspected and distinguished in prior_art. Upstream VCVio Basic.lean read directly: only size_update_le bounds one update."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/database-cell-update-exact.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.Basic and Mathlib.Tactic (EthLib lake env, lean --trust=0): exit 0 and #print axioms DatabaseCellUpdate.database_cell_update_exact = [propext, Classical.choice, Quot.sound]. pnp check syntax-pass with estimatedStatementBytes within the 12000 limit. The proof is a four-case Finset.filter support analysis under Function.update (insert/erase/unchanged), Option.getD case analysis for the lookup iff, and Finset.card_eq_zero / eq_univ_of_card for the extremal characterisations."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the exact-specification gap over pinned VCVio Database.size (upstream proves only the bound size_update_le), formulated the four-case exact size formula with the lookup ambiguity iff, empty/full extremal characterisations and attained +-1 sharpness cases, ran the three-gate dedup (credited ledger, bricks, 1,963 PR titles), and formalised the complete proof in Lean 4.36.0 with clean axioms."
+  },
+  "limitations": "Finite cell set X with DecidableEq X (needed for Function.update and for Database.size); the lookup clause needs a Zero Y instance, and the attained +1/-1 sharpness clauses need Nonempty X and Nonempty Y. The specification covers single-cell updates only; multi-cell updates follow by iteration but are not stated. The result is a deterministic library specification for the compressed-oracle database register; it makes no probabilistic claim about query recordings."
+}
