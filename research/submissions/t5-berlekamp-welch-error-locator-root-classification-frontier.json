@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Berlekamp-Welch error-locator exact frontier - roots exactly at disagreement points, equals 1 iff no errors",
+  "claim": "T5Eloc.main over ArkLib BerlekampWelch.ElocPolyF: for a field F, evaluation points and received word omega,f : Fin n -> F and any message polynomial p, (1) for every x : F, Polynomial.eval x (BerlekampWelch.ElocPolyF omega f p) = 0 iff there exists i with f i != Polynomial.eval (omega i) p and x = omega i; (2) BerlekampWelch.ElocPolyF omega f p = 1 iff for every i, f i = Polynomial.eval (omega i) p. No injectivity, degree, or radius hypotheses.",
+  "novelty": "Exact root-set and triviality classification of the pinned ArkLib Berlekamp-Welch error-locator polynomial. Baseline ArkLib@08dd9464 records elocPolyF_deg (natDegree = Hamming distance), elocPolyF_ne_zero, leading coefficient 1, and the one-way errors_are_roots_of_elocPolyF, but no converse root classification and no equals-1 iff no-errors characterization. GitHub API search 2026-12-19 in MuncleUscles/pq-theory: ElocPoly=0, eloc=0, errors_are_roots=0, elocPolyF_deg=0, BerlekampWelch.ElocPolyF=0 open+closed PRs. Closest prior items are Chien-search (#1410), Forney evaluator (#1432), and the Welch-Berlekamp key equation (#421), none of which classify the roots of the pinned ElocPolyF itself.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 BerlekampWelch.elocPolyF_deg / errors_are_roots_of_elocPolyF / elocPolyF_ne_zero (Data/CodingTheory/BerlekampWelch/ElocPoly.lean)",
+      "relationship": "Baseline degree formula and one root direction; this candidate proves the exact converse root set for arbitrary x and the equals-1 iff error-free classification, with no injectivity hypothesis."
+    },
+    {
+      "reference": "Closed pq-theory #1410 Chien-search locator scan frontier, #1432 Forney error-evaluator frontier",
+      "relationship": "Locator scanning/evaluator results for their own constructions; neither mentions the pinned ArkLib ElocPolyF or its exact root set."
+    },
+    {
+      "reference": "Closed pq-theory #421 Welch-Berlekamp key-equation agreement budget; #2285 Berlekamp-Welch decoder specification (proof check failed, not merged)",
+      "relationship": "Key-equation budget and decoder input/output specification; this candidate is about the error-locator polynomial's roots and triviality, a different statement not implying or implied by the decoder specification."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon decoding: exact root classification of the Berlekamp-Welch error locator",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "GitHub API 2026-12-19 search in MuncleUscles/pq-theory (open+closed): ElocPoly=0, eloc=0, errors_are_roots=0, elocPolyF_deg=0, BerlekampWelch.ElocPolyF=0. Closest items disclosed in prior_art: #1410 Chien search, #1432 Forney evaluator, #421 key equation, #2285 decoder specification (closed, proof check failed). None states the ElocPolyF root set or equals-1 classification. Avoided families per assignment: instability, RS agreement/pair-budget, theta, sparse Merkle, KMAC framing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-berlekamp-welch-error-locator-root-classification-frontier.json",
+    "reproduce": "Lean 4.36.0 stub assembly: stub leaf axiomatizing ArkLib@08dd9464 BerlekampWelch.elocPoly_zero/elocPoly_succ/elocPolyF_eq_elocPoly' and Fin.liftF_eq_of_lt/liftF_eval (signatures fetched at the pinned commit) plus Mathlib Polynomial.eval_mul/eval_sub/eval_X/eval_C/eval_one, mul_eq_zero, sub_eq_zero, mul_one, one_ne_zero, prepended to source; lean --trust=0 exits 0, axioms are the stub list plus propext/Quot.sound. Hosted point: import ArkLib.Data.CodingTheory.BerlekampWelch.ElocPoly must provide BerlekampWelch.ElocPolyF/ElocPoly and the three elocPoly lemmas above; hosted axioms expected within propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7EB480005AeA8015fFA3C425Ceb0a3713cB38d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after open/closed PR deduplication against the Wave2 ArkLib baseline; wrote and locally verified the Lean 4.36 proof (stub assembly against pinned signatures), checked axioms and triviality, and prepared this submission with AI assistance."
+  },
+  "limitations": "Root set only: no root multiplicities are claimed (repeated evaluation points collapse in the existential), and no decoding radius, degree bound on p, or decoder correctness statement is made. The equals-1 classification is exact but does not by itself bound the number of errors when the locator is nontrivial; that is the baseline degree formula."
+}
