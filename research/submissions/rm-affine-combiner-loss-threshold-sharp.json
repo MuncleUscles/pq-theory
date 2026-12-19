@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: CWYZ26 Reed-Muller affine combiner loss n/q0 is sharp: below it the MCA error is >= (q-1)(q0-σ)/q^(k+1), and >= (q-1)n/q^(k+1) below (q0-σ)q0^(k-2)",
+  "claim": "Proves `RMLossCliff.rm_affine_combiner_loss_threshold_sharp` about ArkLib's Reed–Muller affine-combiner error `ReedMuller.affineMcaError K₀ F k d A s` ([CWYZ26] §7, pin ArkLib@08dd9464; finite fields `K₀ ⊆ F`, `q₀ = |K₀|`, `q = |F|`, grid `K₀ᵏ` of `n = q₀ᵏ` points, degree `d`, agreement threshold `A`, loss `s`). For every `d ≤ σ ≤ q₀`: (1) for every `k ≥ 1`, `A ≤ (σ+1) q₀ᵏ⁻¹` and every loss `s < q₀ᵏ⁻¹`: `(q − 1)(q₀ − σ)/qᵏ⁺¹ ≤ affineMcaError K₀ F k d A s`. (2) For every `k ≥ 2`, `A ≤ σ q₀ᵏ⁻¹ + (q₀ − σ) q₀ᵏ⁻²` and every loss `s < (q₀ − σ) q₀ᵏ⁻²`: `(q − 1) q₀ᵏ/qᵏ⁺¹ ≤ affineMcaError K₀ F k d A s`, i.e. the error is at least `(1 − 1/q)·n/qᵏ`. Theorem 7.1 (`ReedMuller.affineMcaError_le`) bounds the same error at loss `q₀ᵏ⁻¹` by `4/(η qᵏ) + 2⁶ᵏ⁺⁸ nᵏ⁺¹/(ρᵏ⁺² η⁴ᵏ⁺⁶ qᵏ⁺¹)`; so at `A = ⌈(√ρ + η) n⌉` and `q ≥ poly(n)` (where the first term dominates), lowering the loss below `n/q₀` multiplies the error by about `(1 − √ρ − η) η q₀/4` (part 1 with `σ = max(d, ⌈A/q₀ᵏ⁻¹⌉ − 1)`), and by about `η n/4` at every loss below `(q₀ − σ) q₀ᵏ⁻² ≈ (1 − √ρ − η)·n/q₀` (part 2, same σ): the error keeps the `Ω(n/qᵏ)` scale up to a constant fraction of the loss `n/q₀` and falls to `O(1/qᵏ)` exactly at it. Proof. Both parts take `f = 0` and the zero candidate. The combined word `L_α·g` vanishes on the zero set `C` of `g` and on the grid points `D` of the hyperplane `L_α = 0` where `g ≠ 0`, so the agreement set has `|C| + |D| ≥ A` points. A second witness `G₀ ≠ 0` of degree `< d` losing at most `s` points vanishes on at least `|C| − s > (d − 1) q₀ᵏ⁻¹` grid points, contradicting grid Schwartz–Zippel (`card_grid_eval_eq_zero_le`); so `G₀ = 0`, and then all of `D` is lost, with `|D| > s`. (1) `g = 1` off the slabs `z₀ ∈ S`, `|S| = σ`; challenges `α = (−c b, c, 0, …, 0)` with `b ∈ K₀ ∖ S`, `c ≠ 0`: `|C| = σ q₀ᵏ⁻¹`, `D` is the slab `z₀ = b` (`q₀ᵏ⁻¹` points); `(q − 1)(q₀ − σ)` distinct challenges. (2) the same `g`; challenges `α = c·(a₀, a₁, 1, r₂, …, r_(k−1))`, `c ≠ 0`: the hyperplane `z₁ = −(a₀ + a₁ z₀ + Σ rⱼ zⱼ)` meets every slab `z₀ = u` in `q₀ᵏ⁻²` points, so `|D| = (q₀ − σ) q₀ᵏ⁻²`; `(q − 1) q₀ᵏ` distinct challenges. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "ArkLib formalizes Theorem 7.1 at loss `q₀ᵏ⁻¹` and one lower bound, `le_affineMcaError_of_add_two_le` (≥ `1/qᵏ` at that same loss: the exponent `k` cannot be improved, the remark after Theorem 7.1). Nothing upstream or in [CWYZ26] (per ArkLib's statement map docs/kb/papers/CWYZ26.md, §7 rows) bounds the Reed–Muller error below loss `q₀ᵏ⁻¹`, i.e. says whether the loss `n/q₀` is needed. This record answers it: the loss is a sharp cliff. For Reed–Solomon the paper proves the analogous zero-loss bound `(n − A + 1)(q − 1)/q²` (Proposition 6.2, upstream `ReedSolomon.le_affineMcaError_zero_loss`); part (1) is a Reed–Muller version that holds at every loss up to `q₀ᵏ⁻¹ − 1` (one point short of Theorem 7.1's loss), and part (2) recovers the full `Ω(n/qᵏ)` scale, the Reed–Muller counterpart of the paper's `Ω(n/q)` versus `O(1/q)` separation, at every loss up to `(q₀ − σ) q₀ᵏ⁻²`, by letting `(q − 1) q₀ᵏ` challenge hyperplanes cut every slab transversally. Search 2026-12-18 over the 2,169 pq-theory PR titles (loss / Reed-Muller / combiner / CWYZ): only the CWYZ26 RS folding milestone (#2141/#2144/#2151), RS list puncture losses, and open #2164 (structural laws of the Reed–Solomon affine/scalar errors: vanishing, quantization, antitonicity, scalar ≤ q·affine; no Reed–Muller statement and no lower bound below a loss); no lane note touches the RM combiner.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedMuller/AffineCombiner/Theorem.lean",
+      "relationship": "Theorem 7.1 of CWYZ26 (affineMcaError_le): upper bound at loss q0^(k-1). This record shows that loss cannot be lowered (lower bounds strictly below it)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedMuller/AffineCombiner/Separation.lean",
+      "relationship": "le_affineMcaError_of_add_two_le: lower bound 1/q^k at loss q0^(k-1) (exponent k is necessary). Different question: this record lower-bounds the error at smaller losses, by a factor up to n larger."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Separation.lean",
+      "relationship": "CWYZ26 Proposition 6.2 for Reed-Solomon (le_affineMcaError_zero_loss, (n-A+1)(q-1)/q^2 at loss zero). Part (1) is a Reed-Muller analogue valid at every loss below q0^(k-1); the construction is new for the grid."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedMuller/AffineCombiner/Basic.lean",
+      "relationship": "Definitions used verbatim: affineMultiplier, combinedWord, IsAffineExceptional, affineMcaError."
+    },
+    {
+      "reference": "Chiesa, Weissenberg, Yogev, Zheng, Affine combiners for Reed-Solomon proximity gaps (CWYZ26), ePrint revision of 13 November 2026, Section 7 and Proposition 6.2",
+      "relationship": "Source of the Reed-Muller affine combiner and of the RS zero-loss lower bound."
+    }
+  ],
+  "research_direction": "Reed-Muller affine combiners: necessity of the n/q0 agreement loss in CWYZ26 Theorem 7.1",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found 2026-12-18 while scouting ArkLib ReedMuller/AffineCombiner (new in ArkLib#1547): Theorem 7.1 fixes the loss at q0^(k-1) and the only lower bound is at that loss. The slab and flat constructions and their formalization were written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedMuller/AffineCombiner/Theorem.lean",
+        "title": "The affine MCA error of Reed-Muller codes",
+        "authors": [
+          "Thomas Coratger",
+          "ArkLib Contributors"
+        ],
+        "relationship": "Supplies the error and the upper bound whose loss is shown necessary.",
+        "priority_evidence": "`affineMcaError_le (hd : 1 ≤ d) (hη : 0 < η) ... : affineMcaError K₀ F k d ⌈(√ρ + η) n⌉₊ (q₀ ^ (k - 1)) ≤ 4/(η qᵏ) + 2^(6k+8) n^(k+1)/(ρ^(k+2) η^(4k+6) q^(k+1))` at loss exactly q0^(k-1)."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rm-affine-combiner-loss-threshold-sharp.json",
+    "reproduce": "Run `pnp check research/submissions/rm-affine-combiner-loss-threshold-sharp.json` (Policy v7, Lean 4.36.0; imports ArkLib.Data.CodingTheory.ReedMuller.AffineCombiner.Separation at ArkLib@08dd9464; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the slab and flat constructions, proved both bounds and formalized them."
+  },
+  "limitations": "Lower bounds only; the exact error below loss q0^(k-1) is not determined. For losses between (q0 - σ) q0^(k-2) and q0^(k-1) - 1 only part (1) applies, of order q0/q^k rather than n/q^k; whether the n/q^k scale persists up to loss q0^(k-1) - 1 is open (hyperplanes must then avoid C entirely, and a set of size > d q0^(k-1) - 1 is avoided by O(k q0) hyperplanes). Part (2) needs k >= 2; at k = 1 part (1) is the RS-type bound on the full subfield domain."
+}
