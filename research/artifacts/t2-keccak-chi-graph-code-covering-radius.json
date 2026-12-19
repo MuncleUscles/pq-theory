@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "namespace Contribution\ntheorem chi_graph_code_covering_radius_frontier :\n    let chi : Nat → Nat := fun x => (x ^^^ ((31 ^^^ (((x <<< 4) ||| (x >>> 1)) &&& 31)) &&& (((x <<< 3) ||| (x >>> 2)) &&& 31))) &&& 31\n    let pc : Nat → Nat := fun n => ((List.range 10).map (fun k => (n >>> k) &&& 1)).sum\n    let md : Nat → Nat := fun y => ((List.range 32).map (fun x => pc (y ^^^ (x + 32 * chi x)))).foldl min 10\n    let r10 : Nat → Nat → Nat := fun y k => ((((y &&& 31) <<< k) ||| ((y &&& 31) >>> (5 - k))) &&& 31) + 32 * ((((y >>> 5) <<< k) ||| ((y >>> 5) >>> (5 - k))) &&& 31)\n    let rep : Nat → Nat := fun y => min y (min (r10 y 1) (min (r10 y 2) (min (r10 y 3) (r10 y 4))))\n    (((List.range 1024).map (fun y => if y = rep y then (if r10 y 1 = y then 1 else 5) <<< (16 * md y) else 0)).sum\n      = 32 + 280 <<< 16 + 570 <<< 32 + 141 <<< 48 + 1 <<< 64) ∧ md 992 = 4 := by\n  exact ⟨by decide +kernel, by decide +kernel⟩\nend Contribution\n",
+  "theorem": "Contribution.chi_graph_code_covering_radius_frontier",
+  "dependencies": []
+}
