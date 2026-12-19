@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: QROM disjoint-support programs are exactly independent under one shared oracle",
+  "claim": "Summit T1.4 (reusable compressed-oracle/QROM library theorems), stated directly over the pinned VCVio declarations Quantum.qromSpec, Quantum.qromEvalDist, Quantum.additiveOracleRuntime, Quantum.QueriesWithin and QuantumComp. Let X, Y be finite types with Y a finite additive group, and let x and y be two quantum programs against the additive QROM oracle for one uniform random H : X -> Y, with input substates rhox and rhoy. Assume every oracle call of x, for every H, receives an operator supported on query inputs in S (QueriesWithin I x S H rhox for all H), every call of y is supported on inputs in T, and S and T are disjoint; both programs may make arbitrarily many adaptive queries inside their own support. Then for any leaf events E1 of x and E2 of y, the sum over all H of the product of the two leaf-event weights against H equals |X -> Y| times the product of the two QROM marginal weights qromEvalDist I x rhox E1 and qromEvalDist I y rhoy E2. Dividing by |X -> Y|^2, the expected product over uniform H is exactly the product of the expectations: the two programs are exactly independent under the shared oracle, with no constant-factor or query-count loss. The proof shifts H on T by every function c : T -> Y; each shift agrees with H on S so the weight of x is unchanged by the upstream EqOn outcome-distribution theorem, while the weight of y, as a function of the restriction of H to T, is averaged over all restrictions exactly once, and double counting over the shifts gives the factorisation after cancelling the number of shifts. This is the composition principle behind domain-separated multi-user security: users querying disjoint tweak slices of one shared random oracle cannot correlate at all, however many adaptive queries each makes inside its own slice.",
+  "novelty": "Upstream VCVio proves EqOn invariance of outcome distributions for a program querying within S, but does not state any two-program independence law. Credited neighbours are one-program laws: guessing H on a disjoint unqueried finset, injectivity and multicollision on an unqueried finset, and multi-user XMSS unforgeability bounds with user-independent constants; none gives the exact factorisation of the joint leaf-event moment of two arbitrary programs with disjoint query supports sharing one oracle. Operation-name and title-concept searches (QueriesWithin independence, disjoint support independence QROM, two programs disjoint QueriesWithin, disjoint-support programs QROM exact) over open, closed and merged pq-theory PRs return no same statement. The new step is averaging over all shifts of H supported on the second program's support T: the first program's weight is shift-invariant by disjointness, the second program's weight is averaged over all restrictions to T, and double counting yields exact independence rather than a bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned upstream VCVio QROM model: qromEvalDist, QueriesWithin, additiveOracleRuntime and EqOn outcome-distribution invariance for one program. Upstream gives no two-program disjoint-support independence factorisation, proved here by shift averaging on the second support."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1008.0931",
+      "relationship": "Random Oracles in a Quantum World (Boneh et al.): defines the QROM. The present result is the exact independence of two programs with disjoint query supports under one shared uniform oracle, a composition baseline for domain-separated multi-user bounds."
+    }
+  ],
+  "research_direction": "Summit T1.4: exact independence of two QROM programs with disjoint query supports under one shared oracle.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1008.0931",
+        "title": "Random Oracles in a Quantum World",
+        "authors": [
+          "Dan Boneh",
+          "Ozgur Dagdelen",
+          "Marc Fischlin",
+          "Anja Lehmann",
+          "Christian Schaffner",
+          "Mark Zhandry"
+        ],
+        "relationship": "Defines the quantum random-oracle model in which H is uniform and queried in superposition; here two programs querying disjoint supports of the same H are exactly independent.",
+        "priority_evidence": "Classical QROM reference; no discovery claimed for the model. The exact disjoint-support independence formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying qromSpec, qromEvalDist, QueriesWithin and the EqOn outcome-distribution invariance used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the shift-averaging independence factorisation is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-19: operation-name searches (QueriesWithin, QueriesWithin independence) and title-concept searches (disjoint support independence QROM, two programs disjoint QueriesWithin, disjoint-support programs QROM exact, disjoint) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states a two-program disjoint-support independence factorisation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-qrom-disjoint-support-independence.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromDisjointIndep.main; Lean 4.36.0 compile against pinned VCVio (VCVio.Quantum.Oracle.Model) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only programs whose every call is supported inside their respective sets S and T for every oracle H (QueriesWithin for all H), with S and T disjoint, are treated. Overlapping supports, leaf-dependent supports, and sequential composition where the second program's input state depends on the first program's leaf are not treated; the factorisation is for the two leaf-event weights averaged over uniform H."
+}
