@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark 1.3"
+    },
+    "contributions": "tanyinan66 contributes the calibration-agreement argument, boundary construction and Lean formalization (model Muse Spark 1.3, harness Muse).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA6bB1818158111D2d5EC0aB2A8f9Cb8af850613A"
+  },
+  "claim": "AffCal.result proves the exact affine-calibration frontier for Reed-Solomon proximity (T5), with codewords as membership in the pinned ArkLib ReedSolomon.code dom k (ArkLib@08dd9464). Part 1 (uniqueness modulo calibration): over any field, for 1<=k and k+2e<=n, if codewords c, c' explain one received word y under unknown affine calibrations (alpha1,beta1), (alpha2,beta2) with alpha1,alpha2 nonzero and error sets S, S' of size at most e each (alpha*c+beta agrees with y outside S), then c' is an affine image of c: c'(i)=alpha*c(i)+beta for all i, some alpha!=0. So below the threshold the list under unknown gain and offset collapses to a single calibration class. Part 2 (sharpness): at the boundary k+2e=n+1, witnessed at k=3, n=2e+2 (e>=3, evaluation points 0..n-1 distinct in F), there are two degree-<3 polynomials h1, h2, not affine images of each other, both explaining one word y with error sets of size at most e (witnesses i^2 and -i^2+2i, y piecewise). Hence the threshold k+2e<=n is exact and cannot be relaxed by one. Root statement fully inlined over baseline declarations only (ReedSolomon.code appears twice); no candidate-defined declarations, notation, or imports in source.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t5-rs-affine-calibration-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t5-rs-affine-calibration-frontier.json --lean. Selected theorem AffCal.result."
+  },
+  "kind": "lemma",
+  "limitations": "Uniqueness is modulo the affine calibration group only; constant codewords do not identify alpha. Sharpness is witnessed at k=3, n=2e+2, e>=3 with distinct evaluation points 0..n-1; no list-size bound beyond the threshold and no classification of boundary lists is claimed. Calibration is a single global affine map, not per-coordinate gain.",
+  "novelty": "Dedup rechecked 2026-12-20: slug t5-rs-affine-calibration-frontier absent from pq-theory research submissions/artifacts; GitHub search of pq-theory for 'affine calibration' finds no such channel result (only an unrelated closed Keccak PR #673 word match), 'unknown gain' only the closed Z-channel #1213; all 1065 open+closed research PR titles scanned, no gain/offset/calibration channel result. Nearest neighbours distinguished: unknown-shift list recovery #923 shifts evaluation points, not output values; affine-line MCA error #2466 studies u+gamma*v proximity to the code (correlated agreement), not explanations of one word under unknown output calibration alpha*c+beta; the credited one-insertion list frontier #2357 is an indel channel. The calibrated-explanation object, quotient by the affine group, and the exact k+2e<=n threshold with boundary pair are new here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/923",
+      "relationship": "Unknown-shift list recovery: symbols taken at shifted evaluation points P(D i + t). Different channel: input shift, not unknown output gain+offset alpha*c+beta, and no quotient-by-calibration uniqueness threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2466",
+      "relationship": "Affine-line MCA error: u+gamma*v close to the code for many seeds gamma (correlated agreement). Here one word y is explained by calibrated codewords alpha*c+beta; the affine group acts on codeword values, not on a seed line through two centres."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2357",
+      "relationship": "Credited one-insertion plus e-substitution list frontier (our prior work). Indel channel with deletion representatives; no calibration parameters or affine quotient. This submission is a different channel family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1213",
+      "relationship": "RS(p,2) Z-channel exact threshold (asymmetric errors). No unknown gain/offset; asymmetry there is error direction, here it is an unknown affine value map."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Agreement counting: calibrated explanations agree with y outside error sets S, S' of size <=e, so the calibrated polynomials alpha1*f+beta1 and alpha2*g+beta2 (degree <k) agree at >=n-2e>=k points, hence are equal, giving c' as an affine image of c. Boundary: y piecewise i^2 / -i^2+2i at n=2e+2, k=3; the two quadratics agree at 0,1 only and are not affine images (values at 0,1,2 force 4=0, excluded by distinct points). Codewords are membership in pinned ArkLib ReedSolomon.code (ArkLib@08dd9464), bridged in-file via ReedSolomon.mem_code_iff_eval. Local Lean 4.36 --trust=0 with an isomorphic Submodule.map degreeLT stub: exit 0, axioms propext/Classical.choice/Quot.sound, pp.all root type 22710 B. Dedup 2026-12-20 as in novelty.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Open PR #2466 on pq-theory, checked 2026-12-20.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2466",
+        "relationship": "Nearest affine-flavoured T5 neighbour (affine-line MCA error); distinguished in prior_art.",
+        "title": "ArkLib affine-line MCA error epsMca exact frontier (PR #2466)"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity gaps and list decoding under structured channels: exact thresholds for unknown affine output calibration.",
+  "schema_version": 3,
+  "title": "Summit T5: Reed-Solomon affine-calibration frontier exact, unknown gain+offset unique modulo calibration iff k+2e<=n, boundary pair at k=3 (formal)"
+}
