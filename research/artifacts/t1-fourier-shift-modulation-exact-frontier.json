@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.Phase",
+    "QuantumFoundations.Oracle.Basis",
+    "Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality",
+    "Mathlib.Tactic.Ring"
+  ],
+  "source": "open Finset Matrix Quantum\n\nnamespace FourierShift\n\nvariable {Y : Type} [Fintype Y] [DecidableEq Y] [AddCommGroup Y]\n\ntheorem result :\n    (∀ χ₀ : AddChar Y ℂ, fourierMatrix Y * diagonal (fun y => χ₀ y)\n      = (fourierMatrix Y).submatrix (fun χ => χ + χ₀) id) ∧\n    (∀ a : Y, fourierMatrix Y * basisMatrix (fun y => y + a)\n      = diagonal (fun χ : AddChar Y ℂ => χ a) * fourierMatrix Y) ∧\n    (fourierMatrix Y)ᴴ\n      = (fourierMatrix Y)ᵀ.submatrix id (fun χ : AddChar Y ℂ => -χ) := by\n  refine ⟨fun χ₀ => ?_, fun a => ?_, ?_⟩\n  · ext χ y\n    rw [mul_diagonal]\n    simp [submatrix_apply, AddChar.add_apply, mul_assoc]\n  · ext χ y\n    rw [diagonal_mul]\n    simp only [Matrix.mul_apply, fourierMatrix_apply, basisMatrix_apply]\n    rw [Finset.sum_eq_single (y + a)]\n    · simp only [AddChar.map_add_eq_mul, ite_true]\n      ring\n    · intro z _ hz\n      rw [ite_eq_right hz, mul_zero]\n    · simp\n  · ext y χ\n    simp only [conjTranspose_apply, transpose_apply, submatrix_apply, id_eq,\n      fourierMatrix_apply, star_mul', star_cellAmp]\n    congr 1\n    simp [AddChar.neg_apply, AddChar.map_neg_eq_conj, RCLike.star_def]\n\nend FourierShift\n",
+  "theorem": "FourierShift.result",
+  "dependencies": []
+}
