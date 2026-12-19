@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Subsystem",
+    "Mathlib.Data.Fintype.EquivFin"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/- Subsystem register-splitting exact frontier (pq-theory Summit\nT1 reusable compressed-oracle library rung). A pinned\nQuantum.Subsystem A M is a factorization of the basis of the\nregister M as A × rest, where Quantum.QReg bundles a finite basis\ntype and rest is the complement register. Upstream constructs\nwhole/fst/snd/complement/comp/pair subsystems but gives no\ncriterion for when a register splits off a prescribed subsystem\nand no forced size for the complement. The root theorem is the\nexact classification with no extra hypotheses, empty registers\nincluded: a subsystem of A in M whose complement has cardinality\nk exists iff card M = card A * k. In particular a splitting\nexists iff card A divides card M, and then the complement\ncardinality is uniquely forced to be the quotient. -/\nnamespace SSD\n\nopen Quantum\n\ntheorem result (A M : QReg) (k : ℕ) :\n    (∃ S : Subsystem A M, Fintype.card S.rest = k) ↔\n      Fintype.card M = Fintype.card A * k := by\n  constructor\n  · rintro ⟨S, hS⟩\n    rw [Fintype.card_congr S.equiv, Fintype.card_prod, hS]\n  · intro hk\n    refine ⟨⟨QReg.of (Fin k), ?_⟩, Fintype.card_fin k⟩\n    have hcard : Fintype.card M = Fintype.card (A × Fin k) := by\n      rw [Fintype.card_prod, Fintype.card_fin]; exact hk\n    exact (Fintype.equivFinOfCardEq hcard).trans\n      (Fintype.equivFinOfCardEq (α := A × Fin k) rfl).symm\n\nend SSD\n",
+  "theorem": "SSD.result",
+  "dependencies": []
+}
