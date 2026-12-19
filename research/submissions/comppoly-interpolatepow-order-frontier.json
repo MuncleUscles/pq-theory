@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly interpolatePow exact order frontier - node recovery, injectivity and degree-<n image iff n <= orderOf omega",
+  "claim": "Theorem Contribution.interpolatePow_order_frontier (Lean 4.36.0, import CompPoly.Univariate.Lagrange from pinned CompPoly ab99722d). For a field F, a unit omega of finite order, and n : Nat, the pinned CompPoly CLagrange.interpolatePow omega (Lagrange interpolation at the roots-of-unity nodes omega^0,...,omega^(n-1), the inverse-NTT / Reed-Solomon decoding primitive on a cyclic domain) has an exact threshold at n = orderOf omega, in three iff components: (1) node recovery: for every value vector r and index i, evaluating interpolatePow omega r at omega^i returns r.get i, if and only if n <= orderOf omega; (2) interpolatePow omega is injective on value vectors if and only if n <= orderOf omega; (3) every computable polynomial of degree < n is in the image of interpolatePow omega if and only if n <= orderOf omega. Sharpness past the threshold is explicit: when orderOf omega < n the nodes omega^0 and omega^(orderOf omega) collide at 1, every interpolant evaluates to 0 at 1 (so the constant polynomial 1 is missed and constant-1 values are not recovered), and the delta vector at index orderOf omega interpolates to the zero polynomial (so injectivity fails). No side hypotheses beyond IsOfFinOrder omega.",
+  "novelty": "New exact classification for the pinned CompPoly interpolatePow itself. Upstream proves only the sufficient direction of node recovery under n <= orderOf omega (eval_interpolatePow_at_node); the necessity, the injectivity threshold, and the degree-<n image threshold are not upstream. Three-gate check 2026-12-16: credited research-branch submission slugs (481 files) have zero interpolatePow/interpolate-pow hits; bricks index (1136 bricks, 2026-12-11) has zero interpolatePow, CLagrange, orderOf and roots-of-unity hits; GitHub issue/PR search on MuncleUscles/pq-theory returns 0 for interpolatePow and 0 for CLagrange across open, closed and merged, and the only orderOf hit is the unrelated baby-step giant-step PR #1589. Open-PR placeholder scan (415 open PRs, titles) has no interpolatePow, CLagrange, messagePoly or nodalPoly occupant; the nearest open items are Gao-decoder/nodal-modulus results (#1616, #1868) about a different decoder. Refreshed 2026-12-18: GitHub search interpolatePow/CLagrange/slug still 0 hits, research slug path unoccupied.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Lagrange.lean",
+      "relationship": "Pinned upstream definition of CLagrange.interpolatePow and its one-directional correctness lemma eval_interpolatePow_at_node under n <= orderOf omega. This candidate proves that threshold is also necessary and extends it to injectivity and the degree-<n image, which upstream does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1868, rational-reconstruction exact frontier over pinned CompPoly Gao nodal modulus",
+      "relationship": "Open Gao-decoder result about uniqueness of rational reconstruction modulo the nodal polynomial. Different CompPoly function (Gao decode/nodalPoly) and different quantity; it does not classify interpolatePow node recovery, injectivity or image by orderOf omega."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1616, CompPoly Gao decoder unique-decoding list bridge",
+      "relationship": "Merged Gao unique-decoding bridge. It concerns list decoding radius for the Gao decoder, not the roots-of-unity interpolation primitive or its exact domain-size threshold."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity/decoding: exact domain-size threshold for roots-of-unity (NTT) interpolation in pinned CompPoly.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Lagrange.lean",
+        "title": "CompPoly CLagrange.interpolatePow and eval_interpolatePow_at_node, pinned CompPoly ab99722d",
+        "relationship": "Pinned upstream declaration substantively determining the statement: interpolatePow at nodes omega^i and the orderOf omega threshold in its correctness lemma are exactly what is classified.",
+        "authors": [
+          "Verified-zkEVM CompPoly contributors"
+        ],
+        "priority_evidence": "Pinned upstream source at CompPoly ab99722d; three-gate search 2026-12-16 refreshed 2026-12-18 found no interpolatePow card, brick, or PR."
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check 2026-12-16, refreshed 2026-12-18 (credited slugs, bricks index, GitHub open+closed+merged PR search for interpolatePow/CLagrange/slug: zero hits; nearest Gao-decoder neighbours #1616/#1868 distinguished in prior_art). CompPoly pin ab99722d Lagrange.lean differs from afb9b136 only by two added interpolate lemmas; interpolatePow and its correctness lemma are unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-interpolatepow-order-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/comppoly-interpolatepow-order-frontier.json --lean; locally the same source compiles under Lean 4.36.0 (--trust=0, warningAsError) with axioms exactly propext, Classical.choice, Quot.sound, and passes nanoda precheck."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C06A9ec18D1da05498d669C0394f37f418C132",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the three-component exact order frontier for pinned CompPoly interpolatePow, ran the three-gate duplicate check (credited slugs, bricks, open+closed+merged PR search), proved necessity via the node collision at 1 and the delta-vector kernel, sufficiency via upstream node recovery and Lagrange uniqueness, and assembled the local candidate with AI agent assistance."
+  },
+  "limitations": "Finite-order units only (IsOfFinOrder omega); for infinite-order omega the nodes are distinct at every n and the orderOf threshold form does not apply. The classification is about interpolatePow node recovery, injectivity and degree-<n image; it does not bound list-decoding radius, proximity gaps beyond the interpolation threshold, or NTT implementation cost, and makes no claim for non-cyclic evaluation domains."
+}
