@@ -1,0 +1,60 @@
+{
+  "attribution": {
+    "contributions": "Selected the target by the three-gate search after finding the exact three-round linear frontier occupied by PR #1825. Derived the correct adjoint link characterization (I = pi-rho u, O = theta^T u), the chi row Walsh spectrum and c(beta) classification, the P-plane cycle algebra with G^64 = S^3+S^4, and the plane-bit counting argument through the pi-rho regrouping. Formalized the full proof self-contained over EthLib KeccakBits (no brick dependency): finite Walsh-table decisions, dot-product reindexing for the link characterization, the cT = 2/4/6 case analysis with finite cycle decisions, and the bidirectional minimizer iff with an explicit realizing trail for the converse.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4"
+  },
+  "claim": "Theorem Contribution.keccak_linear_trail_two_round_minimizers (Lean 4.36.0, self-contained over the FIPS 202 bit-state model with the rho offsets read from the pinned VCVio.Algorithms.Keccak.rhoLUT table) proves three facts. (1) Exact two-round frontier: every two-round Keccak-f[1600] linear trail (nonzero round-0 output mask O 0, exact GF(2) correlation link between O 0 and I 1 through pi o rho o theta, and every row Walsh correlation nonzero) has total row weight at least 8, and total weight equals 8 if and only if the trail is a minimizer: for some x, y1 != y2, z0 and pattern codes p1, p2 with p_i in {2^y_i, 2^y_i + 2^((y_i+1) mod 5)}, O 0 is the two-lane mask at lanes (x, y1), (x, y2) in bit slice z0 and O 1 is the matching two-lane pattern transported through pi and rho. (2) The chi step is injective on states: equal chi outputs at every coordinate force equal states. (3) Pinned-table agreement: VCVio.Algorithms.Keccak.rhoLUT[x + 5y] equals the FIPS 202 triangular-walk offset for every lane (x, y) and VCVio.Algorithms.Keccak.piLUT[x + 5y] = y + 5 * ((2x + 3y) mod 5), so the trail model is the pinned library's Keccak permutation. Policy v7 restatement: the root theorem binds every model predicate (row encoding, Walsh correlation, row weight, the theta-rho-pi step, trail and weight predicates, minimizer masks) as let-bound expressions over baseline constants and reads rho offsets from VCVio.Algorithms.Keccak.rhoLUT; the mathematical content is unchanged from the earlier EthLib-anchored statement.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t2-keccak-linear-trail-2round-minimizers.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t2-keccak-linear-trail-2round-minimizers.json. Locally: lean --trust=0 (Lean 4.36.0, Mathlib fc4f59e, VCVio 27feb655) on the bundle source exits 0; #print axioms Contribution.keccak_linear_trail_two_round_minimizers gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "The classification is for two-round linear trails in the stated model: exact GF(2) correlation link pdot2B (O 0) s = pdot2B (I 1) (pi (rho (theta s))) through pi-rho-theta and per-row nonzero chi Walsh correlation in both rounds, with squared-correlation weight rowWeight = 2c(beta). It classifies the output masks O 0, O 1 of weight-8 trails exactly; the input mask I 0 is constrained only by the row Walsh support condition (16 choices per minimizer) and is not enumerated. Three-round and higher linear trails are outside this result (the three-round exact value 26 is credited/#1825 territory); no claim is made about differential trails or about correlation magnitudes beyond the squared-weight model.",
+  "novelty": "Summit T2 trail-weight ladder: the exact two-round linear-trail frontier with its complete minimizer census, the base case of the multi-round trail-weight bounds. First complete minimizer classification of two-round Keccak-f[1600] linear trails. Credited work proves the weight-8 lower bound and exhibits one weight-8 trail, but does not determine which trails attain 8. This submission proves the full census: the theta-adjoint stage cost cT(u) = sum of rowWeight(theta^T u) is 2, 4, or at least 6; cost 2 forces at least five active pi-rho rows (hence total weight at least 12), cost 4 with minimizer equality forces theta^T u to be exactly two same-column singleton rows in one z-plane, and the pi-rho regrouping then forces the two output patterns into the two-element sets above. The mechanism is new for this track: an exact P-plane cycle equation P(z+1) = G(P(z)) + shift(D(z)) with G^64 = S^3+S^4, plane-bit counting through the pi-rho row regrouping, and finite Walsh-table classifications, yielding a bidirectional iff rather than an existence statement. The pinned VCVio.Algorithms.Keccak rhoLUT/piLUT tables are proved to agree with the FIPS 202 triangular-walk offsets and pi lane map, tying the trail model to the pinned Keccak implementation; this table-agreement conjunct and the chi-injectivity conjunct are new relative to all credited trail work.",
+  "prior_art": [
+    {
+      "reference": "keccak-f1600-linear-trails-multiround (credited)",
+      "relationship": "Proves multi-round linear-trail lower bounds (8, 26, 32, 52, 68, 230 and 10n-10/12) and existence of a two-round weight-8 trail. It does not classify the two-round minimizers. This submission proves the complete iff census of the weight-8 two-round trails, a strictly stronger statement at two rounds."
+    },
+    {
+      "reference": "PR #1825 keccak-f1600-linear-trails-slope12 (closed: verification stopped, proof/bundle check failed; not credited)",
+      "relationship": "Proves 12n-16 multi-round bounds and an exact three-round weight-26 witness, reusing the two-round weight-8 existence. It does not classify two-round minimizers; its quantity is the multi-round slope and the three-round value."
+    },
+    {
+      "reference": "t2-theta-adjoint-linear-mask-weight-budget (credited)",
+      "relationship": "Proves a theta-adjoint stage budget LW(a) + LW(theta^T a) >= 8 with equality iff a is theta^T-fixed of weight 4. That is a single-stage mask-weight quantity with no pi-rho regrouping and no chi Walsh compatibility; it neither bounds two-round trail weight by this route nor classifies trail minimizers."
+    },
+    {
+      "reference": "keccak-f1600-2round-diff-weight (credited)",
+      "relationship": "Exact two-round minimum for differential trails (XOR differences through the chi DDT), a different trail object from linear (correlation/Walsh) trails. No linear minimizer classification."
+    },
+    {
+      "reference": "PR #92 keccak_three_round_trail_weight (credited brick)",
+      "relationship": "Exact three-round differential trail weight 32 via DDT row weights. Different object (differential, three rounds) and different row-cost table; no two-round linear classification."
+    },
+    {
+      "reference": "PR #1597 theta-kernel lambda restriction-weight gap (open)",
+      "relationship": "A restriction-weight gap for lambda on the theta kernel. Different quantity: no chi compatibility, no pi-rho row regrouping, no trail minimizer census."
+    },
+    {
+      "reference": "t2-keccak-rho-triangular-offset-exact-frontier (PR #2370, closed: merit-rejected 2026-12-19 as an off-ladder rho side lemma; same pipeline)",
+      "relationship": "Classifies rho rotation offsets (distinctness/period/antipodal structure) of the pinned rhoLUT table; the jury rejected it as a side lemma that does not address the T2 trail-weight objectives. This submission is on that ladder: it bounds and completely classifies two-round linear-trail weights (frontier 8 with the full minimizer census), using the same pinned rhoLUT only as the pi-rho regrouping input. No trail-weight statement is shared with #2370."
+    },
+    {
+      "reference": "Open PR #826 (unclaimed): Keccak-f[1600] kernel differential trails - all weight-eight minimizers of a two-step DDT charge and a three-step weight split.",
+      "relationship": "Differential trails through the chi DDT row cost W: a two-step charge W(a)+W(Nd) >= 8 whose equality case is two bits in one column. This result is about linear trails (correlation/Walsh mask weights through the adjoint linear layer): the exact two-round linear frontier 8 with the complete classification of two-round linear minimizers - a different trail object, a different cost function and a full census rather than a two-step charge equality case."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Three-gate prior-art search on 2026-12-16: (1) credited ledger of the pq-theory research branch (480 submission slugs scanned); the linear-trail entries are the multiround bounds, thin-return, seven/eight-round product, three-round differential weight, sponge-projection gap, and the theta-adjoint budget - none classifies two-round minimizers. (2) Bricks: no bricks directory exists in the repo; the bricks index is built from credited artifacts, covered by gate (1) plus the credited chi-derivative artifact (differential DDT classification, different object). (3) GitHub open+merged PR searches for linear-trail minimizer classification and two-round linear trails: the only open linear-trail PR is #1825 (slope bounds + exact 3-round witness, no 2-round census); title searches for 'minimizer' and 'two-round linear' found no competing classification. The exact 3-round linear frontier was found occupied by #1825 (and the correct adjoint direction gives 3-round minimum 26, matching the credited bound), so the unoccupied two-round minimizer census was selected.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2: Keccak linear (correlation) trail weights - exact two-round frontier and minimizer structure",
+  "schema_version": 3,
+  "title": "Summit T2: exact two-round Keccak linear-trail frontier 8 with complete minimizer classification"
+}
