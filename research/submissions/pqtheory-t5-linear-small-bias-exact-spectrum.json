@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact bias spectrum of linear sample spaces - dual masks perfectly biased, every other mask unbiased, seed length at least block length",
+  "claim": "Linear sample space: seed s : Fin k -> ZMod 2 uniform, sample x_j = sum_i s_i * G_i_j for a binary generator matrix G, mask u : Fin n -> ZMod 2; the mask parity u.x expands in seed coordinates as sum_i s_i * (sum_j G_i_j * u_j), which is the exponent in the statement. (1) Exact bias dichotomy: the sign sum over all seeds is exactly 2^k if the mask is orthogonal to every generator row (a dual codeword, correlation 1, perfectly biased) and exactly 0 otherwise (correlation 0, perfectly unbiased); no intermediate bias exists for any linear sample space. (2) Seed-length threshold: if every mask with zero transpose image is zero, i.e. every nonzero mask is unbiased, then n <= k: a linear sample space cannot compress the seed below the block length while keeping all masks small-bias. (3) Sharpness at pinned multilinear-table scale: for every k there is a generator on Fin (2^k) -> Fin (2^k) (seed length and block length both equal to the entry count of a pinned CompPoly evaluation table CMlPolynomialEval (ZMod 2) k) such that every evaluation table v, read as a mask over the block coordinates, with zero transpose image is entrywise zero; the threshold of (2) is attained exactly at the pinned table size, so the seed-length bound is sharp at every multilinear-table scale.",
+  "novelty": "First small-bias / linear sample space result on this track: full-text search for small bias, epsilon-bias, linear sample space, perfectly biased and seed length bias returns zero hits (rechecked 2026-12-19). The object is the bias spectrum of a linear sample space itself: an exact two-point spectrum {0, 2^k} classifying masks by dual-codeword membership, the exact seed-length threshold for all-mask unbiasedness, and sharpness at the pinned CompPoly multilinear evaluation-table scale. Dual-mask bias is the underlying structure behind dual-distance and proximity analysis on Summit T5: a mask is biased iff it lies in the dual code, and this result makes that spectrum and its seed-compression impossibility threshold exact.",
+  "prior_art": [
+    {
+      "reference": "leftover-hash extraction exact collision identity (#757, closed)",
+      "relationship": "Generic hash extraction collision identity and statistical distance; no linear sample space, no per-mask correlation dichotomy, no seed-length threshold."
+    },
+    {
+      "reference": "k-wise independence threshold exact (#2174, closed)",
+      "relationship": "Parity-test threshold for k-wise independent distributions; no bias spectrum of a linear construction and no dual-mask classification."
+    },
+    {
+      "reference": "Boolean nonlinearity Walsh-Parseval frontier (#1389) and RM(1,2t) covering radius via Walsh Parseval (#930), closed",
+      "relationship": "Walsh spectrum of Boolean functions, Parseval sums and covering radius; here the spectrum of a linear map image is proved to take only the two values 0 and 2^k, with no Parseval sum or covering radius."
+    },
+    {
+      "reference": "Keccak chi linear hull zero-correlation (#1158, closed) and inverse-chi differential-linear DL spectrum (#2365 open, #2231 closed)",
+      "relationship": "Linear/differential-linear spectra of the concrete chi component; here a general theorem for every binary generator matrix with a seed-length threshold, not a component spectrum table."
+    },
+    {
+      "reference": "RS proximity/agreement slug family on this track (rs-*, t5-*)",
+      "relationship": "Polynomial agreement and list-size counting; no polynomials or agreement here, the objects are dual masks, seed length and the pinned multilinear table scale."
+    },
+    {
+      "reference": "BKW/LPN noise-amplification frontier (#2307, verification stopped)",
+      "relationship": "Noise-rate amplification under sample combining; no noise, no combining here, and the anchor is the pinned CompPoly table in this track's Wave 2 stack."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity underlying structure: dual-code mask bias spectrum and seed-length threshold for linear sample spaces",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched track submission slugs, bricks index and GitHub open and closed PRs for small bias, epsilon-bias, linear sample space, bias spectrum, extractor, Hadamard and disperser on 2026-12-19 (fresh recheck same day: small bias 0, epsilon-bias 0, linear sample space 0, bias spectrum only the chi differential-linear #2365/#2231); zero covering hits. Anchor uses pinned Wave 2 CompPoly.CMlPolynomialEval from this track's policy stack."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqtheory-t5-linear-small-bias-exact-spectrum.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pqtheory-t5-linear-small-bias-exact-spectrum.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8f4452ffb1C9F494F9B91a811c0471C1F8E2baeB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclassified linear sample-space bias spectrum, stated the exact two-point dichotomy with the seed-length threshold and pinned-table sharpness, and proved it in Lean 4.36.0 against the pinned Wave 2 CompPoly stack with only the allowed axioms."
+  },
+  "limitations": "General linear model: G is an arbitrary binary generator matrix; no concrete Reed-Solomon generator is formalized and the proximity gap itself is not proved. Bias is stated as the unnormalized sign sum (correlation = sign sum / 2^k) with uniform seed built into the sum; non-uniform seeds and nonlinear sample spaces (which can have intermediate bias) are not modeled. The threshold covers all-mask unbiasedness (epsilon < 1 for every mask); the seed/bias tradeoff when a few masks may be biased (large dual distance) is not treated. The statement exponent is the seed-coordinate expansion of the mask parity u.x, as defined in the claim."
+}
