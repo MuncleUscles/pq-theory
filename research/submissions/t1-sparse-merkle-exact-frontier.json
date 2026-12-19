@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: sparse Merkle exact frontier on pinned EthLib tree - empty iff default, root binding iff, non-membership iff, compressed proof size exact",
+  "claim": "SparseMerkle.sparse_merkle_exact_frontier, over the pinned EthLib Merkle tree (EthLib@7e6e4b91, EthLib.Cryptography.Merkle.Tree: node/root/path/climb in the pure Id instance) with a position-tweaked node hash H injective in its child pair and a distinguished empty leaf value e. (1) Empty-subtree dichotomy: at every level l and index j, the node value nv H L l j equals the default empty node dn H e l j iff the subtree is empty (Emp e L l j, every leaf below it equal to e). (2) Root binding exact: root L h = root L' h iff L and L' agree on the whole height-h subtree (LEq L L' h 0). (3) Non-membership exact: for i < 2^h, climbing from e with the pinned path of leaf i reaches the root iff L i = e. (4) Compressed proof frontier: need e L 0 h i, the number of non-empty sibling subtrees on leaf i's path, is at most h, equals 0 iff every sibling subtree is empty, and equals h iff none is; the compressed proof cproof omitting default siblings has length exactly need, and climbC inserting default siblings reconstructs the pinned root exactly.",
+  "novelty": "No credited, open, or merged pq-theory item treats sparse Merkle trees, empty/default subtrees, non-membership proofs, or compressed proofs omitting default siblings (zero hits for sparse merkle / non-membership / empty subtree / jellyfish in credited claims and in GitHub PR search). Closest prior work is Merkle multiproof size, auth-path direction binding, canopy storage, and duplicate-last promotion: different objects (full-tree proofs and storage), none classifies empty subtrees against default nodes, non-membership by climb-from-empty, or the exact compressed-proof length need with reconstruction on the pinned EthLib Merkle tree itself.",
+  "prior_art": [
+    {
+      "reference": "Open PR #554: Merkle multiproof size exact, ancestor-count formula",
+      "relationship": "Batch proof node count for occupied leaves in a full tree; no empty/default subtree dichotomy, non-membership, or compressed single-leaf proof omitting default siblings."
+    },
+    {
+      "reference": "Open PR #1673: XMSS auth-path direction-binding frontier exact",
+      "relationship": "Index-flip transplant classification for authentication paths; does not treat sparse/empty leaves, default nodes, or proof compression."
+    },
+    {
+      "reference": "Open PR #1740: T1.3 Merkle climb first-failure exact, second-preimage extraction",
+      "relationship": "First bad level extraction along a climb; no empty-subtree classification, non-membership iff, or compressed proof size."
+    },
+    {
+      "reference": "Credited merkle-root-fresh-separation / qrom-tagged-merkle-binding (research slugs)",
+      "relationship": "Root separation and tagged binding in the QROM; abstract hash model, not the sparse empty-leaf frontier on the pinned EthLib Merkle tree."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS Merkle tree: sparse form, non-membership and compressed proofs",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Local research/submissions 353 slugs/titles/claims grepped: sparse merkle / non-membership / empty subtree / jellyfish / compressed proof zero hits; merkle hits are first-rejoin, joint-decoder, root-fresh-separation, qrom path/tagged binding, sparse-relation readout only. Policy v7 open-policy.json (repos/pq-theory): only enrolled milestone a1-qrom-collision-bound-capped (T1.1); candidate is non-milestone jury route in T1 Merkle territory. Changelog latest 2026-12-14 open-submission limit + intake pinned-declaration rule; root theorem anchors pinned EthLib Merkle root/path/climb. Authenticated GitHub API search (2026-12-15) repo:MuncleUscles/pq-theory type:pr: 'sparse Merkle proof', 'compressed Merkle proof', 'Jellyfish Merkle', 'empty subtree Merkle', 'default node Merkle', 'non-membership proof Merkle', 'Merkle proof compression' - no sparse-Merkle/non-membership/compressed-proof PR; hits are compressed-oracle recording (#88/#323/#307 closed cap), multiproof #554 open, auth-path #1673 open, climb first-failure #1740 open. Closed hits checked: cap-close, not credited; no merit-credited sparse item."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sparse-merkle-exact-frontier.json",
+    "reproduce": "Lean 4.36.0: compile pinned EthLib Merkle Tree leaf (zero imports, EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c) at module path EthLib/Cryptography/Merkle/Tree.lean, prepend import EthLib.Cryptography.Merkle.Tree to source, LEAN_PATH=<leaf root> lean --trust=0 exits 0; #print axioms SparseMerkle.sparse_merkle_exact_frontier = [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7EB480005AeA8015fFA3C425Ceb0a3713cB38d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger, bricks, and open/merged PR deduplication; wrote and locally verified the Lean 4.36 proof (core Lean, imports []), checked axioms, and prepared this submission with AI assistance."
+  },
+  "limitations": "Ideal-hash hypothesis: H is assumed injective in its pair of children at each position; no claim that a concrete hash (Keccak) is collision-free, and no QROM bound is proved. Leaves are a total function Nat -> alpha with a distinguished empty value; compressed proof length counts sibling nodes, not bits, and optimality is exactness of the count need (0 and h extremes classified), not a lower bound over all proof systems."
+}
