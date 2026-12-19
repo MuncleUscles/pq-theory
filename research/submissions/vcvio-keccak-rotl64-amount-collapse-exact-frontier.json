@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact VCVio Keccak rotl64 amount frontier: collapse, identity/equivalence/bijectivity iff, rho genuine-rotation regime (formal)",
+  "claim": "Complete amount classification of pinned VCVio Keccak rotl64, whose shift amount is taken mod 64 while the complement 64-n is truncated Nat subtraction: for 64 <= n, rotl64 x n = x ||| (x <<< (n % 64)) (OR-expansion, so periodicity in the amount fails past the threshold, e.g. rotl64 1 65 = 3, not 2); rotl64 x n = x for all x iff n % 64 = 0; rotl64 x n = rotl64 x m for all x iff n % 64 = m % 64 and ((n < 64 iff m < 64) or n % 64 = 0); rotl64 at amount n is bijective iff n < 64 or n % 64 = 0; and every pinned rhoLUT offset is at most 62 with explicit inverse amount 64-rhoLUT[i], so all 25 rho rotations used in a round lie in the genuine-rotation regime. Anchored directly in pinned VCVio rotl64/rhoLUT, zero self-definitions in the statement.",
+  "novelty": "First exact classification of the pinned VCVio rotl64 amount function itself: past amount 64 the naive periodicity rotl64 x (n+64) = rotl64 x n is false and the map collapses to an OR-expansion that is not bijective, while the pinned rho offsets sit two below the collapse threshold with explicit inverses. Existing rho work characterizes the offset table and its combinatorics (open #2223) or differential/commutation behavior (open #2251); none states the amount collapse, the three iff classifications, or the bijectivity dichotomy. This is the rho rotation semantics that T2 differential-trail weights depend on.",
+  "prior_art": [
+    {
+      "reference": "Open PR #2223 VCVio Keccak rho rotation-offset table exact",
+      "relationship": "Offset set, Algorithm 2 walk, distinctness and fixed lane; does not classify rotl64 amounts, collapse, or bijectivity. This result only uses offset <= 62 and inverse amounts."
+    },
+    {
+      "reference": "Open PR #2251 VCVio Keccak iota differential + rho/pi commutation",
+      "relationship": "Differential and commutation family; different statement from amount classification."
+    },
+    {
+      "reference": "Open PR #2115 rho offset-difference frontier; #2084 pi 24-cycle + rho offsets distinct; closed #1807/#1302 rho table/differences",
+      "relationship": "Offset combinatorics, not the rotl64 amount function or its threshold collapse."
+    },
+    {
+      "reference": "Open PR #1560 Keccak linear layer lambda period 1536",
+      "relationship": "Whole-layer periodicity; contrasts with single-lane amount non-periodicity past 64 proved here."
+    },
+    {
+      "reference": "Open PR #2056 VCVio Keccak sponge capacity-lane frontier",
+      "relationship": "Sponge readout; unrelated to rotation amounts."
+    }
+  ],
+  "research_direction": "pq-theory T2 Keccak rho rotation semantics: exact rotl64 amount classification over pinned VCVio",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-19 plus incremental rescan before claiming: rotl64/rotl/rhoLUT/amount-collapse zero hits in pq-theory PR titles (open+merged+closed), research-branch slugs and bricks index; all 12 enrolled milestones checked and occupied/claimed/counterexample-claimed, so this is a fresh-family claim; slug absent from upstream research."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-keccak-rotl64-amount-collapse-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 against pinned VCVio@27feb655 Keccak plus pinned Mathlib imports: assemble imports plus artifact source, lean --trust=0 exit 0, no sorry/native_decide/bv_decide, #print axioms = [propext, Classical.choice, Quot.sound]; triviality probe 0/5 conjuncts closed by grind/simp_all with rotl64/rhoLUT unfolded."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF337D2e8d58CfE71DaAc88bD0cB440b717Dd0bd5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact rotl64 amount frontier: collapse formula, identity/equivalence/bijectivity iff classification, and rho-offset genuine-rotation boundary over pinned VCVio."
+  },
+  "limitations": "Classifies only the pinned VCVio rotl64 amount function and rhoLUT offset bound; no differential-trail, full-round, or sponge security claim. The collapse phenomenon is specific to the pinned definition (mod-64 shift with truncated complement)."
+}
