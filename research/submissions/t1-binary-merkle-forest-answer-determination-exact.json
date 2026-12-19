@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: binary Merkle forest roots determine the hash answer exactly on binary queries, node-only for provided digests (formal)",
+  "claim": "One theorem, Contribution.binaryForest_answerDetermination_exact, over the pinned VCVio hash-forest embedding of addressed binary Merkle trees (MerkleHashForest.binaryForest / binaryQuery / evaluateForestWithHash, Wave 2 VCVio@27feb655), for nonempty leaf/node address types and two deterministic hash answers. Two exact statements. (1) Answer determination: the two answers give equal roots for every payload type, skeleton, addressing, leaf hashing (providedDigest or hash) and payloads if and only if they agree on every binary query binaryQuery q, for q ranging over all MerkleTreeHashing.HashQuery leaf and node queries. So binary Merkle roots over all trees determine the hash answer exactly on the binary query range and impose no constraint outside it. (2) Domain-separation sharpness: restricting to providedDigest (prehashed) leaves, equal roots for all payload types, skeletons, addressings, digest maps and payloads hold if and only if the answers agree on node queries alone, so prehashed-leaf roots determine exactly the node-domain answers and are completely insensitive to leaf-domain answers. Sharpness in both is by single-leaf and two-leaf trees realizing each query as the root query.",
+  "novelty": "GitHub search on pq-theory for binaryForest, MerkleHashForest and answer determination returns zero PRs, and the research-branch index (573 credited submissions) has no hash-forest slug: the pinned VCVio MerkleHashForest embedding surface is untouched. Upstream proves binaryQuery injectivity and that evaluateForestWithHash of binaryForest equals the addressed binary root, but no determination or locality statement. Adjacent credited/open Merkle work concerns leaf support of a fixed perfect-tree root (#2432) and ordered resolvers (#2422), not which hash answers binary roots over all skeletons determine. The iff determination in both leaf-hashing regimes is the new step.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/HashForest/Binary.lean",
+      "relationship": "Pinned Wave 2 VCVio binary Merkle hash-forest embedding: binaryQuery, binaryTree, binaryForest, evaluateForestWithHash, binaryQuery injectivity and root agreement. No answer-determination, locality or range classification there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2432",
+      "relationship": "Adjacent open perfect Merkle root leaf-support frontier for a fixed tree; distinct from determination of the hash answer by roots over all skeletons, addressings and payloads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2422",
+      "relationship": "Adjacent open ordered Merkle resolver frontier; distinct object (resolver selection), not the binaryQuery range or answer determination."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM reusable library: exact answer-determination and domain-separation frontier of the pinned VCVio binary Merkle hash-forest embedding.",
+  "provenance": {
+    "discovery_basis": "Read pq-theory Wave 2 AGENTS/README and open-policy (5-library baseline, noSelfDefsInStatement, baselineOnlyStatement); the earlier EthLib chi candidate is invalid under Wave 2 since EthLib left the whitelist. Searched the 573 credited research slugs and GitHub PRs for binaryForest/MerkleHashForest/answer determination (zero hits), then proved the determination iff by induction on LeafData for locality and single/two-leaf trees for sharpness. Limits: search-API title/body matching, not every PR body read in full.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; HashForest Defs and Hashing Defs are byte-identical between the local VCVio pin used for verification and 27feb655, and Binary.lean differs only in binaryQueryImpl, which this proof does not use.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/HashForest/Binary.lean",
+        "relationship": "Definitions binaryQuery/binaryTree/binaryForest and evaluateForestWithHash used directly in the root statement; determination, range classification and providedDigest node-only sharpness proved here.",
+        "title": "VCVio MerkleTree HashForest Binary at the pinned Wave 2 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-binary-merkle-forest-answer-determination-exact.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with import VCVio.CryptoFoundations.MerkleTree.HashForest.Binary, lake env lean --trust=0 exits 0 and #print axioms Contribution.binaryForest_answerDetermination_exact reports only propext and Classical.choice."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I checked the Wave 2 pq-theory policy and credited/open work, found the pinned VCVio hash-forest embedding untouched, and formalized the exact answer-determination frontier: roots over all binary trees determine the hash answer exactly on binaryQuery range, providedDigest roots determine exactly node-domain answers, with single/two-leaf sharpness trees."
+  },
+  "limitations": "Deterministic answer functions and nonempty address types; determination is over all skeletons, addressings, payload types and payloads, not from a single fixed root. It characterizes the binary embedding boundary only and proves no QROM unforgeability bound by itself."
+}
