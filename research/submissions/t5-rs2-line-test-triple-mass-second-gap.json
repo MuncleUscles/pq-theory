@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS(F,2) line-test triple-mass second gap: at most C(q-2,3)+1 below the spike value, equality iff unequal two-spike (formal)",
+  "claim": "Second spectral gap for the RS(F,2) line-test triple mass of merged #1173. Theorem SecondGap.result (Lean 4.36.0, Mathlib only, dependencies: none; axioms propext, Classical.choice, Quot.sound). Let F be a finite field, q = |F| >= 7, f : F -> F a word, Agree f m c = {x : f x = (C m * X + C c).eval x} the agreement set of the line polynomial, and T f = sum over all lines (m,c) of C(|Agree f m c|,3), the collinear-triple mass of the graph of f as in #1173. Assume every line agrees with f in at most q-2 points (f is neither a codeword nor a one-point spike off a line, the two top values C(q,3) and C(q-1,3) of #1173). Then T f <= C(q-2,3)+1, and equality holds iff f is an unequal two-point spike off some line: some line agrees with f at every point except x != y, misses both x and y, and the two deviations f x - line(x) and f y - line(y) are unequal. In particular no word has triple mass in the open interval (C(q-2,3)+1, C(q-1,3)), and every word whose maximum line agreement is at most q-3 has T f <= C(q-2,3). Mechanism: for a maximum-agreement line with A agreements, triples on other lines inject into 3-subsets of the complement plus one collapsed point (another line meets the agreement set at most once), giving T <= C(A,3)+C(q-A+1,3); the pair identity sum C(|Agree|,2) = C(q,2) gives 3T <= (A-2)C(q,2); the two bounds together force T <= C(q-2,3) for A <= q-3, and at A = q-2 the unique extra triple is the line through the two spike points meeting the base line, which exists iff the deviations are unequal (equal deviations give a parallel line and no extra triple). Python exhaustive over all words of F5 and F7 plus GF(8) sampling and the numeric bound split: 2,567,298 checks, FAILS 0.",
+  "novelty": "Collision searches 2026-12-15 over open+merged pq-theory PRs: 'unequal spike' returns zero hits; 'triple mass' returns only merged #1173, open #1676 (RS(F,3) quadruple-mass top gap, dimension three, a different moment and code), open #1319/#1192 (different objects) and #148; 'collinear triples spectrum' returns only #1173 and #1192. Merged #1173 (+475, merged 2026-12-15) proves the top gap: T f is C(q,3) for codewords and at most C(q-1,3) otherwise, equality iff one-point spike, stating verbatim in its limitations: 'The equality classification is for the top non-codeword value C(q-1,3) (spike off a line); the rest of the triple-mass spectrum below that value is not classified.' This submission classifies exactly the next spectral value below that: the second gap (C(q-2,3)+1, C(q-1,3)) is empty, the second value C(q-2,3)+1 is attained exactly by unequal two-point spikes, and equal-deviation two-spikes fall to C(q-2,3) or below. Differentiator in one sentence: #1173 classifies the top two values via maximum-agreement pair counting, while this result classifies the third value and the deviation-equality dichotomy that decides it, via the complement-collapse injection for triples off a maximum line. No code or dependency is taken from #1173; definitions are restated with lines as degree-<2 polynomials.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+      "relationship": "Merged top triple-mass gap for RS(F,2) (+475): T f = C(q,3) iff f affine, else T f <= C(q-1,3) with equality iff one-point spike off a line. Its limitations state verbatim that the rest of the triple-mass spectrum below C(q-1,3) is not classified. This submission classifies the next value: below the spike value the maximum is C(q-2,3)+1, attained exactly by unequal two-point spikes, with a second empty interval above it. No code or dependency taken; the triple-mass definition is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1676",
+      "relationship": "Open RS(F,3) quadruple-mass top gap: non-quadratics have order-4 agreement mass at most C(q-1,4), equality iff spike off a quadratic. Different dimension, moment order and value classified (the top gap in dimension three); this submission is dimension two and classifies the second gap below the already-merged top value, which #1676 does not address."
+    }
+  ],
+  "research_direction": "Summit T5 RS(F,2) line-test triple-mass spectrum: second gap and unequal two-spike equality classification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1173",
+        "title": "Summit T5: RS(F,2) line-test triple-mass gap: non-codewords at most C(q-1,3) collinear triples vs C(q,3) affine, equality iff spike off a line (formal)",
+        "authors": [
+          "quiceno3592910-bit"
+        ],
+        "relationship": "Gap source: #1173 credits the top triple-mass gap and states verbatim that the rest of the spectrum below C(q-1,3) is not classified; this submission closes the next spectral step.",
+        "priority_evidence": "Merged pq-theory PR #1173 (+475) on research 2026-12-15, read same day; triple-mass searches return only #1173 and open dimension-three #1676."
+      }
+    ],
+    "discovery_basis": "Fresh limitation mining of pq-theory PRs merged in the last 24 hours (2026-12-15) found merged #1173 stating verbatim that the rest of the triple-mass spectrum below C(q-1,3) is not classified. Exhaustive Python over all words of F5 and F7 (823,543 words) plus GF(8) sampling showed the next value is C(q-2,3)+1 attained exactly by unequal two-point spikes, and maximum agreement at most q-3 forces T <= C(q-2,3), before formalising via the complement-collapse injection and pair identity. Novelty rechecked 2026-12-15: 'unequal spike' zero hits, 'triple mass' only #1173 plus open #1676 in dimension three. Search limit: GitHub PR search over open+merged pq-theory only, 2026-12-15."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs2-line-test-triple-mass-second-gap.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs2-line-test-triple-mass-second-gap.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): complement-collapse injection for triples off a maximum-agreement line, pair-identity bound, two-bound numeric split, and the unequal-deviation equality classification. Python verification exhaustive over F5/F7 words."
+  },
+  "limitations": "Dimension two, full domain F, and q >= 7 only: no claim for RS(F,k) with k != 2, punctured domains, higher-order moments, or q <= 5 (the bound split used here needs q >= 7; small fields are not classified). Only the second spectral value below C(q-1,3) is classified; the spectrum at and below C(q-2,3), including which words attain C(q-2,3), is not classified. The hypothesis excludes codewords and one-point spikes, whose values C(q,3) and C(q-1,3) are #1173's classification, not reproved here."
+}
