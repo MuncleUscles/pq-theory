@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact sponge squeeze-orbit recovery frontier - two outputs recover state iff rate output separates capacities (formal)",
+  "claim": "Summit T2.5 sponge squeeze phase, Lean 4.36 over the pinned upstream EthLib Keccak-256 sponge (imports [EthLib.Cryptography.Hash.Keccak]): each squeeze step outputs the rate part of a (rate, capacity) state and then applies a permutation f, so the observation sequence is obs f s n = (f^[n] s).1 and two states are indistinguishable when all observations agree. Main theorem SpongeSqueezeOrbit.squeeze_orbit_frontier proves for every f: (1) the exact one-step recursion, indistinguishability holds iff the rates agree and the successor states are indistinguishable; (2) the two-observation recovery dichotomy, the first two squeeze outputs determine every state iff at each fixed rate the rate output of f separates capacities, (f (r,c)).1 = (f (r,c')).1 forces c = c'; (3) both sides sharp, the rate/capacity swap and the capacity-separated translation f (r,c) = (r XOR c, c) are indistinguishable only for equal states, the translation capacity being exactly the XOR of its first two outputs, while for the identity permutation the whole infinite observation sequence sees only the rate and the capacity is invisible; (4) the pinned Keccak-256 anchor, LANES*64 = 1600 state bits, RATE_256*8 + 512 = LANES*64 so exactly 512 capacity bits hide behind the 1088-bit rate, and DIGEST_LEN_256 <= RATE_256 so one digest fits in one rate block.",
+  "novelty": "Credited and open T2.5 sponge work covers absorb commutativity and reachability, squeeze byte truncation and support thresholds, duplex inverse probes and AEAD nonce reuse, and capacity guessing. None classifies squeeze-orbit indistinguishability itself: the exact recursion, the necessary and sufficient condition on f for two squeeze outputs to recover the hidden capacity, and the sharp invisible-capacity witness. This is not a census, readout, parameter scan or split increment; it is a complete dichotomy for the squeeze observation function with both extremes attained.",
+  "prior_art": [
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, Keccak sponge function family (absorb/squeeze construction)",
+      "relationship": "Classical sponge construction; this result classifies when its squeeze observations recover the capacity, which the construction itself does not state."
+    },
+    {
+      "reference": "Open pq-theory PR #1929, EthLib KeccakBits squeezeBytes frontier",
+      "relationship": "Byte truncation of one squeeze output and recovery at 200 bytes; here the object is the orbit observation sequence for an arbitrary permutation and the exact two-output dichotomy."
+    },
+    {
+      "reference": "Credited sponge absorb-order commutativity frontier (this account, pq-theory #1631)",
+      "relationship": "Absorb block-order classification; squeeze indistinguishability and capacity recovery are a different phase and a different invariant."
+    },
+    {
+      "reference": "Open pq-theory PR #1881, sponge absorb reachability frontier (this account)",
+      "relationship": "Which states one absorb block can reach; here which states squeeze observations can tell apart."
+    },
+    {
+      "reference": "Credited sponge-squeeze-support-threshold and three-block squeeze advantage dichotomy",
+      "relationship": "Optimal-test advantage for bounded squeeze transcripts; here exact state recovery from observations with an iff condition on the permutation."
+    }
+  ],
+  "research_direction": "T2.5: exact sponge squeeze-orbit indistinguishability and capacity recovery frontier for sponge distinguishers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Batch dedup 2026-12-16 via authenticated GitHub API search plus local credited slug lists: squeeze-orbit, duplex reachable, squeeze output determines state and absorb fixed point queries returned no same-topic open or credited work; nearest items are distinguished in prior_art. Chosen as a small exact-spec function (the squeeze observation sequence) with a complete iff dichotomy and sharp witnesses on both sides."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-squeeze-orbit-recovery-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-squeeze-orbit-recovery-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the squeeze observation model, proved the indistinguishability recursion and the two-observation recovery dichotomy, constructed the swap, translation and identity sharpness witnesses, and anchored the statement to the pinned EthLib Keccak LANES, RATE_256 and DIGEST_LEN_256 constants."
+  },
+  "limitations": "Operator theorem only: the state is a (rate, capacity) pair of natural numbers and f is an arbitrary function, so it classifies squeeze recovery for every permutation shape but does not evaluate the concrete Keccak-f[1600] permutation, whose rate-output separation is a separate concrete question. The Keccak anchor fixes only the pinned LANES, RATE_256 and DIGEST_LEN_256 parameters."
+}
