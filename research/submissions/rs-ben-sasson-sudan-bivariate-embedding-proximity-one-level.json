@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Ben-Sasson-Sudan proof of proximity for Reed-Solomon codes by bivariate embedding, one level: completeness and robust soundness (formal, on #1815)",
+  "claim": "Theorem BSProx.result (Lean 4.36.0, Mathlib, one dependency: credited PR #1815). One level of the Ben-Sasson-Sudan proof of proximity for Reed-Solomon codes by bivariate embedding, over every field: completeness, robust soundness and soundness of the row and column test.\n\nSetting: F is any field, q a polynomial of degree d+1; a word f on a finite set L is tested for proximity to RS[L, (d+1)(e+1)] (degree below (d+1)(e+1)) with a proof table w on S x T, S and T finite sets, q mapping L into T; a, b are natural numbers with 2a+2b+d+e < |S| and 2a+2b+d+e < |T|. Row y of the test is w(., y) on S together with f on the fibre {x in L : q(x) = y}, read against degree at most d; column x of S is w(x, .) on T, read against degree at most e. Bidegree (d, e) is as in #1815.\n\n1. Embedding and completeness: P has degree below (d+1)(e+1) iff P = Q(X, q(X)) for some Q of bidegree (d, e); and for every Q of bidegree (d, e) the honest table w = Q passes: each row Q(X, y) has degree at most d and agrees with Q(X, q(X)) on the fibre of y, and each column Q(x, Y) has degree at most e.\n2. Robust soundness. For any row decoders r_y (y in T) of degree at most d and column decoders c_x (x in S) of degree at most e, let D_row and D_col be the numbers of cells of S x T where w differs from r_y(x) and from c_x(y), and D_fib the number of x in L with f(x) different from r_{q(x)}(x). If D_row + D_col < (a+1)(b+1) (row and column disagreements counted separately), then some Q of bidegree (d, e) has f(x) = Q(x, q(x)) at all but at most D_fib + b(d+1) points of L.\n3. Line test. If every row outside a set Rr and every column outside a set Rc is a codeword, and |Rr||S| + |Rc||T| < (a+1)(b+1), then f differs from some polynomial of degree below (d+1)(e+1) at most at (|Rr| + b)(d+1) points of L.\n\nWith nearest decoders, D_row + D_fib and D_col are the rows' and columns' total distances from their codes. Summit T5 (Reed-Solomon proximity testing).",
+  "novelty": "The first proof of proximity for Reed-Solomon codes by bivariate embedding in the repository: the verifier reads one fixed proof table by rows and columns, with no interaction and no folding challenges (unlike the IOPPs of #28 and #49), with completeness and robust soundness. #1815 bounds proximity for the tensor code on a product grid and says nothing about a univariate word. New in this bundle:\n1. The new mechanism: rows that mix the table with f on a fibre of q, so that #1815 does not apply to them directly. The product part of every row and column goes to #1815's test, and each of the at most b rows the test discards is charged with its fibre, at most d+1 points (roots of q - y).\n2. The verifier's form, part 3, as a count of rejecting rows and columns.\n\nReused or proved again: the bivariate test is #1815's selected theorem, used as the declared dependency. Part 1, the expansion in powers of q, is the decomposition of our credited #83 (P = sum of X^i g_i(q), there used for folding), proved again here. The FRI-type soundness of #28, #49, #83 and #1809 is a different protocol: f is folded with random challenges and soundness comes from correlated agreement; here there is no challenge. The mathematics is Ben-Sasson and Sudan's; this record formalizes one level of it.",
+  "limitations": "One level only: no recursion on rows and columns, no query count or proof length, and no probabilities (rejections are counted as rows, columns and cells). The theorem holds for any q, S and T; it is not specialised to the paper's additive subspaces and subspace polynomials, where every fibre has exactly d+1 points. The thresholds 2a+2b+d+e < |S|, |T| and (a+1)(b+1) are #1815's and are not shown optimal, and the loss b(d+1) is not shown necessary. The literature is cited from memory and was not re-read.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1815",
+      "relationship": "Our credited PR #1815 and the declared dependency: the Polishchuk-Spielman bivariate test and robust proximity for tensor Reed-Solomon codes on a product grid S x T. Its part 1 is the soundness core here; this record adds the fibres of q and the reduction from f to the table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/83",
+      "relationship": "Our credited PR #83: folding correlated agreement along any polynomial map q, with the expansion of every polynomial of degree below mk as sum of X^i g_i(q). Part 1 here is that expansion in bivariate form, proved again; #83's soundness uses random folding challenges, not a proof table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/28 and https://github.com/MuncleUscles/pq-theory/pull/49",
+      "relationship": "Credited PRs #28 and #49 (other accounts): coset-folding proximity gaps and multi-round FRI-type IOPP soundness, with out-of-domain sampling in #49. Proximity is tested by folding with random challenges and correlated agreement; neither has a proof table read by rows and columns or a bivariate test."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1809",
+      "relationship": "Credited PR #1809 (another account): one-round folding correlated agreement along any rational map. Folding soundness of the same kind as #28 and #83, not a proof of proximity by bivariate embedding."
+    },
+    {
+      "reference": "Eli Ben-Sasson and Madhu Sudan, 'Short PCPs with polylog query complexity', SIAM Journal on Computing 38(2), 2008 (STOC 2005: 'Simple PCPs with poly-log rate and query complexity')",
+      "relationship": "Source of the proof of proximity for Reed-Solomon codes by bivariate embedding f(x) = Q(x, q(x)), which this record formalizes for one level. Cited from memory and not re-read."
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "pr-1815-54f763f8844e-ea1bf9abce91",
+      "use": "Its selected theorem PSTest.result, part 1 (the bivariate test), applied to the product part S x T of the table with the cells where w differs from a row or a column decoder as the bad set, gives Q of bidegree (d, e) that matches all rows of T but at most b.",
+      "importance": "Supplies the bivariate test. The embedding, the fibre count, the reduction of f's distance to the table and the line-test form are proved in this bundle."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T5 (Reed-Solomon proximity): proofs of proximity for Reed-Solomon codes by bivariate embedding and low-degree testing",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/050646445",
+        "title": "Short PCPs with polylog query complexity",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Madhu Sudan"
+        ],
+        "relationship": "States the Reed-Solomon proof of proximity by bivariate embedding and proves its soundness from a bivariate low-degree test. This record formalizes one level over every field, for any polynomial q, on the bivariate test credited in #1815.",
+        "priority_evidence": "Published in SIAM Journal on Computing 38(2), 2008; conference version at STOC 2005."
+      }
+    ],
+    "discovery_basis": "On 2026-12-18 searched the titles and texts of all 2,259 pq-theory PRs and the credited records for Ben-Sasson-Sudan, proof(s) of proximity, PCPP, bivariate embedding, bivariate and tensor, and the pinned ArkLib for the same: no proof of proximity by bivariate embedding; the nearest records are the folding soundness results #28, #49, #83 and #1809 and the bivariate test #1815. Limit: the literature could not be consulted from the working environment."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-ben-sasson-sudan-bivariate-embedding-proximity-one-level.json",
+    "reproduce": "pnp check research/submissions/rs-ben-sasson-sudan-bivariate-embedding-proximity-one-level.json --lean"
+  }
+}
