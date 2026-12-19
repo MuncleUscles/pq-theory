@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "pq-theory",
+  "title": "Summit T1.1 exact frontier: collision probability of basis-query sequences to the compressed oracle is prod_{i<d}(1-i/N) with thresholds d<=1 and d>N (formal)",
+  "claim": "Work with the VCVio compressed oracle Quantum.compressedOracle on finite input type X and finite output group Y, N = |Y|. For a basis-query sequence xs : Fin q -> X let d be the number of distinct inputs. The artifact proves, for every amplitude family satisfying the compressed-oracle recursion (empty initial database; one-step kernel the oracle entry): (1) oracle-entry faithfulness: the one-step kernel equals the pinned oracle entry compressedOracle X Y ((x, v), D') ((x, 0), D), namely sum_u cellCompress (D' x) u * cellCompress u (D x) * [u.getD 0 = v] when D' differs from D only at x, else 0; (2) per-output law: P(outs) = N^(-d) if outs is consistent with xs (xs i = xs j -> outs i = outs j), else 0; (3) normalization: the output probabilities sum to 1; (4) no-collision product law: P(no collision) = prod_{i<d} (1 - i/N); (5) zero-collision threshold: P(collision) = 0 iff d <= 1; (6) certain-collision threshold: P(collision) = 1 iff N < d; (7) incremental query law: appending one query multiplies P(no collision) by 1 if the input was already queried and by 1 - d/N if it is new; (8) union bound with sharp equality case: P(collision) <= d(d-1)/(2N), equality iff d <= 2; (9) two-query dichotomy: collision probability 0 for equal inputs, exactly 1/N for distinct inputs.",
+  "novelty": "The new content is the exact output-side birthday law of the compressed oracle for arbitrary basis-query sequences: the full collision-probability frontier as a function of the number of distinct inputs, with the repeat-versus-new incremental factor, both sharp thresholds, and the union bound with its exact equality case. The quantity is the T1.1 ladder's core quantity itself - the probability that measured compressed-oracle outputs collide - computed exactly for the non-adaptive basis-query model, not a proxy potential, instability, or size statistic. The proof composes actual compressedOracle queries: the query-sequence amplitude is identified with a compressAll image of an explicitly decompressed database vector by cell-wise orthogonality, unitarity gives the per-output law by counting database extensions, and the no-collision count is the falling factorial N.descFactorial d, counted by finset induction; the strictness past d = 2 uses a Weierstrass product inequality proved in the artifact. Credited neighbours fix different quantities: the charged collision potential Phi_n(c) (growth/idle/zero algebra), Database.instability label-flip bounds, the unqueried-finset multicollision probability N^{-(|T|-1)} for programs querying a disjoint set, and adversarial QROM collision bounds; none computes the collision probability of a query sequence's own measured outputs. Rejected #2324 composed basis changes rather than oracle queries; this submission composes the oracle itself.",
+  "limitations": "Basis (computational-basis) queries only: each query fixes a classical input x and measures the output register; superposition queries and entangled query registers are outside the statement. The probability is over the measured outputs of the full sequence with the database traced out; adversary-side post-selection on the database is not covered. Y is a finite additive group with 0 (the oracle's output register model); the thresholds are exact but the product law is stated for the distinct-input count d, not the raw query count q.",
+  "research_direction": "T1.1 compressed-oracle query dynamics: exact collision (birthday) frontier for basis-query sequences, with incremental repeat/new factors and sharp thresholds.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited t1-collision-potential-exact-frontier: charged collision potential Phi_n(c) exact frontier",
+      "relationship": "Potential-function algebra (growth slack, idle drop, zero classification) calibrating a collision-event bound. It computes no output distribution and no collision probability for any query sequence; the potential is a proof device, not the measured-output law proved here."
+    },
+    {
+      "reference": "pq-theory credited t11-qrom-unqueried-finset-multicollision-exact: multicollision on an unqueried finset is exactly N^{-(|T|-1)}",
+      "relationship": "Probability that a uniform random oracle H is constant on a finset T disjoint from the program's query support S, for adaptive QROM programs. Different event (multicollision on unqueried points vs collision among the sequence's own measured outputs), different model (QROM program semantics vs compressed-oracle basis queries), and no dependence on the distinct-input count of a query sequence, no repeat law, no thresholds."
+    },
+    {
+      "reference": "pq-theory credited t1-compressed-oracle-instability-exact-frontier and open #1803 (distinct-values instability (N-k+1)/N)",
+      "relationship": "Database.instability: the largest probability that one fresh answer flips a database's label class (for #1803, the distinct-answer-count event). A one-step worst-case flip quantity, not the exact no-collision probability prod_{i<d}(1-i/N) of a full query sequence; the linear factor here is one factor of the product law, not an instability maximum."
+    },
+    {
+      "reference": "pq-theory credited QROM collision bounds (a1-qrom-collision-bound-capped, qrom-collision-bht-tightness, qrom-collision-multiplicity-hierarchy, qrom-graph-collision-profile, adaptive multicollision family)",
+      "relationship": "Adversarial collision-finding bounds and tightness for q-query quantum programs (polynomial-constant upper bounds, BHT-style lower bounds). This submission is not an adversary bound: it is the exact output distribution of a fixed non-adaptive basis-query sequence, with equality cases and thresholds no bound statement gives."
+    },
+    {
+      "reference": "pq-theory PR #1793 (credited): unqueried-set injectivity falling-factorial count",
+      "relationship": "Counts injective assignments (falling factorial) for the unqueried set. No query sequence, no output distribution, no repeat-query law, no thresholds, no union bound. The falling factorial appears here only as an intermediate count converted into the full collision-probability law."
+    },
+    {
+      "reference": "pq-theory open #2407: exact entry formula and support classification of the VCVio compressed oracle",
+      "relationship": "One-query entry classification in collapsed two-step form. Clause (1) here states the entry in summed form only as the faithfulness anchor for the sequence recursion; #2407 composes no queries and computes no output probabilities, thresholds, or incremental factors."
+    },
+    {
+      "reference": "pq-theory open #2530 (collision deficit: database size = stored answers + excess multiplicity), #2410 (two-query operator square law), #1795 (joint law leaf marginal, database at most q cells), #809 (one-query near-total collision probability), #1805 (straddling collision probability leaf-mass/N)",
+      "relationship": "Database bookkeeping, operator identities, joint-law support bounds, and single-query or boundary-pair probabilities respectively. None gives the exact collision probability of an arbitrary basis-query sequence as a function of its distinct-input count."
+    },
+    {
+      "reference": "pq-theory PR #2324 (rejected): two-query basis-change composition frontier",
+      "relationship": "Composed basis changes, not oracle queries (jury 0). This submission composes actual compressedOracle queries and derives the output distribution."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-compressed-oracle-collision-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, lake env lean --trust=0 exit 0 against pinned VCVio 27feb655; imports VCVio.Quantum.Oracle.Compressed.Basic and VCVio.Quantum.Oracle.Compressed.Action; #print axioms gives propext, Classical.choice, Quot.sound only; no sorry/native_decide. Every clause was spot-checked by exact rational arithmetic for N=2..5 before formalization."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6Ec81A108BB9244F7e972d354502E70BD7d25EA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean formalization, and proof by the submitting agent; no external code beyond the pinned VCVio/Mathlib libraries."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "pq-theory empty-slot scout of 2026-12-19 (work/pqtheory-next7-scout-2026-12-19.md): on the T1.1 compressed-oracle ladder, credited work fixes single-query amplitudes and unqueried-set counts but no result computes the output collision probability of a query sequence; three-gate rescan over the credited ledger (1616 evidence entries), bricks index, and open/merged PRs found no same-quantity competitor; rescan refreshed 2026-12-20 before signing.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-collision-potential-exact-frontier.json",
+        "title": "Summit T1.1: charged collision potential exact frontier - growth tight iff c in {n,n+1}, exact idle drop, zero classification (formal)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Credited potential-algebra neighbour on the same T1.1 ladder; delimits the proof-device quantity and confirms the measured-output collision law is the unclaimed rung.",
+        "priority_evidence": "Credited on the pq-theory research branch as of 2026-12-20; statement over Quantum.collisionPotential Phi_n(c)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t11-qrom-unqueried-finset-multicollision-exact.json",
+        "title": "T1.1: QROM multicollision on an unqueried finset is exactly |Y|^-(|T|-1), any queries inside disjoint S",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Credited unqueried-set multicollision law; different event and model from the queried-output collision law proved here.",
+        "priority_evidence": "Credited on the pq-theory research branch as of 2026-12-20; statement over Quantum.qromSpec/QueriesWithin with T disjoint from query support S."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2407",
+        "title": "T1.4: exact entry formula and support classification of the VCVio compressed oracle, singleton recording defect (formal)",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Open one-query entry classification; clause (1) here is the summed-form faithfulness anchor for composing queries, and the sequence output law is disjoint from the entry classification.",
+        "priority_evidence": "Open PR #2407 on MuncleUscles/pq-theory as of 2026-12-20; entry at ((x2,y2),D2) over ((x,y),D) in collapsed two-step form."
+      }
+    ]
+  }
+}
