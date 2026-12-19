@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS lines and curves s steps past k + 3t <= n attain #812's bound d n/(t+1-s) when (t+1-s) | t, settling points of #697's open band by x -> x^m lifts",
+  "claim": "Proves RSLiftBand.result (Lean 4.36.0, Mathlib; dependencies: credited #853, whose verbatim copy of #812's curve_upper gives the upper bound, #388 for its fibre decoders, #293 for Close and Joint), four parts. Setting of #293/#812: power batching of degree d of words u_0..u_d on n points; a seed z is close when sum_{j<=d} z^j u_j agrees with a polynomial of degree < k off at most t points; a joint fit is one set of at most t points off which every u_j does; the curve is (d-1)t + s steps past when k + (d+2)t = n + (d-1)t + s. (0) Every field: if Q has degree m, |D| = m|Q(D)|, and Q(D) is a union of complete fibres of a monic P of degree t'+1 with 2t' < |Q(D)|, then some curve on D has every seed with z^d in Q(D) close at radius t = m t' and dimension m(|Q(D)| - 2t' - 1) + 1, and no joint fit. For d, m, t' >= 1, c >= 2 with m t' + 1 <= (t'+1)c put t = m t', n = m(t'+1)c, s = t + 1 - m (so m = t+1-s divides t). (1) Some prime field carries a degree-d curve on n points, (d-1)t + s steps past, with no joint fit and d n/m close seeds. (2) Over every field no such curve has more (#812's bound). So the maximum is exactly d n/(t+1-s). For lines this is the count at (t, s) with s < t <= 2s - 2 and (t+1-s) | t, where #697 proves nothing and #812 says the maximum stays open; e.g. at (n, k, t, s) = (18, 9, 4, 3) the maximum is 9, while #641's family and the line-lemma term give 5 (open in #460). Construction: #388's boundary decoders on Q(D) composed with Q, words u_0 = Q H(Q), u_d = -H(Q), H = nodal(Q(D)) div P; on mu_n (Q = x^m, P = Y^(t'+1)) this is u_0 = x^(b+m), u_d = -x^b, b = m(t'+1)(c-1). Error sets are Q-preimages of fibres minus a point (at most m t' points); no joint fit because -H(Q) has degree b = n - t - m < n - t. m = 1 is #388, m = t is #812 part 3. (3) Lifting principle, any field: for D avoiding 0 and stable under a primitive m-th root of unity, composing any curve on {x^m} with x -> x^m keeps every close seed (t' -> m t', k' -> m(k'-1)+1, s - 1 -> m(s' - 1)) and, when m(k'-1)+1 + 2m t' <= |D|, the absence of a joint fit (a fit of the lift is invariant under x -> zeta x, hence a polynomial in x^m).",
+  "novelty": "#697 settles lines s steps past only for t >= 2s - 1 and states that for s + 1 <= t <= 2s - 2 the count is not determined; #812 proves the bound max(d(t+1), d n/(t+1-s)) for every s but is exact only one step past and says the maximum for s >= 2 stays open; #641's family gives floor((n-c)/(t-j)), j = floor((s-1)/2), with extremality open. New here: a family attaining #812's bound in that band for every divisor m = t+1-s of t, over every field and every domain built from complete fibres of P(Q) (multiplicative mu_n with Q = x^m; binary additive FRI domains with subspace polynomials when m and t'+1 are powers of two), so the first band points strictly inside (s < t) where the maximum is #812's term d n/m rather than #901's d(t+1) (at the boundary s = t, m = 1, the value is #388's), at every degree d (curves via #685's z -> z^d transfer of the line family). It shows that in the band the maximum is governed by t+1-s, not by t - floor((s-1)/2): #641's family falls short by a factor about (t/m + 1)/2. The lifting principle (part 3: close seeds and the absence of a joint fit survive x -> x^m, with s - 1 -> m(s' - 1)) is new on the track; it links #388 (m = 1) and #812 part 3 (m = t) as the two ends of one family and turns any unique-decoding configuration into one at m times the radius.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #812 (RS curves past the line condition: close seeds at most max(d(t+1), d n/(n-k-2t+1)) over every field)",
+      "relationship": "Author of the upper bound used in part (2), taken from the verbatim copy in #853. This submission shows the bound is attained whenever t+1-s divides t, where #812 left the maximum open."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #697 (RS lines s steps past, exact max(t+1, floor((n-c)/(t-j))) for t >= 2s-1)",
+      "relationship": "Its limitation leaves s+1 <= t <= 2s-2 undetermined (as do #585 for t = 4..6 four steps past and #599 for t = 5..8 five steps past); the lines case (d = 1) gives exact values inside that band, e.g. t = 6 four steps past (n/3, 9 | n) and t = 6, 8 five steps past (n/2, n/4)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #641 (core family floor((n-c)/(t-j)) s steps past for every s)",
+      "relationship": "Its extremality is open for s >= 6; in the band the lifted family has strictly more close seeds, so #641's family is not extremal there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #388 (exact unique-decoding correlated agreement l n for curves at k + 2e = n on complete-fibre domains)",
+      "relationship": "Its boundary decoders (fibre_close, quotH; a declared dependency) on Q(D), composed with Q, give part (0); m = 1 is #388 itself. Exactness inside the band is new."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #184 (RS lines one step past: max(t+1, floor(n/t)) on polynomial fiber domains)",
+      "relationship": "The case t' = 1 (m = t, s = 1) of the family gives #184's and #812's value n/t; the band t' >= 2 is new."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #460 (RS lines three steps past: exact for t >= 5; (n, k, t) = (16, 7, 4) has 7 seeds)",
+      "relationship": "Its t = 4 case is open; here the maximum at t = 4 three steps past is exactly n/2 whenever 6 | n and n >= 12 (m = 2, t' = 2), consistent with its 7-seed example at n = 16 (bound 8)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #685 (RS curves (d-1)t+s steps past get d times the line count of close seeds)",
+      "relationship": "Its substitution w = z^d keeps a line's error sets and decoders; the degree-d attainment here (u_0 = x^(b+m), u_d = -x^b) is the d = 1 line family under that transfer, so for curves the new content is the line family it is applied to."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #901 (RS curves: d(t+1) stays exact past k+(d+2)t <= n while d n < (d(t+1)+1)(n-k-2t+1))",
+      "relationship": "With n-k-2t+1 = m it already settles the lengths with n/m <= t+1 (maximum d(t+1)); this record covers n/m >= t+1, where the term d n/m dominates."
+    }
+  ],
+  "research_direction": "Summit T5: exact correlated-agreement seed counts for Reed-Solomon lines and curves between the line lemma and the unique-decoding boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A syndrome-pencil search at the unique-decoding boundary (t = 3, n = 8..12 over F_11..F_23) showed extremal lines made of (t+1)-point blocks; composing #388's block family with x -> x^m and matching the parameters against #812's bound gave the band family. Brute force confirmed it at (n, k, t, s) = (12, 3, 4, 3) with 6 seeds, (18, 9, 4, 3) with 9 and (16, 3, 6, 5) with 8, no joint fit in each. Then formalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-lines-band-lift-exact-maximum.json",
+    "reproduce": "Run pnp check research/submissions/rs-lines-band-lift-exact-maximum.json --lean (Policy v7, Lean 4.36.0, Mathlib fc4f59e5) with the dependency closure #853, #452, #293, #388, #358."
+  },
+  "dependencies": [
+    {
+      "id": "pr-853-05bf2bab9da0-07b176e6d855",
+      "use": "Its helper RSCurveUpperCopy.curve_upper, the verbatim copy of credited #812's curve_upper (Berlekamp-Welch bound |Z| <= d(t+1) or |Z|(n-k-2t+1) <= d n), gives part (2) after n-k-2t+1 = m. Used as a helper, so the verifier does not list it among selected-theorem uses.",
+      "importance": "Supplies the upper half of the exact maximum (mathematically #812's); used instead of #812 itself because #812's dependency closure is too heavy for the hosted verifier (as #853 reports)."
+    },
+    {
+      "id": "pr-293-03f669a2f16e-7493ce9adf4e",
+      "use": "Its definitions Close and Joint (power-batched closeness and joint fit) state all four parts, exactly as in #812 and #853.",
+      "importance": "Shared vocabulary with #812, so the two halves combine without a translation layer."
+    },
+    {
+      "id": "pr-388-1ff1f3aa5d4d-379d0feea271",
+      "use": "Its helpers fibre_close and quotH_natDegree (the boundary decoder (X - a)H off a complete fibre) give the quotient decoders that part (0) composes with Q. Used as helpers, so they are not listed among selected-theorem uses.",
+      "importance": "Supplies the boundary family that is lifted; part (0) is that family over every field and composite-fibre domain."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent ran the pencil search, found the lifted family and its closed form, checked it by brute force, wrote the Lean 4 proof on top of the credited #853 (carrying #812's bound), #388 and #293 (open licence) and checked it locally with the pinned Policy v7 verifier."
+  },
+  "limitations": "Exact only at the band points where m = t+1-s divides t, at lengths n = m(t/m + 1)c with c >= 2, and when n/m >= t+1 (where n/m <= t+1 the maximum is d(t+1) by credited #901; at other lengths and at band points with (t+1-s) not dividing t only #812's bound holds). Other band points (t+1-s not dividing t, other lengths, other domains) remain open. The exact count d n/m is stated over a prime field p = 1 mod d n (part 1); part (0) gives the family over every field and composite-fibre domain, with d n/m seeds when every element of Q(D) has d d-th roots (always for lines); the upper bound holds over every field. The lifting principle needs a domain avoiding 0 and stable under a primitive m-th root of unity. Power-batched curves and lines only, ordinary correlated agreement: no mutual form, affine spaces, list decoding or protocol soundness."
+}
