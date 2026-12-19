@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: WOTS+C fault-reveal exact frontier - one-step fault tolerance iff degenerate codebook (formal)",
+  "claim": "Exact fault-injection frontier for constant-sum Winternitz (WOTS+C) signing, the T1 leanXMSS strong-unforgeability ladder under a fault adversary, stated only with pinned-baseline constants (digit sums are Mathlib Finset.sum). A faulty signature that reveals hash-chain positions f componentwise at or below the honest constant-sum digit vector d (cap c per chain) yields a new constant-sum forgery, by hashing forward from the revealed positions, iff some chain was revealed strictly early while a different chain is unsaturated. Consequently a one-step fault yielding a new forgery exists iff there are at least two chains, a positive cap, a positive digit and an unsaturated digit: for L>=2 and c>=1 every nontrivial constant-sum codebook has exactly zero one-step fault tolerance, tolerance there holding only at the all-zero or all-saturated codebook, and the remaining tolerance cases are exactly the degenerate L<=1 or c=0. Sharpness is explicit: fault slack s+1 steps on one chain against unsaturated headroom on another yields the shifted forgery for every such s, so the number of distinct shifted forgeries is at least the minimum of early-reveal slack and unsaturated headroom.",
+  "novelty": "Fault injection, early chain reveal and verify-before-release themes have zero hits among pq-theory credited bricks and open+merged PR titles (searched 2026-12-18, rechecked 2026-12-19; the only pq-theory fault titles are a Keccak chi stuck-at frontier, an RS fault-tolerant identification budget and a sponge capacity-fault frontier; cross-track WOTS fault bricks are distinguished in prior_art). The new step is the exact countermeasure classification for the fault adversary: honest constant-sum reveals form an antichain, but a faulty reveal strictly below the honest point yields a new constant-sum forgery iff an unsaturated chain distinct from an early-revealed chain can absorb the shifted unit, which for L>=2, c>=1 makes one-step fault tolerance equivalent to triviality (all-zero or all-saturated) of the codebook. This is a proved necessity for fault countermeasures beyond constant sum (such as verify-before-release or extra redundancy), not a design heuristic, proved for all chain counts, caps and digit vectors with an explicit sharp family of shifted forgeries.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#478 Winternitz checksum incomparability antichain iff; #2026/#2206 open WOTS+C checksum antichain extraction frontiers",
+      "relationship": "Those classify honest reveals: constant-sum codewords are pairwise incomparable, so no honest signature forwards to another. Here the adversary obtains a faulty reveal strictly below the honest point, outside the antichain, and the exact condition for that sub-antichain reveal to enable a new forgery, plus the triviality classification of one-step fault tolerance, is new. No antichain capacity or extraction statement is made."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1817 exact signing-key leakage allocation frontier",
+      "relationship": "That leakage is secret-key material leakage allocation bounding forgeable messages. Here no secret bits leak; a fault during honest signing reveals earlier public chain positions, and the frontier is the exact early-reveal versus unsaturated-headroom dichotomy for constant-sum forgery."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2198 Winternitz signing-work timing leakage exact frontier (same author, in adjudication)",
+      "relationship": "That is the timing/work observation channel and masking-delay countermeasure threshold. This is the fault-injection channel: revealed chain positions, not observed work, with a fault-tolerance triviality classification. The shared object is only the digit vector."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2033 open Keccak chi stuck-at fault frontier; #1090 sponge capacity-fault detection frontier",
+      "relationship": "Those are faults inside the Keccak permutation and sponge capacity. Here the fault is in the signing procedure of a hash-based signature, revealing chain intermediates; no permutation or sponge statement is made."
+    },
+    {
+      "reference": "post-quantum-signatures credited bricks pr-1174 Exact WOTS+ chain-fault cancellation law (faulted signature verifies iff signed fault weights sum to zero) and pr-1098 fault-tolerant compromise cliff of a constant-sum WOTS+C layer (K_f = ceil((v-f)/zmax))",
+      "relationship": "Those are pq-sig-track results: pr-1174 classifies when a faulted signature still verifies under signed fault weights (detection), and pr-1098 counts how many compromised chains a constant-sum layer tolerates before a compromise cliff. Here the adversary is a signing-time fault revealing early chain positions on the pq-theory T1 ladder, and the classification is forgery existence from a sub-honest reveal plus zero one-step fault tolerance except at degenerate codebooks; no verification-cancellation or compromise-count statement is made."
+    },
+    {
+      "reference": "Credited WOTS+C constant-sum codebook results (counts, sharp completion, quadratic-work laws) and signer-state/rollback frontiers",
+      "relationship": "Those count the codebook, optimise work on it, or bound state reuse. Here constant sum is the protection being stress-tested: the result proves it alone gives zero one-step fault tolerance except at trivial codebooks, a countermeasure necessity those results do not state."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability under fault injection: exact early-reveal forgery frontier and one-step fault-tolerance classification for WOTS+C",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement's digit sums are Mathlib's Finset.sum over Fin L. No self-defined constants appear in the statement.",
+        "priority_evidence": "pq-theory AGENTS.md Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Hash-based signature background for WOTS+ hash-chain reveal semantics.",
+        "priority_evidence": "FIPS 205 WOTS+ chain construction."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-18: pq-theory bricks index (336 entries, fault/cache/hedged zero hits) and open+merged PR titles via GitHub API across fault, glitch, early/partial reveal, fault injection, verify-before-release, traversal, pebbling, multiproof, herding, expandable, integral, boomerang, local correction, covering radius, batch verification, superposition, Kraft, combiner, rainbow/Hellman, related-key, leakage, VDF, memory-hard, Goldreich-Levin, hedged signing and vector commitment families. Occupied families were avoided; closest prior cards are listed in prior_art and distinguished there."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-fault-reveal-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Algebra.BigOperators.Fin and Mathlib.Algebra.Order.BigOperators.Group.Finset (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms Fault.result lists only propext, Classical.choice, Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Faults are modelled as exact early reveal of hash-chain positions at or below the honest digit vector, with forward hashing as the only forgery operation; no concrete glitch mechanism, fault probability, detection circuitry, hash collision or QROM query bound is claimed. The statement references only pinned-baseline constants (Mathlib digit sums)."
+}
