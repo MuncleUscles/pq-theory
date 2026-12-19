@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "kind": "lemma",
+  "problem": "pq-theory",
+  "title": "Summit T2 exact frontier: chi-after-theta weight of plane-supported Keccak masks is 12 at S1 patterns, slice optimum 2 (formal)",
+  "claim": "Work in the core-only 5-bit row model of one Keccak round's theta-then-chi layer on a single z-slice: a slice is five rows r0..r4 < 32, theta sends it to slices z=0 and z=1 with D0 = rotl(C,1) and D1 = rotl(C,4) for the column parity C = r0^r1^r2^r3^r4, chi acts on every row, and the output Hamming weight is weight5 = sum_y pc(chi(r_y ^ D0)) + 5 pc(chi(D1)). A plane-supported mask has one nonzero row b with weight W(b) = pc(chi(b ^ rotl(b,1))) + 4 pc(chi(rotl(b,1))) + 5 pc(chi(rotl(b,4))). The artifact proves: (1) Exact plane-supported weight table by popcount(b): weight 0 iff b = 0; popcount 1 gives 21; popcount 2 gives 21 exactly for the non-adjacent rotations of 00101 and 29 for the adjacent rotations of 00011; popcount 3 gives 12 exactly for the five patterns S1 = {11,13,21,22,26} (rotations of 01011) and 38 for the consecutive rotations of 00111; popcount 4 gives 30; popcount 5 gives 45. (2) Plane-supported minimum: every nonzero plane-supported mask has chi-after-theta weight at least 12, with equality if and only if b is in S1. (3) Parity-active floor: every slice mask with C != 0 has weight at least 5, forced by the z=1 slice term. (4) Slice-supported global minimum and equality classification: every nonzero slice mask has weight at least 2, and weight equals 2 if and only if C = 0, exactly two rows are nonzero, and each row satisfies pc(chi(r)) <= 1, equivalently each nonzero row lies in S1 (hence the two rows are equal, a theta-kernel pair). (5) Chi row facts: chi(x) = 0 iff x = 0, and pc(chi(x)) = 1 iff x is in S1. The separation 2 < 5 < 12 is sharp at every level: plane-supported masks pay six times the slice-supported optimum, and the extremal plane patterns are exactly the chi weight-1 preimages. No milestone statement hash is claimed; this is the exact single-round differential-weight rung for plane-supported trails on the T2 ladder.",
+  "novelty": "The new content is the exact chi-after-theta Hamming-weight frontier for plane-supported Keccak masks together with its separation from the slice-supported optimum. The plane table is not a census restatement: the weight depends on the cyclic adjacency type of b, not only on popcount(b) (popcount 2 splits 21/29 by adjacency, popcount 3 splits 12/38), the minimum 12 is attained exactly on the five chi weight-1 preimages S1, and the separation theorem shows plane-supported trails are structurally suboptimal: the slice optimum 2 lives in the theta kernel with two equal S1 rows, a configuration no single plane can realise, while every parity-active mask pays at least 5 from the z=1 slice. The closest open neighbour, PR #610, classifies two-bit input differences by trail support weight (a log-support quantity through lambda then chi), not by the deterministic chi-after-theta Hamming weight of plane-supported masks of arbitrary weight. The closest credited neighbours price different quantities: the theta-chi restriction-weight budget (#413) bounds w(a) + w(theta a), the theta-adjoint laws (#437, #1777) price linear-mask weights, and the chi row joint differential spectrum (#418) is a single-row differential law with no theta composition. This supplies the exact single-round weight table that multi-round T2.4 trail bounds (#862, #79) consume when a trail is plane-supported in its first round.",
+  "limitations": "Exact weights for masks supported on one z-slice (rows r0..r4 < 32) under one theta-then-chi round, with theta's z-coupling retained (slices z=0 and z=1 both counted); rho/pi are weight-preserving and not modelled, and no multi-round trail statement is claimed. The plane-supported table covers all 32 single-row masks; the slice minimum and equality classification cover all slice-supported masks. Masks spread over several z-slices are outside the statement. No Wave2 milestone statement hash is claimed.",
+  "research_direction": "T2 Keccak differential rung: exact chi-after-theta Hamming weights for plane-supported masks, sharp minimum 12, separated from the slice-supported optimum 2.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #610 (open): Summit T2: exact two-bit Keccak one-round differential weight gap 4 / 24 / at least 30, extrema classified",
+      "relationship": "Closest open neighbour: two-bit input differences through lambda then chi, classified by trail support weight (log2 of the output support size, W = 44 - 4c - s). This submission classifies plane-supported masks of arbitrary popcount by the deterministic Hamming weight of chi after theta, with the adjacency-split table, the sharp plane minimum 12, and the separation from the slice optimum 2; support weight and Hamming weight are different quantities, and two-bit masks are a proper subfamily."
+    },
+    {
+      "reference": "pq-theory PR #413 (credited 150): Summit T2 exact Keccak theta-chi restriction-weight budget: w(a) + w(theta a) >= 8 on 64 slices",
+      "relationship": "Restriction-weight budget bounding input weight plus theta-output weight over the full state. It states no chi-after-theta output weight, no plane-supported table, and no equality classification; this submission prices the chi output weight itself on slice- and plane-supported masks."
+    },
+    {
+      "reference": "pq-theory PR #418 (credited 475): Summit T2: exact joint differential spectrum of the Keccak chi row: 750/120/60 pairs with kernel 1/2/4",
+      "relationship": "Single-row chi differential spectrum (joint kernels of two input differences). No theta composition and no output-weight classification; this submission composes theta before chi and classifies the resulting Hamming weights, reusing only the chi row bijectivity scale (weight-1 preimages S1) as one clause."
+    },
+    {
+      "reference": "pq-theory PR #437 (credited 150): Summit T2: exact theta-adjoint weight law for slice-supported Keccak masks, column-parity dichotomy",
+      "relationship": "Theta-adjoint (linear-mask) weight law for slice-supported masks. Adjoint weights price linear approximations, not differential output weights after chi; disjoint quantities, and no plane-supported chi-after-theta table is stated there."
+    },
+    {
+      "reference": "pq-theory PR #1777 (credited 325): Summit T2 exact Keccak theta-adjoint linear-mask weight budget: two stages >= 8, three >= 12, sharp",
+      "relationship": "Multi-stage theta-adjoint linear-mask budgets. Again a linear-mask quantity; this submission is the differential Hamming weight of chi after theta with exact plane table and slice separation."
+    },
+    {
+      "reference": "pq-theory PR #1912 (open): Summit T2: exact differential branch number of the Keccak theta step is 4, with full classification",
+      "relationship": "Theta-alone branch number (input plus output weight of the linear layer). Branch number does not determine chi-after-theta output weights: the plane table here splits by cyclic adjacency at fixed popcount, a chi-driven phenomenon invisible to the linear branch number."
+    },
+    {
+      "reference": "pq-theory PR #862 (credited 210): Summit T2.4: every four-state Keccak-f[1600] differential trail has weight at least 42",
+      "relationship": "Multi-round trail lower bound. This submission is the exact single-round weight law for plane-supported first-round masks, the component quantity such trail bounds consume; no multi-round statement is claimed here."
+    },
+    {
+      "reference": "pq-theory PR #1196 (credited 475): T2 Keccak theta-fixed dichotomy: column-parity kernel or all-true parity with sharp Hamming weight",
+      "relationship": "Theta fixed-point dichotomy. Fixed points of theta are a different classification from chi-after-theta output weights; the theta-kernel appearance in the weight-2 equality case here is the C = 0 slice condition with two equal S1 rows, not a fixed-point statement."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-theta-plane-supported-frontier.json",
+    "reproduce": "Lean 4.36.0 core-only model (no imports, following the credited #418 pattern). Compile the artifact source standalone; Contribution.ChiThetaPlaneFrontier.result compiles with exit code 0 under --trust=0 in about 2 s, no sorry/native_decide/bv_decide, zero compiler diagnostics, and #print axioms reports only propext, Classical.choice, Quot.sound. Measured pp.all of the root statement is 22,043 bytes; the root statement quantifies the operators rotl/chi/popcount/Wplane/C5/weight5 with their defining equations over core Nat operations, so no candidate-defined declaration occurs in the statement (baseline-only form). Finite row facts are 32-case decide certificates; the slice lower bound and equality classification are structural (C = 0 versus C != 0 case split)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6Ec81A108BB9244F7e972d354502E70BD7d25EA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean formalization, and proof by the submitting agent; no external code reused."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "pq-theory slot-fill scout of 2026-12-19: on the T2 Keccak differential ladder, chi-row laws (#418 credited) and theta-adjoint/restriction budgets (#437/#413/#1777 credited) are covered, but the deterministic chi-after-theta Hamming weight of plane-supported masks was unclassified; the open two-bit neighbour #610 prices trail support weight, a different quantity. The table was computed by full enumeration over the 32 plane masks and the slice family before formalization: the adjacency split at popcount 2 and 3, the minimum 12 exactly on the chi weight-1 preimages S1, the parity-active floor 5 from the z=1 slice, and the slice optimum 2 in the theta kernel. Territory: the root theorem's quantity is the single-round differential output weight on the configured T2 ladder, the component that multi-round trail bounds (#862/#79) consume; the model retains theta's z-coupling (both output slices counted) rather than a slice-only simplification.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/610",
+        "title": "Summit T2: exact two-bit Keccak one-round differential weight gap 4 / 24 / at least 30, extrema classified",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Open two-bit trail support-weight classification; delimits the neighbouring quantity (support exponent) and confirms the plane-supported Hamming-weight table is the unclaimed rung.",
+        "priority_evidence": "Open PR #610 on MuncleUscles/pq-theory as of 2026-12-19; statement over lambda-then-chi two-bit differences with W = 44 - 4c - s."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/418",
+        "title": "Summit T2: exact joint differential spectrum of the Keccak chi row: 750/120/60 pairs with kernel 1/2/4",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Credited core-only chi row model on the same ladder; its 5-bit row model and weight-1 preimage scale are the baseline this submission composes with theta.",
+        "priority_evidence": "Credited 475 points in the pq-theory evidence index as of 2026-12-19; artifact keccak-chi-joint-differential-spectrum on research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/413",
+        "title": "Summit T2 exact Keccak theta-chi restriction-weight budget: w(a) + w(theta a) >= 8 on 64 slices",
+        "authors": [
+          "pq-theory contributor"
+        ],
+        "relationship": "Credited restriction-weight budget on the same theta-chi layer; establishes the budget rung and leaves exact output weights for supported mask families open.",
+        "priority_evidence": "Credited 150 points in the pq-theory evidence index as of 2026-12-19."
+      }
+    ]
+  }
+}
