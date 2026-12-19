@@ -1,0 +1,55 @@
+{
+  "title": "Summit T5: exact specification frontier of the ArkLib Berlekamp-Welch decoder, some p iff degree<k and within e errors (formal)",
+  "claim": "Contribution.result, over pinned Verified-zkEVM/ArkLib@08dd9464, gives the exact specification of the Berlekamp-Welch Reed-Solomon decoder BerlekampWelch.decoder in the unique-decoding regime: for NeZero n, a field F, distinct evaluation points ωs, 2e < n-k+1, 0<k≤n and any received word f, decoder e k ωs f = some p if and only if p.natDegree < k and hammingDist f (p.eval ∘ ωs) ≤ e. The pinned library proves completeness (decoder_eq_some), the distance half of soundness (hammingDist_le_of_decoder_eq_some) and failure characterization (not_exists_of_decoder_eq_none) separately, but no some-iff specification and no degree bound on a returned polynomial; the degree bound is proved here from the decoder quotient Q/E with Q%E=0, natDegree E=e and natDegree Q≤e+k-1. Summit T5 unique decoding therefore has a single exact decoder frontier: success, message-degree validity and the e-error bound coincide.",
+  "novelty": "First exact some-iff specification of pinned ArkLib BerlekampWelch.decoder on this ledger, including the previously missing degree bound for a returned polynomial. Credited research slugs (521 at check time) contain no berlekamp/welch slug; PR searches for BerlekampWelch.decoder and decoder_eq_some returned 0; code search for BerlekampWelch in MuncleUscles/pq-theory returned 0. Closest prior work is closed unmerged PR #421 (Welch-Berlekamp key-equation agreement budget, a different statement about N=E*f, not the pinned decoder's output specification) and the pinned library's own one-directional decoder lemmas, none of which bounds the degree of a returned polynomial.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/BerlekampWelch/BerlekampWelch.lean decoder_eq_some / hammingDist_le_of_decoder_eq_some / not_exists_of_decoder_eq_none",
+      "relationship": "Pinned one-directional halves: completeness, distance soundness, failure. No some-iff specification and no returned-degree bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/421",
+      "relationship": "Closed unmerged Welch-Berlekamp key-equation agreement-budget statement. Different object (key equation N=E*f), not the pinned ArkLib decoder output specification."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon unique decoding: exact specification frontier of BerlekampWelch.decoder",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/BerlekampWelch/BerlekampWelch.lean",
+        "title": "ArkLib.Data.CodingTheory.BerlekampWelch.BerlekampWelch (pinned)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned decoder definition and decoder_eq_some / hammingDist_le_of_decoder_eq_some lemmas the theorem is stated and proved over.",
+        "priority_evidence": "Wave 2 Policy v7 library pin ArkLib@08dd9464 in pq-theory open-policy.json."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/BerlekampWelch/Condition.lean",
+        "title": "ArkLib.Data.CodingTheory.BerlekampWelch.Condition (pinned)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned solutionToE/solutionToQ degree facts (natDegree_solutionToE, natDegree_solutionToQ, solutionToE_ne_zero) used for the returned-degree bound.",
+        "priority_evidence": "Wave 2 Policy v7 library pin ArkLib@08dd9464 in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Own gap check 2026-12-19: pq-theory research submission slugs (521) scanned for berlekamp/welch (0); GitHub PR searches BerlekampWelch.decoder (0), decoder_eq_some (0), Berlekamp (14, closest closed unmerged #421 key-equation budget); code search BerlekampWelch in pq-theory (0); pinned BerlekampWelch.lean and Condition.lean read in full (no some-iff, no returned-degree lemma). Open PR bodies not read exhaustively; recheck before signing."
+  },
+  "limitations": "Unique-decoding regime only (2e < n-k+1, 0<k≤n, distinct evaluation points): no list-decoding, beyond-half-distance, complexity or implementation-correctness claim, and no claim about decoder behaviour outside this regime (where a returned polynomial need not have degree <k, e.g. k=0).",
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-berlekamp-welch-decoder-exact-spec-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-berlekamp-welch-decoder-exact-spec-frontier.json with OPEN_MATH_PROBLEM_DIR=tools/config-pq-theory; bundle imports ArkLib.Data.CodingTheory.BerlekampWelch.BerlekampWelch and proves Contribution.result. Hosted isolated Lean 4.36.0 verification is the authoritative check; locally pnp check syntax-pass and an interface-stub assembly check were run (no local ArkLib/Mathlib oleans)."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, PR-title and code searches and a full read of the pinned Berlekamp-Welch decoder API; formulated the exact some-iff specification; proved the missing returned-degree bound from the quotient construction and assembled both directions from the pinned completeness and distance lemmas. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  }
+}
