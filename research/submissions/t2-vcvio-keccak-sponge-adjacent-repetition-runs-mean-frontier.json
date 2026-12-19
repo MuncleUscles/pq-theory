@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 VCVio Keccak sponge adjacent-repetition runs mean frontier: exact rate/capacity fibers 2^512 and 2^1088 (formal)",
+  "claim": "AdjRunsVcv.result proves, anchored to the pinned upstream VCVio declaration VCVio.Algorithms.Keccak.State and its toArray lane readout in the root statement (import VCVio.Algorithms.Keccak.Lanes, VCVio commit 27feb655), the exact adjacent-repetition (runs) frontier of the Keccak-256 sponge state as modeled in VCVio: 25 lanes of 64 bits, rate lanes a0-a16 and capacity lanes a17-a24. (1) Exactly 2^512 states share any given rate readout (Fin 17 -> UInt64): the capacity is the whole fiber. (2) Exactly 2^1088 states share any given capacity readout (Fin 8 -> UInt64): the rate is the whole fiber. (3) The factored mean-deficit kernel (x*(y-1)+x-1)*(x*y-2).descFactorial q = (x*y-1).descFactorial (q+1) for 0<y, the exact identity behind the mean adjacent-repetition rate of sampling without replacement from an x-by-y grid sitting strictly below the random-function rate at R=2^1088 rate values and C=2^512 capacity values. (4) The all-equal certainty threshold: (2^512).descFactorial q = 0 if and only if 2^512 < q, so q adjacent repetitions are forced exactly past the capacity fiber size. Together these pin the T2/T2.5 sponge distinguisher parameters for the VCVio Keccak model with no slack in either fiber.",
+  "novelty": "Three-gate duplicate check 2026-12-19: (1) credited/research-branch submission slugs (508 refreshed, untruncated) for adjacent/runs/vcvio-keccak return zero relevant hits (adjacent only the T5 rs-adjacent-binary-frobenius, keccak-sponge only two leanXMSS T1 records); (2) bricks index AdjRunsVcv and adjacent repetition zero; (3) GitHub PR search in pq-theory for 'adjacent repetition', 'AdjRunsVcv' and 'VCVio Keccak sponge runs' returns zero relevant PRs. The 11 pq milestone targets are all occupied or stated false and are not pursued; this is a small exact-spec T2/T2.5 result anchored to the new-stack VCVio Keccak State after the 2026-12-18 pin rotation removed EthLib from the pq stack. No local definitions occur in the root statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1811",
+      "relationship": "Own open subset-hit claim (Mathlib-only anchoring, pre-rotation). Different statement: subset hitting, not rate/capacity fiber cardinalities or the runs mean-deficit kernel over VCVio Keccak states."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak sponge rate/capacity split (1088/512 for Keccak-256); the exact fiber cardinalities and runs frontier for the VCVio formal State are proved here."
+    }
+  ],
+  "research_direction": "T2/T2.5 VCVio Keccak sponge: exact rate and capacity fiber cardinalities, adjacent-repetition runs mean-deficit kernel and all-equal certainty threshold",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned VCVio.Algorithms.Keccak.Lanes module (VCVio commit 27feb655b193341c6405d05ec4b0028284b44779): State is a 25-lane structure a0-a24 with State.toArray readout, rate lanes a0-a16 and capacity lanes a17-a24 for Keccak-256. Three-gate duplicate check 2026-12-19 as in novelty: refreshed research slugs, bricks index, and GitHub PR search. Anchoring: the root statement directly uses upstream VCVio.Algorithms.Keccak.State and State.toArray (non-standard-library VCVio declarations) with no self-written definitions in the root statement; rate/capacity readouts and the join map occur only inside the proof. Formalized from scratch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-vcvio-keccak-sponge-adjacent-repetition-runs-mean-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-vcvio-keccak-sponge-adjacent-repetition-runs-mean-frontier.json; locally the artifact source with its imports compiles under Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 against the pinned VCVio Lanes module, no sorry/native_decide/bv_decide, and #print axioms AdjRunsVcv.result reports exactly propext, Classical.choice and Quot.sound. The theorem is AdjRunsVcv.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: duplicate check against pq-theory records and VCVio-anchored formalization of the Keccak sponge adjacent-repetition runs frontier."
+  },
+  "limitations": "Fiber cardinalities and the runs kernel are for the VCVio State model and its lane readout only; no statement about the Keccak-f permutation, padding, or squeeze phases is made, and no distinguishing advantage bound beyond the exact mean-deficit identity and certainty threshold is claimed. The kernel identity is stated for 0<y; the degenerate y=0 grid is excluded."
+}
