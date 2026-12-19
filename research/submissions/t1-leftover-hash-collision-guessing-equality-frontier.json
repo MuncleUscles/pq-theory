@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: leftover-hash collision-to-guessing bound is lossless iff the source is flat - exact equality frontier",
+  "claim": "Exact equality frontier of the pinned QuantumFoundations collisionProb_le_guessProb step (Contribution.result). For every nonempty finite type X and probability distribution p on X, Quantum.collisionProb p = Quantum.guessProb p if and only if every outcome x satisfies p x = 0 or p x = Quantum.guessProb p: the min-entropy (guessing-probability) form of the leftover hash lemma loses nothing against the collision-probability form exactly for flat sources uniform on their support, and every non-flat source pays a strict loss. No self-defined constants occur in the root statement; it cites only pinned Quantum.collisionProb and Quantum.guessProb.",
+  "novelty": "First equality classification for the pinned Quantum.collisionProb / Quantum.guessProb pair on this ledger: GitHub issue searches on 2026-12-19 for collisionProb, guessProb, flat source and TwoUniversalHashFamily in MuncleUscles/pq-theory returned 0 hits each, and code searches for collisionProb and guessProb returned 0 hits in merged artifacts/submissions. Upstream QuantumFoundations proves only the inequality collisionProb_le_guessProb and the resulting leftover_hash_guessProb_bound; the exact equality condition and the strict-loss dichotomy for non-flat sources are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/757",
+      "relationship": "Closed: leftover-hash extraction exact collision identity and entropy threshold. Collision identity for hashed sources, not the equality frontier of the pinned collisionProb_le_guessProb step or flat-source classification."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/PrivacyAmplification.lean",
+      "relationship": "Pinned upstream: proves collisionProb_le_guessProb and leftover_hash_guessProb_bound (inequality only). This record adds the exact equality iff and strict-loss dichotomy."
+    }
+  ],
+  "research_direction": "Summit T1 QROM extraction infrastructure: exact equality frontier of the pinned QuantumFoundations leftover-hash min-entropy bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/PrivacyAmplification.lean",
+        "title": "QuantumFoundations PrivacyAmplification (pinned 5ecbeec2)",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Defines/proves the pinned collisionProb_le_guessProb inequality whose exact equality frontier is proved here; imports LeftoverHash (Quantum.collisionProb) and MinEntropy (Quantum.guessProb).",
+        "priority_evidence": "Pinned QuantumFoundations commit 5ecbeec205ce3e9e4a5b7cb900c181884856ba19 in the pq-theory Wave 2 policy stack."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory open plus closed PRs on 2026-12-19: collisionProb 0, guessProb 0, flat source 0, TwoUniversalHashFamily 0, minEntropy 0, privacy amplification 0; code search collisionProb/guessProb 0. Occupied axes rejected with evidence: QuerySupportedOn converse #2289 closed, FirstSuccess indexed frontier #2340 open, IndexedChain windows #2445 open, rotl64 frontier #2332 open, squeezeXof #2276 closed, compressed-oracle cellCompress/compressAt families open #2323/#2324/#2407. All 11 Wave 2 milestones already occupied by open PRs, so a small on-ladder rung was scouted instead."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-leftover-hash-collision-guessing-equality-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-leftover-hash-collision-guessing-equality-frontier.json --lean in the pinned verifier image. Locally the proof was validated with Lean 4.36.0 --trust=0 on an exact rational analogue (same proof script, pinned definitions transcribed over Q because the local Mathlib olean subset lacks Mathlib.Data.Real.Basic / Analysis.SpecialFunctions.Log.Base needed to build QuantumFoundations.MinEntropy): exit 0, axioms propext, Classical.choice, Quot.sound only. Artifact source contains no import line, no sorry, native_decide or bv_decide; full pinned-environment compile must be re-run before submission."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x84E033762a0386dF7F2434aA27ad071Bb03ba708",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after collision search against open plus closed pq-theory PRs and code search for the pinned collisionProb/guessProb declarations (rejecting occupied QuerySupportedOn, FirstSuccess, IndexedChain, rotl64, squeeze and compressed-oracle axes); proved the equality frontier via the nonneg defect sum sum p x (guessProb p - p x) = guessProb p - collisionProb p; validated the proof script locally with lean --trust=0 on a rational analogue and probed triviality with rfl/simp/decide/omega/grind (all fail)."
+  },
+  "limitations": "This is the exact equality frontier of the classical collision-to-guessing step for finite probability distributions; it does not prove the leftover hash lemma itself, any conditional/side-information extraction bound, or QROM unforgeability of leanXMSS. The normative consequence is narrow: replacing collision probability by guessing probability (min-entropy) in extraction accounting is lossless exactly for flat sources, and strictly lossy otherwise, so entropy budgets for non-flat randomizers must keep the collision form or pay the gap."
+}
