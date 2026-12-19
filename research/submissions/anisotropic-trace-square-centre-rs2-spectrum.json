@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: anisotropic trace-of-square centre x^2+(x^r)^2 vs RS(r^2,2), r=1 mod 4, exact spectrum {0,1,2,r+1}, list r-1 above Johnson, empty cliff 3..r",
+  "claim": "AnisotropicTraceSquareCentre.anisotropic_trace_square_centre_exact_spectrum. Let F be a finite field of characteristic p with |F| = r^2, r = p^m, m >= 1, r = 1 mod 4, and w(x) = x^2 + (x^r)^2 = Tr_2(x^2) the trace of the square from the quadratic extension. For the dimension-two Reed-Solomon code of affine lines a + bX on all of F against w, with agree a b = #{x : w(x) = a + b x} and lines i = #{(a,b) : agree a b = i}: every line has agreement in {0,1,2,r+1}; agreement r+1 holds iff b = 0 and a is a nonzero r-fixed element, exactly r-1 lines, above the Johnson threshold r; every nonconstant line agrees at most twice, so the cliff 3..r is empty; the exact census is 2*lines 2 + r^3 + r^2 = r^4 + r, lines 1 + r = r^3 + 1, and 2*lines 0 + r^3 + r = r^4 + r^2, from the first two moments; and lines i = 0 for every other i. The constant fibres are counted by a stereographic parametrization of the anisotropic conic x^2 + (x^r)^2 = a (a nonzero fixed) by the norm-one group mu_{r+1}, t |-> s - 2(s + s^r t)/(1 + t^2) with s^2 = a/2, which is a bijection exactly because no element of mu_{r+1} squares to -1 when r = 1 mod 4; the same anisotropy makes (b^r)^2 + b^2 nonzero for every slope b != 0, so agreement points of a nonconstant line are roots of a genuine quadratic. A final conjunct identifies the affine lines with the pinned CompPoly ReedSolomon dimension-two encoder: encode of a length-two message evaluates a0 + a1 X at every domain node.",
+  "novelty": "Checked 2026-12-16 against the 1787 pq-theory PR titles in the local snapshot (open, merged and closed) plus live GitHub search of PR titles/bodies/code for anisotropic centre, trace-of-square, quadratic form centre, hyperbolic centre, Tr(x^2) centre and x^2+x^(2r) (no relevant hits; the only trace-square hits are Tr(x)^2 and Tr_3(x)^2, squares of a trace form), and the 898-path credited research tree (no anisotropic or trace-of-square artifact). The trace of the square Tr_2(x^2) is the anisotropic binary quadratic form over the fixed subfield in the regime r = 1 mod 4: it is not the square of the trace Tr_2(x)^2 (levels {0,1,2,r,2r}), not the norm x^(r+1), and not a product of two trace forms (the hyperbolic form, which is the r = 3 mod 4 regime of the same formula and has a resonant tier). Here there is no resonant tier at all: the top level r+1 is attained only by the r-1 nonzero fixed constants and every nonconstant line stops at 2, an empty cliff 3..r with exact census. Resubmission fixing PR 1855: the earlier submission carried a doc-comment immediately before `open CompPoly ... in private theorem encode_two`, which the isolated Lean verifier rejects (unexpected token 'open'); that doc-comment is removed here and nothing else in the statement or proof changes. Resubmission fixing PR 1895: the isolated verifier rejected the encode_two coefficient branches (unsolved goals (messagePoly a).coeff 0 = a.get 0 and coeff 1 = a.get 1, as terminally reported on PR 1891) because simp [CPolynomial.coeff_toPoly, coeff_msg] cannot match coeff_msg's coeff (j : Fin k) pattern against the literal coefficients 0/1; the two branches now close explicitly via simpa [← CPolynomial.coeff_toPoly] using coeff_msg at ⟨0, _⟩ / ⟨1, _⟩. Statement and all other proof content unchanged.",
+  "prior_art": [
+    {
+      "reference": "Credited PR 1344: trace-square centre Tr(x)^2 vs RS(r^2,2) exact spectrum {0,1,2,r,2r}, list (r-1)/2 at 2r",
+      "relationship": "Square of the quadratic trace form. This result is the trace of the square Tr_2(x^2), the anisotropic quadratic form in the r = 1 mod 4 regime, with levels {0,1,2,r+1}, top list r-1 and no nonconstant tier above 2."
+    },
+    {
+      "reference": "Credited PR 732: norm centre x^(r+1) vs RS(r^2,2) exact spectrum",
+      "relationship": "The norm form, also anisotropic as a quadratic form over the fixed subfield but a different centre as a function on F_(r^2): its agreement equation and level set differ, and it is not affine-equivalent to Tr_2(x^2) over F_(r^2)."
+    },
+    {
+      "reference": "Open PR 1797: trace-product centre Tr_3(x)*Tr_3(theta x) vs RS(r^3,2) exact spectrum {0,1,2,r,r(r-1),r(2r-1)}",
+      "relationship": "Product of two trace forms (hyperbolic type) in the cubic extension, with a resonant nonconstant tier. The present centre is a single anisotropic quadratic form in the quadratic extension with no resonance."
+    },
+    {
+      "reference": "Closed PR 895: exact subfield-indicator centre spectrum {0,1,2,r,q-r} and census for RS(q,2), q=r^2",
+      "relationship": "Few-valued indicator centre; screened and rejected as a duplicate family before choosing this target. The present centre is a quadratic-form centre with fibre size r+1 over every nonzero fixed value."
+    },
+    {
+      "reference": "PR 1855: same theorem, doc-comment syntax failure in isolated verifier",
+      "relationship": "Identical statement and proof; this resubmission removes only the doc-comment before the CompPoly encode lemma that broke isolated parsing."
+    },
+    {
+      "reference": "PR 1895: same theorem, isolated-verifier unsolved coeff goals in encode_two",
+      "relationship": "Identical statement; this resubmission fixes only the two coefficient branches of the CompPoly encode lemma."
+    }
+  ],
+  "research_direction": "T5.2/T5.4: Reed-Solomon list decoding above Johnson, exact agreement spectrum of the anisotropic trace-of-square centre",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory PR titles/bodies/code and the credited research tree on 2026-12-16 for indicator, subfield, Legendre, character, Artin-Schreier, Dickson, Chebyshev, Mobius, Jacobsthal, quadratic-form and trace-of-square centres. Screened out as duplicates: subfield indicator (PR 895), Legendre (PR 53/785/947), delta (PR 773), few-valued (PR 876), Artin-Schreier (PR 1490), Dickson (PR 1108), Chebyshev T4 (PR 1388), inverse RS(q,3) (PR 925), unit-Joukowski (PR 1667). The hyperbolic quadratic form Tr(alpha x^2) was identified as the quadratic trace-product and rejected; its anisotropic sibling Tr_2(x^2) in the regime r = 1 mod 4 was selected because the norm-one group mu_{r+1} then contains no square root of -1, giving both the stereographic fibre bijection and the nonvanishing quadratic coefficient (b^r)^2 + b^2 for nonconstant lines. Brute-force check over GF(25) and GF(169) reproduced the spectrum and census exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/anisotropic-trace-square-centre-rs2-spectrum.json",
+    "reproduce": "Run pnp check research/submissions/anisotropic-trace-square-centre-rs2-spectrum.json under Policy v7. Select AnisotropicTraceSquareCentre.anisotropic_trace_square_centre_exact_spectrum; its conjuncts give the level set {0,1,2,r+1}, the top constant tier with exact count r-1, the exact 0/1/2 census, emptiness of all other levels, and the CompPoly ReedSolomon dimension-two encoder identification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa43955052959E3708E3c3fdFD395f037Eb357539",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The anisotropic trace-of-square exact agreement spectrum over RS(r^2,2) for r = 1 mod 4, including the stereographic fibre parametrization by mu_{r+1}, the anisotropy argument for nonconstant lines, and the moment census at levels 0/1/2, is the contribution."
+  },
+  "limitations": "Dimension-two code on the full quadratic field F_(r^2) only, r = p^m with m >= 1 and r = 1 mod 4. In the complementary regime r = 3 mod 4 the same formula is the hyperbolic form (affine-equivalent to a product of two trace forms) with a resonant tier, a different spectrum not treated here; nor are higher-dimensional RS codes or traces of squares from extensions of degree >= 3."
+}
