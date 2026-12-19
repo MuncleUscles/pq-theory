@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: pinned ArkLib ReedSolomon.checkMatrix single-error syndrome columns are pairwise non-proportional iff redundancy at least two, exact zero pattern",
+  "claim": "For every finite index type iota, field F, embedding alpha : iota -> F and k with k + 2 <= |iota|, writing H = ReedSolomon.checkMatrix alpha k (pinned ArkLib@08dd9464) and i0, i1 for rows 0 and 1: (1) every row-0 entry H i0 j is nonzero; (2) H i j = 0 iff i != 0 and alpha j = 0, the exact zero pattern of the parity-check matrix; (3) two columns of H are scalar multiples of each other iff they are the same column, i.e. single-error syndromes at distinct positions are never proportional, so redundancy at least two separates all single errors; (4) sharpness: at redundancy exactly one (k' + 1 = |iota|) every two columns of checkMatrix alpha k' are scalar multiples, so the separation threshold is exactly redundancy two. No other hypotheses.",
+  "novelty": "First exact column-separation frontier for the pinned ArkLib checkMatrix on this track: search/issues for checkMatrix returns only open PR 2288 (code iff syndrome zero, surjectivity, coset fibres, check*gen^T = 0), which does not state the entry zero pattern, pairwise non-proportionality of columns, or the redundancy-one sharpness dichotomy. Merged T5 cards classify list sizes/agreement spectra of centres and lines; none reads the syndrome columns of the pinned parity-check matrix. The proof identifies entries as alpha_j^i * Lagrange.nodalWeight via nodalWeight_eq_eval_derivative_nodal (the same bridge ArkLib's Dual.lean uses internally) and nodalWeight_ne_zero; the statement itself references only the pinned checkMatrix.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2288",
+      "relationship": "Open PR on pinned checkMatrix: code iff syndrome zero, surjectivity, coset fibres, check*gen^T=0. Distinct target: here column zero pattern, pairwise column non-proportionality iff, and redundancy-1 vs 2 sharpness; no syndrome-kernel or fibre claim."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Dual.lean",
+      "relationship": "Pinned baseline: mem_code_iff_checkMatrix_mulVec_eq_zero and orthogonal_code; uses nodalWeight bridge privately. Does not state column proportionality or zero pattern."
+    },
+    {
+      "reference": "rs-erasure-decoding-frontier (merged submission)",
+      "relationship": "Erasure uniqueness from minDist; here the syndrome-column mechanism at redundancy exactly two, with sharp failure at redundancy one."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon parity-check syndrome separation frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-check 2026-12-19: 539 merged pq-theory submission slugs no checkMatrix column-separation; 359 open PRs, checkMatrix only #2288 (syndrome-zero/surjectivity/coset, distinct target); search/issues checkMatrix 1 hit (#2288), nodalWeight 0. Pinned ArkLib@08dd9464 ReedSolomon.checkMatrix definition read verbatim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-checkmatrix-column-separation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-checkmatrix-column-separation.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6eB9B9740909d4349882d8549Bdda130dB985431",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formal proof with human direction: candidate selection, duplicate scan, proof and submission."
+  },
+  "limitations": "Column-level exact law for the pinned checkMatrix only; multi-error syndrome separation (redundancy r separating t errors) and list-decoding consequences are not formalised. Redundancy-one sharpness is stated for k' + 1 = |iota| on the same domain. Locally verified against verbatim pinned checkMatrix definition stub with Lean 4.36 --trust=0 (axioms propext/Classical.choice/Quot.sound); hosted checker confirms against the real ArkLib module."
+}
