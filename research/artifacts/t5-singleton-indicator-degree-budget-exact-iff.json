@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.Polynomial.Indicator",
+    "Mathlib.Algebra.Polynomial.Roots",
+    "Mathlib.Data.Finset.Card"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nset_option autoImplicit false\n\nnamespace Contribution\n\nopen Polynomial\n\ntheorem result {F : Type*} [Field F] [DecidableEq F]\n    {S : Finset F} (hS : S.Nonempty) (x : F) :\n    (singletonIndicator x S).natDegree = S.card - 1 ↔ x ∈ S := by\n  have hne : singletonIndicator x S ≠ 0 := by\n    intro h0\n    have h1 := singleton_indicator_eval_self (x := x) (S := S)\n    rw [h0] at h1\n    simp at h1\n  constructor\n  · intro hdeg\n    by_contra hx\n    have hzero : ∀ a ∈ S, (singletonIndicator x S).eval a = 0 := by\n      intro a ha\n      apply singleton_indicator_eval_eq_zero_of_mem_sdiff\n      simp only [Finset.mem_sdiff, Finset.mem_singleton]\n      exact ⟨ha, fun h => hx (h ▸ ha)⟩\n    have hlt : (singletonIndicator x S).natDegree < S.card := by\n      rw [hdeg]\n      have hpos : 0 < S.card := Finset.card_pos.mpr hS\n      omega\n    exact hne (eq_zero_of_natDegree_lt_card_of_eval_eq_zero' _ S hzero hlt)\n  · intro hx\n    have hupper : (singletonIndicator x S).natDegree < S.card :=\n      singleton_indicator_natDegree_lt_of_mem hx\n    have hcard : (S \\ {x}).card = S.card - 1 := by\n      rw [Finset.card_sdiff_of_subset (Finset.singleton_subset_iff.mpr hx),\n        Finset.card_singleton]\n    have hlower : S.card - 1 ≤ (singletonIndicator x S).natDegree := by\n      by_contra hlt\n      have hlt : (singletonIndicator x S).natDegree < S.card - 1 :=\n        Nat.lt_of_not_ge hlt\n      have hzero : ∀ a ∈ S \\ {x}, (singletonIndicator x S).eval a = 0 :=\n        fun a ha => singleton_indicator_eval_eq_zero_of_mem_sdiff ha\n      exact hne (eq_zero_of_natDegree_lt_card_of_eval_eq_zero' _ (S \\ {x}) hzero\n        (by rw [hcard]; exact hlt))\n    omega\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
