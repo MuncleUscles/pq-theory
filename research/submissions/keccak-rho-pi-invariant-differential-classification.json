@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact invariant differentials of the Keccak rho-pi layer, 2^72 states, byte-periodic lane",
+  "claim": "For the pinned EthLib Keccak step mappings pi and rho (EthLib 7e6e4b91), LambdaFixed.result proves: a state A satisfies pi (rho A) = A iff A = B u (rep b) for some lane u and byte b, where B places u in lane 0, the byte b repeated in all eight byte positions in lane 1, and a prescribed rotation of that byte-repeated lane in every other lane (offsets listed in the artifact). The parametrisation (u,b) is injective, and the number of invariant differentials is exactly Nat.card {A // pi (rho A) = A} = 2^72. Mechanism: pi permutes the 24 nonzero lanes in one cycle; traversing it accumulates rotation 40, so lane 1 must be fixed by rotl 40, i.e. invariant under an 8-bit shift, i.e. byte-periodic; lane 0 is free.",
+  "novelty": "Credited slugs (480 on research), open and merged PR titles, and GitHub issue search for rho-pi invariant, lambda fixed, pi rho fixed and byte-periodic found no classification of the full pi-after-rho fixed-state space over the pinned EthLib declarations. The nearest work classifies different layers or restrictions: invariant differentials of the full linear layer including theta (four states), slice-invariant lambda states (four states), rho-pi bit-orbit classes, and chi/theta fixed states. This result is the unrestricted rho-pi layer: exact byte-periodic parametrisation, injectivity, and the exact count 2^72, which bounds every differential trail that is stationary through the rho-pi regrouping step.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1641 (open): exact invariant differentials of the Keccak linear layer, four fixed states",
+      "relationship": "Includes theta in the linear layer, leaving only four invariant states. This work removes theta and classifies the rho-pi layer alone: 2^72 states with an explicit byte-periodic parametrisation. Different map, different fixed space."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1768 (open): slice-invariant Keccak lambda frontier, fixed states exactly four",
+      "relationship": "Restricts to slice-invariant states, where the fixed space collapses to four states. This work is unrestricted: lane 0 is a free 64-bit lane and the 24-cycle contributes exactly one free byte."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #385 (closed): Keccak rho-pi orbit classification, 8 invariant classes of 192 positions",
+      "relationship": "Classifies bit-position orbits of rho-pi in a self-owned model. This work states the fixed-state classification directly over the pinned EthLib pi/rho/State declarations, with the byte-periodic lane parametrisation, injectivity and exact state count 2^72."
+    },
+    {
+      "reference": "keccak-theta-fixed-dichotomy-320 (credited, pq-theory research)",
+      "relationship": "Classifies theta-fixed states via column parity. Theta is not part of the map classified here; the rho-pi fixed space is governed by the accumulated rotation 40 on the 24-lane pi cycle."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #481 (closed): chi-layer order four, 2^320 fixed states",
+      "relationship": "Chi fixed states are row-constant slices. The rho-pi layer is linear and its fixed states are instead determined by one free lane and one free byte; no chi claim is made here."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trails: invariant differentials of the rho-pi regrouping layer",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak step mappings rho and pi",
+        "relationship": "Pinned declarations EthLib.Cryptography.Hash.Keccak.rho, .pi, .rotl and .State over which the root theorem is stated; rotation offsets and lane permutation are read from these definitions.",
+        "priority_evidence": "The EthLib step mappings and rotation offsets are the pinned upstream definitions; no priority for them is claimed. The fixed-state classification, byte-periodic parametrisation and count are proved here.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Searched the 480 credited research slugs, all open (404) and closed PR titles, and GitHub issue search (rho-pi invariant, lambda fixed, pi rho fixed, byte-periodic) on 2026-12-16; nearest neighbours are PR #1641, #1768, #385 and the credited theta-fixed dichotomy, distinguished in prior_art. Slug absent from research submissions and artifacts (404)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rho-pi-invariant-differential-classification.json",
+    "reproduce": "pnp check research/submissions/keccak-rho-pi-invariant-differential-classification.json; locally the assembled source (imports EthLib.Cryptography.Hash.Keccak and Mathlib.SetTheory.Cardinal.Finite prepended) compiles with Lean 4.36.0 --trust=0 exit 0 against EthLib 7e6e4b91 and Mathlib fc4f59e5, and #print axioms LambdaFixed.result = [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x19Cba26820787c43b72f78dC67318864c1a448d5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the rho-pi fixed-space classification, computed the 24-lane pi cycle and its accumulated rotation 40, designed the byte-periodic parametrisation B u (rep b) with injectivity and exact count 2^72, wrote the complete Lean proof over the pinned EthLib declarations, and ran the three-gate collision scan."
+  },
+  "limitations": "This classifies invariant differentials of the rho-pi regrouping layer only: theta, chi and iota are not included, so it is not a full-round invariant or trail-weight bound by itself. It gives the exact stationary space that a differential must lie in to pass rho-pi unchanged, complementing the theta-inclusive linear-layer classification. No sponge, circuit or signature claim is made."
+}
