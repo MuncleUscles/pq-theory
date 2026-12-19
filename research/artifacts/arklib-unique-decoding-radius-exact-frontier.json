@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.Basic.DecodingRadius"
+  ],
+  "source": "namespace Contribution\n\n/-- Summit T5 exact frontier for the pinned ArkLib unique decoding radius\n`Code.uniqueDecodingRadius` of a code `C` over a finite coordinate type,\nwith `t` the radius and `d` the pinned code distance `Code.dist C`, at\nevery parameter value with no hypotheses: an error weight `e` lies within\nthe radius iff `2 * e < d`, except for the degenerate distance-zero code\n(empty or singleton) where exactly `e = 0` lies within; the radius is zero\niff `d <= 2`; the parity dichotomy `2 * t = d - 1` (odd distance) or\n`2 * t + 2 = d` (even distance at least two) or `d = 0` holds, so the\nradius is the largest integer strictly below half the distance whenever\nthe distance is positive; any two codewords within the radius of one\nreceived word coincide, so decoding within the radius is unique; the next\nradius `t + 1` never satisfies the half-distance inequality, so the radius\nis sharp; and the radius is at most half the block length. -/\ntheorem arklib_unique_decoding_radius_exact_frontier\n    {ι F : Type} [Fintype ι] [DecidableEq F] (C : Set (ι → F))\n    (e : Nat) (u v w : ι → F) :\n    ∀ t d : Nat, t = Code.uniqueDecodingRadius C → d = Code.dist C →\n      (e ≤ t ↔ 2 * e < d ∨ (d = 0 ∧ e = 0))\n      ∧ (t = 0 ↔ d ≤ 2)\n      ∧ (2 * t = d - 1 ∨ 2 * t + 2 = d ∨ d = 0)\n      ∧ (v ∈ C → w ∈ C → hammingDist u v ≤ t → hammingDist u w ≤ t → v = w)\n      ∧ ¬ 2 * (t + 1) < d\n      ∧ t ≤ Fintype.card ι / 2 := by\n  intro t d ht hd\n  subst ht\n  subst hd\n  have hcard : Code.dist C ≤ Fintype.card ι := Code.dist_le_card C\n  unfold Code.uniqueDecodingRadius\n  refine ⟨by omega, by omega, by omega, ?_, by omega, by omega⟩\n  intro hv hw h1 h2\n  exact Code.eq_of_le_uniqueDecodingRadius C u hv hw h1 h2\n\nend Contribution\n",
+  "theorem": "Contribution.arklib_unique_decoding_radius_exact_frontier",
+  "dependencies": []
+}
