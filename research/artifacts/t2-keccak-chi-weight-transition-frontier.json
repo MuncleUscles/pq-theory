@@ -1,0 +1,7 @@
+{
+  "version": 2,
+  "imports": [],
+  "source": "namespace Contribution\ntheorem chi_weight_transition_frontier :\n    let chi : Nat → Nat := fun x => (x ^^^ ((31 ^^^ (((x <<< 4) ||| (x >>> 1)) &&& 31)) &&& (((x <<< 3) ||| (x >>> 2)) &&& 31))) &&& 31\n    let pc : Nat → Nat := fun n => ((List.range 5).map (fun k => (n >>> k) &&& 1)).sum\n    let adj : Nat → Nat := fun x => ((List.range 5).map (fun k => ((x >>> k) &&& 1) * ((x >>> ((k + 1) % 5)) &&& 1))).sum\n    (∀ x, x < 32 → (pc (chi x) = pc x + 1 ↔ pc x = 1 ∨ (pc x = 2 ∧ adj x = 1) ∨ (pc x = 3 ∧ adj x = 2))) ∧\n    (∀ x, x < 32 → (pc x = pc (chi x) + 2 ↔ pc x = 3 ∧ adj x = 1)) ∧\n    (∀ x, x < 32 → (pc x = 0 ∧ pc (chi x) = 0) ∨ (pc x = 1 ∧ pc (chi x) = 2) ∨ (pc x = 2 ∧ pc (chi x) = 2) ∨ (pc x = 2 ∧ pc (chi x) = 3) ∨ (pc x = 3 ∧ pc (chi x) = 1) ∨ (pc x = 3 ∧ pc (chi x) = 4) ∨ (pc x = 4 ∧ pc (chi x) = 3) ∨ (pc x = 5 ∧ pc (chi x) = 5)) ∧\n    (((List.range 32).filter (fun x => pc x = 2 ∧ pc (chi x) = 2)).length,\n     ((List.range 32).filter (fun x => pc x = 2 ∧ pc (chi x) = 3)).length,\n     ((List.range 32).filter (fun x => pc x = 3 ∧ pc (chi x) = 1)).length,\n     ((List.range 32).filter (fun x => pc x = 3 ∧ pc (chi x) = 4)).length) = (5, 5, 5, 5) := by\n  decide +kernel\nend Contribution\n",
+  "theorem": "Contribution.chi_weight_transition_frontier",
+  "dependencies": []
+}
