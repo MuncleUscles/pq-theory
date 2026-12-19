@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact EthLib KeccakBits ofString frontier - fiber is first-1600-bit agreement, length-1600 encoding bijective (formal)",
+  "claim": "Exact fiber frontier of the pinned EthLib KeccakBits state-string encoding ofString at ethereum/EthLib@7e6e4b91, cross with index, stateBit, xy and zcoord: ofString S = ofString T iff S and T agree on their first 1600 bits (missing bits read as false, every bit past 1600 dropped), and every KeccakBits state has exactly one length-1600 string encoding it, so the FIPS 202 section 3.1.2 encoding is bijective at length exactly 1600 and sharp above it.",
+  "novelty": "First declaration-level fiber classification of EthLib KeccakBits ofString on this track: the input-encoding fiber is exactly first-1600-bit agreement and the length-1600 restriction is a bijection onto states, proved through the coordinate inversion between index and stateBit. Neighbouring work covers the output readout (squeezeBytes), absorb blocks and padding; none states when two state strings encode the same state or that 1600 is the exact bijective length.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1929",
+      "relationship": "Open: squeezeBytes output frontier (equality iff first 8n state bits, recoverable iff n>=200). Output-readout face over outputByte/stateBit/squeezeBytes; this record is the input-encoding face over ofString, different declaration and direction, disclosed to bound the claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1856",
+      "relationship": "Open: KeccakBits absorb rate frontier (image, fibers, fixed points, block recoverable iff rate<=1600). Absorb-block injection face; this record has no rate or block and classifies the whole-string encoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1933",
+      "relationship": "Open: KeccakBits pad10*1 unique decodability (padded injective). MessageBits/padding face; this record does not involve padding or messageBits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1828",
+      "relationship": "Open: pad10*1 block frontier (paddingByte/blockCount/pad). Lane-sponge padding face, already occupied; not the ofString fiber."
+    }
+  ],
+  "research_direction": "T2 Keccak sponge foundations: exact state-string encoding laws beneath absorb and squeeze reasoning.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Models/KeccakBits.lean",
+        "title": "EthLib Cryptography.Proofs.Models.KeccakBits at 7e6e4b91",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "ofString, index, stateBit, xy, zcoord and State definitions proved over directly by import; no transcription.",
+        "priority_evidence": "EthLib pin 7e6e4b91 and FIPS 202 long predate this submission; the fiber theorem and its proof are original to this record."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/202/final",
+        "title": "FIPS 202 SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Normative source of the 1600-bit state-string encoding, section 3.1.2.",
+        "priority_evidence": "Published standard predates this submission."
+      }
+    ],
+    "discovery_basis": "Collision scans 2026-12-16: credited 353 slugs ofstring/keccakbits zero hits; bricks index full text ofString zero hits; GitHub repo-scoped quoted search ofString, ofstring, keccakbits-ofstring and state-string Keccak all total 0. Occupied neighbouring faces absorb (#1856), padding (#1828, #1933) and squeeze readout (#1929) were scanned and avoided, disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccakbits-ofstring-exact-fiber-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-keccakbits-ofstring-exact-fiber-frontier.json with OPEN_MATH_PROBLEM_DIR at the pq-theory main config and the pinned pnp tools; locally, prepend the artifact imports to the artifact source and run lake env lean --trust=0 in EthLib@7e6e4b91 (exit 0, axioms propext and Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE45819947B9888B023696C915321B9370bc695e2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target after credited, bricks and open collision scans, avoiding the occupied absorb, padding and squeeze faces; stated the exact ofString fiber and length-1600 bijection over pinned EthLib declarations; proved coordinate inversion and uniqueness; verified locally with lean --trust=0 and printed axioms."
+  },
+  "limitations": "Encoding-level result for the KeccakBits state string: it classifies when two strings encode the same state and the exact bijective length. Sponge absorb/squeeze behaviour, padding, permutation rounds and differential properties are out of scope and are not claimed."
+}
