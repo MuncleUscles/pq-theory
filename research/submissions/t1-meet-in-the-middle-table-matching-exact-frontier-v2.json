@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.1: exact meet-in-the-middle table-matching frontier: m+u=a+b, guarantee iff a+b>N sharp, pairs = fibre-product sum",
+  "claim": "Proves `MitmFrontier.result` (Lean 4.36, imports [] against the pinned pq-theory Policy v7 baseline: Lean 4.36.0, Mathlib@fc4f59e5, ArkLib@08dd9464, VCVio@27feb655, QuantumFoundations@5ecbeec2, PolyFun@ecbda703, CompPoly@ab99722d; root statement uses only core List constants, zero self-defined constants per noSelfDefsInStatement/baselineOnlyStatement) for two tables of intermediate values in a space of size N (the left table {F_{k1}(x)} and right table {F_{k2}^{-1}(y)} of a double-encryption / claw meet-in-the-middle search). With a, b the numbers of distinct values in the two tables, m the number of distinct matching values and u the number covered by at least one table: (1) the exact identity m + u = a + b, hence a + b <= m + N; (2) equality a + b = m + N holds iff the two tables jointly cover the whole intermediate space; (3) a match is guaranteed exactly past the threshold: a + b > N forces m >= 1, and whenever a + b <= N there exist tables of exactly those distinct sizes with m = 0, so the least balanced table size guaranteeing a match is pinned exactly (2k > N suffices, 2k <= N admits two disjoint k-tables); (4) with multiplicities, the number of matching key pairs between lists A, B equals both sum_{x in A} count_B(x) and exactly the fibre-product sum over v < N of count_A(v) * count_B(v); it is 0 iff the tables are disjoint, at most |A| * |B|, with equality iff every left value equals every right value; for duplicate-free tables it equals the distinct-match count m, and the distinct table sizes are recovered as counts. This is the classical table-matching endpoint companion to rung T1.1: the exact memory threshold at which a meet-in-the-middle / claw search is forced to produce a consistent key pair, with the exact false-pair count.",
+  "novelty": "Repaired resubmission of PR #2129 (same family, rejected at compile: the pinned pq-theory baseline has no EthLib module, and the root used self-defined count/pair constants). This version imports nothing, states the root purely with core List.filter/count/map expressions (zero self-defined constants), and keeps the exact iff package: counting identity m + u = a + b, coverage rigidity, sharp guarantee threshold by explicit prefix/interval tables of exact prescribed sizes, and the matching-pair fibre-product identity with both extremal characterisations as iffs, not one-sided bounds. Keyword search over research submissions and open PR titles gives no other table-matching frontier; the closest open neighbour #2389 is a product-form xor target-covering bound, a different theorem (see prior_art).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2129 (own earlier submission, slug t1-meet-in-the-middle-table-matching-exact-frontier, terminally rejected: unknown module prefix EthLib; root also used self-defined constants)",
+      "relationship": "Same mathematical family, repaired: EthLib anchor and import removed (pinned baseline is Mathlib/ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly, no EthLib), root statement fully inlined to core List expressions with zero self-defined constants, imports []. No credited result is duplicated; #2129 earned no credit."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2389 (duplex-sponge capacity meet-in-the-middle exact table-probe product frontier, anchored to ArkLib SpongeSize.C)",
+      "relationship": "Closest open neighbour: product-form bound M*T >= 2^C for xor covering of split capacity targets. It does not give the sum-form table-size guarantee threshold a+b>N, its sharpness, coverage rigidity, or the exact matching-pair fibre-product count; different model and theorem."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #1122 (claw-finding query-split exact frontier)",
+      "relationship": "Optimises the query split for candidate claw pairs. No table-size guarantee threshold, sharpness, coverage rigidity, or fibre-product pair count."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited slug a1-qrom-collision-bound-capped (rung T1.1)",
+      "relationship": "Quantum collision bound in the QROM. This is its classical meet-in-the-middle companion: exact deterministic matching threshold and false-pair count, no quantum model and no shared proof."
+    },
+    {
+      "reference": "W. Diffie and M. E. Hellman, New directions in cryptography, IEEE Trans. Inf. Theory 1976 (meet-in-the-middle discussion)",
+      "relationship": "Classical folklore: matching two intermediate tables is standard, but the exact iff package here is formalised in core Lean; no prior formalisation on this ledger."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS QROM strong unforgeability): rung T1.1 classical companion, exact MITM table-matching frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Meet-in-the-middle_attack",
+        "title": "Meet-in-the-middle attack",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Standard attack whose exact table-matching threshold and matching-pair count are classified here.",
+        "priority_evidence": "Diffie-Hellman 1976."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-meet-in-the-middle-table-matching-exact-frontier-v2.json",
+    "reproduce": "Run `pnp check research/submissions/t1-meet-in-the-middle-table-matching-exact-frontier-v2.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack (imports []: core Lean only, no pinned-library module needed); locally `lean --trust=0 proof.lean` exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7E8D3b55B4e30C8802E484087e9990BEC76cD4a2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the predicate/list table model of meet-in-the-middle matching, proved the counting identity and coverage rigidity, the sharp guarantee threshold by explicit prefix/interval tables, and the fibre-product matching-pair identity with extremal characterisations in core Lean 4.36; repaired the #2129 rejection by removing the non-baseline EthLib anchor and inlining the root statement to zero self-defined constants."
+  },
+  "limitations": "Deterministic table-matching result: tables are abstract sets/lists of intermediate values in a space of size N; no probabilistic false-positive expectation, no query-complexity or quantum claw bound, and nothing about Keccak-f round behaviour, sponge security or a leanXMSS instantiation is claimed. Sharpness tables are explicit prefix/interval value sets, showing the threshold cannot be improved for arbitrary tables."
+}
