@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1: QROM two-point joint law outside query support S is tr/|Y|^2, diagonal cliff tr/|Y| or 0",
+  "claim": "Summit T1.1 (quantum collision bound), stated directly over the pinned VCVio declarations Quantum.qromSpec, Quantum.qromEvalDistMap, Quantum.QueriesWithin and QuantumComp.Lossless. Let X, Y be finite types with Y a finite additive group, x a lossless quantum program against the additive QROM oracle for a uniform random H : X -> Y, rho its input substate, and S a set of inputs. Assume every oracle call of x, for every H, receives an operator supported on query inputs in S (QueriesWithin I x S H rho for all H), so x may make arbitrarily many adaptive queries inside S. For two points a, b outside S and prescribed values y, z in Y, the joint probability of H a = y and H b = z is exactly tr(rho)/|Y|^2 when a != b. On the diagonal a = b the joint law collapses: it is tr(rho)/|Y| if y = z and 0 if y != z. The formal statement is the cross-multiplied form |Y|^2 * Pr[H a = y and H b = z] = tr(rho) off the diagonal, |Y| * tr(rho) on the consistent diagonal, and 0 on the inconsistent diagonal, with no dependence on the number of queries inside S. The proof translates H independently at the two outside points a and b; each translation agrees with H on S, exactly one pair of translations hits prescribed values at distinct points, exactly |Y| pairs hit a consistent diagonal value, and none hit an inconsistent one. This is the sharp two-point baseline underneath the T1.1 collision and second-preimage bounds: values at two unqueried points are jointly uniform and independent, and the only exception is the diagonal identification of the two points.",
+  "novelty": "Upstream VCVio proves the zero-query single-point guessing law and EqOn invariance of joint post-states for programs querying within S, but does not state a two-point joint law at points outside S for a program querying inside S. Credited neighbours are fixed-finset unqueried multicollision and injectivity laws (all values on a fixed unqueried set equal, or pairwise distinct) and q-query collision/preimage upper bounds with polynomial-in-q factors; none gives the exact joint probability of prescribed values at two outside points together with the diagonal dichotomy a = b (consistent values collapse to the one-point law, inconsistent values have probability zero). Operation-name and title-concept searches (two-point QROM joint law, joint law outside query support, prescribed values outside support exact, diagonal cliff QROM) over open, closed and merged pq-theory PRs return no same statement. The new step is independent translation of H at the two outside points and exact counting of the translation pairs, giving an equality with an explicit diagonal cliff rather than a bound or an all-equal/all-distinct finset event.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Model.lean",
+      "relationship": "Pinned upstream VCVio QROM model: qromEvalDistMap, QueriesWithin and the additive oracle runtime. Upstream gives zero-query single-point guessing and EqOn leaf-weight invariance, not the two-point joint law outside S with its diagonal dichotomy proved here by independent point translations."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1008.0931",
+      "relationship": "Random Oracles in a Quantum World (Boneh et al.): defines the QROM. The present result is the exact joint distribution of values at two points outside the query support of an arbitrary lossless program querying inside S, a baseline for collision and second-preimage bounds."
+    }
+  ],
+  "research_direction": "Summit T1.1: exact two-point joint law at points outside the query support S, with diagonal cliff.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1008.0931",
+        "title": "Random Oracles in a Quantum World",
+        "authors": [
+          "Dan Boneh",
+          "Ozgur Dagdelen",
+          "Marc Fischlin",
+          "Anja Lehmann",
+          "Christian Schaffner",
+          "Mark Zhandry"
+        ],
+        "relationship": "Defines the quantum random-oracle model in which H is uniform and queried in superposition; here the joint law at two points outside the query support S is exactly uniform with a diagonal cliff.",
+        "priority_evidence": "Classical QROM reference; no discovery claimed for the model. The exact two-point outside-support joint-law formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying qromSpec, qromEvalDistMap, QueriesWithin and the EqOn joint-post-state invariance used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the translation-averaging exact law is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-16: operation-name searches (QueriesWithin collision, qromEvalDistMap collision exact) and title-concept searches (cross-boundary collision QROM, collision outside query support, straddling collision oracle support, inside outside support collision exact) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states the exact collision probability for a leaf-dependent pair straddling the query support."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t11-qrom-two-point-outside-support-joint-law.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromTwoPointOutside.main; Lean 4.36.0 compile against pinned VCVio (VCVio.Quantum.Oracle.Model) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only lossless programs whose every call is supported inside S for every oracle H (QueriesWithin for all H) and two fixed points outside S are treated. Leaf-dependent reported points, points inside S, and lossy programs are not treated; the exact value is for prescribed values at the two fixed outside points."
+}
