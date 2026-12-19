@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact KeccakBits pad10*1 unique-decodability frontier - padded injective at every positive rate, least-multiple length",
+  "claim": "Over the pinned EthLib KeccakBits model (EthLib@7e6e4b91, EthLib.Cryptography.Proofs.Models.KeccakBits: byteBits, messageBits, padding, padded), Contribution.result proves with no hypotheses beyond a positive bit rate r: (1) padding length is between 2 and r+1 and equals 2 iff r divides len+2; (2) exact fibers: padding r a = padding r b iff (a+2)%r=(b+2)%r; (3) padded length is the least multiple of r that is at least 8*msg.size+2 (it is a multiple of r, lies in [8*msg.size+2, 8*msg.size+2+r), and no smaller multiple of r reaches 8*msg.size+2); (4) padded r is injective at every positive rate, so pad10*1 is uniquely decodable and distinct messages never share a padded bit string; (5) messageBits is injective with length exactly 8*msg.size. The sponge input encoding therefore loses no information before absorption at any rate, with padding overhead exactly classified.",
+  "novelty": "Dedupe 2026-12-16: research branch head 7cb37dbf has 480 submission slugs, none for KeccakBits padding/padded/messageBits; live bricks index (478 indexed) matches 0 for messageBits, byteBits, padded, ofString and pad10 sponge padding; GitHub PR search in MuncleUscles/pq-theory returns 0 for messageBits, byteBits, paddedBlock, absorbAll KeccakBits, pad10 unique decodability and messageBits injective, and the only KeccakBits PRs are open #1929 squeezeBytes (output readout) and #1856 absorb (rate-block XOR), complementary pinned functions. Byte-level pad frontier open #1828 classifies lane-implementation paddingByte/padding length and endpoint bytes; it does not prove unique decodability of the bit-model padded map, its exact padding fibers, or messageBits injectivity, which are the subject here.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1828 (open): exact pad10*1 block frontier of pinned EthLib Keccak sponge (paddingByte/padding/pad/blockCount, lane implementation)",
+      "relationship": "Byte-rate padding length, block count and endpoint bytes. This result is the bit-model KeccakBits padding/padded/messageBits: exact fibers, least-multiple padded length at arbitrary bit rate, and injectivity (unique decodability), none of which #1828 states."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1929 (open) KeccakBits squeezeBytes frontier and PR #1856 (open) KeccakBits absorb rate frontier",
+      "relationship": "Output readout and absorb-map classifications of the same pinned model. This is the input-side encoding classification: messageBits and padded injectivity with exact padding fibers, a different pinned function and mechanism."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #459 (open): pad10*1 suffix domain-separation dichotomy",
+      "relationship": "Abstract suffix ambiguity for sponge padding. Here the pinned EthLib bit padding itself is classified and proved uniquely decodable at every positive rate, with no suffix or domain-separation claim."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge input encoding: pad10*1 unique decodability frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned KeccakBits byteBits/messageBits/padding/padded definitions after three-gate dedupe 2026-12-16 (480 research slugs, 478 bricks 0 matches for the symbols, 363 open PRs on base research plus GitHub search 0 for messageBits/byteBits/padded unique decodability). Key step: reversing the padded string exposes true :: 0^k :: true :: reverse message bits, so the zero run length and message bits are recoverable, giving injectivity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-5-keccakbits-pad10-unique-decodability-frontier.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['EthLib.Cryptography.Proofs.Models.KeccakBits']: lean --trust=0 on the artifact source; exit 0 locally against an identical-definition stub, axioms propext, Classical.choice and Quot.sound; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream KeccakBits definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms propext, Classical.choice and Quot.sound."
+  },
+  "limitations": "Bit-model sponge input encoding only: no claim about the permutation, absorb/squeeze security, indifferentiability, or a distinguisher bound; rates are arbitrary positive bit rates, including rates not used by Keccak-256/512."
+}
