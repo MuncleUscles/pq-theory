@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly Reed-Solomon out-of-domain evaluation fibre exact dichotomy - bound iff k<=n or in-domain, every value past threshold",
+  "claim": "For the pinned CompPoly Reed-Solomon encoder over Rat, a domain D of D.n distinct points, messages of length k and a query point z: the codeword list is messagePoly msg evaluated on the domain, and the value (messagePoly msg).eval z is determined by the codeword encode D msg for all messages iff k <= D.n or z lies in the domain. Past the threshold, when z is outside the domain and D.n < k, every rational value t occurs in every codeword fibre: some msg' with encode D msg' = encode D msg has (messagePoly msg').eval z = t, by adding a scalar multiple of the domain vanishing polynomial padded to length k. In the determined regime the fibre value is a singleton, and an in-domain value occurs in the codeword list. The threshold is sharp at k = D.n + 1.",
+  "novelty": "Prior CompPoly encoder results classify the kernel and injectivity of encode itself and the Gao decoder radius. This submission classifies a different observable: evaluation at an arbitrary query point z as a function of the codeword. The exact dichotomy is that this out-of-domain evaluation is bound by the codeword iff k <= D.n or z is in the domain, and otherwise the fibre attains every rational value, so no out-of-domain query can be soundly bound past k = D.n. Three-gate search on 2026-12-19 found no ood-evaluation or evaluation-fibre hits in credited slugs, bricks, or open+merged PR titles.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2201 (open): CompPoly Reed-Solomon encode exact fiber frontier, locator-multiple kernel, injective iff k<=n, surjective iff n<=k",
+      "relationship": "Closest encoder-fibre result: it classifies fibres of encode itself. Here the classified observable is evaluation at a query point z inside a codeword fibre, with the exact determined-versus-every-value dichotomy and sharp k = D.n + 1 threshold; encode injectivity alone does not state which fibre values occur."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2241 (open): CompPoly RS encode kernel exactly, zero word iff messagePoly is a vanishing-polynomial multiple, threshold k = n sharp",
+      "relationship": "Kernel characterization of the zero fibre. This submission uses vanishing-polynomial multiples to show every out-of-domain value occurs in every fibre past the threshold, and proves the converse determination iff, for arbitrary z and arbitrary fibre."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2216 (open): CompPoly Gao decoder exact radius frontier, refusal iff farness, recovery within radius",
+      "relationship": "Decoder radius frontier for correcting errors. No decoder is modelled here; the result is the exact information-theoretic binding of an out-of-domain evaluation by a codeword, the query-side fact proximity tests rely on."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly Reed-Solomon out-of-domain evaluation fibre exact dichotomy, sharp k = D.n + 1 threshold",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Background only for the sponge/proximity-testing setting in which out-of-domain queries bind a committed polynomial. The mathematical content here is the exact fibre dichotomy for the pinned CompPoly Reed-Solomon encoder: determination iff k <= D.n or the query point is in the domain, and every value attained in every fibre otherwise.",
+        "priority_evidence": "Classical Reed-Solomon evaluation-code theory; the pinned-function fibre dichotomy is formalized here."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-19 with candidate_scan.py on MuncleUscles/pq-theory: 541 credited slugs, 2322 PRs (353 open), bricks index. Keywords ood-evaluation and evaluation-fibre/fiber: zero hits at all three gates. Closest hits #2201 encode fibre frontier, #2241 encode kernel, #2216 Gao decoder radius; none states the out-of-domain evaluation determined-versus-every-value dichotomy."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-ood-evaluation-fibre-dichotomy-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-ood-evaluation-fibre-dichotomy-exact.json --lean. Locally the proof compiles with Lean 4.36.0 --trust=0 against CompPoly oleans, imports [CompPoly.Univariate.ReedSolomon], and #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans, theorem statement with baseline-only constants, complete Lean proof (coefficient-list root bound, vanishing-polynomial fibre construction, messagePoly/encode bridge), local Lean 4.36.0 --trust=0 compilation and axiom check, and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The encoder is the pinned CompPoly Reed-Solomon encoder over Rat, for every domain, message length and query point, with no hypotheses. Rat is the characteristic-zero stand-in field: every step is field algebra plus the root bound, and the dichotomy threshold k = D.n + 1 is field-independent. No decoder, proximity gap, or soundness probability is claimed; this is the exact deterministic binding fact for one out-of-domain evaluation."
+}
