@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly coset NTT interpolate exact shift frontier - recovery, injectivity and degree-<n image iff g != 0 or n = 1",
+  "claim": "Theorem Contribution.coset_interpolate_shift_frontier (Lean 4.36.0, import CompPoly.Univariate.NTT.Coset from pinned CompPoly ab99722d). For a field R, a radix-2 NTT domain D of size n = 2^logN, and a coset shift g : R, the pinned CompPoly CPolynomial.NTT.Coset.interpolate D g (inverse-NTT interpolation of natural-order values on the FRI/low-degree-extension coset g*<omega>, upstream proved correct only under g != 0) has an exact operating frontier at g = 0, in three iff components, each equivalent to g != 0 or n = 1: (1) node recovery: for every value vector and index k, evaluating interpolate D g values at the coset node g*omega^k returns values.get k; (2) interpolate D g is injective on value vectors; (3) every computable polynomial of degree < n is in the image of interpolate D g. Sharpness at the collapsed shift is explicit: interpolate D 0 values is exactly the constant polynomial C (nInv * sum of values), so for n >= 2 all coset nodes coincide at 0, the delta vectors at indices 0 and 1 collide, and X is missed; the n = 1 domain is the sole exception, where the single node still recovers. No side hypotheses.",
+  "novelty": "New exact classification for the pinned CompPoly Coset.interpolate itself. Upstream proves only the sufficient direction under g != 0 (eval_interpolate_node, interpolate_eq_interpolate); necessity of g != 0 (modulo the n = 1 exception), the injectivity threshold, the degree-<n image threshold, and the explicit collapsed value C (nInv * sum values) at g = 0 are not upstream. Three-gate check 2026-12-18: pq-theory research branch 499 submission + 499 artifact slugs have zero coset-interpolate/ntt hits (coset hits are additive/FRI folding results about different objects); bricks index (494 indexed, live) matchedCount 0 for Coset.interpolate, evalOnCoset and NTT.Coset; GitHub issue/PR search on MuncleUscles/pq-theory returns 0 for Coset.interpolate and evalOnCoset across open, closed and merged, and code search likewise 0. Nearest neighbours are distinguished in prior_art. Refreshed 2026-12-19 before second-slot submission: research-branch submission and artifact slug paths both return 404; GitHub issue/PR search returns 0 for Coset.interpolate, evalOnCoset, coset_interpolate_shift_frontier, the slug and interpolate_shift; code search likewise 0 for Coset.interpolate, evalOnCoset and the theorem name; live bricks index (generated 2026-12-19T11:33Z, 3521 bricks) has 0 hits for Coset.interpolate, evalOnCoset, NTT.Coset and coset_interpolate_shift. Nearest neighbours #2187 (open) and #2201 (closed unmerged) remain distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/NTT/Coset.lean",
+      "relationship": "Pinned upstream definition of NTT.Coset.interpolate and its one-directional correctness under g != 0 (eval_interpolate_node, interpolate_eq_interpolate). This candidate proves that hypothesis is also necessary except when n = 1, computes the collapsed interpolant at g = 0 exactly, and extends the frontier to injectivity and the degree-<n image, which upstream does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2187, comppoly-interpolatepow-order-frontier (own pipeline, open, queued-for-worker; refreshed 2026-12-19)",
+      "relationship": "Exact order threshold n <= orderOf omega for the different pinned function CLagrange.interpolatePow on roots-of-unity nodes. Different function, different parameter (domain size vs order, not coset shift), different collapse mechanism (node collision past the order vs coset collapse at g = 0); it does not classify Coset.interpolate."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2201, CompPoly Reed-Solomon encode exact fiber frontier (closed, unmerged; refreshed 2026-12-19)",
+      "relationship": "Fiber/injectivity/surjectivity frontier for ReedSolomon.encode by k vs n. Different pinned function (encoder, not coset inverse-NTT interpolation) and different threshold; it does not determine when Coset.interpolate recovers, is injective, or hits degree-<n polynomials."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited fri-coset-folding-soundness / t5-rs-coset-folding-multiround-iopp-soundness",
+      "relationship": "FRI coset-folding soundness for abstract folding operators. They do not mention the pinned CompPoly Coset.interpolate implementation or its g = 0 collapse frontier."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity/FRI: exact coset-shift operating envelope of pinned CompPoly coset NTT interpolation.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/NTT/Coset.lean",
+        "title": "CompPoly NTT.Coset.interpolate and eval_interpolate_node, pinned CompPoly ab99722d",
+        "relationship": "Pinned upstream declaration substantively determining the statement: interpolate on coset nodes g*omega^k and the g != 0 hypothesis in its correctness lemmas are exactly what is classified.",
+        "authors": [
+          "Verified-zkEVM CompPoly contributors"
+        ],
+        "priority_evidence": "Pinned upstream source at CompPoly ab99722d (live pq-theory policy v7 stack, protocol 6789310b, verified 2026-12-19); three-gate search 2026-12-18 refreshed 2026-12-19 found no Coset.interpolate card, brick, code hit, or PR."
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check 2026-12-18, refreshed 2026-12-19 (research slug submission+artifact 404; GitHub open+closed+merged PR search and code search for Coset.interpolate/evalOnCoset/theorem name/slug: zero hits; live bricks index generated 2026-12-19T11:33Z, 3521 bricks: zero hits; nearest neighbours #2187 open interpolatePow frontier and #2201 closed-unmerged encode frontier distinguished in prior_art). Live policy verified 2026-12-19: main .open-math/open.json protocol 6789310bef685a028fe1d16211f234aecf466297, open-policy sha256 45d4a2302eabcd74b2006f870648a4b384f046eacd43843e38ade2c5e69e8795 identical to local, CompPoly prefix pinned ab99722d732540d50314d07589c202266ed0b845, so import CompPoly.Univariate.NTT.Coset is in the live stack."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-coset-interpolate-shift-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/comppoly-coset-interpolate-shift-frontier.json --lean; locally the same source compiles under Lean 4.36.0 (--trust=0, warningAsError) with axioms exactly propext, Classical.choice, Quot.sound, and passes nanoda precheck."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C06A9ec18D1da05498d669C0394f37f418C132",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the three-component exact shift frontier for pinned CompPoly Coset.interpolate, ran the three-gate duplicate check (research slugs, bricks, open+closed+merged PR and code search), proved the g = 0 collapse formula interpolate D 0 values = C (nInv * sum values) coefficientwise from the pinned scale/inverse definitions, necessity via delta-vector collision and the missed polynomial X, sufficiency via upstream node recovery and Lagrange uniqueness, and assembled the local candidate with AI agent assistance."
+  },
+  "limitations": "The frontier is about the pinned Coset.interpolate implementation on a radix-2 NTT domain; it does not bound FRI soundness, proximity gaps, or list-decoding radius, and makes no claim for additive cosets or non-radix-2 domains. At g = 0 the interpolant is the constant C (nInv * sum values); no recovery is claimed there for n >= 2."
+}
