@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: injective alphabet embeddings preserve the maximised list size Lambda exactly, outside-image centres included",
+  "research_direction": "Summit T5 RS proximity/list decoding: exact list-size Lambda invariance under injective alphabet embeddings for arbitrary codes and radii.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (module ArkLib.Data.CodingTheory.ListDecodability), for every finite coordinate type, every alphabets A and B, every injective symbol map e : A -> B, every code C of words over A and every real radius delta, the maximised list size of the image code (fun c => e o c) '' C over B equals that of C exactly: Code.Lambda ((fun c => e o c) '' C) delta = Code.Lambda C delta. No surjectivity hypothesis on e, no finiteness hypothesis on either alphabet or on C, and no restriction on delta. Centres over B outside the image of e do not create larger point lists: pulling a centre back coordinatewise through e (arbitrarily where a coordinate has no preimage) gives a centre over A whose disagreement set with any codeword is contained in the disagreement set of the original centre with the embedded codeword, so each point list of the image code injects into a point list of C, while embedded centres attain the lists of C. The pinned library proves only the one-sided injective-symbol-map bound into a containing code (Code.Lambda_le_of_injective_comp) and exact invariance under reindexing coordinates (Code.Lambda_comp_equiv); exact invariance under embedding the alphabet, with the outside-image centres shown harmless, is not stated there. List-size bounds therefore transfer to every injective alphabet embedding of a code with no loss at any radius.",
+  "novelty": "Dedup 2026-12-20 live: GitHub search in MuncleUscles/pq-theory (type:pr, incl. closed) for Lambda_le_of_injective_comp, encard_closeCodewordsRel_le_of_injective_comp, encard_closeCodewordsRel, Lambda_comp_equiv, 'alphabet bijection Lambda' and 'Lambda equality relabel' each return 0; 'injective alphabet Lambda' returns only open #2643 (interleaving rows over a finite field, affine-plane criterion, different statement); 'symbol map Lambda' 0. Research-branch submission slugs (649) contain no symbol/alphabet/injective-embedding item (nearest list-size slugs are RS-specific) and this slug's contents API returns 404 (empty). Live bricks.json (generated 2026-12-20T12:12:34Z, 3870 bricks): Lambda_le_of_injective_comp 0, encard_closeCodewordsRel 0, 'injective alphabet' 0, 'symbol map' 0, Lambda_comp_equiv 0; closeCodewordsRel occurs only inside an unrelated curve-decodability brick. The pinned SymbolMap module states only the one-sided bound and remarks equality for a bijection carrying one code onto the other; the injective (non-surjective) exact equality, where centres outside the image must be pulled back, is not stated in the pinned library.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/SymbolMap.lean",
+      "relationship": "Pinned Code.Lambda_le_of_injective_comp / encard_closeCodewordsRel_le_of_injective_comp: one-sided bound Lambda C <= Lambda D for an injective symbol map into a containing code D, with a doc remark that a bijection carrying one code onto the other gives equality. Here e is merely injective, D is exactly the image code, and equality holds despite centres outside the image; that direction is proved by coordinatewise pullback of centres, not by applying the pinned bound to an inverse (none exists)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability.lean",
+      "relationship": "Pinned Code.Lambda / closeCodewordsRel / mem_closeCodewordsRel_iff / Lambda_le_iff_forall_encard_le / encard_closeCodewordsRel_le_Lambda used in the proof, and Code.Lambda_comp_equiv (exact invariance under reindexing coordinates). This result is the alphabet-side invariance, a different transformation: coordinates are fixed and symbols are embedded."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2643",
+      "relationship": "Open competitor PR: exact affine-plane criterion for interleaving rows to preserve worst-case list size over scalar linear codes over a finite field. Different transformation (interleaving, linear codes, threshold criterion); no injective alphabet embedding of an arbitrary code is stated there."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "For a centre g over B, pull back coordinatewise through the injective e, choosing an arbitrary default word where g i has no preimage. The pulled-back centre disagrees with a codeword c only where g disagrees with e o c, so the image point list around g injects (via the pullback, which is the identity on embedded codewords) into the point list of C around the pulled-back centre; embedded centres e o f attain every list of C. The empty-word-space case is vacuous."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-injective-alphabet-embedding-lambda-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-injective-alphabet-embedding-lambda-exact.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned declaration shapes (see candidate README); axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: Code.Lambda ((fun c => e o c) '' C) delta = Code.Lambda C delta for every injective alphabet map e, arbitrary code C and real radius delta, via coordinatewise pullback of centres and disagreement-set containment.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The symbol map must be injective; for non-injective e list sizes can collapse or grow and no claim is made. The statement is the exact Lambda equality itself; pointwise point-list equalities for centres outside the image are false in general and are not claimed (only the injection into a pulled-back list)."
+}
