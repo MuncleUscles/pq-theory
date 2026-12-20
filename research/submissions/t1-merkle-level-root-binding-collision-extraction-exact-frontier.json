@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Merkle level-root binding exact frontier - equal roots force equal levels or a pair-hash collision, root injective iff pair hash injective",
+  "claim": "Contribution.result over pinned ArkLib MerkleTree.rootOfLevel and MerkleTree.parents (ArkLib@08dd9464), the level computation underlying XMSS-style Merkle authentication. (1) Collision extraction dichotomy: for every height k, digest levels x y : Vector D (2^k) and pair hash h : D -> D -> D, rootOfLevel h k x = rootOfLevel h k y implies x = y or an explicit collision h a b = h a' b' with a != a' or b != b'. (2) Sharp injectivity frontier: the root map is injective at every height iff h is injective as a binary function (h a b = h a' b' implies a = a' and b = b'). So Merkle root binding for the pinned level equations is exactly pair-hash collision resistance: no root-level binding failure exists without a concrete pair-hash collision, and pair-hash injectivity is also necessary, already at height 1.",
+  "novelty": "Three-gate check 2026-12-20: (1) credited research slugs on the research branch (645 artifacts): no level-root, root-binding or collision-extraction family; nearest Merkle slugs are t1-merkle-recovery-halfpreimage-exact-frontier (VCVio recovery, merged #2595), qrom-adaptive-merkle-path-binding and merkle-root-fresh-separation (QROM probability bounds, different objects). (2) GitHub PR search in MuncleUscles/pq-theory: 'rootOfLevel' 0, 'MerkleTree.parents' 0, 'pathOfLevel' only #2306 (nodeOfLevel ancestor block-dependence, verification passed, merit rejected; it does not state root binding or collision extraction). (3) Upstream ArkLib MerkleLevels proves only getElem_parents, nodeOfLevel_zero/succ/top and pathOfLevel_eq; it has no binding, injectivity or collision-extraction statement for rootOfLevel. The exact dichotomy and the iff injectivity frontier are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2306",
+      "relationship": "Ancestor block-dependence over MerkleTree.nodeOfLevel: agreement on a leaf block forces ancestor equality and every block leaf can move it. Different statement: dependence locality of one ancestor, not root binding; no collision extraction and no injectivity iff for rootOfLevel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2595",
+      "relationship": "Merged VCVio Merkle recovery half-preimage frontier (support, factor 2, resolver stability). Different upstream object (VCVio recovery) and probabilistic content; no deterministic binding dichotomy for ArkLib level roots."
+    },
+    {
+      "reference": "pq-theory credited slug qrom-adaptive-merkle-path-binding",
+      "relationship": "QROM adaptive path-binding probability bound. A quantum query bound, not the exact deterministic frontier: here equal roots at any height yield an explicit pair-hash collision or equal levels, with no oracle or probability."
+    },
+    {
+      "reference": "ArkLib.Data.Hash.MerkleLevels rootOfLevel/parents/getElem_parents (Verified-zkEVM/ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013)",
+      "relationship": "Upstream definitions anchoring the statement and the parent equation. Upstream proves no binding/injectivity/collision-extraction result; the dichotomy and iff are proved here by height induction."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM: exact Merkle root binding / collision extraction for pinned ArkLib level equations",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://raw.githubusercontent.com/Verified-zkEVM/ArkLib/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Hash/MerkleLevels.lean",
+        "title": "ArkLib Merkle level equations",
+        "relationship": "Defines MerkleTree.parents, rootOfLevel, root, sibling, pathOfLevel and nodeOfLevel, the upstream declarations anchoring every clause.",
+        "priority_evidence": "Policy v7 pin in pq-theory .open-math/open-policy.json lists ArkLib 08dd9464; MerkleLevels.lean defines rootOfLevel by iterating parents and proves getElem_parents only, with no binding statement.",
+        "authors": [
+          "ArkLib Contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Scouted 2026-12-20 after the affine-combiner agreement-loss card was merit-rejected: the replacement had to use upstream structure itself on a ladder. MerkleLevels is the pinned level computation behind XMSS Merkle authentication, yet PR searches for rootOfLevel and MerkleTree.parents are zero and upstream has no binding theorem. Height induction gives the exact frontier: a root equality either descends to equal parent levels (then a differing leaf coordinate exhibits a pair-hash collision at its parent) or already yields a collision below; height 1 shows pair-hash injectivity is necessary."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-level-root-binding-collision-extraction-exact-frontier.json",
+    "reproduce": "Hosted Lean verification on the PR after the signed claim is submitted (6 checkers, pinned Policy v7 stack), plus Open-Mathematics-Check static preflight. Locally compile-checked with Lean 4.36.0 --trust=0 against a same-shape stub of MerkleTree.parents/rootOfLevel/getElem_parents with signatures checked against ArkLib@08dd9464: exit 0, no sorry/native_decide/bv_decide, axioms propext/Classical.choice/Quot.sound, no candidate definitions in the root statement, no import lines in the artifact source, private declarations 0, triviality probe 0/2 parts fallen. The imported module ArkLib.Data.Hash.MerkleLevels has a same-track artifact (#2306) whose independent verification passed, proving its olean exists in the verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb3B5B5c3fAE43c33eC1bc1AA1dc41669F4dF2905",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "Muse app",
+      "effort": "default"
+    },
+    "contributions": "Original Lean proof of the exact binding frontier for pinned ArkLib MerkleTree.rootOfLevel: collision extraction dichotomy at every height and root injectivity iff pair-hash injectivity. Three-gate crowding checked 2026-12-20."
+  },
+  "limitations": "The dichotomy is deterministic and exact for the level root over a fixed pair hash: it extracts a collision but does not bound the probability of finding one in QROM/QRPM, nor does it treat leaf hashing, tweaks/address tags, or multi-tree hypertree composition. Injectivity of a concrete hash is not claimed; the iff shows root binding at every height is equivalent to pair-hash injectivity, so any binding failure is exactly a pair-hash collision."
+}
