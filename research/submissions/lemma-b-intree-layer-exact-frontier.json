@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The in-tree hypothesis of VCVio duplex Claim 3, discharged: a permutation's depth-L in-tree has at most L + 1 capacities",
+  "research_direction": "Summit T1 (QROM/QRPM duplex sponge): the in-tree counting of Lemma B and the bad-output bound of Lemma D, Claim 3, of VCVio#1547",
+  "claim": "TreeExact.inTree_layer_count settles the layer counting of Lemma B of the pinned VCVio duplex analysis (VCVio#1547, RandomFunctionInTree.lean and DuplexSplit.lean) and uses it to discharge a hypothesis of Lemma D, Claim 3. (1) The pinned bound card_inTreeOf_le is never strict: for every map F on capacities, every start c and every depth L, the in-tree has exactly the sum of its layer sizes. (2) card_badOutputs_le takes hM, that every depth-L in-tree has at most M elements, as a hypothesis its caller must supply, and the pinned development supplies it nowhere; for an injective capacity map, the permutation model the duplex is instantiated at, (inTree split f L c).card is at most L + 1, so the bound may be instantiated with M = L + 1 and needs no further argument. Both parts are over the pinned definitions, with no candidate-defined declarations.",
+  "novelty": "The pinned counting step for the in-tree is card_inTreeOf_le, an inequality: the in-tree is at most the sum of its layers. The proof here rests on the observation that the inequality is never strict. The module's own exploration invariant places each new layer in the complement of the tree built so far, so the union in inTreeOf_succ_eq is disjoint and the count is an identity, and the same invariant makes all layers pairwise disjoint, so they partition the in-tree rather than cover it. Injectivity then collapses each layer to at most one capacity, by induction through the layer recursion, and the partition turns that into the stated bound on the whole in-tree. The value is downstream: it closes the one hypothesis that stands between card_badOutputs_le and an unconditional bad-output bound in the permutation model, which the pinned library leaves open.",
+  "limitations": "This bounds the size of one combinatorial object; it is not a quantum result and closes no enrolled milestone. Injectivity of the capacity map is essential and is not automatic for a general f: for a non-injective map a layer may hold many capacities and the bound fails. It does not improve the moment or tail bounds of the module, and it does not touch the other hypotheses of Claim 3. Supporting lemmas in the source, the layer decomposition and the disjointness statements, are proof steps and are not part of the claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of inTreeOf, layer, inTree, capMap and card_inTreeOf_le; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/aryaethn/leanvm-pq-soundness",
+      "relationship": "Aria Naraghi, Post-quantum soundness of leanVM, draft v0.10, section 7.8, Lemma B: the source of the in-tree layer counting whose exact form is proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Checked whether the union in card_inTreeOf_le can overlap, found that the module's own exploration invariant forbids it, and so proved the identity; then followed the partition through to the permutation case and to Claim 3's in-tree hypothesis."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the exact law and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/lemma-b-intree-layer-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/lemma-b-intree-layer-exact-frontier.json --lean"
+  }
+}
