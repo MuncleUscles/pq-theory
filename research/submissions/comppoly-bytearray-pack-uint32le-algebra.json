@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Exact serialization/deserialization algebra of CompPoly ByteArray.Pack little-endian UInt32 accessors",
+  "claim": "Proves Contribution.result directly over pinned CompPoly.Data.ByteArray.Pack (CompPoly@ab99722d): (1) out-of-bounds laws getUInt32LE! off = 0 and setUInt32LE! off v = a whenever a.size < off + 4; (2) exact last-write-wins overwrite law (a.setUInt32LE! off v1).setUInt32LE! off v2 = a.setUInt32LE! off v2 for all offsets; (3) exact commutativity of disjoint 4-byte writes o1 + 4 ≤ o2 ∨ o2 + 4 ≤ o1; (4) exact put-get idempotence a.setUInt32LE! off (a.getUInt32LE! off) = a in bounds; (5) exact write injectivity iff a.setUInt32LE! off v1 = a.setUInt32LE! off v2 ↔ v1 = v2 in bounds; (6) exact bounds-checked getUInt32LE/setUInt32LE and USize ugetUInt32LE/usetUInt32LE round-trip laws.",
+  "novelty": "Pure-Lean 4.36.0 completion of the lens/state-monad laws (PutPut, PutGet, DisjointComm, WriteInjectivity, OOB safety, USize/Nat round-trips) for CompPoly.Data.ByteArray.Pack little-endian word accessors used in hash/sponge/field serialization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Data/ByteArray/Pack.lean",
+      "relationship": "Upstream pinned module proving size preservation, GetPut, and disjoint read-after-write; omits PutPut, PutGet, disjoint write commutativity, OOB laws, and write injectivity iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2914",
+      "relationship": "Studies Keccak XOF squeeze byte laws rather than CompPoly ByteArray.Pack little-endian UInt32 lens algebra."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2885",
+      "relationship": "Studies Keccak absorb rate-0 erasure rather than packed UInt32LE ByteArray accessor laws."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2897",
+      "relationship": "Studies Merkle query encoding injectivity rather than ByteArray.Pack little-endian word serialization injectivity."
+    }
+  ],
+  "research_direction": "Summit T2: machine-checked word-packing and byte-serialization foundations over pinned CompPoly@ab99722d.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Data/ByteArray/Pack.lean",
+        "title": "CompPoly.Data.ByteArray.Pack",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Upstream pinned module defining little-endian UInt32 packed accessors.",
+        "priority_evidence": "Pinned CompPoly commit ab99722d732540d50314d07589c202266ed0b845 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Audited CompPoly/Data/ByteArray/Pack.lean and completed its missing lens laws (PutPut, PutGet, disjoint write commutativity, write injectivity iff, OOB, and checked/USize round-trips)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-bytearray-pack-uint32le-algebra.json",
+    "reproduce": "open-agent check research/submissions/comppoly-bytearray-pack-uint32le-algebra.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xea519eA79C7D5eE2Baa4111D659Ac56Bd327041D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Contribution.result directly over CompPoly.Data.ByteArray.Pack with baseline-only statement, zero _private leaks, and 0/7 fallen parts on IntakeProbe."
+  },
+  "limitations": "Covers the 32-bit little-endian accessors defined in Pack.lean; 64-bit variants are not present in this module."
+}
