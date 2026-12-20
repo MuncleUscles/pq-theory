@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge squeeze lag autocorrelation - lag-1 difference spectrum exactly flat, lag-2 zero excess, nonzero flat suppressed",
+  "claim": "One Lean theorem, result, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher: rate alphabet size r, capacity alphabet size c, state rate*c+inner below N=r*c with 3<=N, initial permutation input state x, consecutive squeeze states s1=P x, s2=P s1, s3=P s2 for a uniform permutation P, observed rates s/c, rate difference (rate z+r-rate a)%r. The statement gives the exact joint laws of (s1,s2) and (s1,s3) as weighted counts over the concrete pair range, scaled by the common denominator N*(N-1)*(N-2): the forced branch s1=x, where every squeeze state equals x, has weight (N-1)*(N-2); a lag-1 distinct branch s1=a!=x, s2=z!=a has weight N-2; a lag-2 return z=a or z=x has weight N-2 and every other lag-2 pair a!=x has weight N-3, exactly the permutation-path probabilities 1/N, 1/(N*(N-1)) and (N-3)/(N*(N-1)*(N-2)) respectively. The theorem states exactly: for every difference d<r the lag-1 weighted count is (N-1)*(N-2)*c, perfectly flat; the lag-2 weighted count is (N-2)*(N+c*(N-2)) for d=0 and c*(N-2)*(N-2) for every d!=0. Summing over d gives total weight N*(N-1)*(N-2) in both lags, so the lag-1 repeat probability is exactly 1/r while the lag-2 repeat probability is exactly 1/r+(r-1)/(r*(N-1)), positive advantage iff r>=2, and every nonzero lag-2 difference is suppressed by exactly the same flat amount. The first two squeeze blocks are therefore exactly blind to every rate-difference test and the third block is the first to break that blindness; no enumeration hypothesis is assumed, every count is over the concrete ranges in the statement.",
+  "novelty": "Credited and open sponge frontiers on this track test output collisions between separate queries, output differences between two queries, next-block prediction, or adaptive duplex inputs chosen from an observed output. None gives the exact autocorrelation spectrum of consecutive squeeze blocks from one sponge state. Here lag 1 is proved perfectly flat for every rate difference, not merely suppressed at zero, while lag 2 has an exact zero-difference excess (N-2)*(N+c*(N-2)) against a flat suppressed nonzero spectrum c*(N-2)^2, with repeat advantage (r-1)/(r*(N-1)) and iff boundary r>=2. The mechanism is the permutation-path return branch s3=s1 or s3=x, which has no analogue in two-query collision or difference tests.",
+  "prior_art": [
+    {
+      "reference": "PR #1711, sponge output-difference distinguisher, zero difference suppressed and nonzero amplified (open)",
+      "relationship": "Two-query output differences with the opposite sign pattern; here consecutive squeeze blocks from one state, lag 1 exactly flat and lag 2 zero-amplified with nonzero suppressed."
+    },
+    {
+      "reference": "PR #792, exact optimal advantage of a three-block sponge squeeze with r=2 sign dichotomy (closed, verification stopped)",
+      "relationship": "Optimal test over the joint three-block transcript; here the full lag-1 and lag-2 rate-difference spectra for every difference, with lag-1 flatness and the exact lag-2 excess, not an optimal-test classification."
+    },
+    {
+      "reference": "PR #829, sponge squeeze next-block prediction exact frontier, least-frequent rate optimal (closed)",
+      "relationship": "Predicting the next squeeze rate from observed rates; here no prediction strategy, the exact difference spectrum of the first three squeeze blocks and its blindness threshold."
+    },
+    {
+      "reference": "PR #513, exact threshold at which the output-collision test is the optimal distinguisher for aligned sponge queries (closed)",
+      "relationship": "Collision tests between aligned queries; here autocorrelation within one squeeze sequence, where lag 1 is exactly blind rather than collision-suppressed."
+    },
+    {
+      "reference": "PR #2778, sponge rate-feedback probe sign-reversal frontier (merged, same author)",
+      "relationship": "Adaptive second probe input chosen from the first output rate; here no adaptivity or second query, consecutive squeeze blocks and their lag spectrum, disclosed as same-author neighbouring work."
+    },
+    {
+      "reference": "PR #2794, MonkeyDuplex truncated-output adaptive repeat frontier (open, same author)",
+      "relationship": "Adaptive duplex input from a truncated output with section-optimal strategies; here full-rate consecutive squeezing with no input choice, disclosed as same-author neighbouring work."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact lag-1/lag-2 autocorrelation difference spectrum of sponge squeezing.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-21 before drafting: slug absent on research (contents API 404 for both submission and artifact paths); GitHub PR search (open+merged+closed) for sponge autocorrelation, lag-2 sponge, squeeze lag, third squeeze block, squeeze joint distribution, consecutive squeeze repeat, squeeze difference spectrum and first two squeeze blocks returned only the nearest neighbours cut in prior_art and no lag-autocorrelation spectrum; live bricks index (671 bricks, pq-theory) autocorrelation, lag-2, squeeze lag, third squeeze and difference spectrum queries all matched 0. The weighted permutation-path law and spectrum identities were derived, brute-force checked on small parameters, and verified locally in Lean 4.36.0 core before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-squeeze-lag-autocorrelation-spectrum-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on result (core-only, imports [], root inlined over core List.sum/List.map/List.range and Nat division/modulo, reachableDefinitions []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, exact lag-1/lag-2 difference-spectrum derivation, and local verification, with AI assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The model is the classical ideal-permutation sponge squeeze law with rate alphabet r, capacity alphabet c, N=r*c>=3, a fixed initial permutation input state x, and additive rate differences modulo r. It covers the first three squeeze blocks only, is not a quantum (QROM) statement, and does not model absorption of further message blocks, padding, domain separation, or a concrete Keccak permutation. Probabilities are stated as exact weighted counts scaled by N*(N-1)*(N-2) in natural numbers; the forced, distinct and return branch weights are the exact permutation-path probabilities described in the claim."
+}
