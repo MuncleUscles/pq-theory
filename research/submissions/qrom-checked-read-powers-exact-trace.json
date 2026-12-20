@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact checked-read powers trace: parity frontier with annihilator count",
+  "claim": "For finite address set X, finite additive answer group Y and every exponent k, the trace of Quantum.checkedReadUnitary ^ k is exactly |X| * (2 * |Y|) * (1 + (if k is even then the number of y in Y with k * y = 0 else 0)) * (|Y| + 1) ^ (|X| - 1). Odd powers fix exactly the empty-cell basis states; even powers additionally fix exactly the filled cells annihilated by k.",
+  "novelty": "Powers of the checked read are compressed translations by scalar multiples of the checked value, so their trace counts zero-read basis states. The validity bit forces parity: for odd k no filled cell can be fixed, while for even k the fixed filled cells are exactly the k-torsion of Y. This is the exact period-parity calibration of the checked-read dilation on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.CheckedRead and Oracle (pinned stack)",
+      "relationship": "Uses Quantum.checkedReadUnitary, Quantum.compressedReadTranslation, Quantum.compressedReadTranslation_mul and Quantum.tableOracle directly. The proof inducts on the exponent and counts zero-read basis states."
+    },
+    {
+      "reference": "pq-theory #2723",
+      "relationship": "Gives the single-pass checked-read trace. Here every power is classified, with the parity frontier and the exact k-torsion count for even exponents."
+    },
+    {
+      "reference": "pq-theory #2576",
+      "relationship": "Gives the checked-read validity erasure frontier for repeated passes. Here the invariant is the trace of each power and its exact annihilator term."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact checked-read powers trace",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived by induction through compressed translation composition plus permutation fixed-point counting: the scalar multiple of the checked value vanishes on the empty cell always, on filled cells exactly for even exponents with k-torsion values. Screened pq-theory open and credited work on 2026-12-20 for checkedReadUnitary powers and parity trace; nearest neighbours are the single-pass trace and validity erasure, neither stating the all-powers frontier. No global priority claim or credited proof import."
+  },
+  "limitations": "Trace invariant for powers of the pinned checked-read dilation on finite registers; multi-query accumulation and concrete signature security bounds are not claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-checked-read-powers-exact-trace.json",
+    "reproduce": "Run pnp check research/submissions/qrom-checked-read-powers-exact-trace.json --lean with the pinned verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
