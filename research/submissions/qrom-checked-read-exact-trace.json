@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact checked-read trace: validity bit halves fixed points",
+  "claim": "For finite address set X and finite additive answer group Y, the trace of Quantum.checkedReadUnitary is exactly 2 * |X| * |Y| * (|Y| + 1) ^ (|X| - 1), and the trace of Quantum.ordinaryReadWithBit is exactly twice that. The checked read fixes a basis state only when the queried cell is empty, while the ordinary read also fixes it when the cell holds 0; the response register and all other cells are free.",
+  "novelty": "A compressed table translation has trace equal to its zero-read basis-state count, since compression conjugation preserves trace and the table oracle is a permutation matrix. The validity bit changes the zero set from two cell values (empty or zero) to one (empty only), exactly halving the trace. This is a sharp finite calibration of what the checked-read dilation records beyond the ordinary read on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.CheckedRead and Oracle (pinned stack)",
+      "relationship": "Uses Quantum.checkedReadUnitary, Quantum.ordinaryReadWithBit, Quantum.compressedReadTranslation and Quantum.tableOracle directly. The proof counts zero-read basis states after removing compression conjugation by cyclicity of trace."
+    },
+    {
+      "reference": "pq-theory #2576",
+      "relationship": "Gives the checked-read validity erasure frontier for repeated passes. Here the invariant is the single-pass fixed-point trace and its exact factor-two separation from the ordinary read."
+    },
+    {
+      "reference": "pq-theory #2549",
+      "relationship": "Gives a compression-phase cross trace on the database register. Here the operators are checked and ordinary read translations on the joint register and the separation is the validity bit."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact checked-read trace",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived by cyclicity of trace through compression conjugation plus permutation fixed-point counting: the checked value vanishes only on the empty cell, the ordinary value on empty or zero. Screened pq-theory open and credited work on 2026-12-20 for checkedReadUnitary, ordinaryReadWithBit and checked-read trace; nearest neighbour is the validity-erasure frontier, which does not state this trace separation. No global priority claim or credited proof import."
+  },
+  "limitations": "Single-pass trace invariant for the pinned checked-read dilation on finite registers; multi-query accumulation and concrete signature security bounds are not claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-checked-read-exact-trace.json",
+    "reproduce": "Run pnp check research/submissions/qrom-checked-read-exact-trace.json --lean with the pinned verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
