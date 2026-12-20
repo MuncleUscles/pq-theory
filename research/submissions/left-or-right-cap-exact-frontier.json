@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Left-or-right capped challenger exact frontier: accepted count min(admissible, cap), saturation iff, swap = bit flip",
+  "claim": "LeftOrRightCapExact.main, Lean 4.36, import VCVio.CryptoFoundations.LeftOrRight (VCVio@27feb655). For every message/ciphertext/leakage type, deterministic encryption enc : M -> C, leakage leak : M -> Lambda, cap qEnc, starting counter j, hidden bit b and query list qs, running the pinned LeftOrRight.cappedOracle (m := Id) over qs by List.foldl from ([], j): (1) for every cap q the answer list has length qs.length, exactly min (number of admissible pairs, leak mm.1 = leak mm.2) (q - j) answers are some, and the final counter is exactly j + min admissible (q - j); (2) every answer is none iff no pair is admissible or qEnc <= j; (3) every some answer equals some (enc (if b then mm.2 else mm.1)) for an admissible query mm in qs; (4) swapping every query pair at bit b gives exactly the original run at bit !b, answers and counter included; (5) raising the cap never changes the accepted count iff admissible <= qEnc - j, which is also iff the final counter equals j + admissible. No other hypotheses.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-20) returns 0 PRs for LeftOrRight and 0 for cappedOracle; the local novelty index likewise returns 0 for both. Pinned upstream VCVio.CryptoFoundations.LeftOrRight defines oracle/cap/cappedOracle and proves only single-query step lemmas (run_cap_apply, run_cappedOracle_apply, oracle_apply_swap). The exact sequence frontier here -- accepted count min(admissible, q - j) and final counter for every cap, the all-none dichotomy, some-answer provenance, capped swap-equals-bit-flip over a whole query list, and the saturation iff -- is the missing accounting layer for capped left-or-right hiding challengers, where the cap must be charged exactly against admissible queries only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/LeftOrRight.lean",
+      "relationship": "Pinned upstream: defines LeftOrRight.spec/oracle/cap/cappedOracle and proves single-query step lemmas run_cap_apply, run_cappedOracle_apply and oracle_apply_swap. Present result adds the exact whole-list layer: accepted count and final counter min(admissible, q - j) for every cap, all-none dichotomy, some-answer provenance, capped swap = bit flip, saturation iff."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/KeyEncapMech/RealOrRandom.lean",
+      "relationship": "Pinned upstream real-or-random KEM game, the neighbouring hiding-game interface. Present result concerns the left-or-right capped challenger LeftOrRight.cappedOracle, a different declaration family, and its exact accepted-query accounting."
+    }
+  ],
+  "research_direction": "PQ DEM/KEM left-or-right hiding games: capped challenge oracle exact query accounting and bit-flip symmetry",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-21 before submission: local novelty index LeftOrRight/cappedOracle 0 hits; GitHub all-state issue search LeftOrRight 0 and cappedOracle 0 on pq-theory. Replaces merit-rejected #2798 with a genuinely distinct family. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/LeftOrRight.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/left-or-right-cap-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/left-or-right-cap-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.LeftOrRight']) compiles with lean --trust=0 and #print axioms LeftOrRightCapExact.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact frontier of LeftOrRight.cappedOracle over a query list: accepted-count and final-counter closed forms min(admissible, q - j) for every cap, all-none iff, some-answer provenance, whole-list swap = bit flip including the counter, and cap-saturation iff; swept pq-theory PRs and the local novelty index for LeftOrRight/cappedOracle prior art."
+  },
+  "limitations": "Deterministic encryption (m := Id) and a fixed query list only: this is exact challenger accounting, not a hiding bound; randomized encryption, adaptive adversaries choosing later queries from earlier answers, and advantage transfer are not addressed."
+}
