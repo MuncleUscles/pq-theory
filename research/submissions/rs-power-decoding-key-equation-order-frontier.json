@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: interleaved RS power-decoding key equations exact order frontier - powering preserves syndrome order iff power prime to characteristic",
+  "claim": "Interleaved Reed-Solomon power decoding (Schmidt-Sidorenko-Bossert, Wachter-Zeh) raises the common-locator key equations Lambda * S i = Omega i (mod X^m), one per interleaved row i, to the s-th power and linearises in Lambda^s and (Omega i)^s to decode beyond the Johnson radius. One theorem gives the exact characteristic frontier of that powering step over any field F: with the standard normalisation Lambda.coeff 0 = 1, syndrome constant terms equal to evaluator constant terms, and every (Omega i).coeff 0 nonzero, for every row count, every power s with (s : F) != 0 and every order m, the powered key equations X^m | (Lambda * S i)^s - (Omega i)^s hold for all rows i if and only if the original key equations X^m | Lambda * S i - Omega i hold for all rows i. So powering neither gains nor loses syndrome order exactly in the prime-to-characteristic regime. The condition is sharp: whenever s != 0 and (s : F) = 0, the powered equation already holds to order two for Lambda = 1, S = 1 + X, Omega = 1, while the original equation fails at order two, a Frobenius order jump; powering is not an equivalence in that regime. Formalised in Lean 4.36.0, theorem PowerDecodingRS.power_decoding_key_equation_order_frontier, axioms propext/Classical.choice/Quot.sound only.",
+  "novelty": "Fresh four-gate dedup on 2026-12-20 (663 credited slugs, research tree 1338 entries with no bricks index, 386 open + 2458 closed PR titles base research, 666 merged; GitHub code search) has zero hits for power decoding, collaborative decoding, Wachter, Sidorenko, key_equation and syndrome_order in slugs, titles and code. Power decoding is the beyond-Johnson list-decoding mechanism for interleaved Reed-Solomon codes and had no representative on this track. The result is not a decoder specification or a uniqueness radius: it classifies exactly when the algebraic powering step at the heart of power decoding is order-faithful, with a two-sided iff for all rows, orders and prime-to-characteristic powers, and a sharp characteristic-divides-power counterexample showing the order strictly jumps. The proof mechanism is the geometric-sum factorisation of (Lambda S i)^s - (Omega i)^s whose cofactor has constant term s * (Omega i).coeff 0 ^ (s-1), nonzero exactly in the stated regime. No parameter sweep, no census, no helper classification: a single exact frontier with its boundary case.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2610 (closed) — Berlekamp-Welch key-equation uniqueness holds for all received words iff 2e < n-k+1.",
+      "relationship": "Closest key-equation card, disclosed. That is unique-decoding radius for the single-row Berlekamp-Welch equations N = E f at evaluation points. This candidate is the interleaved power-decoding step: common locator, syndrome/evaluator equations modulo X^m, s-th powers, exact order preservation iff (s:F) != 0 with Frobenius sharpness. Different equations, different quantity, no radius claim."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2449 (closed) — Berlekamp-Welch error-locator exact frontier, roots exactly at disagreement points, equals 1 iff no errors.",
+      "relationship": "Locator root classification for single-row decoding. Here Lambda is an arbitrary normalised common locator and the classified quantity is the X-adic order of Lambda * S i - Omega i under powering, not its roots."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2254 (closed) — RS syndrome linear complexity exactly the error count, syndrome-prefix threshold sharp at R+1 errors.",
+      "relationship": "Syndrome sequence complexity. This candidate never counts errors; it proves the powered syndrome key equations are order-equivalent to the original ones exactly prime to the characteristic."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1634 (merged) — exact full-rank decoding frontier for interleaved Reed-Solomon/linear codes, unique up to weight d-2, fails at d-1 and without full rank.",
+      "relationship": "Interleaved decoding radius under a rank hypothesis. Power decoding is the beyond-Johnson algebraic mechanism that does not assume full rank; the frontier proved here is characteristic-dependent order faithfulness of its key equations, disjoint from the weight/rank frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2795 (open) — interleaved common-agreement Johnson bound with exact row-gcd budget r.",
+      "relationship": "Johnson-regime agreement bound for interleaved rows. This candidate is about the syndrome key equations used to decode past that regime and their exact behaviour under powering; no agreement count is claimed."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/list decoding beyond Johnson: exact algebraic frontier of the interleaved power-decoding key equations.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Fresh dedup 2026-12-20 and re-scan 2026-12-21 before claiming: research tree 1348 entries (slug hits for power-decoding/key-equation/Wachter/Sidorenko/syndrome-order: none), open PR searches for power decoding / key equation / Wachter: 0, code search power_decoding/key_equation/PowerDecodingRS: 0; nearest key-equation cards are Berlekamp-Welch #2610/#2449 (closed, single-row unique decoding) and interleaved #1634 (merged, rank frontier), disclosed in prior_art. Equivalence: not a radius, rank, agreement or syndrome-complexity result; the classified quantity is X-adic order of the powered key equations vs original, frontier exactly (s:F)!=0 with Frobenius sharpness. Original formalisation; power decoding Schmidt-Sidorenko-Bossert (2009), Wachter-Zeh (2013); no upstream code copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-power-decoding-key-equation-order-frontier.json",
+    "reproduce": "Replay PowerDecodingRS.power_decoding_key_equation_order_frontier from the artifact bundle with Lean 4.36.0 (--trust=0) and pinned Mathlib fc4f59e: imports Mathlib.Algebra.Polynomial.Div, Mathlib.Algebra.Ring.GeomSum, Mathlib.Tactic.Ring, Mathlib.Tactic.IntervalCases in the bundle imports array; artifact source has zero import lines and the root statement (512 B) references only Mathlib Polynomial coeff/X/dvd declarations, zero candidate-defined definitions. Verifier-assembly compile (import Init + imports + namespace + source) exits 0; axioms propext, Classical.choice, Quot.sound only; no sorry/native_decide/bv_decide; triviality self-test simp_all closes 0/2 conjuncts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x36A13A134494ed64476BD5AbCe91298a098914E8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact two-sided order-preservation frontier for interleaved RS power-decoding key equations for all rows, orders and prime-to-characteristic powers, plus the sharp Frobenius order-jump counterexample when the characteristic divides the power, in one 512-byte root statement with zero own definitions. Chose the power-decoding family after fresh dedup of credited slugs, research tree and open/closed PR titles plus code search; wrote the Lean proof via geometric-sum factorisation with cofactor constant term s*(Omega i).coeff 0^(s-1); verified verifier-assembly form with Lean 4.36.0 --trust=0."
+  },
+  "limitations": "This classifies the powering step only; it does not prove a decoding radius, a failure probability, or that the linearised system has a unique solution. The normalisation Lambda.coeff 0 = 1 and nonzero evaluator constant terms are the standard key-equation hypotheses and are used essentially: the cofactor constant term s * (Omega i).coeff 0 ^ (s-1) must be nonzero. Fields, row counts, powers and orders are otherwise unrestricted, including characteristic zero."
+}
