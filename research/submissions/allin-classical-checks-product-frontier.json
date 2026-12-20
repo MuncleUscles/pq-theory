@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact allIn classical-checks frontier: dependence exactly at W, accepting branch and outcome weight are the exact acceptance product",
+  "claim": "For pinned VCVio Quantum.QComp.allIn W f (the conjunction of classical checks over a Finset W of Fin k, run without short-circuit on a held register B), arbitrary quantum oracle spec and runtime R: (1) allIn depends on the checks exactly at W: if f and g agree on every i in W then QComp.allIn W f = QComp.allIn W g as programs, for arbitrary quantum checks f g; (2) when each check is a classical sampler oa i : ProbComp Bool run inside the experiment with uniform coins, f i = (oa i).toQuantumAt (QComp.coinImpl spec B), the accepting branch of the run is exactly (prod i in W, Pr{let x <- oa i}[x = true]) times the identity linear map on the held and runtime registers, so the checks neither disturb the registers nor interact; (3) for every joint input substate rho (discrete outcome law on Bool), the accepting outcome weight is exactly ENNReal.ofReal rho.matrix.trace.re times prod i in W, Pr{let x <- oa i}[x = true].",
+  "novelty": "Upstream VCVio defines QComp.allIn (the conjunction-of-checks challenger construction of ePrint 2025/2166 section 7) and proves only its query budget and losslessness; it proves the branch and outcome law of a single classical sampler run with uniform coins. No upstream or merged result states that allIn depends on its checks exactly at the selected set W, that the accepting branch of a conjunction of classical samplers inside a quantum experiment is exactly the product of the individual acceptance probabilities times the identity on held and runtime registers, or the exact accepting outcome weight. This is a cross-construction exact frontier (conjunction of checks, coin implementation, outcome law) on the T1 ladder, distinct from budget iffs, classical-phase visibility, comb ancilla framing, group laws and support-check classifications.",
+  "prior_art": [
+    {
+      "reference": "VCVio 27feb655 Quantum/Oracle/Classical.lean: QComp.allIn, isQueryBound_allIn, lossless_allIn",
+      "relationship": "Upstream defines the conjunction of classical checks and proves only budget and losslessness; no dependence, branch or outcome-law theorem. This result supplies exactly that frontier."
+    },
+    {
+      "reference": "VCVio 27feb655 Quantum/Oracle/ClassicalCalls.lean: QComp.coinImpl, branch_run₂_toQuantumAt_coinImpl, outcomeMeasure_run₂_toQuantumAt_coinImpl",
+      "relationship": "Single classical sampler branch and outcome law used as building blocks; the conjunction over a selected set W, exact dependence at W and acceptance product are new."
+    },
+    {
+      "reference": "Merged pq-theory qrom-kwise-independence-indistinguishability and qrom-kwise-independence-threshold-sharp (research tree)",
+      "relationship": "k-wise independence of random-oracle answers and its sharp threshold; no conjunction-of-checks program, coin implementation or acceptance-product clause. This candidate is the experiment-construction frontier, not oracle independence."
+    },
+    {
+      "reference": "Closed pq-theory #2603 PortSupport fold check exact frontier (same account, merit rejected)",
+      "relationship": "Support-check certificate classification for a fold check; no allIn, classical sampler or product outcome law. Disclosed to distinguish the word check: this candidate is about the conjunction construction itself."
+    },
+    {
+      "reference": "Same-account pq-theory #3006 classical-phase-address-frontier and #3012 quantum-comb-ancilla-frame-frontier (judging)",
+      "relationship": "Classical-phase table visibility and comb ancilla framing; no conjunction-of-checks or acceptance-product clause."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact allIn classical-checks frontier over pinned VCVio (dependence at W, exact acceptance product)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Read at the pinned checkout 2026-12-21: allIn is defined as a fold over finRange with no short-circuit, followed only by isQueryBound_allIn, isQueryBound_allIn_const and lossless_allIn.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Classical.lean",
+        "relationship": "Pinned upstream anchor declaration; the conjunction-of-checks construction whose exact dependence, accepting branch and outcome weight are classified.",
+        "title": "VCVio Quantum/Oracle/Classical.lean at Wave 2 pin 27feb655: QComp.allIn, isQueryBound_allIn, lossless_allIn"
+      },
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Read at the pinned checkout 2026-12-21: branch_run₂_toQuantumAt_coinImpl gives one sampler's branch as its output probability times identity; no conjunction or product statement follows.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalCalls.lean",
+        "relationship": "Pinned upstream coin implementation and single-sampler branch law used to derive the exact acceptance product at conjunction level.",
+        "title": "VCVio Quantum/Oracle/ClassicalCalls.lean at Wave 2 pin 27feb655: QComp.coinImpl, branch_run₂_toQuantumAt_coinImpl"
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-21: pq-theory research tree 1396 paths (not truncated), allin/all-in/conjunction/coinimpl/classical-check/checks/sampler slug hits zero, product only Keccak trail, FRI, Reed-Solomon and Merkle slugs, independence only merged qrom-kwise-independence pair (distinguished in prior_art), no brick paths; GitHub issue and code search on MuncleUscles/pq-theory: allIn, coinImpl, toQuantumAt all total 0. Pinned VCVio 27feb655 Classical.lean read in local checkout: allIn has only isQueryBound and lossless theorems."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/allin-classical-checks-product-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/allin-classical-checks-product-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the allIn conjunction-of-checks family after the three-gate check (avoiding the occupied budget, classical-phase, quantum-comb ancilla, compressed-oracle, group-law and support-check families), formulated the anchored three-clause exact frontier over pinned VCVio QComp.allIn with zero self-defined wrappers in the root statement, and assembled the proof by fold induction from branch_run₂_toQuantumAt_coinImpl and the outcome-measure singleton formula. AI assistance used for search, drafting and proof assembly."
+  },
+  "limitations": "Checks in (2) and (3) are classical samplers run with uniform coins on a held register; arbitrary quantum checks are covered only by the exact-dependence clause (1). The product is over the selected Finset W with no short-circuit, matching the upstream definition; no query-bound, distinguishing-advantage or oracle-independence claim. Anchored source compiled locally against pinned VCVio 27feb655 (Lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound); hosted Lean is the deciding check."
+}
