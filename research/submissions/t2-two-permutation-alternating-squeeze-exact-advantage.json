@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: alternating two-permutation sponge squeeze exact advantage, blind iff q<=2, positive iff 3<=q<r (formal)",
+  "claim": "TwoPermSqueeze.two_perm_squeeze_exact (Lean 4.36.0, Mathlib only, no dependencies) gives the exact finite-sample advantage of the rate-distinctness test for an alternating two-permutation sponge squeeze. Rate and capacity alphabets have sizes r,c>=1, N=rc; from a fixed initial state s0, squeeze q>=0 times with no absorption between squeezes, applying a first ideal primitive f on even steps and a second, independent ideal primitive g on odd steps, and accept iff the q+1 squeezed rates (including the initial rate) are pairwise distinct. Write a=(q+1)/2 and b=q/2 for the numbers of f-steps and g-steps, and T=(r-1)(r-2)...(r-q)*c^q for the number of rate-distinct trajectory tuples. The exact number of accepting permutation pairs (f,g) is T*(N-a)!*(N-b)!, and the exact number of accepting function pairs is T*N^(N-a)*N^(N-b). Hence, in cleared-denominator form, the permutation-pair acceptance mass strictly exceeds the function-pair acceptance mass iff 3<=q<r, and the two masses are exactly equal otherwise: the test is exactly blind for q<=2 (each primitive is then used at most once, so no without-replacement effect is visible), it first becomes positive at q=3 when the first primitive repeats, and it is vacuous once q>=r. The sign is independent of the capacity size c. This is one squeeze later than the single-permutation rate-distinctness frontier, which is already positive from q=2 on.",
+  "novelty": "New sponge-distinguisher family on this track: the squeeze alternates two independent ideal permutations (permutation switching between two domain-separated primitives), so the without-replacement advantage is split across two primitives and only appears once one of them is used twice. The trajectory-tuple fibre count gives one shared numerator T for both models with split factorials (N-a)!*(N-b)! against split powers N^(N-a)*N^(N-b), and the sign collapses to the exact dichotomy 3<=q<r with exact blindness at q<=2, capacity-free. No credited slug, brick, or open/merged PR states an alternating or two-independent-permutation sponge squeeze count (three-gate scan 2026-12-20: 645 research-branch slugs, 640 pq-theory bricks, 2,810 PR titles; 'two permutation', 'alternating permutation' and 'independent permutation' all return zero).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1206 (merged, credited): fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r.",
+      "relationship": "One permutation with a fixed block re-absorbed before every duplex call; the advantage is already positive at q=2. Here nothing is absorbed, two independent permutations alternate, and exact blindness persists through q=2 because neither primitive has repeated yet."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2614 (closed, merit-rejected, same author): sponge affine-line squeeze exact advantage, positive iff q>=2 and a step of order >q exists.",
+      "relationship": "Single-permutation squeeze with an affine-line transcript relation in the rate group. The present test is plain rate distinctness, but under alternating independent permutations, and the frontier is the step-count split a=(q+1)/2, b=q/2 rather than element orders."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1347 (closed): exact sponge squeeze-repeat advantage for every length, blind at l<=2, positive iff 3<=l<=R.",
+      "relationship": "Single-permutation squeeze-repeat test whose blindness at short lengths comes from the repeat event itself. Here blindness at q<=2 has a different cause (each of two primitives used at most once) and the accepting counts factor as split factorials/powers; the threshold is 3<=q<r for distinctness, not a repeat event."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#896 (merged, credited): exact optimal advantage of a three-block sponge squeeze for every rate and capacity.",
+      "relationship": "Optimal-test analysis of exactly three squeezed blocks under one permutation. Here q is arbitrary, the test is the specific rate-distinctness test, and two independent permutations alternate, with exact counts and sign dichotomy for every q>=0."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#594 (closed): adaptive PRP/PRF switching lemma exact, collision test optimal.",
+      "relationship": "One permutation versus one function under adaptive queries. Here both sides are pairs of primitives used in a fixed alternating squeeze schedule, and the exact blindness at q<=2 is a two-primitive effect with no analogue in single-primitive switching."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#500 (merged, credited): exact transcript law and optimal test for adaptive prefix-tree sponge queries with merging hidden states.",
+      "relationship": "General adaptive query strategies under a single permutation, where transcript masses depend on hidden-state merging. The present schedule is a fixed alternating two-permutation squeeze; the second independent permutation is outside that single-permutation model, and the result is the exact sign dichotomy for distinctness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1711 (open): sponge output-difference distinguisher, zero difference suppressed, nonzero amplified, exact counts.",
+      "relationship": "Two-state differential test on output rate differences under one permutation. Here a single trajectory squeezes under two alternating permutations and the test is pairwise rate distinctness along the whole transcript."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, 'On the indifferentiability of the sponge construction', EUROCRYPT 2008; 'Duplexing the sponge', SAC 2011.",
+      "relationship": "Asymptotic indifferentiability bounds for single-permutation sponge hashing and duplexing; no exact finite-sample alternating two-permutation squeeze count or q<=2 blindness dichotomy."
+    }
+  ],
+  "research_direction": "Summit T2.5 (B3): exact finite-sample sponge/duplex distinguisher frontiers in the ideal-permutation model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate collision scan on 2026-12-20: (1) all 645 credited research-branch submission slugs at research head d7732f90 (no two-permutation, alternating-permutation or independent-permutation sponge slug; closest are duplex rate-repeat, affine-line squeeze and joint rate-capacity collision spectrum); (2) live bricks index, 640 pq-theory bricks ('two independent permutations sponge', 'alternating permutations', 'permutation switching sponge', 'two permutations squeeze' all 0 matches); (3) all 2,810 open+closed PR titles (372 open) scanned for two-permutation, alternating permutation, independent permutation, squeeze and duplex families, plus GitHub issue search for 'two independent permutations' and 'alternating permutations sponge' (0 results): closest sponge transcript tests #1206/#2614/#1347/#896/#594/#500/#1711 are differentiated in prior_art. No credited slug, brick, or PR states an alternating two-permutation sponge squeeze count."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-two-permutation-alternating-squeeze-exact-advantage.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-two-permutation-alternating-squeeze-exact-advantage.json --lean; locally compiled with Lean 4.36.0 (lean --trust=0 -DwarningAsError=true, exit 0), axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide, artifact source has no import lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbC480bc18a15f4e3dBf35B923FB731222a536619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the alternating two-permutation sponge squeeze rate-distinctness distinguisher, proved the exact accepting counts in both models and the 3<=q<r sign dichotomy with exact blindness at q<=2 in Lean, and checked prior art. Prepared with AI agent assistance."
+  },
+  "limitations": "Idealised two-primitive model: f and g are independent uniform permutations (resp. functions) on the full rate-capacity state, the schedule is fixed and non-adaptive, and only squeezed rates are observed. No claim is made about Keccak-f[1600] itself, adaptive query strategies, or optimal tests for this schedule; the result is the exact advantage of the rate-distinctness test and its blindness threshold."
+}
