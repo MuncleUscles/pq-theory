@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "contributions": "Original Lean proof of the exact first-success decomposition and budget-split frontier over the pinned VCVio FirstSuccess vocabulary.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "Over VCVio@27feb655, FirstSuccessBudgetSplit.result gives the exact frontier for bounded first-success search in the pinned FirstSuccess vocabulary (list, Result.output, Result.consumed, Result.attempt?, Result.map) for an acceptance test accept : R -> Option alpha and draw lists draws, xs, ys. Search succeeds with value v if and only if the draws split as a rejected prefix, a first accepted draw, and an arbitrary tail, and then the result records exactly attempt pre.length+1 and consumed pre++[d]. Search output is none if and only if every draw is rejected, in which case the result is exhausted with consumed exactly the whole list and no attempt. Splitting a trial budget into two phases is exact: success inside the first phase is unchanged by appending a second phase, while exhaustion of the first phase shifts a second-phase success by exactly xs.length attempts and prefixes the consumed draws by xs, and joint exhaustion consumes xs++ys. Success within any take-n prefix is already the full-list result, and mapping the payload commutes with search. No self-defined notions enter the statement.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/first-success-budget-split-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/first-success-budget-split-frontier.json --lean."
+  },
+  "kind": "lemma",
+  "limitations": "Deterministic exact accounting for a fixed draw list and acceptance test only: no distribution over draws, success probability, grinding cost, or oracle-query bound is modelled, and the budget split is for sequential list phases rather than adaptive or quantum trial strategies.",
+  "novelty": "Credited pq-theory work on leanXMSS grinding and QROM unforgeability (for example pr-78 and pr-804) bounds forgery probability for signers that grind a randomizer to a target-sum codeword, and the pinned upstream FirstSuccess module defines list search with prefix, attempt-length and exhaustion observations. No credited or open record states the deterministic budget-split frontier in this vocabulary: the iff first-accepted-draw decomposition with exact attempt and consumed prefix, the exhaustion iff, exact two-phase budget splitting with attempt shift and consumed prefixing, take-prefix stability, and payload-map commutation, as one statement.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Algorithms/FirstSuccess/Basic.lean (Result, list, list_cons, consumed_list_prefix, attempt_eq_length_of_list_eq_success, consumed_eq_of_list_eq_exhausted, map_indexed)",
+      "relationship": "Pinned upstream definitions used directly; upstream proves consumed-prefix, success attempt-length and exhaustion-consumed observations, with no first-accepted-draw iff decomposition, two-phase budget-split law, or take-prefix stability."
+    },
+    {
+      "reference": "pq-theory credited pr-78 (multi-user leanXMSS with target-sum grinding) and pr-804 (stopping-time adaptive QROM strong unforgeability of leanXMSS)",
+      "relationship": "Nearest credited neighbours: probabilistic QROM bounds where grinding trials enter the security loss; this result is the deterministic exact accounting of splitting a bounded first-success trial budget, with no probability claim."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Gap between the pinned FirstSuccess list-search observations and the budget accounting needed when a grinding or retry trial budget is split into sequential phases: the first accepted draw, attempt index and consumed prefix must shift exactly, with exhaustion of the first phase as the only way the second phase is reached.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records found no FirstSuccess vocabulary record.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "relationship": "Pinned upstream definitions proved about; upstream states no budget-split, first-accepted-draw decomposition, or take-prefix stability frontier.",
+        "title": "VCVio FirstSuccess Basic: bounded first-success search"
+      }
+    ]
+  },
+  "research_direction": "Summit T1: bounded first-success search, grinding trial budget splitting, exact attempt and consumed-prefix accounting",
+  "schema_version": 3,
+  "title": "T1 first-success budget-split frontier: exact decomposition, phase shift, prefix stability"
+}
