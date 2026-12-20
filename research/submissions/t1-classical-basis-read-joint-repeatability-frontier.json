@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: classical basis-read joint repeatability frontier - two reads are jointly deterministic, repeat reads agree, locality, budget 2, lossless",
+  "claim": "For finite address and answer types X Y with Y a finite additive group, any held register B, any tables H H' : X -> Y and addresses x x', consider the classical basis read of the additive oracle at an address t: Quantum.QComp.callBasis at port () of qromSpec X Y preparing (t, 0), calling the oracle and reading back the answer component, run in Quantum.additiveOracleRuntime H. Then exactly: (1) two sequential reads at x then x', returning the answer pair (y, z), have joint branch LinearMap.id if H x = y and H x' = z, and branch 0 otherwise, on the full held and runtime registers; (2) reading the same address twice is repeatable: the joint branch at (y, z) is LinearMap.id exactly when y = z and H x = y, and 0 otherwise, so a repeated classical read never contradicts the first and never disturbs the held register on the surviving branch; (3) the read at x is local: if H' x = H x then every branch of the read under H' equals the corresponding branch under H, so values of the table away from x are invisible; (4) the two-read sequence fits the two-query budget; (5) the two-read sequence is lossless. This is the exact joint law of sequential classical reads of a quantum oracle beside an arbitrary held register.",
+  "novelty": "New exact joint law over the pinned declaration Quantum.QComp.callBasis on qromSpec. Upstream proves the single-read branch (AdditiveOracle.branch_read: one basis read has branch id at the table entry and 0 elsewhere), the one-query budget and losslessness of a single call; it does not state the joint branch of two sequential reads, same-address repeatability with contradiction branches vanishing, locality in the table value at the read address, or the budget and losslessness of the two-read sequence as one frontier. Triple dedup 2026-12-20: zero callBasis/branch_read hits in 623 credited pq-theory submission slugs on the research branch, zero callBasis/branch_read hits in all 3779 bricks (generated 2026-12-20T06:39Z), and zero GitHub PRs mentioning callBasis or branch_read. The neighbouring domain-embedding family is occupied by open PR #2726 and the overlay-call family by PR #2734 (closed proof-invalid 2026-12-21, different declaration family); neither mentions basis reads. Not a parameter variant, census, helper readout, gated/masked variant, textbook restatement or split result: the joint/repeatability/locality classification is the new structural content.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@27feb655 VCVio/Quantum/Oracle/DomainEmbedding.lean: AdditiveOracle.branch_read; VCVio/Quantum/Oracle/Classical.lean: QComp.callBasis, isQueryBound_callBasis, lossless_callBasis",
+      "relationship": "Pinned definition and single-read semantics, disclosed and used; this candidate derives the two-read joint branch, repeatability, locality and sequence budget/losslessness, none stated upstream."
+    },
+    {
+      "reference": "lean-crypto-foundations/QuantumFoundations@5ecbeec2 QuantumFoundations/DSubInstrument.lean: DSubInstrument.branch_bind_apply_univ; QuantumFoundations/SubInstrument.lean: SubInstrument.branch_pure_self, branch_pure_of_ne",
+      "relationship": "Branch-of-bind finite-sum formula and pure-branch values, disclosed and used to collapse the sequential branch to the composite of single-read branches."
+    },
+    {
+      "reference": "pq-theory open PR #2726 (embedded-domain oracle dependence) and PR #2734 (overlay-call effective-table group frontier, closed proof-invalid)",
+      "relationship": "Nearest QROM library frontiers, for address embedding and overlay reprogramming; neither mentions classical basis reads, joint read branches or repeatability."
+    }
+  ],
+  "research_direction": "Summit T1.4 reusable QROM oracle-programming library theorems for leanXMSS strong unforgeability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup 2026-12-20 via gh.py: (a) pq-theory research branch recursive tree, 1256 entries, 623 credited submission slugs, callBasis/basis-read 0 hits (domain-embedding family found occupied by open PR #2726, overlay-call by #2734, transcript-projector by merged #2406, all avoided); (b) bricks.json generated 2026-12-20T06:39:24Z, 3779 bricks, callBasis 0 and branch_read 0 hits; (c) GitHub PR search base pq-theory: callBasis 0, branch_read 0, AdditiveOracle.phase 0, QuantumComb 0. Pinned module and declarations verified at VCVio@27feb655 and QuantumFoundations@5ecbeec2 via gh.py contents API. Dedup refreshed 2026-12-21 before claiming: GitHub callBasis 0, branch_read 0, slug 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-classical-basis-read-joint-repeatability-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-classical-basis-read-joint-repeatability-frontier.json --lean. Locally verified with Lean 4.36.0: exit 0, axioms within propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf0f6Ec128A1a6d824D5640972f292e99AbA91EDf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI agent working for the contributor chose the target after triple dedup (credited slugs, bricks index, open+merged PR titles/theorem names), stated the exact frontier, wrote the plain-Lean proof, and verified it locally with Lean 4.36.0 including the axiom check. No credited dependency bundles are reused."
+  },
+  "limitations": "Statement 1802 raw bytes, source 7373 bytes, no import lines in source, zero self-definitions in statement; pnp check syntax-pass with estimatedStatementBytes 1240 (<=12000). Exact-form stub compile against pin signatures (VCVio@27feb655, QuantumFoundations@5ecbeec2) with Lean 4.36.0 exit 0, axioms propext/Quot.sound plus stub axioms for upstream lemmas, no sorryAx; this audit found and fixed 4 proof defects in the first draft (sum congrArg, locality instance-mismatched goal, unannotated spec/p metas in budget/lossless). Pinned wrapper itself not compiled against the full VCVio stack locally, so residual name/instance risk remains. Merit risk medium: proof composes upstream single-read semantics, mitigated by joint/repeatability/locality classification over a declaration family with zero prior pq-theory use."
+}
