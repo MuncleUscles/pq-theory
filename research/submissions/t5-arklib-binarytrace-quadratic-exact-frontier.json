@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact frontier for ArkLib binaryTrace quadratic: root iff trace zero, root count 1/2/0",
+  "claim": "For the pinned ArkLib@08dd9464 FiniteField.binaryTrace (ArkLib/Data/FieldTheory/BinaryTrace.lean: the Frobenius-sum trace x + x^2 + ... + x^(2^(m-1)) on a field F of size 2^m, the parameter of the binary Reed-Solomon trace-line construction) and any tau : F: (1) the quadratic tau * z^2 + z + 1 = 0 has a root z in F if and only if binaryTrace m tau = 0; (2) the exact number of roots is 1 if tau = 0 (the degenerate linear case, root z = 1), 2 if tau is nonzero with binaryTrace m tau = 0 (the two roots differ by tau^-1), and 0 otherwise. Upstream proves only the exclusion direction at trace one (quadratic_ne_zero_of_binaryTrace_eq_one) and the trace fiber counts; the converse, the degenerate tau = 0 boundary, and the exact root count are new. The proof identifies the image of the Artin-Schreier map y |-> y^2 + y with the trace-zero fiber by counting: every fiber is a pair {y, y+1}, so the image has |F|/2 elements, matching the upstream fiber count. Kernel-checked; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Triple dedup 2026-12-20: the research-branch ledger (621 pq-theory submissions) has no slug containing binarytrace, binary-trace, artin or trace-line (its 5 trace slugs are subfield trace duality, a QRPM trace commutator, a phase-cell character sum and RS(2) trace-centre spectra; its 7 quadratic slugs are RS agreement results); the bricks index (3779 bricks, 615 pq-theory) contains no binaryTrace or quadratic_ne_zero_of_binaryTrace term; GitHub search in MuncleUscles/pq-theory returns zero PRs for binaryTrace and for quadratic_ne_zero_of_binaryTrace, 8 for 'binary trace' (nearest: open #2384, the binary trace quotient power-word agreement, a different object) and 11 for Artin-Schreier (all RS centre/list spectra for x^2+x, none about the pinned binaryTrace quadratic). Upstream ArkLib states only that trace one excludes a root; no converse, no root count, and no tau = 0 boundary classification exist upstream or in the ledger. This pins exactly which trace-line parameters admit the quadratic root the construction must avoid, and how many roots there are when it does.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/FieldTheory/BinaryTrace.lean at pinned commit 08dd9464 (FiniteField.quadratic_ne_zero_of_binaryTrace_eq_one, binaryTraceFiber_card)",
+      "relationship": "Upstream proves trace one excludes a root of tau * z^2 + z + 1 and counts both trace fibers at |F|/2. Distinct: no converse (trace zero implies a root), no exact root count 1/2/0, and no degenerate tau = 0 classification; the present result is the full solvability frontier built on those fiber counts."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2384 (binary trace quotient power-word agreement)",
+      "relationship": "Nearest ledger neighbour by name. Distinct object: agreement of the binary trace quotient with a modified power word in Reed-Solomon proximity, not solvability or root count of the pinned binaryTrace quadratic."
+    }
+  ],
+  "research_direction": "T5 binary Reed-Solomon proximity: exact trace-line quadratic solvability frontier for ArkLib binaryTrace.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib Data/FieldTheory/BinaryTrace.lean: FiniteField.binaryTrace at pinned commit 08dd9464",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The theorem is stated and proved directly over the pinned declaration binaryTrace, imported via the bundle imports array (ArkLib.Data.FieldTheory.BinaryTrace): binaryTrace is the Frobenius-sum trace whose trace-one parameters drive the binary Reed-Solomon trace-line construction, where the quadratic tau * z^2 + z + 1 is the obstruction at the separately assigned zero point.",
+        "priority_evidence": "ArkLib pin 08dd9464aa25b80202f3877103676d59f24aa013 in the track Policy v7 library set; BinaryTrace.lean proves quadratic_ne_zero_of_binaryTrace_eq_one and binaryTraceFiber_card, with no converse or root count."
+      }
+    ],
+    "discovery_basis": "The Artin-Schreier map y |-> y^2 + y lands in the trace-zero fiber (trace of y^2 is the square of trace of y, and trace values are 0 or 1), and each of its fibers is exactly the pair {y, y+1}, so its image has |F|/2 elements and equals the trace-zero fiber by the upstream fiber count. Hence y^2 + y = tau is solvable iff binaryTrace m tau = 0; substituting z = y / tau (or z = 1 when tau = 0) transfers this to tau * z^2 + z + 1 = 0, and factoring the difference of two roots gives the exact 1/2/0 root count with roots differing by tau^-1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-binarytrace-quadratic-exact-frontier.json",
+    "reproduce": "Bundle v2 with imports [ArkLib.Data.FieldTheory.BinaryTrace]; compile the assembled source (imports field + namespace wrapper + source) with Lean 4.36.0 against ArkLib@08dd9464 via lean --trust=0 under the Lean lock, exit 0, and check #print axioms Contribution.binaryTrace_quadratic_exact_frontier gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "The frontier is over a field of size exactly 2^m (so characteristic 2 and trace values in {0,1}); it classifies solvability and root count of the single quadratic tau * z^2 + z + 1, not the trace-line agreement bound that consumes the trace-one exclusion."
+}
