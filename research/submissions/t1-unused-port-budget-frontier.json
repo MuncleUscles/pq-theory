@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: unused-port exact frontier: budget-b programs cannot distinguish runtimes iff steps agree on every port with b i >= 1",
+  "claim": "Establishes the exact unused-port frontier of the pinned per-port query budget Quantum.QuantumComp2.IsQueryBound (VCVio.Quantum.Comp.QueryBound) on Summit T1: two runtimes on a common private register, with arbitrary initial substates, are indistinguishable by every fixed-register program within budget b if and only if their steps agree on every port i with b i != 0; and every zero-budget program runs identically against any two runtimes on the same register, independent of all steps and initial substates. Upstream proves only the invariance direction (run2_congr_of_isQueryBound); the converse, extracted from a single permitted call, shows the threshold is a cliff at b i = 0 versus b i >= 1: a port charged zero is completely invisible, a port charged once is completely visible branch by branch, so hybrid steps may replace a step for free exactly when the program class never calls that port.",
+  "novelty": "Upstream VCVio.Quantum.Comp.QueryBound proves unused-port invariance (run_congr_of_isQueryBound, run2_congr_of_isQueryBound) and the budget calculus, but no converse, no visibility characterization, and no zero-budget independence corollary. Anonymous pq-theory search (open+closed+merged, 2026-12-20) returned 0 for unused port, run_congr_of_isQueryBound, IsQueryBound budget zero, budget zero queried, hybrid charge every port and query budget port invariance; nearest neighbours are query-mass zero-classification results, which price mass rather than characterize runtime distinguishability. The new content is the two-sided threshold: indistinguishability within budget b iff step agreement on nonzero-budget ports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+      "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Comp QueryBound)",
+      "authors": [
+        "Verified-zkEVM contributors"
+      ],
+      "relationship": "Supplies pinned Quantum.QuantumComp2.IsQueryBound, Quantum.QuantumRuntime.run2 and the unused-port invariance direction whose exact converse is proved here.",
+      "priority_evidence": "Pinned library module VCVio.Quantum.Comp.QueryBound at de1c84d6 in Policy v7 stack."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+      "authors": [
+        "Chiesa",
+        "Di",
+        "Hu",
+        "Zheng"
+      ],
+      "relationship": "The hybrid/query-budget accounting framework whose port-visibility licence this exact frontier characterizes.",
+      "priority_evidence": "ePrint 2025/2166."
+    }
+  ],
+  "research_direction": "Summit T1 QROM library: exact visibility frontier of per-port query budgets for runtimes",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Comp QueryBound)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies pinned Quantum.QuantumComp2.IsQueryBound, Quantum.QuantumRuntime.run2 and the unused-port invariance direction whose exact converse is proved here.",
+        "priority_evidence": "Pinned library module VCVio.Quantum.Comp.QueryBound at de1c84d6 in Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "The hybrid/query-budget accounting framework whose port-visibility licence this exact frontier characterizes.",
+        "priority_evidence": "ePrint 2025/2166."
+      }
+    ],
+    "discovery_basis": "Upstream run2_congr_of_isQueryBound proves invariance under step agreement on nonzero-budget ports with no converse; a single call of a charged port is within budget and its run branch, restricted to the trivial-remainder block, is the step branch itself, giving exact visibility."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-unused-port-budget-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-unused-port-budget-frontier.json --lean under Policy v7. Select UnusedPortFrontier.result; conjuncts are the indistinguishability iff and zero-budget independence."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: single-call branch extraction, the indistinguishability equivalence, and the zero-budget corollary."
+  },
+  "limitations": "Run-level (subinstrument) indistinguishability for fixed-register programs within a per-port budget on a common private register: outcome distributions additionally depend on the initial substate, and quantitative movement under a visible step change is hybrid/query-mass theory, not claimed here."
+}
