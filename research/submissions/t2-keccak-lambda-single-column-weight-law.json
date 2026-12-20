@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact single-column differential weight law for the pinned EthLib Keccak linear layer, weight plus ten times column-parity weight",
+  "research_direction": "Summit T2 Keccak differential trail weight: exact single-column weight fan-out through pinned EthLib lambda.",
+  "claim": "Over pinned ethereum/EthLib@212d502f (module EthLib.Cryptography.Proofs.Hash.Keccak.Linear), for every Keccak-f[1600] state A and column x : Fin 5 such that every lane outside column x vanishes (State.get A i = 0 whenever i mod 5 != x), the Hamming weight of lambda A, counted lane by lane over the 25 lanes and 64 bits per lane, equals the Hamming weight of A plus ten times the Hamming weight of the column parity State.column A x. Theta leaves the supported column unchanged, writes the column parity into all five lanes of column x + 1 and its rotation by one into all five lanes of column x - 1, and writes zero into the remaining two columns; rho and pi only rotate and permute lanes and preserve weight. Hence a single-column difference in the theta kernel (column parity zero) keeps its weight exactly through the linear layer, and every column-parity bit costs exactly ten further active bits, with no other hypothesis.",
+  "novelty": "Dedup 2026-12-19 live: research-branch submission slugs (568) contain no single-column or column slug; live bricks index ethpq.org/bricks.json (generated 2026-12-19T10:48Z, 3502 bricks) has no State.column, single-column, column-supported or Keccak.lambda brick; GitHub search in MuncleUscles/pq-theory returns State.column 0 PRs and no single-column lambda weight law (nearest hits are the open theta branch-number, plane-supported chi-after-theta and single-row weight submissions, different supports and statements, disclosed in prior_art). The pinned EthLib Linear module proves lambda linearity, that each output bit reads eleven input bits (card_lambdaSupport) and the transpose weight law, but no exact weight law for a structured support class; the single-column law with the exact coefficient 10 and the kernel dichotomy is not stated there or in the credited T2 trail-weight work.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/Linear.lean",
+      "relationship": "Pinned lambda linearity (lambda_xor), card_lambdaSupport (each output bit reads eleven input bits) and sum_mul_bit_lambda transpose law; no structured-support Hamming weight law. This result instantiates the exact single-column fan-out on the pinned lambda/State.column/State.get declarations."
+    },
+    {
+      "reference": "Open PR #1912 (theta differential branch number 4), open PR #1661 (single-row 11*hw law), open PR #2079 (single-bit diffusion weight 11), open PR #2333 (plane-supported chi-after-theta weight) in MuncleUscles/pq-theory",
+      "relationship": "Disclosed nearest neighbours: branch-number minimum over all differences, single-row and single-bit supports, and plane-supported masks after chi. Different support class (a full single column, arbitrary lanes), different map (full lambda), and an exact identity in terms of column-parity weight rather than a minimum or a fixed support weight."
+    },
+    {
+      "reference": "Closed PR #786 (theta Hamming branch frontier, merit-rejected 0 points) and closed PR #437 (theta-adjoint slice-supported weight law) in MuncleUscles/pq-theory",
+      "relationship": "Disclosed: earlier Hamming-branch and slice-supported weight submissions were not accepted. This statement is not a branch minimum: it is the exact weight identity for every single-column difference through the full pinned linear layer, including the kernel case where the weight is preserved exactly."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Theta's correction depends only on column parities. For a difference supported in one column, only that column's parity is nonzero, so theta copies it into the two neighbouring columns (five lanes each, one rotated) and leaves the supported column and the other two columns untouched; rho and pi are lane rotations and a lane permutation. Counting bits lane by lane gives the exact identity with coefficient 10."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-lambda-single-column-weight-law.json",
+    "reproduce": "Run pnp check research/submissions/t2-keccak-lambda-single-column-weight-law.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned EthLib State/theta/rho/pi/lambda/State.get/State.column/get_theta/get_lambda/getLsbD_rotl declarations locally, axioms propext/Classical.choice/Quot.sound only. Selected theorem: Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: exact single-column differential Hamming-weight law for the pinned EthLib Keccak linear layer lambda, weight plus ten times column-parity weight. Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The identity is for differences supported in a single column through one linear layer lambda; it does not by itself bound multi-round trail weight, restriction weight, or differences supported in several columns, where column parities interact and cancellations occur."
+}
