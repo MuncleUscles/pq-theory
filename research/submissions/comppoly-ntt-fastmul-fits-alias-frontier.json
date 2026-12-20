@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly NTT fastMul exact fits frontier - product iff fits, degree separation, cyclic alias formula",
+  "claim": "Theorem Contribution.fastMul_fits_alias_frontier (Lean 4.36.0, imports CompPoly.Univariate.NTT.FastMul and CompPoly.Univariate.ToPoly.Impl from pinned CompPoly ab99722d). For a field R and a radix-2 NTT domain D of size n, the pinned CompPoly CPolynomial.NTT.FastMul.fastMulImpl D (forward NTT, pointwise multiply, inverse NTT, truncate to requiredLength; upstream proves fastMulImpl_eq_mul only under the sufficient hypothesis Domain.fits D p.val q.val, i.e. requiredLength p q <= n, and documents that without it the result 'may include cyclic wraparound and has no product-correctness guarantee') has an exact operating frontier, in three components with no side hypotheses: (1) for every p q, fastMulImpl D p q = p * q if and only if Domain.fits D p.val q.val - the fits hypothesis is also necessary for every pair, with no cancellation exceptions; (2) whenever fits fails, the output degree is < n while the true product degree is >= n, a sharp degree separation; (3) for every i < n, the i-th coefficient of fastMulImpl D p q is exactly the cyclic convolution sum over a in Fin n of p.coeff a * q.coeff ((i + n - a) % n), the explicit wraparound alias formula.",
+  "novelty": "New exact classification for the pinned CompPoly FastMul.fastMulImpl itself. Upstream proves only the sufficient direction under Domain.fits (fastMulImpl_eq_mul, safeFastMul_eq_mul) and warns of possible cyclic wraparound without it; necessity of fits for every individual pair (no accidental cancellation can rescue a non-fitting pair, because the output is supported below n while a non-fitting product has degree at least n), the degree separation, and the exact cyclic-convolution coefficient formula for all i < n are not upstream. Three-gate check refreshed 2026-12-20: pq-theory research branch 607 submission + 607 artifact slugs have zero fastmul hits and the slug paths return 404; live bricks index (generated 2026-12-20T02:42Z) has 0 hits for fastMul, fastMulImpl, Domain.fits, safeFastMul, cyclic convolution, the slug and the theorem name; GitHub issue/PR search returns 0 for fastMulImpl, fastMul, Domain.fits, safeFastMul, cyclic convolution NTT, the slug and the theorem name, and code search likewise 0 for fastMulImpl/fastMul/Domain.fits. Nearest neighbours are distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/NTT/FastMul.lean",
+      "relationship": "Pinned upstream definition of NTT.FastMul.fastMulImpl, Domain.fits/requiredLength, and the one-directional correctness fastMulImpl_eq_mul under fits, with an explicit doc warning that without fits the raw pipeline 'may include cyclic wraparound and has no product-correctness guarantee'. This candidate proves fits is necessary for every pair, the degree separation when it fails, and the exact cyclic-convolution coefficient formula, none of which upstream states."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2187, comppoly-interpolatepow-order-frontier (own pipeline, merit-rejected 0, closed)",
+      "relationship": "Exact order threshold for the different pinned function CLagrange.interpolatePow. Different function and mechanism (node collision past the order vs convolution wraparound past the domain size); it does not classify FastMul.fastMulImpl. Disclosed because it is the nearest own-pipeline exact-frontier shape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2464, comppoly-coset-interpolate-shift-frontier (own pipeline, closed 2026-12-20, proof-invalid: isolated verifier lacked CompPoly.Univariate.NTT.Coset olean, merit not judged)",
+      "relationship": "Exact shift frontier for NTT.Coset.interpolate at g = 0. Different pinned function (coset inverse-NTT interpolation, not NTT multiplication), different parameter and collapse mechanism; it does not determine when fastMulImpl equals the product or its alias coefficients. Its proof-invalid closure was an olean-availability failure for NTT.Coset, which is outside the ArkLib@08dd9464 import closure built into the pq-theory verifier image; by contrast NTT.FastMul and ToPoly.Impl are inside that closure (258 CompPoly modules), verified 2026-12-20 from the pinned ArkLib/CompPoly import graph."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1520, Reed-Solomon chirp encoding frontier / Bluestein identity (open)",
+      "relationship": "Chirp/Bluestein encoding identity with an n+k-1 length bound for a different encoding construction. It does not mention the pinned FastMul.fastMulImpl pipeline, Domain.fits, or the cyclic-convolution alias formula for its coefficients."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2201, CompPoly Reed-Solomon encode exact fiber frontier (closed, unmerged)",
+      "relationship": "Fiber/injectivity frontier for ReedSolomon.encode by k vs n. Different pinned function (encoder, not NTT multiplication) and threshold; it does not classify fastMulImpl correctness or wraparound."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity/FRI: exact fits operating envelope and cyclic aliasing of pinned CompPoly NTT multiplication.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/NTT/FastMul.lean",
+        "title": "CompPoly NTT.FastMul.fastMulImpl, Domain.fits and fastMulImpl_eq_mul, pinned CompPoly ab99722d",
+        "relationship": "Pinned upstream declarations substantively determining the statement: the fastMulImpl pipeline and the fits hypothesis in its correctness lemma are exactly what is classified, and the documented wraparound warning is made exact.",
+        "authors": [
+          "Verified-zkEVM CompPoly contributors"
+        ],
+        "priority_evidence": "Pinned upstream source at CompPoly ab99722d (live pq-theory policy v7 stack, protocol fb01d2c8, verified 2026-12-20; FastMul.lean and ToPoly/Impl.lean at the pin are byte-identical to the local checkout used for the gate; both modules lie in the ArkLib@08dd9464 import closure built into the verifier image, unlike NTT.Coset whose absence closed own PR #2464 proof-invalid); three-gate search refreshed 2026-12-20 found no fastMul card, brick, or PR."
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check 2026-12-19 (research branch 576 submission + 576 artifact slugs, zero fastmul hits, slug paths 404; GitHub open+closed+merged PR search and code search for fastMulImpl/fastMul/Domain.fits/safeFastMul/cyclic convolution/slug/theorem name: zero hits; live bricks index generated 2026-12-19T11:33Z, 3521 bricks: zero hits for fastMul/fastMulImpl/Domain.fits/safeFastMul/cyclic convolution/slug/theorem name; nearest neighbours #2187 merit-rejected interpolatePow frontier, #2464 open coset frontier, #1520 open chirp/Bluestein, #2201 closed-unmerged encode frontier distinguished in prior_art). Live policy verified 2026-12-19: protocol 6789310b, CompPoly prefix pinned ab99722d732540d50314d07589c202266ed0b845, so imports CompPoly.Univariate.NTT.FastMul and CompPoly.Univariate.ToPoly.Impl are in the live stack; both files at the pin are byte-identical to the local gate checkout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-ntt-fastmul-fits-alias-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/comppoly-ntt-fastmul-fits-alias-frontier.json --lean; locally the same source compiles under Lean 4.36.0 (--trust=0, warningAsError) with axioms exactly propext, Classical.choice, Quot.sound, and passes nanoda precheck."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C06A9ec18D1da05498d669C0394f37f418C132",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the three-component exact fits frontier for pinned CompPoly FastMul.fastMulImpl, ran the three-gate duplicate check (research slugs, live bricks, open+closed+merged PR and code search), proved necessity of fits via inverse-transform support below n versus product degree at least n for non-fitting pairs, proved the exact cyclic-convolution coefficient formula via kernel orthogonality (including the truncation regime i >= requiredLength, where the alias sum vanishes termwise), and assembled the local candidate with AI agent assistance."
+  },
+  "limitations": "The frontier is about the pinned FastMul.fastMulImpl on a radix-2 NTT domain over a field; it does not bound FRI soundness, proximity gaps, or list-decoding radius, and makes no claim for the separate NTTFast plan-based multiplier or non-radix-2 domains. The alias formula is stated for coefficients i < n; coefficients at i >= n vanish by the inverse-transform support."
+}
