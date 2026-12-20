@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: coded matrix multiplication spacing frontier exact - coefficient isolation iff spacing at least p, Byzantine recovery at p+s(q-1) (formal)",
+  "claim": "MatDotSpacing.result (Summit T5, coded computing / Reed-Solomon worker-evaluation infrastructure). Block rows a : Fin p -> F and block columns b : Fin q -> F over a field F, 1 <= p, 2 <= q, 1 <= s, are encoded as polynomials f, g pinned by their coefficients (pinned Mathlib Polynomial.coeff/eval): f.coeff i = a i for i < p and zero above, g.coeff (s*j) = b j for j < q and zero off the spaced support; a worker at x returns (f*g).eval x. Packaged classification: (1) if p <= s, every block product is isolated as a single coefficient, (f*g).coeff (i + s*j) = a i * b j for all i, j, because the exponent representation i + s*j with i < p <= s is unique; (2) (f*g).coeff m = 0 for m >= p + s*(q-1), so the product degree is below p + s*(q-1) (minimal spacing s = p is MatDot, threshold p*q); (3) Byzantine-unique recovery: if a second encoding pair (f', g') and a received word y on a worker set W agree with f*g on S and with f'*g' on T, |S|,|T| >= t and p + s*(q-1) + |W| <= 2t, then every block product agrees, a i * b j = a' i * b' j (in particular p + s*(q-1) honest worker outputs determine all block products); (4) sharpness: if 1 <= s < p, two encodings have the identical product polynomial but different block products, so coefficient isolation and block recovery are impossible at any smaller spacing. Root statement references no candidate-defined declaration; encodings are pinned by coeff values only.",
+  "novelty": "Collision scout 2026-12-21 on MuncleUscles/pq-theory: research-branch slug tree (1364 paths) and all 385 open-PR titles have no matdot, coded-matrix, matrix-multiplication or spacing slug/title; GitHub PR search 'MatDot' and 'coded matrix multiplication' return no results. Nearest neighbours disclosed: our open #2977 Welch-Berlekamp locator classification (unique decoding of one RS codeword, not coded matrix multiplication or spacing), open #2899 Lagrange coded computing (composition threshold d(k+t-1)+1 and privacy pads, not block-product coefficient isolation), open #2972 gradient coding and #2920 coded caching (replication/cache frontiers), merged #1496 errors-and-erasures frontier (known-location erasures for one codeword; here the Byzantine regime is for the product polynomial of two encodings and is packaged with the spacing iff), closed #1170 packed Shamir sharing (merit-rejected secret-sharing thresholds; this record is the spacing classification for coded matrix multiplication, a different mechanism), open tensor/bilinear batching #2966/#2978 (correlated-agreement maxima, not worker recovery of block products). Re-scout on posting day.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2977 (open): Welch-Berlekamp key equation classified, locator pairs exactly (E, E*f)",
+      "relationship": "Our open unique-decoding locator classification for a single received word. This record classifies the spacing parameter of coded matrix multiplication encodings: coefficient isolation iff s >= p, with Byzantine recovery of all block products."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2899 (open): Lagrange coded computing exact frontier, d(k+t-1)+1 worker outputs, t colluding learn nothing",
+      "relationship": "Coded computing for a composed function f(p(x)) with privacy pads. Here two encodings multiply, block products are isolated coefficients exactly when spacing s >= p, and s < p is impossible by an explicit product collision."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1496 (merged): exact Reed-Solomon errors-and-erasures unique-decoding frontier",
+      "relationship": "Errors-and-erasures for one codeword. The Byzantine conjunct here applies the same vanishing-on-intersection principle to the product polynomial f*g of degree below p+s(q-1), recovering block products rather than a codeword."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1170 (closed, merit-rejected): packed Reed-Solomon sharing privacy/reconstruction/Byzantine frontier",
+      "relationship": "Rejected packed secret-sharing thresholds. This record is not secret sharing: it is the exact spacing frontier for coded matrix multiplication, with coefficient isolation as the classified property."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2972 (open): gradient coding exact replication frontier; https://github.com/MuncleUscles/pq-theory/pull/2920 (open): coded caching multicast-gain frontier",
+      "relationship": "Neighbouring coded-computing frontiers (replication and caching). Neither states a polynomial-encoding spacing classification or block-product recovery threshold."
+    }
+  ],
+  "research_direction": "Summit T5 coded matrix multiplication: exact spacing frontier, coefficient isolation iff s >= p, Byzantine worker recovery",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "The product f*g is the sum of monomials a i * b j at exponents i + s*j. When p <= s the representation i + s*j with i < p is unique (reduce mod s), so each block product is a single coefficient and all exponents lie below p + s*(q-1); hence f*g - f'*g' vanishing on the agreement intersection S cap T of size at least 2t - |W| >= p + s*(q-1) forces f*g = f'*g' and coefficient isolation gives equal block products. When 1 <= s < p, the encodings (a = e_0, b = e_1) and (a' = e_s, b' = e_0) both have product monomial X^s but a_s*b_0 = 0 while a'_s*b'_0 = 1, so no decoder can isolate blocks. Collision scout 2026-12-21: slug tree, all open-PR titles and GitHub search have no MatDot/spacing record; nearest open #2899 Lagrange coded computing, #2977 Welch-Berlekamp, merged #1496 errors-and-erasures.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-matdot-spacing-frontier-coefficient-isolation.json",
+    "reproduce": "pnp format + pnp check research/submissions/t5-matdot-spacing-frontier-coefficient-isolation.json at the current protocol pin, then hosted preflight before signing. Locally the exact artifact source (with its four pinned Mathlib imports prepended) compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against pinned Mathlib fc4f59e5, axioms exactly [propext, Classical.choice, Quot.sound]; pp.all root statement 21035 non-whitespace bytes; triviality self-test 0 (decide/rfl/omega/simp all fail on the whole root); no candidate-defined declaration referenced in the root statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: spacing-frontier packaging (coefficient isolation, degree vanishing, Byzantine recovery, s < p collision sharpness), proof route via unique exponent representation mod s and vanishing on the agreement intersection, canonical-size control (pp.all 21035B after coeff-pinned root restatement), and duplicate check against Lagrange coded computing #2899, Welch-Berlekamp #2977 and packed Shamir #1170."
+  },
+  "limitations": "Scalar blocks over a field F (matrix blocks are recovered entrywise by the same coefficient argument); spacing s >= 1 (s = 0 collapses the column encoding to a constant and is excluded); Byzantine regime is unique-decoding style p + s*(q-1) + |W| <= 2t, no list decoding beyond it and no privacy claim against colluding workers."
+}
