@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: WOTS+C chain-exposure forgeability exact frontier, threshold iff exposed checksum value at most complementary checksum",
+  "claim": "Over the pinned VCVio complementary-checksum and radix-encoding definitions (VCVio@27feb655), fix radix w>1, an exposed payload-chain position vector p and an exposed checksum-chain position vector e of width l, all digits below w, with the complementary checksum of p fitting in l digits. A forgery reachable by advancing every payload chain from p and every checksum chain from e exists if and only if the exposed checksum value fromBaseW w e is at most the complementary checksum value w p. Equality holds if and only if e is exactly the digit encoding of value w p, i.e. the exposure is one genuine signature encoding; strict inequality is therefore exactly the forgeable-but-inconsistent exposure regime. Whenever a forgery exists, one exists whose complementary checksum is exactly the exposed checksum value (tight witness). This is the exact partial-exposure security boundary for WOTS+C on Summit T1: any chain-position leakage, from reuse, side channels or partial disclosure, is forgeable precisely past this single scalar threshold.",
+  "novelty": "Closest prior: two-signature reuse minima (open #619; own closed unjudged #1195) characterises forgery from two genuine signatures via componentwise minima, not arbitrary exposure vectors or a scalar threshold; target-sum extra-exposure optimisation (#508/#505, closed) counts/maximises forgeable target-sum words under a fixed exposure budget, a different scheme variant and question; WOTS+C same-message malleability (credited #2349) concerns second signatures for one encoding via chain-fiber cardinality; antichain necessity (open #2605) and checksum incomparability (#478) concern comparable accepted encodings, not when a given exposure admits any forgery; complementary-checksum width (#2490) and value spectrum (#2225), both closed, concern digit width and attained values; exposure majorization (credited brick WotsExposureMajorization) counts constant-sum words under residual capacities. No open or merged pq-theory PR states the arbitrary-exposure threshold fromBaseW w e <= value w p, its equality/consistency dichotomy, or the tight-witness form over the pinned ComplementaryChecksum.value and RadixEncoding.fromBaseW/digitsOfBaseW declarations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/619",
+      "relationship": "Open two-signature reuse minima sufficient statistic (also closed unjudged #1195): genuine-signature pairs only, no arbitrary chain-exposure forgeability threshold. This submission classifies arbitrary exposed payload/checksum positions by the scalar complementary-checksum threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/508",
+      "relationship": "Closed optimal extra chain exposures for target-sum Winternitz (also #505): budget optimisation and counting, not a forgeability iff for complementary checksum. This submission gives the exact exposed-checksum value threshold and equality consistency dichotomy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2349",
+      "relationship": "Credited WOTS+C same-message malleability via chain-fiber cardinality: uniqueness of signatures, not exposure leakage. This submission is the leakage boundary for arbitrary exposed chain positions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2605",
+      "relationship": "Open antichain necessity for hash-chain extraction: comparable accepted digits escape, not existence of a forgery from exposure. This submission proves the forgeability iff and tight witness at the complementary-checksum threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/478",
+      "relationship": "Closed Winternitz checksum incomparability antichain iff: single-encoding order, not partial exposure. This submission compares an arbitrary exposed pair against the complementary checksum value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2490",
+      "relationship": "Closed complementary-checksum least width and value spectrum (also #2225): encoding parameters, not forgeability. This submission uses the pinned value definition to classify exposed-position forgeability exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/32",
+      "relationship": "Credited one WOTS+C signature QROM unforgeability bound. The present result is the complementary exact classical leakage boundary for arbitrary chain exposure, below the quantum bound, with no QROM claim."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C unforgeability: exact partial chain-exposure leakage boundary",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/ComplementaryChecksum/Basic.lean",
+        "title": "VCVio Algorithms ComplementaryChecksum Basic: ComplementaryChecksum.value (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned ComplementaryChecksum.value definition is the threshold object classified; the arbitrary chain-exposure forgeability iff, equality consistency dichotomy, tight witness and proof are new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; the pinned module defines the complementary checksum value without any chain-exposure forgeability classification."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/RadixEncoding.lean",
+        "title": "VCVio Algorithms RadixEncoding: fromBaseW and digitsOfBaseW (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned fromBaseW/digitsOfBaseW fixed-width radix encoding definitions give the exposed checksum value and genuine encoding in the statement; the exposure threshold classification and proof are new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; the pinned module defines the radix encoding without any WOTS+C chain-exposure forgeability frontier."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-20 live: bricks.json (generated 2026-12-20T05:21Z) chain-exposure/forgeability/ComplementaryChecksum 0 hits in pq-theory, exposure hits distinguished above; GitHub slug, theorem name, chain-exposure forgeability, exposed checksum, ComplementaryChecksum value fromBaseW and digitsOfBaseW checksum searches all 0; research-branch slug submission/artifact files 404. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream ComplementaryChecksum.value and RadixEncoding.fromBaseW/digitsOfBaseW plus core List.Forall2, zero candidate definitions, no match in statement. Local canonical statement 3,689 bytes, triviality 0/3 against rfl/simp/simp_all/decide/omega/grind/tauto/aesop, assembled and B_-wrapped lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound, proof term 9,920 nodes depth 50."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-chain-exposure-forgeability-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (imports VCVio.Algorithms.ComplementaryChecksum.Basic and VCVio.Algorithms.RadixEncoding, VCVio@27feb655) and audit Contribution.wots_c_chain_exposure_forgeability_exact_frontier; local assembled lean --trust=0 exit 0 with only propext, Classical.choice and Quot.sound, canonical statement 3,689 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact arbitrary-exposure forgeability threshold, equality/consistency dichotomy and tight-witness form for pinned VCVio WOTS+C complementary checksum, with self-contained Lean proof (greedy checksum realisation and fixed-width digit uniqueness).",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Combinatorial chain-position model: hash-chain advancement is modelled as coordinatewise digit advance, with no QROM query bound, collision, grinding or Merkle/hypertree component; the no-truncation hypothesis value w p < w^l is required so the checksum encoding is faithful. It does not reprove one-signature QROM unforgeability; it classifies exactly when exposed chain positions already determine a forgery in the idealised chain model."
+}
