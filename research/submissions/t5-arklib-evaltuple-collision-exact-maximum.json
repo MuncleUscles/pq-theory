@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact collision maximum for ArkLib evalTuple: (min d |F|)^|iota|, sharp iff d <= |F|",
+  "claim": "For the pinned ArkLib@08dd9464 Polynomial.evalTuple (ArkLib/Data/Polynomial/PointCollision.lean: the interleaved evaluation of a polynomial tuple at a point tuple, used for sampled-anchor agreement in Reed-Solomon MCA), over a finite field F, a finite point index type iota, any coordinate type kappa with a chosen coordinate, and any degree bound d: (1) any two distinct tuples f g : kappa -> F[X] with every coordinate natDegree <= d collide (evalTuple x f = evalTuple x g) on at most (min d |F|)^|iota| point tuples x; (2) this maximum is attained, by the zero tuple against a tuple whose chosen coordinate is the nodal polynomial of a set of min d |F| field elements and whose other coordinates are zero, colliding exactly on the point tuples with all coordinates in that set. Hence the upstream bound d^|iota| is sharp exactly when d <= |F|; for d > |F| the field size caps collisions at |F|^|iota| and the degree bound is vacuous. Kernel-checked; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "GitHub issue/PR search in MuncleUscles/pq-theory (open and closed) for evalTuple and PointCollision returns zero hits, and code search for both names returns zero; the research-branch ledger (583 submissions) has no slug containing evaltuple or point-collision, and the bricks index (577 pq-theory bricks) has no evalTuple symbol or specialization/collision match for this function. Upstream ArkLib proves card_le_of_evalTuple_eq, the bound d^|iota| over a general domain, with no finite-field refinement and no attainment. The exact maximum (min d |F|)^|iota| and the sharpness frontier d <= |F| are new: in the small-field regime of T5 proximity (degree bound above field size) the upstream estimate overcounts collisions by the factor (d/|F|)^|iota|, and the nodal-coordinate example shows no smaller bound holds.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/Polynomial/PointCollision.lean at pinned commit 08dd9464 (Polynomial.card_le_of_evalTuple_eq)",
+      "relationship": "Upstream proves the collision bound d^|iota| for distinct degree-<=d tuples over a domain. Distinct: no finite-field cap min d |F|, no attainment example, and no sharpness classification; the present result is the exact maximum over a finite field and identifies d <= |F| as the exact regime where the upstream bound is tight."
+    },
+    {
+      "reference": "research/submissions/t5-antipodal-fri-fold-list-collision-cliff.json (research branch)",
+      "relationship": "Credited FRI fold list-collision cliff. Distinct object: fold-list collisions versus point-tuple collisions of the pinned evalTuple evaluation map; no evalTuple statement or finite-field collision maximum there."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: exact point-tuple collision maximum for ArkLib evalTuple in the small-field regime.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib Data/Polynomial/PointCollision.lean: Polynomial.evalTuple at pinned commit 08dd9464",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The theorem is stated and proved directly over the pinned declaration evalTuple, imported via the bundle imports array (ArkLib.Data.Polynomial.PointCollision): evalTuple is the interleaved-codeword / sampled-anchor evaluation map behind the MCA chart-incidence and persistence counts in the T5 ladder.",
+        "priority_evidence": "ArkLib pin 08dd9464aa25b80202f3877103676d59f24aa013 in the track Policy v7 library set; PointCollision.lean proves card_le_of_evalTuple_eq (bound d^|iota|) and card_le_of_not_injOn_evalTuple, with no finite-field refinement or attainment."
+      }
+    ],
+    "discovery_basis": "A colliding point tuple has every coordinate among the roots of a nonzero coordinate difference, at most d roots by degree and at most |F| roots by field size, giving (min d |F|)^|iota|. The nodal polynomial of any min d |F| field elements has degree min d |F| <= d and exactly those roots, so placing it in one coordinate against the zero tuple attains the bound with collision set the full grid over the root set."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-evaltuple-collision-exact-maximum.json",
+    "reproduce": "Bundle v2 with imports [ArkLib.Data.Polynomial.PointCollision, Mathlib.Algebra.Polynomial.BigOperators]; compile the assembled source (imports field + namespace wrapper + source) with Lean 4.36.0 against ArkLib@08dd9464 via lean --trust=0 under the Lean lock, exit 0, and check #print axioms Contribution.evalTuple_collision_exact_maximum gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "The exact maximum is over a finite field with a nonempty coordinate type (a chosen coordinate j0); over infinite domains the upstream d^|iota| bound is the sharp form when d roots exist. It classifies pairwise point-tuple collisions of evalTuple, not the family separation count choose |S| 2 * d^|iota| or an MCA error bound itself."
+}
