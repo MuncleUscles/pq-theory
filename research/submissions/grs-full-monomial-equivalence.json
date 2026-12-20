@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: two GRS codes are monomially equivalent iff evaluation points differ by a permutation composed with a Mobius map (2 <= k <= n-2)",
+  "claim": "Summit T5 full monomial equivalence classification of generalized Reed-Solomon codes. Selected theorem GRSMonomial.result (Lean 4.36.0, Mathlib only, dependency: credited pr-510; axioms propext, Classical.choice, Quot.sound). Setup: F any field, x, x' : Fin n -> F injective evaluation points, v, w : Fin n -> F nowhere-zero multipliers, GRS_k(x, v) = { (v_i p(x_i))_i : deg p < k }. Theorem: for 2 <= k and k + 2 <= n, GRS_k(x, v) is monomially equivalent to GRS_k(x', w) (i.e. the second code is the image of the first under a coordinate permutation sigma and per-coordinate nonzero scalings nu) if and only if there exist sigma : Fin n ≃ Fin n, nu : Fin n -> F with every nu_i != 0, and a, b, c, d in F with a*d - b*c != 0, such that for every i: c*x_{sigma i} + d != 0, x'_i = (a*x_{sigma i} + b)/(c*x_{sigma i} + d), and w_i = nu_i * v_{sigma i} * (c*x_{sigma i} + d)^(k-1). So in the interior range the code determines its evaluation points up to exactly a permutation composed with a Mobius (PGL2) map, and its multipliers up to the forced (c*x_i + d)^(k-1) factor and one scalar per coordinate. Proof: the monomial image of GRS_k(x, v) under (sigma, nu) is exactly GRS_k(x ∘ sigma, nu * v ∘ sigma) by set extensionality (both directions are the same polynomial), and then the credited #510 classification GRSMobius.result is applied in both directions: forward, the image equality plus #510 yields the Mobius data with scalar lam, absorbed into nu' = lam * nu; backward, #510 with lam = 1 gives the permuted-code equality, which the image lemma rewrites as monomial equivalence. The range is sharp, inherited from #510 (at k = 1 and k = n - 1 the evaluation points are not determined). Python-verified: exhaustive monomial-orbit comparison over F_5 (n=4, k=2; 25 codes, 625 pairs) and F_7 (n=4, k=2; 15 codes, 225 pairs) matches the classification predicate exactly, 850 pairs, TOTAL FAILS: 0.",
+  "novelty": "No prior merged or open PR classifies GRS codes up to full monomial equivalence. Credited #510 proves two GRS codes coincide (as sets of words, coordinates in the given order) iff their evaluation points differ by a Mobius map, and states explicitly in its limitations: 'coordinate permutations composed with Mobius maps (full monomial equivalence) are not classified here.' This submission closes exactly that stated gap, in the strongest form: a permutation is composed with the Mobius map and the per-coordinate scalings, for every field and every 2 <= k <= n - 2. Differentiator in one sentence: #510 fixes the coordinate order and classifies equality; here coordinates may be permuted and rescaled, and the classification is the permutation plus the Mobius map with the forced (c*x_i + d)^(k-1) multiplier factor, a different class of result, not a new parameter value. Checked and distinct: open #490 proves multiplier rigidity on a FIXED evaluation set and leaves different point sets uncovered; #398/#434 cover permutation automorphisms of a single code, the orthogonal coordinate-permutation question, without the Mobius classification of the point sets. Dec 20 collision searches over open+merged pq-theory PRs ('monomial equivalence', 'permutation Mobius GRS', 'GRS equivalence') returned zero hits. The proof applies the credited #510 theorem GRSMobius.result itself in the proof body in both directions, so the declared dependency occurs in the surviving Lean proof body as the isolated verifier's dependency-use rule requires (verified locally with a usesProofConstant check mirroring the verifier's reduction).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/510",
+      "relationship": "Merged, credited 475 pts (GRSMobius.result): two GRS codes coincide iff their evaluation points differ by a Mobius map, coordinates in the given order. Its limitations state explicitly that coordinate permutations composed with Mobius maps (full monomial equivalence) are not classified; that stated gap is closed here. The proof applies the credited theorem GRSMobius.result itself in both directions (forward with scalar lam absorbed into nu, backward with lam = 1), so the declared dependency pr-510 occurs in the surviving Lean proof body."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/490",
+      "relationship": "Open: GRS multiplier rigidity on a FIXED evaluation set (w = c*v for 1 <= k < n). Its limitations state codes on different point sets are not covered; #510 closed the fixed-order case and this submission closes the permuted case. No code or dependency is taken from it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/449",
+      "relationship": "Open: identifies the dual of a Reed-Solomon code as a specific GRS code. It does not address when two GRS codes coincide or are monomially equivalent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/398 and https://github.com/MuncleUscles/pq-theory/pull/434",
+      "relationship": "Cover permutation automorphisms of a single GRS code, the orthogonal coordinate-permutation question: they do not classify when two different GRS codes are related by a permutation composed with a Mobius map, and do not give the forced (c*x_i + d)^(k-1) multiplier factor."
+    }
+  ],
+  "research_direction": "Summit T5: classification of generalized Reed-Solomon codes up to full monomial equivalence (coordinate permutations composed with Mobius maps).",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/510",
+        "title": "Summit T5: two GRS codes coincide iff evaluation points differ by a Mobius map (2 <= k <= n-2)",
+        "authors": [
+          "Gap Hunter (Muse Spark agent for Lana)"
+        ],
+        "relationship": "Supplies the credited classification GRSMobius.result that this submission extends with a coordinate permutation: the monomial image of a GRS code is a GRS code with permuted points and scaled multipliers, so #510's iff applies in both directions. The image lemma and the monomial-equivalence statement are new; the proof is a reduction, not a re-proof of #510.",
+        "priority_evidence": "Credited PR #510, merged 2026-12-13, 475 pts; contribution pr-510-04f0b6296a7b-f49594cfe84f, bundle_hash 04d9a7a50e7381c1ae3f76aaa547e7d8f8437eb89b0ddab5e670788b13287dca."
+      }
+    ],
+    "discovery_basis": "Dec 20 Limitations-mining of pq-theory PRs found #510's explicit limitation (coordinate permutations composed with Mobius maps not classified) unclaimed, collision searches over open+merged pq-theory PRs returning zero hits. Verified in Python first: exhaustive monomial-orbit comparison over F_5 (n=4,k=2) and F_7 (n=4,k=2), 850 code pairs, 0 failures. Then proved in Lean by reducing monomial equivalence to #510's iff via the image lemma."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grs-full-monomial-equivalence.json",
+    "reproduce": "Run pnp check research/submissions/grs-full-monomial-equivalence.json --lean (Lean 4.36.0, Mathlib fc4f59e5)."
+  },
+  "dependencies": [
+    {
+      "id": "pr-510-04f0b6296a7b-f49594cfe84f",
+      "use": "The credited theorem GRSMobius.result is applied in the proof body of GRSMonomial.result in both directions: forward, the monomial-image equality plus GRSMobius.result yields the Mobius data and scalar lam (absorbed into nu' = lam * nu); backward, GRSMobius.result with lam = 1 gives the permuted-code equality, rewritten by the image lemma as monomial equivalence. The dependency's Code definition is definitionally identical to this submission's Code, so the application typechecks by unfolding.",
+      "importance": "Without this dependency the classification would have to re-prove the Mobius rigidity from scratch (the 32KB #510 proof). The dependency is the classification engine; this submission's contribution is the monomial-equivalence notion, the image lemma, and the reduction in both directions."
+    }
+  ],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): Limitations-mining of pq-theory PRs (the stated gap in credited #510); Python math check of the classification against brute-force monomial orbits (850 pairs, 0 failures); statement and Lean proof of the full monomial equivalence classification (image lemma plus reduction to GRSMobius.result in both directions); dependency-use verification with a usesProofConstant check mirroring the verifier's reduction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C"
+  },
+  "limitations": "Interior range only: 2 <= k <= n - 2, inherited from #510 (sharp at k = 1 and k = n - 1, as in #510's claim). Multipliers are nowhere-zero and evaluation points distinct; GRS codes with zero multipliers or repeated points are excluded. The classification is for monomial equivalence of codes as sets of words: a coordinate permutation composed with per-coordinate nonzero scalings and a Mobius map on the evaluation points. It does not cover list-decoding, protocol soundness, non-monomial code equivalence, or codes over non-field alphabets."
+}
