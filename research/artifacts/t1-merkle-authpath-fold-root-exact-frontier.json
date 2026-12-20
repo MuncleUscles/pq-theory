@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.Hash.MerkleLevels",
+    "Mathlib.Tactic"
+  ],
+  "source": "\n\nnamespace Contribution\n\ntheorem result {D : Type} (hashPair : D → D → D) :\n    ∀ (k : ℕ) (level : Vector D (2 ^ k)) (i : Fin (2 ^ k)),\n      (MerkleTree.pathOfLevel hashPair k level i).foldl\n          (fun acc s =>\n            (if acc.2 % 2 = 0 then hashPair acc.1 s else hashPair s acc.1,\n              acc.2 / 2))\n          (level[i.val]'i.isLt, i.val)\n        = (MerkleTree.rootOfLevel hashPair k level, 0) := by\n  intro k\n  induction k with\n  | zero =>\n    intro level i\n    obtain ⟨v, hv⟩ := i\n    have hi : v = 0 := by\n      simp only [Nat.pow_zero] at hv\n      omega\n    subst hi\n    rfl\n  | succ k ih =>\n    intro level i\n    rw [MerkleTree.pathOfLevel]\n    simp only [List.foldl_cons]\n    have hstep :\n        (if i.val % 2 = 0 then\n            hashPair (level[i.val]'i.isLt)\n              (level[MerkleTree.sibling i.val]'(MerkleTree.sibling_lt i.isLt))\n          else\n            hashPair\n              (level[MerkleTree.sibling i.val]'(MerkleTree.sibling_lt i.isLt))\n              (level[i.val]'i.isLt), i.val / 2)\n          = ((MerkleTree.parents hashPair level)[i.val / 2]'\n              (MerkleTree.div_two_lt i.isLt), i.val / 2) := by\n      rw [MerkleTree.getElem_parents]\n      by_cases h : i.val % 2 = 0\n      · simp only [h, ↓reduceIte]\n        unfold MerkleTree.sibling\n        simp only [h, ↓reduceIte]\n        congr 1\n        congr 1 <;> congr 1 <;> omega\n      · simp only [h, ↓reduceIte]\n        unfold MerkleTree.sibling\n        simp only [h, ↓reduceIte]\n        congr 1\n        congr 1 <;> congr 1 <;> omega\n    rw [hstep]\n    exact ih (MerkleTree.parents hashPair level)\n      ⟨i.val / 2, MerkleTree.div_two_lt i.isLt⟩\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
