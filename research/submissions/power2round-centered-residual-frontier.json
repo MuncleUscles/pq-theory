@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Power2Round centered-residual frontier: tie assigned to +2^(d-1), maximizers counted (q+2^(d-1)-1)/2^d and classified (formal)",
+  "claim": "For d>=1, M=2^d, t=M/2 and any modulus bound q, write Power2Round high part r1(r)=(r+t-1)/M (integer division) and centered residual magnitude e(r)=min(r mod M, M-(r mod M)), the Nat encoding of |r0| for r=r1*M+r0 with r0 in (-t,t]. The artifact proves with a baseline-only root statement (no self-defined names in the root; maximizers counted by Finset.card of Finset.filter over Finset.range q) that for every r<q: (1) e(r)<=t, with the exact sign dichotomy r=r1(r)*M+e(r) and r mod M<=t, or r+e(r)=r1(r)*M and t<r mod M, so the tie r mod M=t is assigned to the non-negative residual +t, matching the Power2Round interval (-2^(d-1),2^(d-1)] used in ML-DSA key generation; (2) the number of frontier inputs r<q attaining e(r)=t is exactly (q+t-1)/M, accounting for the incomplete final block modulo q, not just complete blocks; (3) r<q attains the frontier iff r=j*M+t for some j<(q+t-1)/M. In particular the bound t is sharp whenever q>t (r=t attains it), and for ML-DSA parameters q=8380417, d=13 the frontier count is exactly 1023. This is the exact tie/frontier classification for Power2Round for every d>=1 and every q, not a single parameter instance.",
+  "novelty": "Power2Round is new for pq-theory as far as checked 2026-12-21 (read-only GitHub connector, owner MuncleUscles/pq-theory): PR title search \"Power2Round\" 0 hits, \"power2round\" 0, code search Power2Round/power2round/power2-round total 0 each, research-branch artifact and submission paths for this slug both 404, \"centered residual\" 0. Nearest neighbours are ML-DSA hint budget #1039 and ML-KEM Compress/Decompress #751 (both closed, not merged), distinguished in prior_art; \"ML-DSA\" has 4 hits total, none Power2Round. The exact frontier count (q+t-1)/M for arbitrary q (incomplete final block included), the tie-to-+t dichotomy for r1=(r+t-1)/M, and the progression classification r=j*M+t were found by exact enumeration and are not the standard bound |r0|<=2^(d-1) alone.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1039 ML-DSA hint budget: one hint bit plus low-part sign recovers the high part iff |z| <= gamma2, sharp both ways (closed, not merged)",
+      "relationship": "Closest ML-DSA neighbour, but a different operation: #1039 is Decompose/MakeHint high-part recovery under a perturbation z bounded by gamma2. Here the operation is Power2Round itself (dropping d low bits in key generation): the centered residual magnitude frontier t=2^(d-1), the exact tie assignment r mod M=t to residual +t via r1=(r+t-1)/M, and the count/classification of frontier inputs r<q for arbitrary q. Neither statement implies the other."
+    },
+    {
+      "reference": "pq-theory PR #751 ML-KEM Compress/Decompress exact frontier: section iff d<=11, circular error (q+2^d)/2^(d+1), d=12 fails (closed, not merged)",
+      "relationship": "Different rounding operation and modulus interaction: Compress/Decompress scales between Z_q and d-bit values with circular error depending on q/2^d. Power2Round rounds to a multiple of M=2^d inside the integers with residual in (-M/2,M/2]; the frontier here is the tie class r=j*M+M/2, counted exactly as (q+M/2-1)/M over r<q. No compression section or circular distance is claimed."
+    },
+    {
+      "reference": "Standard Power2Round bound (FIPS 204 style): r=r1*2^d+r0 with r0 in (-2^(d-1),2^(d-1)]",
+      "relationship": "The classical specification gives the residual interval. This result adds the exact frontier analysis over a bounded input range r<q: sharpness, the sign dichotomy identifying which side of the interval each r falls on via r mod M versus t, the exact number (q+t-1)/M of inputs attaining |r0|=t including the incomplete final block, and their classification as j*M+t. The count and classification are the claimed contribution, not the interval bound alone."
+    },
+    {
+      "reference": "Own Barrett reduction frontier #2799 (closed, not merged) and word-vs-RS(2^m,2) family",
+      "relationship": "Unrelated families, deliberately avoided: no reciprocal-multiplier quotient estimate, no Reed-Solomon centre or affine-line agreement. This is a power-of-two rounding frontier for ML-DSA-style key generation, proved by a low-bits dichotomy (r mod M versus t) and a Finset image count."
+    }
+  ],
+  "research_direction": "PQ lattice signatures: exact Power2Round centered-residual frontier, tie classification and frontier-input count for arbitrary q.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier found by exact Python enumeration: for d=1..8 and every q<5000, e(r)=min(r mod 2^d,2^d-(r mod 2^d))<=2^(d-1) for all r<q, the sign dichotomy with r1=(r+2^(d-1)-1)/2^d holds, frontier count equals (q+2^(d-1)-1)/2^d, and maximizers are exactly j*2^d+2^(d-1) for j below that count (ML-DSA q=8380417,d=13 gives 1023). Proof: general even M=2t core; low-bits dichotomy r mod M<=t versus >t fixes r1 as r/M or r/M+1 by Nat.div_eq_of_lt_le; frontier iff r mod M=t; count is the image of Finset.range ((q+t-1)/M) under j|->j*M+t, injective there, with j<(q+t-1)/M iff j*M+t<q. Prior-art checks 2026-12-21 as in novelty; recheck before any submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/power2round-centered-residual-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic] (policy v7 pinned Mathlib pair, same as signed spread/odd-part baseline): root Contribution.result is baseline-only (Finset.card/filter/range, Power2Round residual inlined with Nat division/mod/min). Full assembled source (the two imports + artifact source + #print axioms Contribution.result) verified locally 2026-12-21 against real Mathlib v4.36.0 oleans in ~/workspace/ethpq/tools/mathlib-436-adj via ELAN_HOME=~/workspace/ethpq/tools/elan lake env lean --trust=0: exit 0, no warnings, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide/decide. Python exact enumeration d=1..8, q<5000 as in provenance."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered the exact Power2Round frontier count (q+2^(d-1)-1)/2^d and tie classification by exact enumeration over d=1..8, q<5000; proved it in self-contained Lean (even-M core, low-bits dichotomy fixing r1=(r+t-1)/M, frontier iff r mod M=t, Finset image count), root baseline-only with the same two proven Mathlib imports, no CompPoly. AI agent work under human direction; no dependencies on credited bundles."
+  },
+  "limitations": "Power2Round form with M=2^d, d>=1, inputs r<q for arbitrary q, residual magnitude encoded as min(r mod M,M-(r mod M)) with tie r mod M=M/2 assigned to +M/2 only; Decompose/MakeHint with gamma2, signed representatives beyond the dichotomy, and Compress/Decompress scaling are not claimed. Local reserve bundle; cap recheck, prior-art recheck and hosted preflight still required before submission."
+}
