@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge occupied-fiber joint spectrum, (u,v) attainable iff max u v<=q<=u*v, Pareto-minimal iff (u-1)v<q and u(v-1)<q (formal)",
+  "claim": "Model: q distinct single-block messages absorbed into a sponge with rate alphabet size R and capacity alphabet size C under a uniform random permutation, so the hidden states are an injective assignment into the C x R capacity/rate grid (a nodup list of q pairs). Let u be the number of occupied capacity fibers and v the number of occupied rate fibers, with the occupied sets written explicitly as nodup lists characterised by membership iff some absorbed state has that coordinate. Five exact results are packaged. (1) Joint spectrum: (u,v) occurs iff q=u=v=0, or 1<=q, 1<=u<=C, u<=q, 1<=v<=R, v<=q and q<=u*v; in particular both coordinates are at most q and their product is at least q, and every such pair is realised by an explicit diagonal-plus-fill transcript. (2) One-sided capacity spectrum: u occurs for some v iff q=u=0, or 1<=q, 1<=u<=C, u<=q and q<=u*R, so the least possible occupied capacity count is the least u with q<=u*R. (3) The symmetric one-sided rate spectrum with q<=C*v. (4) Pareto-minimality: an attainable (u,v) with (u-1)*v<q and u*(v-1)<q admits no attainable (u',v') with u'<=u, v'<=v except (u,v) itself, so the lower-left frontier of the spectrum is exactly the set of attainable points where dropping either coordinate makes the product too small. (5) Diagonal point: u=v=q (no rate collision and no capacity collision) is attainable iff q<=C and q<=R. Instantiation: at SHAKE128 alphabet sizes R=2^1344, C=2^256, one query past the capacity alphabet (q=2^256+1) the point u=2^256, v=2^256+1 is attainable: full capacity occupancy with every rate fiber distinct. Statement baseline-only core Lean, imports [], no candidate-defined declarations in any statement.",
+  "novelty": "The occupied-support pair (u,v) is a different invariant from the credited sponge spectra: collision certainty thresholds (#1273) say when a collision is forced, and the capacity-fiber load range (#2293) classifies minimum/maximum fiber loads, but neither determines which occupied-fiber pairs occur, the one-sided occupancy floors, or the Pareto frontier of the joint spectrum. An earlier attempt at the joint distinct spectrum by this account (#2087, and #1813 before it) was closed without a merit judgment when verification stopped on statement form (candidate-defined definitions in the statement); this submission rewrites the statement baseline-only with the occupied sets explicit and adds the one-sided spectra, Pareto-minimality, diagonal iff and SHAKE128 point, none of which were in that attempt's package as separate exact clauses. It is not a distinguisher advantage formula: no advantage, probability or birthday threshold is claimed. Resubmission note: PR #2676 carried this same package and was closed before merit review on the missing namespace end line described in prior_art; this PR is the tracker-directed fix-and-resubmit.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2676",
+      "relationship": "Same-account first submission of this exact package, closed 2026-12-20 without a merit judgment: isolated verification stopped because the artifact source opened namespace SpongeOccupiedFibers without a closing end, which the isolated wrapper namespace rejected. This resubmission adds only the missing end SpongeOccupiedFibers line; statement and proof are otherwise unchanged, and the fixed source was recompiled both standalone and inside a wrapper namespace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2087",
+      "relationship": "Closed without a merit judgment (verification stopped on no_self_defs_in_statement) earlier attempt by this account at the joint distinct rate/capacity spectrum. This submission is the baseline-only rewrite with occupied sets explicit, plus one-sided spectra, Pareto-minimality, diagonal iff and the SHAKE128 point as separate exact clauses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-capacity-fiber-load-range-spectrum.json",
+      "relationship": "Credited exact (minimum load, maximum load) spectrum of capacity fibers. Load extrema do not determine how many fibers are occupied: profiles with the same load range can occupy different numbers of capacity and rate fibers, whose joint attainable region is classified here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1273",
+      "relationship": "Credited joint rate-capacity collision spectrum: collision certainty iff q>R and q>C. Certainty thresholds do not give the attainable occupied-fiber pairs (u,v), their one-sided floors q<=u*R and q<=C*v, or the Pareto frontier proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-joint-rate-capacity-collision-spectrum-exact.json",
+      "relationship": "Credited four-cell collision-existence counts for rate/capacity collisions. Existence counts for collision types are not the attainable region of occupied-fiber counts; here every (u,v) with max u v<=q<=u*v is constructed explicitly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2454",
+      "relationship": "Rejected truncated-digest collision distinguisher advantage package by this account. No advantage or probability is claimed here; the invariant is the deterministic occupied-fiber support of the absorption transcript and its exact attainable region."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers companion: exact occupied-fiber support spectrum of sponge absorption.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own deduplication re-run 2026-12-20 evening: gh API scan of 380 open pq-theory PR titles against research (no occupied-fiber title, no open PR by this account in the track), research-branch tree listing (1332 paths, no occupied slug), and search-API queries (occupied-fiber: only this account's closed #2676 and an unrelated T1 digit-sum PR mentioning the phrase; occupied_fiber: 0 hits). Closest items distinguished in prior_art, including this account's #2676 namespace-end closure and earlier #2087. Spectrum verified by independent Python brute force over all injective transcripts for (R,C) in {(2,3),(3,3),(1,4),(4,1)}: attainable (q,u,v) matched the stated iff exactly in all four cases. Fixed artifact source recompiled with Lean 4.36.0 --trust=0 -DwarningAsError=true standalone and inside a wrapper namespace simulating the isolated verifier; axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-occupied-fiber-joint-spectrum.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 -DwarningAsError=true (imports []); theorem SpongeOccupiedFibers.sponge_occupied_fiber_joint_spectrum, axioms propext, Classical.choice, Quot.sound only, statement baseline-only with no candidate-defined declarations and no def in the file. Then run pnp format and pnp check on research/submissions/t2-sponge-occupied-fiber-joint-spectrum.json with the track main-branch .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after open-title, merged-slug and full-text deduplication and study of the credited/rejected sponge neighbours; derived the joint occupied-fiber spectrum, the one-sided occupancy floors, the Pareto-minimality criterion, the diagonal iff and the SHAKE128 point; verified the spectrum by Python brute force on small grids, formalised the proof in core Lean with imports [] and a baseline-only statement (diagonal base transcript plus grid fill), and verified locally with Lean 4.36.0 --trust=0 (axioms propext, Classical.choice, Quot.sound only). Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Single-block distinct messages and a uniform-permutation (injective state) model only; multi-block absorption, duplexing, squeezing and any distinguisher advantage are out of scope. The spectrum is a deterministic support classification: it does not give the distribution of (u,v) under a random permutation, nor collision probabilities. Alphabet sizes R and C are abstract; the SHAKE128 clause instantiates alphabet sizes only and claims nothing about the concrete Keccak permutation."
+}
