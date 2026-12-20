@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Pure.Tensor",
+    "Mathlib.Tactic"
+  ],
+  "source": "namespace Contribution\n\nopen Quantum\n\ntheorem result {A R : Type*} [Fintype A] [Fintype R] :\n    (∀ x : EuclideanSpace ℂ (A × R),\n      (∃ ψ : EuclideanSpace ℂ A, ∃ χ : EuclideanSpace ℂ R, x = tensorVec ψ χ) ↔\n        ∀ a b : A, ∀ r s : R,\n          x.ofLp (a, r) * x.ofLp (b, s) = x.ofLp (a, s) * x.ofLp (b, r)) ∧\n    (∀ (ψ : EuclideanSpace ℂ A) (χ : EuclideanSpace ℂ R) (r : R),\n      sliceRight (tensorVec ψ χ) r = (χ.ofLp r) • ψ) ∧\n    (∀ (ψ : EuclideanSpace ℂ A) (χ : EuclideanSpace ℂ R),\n      tensorVec ψ χ = 0 ↔ ψ = 0 ∨ χ = 0) := by\n  refine ⟨fun x ↦ ⟨?_, ?_⟩, fun ψ χ r ↦ ?_, fun ψ χ ↦ ?_⟩\n  · rintro ⟨ψ, χ, rfl⟩ a b r s\n    simp only [ofLp_tensorVec_apply]\n    ring\n  · intro hminor\n    by_cases hx : x = 0\n    · exact ⟨0, 0, by ext ⟨a, r⟩; simp [hx, tensorVec]⟩\n    · obtain ⟨⟨a₀, r₀⟩, h₀⟩ : ∃ p : A × R, x.ofLp p ≠ 0 := by\n        by_contra hcon\n        push Not at hcon\n        exact hx (by ext p; simp [hcon p])\n      refine ⟨sliceRight x r₀,\n        WithLp.toLp 2 (fun r ↦ x.ofLp (a₀, r) / x.ofLp (a₀, r₀)), ?_⟩\n      ext ⟨a, r⟩\n      have h := hminor a a₀ r r₀\n      simp only [ofLp_tensorVec_apply, ofLp_sliceRight_apply]\n      rw [mul_div_assoc', eq_div_iff h₀]\n      exact h\n  · ext a\n    simp [sliceRight, tensorVec, mul_comm]\n  · constructor\n    · intro h\n      have hn : ‖ψ‖ * ‖χ‖ = 0 := by\n        rw [← norm_tensorVec, h, norm_zero]\n      rcases mul_eq_zero.mp hn with hψ | hχ\n      · exact Or.inl (norm_eq_zero.mp hψ)\n      · exact Or.inr (norm_eq_zero.mp hχ)\n    · rintro (rfl | rfl) <;> ext ⟨a, r⟩ <;> simp [tensorVec]\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
