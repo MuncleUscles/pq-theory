@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-xl-linearization-threshold-frontier.json",
+    "reproduce": "Run the trusted open-agent Lean checker on the artifact bundle; locally verified with Lean 4.36.0 lean --trust=0 exit 0, axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: exact XL/Macaulay linearization solving-degree threshold (degree 2 non-unique, degree 3 unique for every output) for the Keccak chi row quadratic system, row-wise for the full 320-row chi layer, anchored at pinned VCVio SHAKE256."
+  },
+  "title": "Summit T2: exact XL/Macaulay linearization threshold of the Keccak chi row - degree 2 non-unique, degree 3 unique (formal)",
+  "claim": "Summit T2 Keccak differential/algebraic ladder: the chi row equations y_i = x_i + x_{i+2} + x_{i+1}x_{i+2} over GF(2) (indices mod 5) form a quadratic system whose XL linearization replaces monomials x^s by independent variables v_s. The formal result proves the exact Macaulay solving-degree threshold: at degree 2 the five equations do not determine the monomial vector (for every output y there are two solutions with v_0=1 differing at the nonadjacent-pair monomial x_0x_2), while at degree 3 (equations multiplied by 1 and by each single variable, 30 equations in the 26 monomials of degree at most 3) the monomial vector is uniquely determined for every output y: any two solutions with v_0=1 agree on all degree-at-most-3 monomials. The proof is by the exact five-cycle relation a_{i-1}=(1+y_i)a_{i+1} on singleton monomials, whose product (1+y_0)...(1+y_4) forces uniqueness unless y=0, where a degree-3 certificate closes the gap. By disjointness the same uniqueness holds row-wise for all 320 chi rows of the Keccak-f[1600] chi layer (320*5=1600), anchored at the pinned VCVio SHAKE256. So algebraic cryptanalysis of Keccak chi by XL linearization has exact solving degree 3: degree 2 provably insufficient, degree 3 provably sufficient.",
+  "novelty": "First exact XL/Macaulay linearization threshold for the Keccak chi row. Prior T2 algebraic results price guess-and-determine linearization (guessing coordinates to linearize), algebraic immunity/annihilators of chi components, ANF degree census of chi and inverse chi, and division-property/cube superpolys. None computes the Macaulay solving degree of the chi equation system itself: here degree-2 linearization is proved non-unique for every output and degree-3 linearization is proved unique for every output, with the exact five-cycle product mechanism and the y=0 exceptional case identified. Guess-and-determine counts guessed coordinates, not Macaulay degree; immunity bounds annihilator degree of one component, not system linearization uniqueness.",
+  "prior_art": [
+    {
+      "reference": "Keccak chi guess-and-determine linearization frontier (merged keccak-proving/pq-theory)",
+      "relationship": "That counts guessed coordinates needed to linearize chi/chi^2/chi^3. Here no coordinates are guessed: the Macaulay degree of the unguessed quadratic system is exactly 3, with degree 2 proved non-unique for every output."
+    },
+    {
+      "reference": "Keccak chi component algebraic immunity exactly 2 (merged pq-theory)",
+      "relationship": "Immunity bounds annihilators of a single chi component. This is system-level XL linearization uniqueness for all 26 monomials simultaneously, for every output y."
+    },
+    {
+      "reference": "ANF census of Keccak chi and inverse chi components (merged pq-theory)",
+      "relationship": "Those compute component degrees/coefficients. Here the object is the Macaulay matrix of the chi equations and its exact uniqueness threshold, not component ANF."
+    },
+    {
+      "reference": "Keccak chi division-property and cube-attack superpoly frontiers (merged pq-theory)",
+      "relationship": "Those track integral/division degree propagation through rounds. This is algebraic solving degree of one chi row system, with a sharp degree-2 versus degree-3 dichotomy."
+    },
+    {
+      "reference": "Keccak chi boomerang/BCT and differential-linear connectivity spectra (merged pq-theory)",
+      "relationship": "Differential/linear connectivity tables, not algebraic linearization. No Macaulay matrix or solving-degree statement there."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak algebraic cryptanalysis: exact XL/Macaulay solving-degree frontiers for chi equation systems",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search 2026-12-20: local novelty index dedup macaulay/xl/linearization (nearest merged guess-and-determine linearization, distinguished); GitHub PR title search on MuncleUscles/pq-theory: algebraic attack 0, XL algorithm 0, Macaulay 0, equation system chi 0, linearization rank 0, monomial basis chi 0 (boomerang/BCT, division property, immunity, ANF census occupied and distinguished in prior_art); slug keccak-chi-xl-linearization-threshold-frontier unoccupied. Anchor VCVio.Algorithms.Keccak.shake256_size in live policy libraries (VCVio pin 27feb655)."
+  },
+  "limitations": "One chi row (5 variables) plus row-wise disjoint scaling to the 320-row chi layer; theta/rho/pi/iota mixing between rounds is not modeled, so this bounds XL on the chi layer, not full-round Keccak-f algebraic solving degree. Uniqueness is for monomials of degree at most 3 with v_0=1 normalization; degree-2 non-uniqueness is exhibited at the x_0x_2 monomial. No claim about XL runtime or memory beyond the exact degree threshold."
+}
