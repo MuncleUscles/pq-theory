@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon",
+    "ArkLib.Data.CodingTheory.Basic.MDSCode",
+    "Mathlib.LinearAlgebra.Vandermonde"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nnamespace Contribution\n\n/-- Exact MDS frontier for the pinned ArkLib Reed-Solomon generator matrix\n(Summit T5): every square column submatrix of `ReedSolomon.genMatrix` has\ndeterminant exactly the Vandermonde product of node differences, hence\n`genMatrix` is MDS in ArkLib's `Matrix.IsMDS` sense for every degree, and\nin the nondegenerate regime `0 < deg ≤ m` the row code it generates is an\nMDS code. -/\ntheorem result {F : Type*} [Field F] [DecidableEq F] {m deg : ℕ}\n    (domain : Fin m ↪ F) :\n    (∀ σ : Fin deg ↪ Fin m,\n      ((ReedSolomon.genMatrix domain deg).submatrix id σ).det =\n        ∏ i : Fin deg, ∏ j ∈ Finset.Ioi i, (domain (σ j) - domain (σ i))) ∧\n    CoreResults.Matrix.IsMDS (ReedSolomon.genMatrix domain deg) ∧\n    (0 < deg → deg ≤ m →\n      (LinearCode.fromRowGenMat (ReedSolomon.genMatrix domain deg)).IsMDS) := by\n  have hdet : ∀ σ : Fin deg ↪ Fin m,\n      ((ReedSolomon.genMatrix domain deg).submatrix id σ).det =\n        ∏ i : Fin deg, ∏ j ∈ Finset.Ioi i, (domain (σ j) - domain (σ i)) := by\n    intro σ\n    have hmat : (ReedSolomon.genMatrix domain deg).submatrix id σ =\n        (Matrix.vandermonde (fun j => domain (σ j))).transpose := by\n      apply Matrix.ext\n      intro i j\n      simp [ReedSolomon.genMatrix]\n    rw [hmat, Matrix.det_transpose, Matrix.det_vandermonde]\n  have hmds : CoreResults.Matrix.IsMDS (ReedSolomon.genMatrix domain deg) := by\n    intro σ\n    rw [hdet σ]\n    refine Finset.prod_ne_zero_iff.mpr fun i _ =>\n      Finset.prod_ne_zero_iff.mpr fun j hj => ?_\n    simp only [Finset.mem_Ioi] at hj\n    exact sub_ne_zero.mpr fun h =>\n      (ne_of_lt hj) (σ.injective (domain.injective h.symm))\n  refine ⟨hdet, hmds, fun hdeg hle =>\n    CoreResults.IsMDS_of_matrix_IsMDS hmds hle hdeg⟩\n\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
