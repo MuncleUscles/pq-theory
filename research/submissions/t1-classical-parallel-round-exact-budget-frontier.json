@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: a classical parallel QROM round costs exactly its length in points, one round, and c(length) charge",
+  "claim": "Over pinned VCVio@27feb655 Quantum.classicalBatchQuery for a classical round ts in the parallel QROM: (1) Point budget exact: IsPointBound n iff ts.length <= n. (2) Round budget exact: IsTotalQueryBound n iff 0 < n, so even the empty round costs exactly one round and zero points. (3) Width-charge exact: for every charge c, IsQueryChargeBound (fun ik => c ik.2) n iff c ts.length <= n. (4) The round is lossless and, against a fixed table H, its run is exactly the pure tuple of answers H ts[j]. (5) Sequentializing the round fits the single-port query budget n whenever ts.length <= n.",
+  "novelty": "Wave2 T1 ladder over the VCVio baseline: upstream ClassicalParallel states budget laws only for a round followed by an adaptive continuation (bind form), plus losslessness and the deterministic fixed-table run. No upstream result states the exact budget frontier of the round itself: the three iff characterizations (points = length, rounds = 1 even when empty, arbitrary width charge = c(length)), packaged with the deterministic answer tuple and the sequentialized single-port budget. Dedup shows the key pinned constant classicalBatchQuery has no prior pq-theory submission.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/ClassicalParallel.lean: classicalBatchQuery, isPointBound_classicalBatchQuery_bind_iff, isTotalQueryBound_classicalBatchQuery_bind_iff, isQueryChargeBound_classicalBatchQuery_bind_iff, lossless_classicalBatchQuery, run_classicalBatchQuery; VCVio/Quantum/Oracle/Sequentialize.lean: IsPointBound.qrom_sequentialize",
+      "relationship": "Upstream baseline definitions and continuation (bind) budget laws this frontier sharpens into exact iff budgets for the round itself, including the empty-round dichotomy; none of the three round-itself iff statements is stated upstream."
+    },
+    {
+      "reference": "pq-theory closed #2447 (parallel compressed-oracle query-depth exact frontier, unmerged) and merged #2305 (parallel-QROM adaptive reprogramming)",
+      "relationship": "Closest parallel-QROM neighbours by title, different mechanisms: #2447 is compressed-oracle query depth/support growth, #2305 is adaptive reprogramming of a parallel oracle. Neither concerns classicalBatchQuery, classical rounds, or their point/round/width-charge budgets. Dedup 2026-12-20: GitHub classicalBatchQuery/isPointBound_classicalBatchQuery/lossless_classicalBatchQuery/run_classicalBatchQuery searches 0 hits; research submissions+artifacts slug 404."
+    }
+  ],
+  "research_direction": "Summit T1 parallel QROM classical rounds: exact point, round and width-charge budget frontier",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Dedup 2026-12-20: GitHub pq-theory classicalBatchQuery, isPointBound_classicalBatchQuery, lossless_classicalBatchQuery and run_classicalBatchQuery searches 0 hits open+closed+merged; slug-token searches return only closed #2447 (compressed-oracle depth) and merged #2305 (adaptive reprogramming), disclosed as neighbours; research submissions+artifacts slug contents 404. Statement references only pinned VCVio baseline constants, no self-defined constants, match or if-let; source has no match term and no pattern-matching declarations, and does not unfold any upstream match definition.",
+    "sources": [
+      {
+        "title": "VCVio ClassicalParallel (pinned 27feb655)",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/ClassicalParallel.lean",
+        "relationship": "Pinned baseline module defining classicalBatchQuery and its continuation budget laws, losslessness and fixed-table run",
+        "priority_evidence": "The bind-form budget iff laws are upstream; the exact iff budgets of the round itself, the empty-round point/round dichotomy and the sequentialized budget package are not stated upstream"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-classical-parallel-round-exact-budget-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-classical-parallel-round-exact-budget-frontier.json --lean with the pinned verifier (protocol da044c0f, client da044c0f). Locally assembled Lean 4.36 --trust=0 exit0, axioms only propext/Classical.choice/Quot.sound; proof_gate and pnp format/check recorded pre-sign."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against GitHub search and research-slug check, authored the exact frontier statement over pinned baseline constants only (no self-defined constants, match or if-let in the statement) and the complete Lean proof, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Exact budgets for a single classical parallel round and its sequentialization; adaptive multi-round programs are governed by the upstream continuation laws and are not reclassified here, and no distinguishing-advantage bound is claimed. Wave2 baseline-only statement (pinned VCVio constants only, no self-defined constants, match or if-let)."
+}
