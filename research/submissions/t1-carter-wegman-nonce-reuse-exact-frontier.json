@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact Carter-Wegman nonce-reuse frontier, baseline statement over pinned VCVio keyed hash families (formal)",
+  "claim": "Summit T1 Carter-Wegman one-time MAC, Lean 4.36, baseline-only statement over the pinned VCVio@27feb655 keyed hash families (imports [VCVio.CryptoFoundations.HashCommitment]): the tag of message m at nonce n is H.hash k m XOR F.hash kf n, a keyed universal hash masked by a nonce-derived one-time pad, with no self-defined declaration in the root statement. Main theorem Contribution.carter_wegman_nonce_reuse_frontier proves for every universal-hash family H, pad family F and keys k, kf: (1) unique pad recovery, t is a valid tag of m at n if and only if F.hash kf n = t XOR H.hash k m; (2) nonce-reuse pad cancellation, the XOR of two tags at the same nonce is exactly H.hash k m XOR H.hash k m' with no pad term; (3) unique transplant forgery, from a valid tag t of m at nonce n the valid tags of m' at the same nonce are exactly t XOR H.hash k m XOR H.hash k m'; (4) same-nonce binding dichotomy, equal tags at one nonce give equal messages or a collision of H.hash k, and a collision conversely gives distinct messages with equal tags at every nonce; (5) nonce binding exactly at pad equality, equal tags of one message at nonces n and n' hold if and only if the pads agree, so an injective pad family binds the nonce; (6) sharp identity transplant, for identity hash and pad the tag 0 of message 0 at nonce 0 transplants to message 1; (7) constant-pad collapse, a constant pad makes the tag nonce-independent; (8) constant-hash collapse, a constant universal hash makes the tag message-independent.",
+  "novelty": "Credited and open T1 authentication work covers HMAC key equivalence, polynomial universal-hash MAC forgery bounds, universal-hash AU/AXU counting criteria, keyed-sponge MAC verification frontiers, duplex-sponge AEAD nonce-misuse leakage and CBC-MAC transplant forgery. None classifies the Carter-Wegman construction itself: unique pad recovery from one tag, exact pad cancellation under nonce reuse, the unique transplanted tag at a reused nonce, same-nonce binding reducing exactly to a universal-hash collision with converse, and nonce binding holding exactly at pad equality, stated baseline-only over two pinned VCVio keyed hash families. This is not a census, readout, parameter scan or split increment; it is the complete dichotomy between the one-time regime, where an injective pad binds the nonce, and the reuse regime, where one tag forges every message at that nonce, with both collapse extremes attained.",
+  "prior_art": [
+    {
+      "reference": "Carter and Wegman, universal classes of hash functions; Wegman and Carter, new hash functions and their use in authentication and set equality",
+      "relationship": "Classical one-time authentication construction; this result gives the exact pad-recovery, nonce-reuse cancellation, unique transplant and binding dichotomies in one baseline statement, which the construction papers do not state in this form."
+    },
+    {
+      "reference": "Closed pq-theory PR #1330, authentication key frontier (Wegman-Carter key-size bound)",
+      "relationship": "Key-size lower bound for authentication at a target forgery probability; here the operator classification of nonce reuse, transplant uniqueness and pad-equality nonce binding for every hash and pad family, with no key counting."
+    },
+    {
+      "reference": "Closed pq-theory PR #1331, polynomial universal-hash MAC exact forgery frontier D/p",
+      "relationship": "Forgery probability bound for polynomial universal hashing; here deterministic nonce-reuse transplant forgery for the Carter-Wegman mask, succeeding for every family once a nonce repeats."
+    },
+    {
+      "reference": "Closed pq-theory PR #2470, universal-hash AU/AXU frontier counting criteria",
+      "relationship": "Almost-universal hash family counting criteria; here one universal hash masked by a nonce pad and its reuse, recovery and binding classification."
+    },
+    {
+      "reference": "Closed pq-theory PR #1508, HMAC key-equivalence and pad-separation frontier",
+      "relationship": "Key equivalence classes of HMAC; here Carter-Wegman message and nonce equivalence at fixed nonce and fixed message, a different MAC construction and invariant."
+    },
+    {
+      "reference": "Closed pq-theory PRs #2109 and #1199, duplex-sponge AEAD nonce-reuse frontiers",
+      "relationship": "Sponge-duplex AEAD nonce misuse: first-difference leakage and remerging of absorbed states; here a one-time-pad-masked universal hash with no sponge state, where reuse cancels the pad exactly."
+    },
+    {
+      "reference": "Open pq-theory PR #2667, CBC-MAC transplant forgery exact frontier (this account)",
+      "relationship": "CBC chaining transplant by an adjusted block; here Carter-Wegman nonce reuse transplant by XOR adjustment of a masked universal hash, a different primitive and forgery mechanism."
+    },
+    {
+      "reference": "Credited sponge absorb-order commutativity frontier (this account, pq-theory #1631)",
+      "relationship": "Sponge absorb classification; Carter-Wegman nonce reuse is a different primitive and a different invariant."
+    }
+  ],
+  "research_direction": "T1: exact Carter-Wegman one-time MAC nonce-reuse, pad-recovery and transplant frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-20: credited research submissions on the pq-theory research branch (615 slugs, GitHub tree API) contain no carter, wegman or nonce slug; bricks index (ethpq.org/bricks.json, generated 2026-12-20T02:42:58Z, 3717 bricks) contains no wegman or Carter-Wegman work (carter hits are unrelated substrings on other tracks); GitHub open+merged PR search in MuncleUscles/pq-theory for carter and wegman in title returned zero PRs, and the only wegman-carter body hit is the closed key-size bound #1330 distinguished in prior_art, with universal-hash, HMAC, sponge-MAC and duplex nonce-reuse neighbours likewise distinguished. Fresh pq-theory policy (ArkLib@08dd9464, VCVio@27feb655, noSelfDefsInStatement, baselineOnlyStatement) is respected: the root statement quantifies directly over two pinned CollisionResistance.KeyedHashFamily values (structure verified at the pin: keygen : ProbComp K, hash : K -> X -> Y) with no self-defined declaration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-carter-wegman-nonce-reuse-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-carter-wegman-nonce-reuse-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the Carter-Wegman masked universal-hash model over two pinned VCVio keyed hash families, proved unique pad recovery, nonce-reuse pad cancellation, unique transplant forgery at a reused nonce, the same-nonce binding dichotomy with collision converse, nonce binding exactly at pad equality, the sharp identity transplant, and constant-pad and constant-hash collapse, stated baseline-only under the Wave 2 fresh pins."
+  },
+  "limitations": "Operator theorem only: messages, nonces, pads and hash outputs are natural numbers and H and F are arbitrary keyed hash families, so it classifies pad recovery, nonce-reuse cancellation, transplant and binding for every family shape but does not evaluate a concrete universal-hash family, PRF advantage or tag truncation. The transplant formula is stated in terms of the universal-hash values, as in the classical reuse analysis. No Wave 2 milestone statement_hash is claimed."
+}
