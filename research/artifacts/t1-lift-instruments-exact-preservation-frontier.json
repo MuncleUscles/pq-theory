@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.ClassicalCalls"
+  ],
+  "theorem": "Contribution.t1_lift_instruments_exact_preservation_frontier",
+  "source": "namespace Contribution\nuniverse v w\nopen Quantum\nvariable {spec : QuantumOracleSpec} {X : QReg → Type} {A : QReg}\ntheorem t1_lift_instruments_exact_preservation_frontier\n    (R : QuantumRuntime spec)\n    (x : QuantumComp LocalSig.instruments.{v} spec X A) (b : spec.Port → ℕ) :\n    ((x.liftInstruments :\n        QuantumComp LocalSig.instruments.{max v w} spec X A).IsQueryBound b ∧\n      (x.liftInstruments :\n        QuantumComp LocalSig.instruments.{max v w} spec X A).Lossless .instruments ∧\n      R.run .instruments (x.liftInstruments :\n        QuantumComp LocalSig.instruments.{max v w} spec X A) =\n        R.run .instruments x) ↔\n      (x.IsQueryBound b ∧ x.Lossless .instruments) := by\n  constructor\n  · rintro ⟨h1, h2, -⟩\n    exact ⟨QuantumComp.isQueryBound_liftInstruments_iff.mp h1,\n      QuantumComp.lossless_liftInstruments_iff.mp h2⟩\n  · rintro ⟨h1, h2⟩\n    exact ⟨QuantumComp.isQueryBound_liftInstruments_iff.mpr h1,\n      QuantumComp.lossless_liftInstruments_iff.mpr h2,\n      QuantumComp.run_liftInstruments R x⟩\nend Contribution\n",
+  "dependencies": []
+}
