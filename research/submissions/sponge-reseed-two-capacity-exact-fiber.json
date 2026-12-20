@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: exact worst-case sponge reseeding law for two capacity values: fiber r^m + (r-2)^m and advantage max 2a(r-2a)^m, attained (closes #1629)",
+  "claim": "Proves ReseedTwo.reseed_two_capacity_exact in the post-compromise reseeding model of credited #1125 / #1629: state R x C (R a finite additive group, r = |R|), public permutation P, known compromised state x, fresh blocks absorbed by x := P(x.1 + a_i, x.2) (in Lean the final state is Fin.foldl (m+1) (fun st i => P (st.1 + a i, st.2)) x, so the statement uses core and Mathlib only), and the fiber of a rate value v is the number of block sequences a : Fin (m+1) -> R whose final rate is v. If |C| = 2 and r >= 2 then for every m: (1) every fiber, for every P, x and v, has at most r^m + (r-2)^m sequences; (2) for every compromised state x and every target rate v some permutation attains exactly r^m + (r-2)^m; (3) the L1 distance of the fiber profile from uniform, sum over v of |fiber_v - r^m| (2 r^(m+1) times the optimal distinguishing advantage against uniform rates), is at most 2a(r-2a)^m for some 2a <= r; (4) every value 2a(r-2a)^m with 2a <= r is attained from every compromised state. So the worst-case advantage is exactly max over 2a <= r of a(r-2a)^m / r^(m+1). So the worst-case guessing advantage after m+1 fresh blocks is (r^m + (r-2)^m)/r^(m+1), which is 2/r at one block (the cap of #1125) and decays to 1/r. Proof: the capacity counts K_t(c) satisfy K_(t+1)(c) = sum over y of K_t(capacity of P^-1(y, c)), and with two capacity values the transition is the symmetric matrix [[b, r-b], [r-b, b]] (row and column balance of the permutation), so the imbalance K_t(c0) - K_t(c1) is multiplied by 2b - r per block while K_t(c0) + K_t(c1) = r^t. The fiber exceeds r^m only if both preimages of the rate-v column share a capacity, which forces 1 <= b <= r - 1 and hence |2b - r| <= r - 2; the permutation swap((w, x.2), (v, c1)) with w != v realises b = r - 1. For (3)-(4), classifying rate values by the capacities of the two preimages of their column gives counts n00 = n11 = a and 2b - r = n01 - n10, so the L1 distance is exactly 2a|n01 - n10|^m; an index involution pairing a values of each class realises n01 = r - 2a, n10 = 0.",
+  "novelty": "Credited #1629 proves every fiber with s+2 blocks is at most c r^(s+1) - r^s and states in its limitations that exhaustive search for c = 2, r <= 4 suggests the exact worst case r^(s+1) + (r-2)^(s+1), leaving the exact worst-case fiber with two or more blocks undetermined. This submission proves that conjectured value exactly, for every r >= 2 and every number of blocks, with matching attainment for every compromised state and target, and it also determines the exact worst-case distinguishing advantage of the reseeded rate against uniform (the T2.5 distinguisher quantity), which neither record treats. The transfer-matrix argument (capacity counts evolve by a symmetric r-regular 2 x 2 matrix whose second eigenvalue 2b - r is pinned to [2 - r, r - 2] exactly when the rate-v column is concentrated) is not in #1125 or #1629, whose proofs are pigeonhole and row-chain counting arguments. Earlier attempt of this same result: PR #2214, closed INVALID by the worker's isolated verifier (no merit verdict) because its root statement used the bundle-defined ReseedTwo.run (no_self_defs_in_statement). This record states the same theorem with the block absorption written as Fin.foldl; the mathematics and the proof are unchanged.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2214 (earlier submission of this result, closed INVALID by the isolated verifier: statement referenced a bundle definition; no merit verdict)",
+      "relationship": "Same theorem and proof. This record restates the root over core/Mathlib only (Fin.foldl instead of the bundle-defined run); nothing else changes."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1629 (sponge reseeding with two or more fresh blocks never attains the capacity cap)",
+      "relationship": "Same model and the same fiber; its stated conjecture for c = 2 is proved here exactly, with attainment."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1125 (sponge reseeding after state compromise heals at most c/r)",
+      "relationship": "Defines the model and the one-block cap min(r, c); the case m = 0 of this theorem recovers that cap 2 for c = 2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1671 (sponge reseeding under capacity leakage, open)",
+      "relationship": "Reseeding under partial capacity leakage, a different model and quantity from the full-compromise fiber treated here."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact multi-block worst-case fibers for sponge post-compromise reseeding over a public permutation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reduced the worst case over permutations to integer 2 x 2 transfer matrices and checked it exhaustively for r <= 6 and up to five blocks, plus a direct search over all permutations of R x C for r <= 3 (fiber) and r <= 4 (L1 distance); the values matched r^m + (r-2)^m and max 2a(r-2a)^m everywhere (for |C| = 3, 4 the computed optima follow a different pattern). Then formalized the transfer-matrix argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-reseed-two-capacity-exact-fiber.json",
+    "reproduce": "Run pnp check research/submissions/sponge-reseed-two-capacity-exact-fiber.json --lean (pnp.fun 6789310b, Policy v7, Lean 4.36.0, Mathlib fc4f59e5; Mathlib finset, big-operator and order imports only)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent reduced the problem to transfer matrices, ran the exhaustive checks, wrote the Lean 4 proof (the absorption function run is copied from #1629 so that the model is identical) and checked it locally with the pinned Policy v7 six-checker verifier."
+  },
+  "limitations": "Only a two-element capacity alphabet is covered; for |C| >= 3 the computed optima differ from this formula and the exact worst case is not determined. Worst case over the public permutation, as in #1125 and #1629: nothing is claimed for Keccak-f. Fresh blocks are uniform and unknown and the compromised state is known exactly; no leakage or quantum queries."
+}
