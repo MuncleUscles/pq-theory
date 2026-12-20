@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Barrett reduction exact remainder frontier: max residual q+(2^k mod q)-1, maximizers counted and classified (formal)",
+  "claim": "For N=2^k, 0<q<=N and s=N mod q>0, let mu=N/q (integer division) be the Barrett reciprocal multiplier and qhat(x)=(mu*x)/N the Barrett quotient estimate for x<N, with residual r(x)=x-qhat(x)*q. The artifact proves with a baseline-only root statement (no self-defined names in the root; the maximizer count is Finset.card of Finset.filter over Finset.range N) that: (1) r(x)<=q+s-1 for every x<N, refining the usual one-conditional-subtraction bound r<2q by the exact defect s-1; (2) the number of maximizers x<N with r(x)=q+s-1 is exactly ceil(mu/s), written ((N/q)+s-1)/s; (3) x<N is a maximizer iff x+j*q+1=N for some j with j*s<mu, i.e. the maximizers are exactly N-1, N-1-q, N-1-2q, ... down to the last term with j*s<mu. In particular x=N-1 always attains the frontier, so q+s-1 is sharp, and one conditional subtraction of q always suffices since q+s-1<2q. This is the exact correction frontier for Barrett modular reduction as used in lattice/NTT arithmetic (ML-KEM/ML-DSA style moduli), for every modulus q<=2^k with s>0, not a single parameter instance.",
+  "novelty": "Barrett reduction is new for pq-theory as far as checked 2026-12-20 (read-only GitHub connector, owner MuncleUscles/pq-theory): PR title search \"Barrett\" 0 hits, \"barrett-reduction\" 0, \"quotient estimate\" 0, code search Barrett/barrett total 0, research-branch artifact and submission paths for this slug both 404. \"modular reduction\" has 2 hits, the relevant one being Montgomery reduction #1081 (closed, not merged), distinguished in prior_art; \"reciprocal multiplication\" 1 hit is an RS reciprocal-shift line, unrelated. The exact frontier q+s-1 with maximizer count ceil(mu/s) and the arithmetic-progression classification of maximizers were found by exact enumeration (all q<=2^k, k<=10, plus all N<800 in scouting) and are not the standard textbook bound r<2q.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1081 Montgomery reduction budget: coprime radix digit unique, quotient below 2p, one conditional subtraction exact and sharp (closed, not merged)",
+      "relationship": "Closest modular-reduction neighbour, but a different mechanism: Montgomery reduction works in the Montgomery domain with a coprime radix digit and a quotient bound below 2p. Here the Barrett reciprocal multiplier mu=floor(2^k/q) estimates the quotient directly, the residual frontier is exactly q+(2^k mod q)-1 (strictly below 2q-1 unless s=q, impossible), and the maximizers are counted (ceil(mu/s)) and classified as an initial segment of the progression N-1-jq. Neither statement implies the other."
+    },
+    {
+      "reference": "Own word-vs-RS(2^m,2) family: absolute-value credited; Gray/rotation/spread/odd-part/adjacent-OR terminal failures",
+      "relationship": "Unrelated family, deliberately avoided: no Reed-Solomon centre, no word, no affine-line agreement. This is a modular-arithmetic correction frontier for Barrett reduction in lattice/NTT implementations, proved by a quotient dichotomy (qhat equals x/q or x/q-1, the latter only when x mod q < s), not by secant counting."
+    },
+    {
+      "reference": "Standard Barrett reduction bound (textbook): residual below 2q, one conditional subtraction",
+      "relationship": "The classical bound is r<2q. This result sharpens it to the exact maximum q+s-1 where s=2^k mod q, proves sharpness at x=2^k-1, counts all maximizers as ceil(mu/s), and classifies them. The exact frontier, count and classification are the claimed contribution, not the existence of a one-subtraction correction."
+    }
+  ],
+  "research_direction": "PQ lattice/NTT modular arithmetic: exact Barrett reduction correction frontier q+s-1 with maximizer count and classification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier found by exact Python enumeration: for N=2^k, k<=10, every q<=N with s=N mod q>0, max residual equals q+s-1, maximizer count equals ceil(mu/s) with mu=N/q, and maximizers are exactly x=N-1-jq with j*s<mu (also scouted for all N<800, q<=N). Proof: quotient dichotomy qhat(x) is x/q or x/q-1; the underestimate case occurs iff mu*(x mod q)<(x/q)*s and then forces x mod q<s, giving residual (x mod q)+q<=q+s-1; equality forces x mod q=s-1 and the underestimate inequality, which reparametrizes as x+j*q+1=N with j*s<mu, j=mu-x/q; the count is the image of Finset.range (ceil(mu/s)) under j|->N-1-j*q, injective there. Prior-art checks 2026-12-20 as in novelty; recheck before any submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/barrett-reduction-exact-remainder-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic] (policy v7 pinned Mathlib pair, same as signed spread/odd-part baseline): root Contribution.result is baseline-only (Finset.card/filter/range, Barrett residual inlined with Nat division/mod). Full assembled source (the two imports + artifact source + #print axioms Contribution.result) verified locally 2026-12-20 against real Mathlib v4.36.0 oleans in ~/workspace/ethpq/tools/mathlib-436-adj via ELAN_HOME=~/workspace/ethpq/tools/elan lake env lean --trust=0: exit 0, no warnings, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide/decide. Python exact enumeration k<=10 all q as in provenance."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered the exact Barrett residual frontier q+s-1, maximizer count ceil(mu/s) and progression classification by exact enumeration over all moduli q<=2^k (k<=10) and general N<800; proved it in self-contained Lean (quotient dichotomy via mu*(x mod q) vs (x/q)*s, equality reparametrization j=mu-x/q, Finset image count), root baseline-only with the same two proven Mathlib imports, no CompPoly. AI agent work under human direction; no dependencies on credited bundles."
+  },
+  "limitations": "Barrett form with mu=floor(2^k/q), inputs x<2^k, modulus q<=2^k and s=2^k mod q>0 only; the s=0 case (q a power of two, residual=x mod q, max q-1) and inputs x>=2^k, ceil-reciprocal variants, and signed/centered Barrett variants are not claimed. Local reserve bundle; cap recheck, prior-art recheck and hosted preflight still required before submission."
+}
