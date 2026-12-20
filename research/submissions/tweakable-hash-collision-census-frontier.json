@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "contributions": "Original Lean proof of the collision census, sharp fibre equality, multi-collision extraction and no-collision characterisation for the pinned VCVio TweakableHash abstraction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "Over VCVio@27feb655, TweakableHashCensus.result gives the exact collision census frontier for a tweakable hash th : TweakableHash PkSeed Tweak M Y with finite message and digest types, in the pinned TweakableHash.eval / IsCollision / nodeHash vocabulary that SLH-DSA and SPHINCS+ instantiate with F, H and T_l under an ADRS tweak, with no self-defined notions in the statement. Fix a public seed pk and a tweak t. First, the digest fibres partition the message space exactly: the sum over all digests y of the number of messages hashing to y equals |M|. Second, this census is sharp: if every fibre has at most d messages and |Y| * d = |M|, then every fibre has exactly d messages. Third, past that threshold a multi-collision is unavoidable and extractable: if |Y| * d < |M| then some digest y has a set of d + 1 distinct messages all hashing to y under the same tweak. Fourth, collision-freeness is characterised exactly: there is no IsCollision at pk if and only if evaluation is injective at every tweak. Fifth, at the equality threshold |M| = |Y| an injective evaluation is surjective and every fibre has exactly one message. Sixth, the uniform-message digest probability is at most d / |M| for every digest y if and only if every fibre has at most d messages, the exact probability threshold form of the fibre bound. Finally, Merkle node hashing at tweak t is injective on child pairs if and only if there is no IsCollision of the two-input family at tweak t.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/tweakable-hash-collision-census-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/tweakable-hash-collision-census-frontier.json --lean."
+  },
+  "kind": "lemma",
+  "limitations": "Finite message and digest types at a fixed public seed and tweak only: no quantum-query (QROM) adversary, no SM-DT-TCR or SM-DT-PRE advantage bound, and the census characterises when collisions and multi-collisions must exist without constructing a collision-resistant tweakable hash or bounding the seed size needed for a given message space.",
+  "novelty": "The pinned upstream VCVio TweakableHash file defines the family, Collision, IsCollision, nodeHash, EpsilonUniform and collections, and proves only collision symmetry and collision from an embedding; it states no fibre census, no sharp equality case, no multi-collision extraction threshold, no collision-free iff injective characterisation, and no uniform-message digest probability. No credited or open pq-theory record uses TweakableHash.IsCollision or TweakableHash.nodeHash. This result adds the exact fibre census summing to |M|, its sharp case where a fibre bound d with |Y| * d = |M| forces every fibre to equal d, the extractable (d + 1)-message multi-collision past the threshold |Y| * d < |M|, the exact no-collision iff injective-at-every-tweak characterisation, the |M| = |Y| surjective equality frontier with every fibre a singleton, the exact uniform digest probability threshold d / |M| iff every fibre has at most d messages, and the nodeHash injectivity iff no node collision characterisation, as one statement in the pinned vocabulary.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/TweakableHash.lean (TweakableHash, Collision, IsCollision, IsCollision.symm, isCollision_of_embedding, nodeHash, EpsilonUniform, TweakableHashCollection)",
+      "relationship": "Pinned upstream definitions used directly; upstream proves only collision symmetry and embedding collisions, with no census, sharp equality, multi-collision threshold, injectivity characterisation or uniform digest probability."
+    },
+    {
+      "reference": "Huelsing and Kudinov, Recovering the Tight Security Proof of SPHINCS+, ePrint 2022/346; Barbosa, Dupressoir, Huelsing, Meijers and Strub, A Tight Security Proof for SPHINCS+, Formally Verified, ePrint 2024/910",
+      "relationship": "Source of the tweakable hash abstraction and multi-target notions for SPHINCS+ F, H and T_l; the exact finite census and threshold frontier in the pinned Lean vocabulary is not stated there."
+    },
+    {
+      "reference": "pq-theory credited pr-7 (QROM preimage bound for tweaked targets) and pr-529 (Merkle root binding and domain separation)",
+      "relationship": "Nearest credited neighbours: a quantum preimage bound for tweak-indexed targets and a Merkle root-binding characterisation with a self-defined node hash; this result is the deterministic finite census, sharp threshold and injectivity frontier for the pinned TweakableHash vocabulary."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Gap between the pinned TweakableHash definitions and their upstream consequences: only collision symmetry and embedding collisions are proved upstream, leaving the fibre census partition, its sharp equality case, the multi-collision extraction threshold, the collision-free injectivity characterisation and the uniform digest probability unstated in the vocabulary that SPHINCS+ multi-target reductions use.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records found no TweakableHash.IsCollision or TweakableHash.nodeHash record.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "relationship": "Pinned upstream definitions proved about; upstream states no fibre census, sharp equality, multi-collision threshold, injectivity characterisation or uniform digest probability.",
+        "title": "VCVio TweakableHash: tweakable hash families, collisions and node hash"
+      }
+    ]
+  },
+  "research_direction": "Summit T1: tweakable hash families for SLH-DSA/SPHINCS+, collision census, sharp multi-collision threshold, injectivity frontier",
+  "schema_version": 3,
+  "title": "T1 tweakable-hash collision census: sharp fibre equality, multi-collision threshold, injectivity iff"
+}
