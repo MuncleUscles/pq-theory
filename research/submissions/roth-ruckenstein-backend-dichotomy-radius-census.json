@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Roth-Ruckenstein backend dichotomy and exact radius census for gsCore list decoding",
+  "claim": "For every pinned CompPoly finite-field root backend built with a linear-factor product splitter (finiteFieldRootContextWith), the backend output is duplicate-free on every input, and the gsCore candidate list filtered to candidates whose mismatch count against the received points is at most r is duplicate-free, has exact length equal to the number of degree-below-messageDegree roots of the interpolation polynomial Q with mismatch at most r, grows by exactly the number of roots with mismatch exactly r+1 when the radius increases by one, and saturates to the full gsCore list once r reaches the number of points. By contrast, the pinned enumerating backend is duplicate-free on every input if and only if its element list is duplicate-free, and over ZMod 2 there is an explicit enumerating backend whose output is not duplicate-free.",
+  "novelty": "New over the pinned CompPoly API and distinct from the credited backend census (pq-theory #2003, same author): a dichotomy between the two pinned backend families themselves - splitter backends are unconditionally duplicate-free via upstream eraseDups, while enumerating backends are duplicate-free exactly when their element list is, with a compiled ZMod 2 counterexample - bundled with the exact radius step-function census (exact length, caps, exact increment, monotonicity, saturation) for radius-filtered gsCore output over splitter backends. #2003 proves exact length and caps for the unfiltered output under an assumed duplicate-free backend; it does not classify which pinned backends are duplicate-free and does not treat radius filtering.",
+  "prior_art": [
+    {
+      "reference": "Guruswami and Sudan, Improved decoding of Reed-Solomon and algebraic-geometry codes, IEEE Trans. Inf. Theory 1999",
+      "relationship": "Classical list-decoding framework whose root-finding step this formalises; no priority claimed."
+    },
+    {
+      "reference": "Roth and Ruckenstein, Efficient decoding of Reed-Solomon codes beyond half the minimum distance, IEEE Trans. Inf. Theory 2000",
+      "relationship": "Classical root-finder algorithm; the pinned CompPoly implementation is used unchanged."
+    },
+    {
+      "reference": "pq-theory #2003 (stetlerdixie, credited): exact Roth-Ruckenstein backend census",
+      "relationship": "Same author's credited unfiltered-output census under a duplicate-free backend assumption. This submission classifies the pinned backends themselves and adds the radius-filtered census; the overlap and the new parts are stated explicitly."
+    },
+    {
+      "reference": "pq-theory #1709: decoder-level contract",
+      "relationship": "Adjacent decoder-level soundness/completeness contract; it does not classify pinned backend duplicate-freeness or radius-filtered output size."
+    }
+  ],
+  "research_direction": "Reed-Solomon proximity and list-size bounds (T5): exact Guruswami-Sudan root-finding backend behaviour and radius-filtered list size",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly",
+        "title": "CompPoly Roth-Ruckenstein correctness, core and field-root backends",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Pinned executable definitions (finiteFieldRootContextWith, enumeratingFieldRootContext, gsCore) and sound/complete lemmas used unchanged; the dichotomy, counterexample and radius census are proved here.",
+        "priority_evidence": "Upstream pinned CompPoly contains the backend definitions and Roth-Ruckenstein sound/complete API; a fresh ethpq title/metadata scan on 2026-12-20 (2,652 pq-theory PRs) found no Roth-Ruckenstein backend-dichotomy or radius-census statement other than the same author's credited #2003 census."
+      }
+    ],
+    "discovery_basis": "Derived from the pinned CompPoly backend definitions by classifying duplicate-freeness of the splitter and enumerating backend families and filtering gsCore output by mismatch radius; the exact step-function census follows from the root-count characterisation. Private drafts cannot be searched."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/roth-ruckenstein-backend-dichotomy-radius-census.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/roth-ruckenstein-backend-dichotomy-radius-census.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7088d6D01B15ba5C62529A20C9120E60c6ecfc5A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the backend-dichotomy and radius-census statement and proved it in Lean: splitter duplicate-freeness via upstream eraseDups, the enumerating iff with ZMod 2 counterexample, and the exact radius step-function census (length, increment, saturation)."
+  },
+  "limitations": "No new decoding radius, proximity gap or Johnson bound is claimed, and interpolation correctness is reused upstream, not proved. The radius census is over splitter backends (equivalently any duplicate-free backend in the supporting lemmas); the enumerating counterexample is over ZMod 2. No milestone bonus is claimed."
+}
