@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: MonkeyDuplex truncated-output repeat test - non-adaptive exactly blind, adaptive optimal advantage (t-1)^2/(t(N-1)), sections exactly optimal",
+  "claim": "One Lean theorem, result, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher for MonkeyDuplex duplexing: rate alphabet size r=t*s, capacity alphabet size c, state rate*c+inner below N=r*c, truncated output z=rate%t with output alphabet size t and truncation factor s. Two duplex calls from a known initial state with outer part o and inner part i: the first call input is fixed so its output state y1 is uniform over the N states; the adversary chooses the second call input sigma(z1) adaptively from the truncated first output z1 alone, the second permutation input is ((rate y1+sigma(z1))%r)*c+inner y1, and the test is whether the truncated second output repeats z1. If the second input equals the first input state (forced branch) the second output equals y1, otherwise it is uniform over the N-1 states distinct from y1; the weighted repeat count A(sigma) in the statement weights the forced branch by N-1 over the concrete transcript range. The theorem states exactly: the distinct-branch repeat count is t*(s*c)*(s*c-1); the forced set F(sigma) has at most t states, one per truncated output value, with |F(sigma)|=t iff sigma is a section, ((o+(r-sigma z))%r)%t=z for every z<t; the exact weighted count A(sigma)=t*(s*c)*(s*c-1)+|F(sigma)|*(N-s*c) for every adaptive strategy sigma; and every constant strategy has |F|=1. Consequently t*A(sigma) <= N*(N-1)+N*(t-1)^2 for every adaptive strategy with equality iff sigma is a section (the identity t*(t*u*(u-1)+t*(N-u))=N*(N-1)+N*(t-1)^2 for u=s*c, N=t*u is alg_opt in the source), so the optimal repeat probability is exactly 1/t+(t-1)^2/(t*(N-1)), positive advantage iff t>=2, while every non-adaptive constant strategy has t*A=N*(N-1) exactly (alg_const in the source), the random-function repeat probability 1/t. Adaptivity through the truncated output is exactly what creates the advantage, and the optimal strategies are exactly the sections; no enumeration hypothesis is assumed, every count is over the concrete ranges in the statement.",
+  "novelty": "Credited duplex frontiers on this track use full-rate output: the two-call duplex optimal advantage with a targeted inverse query, fixed-input rate-repeat over q calls, and output-feedback duplex. None treats MonkeyDuplex truncated output, where the adversary sees only rate%t and must choose the second input from that truncated value. Here the forced set is at most one state per truncated output value, the optimal adaptive strategies are classified exactly as the sections of the truncation map, the optimal advantage (t-1)^2/(t*(N-1)) is exact for every r=t*s and c, and every non-adaptive strategy is proved exactly blind at the random-function probability 1/t, so the adaptivity gain and its iff boundary t>=2 are both sharp.",
+  "prior_art": [
+    {
+      "reference": "PR #592, exact optimal advantage of a two-call duplex distinguisher with one targeted inverse query (credited)",
+      "relationship": "Full-rate duplex output plus an inverse query; here the output is truncated to rate%t, there is no inverse query, and optimality is over adaptive second-input strategies chosen from the truncated value alone, classified as sections."
+    },
+    {
+      "reference": "PR #1206, fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r (credited)",
+      "relationship": "Non-adaptive fixed input repeated over q calls with full-rate output; here two calls, truncated output, and the second input is adaptive, with non-adaptive strategies proved exactly blind rather than advantaged."
+    },
+    {
+      "reference": "PR #1121, exact optimal advantage of output-feedback duplex sponge, 2-torsion resonance frontier (credited)",
+      "relationship": "Feedback of full squeeze output into the next duplex call; here only the truncated output rate%t is fed into the choice of the second input, and the section classification has no analogue in the full-output feedback law."
+    },
+    {
+      "reference": "PR #584, exact optimal test and advantage for a keyed sponge absorb under public permutation probes and a truncated digest (closed)",
+      "relationship": "Truncated digest of a keyed sponge absorb, not duplexing: no second duplex call, no forced-repeat branch, and no adaptive strategy space over truncated outputs."
+    },
+    {
+      "reference": "PR #2778, sponge rate-feedback probe sign-reversal frontier (open, same author)",
+      "relationship": "Aligned sponge probes feeding the full first output rate back as the second input rate; here MonkeyDuplex duplexing with truncated output and an arbitrary adaptive strategy function, whose optimum and section classification are different statements, disclosed as same-author neighbouring work."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact adaptive-versus-non-adaptive frontier for truncated-output MonkeyDuplex repeat tests.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-20 before drafting: slug absent on research (contents API 404 for both submission and artifact paths); GitHub PR search (open+merged+closed) for MonkeyDuplex, monkey duplex, truncated output duplex, truncated duplex, duplex repeat, adaptive duplex, output truncation sponge, truncation distinguisher, truncated-output, optimal repeat duplex, section strategy sponge and adaptivity gain duplex returned only the nearest neighbours cut in prior_art and no truncated-output MonkeyDuplex frontier; local bricks index (tools/pnp-fb01d2c, live) monkey/truncated output/adaptive repeat/repeat test terms 0. The forced-set bound, section classification and advantage identities were derived, brute-force checked on small parameters, and verified locally in Lean 4.36.0 core before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/monkeyduplex-truncated-output-adaptive-repeat-frontier-exact.json",
+    "reproduce": "Run the pinned Policy v7 verifier on result (core-only, imports [], root inlined over core List.countP/List.range and Nat division/modulo, reachableDefinitions []); locally lean --trust=0 on the artifact source exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, exact forced-set/section classification and advantage derivation, and local verification, with AI assistance.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The model is the classical two-call MonkeyDuplex transcript law with rate alphabet r=t*s, capacity alphabet c, truncated output rate%t, known initial outer/inner parts, and second input chosen as an arbitrary function of the truncated first output; input addition is modulo r on the rate alphabet. It is not a quantum (QROM) statement, does not model longer duplex sequences, padding of short input blocks, domain separation, or a concrete Keccak permutation. Probabilities are stated cross-multiplied in natural numbers with the forced branch weighted by N-1, since the forced and distinct branches have different conditional denominators; the branch counts themselves are unweighted counts in the statement."
+}
