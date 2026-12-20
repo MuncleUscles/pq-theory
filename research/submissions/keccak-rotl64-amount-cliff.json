@@ -1,0 +1,40 @@
+{
+  "claim": "For the pinned VCVio Keccak lane rotation rotl64 and every amount n > 64, rotl64 x n = (x <<< (n % 64)) ||| x exactly: the complementary right shift 64 - n truncates to 0 in natural subtraction, so the unrotated lane is OR-ed back in instead of the periodic rotation by n % 64. In particular rotl64 1 65 = 3, not 2. The Keccak-f[1600] rho offsets are all at most 62, so the pinned rounds never reach the cliff; reuse of rotl64 above the lane width silently changes the permutation.",
+  "kind": "lemma",
+  "limitations": "Exact law for the pinned rotl64 definition only; the 24-round Keccak-f[1600] permutation with rho offsets at most 62 is unaffected, and no differential or trail-weight claim is made.",
+  "novelty": "A concrete defect frontier of the pinned sponge permutation primitive at real lane width 64: rotation amounts are safe through the rho table maximum 62 and at 64 itself, but every amount past 64 has the exact closed form above, with a spurious copy of the whole unrotated lane. This is a sharp boundary for any Keccak variant, reduced-round experiment or duplex construction that reuses rotl64 with a computed amount.",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms.Keccak (pinned stack)",
+      "relationship": "Uses VCVio.Algorithms.Keccak.rotl64 and rhoLUT directly. Upstream defines the rotation and rho offsets with no amount-range law; the cliff formula is new."
+    },
+    {
+      "reference": "pq-theory #2885 (open)",
+      "relationship": "Gives the Keccak absorb erasure defect at rate 0 and one-byte pad aliasing. Here the defect is in the lane rotation amount, inside every round, with an exact OR-return formula past 64."
+    },
+    {
+      "reference": "pq-theory #2837 (open)",
+      "relationship": "Gives slice-parity dynamics of theta/rho/pi/chi with period 64. Here the object is the exported rotl64 function itself past the lane width, where periodicity fails by the unrotated-lane term."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Screened pq-theory open titles (365, live 2026-12-21), merged titles (200) and the credited corpus for rotl64, rotation cliff and state truncation; nearest neighbours are the absorb rate-0 defect #2885 and slice-parity dynamics #2837, neither stating the rotl64 amount formula. Defect found by evaluating the pinned definition past the lane width (rotl64 1 65 = 3) and proved from the shift-mod-64 semantics; no credited proof import.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "research_direction": "Summit T2 Keccak sponge permutation: exact rotl64 amount-cliff defect frontier",
+  "schema_version": 3,
+  "title": "Summit T2: VCVio Keccak rotl64 amount cliff exact frontier - past 64 the unrotated lane returns",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rotl64-amount-cliff.json",
+    "reproduce": "Run pnp check research/submissions/keccak-rotl64-amount-cliff.json --lean with the pinned verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}

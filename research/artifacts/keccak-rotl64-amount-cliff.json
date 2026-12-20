@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.Keccak"
+  ],
+  "source": "open VCVio.Algorithms.Keccak\n\n/-- Exact rotation-amount cliff for the pinned Keccak lane rotation.\nFor every amount `n > 64`, `rotl64 x n` is not the periodic rotation\nby `n % 64`: the complementary right shift `64 - n` truncates to `0`\nin natural subtraction, so the unrotated lane is OR-ed back in and\n`rotl64 x n = (x <<< (n % 64)) ||| x`.  In particular\n`rotl64 1 65 = 3`, not `2`: one spurious low bit survives.  The\nKeccak-f[1600] rho offsets in `rhoLUT` are all at most `62`, so the\n24 pinned rounds never reach the cliff; any reuse of `rotl64` with an\namount above the lane width silently changes the permutation. -/\ntheorem keccak_rotl64_cliff (x : UInt64) (n : \u2115) (hn : 64 < n) :\n    rotl64 x n = (x <<< (n % 64).toUInt64) ||| x := by\n  unfold rotl64\n  rw [show 64 - n = 0 by omega]\n  have hshift : (x <<< n.toUInt64) = x <<< (n % 64).toUInt64 := by\n    rw [UInt64.shiftLeft_eq_shiftLeft_mod]\n    congr 1\n    apply UInt64.toNat_inj.mp\n    simp only [UInt64.toNat_mod, UInt64.toNat_ofNat',\n      show UInt64.toNat 64 = 64 from rfl]\n    have hdvd : (64 : \u2115) \u2223 2 ^ 64 := by\n      show 2 ^ 6 \u2223 2 ^ 64\n      exact pow_dvd_pow 2 (by omega)\n    rw [Nat.mod_mod_of_dvd n hdvd,\n      Nat.mod_eq_of_lt (Nat.lt_trans (Nat.mod_lt n (by omega)) (by omega))]\n  rw [hshift, show Nat.toUInt64 0 = 0 from rfl, UInt64.shiftRight_zero]\n",
+  "theorem": "keccak_rotl64_cliff",
+  "dependencies": []
+}
