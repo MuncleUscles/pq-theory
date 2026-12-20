@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 fixed-tape rewinding exact frontier: cached replay deterministic, fresh support exact, Fresh iff sampled below cursor",
+  "claim": "For the pinned VCVio fixed-tape reset policy (Rewinding.FixedTape.answer, advance, Fresh) used to freeze a prover's private randomness across rewinding reruns in T1 extraction, one tape step at size q from cache w and cursor c is exactly classified with no hypotheses: if the entry (q, c q) is already sampled with value u, the step is the deterministic pure replay returning u, the unchanged cache, and the advanced cursor; if it is unsampled, the support of the step is exactly the set of outcomes (u, cache with (q, c q) set to u, advanced cursor) over all u : Fin (q+1), no more and no fewer. The cursor advance increments exactly the q-stream and leaves every other size stream fixed, which is the per-size sharing boundary between reruns. Fresh w c holds iff every sampled entry (n, k) satisfies k < c n, and Fresh is preserved by sampling the next entry and advancing. This is the exact cached-versus-fresh frontier of fixed-tape rewinding: replay is deterministic exactly on sampled entries, fresh freedom is exactly the full Fin (q+1) range, and freshness of a tape is exactly the below-cursor condition.",
+  "novelty": "Upstream FixedTape proves faithfulness of a fresh tape, cache growth, frozen replay in larger tapes, and commutation of two steps, and keeps the Fresh-preservation step private; it never states the one-step cached/fresh dichotomy, the exact support on a miss, the per-stream cursor characterization, or the iff form of Fresh. The closest track work is the closed two-transcript rewinding result #328 (adaptive compressed-oracle continuations, different object) and the in-judging QRPM transcript-conditioning frontier (permutation conditioning, different layer). FixedTape/fixedTape/tapeSpec/ResetPolicy searches on the track return zero PRs. The new step is the exact one-step frontier of the reset policy that T1 rewinding extraction actually runs on.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #328 (closed): sharp two-transcript rewinding after adaptive compressed-oracle challenge continuations",
+      "relationship": "Nearest rewinding-family result on the track; it bounds two-transcript extraction after compressed-oracle continuations and does not touch the pinned FixedTape reset policy, its cache/cursor state, or the cached-versus-fresh step classification proved here."
+    },
+    {
+      "reference": "VCVio CryptoFoundations/Rewinding/FixedTape.lean at pinned VCVio@27feb655 (answer, advance, Fresh, faithful_add, grows, frozen, commute)",
+      "relationship": "Pinned upstream layer this result characterizes. Upstream proves faithfulness, growth, frozen replay and commutation; the Fresh-preservation lemma is private and the exact miss support, deterministic hit form, cursor stream law and Fresh iff are not stated upstream."
+    }
+  ],
+  "research_direction": "T1 leanXMSS QROM/QRPM rewinding extraction: reset-policy foundations",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "FixedTape family absent from track PR search (FixedTape, fixedTape, tapeSpec, ResetPolicy, theorem name and slug all total=0, open+closed; research-branch submission grep 0). Read pinned FixedTape.lean at VCVio@27feb655 via GitHub contents API: upstream has faithful/grows/frozen/commute and a private fresh_cacheQuery, no hit/miss dichotomy or Fresh iff. Proof unfolds one step via answer_run and randomOracle.run_eq, then support algebra for the miss case."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fixed-tape-rewinding-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-fixed-tape-rewinding-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact fixed-tape rewinding frontier for pinned VCVio Rewinding.FixedTape: cached step is deterministic pure replay, fresh step support is exactly all Fin (q+1) outcomes with cache update, cursor advance touches exactly one size stream, Fresh iff all sampled entries lie below the cursor, and Fresh is preserved by a step. AI-assisted (Muse)."
+  },
+  "limitations": "One-step classification of the pinned fixed-tape reset policy only; it does not by itself bound extractor success probability or query cost, which remain the downstream rewinding bounds. Statements are about the lazy per-size tape model exactly as pinned, including its per-size (not global) coin sharing between reruns."
+}
