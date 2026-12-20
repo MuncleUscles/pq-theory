@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 GXMSS indexed chains: exact bounded-width completion from any executed prefix with serial output equivalence",
+  "claim": "A batch round selects a finite set of chain labels and advances each selected chain from its own current position. Every execution prefix yields exactly the pinned VCVio chain output for the number of times each label was selected. From any executed prefix, a continuation of exactly r rounds with at most p labels per round reaches all target counters and serial outputs iff no counter has overshot, each residual fits r rounds and the sum of residuals is at most r times p. This includes empty rounds and zero capacity.",
+  "novelty": "A work count alone can miss a depth bottleneck. For example, with two lanes and three rounds, residuals (4,1,1) and (3,2,1) both total six but only the second can finish. The proof fills a round with every chain needing every remaining round, then extends that set with positive residuals up to capacity. It proves the two resource inequalities persist, and connects the resulting schedule to executable chain states at every prefix. The serial comparison uses the actual indexed function with independent starts and arbitrary label-specific steps. The underlying preemptive scheduling principle is classical. The contribution here is its exact formal integration with resumable VCVio chain execution.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/IndexedChain/Basic.lean",
+      "relationship": "Uses chain and chain_succ for the serial reference."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Chain.lean#L27-L60",
+      "relationship": "The GXMSS chain uses this indexed function with a separate chainStep for each label."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2377",
+      "relationship": "Position sums along a serial indexed chain. Here duration depends on both residual depth and aggregate work across labels."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1829",
+      "relationship": "Signer and verifier composition at a fixed chain boundary. Here an arbitrary executed batch can be resumed at different offsets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2445",
+      "relationship": "Window properties of a single indexed chain. Here the state simulation works for arbitrary step functions."
+    }
+  ],
+  "research_direction": "T1.5 functional correctness and parallel resource accounting for the indexed chains used by GXMSS",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/IndexedChain/Basic.lean",
+        "title": "Indexed chain",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses chain and chain_succ for the serial reference.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Chain.lean#L27-L60",
+        "title": "GXMSS chain step",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The GXMSS chain uses this indexed function with a separate chainStep for each label.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Prove the state invariant by extending round lists at the end. Use the resulting counters as inputs to a finite-set scheduling induction which prioritizes all saturated jobs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/indexed-chain-schedule.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/indexed-chain-schedule.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved the parallel prefix invariant, finite-set scheduling construction and exact continuation criterion for VCVio indexed chains in Lean."
+  },
+  "limitations": "This is an honest execution lemma for the chain component. It assumes unit-cost, independent steps with migration between identical lanes and free idling. Only new rounds are subject to the supplied width. It establishes no hardware timing, quantum query bound, or security claim. The referenced GXMSS chain is an application of this interface. The theorem does not cover the full signature implementation."
+}
