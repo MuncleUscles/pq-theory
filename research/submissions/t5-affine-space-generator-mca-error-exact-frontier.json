@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: affine-space generator MCA error exact frontier - vanishes iff l=0, radius<0 or code top, else at least 1/|F| attained by first-coordinate family",
+  "claim": "Contribution.result over the pinned ArkLib affine-space generator AffineSpaceGenerator F l (seed x : Fin l -> F, weights (1, x)) and its MCA error mcaError (ArkLib@08dd9464). (1) Vanishing dichotomy: mcaError (AffineSpaceGenerator F l) MC delta = 0 iff l = 0 or delta < 0 or MC = top. (2) Outside the degenerate regimes (1 <= l, 0 <= delta, MC proper) the error is at least |F|^(l-1) / |F|^l = 1 / |F| and at most 1. (3) The bound is attained exactly: for every w not in MC, the family U j = w if j.val = 1 else 0 has MCA event exactly {x | x 0 = 0}, hence probability exactly |F|^(l-1) / |F|^l. So the affine-space generator admits no MCA bound below 1 / |F| over a proper code at nonnegative radius, matching its upstream 1 / |F| zero-evasion error; the first seed coordinate alone forces the full error.",
+  "novelty": "Three-gate check 2026-12-21: (1) credited research slugs on the research branch (695 artifacts): no affine-space-generator MCA error family; nearest are t5-multilinear-mca-error-exact-frontier (tensor-of-affine-lines generator, different seed/weights and error weight 1-(1-1/|F|)^t), t5-affine-space-generator-zero-evading-spectrum (zero-evasion dot-product counts, not the MCA error value or its vanishing dichotomy) and t5-independent-generator-mca-exact-frontier (seed is the weight vector itself). (2) GitHub PR search in MuncleUscles/pq-theory: 'affineSpaceGenerator mcaError exact' 0, 'AffineGenerator' 0. (3) Upstream ArkLib proves the affine-space zero-evasion bound 1 / |F| and an affine-line-to-affine-space MCA transfer with factor (1 - 1/|F|)^-1, but no vanishing dichotomy, no 1 / |F| lower bound and no attaining family for the affine-space MCA error itself. The exact frontier is new.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited slug t5-multilinear-mca-error-exact-frontier",
+      "relationship": "Exact MCA frontier for the multilinear (tensor-of-affine-lines) generator with error weight 1-(1-1/|F|)^t. Different generator: seed dimension and weights are the squarefree monomials, not the affine coordinates (1, x); no affine-space dichotomy or 1 / |F| attainment."
+    },
+    {
+      "reference": "pq-theory credited slug t5-affine-space-generator-zero-evading-spectrum",
+      "relationship": "Zero-evasion spectrum of the affine-space generator: dot-product zero counts are 0 or |F|^(l-1). That is the zero-evasion error, not the MCA error value mcaError, its vanishing regimes, or an attaining MCA family."
+    },
+    {
+      "reference": "ArkLib.Data.CodingTheory.ProximityGenerator.Basic AffineSpaceGenerator/mcaError and ZeroEvading isZeroEvadingGenerator_affineSpaceGenerator (Verified-zkEVM/ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013)",
+      "relationship": "Upstream definitions anchoring every clause and the 1 / |F| zero-evasion upper bound. Upstream proves no MCA-error vanishing dichotomy, lower bound or attainment for this generator; those are proved here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity / MCA generators: exact MCA error frontier of the pinned ArkLib affine-space generator",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://raw.githubusercontent.com/Verified-zkEVM/ArkLib/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+        "title": "ArkLib proximity generator definitions",
+        "relationship": "Defines Generator, AffineSpaceGenerator, IsMCA and mcaError, the upstream declarations anchoring every clause.",
+        "priority_evidence": "Policy v7 pin in pq-theory .open-math/open-policy.json lists ArkLib 08dd9464; Basic.lean defines AffineSpaceGenerator as x |-> (1, x) and mcaError as the worst-case MCA event probability, with no exact frontier for this generator.",
+        "authors": [
+          "ArkLib Contributors"
+        ]
+      },
+      {
+        "reference": "https://raw.githubusercontent.com/Verified-zkEVM/ArkLib/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/ZeroEvading.lean",
+        "title": "ArkLib zero-evasion bounds for batching generators",
+        "relationship": "Proves the affine-space generator has zero-evasion error 1 / |F|, the matching upper bound whose MCA counterpart is shown sharp here.",
+        "priority_evidence": "ZeroEvading.lean at the same pin proves isZeroEvadingGenerator_affineSpaceGenerator with capped error 1 / |F|; it states no MCA error value.",
+        "authors": [
+          "ArkLib Contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Scouted 2026-12-21 after the Merkle level-root binding card was merit-rejected as a port of credited L-tree injectivity: the replacement had to use upstream structure itself on the T5 ladder with a distinct mechanism. The affine-space generator is a pinned proximity generator whose zero-evasion error is exactly 1 / |F| upstream, yet its MCA error value had no exact frontier in the credited ledger or open PRs. The first-coordinate family forces the full 1 / |F| MCA error over every proper code at nonnegative radius, and the three degenerate regimes are exactly where the error vanishes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-space-generator-mca-error-exact-frontier.json",
+    "reproduce": "Hosted Lean verification on the PR after the signed claim is submitted (6 checkers, pinned Policy v7 stack), plus Open-Mathematics-Check static preflight. The proof adapts the credited multilinear MCA frontier argument shape to the affine-space witness family; no sorry/native_decide/bv_decide, no candidate definitions in the root statement, no import lines in the artifact source. The imported modules ArkLib.Data.CodingTheory.ProximityGenerator.Basic and .ZeroEvading have same-track credited artifacts (t5-tensor-zero-evading-generator-exact-frontier and t5-multilinear-mca-error-exact-frontier), proving their oleans exist in the verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb3B5B5c3fAE43c33eC1bc1AA1dc41669F4dF2905",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "Muse app",
+      "effort": "default"
+    },
+    "contributions": "Original Lean proof of the exact MCA error frontier for the pinned ArkLib affine-space generator: vanishing dichotomy, 1 / |F| lower bound and exact attainment by the first-coordinate family. Three-gate crowding checked 2026-12-21."
+  },
+  "limitations": "The frontier is exact for vanishing and for the universal lower bound 1 / |F|: a specific proper code and radius can have larger MCA error (up to 1), and no code-dependent exact value is claimed. The attaining family is supported on one seed coordinate, so the result does not bound MCA error for families using all coordinates beyond the universal lower bound."
+}
