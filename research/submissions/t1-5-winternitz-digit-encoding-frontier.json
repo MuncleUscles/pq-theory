@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: Winternitz digit encoding exact frontier - injective iff 64 digits, low-bit determination, tail forced zero",
+  "claim": "Anchored on pinned LeanVM (b813e679) HashSig.Digest/WinternitzDigit/digestDigits from Statement/HashSignatures.lean, digit i of a 128-bit digest is its i-th base-4 digit, how far a WOTS+C signature opens chain i. Root theorem Contribution.winternitz_digit_encoding_frontier proves, for every n with no hypothesis, jointly: (1) the first-n-digits encoding of a digest is injective iff 64 <= n; (2) two digests have equal first n digits iff they agree on every bit j < 128 with j < 2n, so the digit word determines exactly the low min(128,2n) bits; (3) every digit at index >= 64 is forced zero. Below 64 the collision is explicit: 0 and the digest with only bit 2n set share all n digits. Hence chainCount = 64 is the exact point where the WOTS+C digit word carries the whole digest, no more and no less.",
+  "novelty": "The exact encoding frontier of the pinned WOTS+C digit map, as opposed to codeword target-sum, checksum-coverage, chain-walk and QROM unforgeability results already on the ledger, which use the digit word but do not classify what it determines. The new content is the sharp threshold with both directions: determination of exactly the low min(128,2n) bits, injectivity iff n >= 64 with an explicit one-bit collision below, and forced-zero tail digits above, isolating why 64 chains of base-4 digits exactly exhaust a 128-bit digest.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1700",
+      "relationship": "Open WOTS+C codeword transfer graph exact diameter 59: distance between valid target-sum codewords. It assumes the 64-digit codeword; it does not classify the digit encoding itself, its injectivity threshold in n, low-bit determination, or forced-zero tail digits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1737",
+      "relationship": "Open Winternitz weighted-checksum coverage frontier: forwarding forgery iff an uncovered chain has room. A checksum/forgery criterion over digit words; no statement that the first n digits determine exactly the low min(128,2n) digest bits or that injectivity starts exactly at n = 64."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1535",
+      "relationship": "Closed leanXMSS chain-walk boundary frontier: walkChain composes inside the step boundary and collapses to zero past it. Different declaration and question (chain walking, not digit encoding); distinguished here so the two HashSig boundaries are not conflated."
+    },
+    {
+      "reference": "Statement/HashSignatures.lean (leanEthereum/leanVM@b813e679)",
+      "relationship": "Upstream definitions Digest, WinternitzDigit, winternitzBits, chainLength and digestDigits supply the anchored vocabulary; the low-bit determination iff, injectivity threshold, explicit collision and tail-vanishing are new."
+    }
+  ],
+  "research_direction": "Summit T1.5 WOTS+C digit encoding: exact determination frontier of HashSig.digestDigits for leanXMSS/leanSPHINCS.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/commit/b813e6792f81be77b6b6bef8baae539a0426fe48",
+        "title": "leanVM HashSig Digest/WinternitzDigit/digestDigits (Statement/HashSignatures.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines the pinned Winternitz digit encoding modeled in the claim.",
+        "priority_evidence": "Pinned upstream commit cited in the claim text."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-16: credited-slugs.txt 353 (no digit/winternitz-encoding slug); fresh open-PR title scan pq-theory base research, 388 open titles (digestDigits/digitSum/targetSum/walkChain/foldPath 0; nearest WOTS+C #1700 codeword diameter and Winternitz #1737 checksum coverage distinguished in prior_art); quoted walkChain search found closed #1535 chain-walk boundary, distinguished. Quoted digestDigits search hit GitHub 403 rate limit 2026-12-16 and must be re-run before opening."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-5-winternitz-digit-encoding-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact digit-encoding frontier formulation, core-only Lean 4.36 proof over pinned LeanVM HashSig declarations, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Exact determination classification of the digit encoding only; it proves no target-sum grinding law, no checksum coverage, no chain-walk composition and no unforgeability bound. Stub-verified locally (Lean 4.36.0 --trust=0, axioms propext/Classical.choice/Quot.sound); real-import compile against the pinned LeanVM build (module Statement.HashSignatures) remains to be confirmed by preflight/hosted Lean, and the quoted digestDigits PR search blocked by a GitHub 403 rate limit on 2026-12-16 must be re-run before opening."
+}
