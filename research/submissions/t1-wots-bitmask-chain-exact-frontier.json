@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: WOTS+ bitmask chain exact frontier: binding iff hash injective, affine collapse iff xor-sum+parity, input collision iff",
+  "claim": "Proves `WotsBitmaskChain.result` (Lean 4.36, imports [] against the pinned pq-theory Policy v7 baseline; root statement uses only core List.foldl/Function.Injective/Function.Surjective constants, zero self-defined constants per noSelfDefsInStatement/baselineOnlyStatement) for the bitmask-masked Winternitz (WOTS+) hash chain c_{i+1} = H(c_i xor r_i) with arbitrary hash H : Nat -> Nat and arbitrary public mask schedules r, s. (1) Endpoint binding is exactly hash injectivity with an empty-chain dichotomy: the masked chain map x |-> foldl (fun c m => H (c xor m)) x r is injective iff r = [] or H is injective, so no mask schedule repairs a non-injective hash and every schedule preserves injectivity of an injective one. (2) Dually the chain map is surjective iff r = [] or H is surjective. (3) Against an affine hash H z = z xor t the schedule collapses to two statistics with the exact endpoint formula x xor (xor of all masks) xor t*(length mod 2). (4) Two mask schedules are indistinguishable under every affine hash and every start iff they share the same mask xor-sum and the same length parity, each statistic sharp. (5) Hash-input collisions between two chain positions are classified exactly: c xor m = c' xor m' iff c xor c' = m xor m', so equal chain values feed distinct hash inputs iff the masks differ, and mask reuse makes input collision equivalent to value collision. Together: bitmasks contribute exactly input separation governed by mask differences, while binding, reachability and affine-hash resistance are pinned to properties of H itself, the nonlinearity of H being load-bearing for rung T1.5.",
+  "novelty": "Keyword search over pq-theory PR titles and full text (2026-12-20) gives zero hits for 'masked chain' and one incidental hit for 'bitmask' (L-tree address tweaks, #2000); no prior submission classifies the WOTS+ bitmask mechanism itself. The exact iff package here -- injectivity/surjectivity of the masked chain map iff the corresponding property of H (empty-schedule dichotomy), the affine-hash endpoint formula with the xor-sum+parity indistinguishability classification, and the input-collision iff c xor c' = m xor m' -- is new on this ledger and is the mask-mechanism companion to the checksum-antichain and chain-merge results already credited/closed on rung T1.5 (see prior_art). It does not reuse the Floyd, meet-in-the-middle or length-extension families; the author's own MITM submission #2453 was terminally merit-rejected and is disclosed below.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2453 (own earlier submission, slug t1-meet-in-the-middle-table-matching-exact-frontier-v2, terminal merit rejection 0 pts, 2026-12-20)",
+      "relationship": "Different family: classical MITM table-matching threshold. Disclosed for transparency; no result, model or proof is reused here, and the present package is on-ladder T1.5 hash-chain mechanism rather than a classical companion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2403 (merged: exact first-merge frontier for pinned VCVio hash chains)",
+      "relationship": "Classifies when two plain (unmasked) chains first merge. It does not model bitmasks, mask schedules, affine-hash collapse, or input-collision classification; the masked step H(c xor r_i) is the new object here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #547 (closed: Winternitz chain endpoint binding trichotomy)",
+      "relationship": "Endpoint binding for the plain chain via collision/backward-extension cases. Here binding of the masked chain map is classified iff-wise against injectivity of H itself, with the empty-schedule dichotomy and the surjective dual, which #547 does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #478 and #2026 (closed: Winternitz/WOTS checksum incomparability and antichain frontiers)",
+      "relationship": "Digit/checksum antichain combinatorics of WOTS/WOTS+C. Orthogonal axis: this package fixes the digit layer and classifies the bitmask layer underneath it."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2495 (sponge zero-sum distinguisher, affine iff)",
+      "relationship": "Affine-permutation test for sponge permutations (T2.5). Different construction and theorem: here affine hashes collapse WOTS+ mask schedules to xor-sum+parity, with injectivity/surjectivity and input-collision classifications for the masked chain."
+    },
+    {
+      "reference": "A. Huelsing et al., XMSS: Extended Hash-Based Signatures, RFC 8391 (WOTS+ bitmask chain definition)",
+      "relationship": "Source of the masked chain step c_{i+1} = H(c_i xor r_i) with public bitmasks. The RFC motivates bitmasks for multi-target resistance; the exact iff classification of what masks do and do not buy is formalised here."
+    }
+  ],
+  "research_direction": "Summit T1 (leanXMSS QROM strong unforgeability): rung T1.5 WOTS+ bitmask chain exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "title": "XMSS: Extended Hash-Based Signatures",
+        "authors": [
+          "A. Huelsing",
+          "D. Butin",
+          "S. Gazdag",
+          "J. Rijneveld",
+          "A. Mohaisen"
+        ],
+        "relationship": "Defines the WOTS+ bitmask-masked hash chain whose exact frontier is classified here.",
+        "priority_evidence": "RFC 8391 published 2018, defining WOTS+ bitmask chains."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-bitmask-chain-exact-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/t1-wots-bitmask-chain-exact-frontier.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack (imports []: core Lean only); locally `lean --trust=0 proof.lean` exits 0 with axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7E8D3b55B4e30C8802E484087e9990BEC76cD4a2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the arbitrary-hash/arbitrary-mask-schedule model of the WOTS+ bitmask chain, proved the injectivity and surjectivity iff classifications with empty-schedule dichotomy, the affine-hash endpoint formula and xor-sum+parity indistinguishability classification, and the exact input-collision iff, in core Lean 4.36 with the root statement fully inlined to core List.foldl expressions."
+  },
+  "limitations": "Deterministic mechanism classification: chain values and masks are natural numbers under XOR and H is an arbitrary function, so no QROM query bound, no concrete Keccak/SHA-256 instantiation, no digit/checksum layer and no multi-target probability estimate is claimed. The affine-hash collapse is an exact worst-case statement about affine H, not a claim that deployed hashes are affine."
+}
