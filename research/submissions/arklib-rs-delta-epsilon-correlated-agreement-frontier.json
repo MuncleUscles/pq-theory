@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon (delta,epsilon) correlated-agreement frontier - vacuity, degree-zero collapse, epsilon cliff",
+  "claim": "RsDeltaEpsilonFrontier.result proves in Lean 4.36.0 over the pinned ArkLib BCIKS20 predicates ProximityGap.delta_epsilon_correlatedAgreementCurves, ProximityGap.delta_epsilon_multilinearCorrelatedAgreement, ProximityGap.delta_epsilon_correlatedAgreementAffineSpaces and ProximityGap.delta_epsilon_proximityGap, specialised to the Reed-Solomon code ReedSolomon.code domain deg over a finite field: for every finite nonempty coordinate type, evaluation domain, degree deg, curve degree k, folding degree theta, radius delta, errors epsilon <= epsilon' and collection of word sets, (1) curve correlated agreement is monotone in epsilon; (2) it holds vacuously once 1 <= k*epsilon, multilinear correlated agreement holds vacuously once 1 <= theta*epsilon, and affine-space correlated agreement holds vacuously once 1 <= epsilon; (3) curve correlated agreement holds at every epsilon once 1 <= delta; (4) the degree-zero curve predicate and the folding-degree-zero multilinear predicate hold unconditionally for every delta and epsilon; (5) at radius 1 <= delta, for a nonempty collection, the (delta,epsilon)-proximity gap of the Reed-Solomon code holds iff epsilon < 1; and (6) this epsilon cliff is sharp: some collection, radius and error with 1 <= delta and 1 <= epsilon make the proximity gap fail, so it is not monotone in epsilon.",
+  "novelty": "Surveyed 2026-12-21 the full pq-theory PR corpus by title and body (2,935 PRs up to #2943, 371 open, 712 merged): the pinned predicate names delta_epsilon_correlatedAgreementCurves, delta_epsilon_correlatedAgreementAffineSpaces, delta_epsilon_multilinearCorrelatedAgreement and delta_epsilon_proximityGap each return 0 hits, as do delta-epsilon and correlated-agreement-frontier. No record states the epsilon-monotonicity, the exact vacuity thresholds 1 <= k*epsilon / 1 <= theta*epsilon / 1 <= epsilon, the degree-zero and folding-degree-zero unconditional collapse, or the saturated-radius epsilon<1 iff with sharp failure for these BCIKS20 predicates on a Reed-Solomon code. The pinned library defines the predicates and proves only that affine-line correlated agreement implies the proximity gap for epsilon<1. Root statement is in baseline/pinned terms only (the four ProximityGap predicates, ReedSolomon.code, ReedSolomon.toFinset), with no candidate-defined declaration in the statement and canonical size 27,950 bytes.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #2838 (open): exact threshold frontier of pinned ArkLib DG25 affine-line proximity gap",
+      "relationship": "Closest in shape, but about the DG25 natural-number predicate e_eps_correlatedAgreementAffineLinesNat for affine lines and joint proximity, with quantization in the false-witness count. It does not mention the BCIKS20 delta_epsilon curve, affine-space, multilinear or proximity-gap predicates, the k*epsilon and theta*epsilon thresholds, degree-zero collapse, or the epsilon<1 Xor cliff."
+    },
+    {
+      "reference": "pq-theory PR #2543 (closed): ArkLib proximityMeasure exact frontier",
+      "relationship": "Counts affine-combination parameters within a Hamming radius of a code. No (delta,epsilon) correlated-agreement predicate, no probability threshold, no Reed-Solomon specialisation of the BCIKS20 predicates."
+    },
+    {
+      "reference": "pq-theory PR #2433 (closed): ArkLib Code.jointAgreement exact radius frontier",
+      "relationship": "Radius thresholds for the conclusion predicate jointAgreement alone. It does not state when the curve, multilinear or affine-space hypotheses force joint agreement, nor any epsilon threshold."
+    },
+    {
+      "reference": "pq-theory PR #2644 (closed): ArkLib weighted correlated agreement exact frontier",
+      "relationship": "The mu-weighted agreement quantity of ProximityGap.WeightedAgreement. Different pinned quantity; no delta_epsilon predicates or epsilon frontier."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap.Basic: delta_epsilon_proximityGap_of_delta_epsilon_correlatedAgreementAffineLines (pinned upstream)",
+      "relationship": "Upstream proves affine-line correlated agreement gives the proximity gap for epsilon<1, and defines the curve, affine-space and multilinear predicates. This submission adds their exact parameter frontier on Reed-Solomon codes: monotonicity, vacuity thresholds, saturation, degree-zero collapse, and the sharp epsilon cliff."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement: BCIKS20 (delta,epsilon) predicate exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The four pinned BCIKS20 predicates return 0 hits in the full corpus, while neighbouring quantities (proximityMeasure, jointAgreement, weighted agreement, DG25 Nat predicate) are already covered. Each predicate compares a uniform-sample probability, at most 1, against k*epsilon, theta*epsilon or epsilon, giving the exact vacuity thresholds; joint agreement at radius at least 1 is witnessed by the empty agreement set and the zero codeword of the Reed-Solomon code; at curve degree zero and folding degree zero the sampled word is constantly the single stack word, so a positive close probability already gives joint agreement of that word; at saturated radius the proximity-gap event has probability exactly 1, so its Xor holds exactly below epsilon=1, with a singleton collection witnessing sharp failure at delta=epsilon=1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-rs-delta-epsilon-correlated-agreement-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 -DwarningAsError=true with imports [ArkLib.Data.CodingTheory.ProximityGap.Basic, ArkLib.Data.CodingTheory.ReedSolomon] prepended against the pinned ArkLib/Mathlib stack; #print axioms RsDeltaEpsilonFrontier.result gives exactly propext, Classical.choice, Quot.sound. Canonical statement size 27,950/32,768 bytes with 0 appended candidate definitions; triviality probes first|rfl|decide|omega|simp, simp_all and grind do not prove the statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD29C8D9A14baa2139C81fdBc5f458874302858C1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: identification of the uncovered BCIKS20 delta_epsilon predicates in the pq-theory corpus, exact-frontier formulation for Reed-Solomon codes, and the Lean formalisation."
+  },
+  "limitations": "The result pins the exact parameter frontier of the BCIKS20 (delta,epsilon) predicates for Reed-Solomon codes; it does not prove a proximity-gap or correlated-agreement bound at any nontrivial radius below 1 or error below the vacuity thresholds, which remain the open Summit T5 content."
+}
