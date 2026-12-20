@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 VCVio Keccak rho rotation exact frontier: rotl bijective at every amount, amount mod 64, fixed lanes 2^gcd, rho order 64, 2^120 fixed states (formal)",
+  "claim": "RhoRotVcv.result proves, anchored to the pinned upstream VCVio declarations State.rotl and State.rho in the root statement (import VCVio.Algorithms.Keccak.Lanes, VCVio commit 27feb655), the exact rotation and invariant-state frontier of the rho layer of Keccak-f[1600] as formalized in VCVio: (1) for every amount n, State.rotl rotated by n is bijective on UInt64, with no hypothesis on n, because the UInt64 shifts inside rotl read the amount modulo 64; (2) two amounts give the same rotation on every lane iff they agree modulo 64, so the amount classification is exact; (3) the fixed lanes of rotation by n number exactly 2 ^ Nat.gcd n.toNat 64 for every n; (5) State.rho iterated 64 times is the identity on every state; (6) this is sharp: for every 0 < k < 64 some state is moved by rho^[k], so rho has exact order 64; (7) the rho-fixed states number exactly 2^120, the product over the 25 lanes of 2 ^ gcd(offset, 64). The fixed-lane count is proved by the exact period classification: a lane is fixed by rotation through a iff its bits depend only on the index modulo gcd(a, 64), via Bezout invariance in ZMod 64. Together these pin the T2 invariant-differential foundation of the rho layer for the VCVio model: exactly 2^120 of the 2^1600 states are rho-invariant, no smaller positive iterate of rho is the identity, and rotation amounts are classified exactly modulo 64.",
+  "novelty": "Three-gate duplicate check 2026-12-19: (1) credited/research-branch submission slugs (579 refreshed, untruncated) for rho, rotation, rotl and invariant return no Keccak rho/rotation record (invariant only an RS histogram record); (2) GitHub code search in pq-theory for RhoRotVcv, State.rotl and 'rotl fixed' returns zero artifact hits; (3) GitHub PR search for 'rotl fixed points' returns zero, 'rho fixed states' returns only the rho-pi invariant differentials (open #2011, 2^72 states for the composed layer), the chi invariant frontier (closed #2282, chi-fixed row-constant states and joint rho/pi/chi-fixed collapse to two states) and rho offset table records, none stating rotl bijectivity at every amount, the amount-mod-64 classification, the 2^gcd fixed-lane count, the exact order 64 of rho, or the 2^120 rho-fixed count. Different structural family from the adjacent-repetition runs mean (merit rejected #2316) and from the round/rounds8/keccakF permutation bijectivity frontier (open #2480): this is the rotation-layer invariant and order classification, not a fiber cardinality of the sponge projection and not bijectivity of a round. No local definitions occur in the root statement. Refreshed 2026-12-20 before signing: PR search rho rotation / rotl re-run; nearest neighbours are open rho-pi commutator 2473 and rho-pi invariant 2011, and closed merit-rejected rotl64 amount 2332, all distinguished in prior_art; no open or merged PR states the fixed-lane 2^gcd law, rho exact order 64, or 2^120 rho-fixed count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2480",
+      "relationship": "Own merged and credited Keccak-f[1600] permutation frontier (PR 2480, 900 points) over the same VCVio State: bijectivity of round/rounds8/keccakF and unique preimages. Different statement: no rotation-amount classification, no fixed-lane or rho-fixed counts, no rho order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2332",
+      "relationship": "Closed, merit-rejected rotl64 amount frontier: collapse, identity/equivalence/bijectivity iff and rho genuine-rotation regime. Overlap is limited to amount equivalence/bijectivity; this statement adds the exact fixed-lane count 2^gcd(n,64) for every amount, exact rho order 64 with a witness for every smaller positive iterate, and the exact rho-fixed state count 2^120, none of which that statement contains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2282",
+      "relationship": "Closed chi invariant frontier: chi-fixed states are exactly row-constant, and states fixed by rho, pi and chi jointly are exactly zero and all-ones. Different statement: rho alone fixes exactly 2^120 states here, with the per-lane 2^gcd law and exact rho order 64; chi and pi do not occur."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2011",
+      "relationship": "Open rho-pi invariant differentials: 2^72 invariant states of the composed rho-pi layer. Different statement: rho alone, its rotation amounts and its exact order, not the composed layer."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak-f[1600] rho rotates each lane by its fixed offset (FIPS 202 section 3.2.2); the exact amount classification, fixed-lane counts, rho order and rho-fixed count for the VCVio formal State are proved here."
+    }
+  ],
+  "research_direction": "T2 VCVio Keccak rho layer: exact rotation amount classification, fixed-lane 2^gcd law, rho order 64 and 2^120 invariant states",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned VCVio.Algorithms.Keccak.Lanes module (VCVio commit 27feb655b193341c6405d05ec4b0028284b44779): State.rotl rotates a UInt64 lane by a UInt64 amount through two shifts, and State.rho applies the 25 fixed lane offsets. Three-gate duplicate check 2026-12-19 as in novelty: refreshed research slugs, GitHub code search, and GitHub PR search. Anchoring: the root statement directly uses upstream State.rotl and State.rho (non-standard-library VCVio declarations) with no self-written definitions in the root statement; the offset table and period classification occur only inside the proof. Formalized from scratch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-vcvio-keccak-rho-rotation-invariant-order-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-vcvio-keccak-rho-rotation-invariant-order-exact-frontier.json; locally the artifact source with its imports compiles under Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 against the pinned VCVio Lanes module, no sorry/native_decide/bv_decide, and #print axioms RhoRotVcv.result reports exactly propext, Classical.choice and Quot.sound. The theorem is RhoRotVcv.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: duplicate check against pq-theory records and VCVio-anchored formalization of the Keccak rho rotation invariant and order exact frontier."
+  },
+  "limitations": "Rotation, order and invariant counts are for the VCVio State model and its State.rotl/State.rho maps only; no differential trail weight bound, sponge distinguishing advantage, or statement about theta/pi/chi/iota or full rounds is claimed. The 2^120 count is the rho-fixed states of the 25-lane state; joint invariance under further layers is a different, smaller set."
+}
