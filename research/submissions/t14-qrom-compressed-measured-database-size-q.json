@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: compressed-oracle joint law: leaf marginal is QROM and the measured database has at most q cells a.s.",
+  "claim": "Summit T1.4 (reusable compressed-oracle/QROM library theorems), stated directly over the pinned VCVio declarations Quantum.compressedJointLawWith, Quantum.Database.size, QuantumComp.IsQueryBound, Quantum.qromSpec and Quantum.qromEvalDistMap. Let X, Y be finite types with Y a finite additive group, x a quantum program against the QROM oracle making at most q oracle calls on every path (IsQueryBound (fun _ => q)), rho its input substate, and f any observation of the classical leaf. Run x against the compressed oracle from the empty database and measure the database register at the leaf: the joint law compressedJointLawWith I x rho f of the observed leaf and the measured database has the quantum random-oracle law qromEvalDistMap I x rho (fun _ => f) as its leaf marginal, and every measurable event contained in databases with more than q nonempty cells has measure exactly zero. So recording the queries in the compressed database does not disturb the QROM output law, and the recorded database never contains more cells than the number of queries made. The proof combines the upstream leaf-marginal theorem (map_fst_compressedJointLawWith_eq_qromLawWith) with the upstream database-support bound at every leaf (databaseSupportedOn_jointPost_compressedRuntime): a database of size > q has zero diagonal weight in every joint post-state, hence zero weight under the database measurement. This is the recording-size invariant underneath compressed-oracle collision and preimage analyses, stated as a probability law rather than an operator support condition.",
+  "novelty": "Upstream VCVio proves the two ingredients separately: the leaf marginal of the compressed joint law is the QROM law (map_fst_compressedJointLawWith_eq_qromLawWith, Measurement.lean) and every joint post-state of a q-query program is supported on databases with at most q nonempty cells (databaseSupportedOn_jointPost_compressedRuntime, Size.lean), but does not state the resulting probability law: that the measured database itself has size at most q almost surely, jointly with the undisturbed QROM leaf marginal. Credited T1.4 compressed-oracle results treat transition/overlap/commutator quantities and recording events for specific searches; none records this joint-law size invariant for arbitrary q-query programs and arbitrary leaf observations. Operation-name and title-concept searches (compressedJointLawWith database size, DatabaseSupportedOn joint law, measured database size, joint law leaf database, recording database at most q cells) over open/closed/merged pq-theory PRs return no same statement. The new step is passing from operator support at every leaf to zero measure of the size > q event under the database measurement, via the diagonal weight of the measurement branch.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Measurement.lean",
+      "relationship": "Pinned upstream VCVio compressed-oracle measurement: compressedJointLawWith and map_fst_compressedJointLawWith_eq_qromLawWith give the leaf marginal. The present submission adds the almost-sure database-size bound for q-query programs to the same joint law."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Size.lean",
+      "relationship": "Pinned upstream VCVio database-size support: databaseSupportedOn_jointPost_compressedRuntime bounds joint post-state support by q nonempty cells. The present submission converts that operator support into zero measure of the measured size > q event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1",
+      "relationship": "Enrolled T1.1 QROM collision bound in the compressed-oracle model. Collision analyses there record queries in the compressed database; the present T1.4 library theorem supplies the general recording invariant (undisturbed QROM marginal plus measured database size at most q a.s.) for arbitrary q-query programs."
+    }
+  ],
+  "research_direction": "Summit T1.4: compressed-oracle joint law with QROM leaf marginal and measured database size at most q almost surely.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1908.04726",
+        "title": "Compressed Oracles and the Recording of Quantum Queries",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed oracle recording queries in a database register; here the measured database after a q-query run has at most q nonempty cells almost surely and the leaf marginal is the QROM law.",
+        "priority_evidence": "Classical compressed-oracle reference; no discovery claimed for the model. The joint-law size invariant formalization over pinned VCVio is the contribution."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying compressedJointLawWith, Database.size, IsQueryBound, qromSpec and qromEvalDistMap used in the statement and proof.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; combining marginal and support into the measured-size law is the new step."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-15: operation-name searches (compressedJointLawWith database size, DatabaseSupportedOn joint law) and title-concept searches (measured database size, joint law leaf database, recording database at most q cells, compressed database measured size q) over open/closed/merged pq-theory PRs, near neighbours read at statement level; none states the joint-law measured-database size bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t14-qrom-compressed-measured-database-size-q.json",
+    "reproduce": "Run the pinned Policy v7 verifier on QromCompressedDatabaseBound.main; Lean 4.36.0 compile against pinned VCVio (compressed Measurement and Size modules) is clean with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Only programs with a per-path query bound q (IsQueryBound (fun _ => q)) run from the empty compressed database, with the database measured at the leaf, are treated. The size bound is almost-sure for the measured database, not a bound on intermediate databases during the run, and no lower bound or exact size distribution is claimed."
+}
