@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly coefficient-form interpolation duplicate-node exact frontier - duplicated nodes collapse to zero",
+  "claim": "Theorem Contribution.interpolateCoefficientForm_duplicate_node_frontier (Lean 4.36.0, import CompPoly.Univariate.CoefficientInterpolation from pinned CompPoly ab99722d). For a field F with DecidableEq, any vanishing-polynomial context V and batch-evaluation context E, and any packed points, the pinned CompPoly coefficient-form interpolant CPolynomial.interpolateCoefficientForm V E points (the sum of y_i / G'(x_i) * G / (X - x_i) for the node vanishing polynomial G; upstream proves evaluation at the points only under the hypothesis that the nodes are distinct) has an exact operating frontier with no side hypotheses, in three components: (1) at every point i, its value is 0 if the node x_i is duplicated (x_i still occurs in the node list after erasing one occurrence) and is exactly y_i otherwise - in particular a unique node is recovered even when other nodes are duplicated, and a duplicated node collapses to 0 because G'(x_i) = 0; (2) it interpolates all points if and only if every duplicated node carries y_i = 0; (3) the points array is empty or the interpolant has natDegree below the number of points.",
+  "novelty": "New exact classification for the pinned CompPoly interpolateCoefficientForm itself. Upstream proves only interpolateCoefficientForm_eval_point under a global distinct-nodes hypothesis and says nothing about duplicated or mixed node lists. This candidate proves the exact value at every node with no hypotheses (unique nodes recover y_i even amid duplicates elsewhere; duplicated nodes collapse to 0 through the vanishing derivative denominator G'(x_i) = 0), the exact success criterion (all duplicated nodes carry y_i = 0), and the degree bound. Three-gate check 2026-12-20: pq-theory research branch 609 submission + 609 artifact slugs have no coefficient-interpolation/duplicate-node slug; live bricks index (601 pq-theory bricks) has 0 matches for interpolateCoefficientForm, CoefficientInterpolation, divByLinearFactor, vanishingPolynomialArray, coefficient-interpolation and duplicate-node; GitHub PR and code search in MuncleUscles/pq-theory return 0 for interpolateCoefficientForm and divByLinearFactor. Nearest neighbours are distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/CoefficientInterpolation.lean",
+      "relationship": "Pinned upstream definition of interpolateCoefficientForm (coefficient-form interpolation R = sum y_i / G'(x_i) * G / (X - x_i) from the node vanishing polynomial) and its only evaluation theorem interpolateCoefficientForm_eval_point, which assumes the nodes are distinct (Nodup). This candidate removes that hypothesis and classifies exactly what happens at duplicated and mixed nodes, which upstream does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2187, comppoly-interpolatepow-order-frontier (own pipeline, merit-rejected 0, closed)",
+      "relationship": "Exact order threshold for the different pinned function CLagrange.interpolatePow (geometric nodes past the order of the root of unity). Different function and mechanism (node collision on a geometric progression vs derivative-denominator vanishing at a duplicated packed node); it does not classify interpolateCoefficientForm."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2464, comppoly-coset-interpolate-shift-frontier (own pipeline, closed 2026-12-20, proof-invalid: isolated verifier lacked CompPoly.Univariate.NTT.Coset olean, merit not judged)",
+      "relationship": "Exact shift frontier for NTT.Coset.interpolate at g = 0. Different pinned function (coset inverse-NTT interpolation), different parameter and collapse mechanism; it does not determine interpolateCoefficientForm values at duplicated nodes. Its proof-invalid closure was an olean-availability failure for NTT.Coset, outside the ArkLib@08dd9464 import closure built into the pq-theory verifier image; by contrast CompPoly.Univariate.CoefficientInterpolation is inside that closure (258 CompPoly modules), recomputed 2026-12-20 from the pinned ArkLib/VCVio/CompPoly import graph."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2660, comppoly-ntt-fastmul-fits-alias-frontier (own pipeline, merit-rejected 0, closed 2026-12-20)",
+      "relationship": "Exact fits frontier for NTT.FastMul.fastMulImpl (convolution wraparound past the domain size). Different pinned function and mechanism; it does not classify coefficient-form interpolation at duplicated nodes."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity/FRI: exact duplicate-node operating envelope of pinned CompPoly coefficient-form interpolation.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/CoefficientInterpolation.lean",
+        "title": "CompPoly CoefficientInterpolation.interpolateCoefficientForm and interpolateCoefficientForm_eval_point, pinned CompPoly ab99722d",
+        "relationship": "Pinned upstream declarations substantively determining the statement: the interpolateCoefficientForm construction and its distinct-nodes hypothesis are exactly what is classified, and the duplicated-node behaviour left open upstream is made exact.",
+        "authors": [
+          "Verified-zkEVM CompPoly contributors"
+        ],
+        "priority_evidence": "Pinned upstream source at CompPoly ab99722d (live pq-theory policy v7 stack, protocol fb01d2c8, verified 2026-12-20; CoefficientInterpolation.lean at the pin is byte-identical to the local gate checkout, and the module is inside the ArkLib@08dd9464 import closure built into the verifier image)."
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check 2026-12-20 (research branch 609 submission + 609 artifact slugs, no coefficient-interpolation/duplicate-node slug; GitHub PR and code search for interpolateCoefficientForm/divByLinearFactor in MuncleUscles/pq-theory: zero hits; live bricks index 601 pq-theory bricks, zero matches for interpolateCoefficientForm/CoefficientInterpolation/divByLinearFactor/vanishingPolynomialArray/coefficient-interpolation/duplicate-node)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-coefficient-interpolation-duplicate-node-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/comppoly-coefficient-interpolation-duplicate-node-frontier.json and verify the formal artifact research/artifacts/comppoly-coefficient-interpolation-duplicate-node-frontier.json with the pinned pq-theory Policy v7 Lean stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C06A9ec18D1da05498d669C0394f37f418C132",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the three-component exact duplicate-node frontier for pinned CompPoly interpolateCoefficientForm, ran the three-gate duplicate check (research slugs, live bricks, PR and code search), proved the exact node values via the derivative of the vanishing polynomial (zero exactly at duplicated nodes) and synthetic-division term analysis, proved the success criterion and degree bound, and assembled the local candidate with AI agent assistance."
+  },
+  "limitations": "The frontier is about the pinned interpolateCoefficientForm over a field with DecidableEq, for vanishing/batch-evaluation contexts satisfying their stated correctness contracts; it does not bound Reed-Solomon proximity gaps, list-decoding radius, or FRI soundness, and makes no claim for the separate Lagrange/barycentric interpolators. Duplication is stated as the node still occurring after erasing one occurrence from the node list."
+}
