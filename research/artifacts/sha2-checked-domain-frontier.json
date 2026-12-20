@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.Sha2"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace Contribution\n\nopen VCVio.Algorithms.Sha2\n\n/-- Exact checked-domain dichotomy for pinned SHA-256/SHA-512: the ok\nbranch is taken exactly below the FIPS length bound, and the error\nbranch, with its exact payload, exactly at or above it. -/\ntheorem result (msg : ByteArray) :\n    (sha256Checked msg = .ok (sha256 msg) ↔ msg.size < 2 ^ 61) ∧\n    (sha256Checked msg =\n      .error (.messageTooLong \"SHA-256\" msg.size (2 ^ 61)) ↔\n      2 ^ 61 ≤ msg.size) ∧\n    (sha512Checked msg = .ok (sha512 msg) ↔ msg.size < 2 ^ 125) ∧\n    (sha512Checked msg =\n      .error (.messageTooLong \"SHA-512\" msg.size (2 ^ 125)) ↔\n      2 ^ 125 ≤ msg.size) := by\n  by_cases h1 : msg.size < 2 ^ 61 <;> by_cases h2 : msg.size < 2 ^ 125 <;>\n    simp [sha256Checked, sha512Checked, sha256InputLengthValid,\n      sha512InputLengthValid, h1, h2] <;> omega\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact checked-domain dichotomy of pinned VCVio SHA-256/SHA-512 length guards",
+  "claim": "Proves Contribution.result over pinned VCVio@27feb655 VCVio.Algorithms.Sha2 (imports [\"VCVio.Algorithms.Sha2\"], root anchored on sha256Checked/sha512Checked baseline definitions): for every message, sha256Checked returns ok (sha256 msg) exactly when msg.size < 2^61 and the exact messageTooLong error payload exactly when 2^61 <= msg.size, and sha512Checked returns ok exactly when msg.size < 2^125 with its exact error payload exactly at or above 2^125. This is the sharp FIPS 180-4 length-domain frontier of the hash layer used by the T1 signature stack.",
+  "novelty": "Checked 2026-12-20: GitHub search repo:MuncleUscles/pq-theory for sha256InputLengthValid, sha512Checked, InputError and slug sha2-checked-domain each returned total 0 (open+closed). Open #2505 (MGF1 size/prefix) and #2508 (SHA-256 round) and closed #2506 (padding) do not state the checked length-domain dichotomy; the pinned module defines the guards but proves no frontier for them.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Sha2.lean",
+      "relationship": "Pinned baseline module defining the anchored declarations; this result adds the exact frontier stated in the claim, which the module does not state."
+    }
+  ],
+  "research_direction": "Summit T1 pinned VCVio SHA-2/HMAC/MGF1 exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Case split on the pinned guard / foldl push size and prefix lemmas for the padding loop."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sha2-checked-domain-frontier.json",
+    "reproduce": "Lean 4.36.0 lean --trust=0 exit 0 on the local mock (proofs/reserve-pqtheory-sha2-checked-domain-frontier.lean; mock in state/mock-vcvio-sha2.txt, checked definitions verbatim, hash functions opaque, pinned size theorems as mock axioms); artifact source has no import lines, imports field lists the pinned baseline module. proof_gate.py --lean PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDC5beB24f4e41c89b58c3FB2598bb570C9796c2B",
+    "contributions": "Statement and Lean 4.36.0 proof over the pinned baseline definitions.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Frontier of the pinned SHA-2/HMAC/MGF1 guard and normalization layer only; does not by itself prove XMSS/SLH-DSA unforgeability, which needs the QROM game layers."
+}
