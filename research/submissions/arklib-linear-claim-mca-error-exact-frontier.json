@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib linearClaimMcaError exact frontier: vanishing iff, quantization, saturation iff, equalDegree comparison (formal)",
+  "claim": "For the pinned ArkLib ReedSolomon.linearClaimMcaError at ArkLib@08dd9464, the CWYZ26 worst-case probability over linear-claim instances (received words, weights, claims and prover message function) that a uniform challenge triple is exceptional, with no hypotheses beyond the field, domain embedding and finiteness in the signature: (1) the error is 0 iff no instance, challenge triple and candidate polynomial make IsLinearClaimExceptional hold; (2) if the block length is below the agreement threshold A the error is exactly 0; (3) it is antitone in A and in the loss parameter s; (4) it is exactly quantized: some k <= |F|^3 has error = k / |F|^3 in ENNReal, so either it is 0 or at least one uniform challenge weight 1/|F|^3, with no value in between; (5) it equals 1 iff some instance makes every challenge triple exceptional; (6) equalDegreeMcaError <= linearClaimMcaError <= 1, so the linear-claim error is an exact ceiling of the equal-degree error at the same parameters.",
+  "novelty": "linearClaimMcaError is the central MCA error of the CWYZ26 linear-claim combiner: upstream ArkLib@08dd9464 proves only linearClaimMcaError <= 1 and a Johnson-type upper bound. No upstream or credited result states where it vanishes, that its values are exact multiples of one uniform challenge weight with a zero-or-gap dichotomy, when it saturates at 1, or how it compares to equalDegreeMcaError. The credited affine/scalar and equal-degree error frontiers characterize different error functions whose suprema range over smaller instance spaces (no prover message function, no weights or claims); the embedding of an equal-degree instance as a zero-weight, zero-claim, zero-message linear-claim instance, giving equalDegreeMcaError <= linearClaimMcaError, is new. Open PR #2729 treats the algebraic linearClaimResidual, not this error probability. This closes the exact frontier of the linear-claim error itself.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/LinearClaims.lean (linearClaimMcaError, IsLinearClaimExceptional, le_linearClaimMcaError, linearClaimMcaError_le_one)",
+      "relationship": "Pinned definition under study and its upstream one-way bounds. This result adds the exact vanishing iff and threshold regime, antitonicity in A and s, quantization with zero-or-gap dichotomy, the saturation iff, and the equalDegree comparison, none of which upstream states."
+    },
+    {
+      "reference": "arklib-bad-folding-round-error-exact-frontier (credited 650, PR #2541) and credited affine/scalar MCA error frontiers (PR #2164)",
+      "relationship": "Exact frontiers of sibling CWYZ26 error functions. Different function: linearClaimMcaError takes a supremum over instances including a prover message function, weights and claims; its vanishing/saturation characterizations quantify over that larger space and the equalDegree <= linearClaim comparison has no counterpart there."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2729 (linearClaimResidual exact frontier)",
+      "relationship": "Concurrent work on the algebraic residual of a linear claim (residual vanishing count). It does not characterize the exceptional-challenge probability linearClaimMcaError, its quantization, or its saturation; disclosed as the closest concurrent family member."
+    },
+    {
+      "reference": "CWYZ26 affine combiners for Reed-Solomon proximity gaps, as formalized in ArkLib AffineCombiner.LinearClaims",
+      "relationship": "Source of the linear-claim construction. The exact zero, quantization, saturation and comparison frontiers of the formalized linear-claim error are not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon linear-claim MCA error exact frontier at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib pinned library at 08dd9464, AffineCombiner.LinearClaims module",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned linearClaimMcaError definition and upstream bounds audited; statement and proof original to this submission.",
+        "priority_evidence": "GitHub PR search in MuncleUscles/pq-theory for linearClaimMcaError and IsLinearClaimExceptional returned 0 PRs on 2026-12-20; among 295 local research submission slugs/artifacts none mentions linearClaimMcaError; closest concurrent is open PR #2729 on linearClaimResidual, disclosed."
+      }
+    ],
+    "discovery_basis": "Refill audit 2026-12-20 after badFoldingRoundError credited: sibling exact frontiers for folding, affine/scalar and equal-degree errors credited or open, while linearClaimMcaError, the central linear-claim combiner error with message-function instances, had no frontier result and zero PR mentions. Proof written from scratch against ArkLib@08dd9464, Lean 4.36.0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-linear-claim-mca-error-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-linear-claim-mca-error-exact-frontier.json --lean. Locally verified assembled against ArkLib@08dd9464 with Lean 4.36.0 (exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91aBd301C0d420B55e9AC4F41F6F66657625C8fD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original gap analysis, statement design and Lean proof by the submitting agent.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "This characterizes the linear-claim error function itself; it does not prove any Johnson-regime upper bound beyond the upstream one, positivity at nontrivial radii, or the exact k for given parameters beyond the quantization and saturation characterizations. The block-length-below-A vanishing is for the error as defined with agreement threshold A; it is not a list-decoding or proximity-gap bound at nontrivial radii."
+}
