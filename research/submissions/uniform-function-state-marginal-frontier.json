@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: exact marginal frontier of the VCVio uniform function state - recording law N^-|D| (formal)",
+  "claim": "Theorem UniformMarginal.uniformFunctionState_marginal_frontier: for finite X with DecidableEq X and finite nonempty Y with DecidableEq Y, writing N = |Y|, n = |X| and rho for the matrix of the pinned Quantum.uniformFunctionState X Y, the purified-QROM initial state (uniform superposition over functions X -> Y): (1) diagonal weight law: rho H H = N^-n for every function H; (2) recording law: for every partial table D : Quantum.Database X Y, the total diagonal weight of the functions extending D is exactly N^(-D.size); (3) one-cell marginal: the weight of functions with H x = y is exactly N^-1; (4) independence: for x != x', the weight of functions with H x = y and H x' = y' is exactly N^-2; (5) total mass: the diagonal weights sum to 1; (6) strict decay: for N >= 2 the marginal N^(-|D|) decays strictly as the number of recorded cells grows.",
+  "novelty": "Pinned VCVio@27feb655 (Quantum/Oracle/Compressed/Equivalence.lean) defines Quantum.uniformColumn and Quantum.uniformFunctionState and proves the single-function reading weight (conj_evalRow_uniformFunctionState: reading at H leaves weight N^-n) plus the runtime outcome laws, but it never sums the diagonal weights over a partial-table fiber. This submission computes that fiber sum exactly: functions extending D biject with functions on the unrecorded cells, so their count is N^(n-|D|) and their total weight is N^(-|D|), depending only on the number of recorded cells. The one-cell marginal N^-1 and the two-cell joint N^-2 (independence of distinct cells) and the strict size decay follow as the boundary cases. This is the exact lazy-sampling recording law of the purified QROM initial state: a uniform random function extends a k-cell partial table with probability N^-k. The open purified-extractor frontier (#2569) concerns a shift-action operator algebra, and the purified trace-distance result (#324) concerns adaptive-query distinguishability; neither states the partial-table marginal law or cell independence of the initial state.",
+  "research_direction": "T1 QROM purified model: exact recording probabilities and cell independence of the uniform function state",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Gap found by inspecting the pinned Equivalence.lean: upstream proves the diagonal weight of a single function and the compressed/purified runtime laws, but no partial-table fiber sum. The marginal was computed by extracting the diagonal weight N^-n from matrix_uniformFunctionState (uniformColumn entries cellAmp^n, cellAmp^2 = 1/N) and counting the extension fiber: functions agreeing with D on its recorded cells biject with functions on the complementary cells (restriction/extension equiv), giving N^(n-|D|) functions and total weight N^(-|D|). One-cell and two-cell marginals are the size-1 and size-2 fibers; strict decay is the geometric comparison for N >= 2. Dedup 2026-12-21: novelty_index.db 0 hits for uniformFunctionState on pq-theory; GitHub code search uniformFunctionState total 0; nearest neighbours #2569 (purified extractor operator algebra) and #324 (purified trace distance), both different quantities.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio Quantum/Oracle/Compressed/Equivalence.lean, Basic.lean (pinned)",
+        "relationship": "Pinned upstream source of Quantum.uniformColumn, Quantum.uniformFunctionState, Quantum.Database.size and the cellCompress entries, from which the diagonal weights and marginals are computed; upstream proves only the single-function reading weight and the runtime laws.",
+        "priority_evidence": "Pinned checkout VCVio@27feb655 inspected 2026-12-21: uniformColumn/uniformFunctionState and conj_evalRow_uniformFunctionState in Equivalence.lean; Database.size in Basic.lean; no partial-table fiber sum, marginal or independence statement in Equivalence.lean.",
+        "authors": [
+          "Quang Dao (VCVio)"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/issues/2569",
+        "title": "Summit T1: purified extractor exact frontier - shift action, powers, adjoint, identity/involution iff, trace census",
+        "relationship": "Nearest open neighbour in the purified model; distinguished in prior_art: extractor operator algebra, not the uniform-state marginal law.",
+        "priority_evidence": "PR #2569 open on MuncleUscles/pq-theory at 2026-12-21; title and scope concern a purified extractor operator, with no uniformFunctionState marginal statement.",
+        "authors": [
+          "pq-theory contributor (PR #2569)"
+        ]
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "Compressed-oracle security framework: purified QROM model and recording arguments",
+        "relationship": "Framework whose purified model starts from the uniform superposition over functions; the recording probability N^(-k) formalized here is its lazy-sampling quantity.",
+        "priority_evidence": "ePrint 2025/2166 section 4 (cited in pinned VCVio Measurement.lean header) describes database recording in the compressed-oracle model.",
+        "authors": [
+          "Chiesa, Di, Hu, Zheng"
+        ]
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/uniform-function-state-marginal-frontier.json",
+    "reproduce": "Lean 4.36.0: compile the artifact source with imports VCVio.Quantum.Oracle.Compressed.Equivalence and Mathlib.Tactic in the pinned VCVio@27feb655 lake environment (lake env lean --trust=0). Expected: exit 0, no sorry/native_decide/bv_decide, #print axioms UniformMarginal.uniformFunctionState_marginal_frontier = [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the partial-table marginal gap over the pinned uniformFunctionState (upstream gives only the single-function weight and runtime laws); proved the diagonal weight law from matrix_uniformFunctionState, the extension-fiber counting bijection (recorded cells forced, free cells arbitrary) giving N^(n-|D|) extensions, the recording law N^(-|D|), one-cell marginal N^-1, two-cell independence N^-2, total mass 1, and strict geometric decay for N >= 2, in hypothesis-pinned root form."
+  },
+  "limitations": "Finite cell set X with DecidableEq X and finite nonempty value type Y with DecidableEq Y, over the pinned VCVio@27feb655 uniformFunctionState. The result is the exact diagonal-weight (Born) marginal law of the initial purified state only; it does not address post-query states, adaptive recording, or distinguishability bounds. The strict-decay clause needs N >= 2 (at N = 1 every marginal is 1). No assumption-free security claim for any real hash or signature is made.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream library (VCVio@27feb655). Quantum.uniformFunctionState and Quantum.uniformColumn are defined in Compressed/Equivalence.lean, with conj_evalRow_uniformFunctionState giving the single-function reading weight N^-n and matrix_uniformFunctionState the matrix form. This submission sums those weights over partial-table fibers, which upstream does not compute."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/issues/2569",
+      "relationship": "Open purified-extractor exact frontier (shift action, powers, adjoint, trace census of an extractor operator). Different operator and quantity: it states no diagonal-weight marginal law for the uniform function state and no cell independence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/issues/324",
+      "relationship": "Purified trace distance for weighted set reprogramming after adaptive compressed queries. A distinguishability quantity for post-query states; it does not compute the initial-state partial-table recording probabilities N^(-|D|)."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Compressed-oracle framework whose purified model starts from the uniform superposition over functions; the recording probability N^(-k) for a k-cell partial table is the lazy-sampling quantity underlying its recording arguments, formalized here exactly for the pinned state."
+    }
+  ]
+}
