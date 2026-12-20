@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: scalar extension of a Reed-Solomon code is the Reed-Solomon code over the extension field - exact code identification",
+  "research_direction": "Summit T5 RS proximity over extension fields: exact identification of scalar extension of a base-field RS code with the RS code over the extension field.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464 (modules ArkLib.Data.CodingTheory.ExtensionCodes and ArkLib.Data.CodingTheory.ReedSolomon), for every finite field extension B subset F presented by P : CodingTheory.ExtensionFieldPresentation B F, every evaluation domain alpha : iota -> B (embedding) in the base field, and every degree bound k, the scalar extension of the base-field Reed-Solomon code is exactly the Reed-Solomon code over F of the same degree bound on the pushed-forward domain: CodingTheory.extensionCode P (ReedSolomon.code alpha k) = ReedSolomon.code (alpha.trans algebraMap) k as sets of words. No hypothesis on k, the domain size, or the extension degree is needed. The pinned library proves the span characterisation CodingTheory.extensionCode_eq_span and that scalar extension preserves minimum distance and list size (minDist_extensionCode, lambda_extensionCode_eq_lambda_interleaved), but does not identify the extension of a Reed-Solomon code with the Reed-Solomon code over the extension field. This is the code-level identification behind subfield Reed-Solomon list decoding and extension-field proximity gaps (Summit T5): extension-field codewords of degree < k on a base-field domain are precisely F-linear combinations of base-field codewords, monomial by monomial, so extension-field list/agreement behaviour at every radius is that of the base code.",
+  "novelty": "Dedup 2026-12-20 live: GitHub search in MuncleUscles/pq-theory (type:pr, incl. closed) for extensionCode returns exactly 1 PR (open #2588, extension-code dual/dimension, different statement); extensionCode ReedSolomon, extensionCode ReedSolomon.code, extensionCode_eq_span, minDist_extensionCode and the slug each return 0. Research-branch submission slugs (603) contain no extension-code item and the slug itself is empty (contents API 404); nearest credited slugs rs-subfield-centre-list-collapse and pq-rs-subfield-affine-batching-exact-challenges are list/batching statements, not the code identification. Live bricks index ethpq.org/bricks.json (generated 2026-12-20T00:47:57Z, 3685 bricks) contains no extensionCode and no 'scalar extension' occurrence. The pinned ArkLib ExtensionCodes module itself lists span characterisation, presentation independence, minDist and list-size preservation as its main statements, with no Reed-Solomon identification.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ExtensionCodes.lean",
+      "relationship": "Pinned CodingTheory.extensionCode / extensionCode_eq_span / minDist_extensionCode / lambda_extensionCode_eq_lambda_interleaved: span characterisation and distance/list-size preservation for a general base code. Here the extension of a Reed-Solomon code is identified exactly with the Reed-Solomon code over F, which the pinned module does not state."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Pinned ReedSolomon.code / evalOnPoints / mem_code_iff_exists_polynomial used as the anchor definitions on both sides of the equality."
+    },
+    {
+      "reference": "Open pq-theory PR #2588 extension code dual and dimension frontier",
+      "relationship": "Disclosed nearest open neighbour: dual commutes with scalar extension, finrank and dual minDist preserved for a general base code. Different statement; no Reed-Solomon identification."
+    },
+    {
+      "reference": "Merged pq-theory PR #632 subfield-centre Reed-Solomon lists collapse under extension of scalars (slug rs-subfield-centre-list-collapse)",
+      "relationship": "Disclosed: list collapse at agreement k and exact excess at k-1 for subfield centre/domain. A list statement, not the code-level equality extensionCode P (RS_B) = RS_F proved here for every k and domain."
+    },
+    {
+      "reference": "Merged pq-theory PR #698 extension-field affine batching of base-field RS words exact iff (1, alpha) K-independent",
+      "relationship": "Disclosed: batching exactness threshold for base-field words with extension challenges. Different quantities and statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2588 and https://github.com/MuncleUscles/pq-theory/pull/2720 (open, checked 2026-12-20)",
+      "relationship": "Open #2588 proves dual commutes with scalar extension plus finrank/dual minDist for a general base code; open #2720 proves extensionEncode injectivity/kernel iff. Neither identifies the scalar extension of a Reed-Solomon code with the Reed-Solomon code over the extension field, which is the exact code equality proved here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Via the pinned span characterisation, embedded base codewords are evaluations of mapped polynomials (degree does not increase), and conversely every extension-field polynomial of degree < k expands over its support into monomials X^j, j < k, whose evaluations are embedded base-field monomial codewords; hence the two codes coincide exactly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-extension-code-reed-solomon-scalar-extension-exact.json",
+    "reproduce": "Run pnp check research/submissions/t5-extension-code-reed-solomon-scalar-extension-exact.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned declaration shapes (see candidate README/meta); axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: exact identification extensionCode P (ReedSolomon.code alpha k) = ReedSolomon.code (alpha.trans algebraMap) k for every finite field extension presentation, base-field domain and degree bound, via the pinned span characterisation and monomial expansion.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The evaluation domain must lie in the base field B (pushed forward along algebraMap); domains with points outside B, and generalised/weighted RS codes, are not claimed. The statement is the code identification itself; list-size/minDist corollaries follow from pinned preservation lemmas and are not restated."
+}
