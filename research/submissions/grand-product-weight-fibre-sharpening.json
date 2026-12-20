@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A sharper soundness bound for the ArkLib grand-product check: the pinned Schwartz-Zippel count is loose by (card-1)|F|^(m-1)",
+  "research_direction": "Soundness error of the pinned ArkLib grand-product multiset-equality check used by WHIR-style and leanVM protocol arguments",
+  "claim": "GpExact.card_grandProduct_collision_add_le improves the soundness bound of the pinned ArkLib grand-product check (ArkLib/Data/MvPolynomial/GrandProduct.lean, card_grandProduct_collision_le), the multiset-equality argument ported from leanVM's protocol sources and used to decide whether two multisets of tuples are equal. The pinned bound says the two grand products agree at no more than cap |F|^m of the |F|^(m+1) points of the grid Option (Fin m) to F. For two multisets of the same positive size at most |F| + 1, over at least one fingerprint coordinate, whose coordinate sums differ, the theorem proves the count plus (card - 1) |F|^(m-1) is at most card |F|^m: the pinned bound is loose by at least (card - 1) |F|^(m-1), which is the soundness margin the protocol charges per grand-product check. The statement is a single inequality over the pinned definitions and the finite grid, with no candidate-defined declarations.",
+  "novelty": "The pinned bound applies Schwartz-Zippel to the difference of the two grand products, treating the challenge X and the m fingerprint weights as m + 1 interchangeable variables. That is the one mathematical point this result overturns: they are not interchangeable. Fix the weights and the difference becomes a difference of two monic polynomials of the same degree in X alone, so the leading terms cancel and that line of the grid can carry only card - 1 agreements, never card. A line can be wholly bad only when its weights fail to separate the two fingerprint multisets, and because the subleading coefficient of a monic product is the elementary symmetric function of its roots, a linear form in the weights, those weights lie on a hyperplane as soon as the coordinate sums differ. Combining the degree drop on every separating line with the hyperplane bound on the remaining lines gives the stated improvement. The proof therefore uses the specific monic structure of the grand product, not a generic counting argument: Schwartz-Zippel enters only once, on the linear form, through the library's own lemma. Nothing in the pinned library or on pq-theory records that the grand-product bound is unattainable in this regime; the module's documentation presents cap/|F| as the probability.",
+  "limitations": "This improves the constant of a counting bound, from card |F|^m to card |F|^m - (card - 1) |F|^(m-1); it does not change the cap/|F| order of the grand-product soundness error, and it is not a quantum result and closes no enrolled milestone. The hypotheses are real: the two multisets must have the same positive size, that size at most |F| + 1, at least one fingerprint coordinate, and different coordinate sums. The last excludes pairs that agree on all coordinate sums, where the obstruction moves to a higher symmetric function and the argument given here says nothing. The padded-product variant card_paddedProduct_collision_le is not covered. Supporting lemmas in the source, the fibre census over the weights and the per-line bound, are proof steps and are not part of the claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib",
+      "relationship": "Source of grandProductPoly, fingerprintPoly and card_grandProduct_collision_le; the statement uses only these pinned definitions."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/c5d7cdbbe949ffa795ff31eab884b24ef903a3fe/formal/lean_vm/LeanVM/Protocol/ToArkLib/GrandProductPoly.lean",
+      "relationship": "The leanVM source of the ArkLib module: the grand-product check whose collision count is sharpened here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked whether the challenge variable and the fingerprint weights really are interchangeable in the Schwartz-Zippel step. They are not: fibring over the weights makes the leading terms cancel on every line, and the wholly bad lines are cut out by a linear form."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the exact law and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grand-product-weight-fibre-sharpening.json",
+    "reproduce": "pnp check research/submissions/grand-product-weight-fibre-sharpening.json --lean"
+  }
+}
