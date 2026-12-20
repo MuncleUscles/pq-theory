@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib divergence of sets exact frontier - least bounding radius, union law, vanishing and saturation iff",
+  "claim": "DivergenceFrontier.result proves in Lean 4.36.0 over the pinned ArkLib DivergenceOfSets.divergence and DivergenceOfSets.possibleDeltas (the BCIKS20 divergence of a set U of words from a nonempty finite set V, the maximum relative Hamming distance from U to V): for every finite nonempty coordinate type, alphabet with decidable equality, and sets U, U', V, V' with V and V' nonempty and finite, (1) divergence U V is the least bounding radius: divergence U V <= delta iff every u in U has relative distance Code.relDistFromCode' u V <= delta; (2) divergence (U union U') V = max (divergence U V) (divergence U' V); (3) divergence is antitone in the target: V subset V' implies divergence U V' <= divergence U V; (4) divergence U V = 0 iff U is contained in V; (5) divergence U V is quantized: it equals m / |iota| for some m <= |iota|; (6) divergence U V = 1 iff some u in U disagrees with every v in V at every coordinate (Code.relHammingDist u v = 1 for all v in V); (7) possibleDeltas (U union U') V = possibleDeltas U V union possibleDeltas U' V, and possibleDeltas U V is nonempty iff U is nonempty.",
+  "novelty": "Surveyed 2026-12-20 the pq-theory PR corpus by title and body (2,680 PRs up to #2730, plus titles to #2735): possibleDeltas returns 0 hits and DivergenceOfSets/divergence of sets returns no coding-theory hit (the word divergence appears only in unrelated sponge/QROM records). No record states the universal property, union law, target antitonicity, vanishing iff, quantization, or saturation iff for the pinned ArkLib divergence. The pinned library itself proves only that the divergence is attained (divergence_attains) and that possible deltas lie in the relative-distance range. Nearest records are about different pinned quantities: caError quantization/saturation, jointAgreement radius frontier, possibleRelHammingDists spectrum, and Hamming ball volume. Root statement is in baseline/pinned terms only (DivergenceOfSets.divergence, DivergenceOfSets.possibleDeltas, Code.relDistFromCode', Code.relHammingDist), with no candidate-defined declaration in the statement and canonical size 7,117 bytes.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #2438 (closed): exact quantization and saturation frontier of pinned ArkLib caError",
+      "relationship": "Closest in shape, but about ProximityGap.caError, the largest fold-close probability over stacks outside joint proximity. It does not mention divergence or possibleDeltas, and its saturation is about fold closeness, not disagreement with every target word."
+    },
+    {
+      "reference": "pq-theory PR #2433 (closed): ArkLib Code.jointAgreement exact radius frontier",
+      "relationship": "Agreement-set radius thresholds for interleaved stacks. No divergence of sets, no least-bounding-radius universal property, no union law."
+    },
+    {
+      "reference": "pq-theory PR #2659 (open): ArkLib possibleRelHammingDists exact spectrum",
+      "relationship": "Spectrum of distances between distinct codewords of one code. possibleDeltas is instead the set of distances from a set U to a target set V, and this submission characterizes its maximum, the divergence."
+    },
+    {
+      "reference": "pq-theory PR #2287 (open): ArkLib Hamming ball volume exact frontier",
+      "relationship": "Counting volume of a Hamming ball. No divergence, possible deltas, or set-to-set distance maximum."
+    },
+    {
+      "reference": "ArkLib@08dd9464 DivergenceOfSets.divergence_attains and possibleDeltas_subset_relHammingDistRange (pinned upstream)",
+      "relationship": "Upstream proves attainment of the maximum and that possible deltas are relative distances. This submission adds the exact frontier: least bounding radius, union max law, antitonicity, vanishing iff containment, quantization, saturation iff total disagreement, and the union spectrum."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement: BCIKS20 divergence of sets exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Divergence is defined as the maximum of possibleDeltas, the set of relative distances from U to V, with the empty-U convention 0. The least-bounding-radius property follows from attainment plus every distance being a possible delta at most the maximum; the union law, antitonicity, and vanishing iff are then formal consequences once relative distance to a set is shown to vanish exactly on the set and to decrease when the target grows. Quantization transports the pinned possible-delta range inclusion through attainment, and saturation at 1 is attainment plus the bound relHammingDist <= 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-divergence-of-sets-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 -DwarningAsError=true with imports [ArkLib.Data.CodingTheory.DivergenceOfSets] prepended against the pinned ArkLib/Mathlib stack; #print axioms DivergenceFrontier.result gives exactly propext, Classical.choice, Quot.sound. Canonical statement size 7,117/32,768 bytes with 0 appended candidate definitions; triviality probe first|rfl|decide|omega|simp does not prove the statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD29C8D9A14baa2139C81fdBc5f458874302858C1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: identification of the divergence/possibleDeltas gap in the pq-theory corpus, exact-frontier formulation, and the Lean formalisation."
+  },
+  "limitations": "The result characterizes the pinned divergence quantity itself for arbitrary sets of words; it does not prove a proximity-gap or correlated-agreement bound for Reed-Solomon codes, does not compute divergence for any specific code or affine subspace, and requires the target set V to be nonempty and finite as in the pinned definition."
+}
