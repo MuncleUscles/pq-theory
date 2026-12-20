@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact Keccak rho-pi commutator frontier, lane offset-difference periods",
+  "claim": "Over the pinned VCVio Keccak-f[1600] lane state (VCVio@27feb655, VCVio.Algorithms.Keccak.Lanes), the rho and pi step mappings commute on a state if and only if every lane is invariant under rotation by its rho offset-difference across pi, with the 24 nontrivial lane periods 62,44,56,50,55,43,60,53,40,61,59,45,46,42,49,54,58,57,47,43,52,41,48,51 in lane order and lane (0,0) free. The commuting class is nontrivial: it contains a state with lane (0,0)=1, a constant all-ones lane. This is the exact order-defect frontier of the rho-pi regrouping inside the T2 linear layer: it classifies precisely the differentials/states for which swapping the rho and pi steps is lossless, complementing the invariant-differential (fixed-state) classification with the full commutator kernel, whose lane periods have gcd sum 132 with 64 (arithmetic consequence of the stated periods, not a separately formalised count).",
+  "novelty": "Closest prior: rho-pi invariant differentials (pi after rho fixes the state, 2^72 states) classify fixed points of the composite, not states where the two orders agree; rho-pi orbit classification describes position orbits/order, not lane-word periodicity; chi-iota commutator defect is a different step pair with defect lanes, not the rho-pi kernel; lambda invariant differentials and lambda restriction-weight budgets concern pi-rho-theta fixed/budget behaviour, not rho-pi order defect. No open or merged pq-theory PR found for rho-pi commutator / offset-difference periods (see dedupe.md). The exact iff over pinned upstream State.pi/State.rho/State.rotl with explicit periods is the new structural family. Live re-scan 2026-12-19 also found open #2251 (iota commutes with rho and with pi separately); that is iota against each step, not rho against pi, and states no commutator kernel or lane periods. Repair disclosure: same slug/theorem as #2473, whose claim was invalid 0 at nanoda kernel stack overflow (merit unjudged, 0 penalty; tracker invites simplify, push new commit, fresh claim). This version drops the periodic-lane witness conjunct and rewrites the proof with explicit rw/exact lane equations, no whole-state simp/simpa.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2011",
+      "relationship": "Exact invariant differentials of the Keccak rho-pi layer, 2^72 states: fixed points of pi after rho. This submission classifies the commutator kernel pi after rho equals rho after pi, a different object with explicit lane periods."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/385",
+      "relationship": "Exact Keccak rho-pi orbit classification: position orbits and order 192. This submission is lane-word periodicity under the offset-difference rotation, not position orbits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2127",
+      "relationship": "Keccak chi-iota commutator defect frontier: different step pair (chi/iota) with defect lanes 3 and 4. This submission is the rho/pi pair with a 24-lane period iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2251",
+      "relationship": "Open: VCVio Keccak iota differential frontier, iota commutes with rho and with pi separately and with theta iff rc = 0. Iota against each step is not rho against pi; no rho-pi commutator kernel or offset-difference periods are stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1641",
+      "relationship": "Exact invariant differentials of the Keccak linear layer, four fixed states: lambda (pi-rho-theta) fixed points. This submission omits theta and classifies rho-pi order defect, not lambda fixed points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/848",
+      "relationship": "Lambda restriction-weight budget after rho-pi regrouping: weight budget, not order-defect classification. No commutator kernel is classified there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2391",
+      "relationship": "Open: VCVio Keccak theta-pi commutation exact frontier with parity correction. Theta against pi is a different step pair; this submission classifies rho against pi with lane offset-difference periods and no parity correction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1196",
+      "relationship": "Closed: theta-fixed dichotomy with sharp weight at least 320. Theta stationary family, explicitly avoided here; this submission concerns rho and pi only."
+    }
+  ],
+  "research_direction": "T2 Keccak-f[1600] differential trail linear layer (rho-pi regrouping order defect)",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Keccak/Lanes.lean",
+        "title": "VCVio Algorithms Keccak Lanes: State.pi, State.rho, State.rotl (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned State.pi, State.rho and State.rotl definitions are the objects classified; the exact commutator iff, explicit period table, nontrivial witnesses and proof are new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; the pinned Lanes module defines the step mappings without any rho-pi commutator classification."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory open and closed PRs live on 2026-12-19 for the slug, theorem name, rho pi commutator, rho-pi commutator and offset-difference periodic lane (all zero), rho-pi commute (only iota/theta/RX neighbours) and Keccak commutator (only chi-iota #2127); live bricks pq-theory indexed 519 with zero matches on four queries; Studio ResearchV6 get_config ledger has no rho-pi or offset-difference entry and no T2 milestone is claimed here; research-branch slug files are absent (404)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rho-pi-commutator-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (imports: VCVio.Algorithms.Keccak.Lanes) and audit Contribution.keccak_rho_pi_commutator_frontier; axioms are propext and Quot.sound. Source has zero import lines; imports are listed only in the bundle field."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization: exact Keccak rho-pi commutator frontier over pinned VCVio State.pi/State.rho/State.rotl, lane offset-difference period iff with explicit periods and nontrivial witnesses; no theorem of another record is used.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "This classifies the rho-pi commutator kernel only; it does not prove a multi-round differential trail weight bound, does not count the kernel as a formalised cardinality theorem (gcd sum 132 is stated only as an arithmetic consequence of the periods), and does not address theta or chi interaction. Merit risk is medium-high: a jury could view a step-pair commutator classification as a side lemma unless the linear-layer order-defect framing is accepted as T2 trail infrastructure."
+}
