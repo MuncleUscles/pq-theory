@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: classical-to-QROM embedding budget exact: within n iff at most n queries, 0 iff pure, n-1 sharp",
+  "claim": "Establishes the exact query-budget dichotomy of the pinned classical-to-QROM embedding OracleComp.toQuantum (VCVio.Quantum.Oracle.Classical) on Summit T1: for every classical oracle algorithm oa and every n, the embedded quantum program is within the constant budget n if and only if oa makes at most n queries in total (OracleComp.IsTotalQueryBound oa n); at budget 0 the embedding makes no call if and only if oa is a pure return, so one classical query can never be laundered into a zero-query quantum program; and the least classical bound is sharp quantumly (bound n attained and n-1 not attained classically implies within budget n and not within budget n-1). Upstream proves only the at-most direction; the converse rules out free queries through the embedding, so concrete T1 bounds stated in classical query counts transfer to QROM budgets unchanged.",
+  "novelty": "Upstream VCVio.Quantum.Oracle.Classical defines OracleComp.toQuantum and Quantum.classicalQuery and proves losslessness, the at-most budget direction, and the QROM distribution laws, but no converse budget statement. Anonymous pq-theory search (open+closed+merged, 2026-12-19) returned 0 for toQuantum, callBasis, forgetReg, ClassicalRepeatability, queryMass and transcriptBranch; classicalQuery hits are security bounds using the embedding, not its budget exactness. The new content is the two-sided threshold: exact budget iff, zero-query cliff, and least-budget sharpness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+      "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle Classical)",
+      "authors": [
+        "Verified-zkEVM contributors"
+      ],
+      "relationship": "Supplies pinned OracleComp.toQuantum, Quantum.classicalQuery and the at-most budget direction whose converse and sharpness are proved here.",
+      "priority_evidence": "Pinned library module VCVio.Quantum.Oracle.Classical at de1c84d6 in Policy v7 stack."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+      "authors": [
+        "Chiesa",
+        "Di",
+        "Hu",
+        "Zheng"
+      ],
+      "relationship": "QROM challenger classical calls (section 7) whose query accounting this exact budget serves.",
+      "priority_evidence": "ePrint 2025/2166."
+    }
+  ],
+  "research_direction": "Summit T1 QROM library: exact query-budget accounting for classical algorithms embedded in the quantum random-oracle model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Oracle Classical)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies pinned OracleComp.toQuantum, Quantum.classicalQuery and the at-most budget direction whose converse and sharpness are proved here.",
+        "priority_evidence": "Pinned library module VCVio.Quantum.Oracle.Classical at de1c84d6 in Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "QROM challenger classical calls (section 7) whose query accounting this exact budget serves.",
+        "priority_evidence": "ePrint 2025/2166."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-19: anonymous GitHub search (open+closed+merged) on pq-theory for toQuantum/callBasis/forgetReg/ClassicalRepeatability/queryMass/UniformSample returned 0; classicalQuery 4 (security bounds using the embedding); title concepts 'query mass'/'total query budget'/'classical call'/'transcript replay' nearest are open #1873 multiport total bridge and merged security bounds, different statements. No prior merit rejection of this result. Limits: track corpus and pinned VCVio module, not all external literature."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-toquantum-exact-query-budget.json",
+    "reproduce": "Run pnp check research/submissions/t1-toquantum-exact-query-budget.json --lean under Policy v7. Select ToQuantumExactBudget.result; conjuncts are the exact budget iff, the zero-query iff-pure cliff, and least-budget sharpness."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: one-query budget-spending lemma for Quantum.classicalQuery, induction over the classical algorithm for the exact iff, zero-query and sharpness corollaries."
+  },
+  "limitations": "Budget accounting for the deterministic classical embedding only: private-randomness algorithms (unifSpec plus oracle) are not embedded upstream and are not claimed here; no security bound for any scheme is asserted."
+}
