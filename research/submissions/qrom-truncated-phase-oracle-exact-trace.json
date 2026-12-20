@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact truncated phase-oracle trace: partial binomial frontier",
+  "claim": "For finite address set X, finite additive answer group Y and cutoff t, the trace of Quantum.truncatedPhaseOracle X Y t is exactly |X| * (A + (2|Y|-1) * B), where A = sum_{k<=t} C(|X|-1,k)|Y|^k and B = sum_{k<t} C(|X|-1,k)|Y|^k. Summing the phase-cell diagonal over characters gives 1 on an empty queried cell, |Y|-1+|Y|^-1 on a filled zero cell and 1+|Y|^-1 on a filled nonzero cell; counting databases by support size gives the two partial binomial sums.",
+  "novelty": "The population truncation of the phase oracle has an exact trace frontier in the cutoff: the empty-cell layer contributes the partial binomial sum A, while all filled-cell layers together contribute (2|Y|-1) times the previous partial sum B, with no approximation. This calibrates how much fixed-point mass survives each population cutoff in compressed-oracle recording arguments on the T1 ladder, interpolating between the t=0 value |X| and the untruncated trace.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase and Basic (pinned stack)",
+      "relationship": "Uses Quantum.truncatedPhaseOracle, Quantum.phaseOracle_apply, Quantum.phaseCell and Database.size directly. The proof sums characters first, then counts databases by support size."
+    },
+    {
+      "reference": "pq-theory #2721",
+      "relationship": "Gives the untruncated phase-oracle trace. Here the operator is population-truncated at every cutoff t and the trace is the exact partial-binomial frontier, not only the saturated value."
+    },
+    {
+      "reference": "pq-theory #2591",
+      "relationship": "Gives the Gram and isometry-defect frontier of the truncated compressed oracle. Here the invariant is the trace of the truncated phase oracle itself, counted by support size."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact truncated phase-oracle trace",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived by summing the phase-cell diagonal over characters (empty, filled-zero and filled-nonzero cells contribute 1, |Y|-1+|Y|^-1 and 1+|Y|^-1) and counting databases of each support size with a prescribed queried cell. Screened pq-theory open and credited work on 2026-12-20 for truncatedPhaseOracle, truncated phase oracle trace and phaseSizeProjector; nearest neighbours are the untruncated phase-oracle trace and the truncated-oracle Gram frontier, neither stating this cutoff trace formula. No global priority claim or credited proof import."
+  },
+  "limitations": "Trace invariant only, for the pinned truncated phase oracle on finite registers; operator-norm, commutator and concrete signature security bounds are not claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-truncated-phase-oracle-exact-trace.json",
+    "reproduce": "Run pnp check research/submissions/qrom-truncated-phase-oracle-exact-trace.json --lean with the pinned verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
