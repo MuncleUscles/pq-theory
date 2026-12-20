@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: power-batch zero-evasion exact frontier, least error min(k-1,|F|)/|F| (formal)",
+  "claim": "For every k and every unit-interval error epsilon, the pinned ArkLib power-batch generator (weights 1, a, ..., a^(k-1) for a uniform field element a) is zero-evading with error epsilon iff min (k - 1) |F| / |F| <= epsilon. In particular the upstream capped error cappedError ((k - 1) / |F|) is attained and is the least possible error, and for k >= 1 the bound is sharp pointwise: some nonzero coefficient vector v is annihilated by the random powers curve with probability exactly min (k - 1) |F| / |F|, namely the coefficients of a product of that many distinct linear factors. When k - 1 >= |F| the least error is exactly 1, so the uncapped ratio (k - 1) / |F| overstates the true zero-evasion error; 0 extra hypotheses.",
+  "novelty": "Upstream ArkLib ZeroEvading proves only the upper bound: every nonzero vector is annihilated with probability at most (k - 1) / |F|, packaged as zero evasion with the capped error. It never proves necessity, that no smaller unit-interval error works, nor that the cap at 1 is ever active. Here the exact least error is min (k - 1) |F| / |F| for all k, with an explicit sharp witness: coefficients of prod_{a in S} (X - C a) for a set S of min (k - 1) |F| distinct field elements, whose annihilation event is exactly a in S. This closes that LIMITATIONS gap for power batching in MCA/proximity arguments: the Schwartz-Zippel ratio is best possible below the field-size threshold and saturates at exactly 1 above it.",
+  "prior_art": [
+    {
+      "reference": "tensor zero-evading generator exact frontier (closed PR #2418)",
+      "relationship": "tensor composition of zero-evasion errors; no power-batch generator or least-error classification"
+    },
+    {
+      "reference": "zero-code MCA error equals zero-evading error at radius 0 (closed PR #2356)",
+      "relationship": "MCA/zero-evasion bridge at radius 0; no powerBatchGenerator sharpness or saturation"
+    },
+    {
+      "reference": "ArkLib CoreDefinitions.powerBatchGenerator/isZeroEvadingGenerator_powerBatchGenerator (pinned baseline)",
+      "relationship": "upper bound (k-1)/|F| and capped zero evasion used as baseline; necessity iff, least error min(k-1,|F|)/|F|, saturation at 1 and sharp witness are new"
+    }
+  ],
+  "research_direction": "Summit T5 power-batch zero-evasion exact least error",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate sweep 2026-12-20 (credited research slugs, bricks index, open/closed PR titles) and fresh GitHub rescan before claim found no competing open/merged PR for t5-power-batch-zero-evasion-exact-frontier, PowerBatchZeroEvasion, powerBatchGenerator, isZeroEvadingGenerator_powerBatchGenerator or power batch zero evasion; nearest prior work disclosed in prior_art. Wave 2 policy libraries only (ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly + Mathlib), live open-policy rechecked 2026-12-20; statement uses baseline constants only, no self definitions in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-power-batch-zero-evasion-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-power-batch-zero-evasion-exact-frontier.json for static diagnostics. Lean source verified locally under Lean 4.36.0 --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide; hosted verification imports ArkLib.Data.CodingTheory.ProximityGenerator.ZeroEvading, Mathlib.Tactic."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x78ec357ab18001adA7aB3DB985e7bcdaAdB86b91",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact least zero-evasion error min (k - 1) |F| / |F| for the pinned ArkLib power-batch generator, with sharp coefficient witness and saturation at 1, in Lean 4.36.0, and swept credited slugs, bricks and open/closed PR titles for prior art before submission."
+  },
+  "limitations": "Exact least zero-evasion error for the univariate power-batch generator only; no MCA error bound for a specific code is claimed. Local verification used a shim replicating the pinned Generator/IsZeroEvadingGenerator/powerBatchGenerator/cappedError definitions and the upstream theorems used, because ArkLib is not built in the local lake cache; hosted verification imports the pinned modules directly."
+}
