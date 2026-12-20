@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact CBC-MAC transplant forgery frontier, baseline statement over pinned VCVio keyed hash family (formal)",
+  "claim": "Summit T1 CBC-MAC, Lean 4.36, baseline-only statement over the pinned VCVio@27feb655 keyed hash family (imports [VCVio.CryptoFoundations.HashCommitment]): the tag of a block list m from initial value iv is the fold List.foldl (fun acc blk => H.hash k (acc XOR blk)) iv m, with no self-defined declaration in the root statement. Main theorem Contribution.cbc_mac_transplant_forgery_frontier proves for every keyed hash family H and key k: (1) extension, the tag of m ++ rest is the fold of rest started from the tag of m; (2) transplant forgery, extending m by the single adjusted block b XOR tag(m) XOR iv and then any suffix rest gives exactly the tag of b :: rest, for every hash family with no collision needed; (3) transplant uniqueness, under an injective hash the transplant succeeds if and only if the inserted block is exactly b XOR tag(m) XOR iv; (4) chaining dichotomy, equal folds over a common suffix from two chaining values give equal chaining values or a collision of H.hash k, and a collision conversely gives distinct chaining values with a common suffix fold; (5) one-block binding, equal one-block tags give equal blocks or a hash collision; (6) sharp length-two failure, for the identity hash the distinct messages [0,1] and [1,0] already share a tag, so fixed-length binding beyond one block fails for arbitrary hash families; (7) constant collapse, a constant hash tags every nonempty message identically.",
+  "novelty": "Credited and open T1 authentication work covers HMAC key equivalence, polynomial universal-hash MAC forgery bounds, keyed-sponge MAC verification frontiers and universal-hash AU/AXU counting criteria. None classifies CBC-MAC itself: the complete variable-length transplant forgery with its exact adjusted block, uniqueness of that block under injectivity, the chaining-value dichotomy against a common suffix with collision converse, one-block binding, and the sharp length-two failure even for the identity hash. This is not a census, readout, parameter scan or split increment; it is the exact dichotomy between the forgeable variable-length regime and the collision-bound chaining regime, with both extremes attained.",
+  "prior_art": [
+    {
+      "reference": "Bellare, Kilian and Rogaway, the security of cipher block chaining (CBC-MAC variable-length insecurity)",
+      "relationship": "Classical construction and insecurity observation; this result gives the exact transplant block, its uniqueness under injectivity, the chaining dichotomy and the sharp length-two boundary in one baseline statement."
+    },
+    {
+      "reference": "Closed pq-theory PR #1508, HMAC key-equivalence and pad-separation frontier",
+      "relationship": "Key equivalence classes of HMAC; here CBC chaining over a keyed hash family and message-extension forgery, a different MAC construction and invariant."
+    },
+    {
+      "reference": "Closed pq-theory PR #1331, polynomial universal-hash MAC exact forgery frontier D/p",
+      "relationship": "Forgery probability bound for polynomial universal hashing; here a deterministic transplant forgery that succeeds for every hash family, plus exact uniqueness and binding dichotomies."
+    },
+    {
+      "reference": "Open pq-theory PR #2470, universal-hash AU/AXU frontier counting criteria",
+      "relationship": "Almost-universal hash family counting criteria; here the CBC fold over one keyed hash family and its extension, transplant and chaining classification."
+    },
+    {
+      "reference": "Open pq-theory PR #1981, keyed sponge MAC verification-oracle exact frontier",
+      "relationship": "Sponge MAC verification-oracle guessing frontier; here CBC-MAC chaining, a different primitive with no sponge state or verification oracle."
+    },
+    {
+      "reference": "Credited sponge absorb-order commutativity frontier (this account, pq-theory #1631)",
+      "relationship": "Sponge absorb classification; CBC-MAC transplant forgery is a different primitive and a different invariant."
+    },
+    {
+      "reference": "Local reserve t1-chameleon-equivocation-baseline-frontier (this account, unsubmitted)",
+      "relationship": "Chameleon commitment equivocation over the same pinned keyed hash family; here CBC-MAC message authentication, transplant forgery and chaining binding instead of trapdoor opening."
+    }
+  ],
+  "research_direction": "T1: exact CBC-MAC transplant forgery, chaining dichotomy and length-two binding boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-20: credited research submissions on the pq-theory research branch (601 slugs, GitHub tree API) contain no cbc or mac slug; bricks index (ethpq.org/bricks.json, generated 2026-12-19, 3663 bricks) contains no CBC-MAC or transplant work; GitHub open+merged PR search in MuncleUscles/pq-theory for cbc and cbc-mac returned zero PRs, and mac-forgery / length-extension searches returned only the sponge-MAC, universal-hash and HMAC neighbours distinguished in prior_art. Fresh pq-theory policy (ArkLib@08dd9464, VCVio@27feb655, noSelfDefsInStatement, baselineOnlyStatement) is respected: the root statement quantifies directly over the pinned CollisionResistance.KeyedHashFamily (structure verified at the pin: keygen : ProbComp K, hash : K -> X -> Y) with no self-defined declaration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-cbc-mac-transplant-forgery-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-cbc-mac-transplant-forgery-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the CBC-MAC fold model over the pinned VCVio keyed hash family, proved extension, the transplant forgery with exact adjusted block, transplant uniqueness under injectivity, the chaining dichotomy with collision converse, one-block binding, the sharp length-two identity-hash failure and constant collapse, stated baseline-only under the Wave 2 fresh pins."
+  },
+  "limitations": "Operator theorem only: blocks, chaining values and hash outputs are natural numbers and H is an arbitrary keyed hash family, so it classifies CBC-MAC extension, transplant and chaining for every hash shape but does not evaluate a concrete block cipher, PRF advantage or padding scheme. No Wave 2 milestone statement_hash is claimed."
+}
