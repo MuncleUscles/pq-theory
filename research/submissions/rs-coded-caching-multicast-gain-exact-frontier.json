@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: coded caching multicast-gain exact frontier - one broadcast serves t+1 users iff cache condition, t+2 impossible, 0 hypotheses",
+  "claim": "Coded caching delivery over a field: each user u in a broadcast set T wants one packet w u, caches the packets indexed by C u (u not in C u), and the server sends one linear broadcast sum over v in T of c v * w v. Exact classification with 0 extra hypotheses: user u can decode w u from the broadcast and its cache view, for every packet assignment, iff c u is nonzero and every other v in T with c v nonzero is cached by u. Under Maddah-Ali-Niesen placement, where the packet wanted by v is cached by exactly the t users in S v (v in C u iff u in S v), one broadcast with all coefficients nonzero that serves every user in T forces |T| <= t+1: the multicast gain is at most t+1 and t+2 users are impossible for every linear broadcast, not only XOR. The bound is sharp: for every T with |T| = t+1 the placement S v = T erase v, C u = T erase u and all-ones coefficients serve all t+1 users from the single broadcast. Specialized to the pinned ArkLib ReedSolomon.encode: when the wanted packets are encode symbols of message coefficient functions at domain nodes, each symbol equals the Horner evaluation of its coefficient list at that node and the same broadcast decodes every served user's symbol from its cache view.",
+  "novelty": "First coded-caching model on this track: the resource is cache placement plus one shared broadcast, and the exact frontier is the multicast gain t+1, proved as a classification of all linear broadcasts (coefficient support versus cache sets) rather than only the XOR delivery of Maddah-Ali-Niesen. The impossibility direction varies two packet values while keeping broadcast and cache view fixed, so no decoder, linear or not, beats the cache condition; the gain bound then follows because T erase v must sit inside the size-t cache set of v's packet. Rechecked 2026-12-21: coded caching and multicast gain have zero hits in pq-theory GitHub PR search (open and closed), and the ResearchV6 get_config ledger has no coded-caching or multicast entry.",
+  "prior_art": [
+    {
+      "reference": "index-coding MAIS lower bound (closed PR #1004)",
+      "relationship": "Broadcast length at least the largest acyclic induced subgraph for index coding demands; here cache placement is the structure, one broadcast is classified exactly by coefficient support versus cache sets, and the gain cap t+1 is attained by subset placement."
+    },
+    {
+      "reference": "private retrieval threshold (closed PR #954)",
+      "relationship": "Server download thresholds for private retrieval of one file; here many users each want a packet, caches hold other users' packets, and a single shared broadcast serves t+1 of them exactly."
+    },
+    {
+      "reference": "coded data-availability sampling rank frontier (open PR #1267)",
+      "relationship": "Reconstruction of data from coded samples iff spanning; no cache placement, no per-user wanted packets, and no multicast-gain cap from cache-set size."
+    },
+    {
+      "reference": "packed Reed-Solomon sharing privacy/reconstruction (closed PR #1170) and Lagrange coded computing (open PR #2899)",
+      "relationship": "Share privacy and worker-output recovery thresholds from polynomial degree; here packets are cached uncoded, delivery is one linear combination, and the threshold t+1 counts cache holders, not polynomial degree."
+    },
+    {
+      "reference": "Reed-Solomon wiretap coset exact frontier (closed PR #1836)",
+      "relationship": "Pad dimension hides a message from s coordinates; here cached packets help decoding instead of hiding, and the dichotomy is serve t+1 versus impossibility at t+2."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity, extended to coded caching: exact multicast-gain frontier for one broadcast under size-t placement.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original core-Lean formalization: abstract field class, broadcast as foldr of coefficient-packet products, cache view masking uncached packets, two-point variation for the impossibility direction, erase/subset counting for the gain cap, subset placement S v = T erase v for sharpness, ArkLib ReedSolomon.encode bridge via polynomialOfCoeffs evaluation as Horner fold at domain nodes. Rechecked 2026-12-21: GitHub PR search coded caching/multicast gain zero in pq-theory; ResearchV6 get_config ledger no coded-caching entry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-coded-caching-multicast-gain-exact-frontier.json",
+    "reproduce": "Run pnp check on this submission; Lean 4.36 imports [ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Algebra.Polynomial.Eval.Degree] (root anchored to ArkLib ReedSolomon.encode with encode-symbol decoding, plus exact frontier over any Field). Source 18803B. Verified locally with lean --trust=0 exit 0 spliced after a faithful-signature stub, axioms propext/Classical.choice/Quot.sound plus stub sorryAx, no sorry/native_decide/bv_decide in source, no notation declarations, statement inlines all self definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x74b5B7dce8c9ED4A303b208e82b3B988fDe0C56f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Designed the coded-caching multicast-gain model and exact classification/gain frontier; wrote and verified the complete core-Lean proof and submission draft."
+  },
+  "limitations": "One broadcast and one wanted packet per served user: the full Maddah-Ali-Niesen rate over all subset packets and demand vectors, coded placement, and multi-broadcast delivery are not claimed; the gain cap is for uncoded size-t placement as formalized (packet of v cached exactly by S v). Decoders are arbitrary functions of broadcast plus cache view, so the impossibility is information-theoretic for this one-broadcast model."
+}
