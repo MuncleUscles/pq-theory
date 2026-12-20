@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: local-operation cost-bound exact frontier, cost addition, positive scaling iff, least bound dichotomy",
+  "claim": "CostBoundScaling.main, Lean 4.36, import VCVio.Quantum.Comp.QueryBound (VCVio@27feb655). For every local signature L, oracle spec, leaf family X, register A, quantum program x : Quantum.QuantumComp L spec X A and local-operation cost function c: (1) IsCostBound c x is monotone in the budget; (2) it is antitone in the cost function pointwise; (3) two costs on the same program add, IsCostBound c x n and IsCostBound c' x m imply IsCostBound (fun ⦃B : Quantum.QReg⦄ (o : L.Op B) => c o + c' o) x (n + m); (4) scaling is exact for every t > 0, IsCostBound (fun ⦃B : Quantum.QReg⦄ (o : L.Op B) => t * c o) x (t * n) iff IsCostBound c x n; (5) cost budgets add under sequencing x.bind k; (6) dichotomy: either a least cost bound exists, is attained, and every smaller budget fails, or no finite cost bound exists; (7) pure and a single oracle query have every cost bound; (8) a single local operation prim o has cost bound n iff c o <= n. No other hypotheses.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-20) returns 0 PRs for IsCostBound and 0 for queryCharge; the local novelty index likewise returns 0 for both. Pinned upstream VCVio.Quantum.Comp.QueryBound defines IsCostBound/costCharge and proves only budget monotonicity, sequencing addition, and the primBind/queryBind recursions. The exact frontier here -- cost-function antitonicity, addition of two cost functions on one program, the positive-scaling iff, the least-bound-or-unbounded dichotomy, and the atomic prim iff c o <= n -- is the missing sharp gate-cost layer for T1 adversaries charged separately for local operations and QROM queries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryBound.lean",
+      "relationship": "Pinned upstream: defines costCharge/IsCostBound and proves budget monotonicity, sequencing addition and primBind/queryBind recursions. Present result adds the exact layer: cost antitonicity, two-cost addition on one program, positive-scaling iff, least-bound dichotomy and atomic prim iff."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/TotalQueryBound.lean",
+      "relationship": "Pinned upstream total oracle-call budget IsTotalQueryBound, the query-side analogue. Present result concerns the local-operation cost budget IsCostBound, a different declaration family with exact scaling/addition in the cost function."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: quantum adversary local-operation cost budgets, exact scaling and addition",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-20 before submission: local novelty index IsCostBound/cost-bound 0 plus GitHub all-state issue search IsCostBound 0 in MuncleUscles/pq-theory; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryBound.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-cost-bound-scaling-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-cost-bound-scaling-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Comp.QueryBound']) compiles with lean --trust=0 and #print axioms CostBoundScaling.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact frontier of Quantum.QuantumComp.IsCostBound: budget monotonicity, cost antitonicity, addition of two cost functions on the same program, positive-scaling iff, sequencing addition, least-bound-or-unbounded dichotomy, and atomic pure/query/prim exact values; swept pq-theory PRs and the local novelty index for IsCostBound/queryCharge prior art."
+  },
+  "limitations": "Syntactic cost accounting only: IsCostBound charges named local operations along every path including zero-weight branches and does not charge oracle calls, basis equivalences, or classical continuation computation, so this is not a circuit-size or running-time bound and gives no concrete security bound by itself."
+}
