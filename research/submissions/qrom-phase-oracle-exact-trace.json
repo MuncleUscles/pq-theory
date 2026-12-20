@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact phase-oracle trace: empty and zero cells only",
+  "claim": "For finite address set X and finite additive answer group Y, the trace of Quantum.phaseOracle X Y is exactly 2 * |X| * |Y| * (|Y| + 1) ^ (|X| - 1). Character orthogonality kills every database whose queried cell holds a nonzero value; per address only the empty cell and the zero cell survive, each contributing |Y|, and the remaining cells are free.",
+  "novelty": "The phase diagonal trace is computed exactly by summing characters first: a database contributes only when its lookup at the queried address is zero, which happens for exactly two cell values (empty or zero) with all other cells arbitrary. Compression conjugation then transfers the same trace to the phase oracle itself. This calibrates the fixed-point mass of the phase basis in compressed-oracle recording arguments on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase and Basic (pinned stack)",
+      "relationship": "Uses Quantum.phaseDiagonal, Quantum.phaseOracle, Quantum.phaseOracle_eq and Quantum.compressAll directly. The proof sums characters first, counts zero-lookup databases, and conjugates by compression."
+    },
+    {
+      "reference": "pq-theory #2549",
+      "relationship": "Gives the compression-phase cross trace at one address on the database register. Here the invariant is the full phase oracle trace on the joint register, with an empty-versus-zero cell count rather than a character dichotomy."
+    },
+    {
+      "reference": "pq-theory #2239",
+      "relationship": "Gives the one-cell phaseCell trace frontier. Here the trace is over the whole joint query-database register and the surviving configurations are counted exactly."
+    }
+  ],
+  "research_direction": "Summit T1.4 compressed-oracle library: exact phase-oracle trace",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/276",
+        "title": "How to Record Quantum Queries, and Applications to Quantum Indifferentiability",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "Introduces the compressed recording perspective. The exact finite-matrix law here is posed in the pinned VCVio formalization used by the track.",
+        "priority_evidence": "The 2018 report predates the pinned formalization and this finite resource question."
+      }
+    ],
+    "discovery_basis": "Derived by character orthogonality over the response register: only zero-lookup databases survive, counted as two choices at the queried cell times free remaining cells, then transferred through compression conjugation. Screened pq-theory open and credited work on 2026-12-20 for phaseDiagonal, phaseOracle trace and queryFourier trace; nearest neighbours are the one-cell phaseCell trace and the compression-phase cross trace, neither stating the joint-register phase-oracle trace. No global priority claim or credited proof import."
+  },
+  "limitations": "Trace invariant only, for the pinned phase oracle on finite registers; operator-norm, truncation and concrete signature security bounds are not claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-phase-oracle-exact-trace.json",
+    "reproduce": "Run pnp check research/submissions/qrom-phase-oracle-exact-trace.json --lean with the pinned verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact law, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
