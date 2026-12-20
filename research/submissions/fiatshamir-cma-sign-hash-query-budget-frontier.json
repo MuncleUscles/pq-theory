@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "contributions": "Original Lean proof of the exact two-coordinate Fiat-Shamir CMA signing/hash query-budget frontier over the pinned VCVio QueryBounds vocabulary.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "Over VCVio@27feb655, FiatShamirCmaQueryBudget.result gives the exact query-budget frontier for a Fiat-Shamir chosen-message adversary in the pinned vocabulary (signHashQueryBound, hashQueryBound, challengeSpaceInv), where uniform sampling is free, the random oracle maps (message, commitment) to a challenge, and the signing oracle answers messages. The joint signing/hash budget is monotone in each coordinate, and the hash budget is its projection. Each counted oracle has an exact one-step decrement characterization: a computation beginning with a random-oracle query on (message, commitment) fits the joint budget (qS, qH) if and only if qH is positive and every continuation fits (qS, qH - 1), so a hash query decrements only the hash coordinate and never fits hash budget 0; a computation beginning with a signing query fits (qS, qH) if and only if qS is positive and every continuation fits (qS - 1, qH), so a signing query decrements only the signing coordinate and never fits signing budget 0. Finally the quantitative challenge factor is exact: for a nonempty finite challenge space, challengeSpaceInv times the challenge count is 1, it is at most 1, and q times it equals q divided by the challenge count for every q. No self-defined notions enter the statement.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/fiatshamir-cma-sign-hash-query-budget-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/fiatshamir-cma-sign-hash-query-budget-frontier.json --lean."
+  },
+  "kind": "lemma",
+  "limitations": "Budget algebra only: no forging probability, extraction, simulation or sequential-composition bound is proved, budgets bound query counts on every execution path rather than expected counts, uniform-sampling queries are not counted by the pinned budgets, and the challenge-factor identities assume a nonempty finite challenge space.",
+  "novelty": "The pinned upstream FiatShamir.QueryBounds defines the CMA budgets hashQueryBound and signHashQueryBound and challengeSpaceInv, but proves its query-bind, monotonicity, bind and lift lemmas only for the no-message budget nmaHashQueryBound; the CMA budgets are used as hypotheses in the Sigma security files without a public budget algebra. No credited or open pq-theory record mentions signHashQueryBound, hashQueryBound or challengeSpaceInv. This result supplies the missing exact CMA frontier in that pinned vocabulary: coordinate monotonicity with hash projection, the two exact one-step decrement characterizations distinguishing the counted hash and signing oracles (each decrements only its own coordinate, with the sharp zero-budget threshold read off the iff), and the exact challenge-factor identities.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/FiatShamir/QueryBounds.lean (hashQueryBound, signHashQueryBound, nmaHashQueryBound, challengeSpaceInv)",
+      "relationship": "Pinned upstream definitions used directly; upstream proves query-bind, monotonicity, bind and lift lemmas only for the no-message budget, with no CMA budget algebra, decrement characterization, total-budget law, sharp thresholds or challenge-factor identities."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean and Reductions.lean",
+      "relationship": "Nearest upstream consumers: they assume signHashQueryBound as a hypothesis for Fiat-Shamir Sigma security; this result proves the exact algebra of that budget itself, with no security claim."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Gap between the pinned CMA budget definitions and the lemmas proved upstream only for the no-message budget: the two counted coordinates decrement independently under their own oracle queries, with sharp zero thresholds, and the challenge factor is the exact reciprocal of the challenge count.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the Wave 2 stack; duplicate search over credited and open pq-theory records found no signHashQueryBound, hashQueryBound or challengeSpaceInv record, and anonymous GitHub open search returned no hits.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "relationship": "Pinned upstream definitions proved about; upstream states no CMA monotonicity, additivity, decrement, total-budget, sharpness or challenge-factor result.",
+        "title": "VCVio FiatShamir QueryBounds: hashQueryBound, signHashQueryBound, challengeSpaceInv"
+      }
+    ]
+  },
+  "research_direction": "Summit T1: Fiat-Shamir CMA query budgets, signing and hash oracle accounting, exact decrement frontier",
+  "schema_version": 3,
+  "title": "T1 Fiat-Shamir CMA query-budget frontier: exact sign/hash decrement and challenge factor"
+}
