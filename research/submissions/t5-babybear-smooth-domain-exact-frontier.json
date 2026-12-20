@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 BabyBear smooth-domain exact frontier: roots of unity exactly to 2^27, maximal domain 15 cosets",
+  "claim": "For the pinned CompPoly BabyBear field (modulus 2^31-2^27+1 = 15*2^27+1, the RISC Zero deployment field), primitive 2^n-th roots of unity exist exactly for n <= 27: every n <= 27 has an element of order exactly 2^n (the upstream twoAdicGenerators table), and no element has order 2^n for any n >= 28, since every nonzero order divides fieldSize-1 = 15*2^27. At the maximum, rootsOfUnity (2^27) has cardinality exactly 2^27, its index in the multiplicative group is exactly 15 (the odd part of fieldSize-1, so exactly 15 cosets of the maximal smooth FRI domain), the equation X^(2^27)=1 has exactly 2^27 roots counted with multiplicity (nthRoots card). Hence the largest smooth Reed-Solomon/FRI domain over BabyBear has size exactly 134217728, folding can halve it exactly 27 times, and no smooth domain of size 2^28 exists at any rate.",
+  "novelty": "Deployment-parameter calibration for T5: generic smooth-domain results assume a primitive root of a given order; here the exact feasible exponent range for the actual BabyBear field is pinned from both sides (existence from the upstream generator table, obstruction from the exact factorization fieldSize-1 = 15*2^27), together with the exact coset count 15 of the maximal domain. This fixes the largest FRI domain, the exact number of folding rounds from it, and the exact number of cosets available for coset-FRI / blowup choices over BabyBear, with no approximation.",
+  "prior_art": [
+    {
+      "reference": "CompPoly CompPoly.Fields.BabyBear.Basic (pinned stack)",
+      "relationship": "Uses BabyBear.Field, BabyBear.fieldSize, BabyBear.twoAdicity, BabyBear.twoAdicGenerators, BabyBear.isPrimitiveRoot_twoAdicGenerator, BabyBear.twoAdicGenerators_order and BabyBear.fieldSize_sub_one_factorization directly. Upstream proves each table entry primitive; it does not state the exact feasible exponent frontier, the 2^28 obstruction, the coset index 15."
+    },
+    {
+      "reference": "pq-theory #2762 (open)",
+      "relationship": "Generic-field primitive-root domain vanishing frontier for ArkLib primitiveRootDomain at an assumed primitive n-th root. Here the field is the concrete BabyBear deployment field and the content is which n are feasible at all (exactly n<=27) and the maximal-domain coset count; no nodal-polynomial or degree-frontier claim is repeated."
+    },
+    {
+      "reference": "pq-theory credited rs-smooth-domain-lists-proximity-gap-failure",
+      "relationship": "List-size/proximity behaviour on smooth domains in general. It does not calibrate the BabyBear parameter frontier or coset count."
+    }
+  ],
+  "research_direction": "Summit T5 deployment parameters: exact BabyBear smooth-domain frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/risc0/risc0",
+        "title": "RISC Zero BabyBear field deployment (modulus 2^31-2^27+1)",
+        "authors": [
+          "RISC Zero"
+        ],
+        "relationship": "BabyBear is the deployment field of RISC Zero's STARK prover; the exact smooth-domain frontier here calibrates FRI domain choices for that field in the pinned CompPoly formalization.",
+        "priority_evidence": "The deployed field and its two-adicity are public prior art; the machine-checked exact frontier, obstruction and coset count in the pinned formalization are the contribution."
+      }
+    ],
+    "discovery_basis": "Derived from the exact factorization fieldSize-1 = 15*2^27: existence from the upstream twoAdicGenerators order table, obstruction because every nonzero element order divides fieldSize-1, coset index from card(units)=fieldSize-1 divided by card(rootsOfUnity 2^27)=2^27. Screened pq-theory open PR titles and credited submission slugs on 2026-12-21 for BabyBear, KoalaBear, Goldilocks, Mersenne, twoAdicity, rootsOfUnity and smooth domain: zero BabyBear hits open or credited; nearest neighbours are the generic-field open #2762 and credited smooth-domain list work, neither calibrating BabyBear parameters. No global priority claim or credited proof import."
+  },
+  "limitations": "Parameter frontier only, for the pinned BabyBear field: no proximity-gap, list-size or soundness bound at the maximal domain is claimed, and extension-field domains are not treated.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-babybear-smooth-domain-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-babybear-smooth-domain-exact-frontier.json --lean with the pinned verifier. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned CompPoly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcd9ef000dfb722cb541477c578f1e854f1d35a4e",
+    "contributions": "Identified the exact frontier, wrote the Lean proof and audited the assembled artifact locally.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
