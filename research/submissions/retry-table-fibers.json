@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 GXMSS retry transcripts: exact shared-table compatibility, completion counts and necessary cache keys",
+  "claim": "Take a finite batch of VCVio FirstSuccess.list runs, each with its own acceptance test, query sequence and original response table. Include an arbitrary partial cache. One table reproduces all full results and the cache exactly iff the runs agree with the cache and each other wherever their consumed keys overlap. If compatible, there are |R| raised to the number of unconstrained keys such tables. Starting from any compatible table, recording further entries forces all completions to reproduce the batch iff the recorded keys together with the cache cover every consumed key.",
+  "novelty": "The consumed prefix is data-dependent. A replacement could in principle stop at a different attempt. The proof first shows that exact equality of the imported results is equivalent to agreement on the original consumed keys alone. It uses this fact to combine independent runs, resolves repeated coordinates by set union and constructs the entire space of compatible tables by varying the complement. This distinguishes repeated reads from independent draws. For example, two traces consuming keys [u,v] and [v,w] with v cached require only two additional entries, provided the three records agree on v.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/FirstSuccess/Basic.lean",
+      "relationship": "Uses the pinned list search and Result.consumed, including the attempt number and exhaustion behavior."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/PRFDerived/Retry.lean#L25-L71",
+      "relationship": "retryRandomizers_eq_map maps query coordinates to randomizers. retryResult applies the imported search to the resulting list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2779",
+      "relationship": "Budget splitting and success-prefix decomposition for a single ordered list. Here shared keys identify constraints across multiple independently recorded runs. The proof derives the equality criterion directly from list_cons."
+    }
+  ],
+  "research_direction": "T1 reusable functional correctness for replay of PRF-derived GXMSS retry histories on a shared randomizer table",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/FirstSuccess/Basic.lean",
+        "title": "First-success interface",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the pinned list search and Result.consumed, including the attempt number and exhaustion behavior.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/PRFDerived/Retry.lean#L25-L71",
+        "title": "GXMSS retry interface",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "retryRandomizers_eq_map maps query coordinates to randomizers. retryResult applies the imported search to the resulting list.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Recover the first recorded draw from equality of results, cancel rejected draws recursively, and lift the resulting single-run equivalence to simultaneous partial assignments with overlaps."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/retry-table-fibers.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/retry-table-fibers.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved single-run equality, joint consistency, exact counting by complement restriction and the necessary and sufficient cache criterion in Lean."
+  },
+  "limitations": "The table maps query identifiers to randomizers. The count assumes a finite key type and a finite randomizer type with at least two values. It counts arbitrary functions, not PRF keys. Equality concerns the entire result including consumed draws. Observing only a signature or payload can require fewer entries. This establishes a deterministic consistency lemma for the retry layer and gives no cryptographic advantage bound."
+}
