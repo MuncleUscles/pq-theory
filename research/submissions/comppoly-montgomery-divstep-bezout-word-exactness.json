@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Exact bit-length, gcd/determinant/Bezout invariants, and 62-round Int64 exactness of CompPoly Montgomery.Divstep",
+  "claim": "Proves Contribution.result directly over pinned CompPoly.Fields.Montgomery.DivstepDefs and CompPoly.Fields.Montgomery.Divstep (CompPoly@ab99722d): (1) exact iff gcdBitLen x = 0 ↔ x = 0, tight power-of-two bracket 2^(gcdBitLen x - 1) ≤ x < 2^(gcdBitLen x) for nonzero x, and gcdBitLen x ≤ 64; (2) oddness preservation, exact Nat.gcd preservation, and exact determinant scaling |f0'*g1' - g0'*f1'| = 2^rounds * |f0*g1 - g0*f1| for gcdInner; (3) exact integer Bezout identities f0'*a + g0'*b = 2^rounds * a' and f1'*a + g1'*b = 2^rounds * b' plus coefficient sum bounds ≤ 2^rounds; (4) unconditional Int64 word-exactness gcdInnerFast rounds a b 1 0 0 1 = gcdInner rounds a b 1 0 0 1 for all rounds ≤ 62 (doubling the 31-round bound proved upstream).",
+  "novelty": "Strictly strengthens CompPoly.Fields.Montgomery.Divstep by adding exact gcdBitLen characterization, full GCD/determinant/Bezout invariants of Pornin's binary-GCD loop, and extending word-exactness of gcdInnerFast from 31 to 62 rounds in pure Lean 4.36.0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Fields/Montgomery/DivstepDefs.lean",
+      "relationship": "Upstream pinned module defining gcdBitLen, gcdInner, gcdInnerWord, and gcdInnerFast."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Fields/Montgomery/Divstep.lean",
+      "relationship": "Proves gcdInner_natAbs_le and 31-round bound; does not prove gcdBitLen bounds, gcd/determinant/Bezout invariants, or 62-round gcdInnerFast exactness."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/972",
+      "relationship": "Thomas Pornin's paper introducing the word-sized binary GCD inversion algorithm implemented in DivstepDefs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2663",
+      "relationship": "Studies batch inversion zero-collapse rather than binary-GCD divstep transition matrix invariants."
+    }
+  ],
+  "research_direction": "Summit T5: machine-checked modular inversion arithmetic foundations over pinned CompPoly@ab99722d.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Fields/Montgomery/DivstepDefs.lean",
+        "title": "CompPoly.Fields.Montgomery.DivstepDefs",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Upstream pinned module defining word-sized divstep loops.",
+        "priority_evidence": "Pinned CompPoly commit ab99722d732540d50314d07589c202266ed0b845 in pq-theory Policy v7."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Fields/Montgomery/Divstep.lean",
+        "title": "CompPoly.Fields.Montgomery.Divstep",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Upstream pinned proof module supplying gcdInner_zero, gcdInner_succ, and gcdInner_natAbs_le.",
+        "priority_evidence": "Pinned CompPoly commit ab99722d732540d50314d07589c202266ed0b845 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Audited Montgomery/Divstep.lean and noticed missing gcdBitLen, gcd/determinant/Bezout invariants, and signed-word gcdInnerFast equivalence up to 62 rounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-montgomery-divstep-bezout-word-exactness.json",
+    "reproduce": "open-agent check research/submissions/comppoly-montgomery-divstep-bezout-word-exactness.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7106D7698fFeee0eC40F1368ac957295AFF713A1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Contribution.result directly over CompPoly.Fields.Montgomery.{DivstepDefs,Divstep} with baseline-only statement, zero _private leaks, and 0/4 fallen parts on IntakeProbe."
+  },
+  "limitations": "Covers the single-word divstep loop up to 62 rounds; multi-limb approximation accuracy in Native64x4InvDefs is separate."
+}
