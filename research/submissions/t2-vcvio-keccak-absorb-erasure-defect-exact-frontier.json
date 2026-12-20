@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2 VCVio Keccak absorb erasure defect exact frontier: rate 0 erases input and pad byte, zero digest, one-byte pad high-bit aliasing (formal)",
+  "claim": "AbsorbErasureVcv.result proves, anchored to the pinned upstream VCVio declarations absorb and squeeze in the root statement (import VCVio.Algorithms.Keccak, VCVio commit 27feb655), an exact erasure-defect frontier of the Keccak sponge absorb API as formalized in VCVio. absorb input rate padByte has no hypothesis on rate or padByte. Exactly: (1) at rate 0, absorb input 0 p is the all-zero 25-lane state for every input and every pad byte, because the block loop runs over an empty range, so the message and the domain-separation byte are both erased with no guard or diagnostic, unlike squeezeXof whose zero-rate case is documented as outside the sponge domain; (2) squeezing that state yields the all-zero byte string of every length n, for every input and pad byte, so a rate-zero digest is constant zero; (3) at every positive rate, when the padding is a single byte, namely input.size % r = r - 1, that byte is p ||| 0x80 and the high bit of the domain-separation pad byte is erased: absorb input r p equals absorb input r (p ||| 0x80). Together these pin the exact parameter boundary at which the VCVio sponge stops separating domains and messages: genuine domain separation needs a positive rate and, in the one-byte-pad case, pad bytes are only separated modulo their high bit.",
+  "novelty": "Three-gate duplicate check 2026-12-20: (1) credited/research-branch submission slugs (614 refreshed, untruncated) contain sponge distinguisher, capacity and squeeze records but no absorb erasure, rate-zero absorb or pad-byte aliasing record; (2) GitHub code search in pq-theory for Keccak.absorb and 'absorb input' returns zero artifact hits; (3) GitHub PR search for padByte returns zero, 'shake256 absorb' returns zero, and absorb hits are EthLib absorbBlock/xorBlockByte records over a different library and API, plus the VCVio squeeze byte law #2276 at positive rates. Different structural family from our rounds8 window-collapse defect #2687 (round-constant table overrun inside the permutation block), from the f1600Lanes input-aliasing frontier #2329 (lane array truncation), and from EthLib pad-block records (padding length and endpoint bytes at positive rates, not rate-zero collapse or pad high-bit aliasing in VCVio absorb). No local definitions occur in the root statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2687",
+      "relationship": "Own open rounds8 window-collapse defect over State.rounds8 and roundConstants: starts past the constant table silently substitute zero constants. Different defect and API: sponge absorb rate/pad erasure, not permutation round indexing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2276",
+      "relationship": "Closed VCVio Keccak XOF squeeze exact byte law at every positive rate and length. Different statement: squeeze output bytes at positive rates, not absorb collapse at rate zero or pad-byte aliasing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2329",
+      "relationship": "Closed VCVio f1600 input-aliasing frontier: first-25-lane fibers of the permutation entry point. Different defect: lane array truncation, not sponge rate or domain-separation pad erasure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1542",
+      "relationship": "Closed EthLib Keccak sponge pad10*1 block frontier at positive byte rates: padding length and endpoint bytes. Different library/API and statement: no rate-zero absorb collapse and no pad high-bit aliasing classification for VCVio absorb."
+    },
+    {
+      "reference": "https://keccak.team/keccak.html",
+      "relationship": "Keccak sponge domain separation uses delimited suffix pad bytes (FIPS 202 section 6); the exact VCVio absorb parameter boundary where message and suffix separation are erased is proved here."
+    }
+  ],
+  "research_direction": "T2 VCVio Keccak sponge absorb defect: rate-zero total erasure, zero digest, one-byte-pad domain separation aliasing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned VCVio.Algorithms.Keccak module (VCVio commit 27feb655b193341c6405d05ec4b0028284b44779): absorb input rate padByte pads to a multiple of rate and loops over padded.size / rate blocks with no positivity hypothesis on rate, and its one-byte pad is padByte ||| 0x80; squeezeXof by contrast documents rate zero as outside the sponge domain. Three-gate duplicate check 2026-12-20 as in novelty: refreshed research slugs, GitHub code search, and GitHub PR search. Anchoring: the root statement directly uses upstream absorb and squeeze (non-standard-library VCVio declarations) with no self-written definitions in the root statement. Formalized from scratch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-vcvio-keccak-absorb-erasure-defect-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-vcvio-keccak-absorb-erasure-defect-exact-frontier.json; locally the artifact source with its imports compiles under Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 against the pinned VCVio Keccak module, no sorry/native_decide/bv_decide, and #print axioms AbsorbErasureVcv.result reports exactly propext, Classical.choice and Quot.sound. The theorem is AbsorbErasureVcv.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: duplicate check against pq-theory records and VCVio-anchored formalization of the Keccak absorb erasure defect exact frontier."
+  },
+  "limitations": "The defects are at parameters outside the deployed sponge domain: keccak256, SHA3 and SHAKE call absorb only at their fixed positive rates with pad bytes 0x01, 0x06 and 0x1f, and are unaffected. No statement about sponge security, differential trails or hash collisions at positive rates is claimed; the one-byte-pad aliasing identifies pad bytes differing only in the high bit, which the standard delimited suffixes do not use."
+}
