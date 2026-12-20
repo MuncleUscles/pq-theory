@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: lazy random-permutation edge consistency exact frontier, visible bijection and fresh-extension dichotomy",
+  "claim": "Anchored on pinned LeanVM (b813e679) Common.PermutationEdges/forwardLookup/inverseLookup from Statement/RandomPermutation.lean, the recorded-edge state and lookups of the lazily sampled random permutation in the QRPM. Root theorem Contribution.lazy_permutation_edge_consistency_frontier proves jointly, for every type S with DecidableEq and every edge list E, with no hypothesis: (1) forwardLookup E x = none iff x is outside the recorded domain and inverseLookup E y = none iff y is outside the recorded range; (2) forwardLookup E x = some y iff (x,y) is the first (unshadowed) edge with first coordinate x, inverseLookup E y = some x iff (x,y) is the first edge with second coordinate y, and every successful answer is a recorded edge; (3) forward and inverse lookup agree on all pairs iff the visible first edges from the two sides coincide; (4) if E is the graph of a partial bijection then the lookups are consistent and succeed exactly on the edges of E, but consistency does not imply the graph property: an explicit three-edge list over Fin 3 is consistent yet not functional, because a shadowed conflicting edge is invisible to both lookups; (5) prepending (x,y) preserves the partial-bijection property iff it agrees with every recorded edge sharing a coordinate, so a genuinely new edge can be prepended iff x is outside the domain and y is outside the range, exactly the fresh-draw rule of the lazy permutation, with both freshness conditions necessary; (6) the prepended edge is answered immediately by both lookups and leaves every other answer unchanged; (7) lookups over an appended list are the newest-first Option.or priority of the two lookups; (8) swapping every edge exchanges the two lookups, so consistency is symmetric. No sorry/native_decide/bv_decide; axioms within propext/Classical.choice/Quot.sound; lean --trust=0 exits 0 on a same-name/same-signature stub of the pinned upstream declarations (real-import compile pending library build).",
+  "novelty": "The exact invariant theory of the lazy random permutation's recorded edges, as opposed to QROM/QRPM security bounds, grinding laws and unforgeability results already on the ledger, which use the lazy permutation as a model but do not classify its edge state. The new content is the complete consistency frontier: consistency of the two lookups is equivalent to coincidence of the visible first edges, the partial-bijection graph property is sufficient but provably not necessary (shadowed conflicts are invisible, with an explicit sharpness witness), and the fresh-extension step of lazy sampling is characterised iff-wise: a new edge preserves the invariant exactly when both coordinates are fresh, matching the uniformAvoiding draw outside the current range/domain in the upstream definition. The append-priority and swap-symmetry laws make the statement usable for transcript concatenation and forward/inverse query arguments about Common.lazyRandomPermutation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/78",
+      "relationship": "leanXMSS with target-sum grinding and seed-derived keys, QROM SUF-CMA: a security theorem in the random-permutation/oracle model. It does not classify when the lazy permutation's recorded forward/inverse lookups agree, which edges are visible, or which prepended edges preserve the partial-bijection invariant."
+    },
+    {
+      "reference": "credited slug t1-qrpm-bidirectional-sponge-wotsc",
+      "relationship": "Bidirectional QRPM sponge/WOTS+C security: uses forward and inverse permutation queries for a sponge construction. No edge-list consistency iff, first-occurrence visibility classification, shadowing counterexample, or fresh-extension dichotomy for Common.forwardLookup/inverseLookup."
+    },
+    {
+      "reference": "credited slug t15-qrpm-tagged-chain-inversion",
+      "relationship": "Tagged chain inversion in the QRPM: inversion of hash chains under the random permutation. It does not characterise the recorded-edge state itself or the exact conditions under which lazy sampling maintains a partial bijection."
+    },
+    {
+      "reference": "Statement/RandomPermutation.lean (leanEthereum/leanVM@b813e679)",
+      "relationship": "Upstream definitions PermutationEdges, forwardLookup, inverseLookup and lazyRandomPermutation supply the anchored vocabulary and the fresh-draw rule; the consistency/visibility classification, shadowing sharpness witness, extension iff and append/swap laws are new."
+    }
+  ],
+  "research_direction": "Summit T1 QROM/QRPM reusable library theory: exact recorded-edge invariant of the lazily sampled random permutation underlying leanXMSS strong unforgeability.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/commit/b813e6792f81be77b6b6bef8baae539a0426fe48",
+        "title": "leanVM Common.PermutationEdges/forwardLookup/inverseLookup (Statement/RandomPermutation.lean)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines the pinned lazy random-permutation edge state and lookups modeled in the claim.",
+        "priority_evidence": "Pinned upstream commit cited in the claim text."
+      }
+    ],
+    "discovery_basis": "Three-gate dedup 2026-12-15: credited-slugs.txt 353 slugs (no lazy/permutation-edge/partial-bijection slug; nearest t1-qrpm-* security slugs distinguished in prior_art), research tree 713 paths (zero lazy/forwardLookup/random-perm paths; qrpm paths are the four credited security slugs), GitHub pq-theory PR search open+closed quoted: forwardLookup 0, inverseLookup 0, PermutationEdges 0, lazy random permutation edges 0, partial bijection permutation oracle 0. Upstream signatures checked verbatim against pinned LeanVM b813e679 formal/Statement/RandomPermutation.lean. Fresh dedup 2026-12-21: quoted slug/theorem/forwardLookup/PermutationEdges all total 0 in pq-theory PRs (open+closed); 'lazy permutation' 2 closed unrelated sponge titles."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-lazy-permutation-edge-consistency-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): three-gate prior-art screening, exact consistency-frontier formulation, core-only Lean 4.36 proof over pinned LeanVM lazy-permutation declarations, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Qualitative exact classification of the recorded-edge state and lookups of the lazy random permutation; it proves no distributional statement about uniformAvoiding draws, no query bound, and no unforgeability bound by itself. Consistency is characterised at the level of visible first edges; shadowed edges are provably invisible, so the graph property is not necessary. Stub-verified locally; real-import compile against the pinned LeanVM build (module Statement.RandomPermutation) remains to be confirmed by preflight/hosted Lean."
+}
