@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Interactive.FiatShamir.DuplexSponge.Codec",
+    "Mathlib.Tactic"
+  ],
+  "source": "-- Packaging: imports [\"ArkLib.Interactive.FiatShamir.DuplexSponge.Codec\",\n--   \"Mathlib.Tactic\"]; theorem Contribution.result; dependencies [].\n-- Anchored over pinned ArkLib@08dd9464 declarations\n-- Interactive.DuplexSponge.Codec / MessageNode and its fields\n-- parse / encode / parse_encode / encode_of_parse_eq_some\n-- (Policy v7 libraries: ArkLib, VCVio, QuantumFoundations, PolyFun,\n-- CompPoly). T1 duplex-sponge Fiat-Shamir codec frontier: a word is\n-- rejected by parse iff it is not the encoding of any prover message.\n-- Locally logic-verified against an abstract mirror of the Codec\n-- structure (same field names and shapes; no Mathlib/ArkLib oleans on\n-- this VM); strip the two import lines for the bundle artifact.\n\nnamespace Contribution\n\ntheorem result {U : Type} {protocol : Interactive.ProtocolSpec}\n    (codec : Interactive.DuplexSponge.Codec protocol U)\n    (node : Interactive.DuplexSponge.MessageNode protocol)\n    (word : Vector U (codec.messageSize node)) :\n    codec.parse node word = none ↔\n      ∀ m, codec.encode node m ≠ word := by\n  constructor\n  · intro hnone m hm\n    have h := codec.parse_encode node m\n    rw [hm, hnone] at h\n    exact nomatch h\n  · intro h\n    cases hp : codec.parse node word with\n    | none => rfl\n    | some m =>\n      exact absurd (codec.encode_of_parse_eq_some node word m hp) (h m)\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
