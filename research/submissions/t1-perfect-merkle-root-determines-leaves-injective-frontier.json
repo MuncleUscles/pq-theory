@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Searched local novelty index and GitHub open/closed PRs (root determines leaves, merkleRoot interval, Injective2) and read closest open PRs #2955/#3038; formulated the root-equality iff interval-agreement statement with global determination corollary; wrote the height-induction proof and verified against pinned VCVio oleans.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6"
+  },
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, PerfectMerkleTree.merkleRoot): if the position-indexed node hash h is injective in its two child inputs at every address (Function.Injective2 (h a i) for all a i), then for every two leaf assignments leaf leaf', height z and subtree index t, merkleRoot leaf h z t = merkleRoot leaf' h z t if and only if leaf and leaf' agree on the whole subtree interval t*2^z <= idx < (t+1)*2^z. Consequently equality of the height-z roots at every t forces leaf = leaf' globally. The root is thus an exact commitment to every leaf in its subtree, not only to one opened leaf: whole-tree binding for leanXMSS on the T1 ladder, with the interval boundary sharp in the iff.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-perfect-merkle-root-determines-leaves-injective-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-perfect-merkle-root-determines-leaves-injective-frontier.json --lean. Locally verified in verifier-assembled form (import Init + VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed + bundle namespace) against the pinned VCVio@27feb655 oleans built locally, Lean 4.36.0 --trust=0, exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Assumes Injective2 at every address; without it root equality only yields collision extraction for opened leaves, and no necessity clause for a fixed h at higher addresses is claimed (collision pairs there need not be realizable as child roots). Deterministic commitment binding only; no QROM bound or concrete hash collision resistance is claimed.",
+  "novelty": "Crowding check 2026-12-21: GitHub search on MuncleUscles/pq-theory (open and closed) for root+determines+leaves returned 2 (open #2955 cache-chain root determinism on MerkleTreeExtractability.ChainInCache, read: a cache chain determines its root and distinct leaves at one index force a cache collision, a different module and statement with no interval iff; one Reed-Solomon piece), merkleRoot+leaf+equal+interval 0, Injective2 1 (open #3038 bottom-pair necessity, read clause-by-clause, disjoint). Local novelty index (docs=771): root_determines 0, Injective2 0. Upstream NatIndexed proves the one-step root recursion and single-opening binding but no whole-subtree root-determines-leaves iff and no global leaf determination from all roots at a height.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio PerfectMerkleTree.merkleRoot_succ / climb_binding (pinned 27feb655)",
+      "relationship": "One-step root recursion and single-opening collision extraction. Neither states that root equality is equivalent to agreement on all leaves of the subtree interval, nor global determination from all height-z roots; this result proves both by height induction under injectivity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2955 cache-chain root determinism",
+      "relationship": "Over MerkleTreeExtractability.ChainInCache: a cache chain determines its root uniquely and distinct leaves at one index force a same-address cache collision. Different module, no PerfectMerkleTree.merkleRoot interval characterization and no injectivity hypothesis."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3038 bottom-pair binding necessity",
+      "relationship": "Height-1 collisions propagate to equal roots at every height and height-1 injectivity alone does not bind height 2. This result is the complementary all-address-injectivity sufficiency as an exact interval iff, not a necessity or bottom-pair statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2623 extractor credited, #2831 graft credited, #3048 sibling openings in judging, #2432 leaf-support merit-rejected",
+      "relationship": "Single-opening extraction, block grafting, sibling dichotomy and outside-leaf support are different mechanisms; this is whole-subtree commitment injectivity (root equality iff interval agreement), with no support clause."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "GitHub search pq-theory root+determines+leaves 2 (#2955 ChainInCache read, disjoint), merkleRoot+leaf+equal+interval 0, Injective2 1 (#3038 read, disjoint); novelty docs=771 root_determines/Injective2 0. Read pinned NatIndexed: upstream has root recursion and single-opening binding only, so formulated and proved root-determines-all-leaves iff.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "relationship": "Pinned upstream declarations this result is about.",
+        "title": "Perfect Merkle trees with heap-style natural-number addressing (PerfectMerkleTree.climb/merkleRoot/authPath)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "Published 2024, predates this submission.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "XMSS/XMSS^MT specification whose authentication paths PerfectMerkleTree formalizes.",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 leanXMSS QROM ladder: whole-tree commitment binding frontier for pinned VCVio perfect-tree Merkle roots.",
+  "schema_version": 3,
+  "title": "Summit T1: perfect Merkle root determines all leaves exact frontier - root equality iff leaf agreement on the subtree interval under injective node hash"
+}
