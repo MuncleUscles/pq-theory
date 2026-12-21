@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the ArkLib pair-collision bound for BCIKS affine lines is weaker than its own proof by a factor of eight thousand",
+  "research_direction": "BCIKS affine-line comparison: what pair-collision bound the ArkLib proof actually establishes, and how much the stated one throws away",
+  "claim": "PairCollisionBciksFrontier.two_mul_choose_two_bciks_frontier states five laws in pinned constants only about ReedSolomon.HiddenDerivative.two_mul_choose_two_le_bciks (ArkLib@08dd9464, ProximityGap/BCIKS20/AffineLines/JohnsonComparison.lean:122), which concludes 2 * (n.choose 2) <= 1 / (2 * b) ^ 7 under 0 < b and b <= sqrt (1 / n) / 20. First, under exactly those hypotheses the stronger 2 * (n.choose 2) <= 1 / (8 * (2 * b) ^ 4) holds. Second, the pinned bound itself. Third, 1 / (8 * (2 * b) ^ 4) < 1 / (2 * b) ^ 7 always, so the first law strictly implies the second and the pinned conclusion is recovered rather than replaced. Fourth, the named consumer choose_two_le_bciks (same file, line 159) improves from its pinned numerator to n.choose 2 <= 1 / (16 * (2 * b) ^ 4). Fifth, that consumer bound is also strictly below 1 / (2 * b) ^ 7. The ratio of the new bound to the pinned one is (2 * b) ^ 3 / 8, and the hypothesis forces 2 * b <= 1 / 10, so the improvement is by a factor of at least eight thousand everywhere the pinned lemma applies.",
+  "novelty": "The pinned proof derives 16 * n ^ 2 * (2 * b) ^ 4 <= 1 from the rate hypothesis and then discards two separate factors to reach a seventh power: (2 * b) ^ 3 <= 1, worth at most one thousandth under the hypothesis, and 1 / 8 <= 1. Nothing in the module records that the exponent seven is an artefact of those two steps rather than a feature of the counting argument, and the fourth power with the explicit constant is what the argument supports. The result is not a reparametrisation: the first and fourth laws are proved from the same core inequality the pinned proof establishes, with the discarded slack kept, and the third and fifth laws pin the comparison in the direction that matters, so the pinned statements are consequences and no hypothesis is added or strengthened. It reaches a consumer: choose_two_le_bciks carries the same loss into the johnsonExceptionCount constant-code branch at WeightedAgreement/Bounds.lean:153. No merged or open pq-theory submission mentions two_mul_choose_two_le_bciks, choose_two_le_bciks or the JohnsonComparison module.",
+  "limitations": "The sharpening is of what the pinned chain supports, not of the pair-collision count itself: the core inequality 16 * n ^ 2 * (2 * b) ^ 4 <= 1 is taken as given and a different argument could do better, and no claim is made that 1 / (8 * (2 * b) ^ 4) is attained. The bound on n.choose 2 by n ^ 2 is the pinned proof's own step and is loose by a factor near two, which this result keeps rather than removes, so the constants eight and sixteen are the honest ones for that chain and not least possible for the underlying count. The improvement is a statement about the regime b <= sqrt (1 / n) / 20 only; outside it the pinned lemma has no content either. The downstream effect at WeightedAgreement/Bounds.lean:153 is identified but not restated as a theorem here, because that branch bounds johnsonExceptionCount through further steps whose own slack is a separate question.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of two_mul_choose_two_le_bciks, choose_two_le_bciks and the BCIKS20 affine-line comparison this result sharpens; the statement uses only these pinned definitions and Mathlib."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept the pinned ArkLib tree for proofs whose final steps discard factors, found the BCIKS affine-line pair-collision bound reaching a fourth power and stating a seventh, kept the discarded slack, and followed the named consumer one step further."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the discarded factors, derived the sharpened bounds and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-pair-collision-bciks-sharp.json",
+    "reproduce": "pnp check research/submissions/arklib-pair-collision-bciks-sharp.json --lean"
+  }
+}
