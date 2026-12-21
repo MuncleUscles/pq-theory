@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Complementary-checksum append (VCVio): exact encoder rigidity frontier - order reflection on attainable range iff, sharp constant witness",
+  "claim": "Anchored to pinned VCVio@27feb655 ComplementaryChecksum.append/value (Summit T1, Winternitz/WOTS+C checksum word): for every radix base, payload length n and checksum digit encoder encode : Nat -> List Nat, appended-word rigidity holds iff encode reflects order on the attainable checksum range. Rigidity: any two length-n payloads with digits below base whose appended words (payload followed by encode of the complementary checksum) are pointwise ordered are equal - the incomparability mechanism of the checksum word. Order reflection: for all a b <= n*(base-1), pointwise-ordered encode a, encode b force a <= b. No decoder, no fixed output length and no parameter hypotheses are needed. Sharpness: the constant encoder (fun _ => [0]) at base 2, length 1 lets payload [0] advance to [1] with pointwise-ordered appended words, so order reflection cannot be dropped or weakened to a decoder-free condition on a smaller range.",
+  "novelty": "Upstream ComplementaryChecksum.Basic proves rigidity only as a sufficiency for encoders equipped with a monotone decoder reconstructing the checksum (eq_of_append_le), and the fixed checksum-plus-sum total (value_add_sum_eq). It does not classify arbitrary encoders. This is the exact frontier: order reflection on the attainable range [0, n*(base-1)] is also necessary, via a monotone payload chain attaining every checksum value in the range, and it is sufficient with no decoder at all. Live search 2026-12-21: research-branch submissions (713) contain no checksum/complementary/incomparable slug; GitHub open+closed PR search append_rigid_iff 0, 'checksum append rigid' 0, 'order-reflecting checksum' 0. Neighbours are distinct and disclosed in prior_art: closed #2225 (checksum value spectrum), #2490 (least checksum width), #2717 (chain-exposure forgeability threshold) - none classifies encoders by appended-word rigidity.",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms/ComplementaryChecksum/Basic.lean (pinned 27feb655), value/append/eq_of_append_le/value_add_sum_eq",
+      "relationship": "Upstream: rigidity sufficiency under a monotone reconstructing decoder, plus the fixed total. Not upstream: necessity of order reflection for an arbitrary encoder, sufficiency without any decoder or fixed output length, and the constant-encoder sharp witness."
+    },
+    {
+      "reference": "pq-theory PR 2225 (closed, merit 0), complementary-checksum value spectrum frontier",
+      "relationship": "Attainability of checksum values and endpoint fibers of value alone. Here attainability is only the necessity construction; the classified object is the encoder, and the statement is an iff about appended-word rigidity, not the value spectrum."
+    },
+    {
+      "reference": "pq-theory PR 2490 (closed, merit 0), complementary-checksum width frontier",
+      "relationship": "Least digit width for the largest checksum and append recovery of equal words. Here no width, no equality recovery: pointwise advancement rigidity of appended words, classified exactly by order reflection on the attainable range."
+    },
+    {
+      "reference": "pq-theory PR 2717 (closed, merit 0), WOTS+C chain-exposure forgeability frontier",
+      "relationship": "Forgeability threshold for exposed chain positions against a genuine checksum. Here no exposure/forgery model: which checksum digit encoders make the appended word incomparable at all."
+    },
+    {
+      "reference": "pq-theory PR 2897 (own, closed merit 0), Merkle query encoding injectivity frontier; PR 2601/2389 sponge readout rejections",
+      "relationship": "Encoding injectivity and sponge coordinate decomposition, rejected on merit. Here no injectivity classification and no coordinate decomposition: a necessity-and-sufficiency classification of encoders for the pinned append function, with a concrete failure witness."
+    }
+  ],
+  "research_direction": "T1 Winternitz/WOTS+C: complementary-checksum encoder rigidity frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way search 2026-12-21: live research-branch tree of MuncleUscles/pq-theory (713 submissions, not truncated) has no checksum/complementary/incomparable/append-rigid slug (only tagged-winternitz-qrom-chain-inversion, distinct); live GitHub open+closed PR search: append_rigid_iff 0, 'checksum append rigid' 0, 'order-reflecting checksum' 0, ComplementaryChecksum 3 closed neighbours (#2225 spectrum, #2490 width, #2717 chain-exposure) disclosed in prior_art; local bricks index (336 bricks, 2026-12-14 snapshot) has 0 checksum/ComplementaryChecksum/IncomparableEncoding hits and is stale, to be rechecked live before submit. Pinned definitions read as text via GitHub API at VCVio@27feb655; import VCVio.Algorithms.ComplementaryChecksum.Basic verified present in the pinned root module VCVio.lean (line 3, public import list), so it is in the hosted default library graph."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/complementary-checksum-append-encoder-rigidity-frontier.json",
+    "reproduce": "Lean 4.36, imports [VCVio.Algorithms.ComplementaryChecksum.Basic] (in pinned VCVio.lean root import list, line 3), no import lines in source. Theorem Contribution.append_encoder_rigidity_frontier inside namespace Contribution. Local replica with pinned value/append interface verbatim (Nat for Mathlib notation, Mathlib List.Forall2 inductive in prelude) compiles lean --trust=0 exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x69d3f440CA63A7fbf33dE925b9eF38C442329F12",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the proof, exact encoder-rigidity-frontier statement, and submission record with AI assistance."
+  },
+  "limitations": "Deterministic encoder classification only: no hash, oracle, probability or unforgeability claim, and no claim that a concrete deployed checksum encoder (e.g. padded digits) satisfies order reflection beyond what upstream decoder results already give. The sharp witness is the constant encoder at base 2, length 1. Hosted import was not run locally; the replica reproduces only the pinned value/append interface and Mathlib List.Forall2 constructors."
+}
