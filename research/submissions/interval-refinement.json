@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 VCVio interval Merkle paths: selected boundary entries are necessary and sufficient to regenerate every opening",
+  "claim": "Keep leaf labels on an inclusive nonempty epoch interval [l,r] and replace every other leaf arbitrarily. At level k retain the left endpoint path entry when bit k of l is one and the right endpoint path entry when bit k of r is zero. The theorem gives a recursive construction that reproduces every original authentication path in the interval exactly if and only if all these selected entries agree with the original paths. Under that condition it also returns the original root.",
+  "novelty": "At height four, epochs 5 through 10 need left and right entries at heights zero and two. The four labels cover leaf 4, leaves 0 through 3, leaf 11 and leaves 12 through 15. All other boundary slots are arbitrary. A call outside the active span has a parent intersecting that span, forcing its address to be the immediate sibling at the relevant endpoint. In the converse direction each required input appears verbatim at that height in a reconstructed endpoint path. This yields a test for exact path equality even when the node function ignores either child.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean#L50-L100",
+      "relationship": "Uses the pinned merkleRoot and child recursion with height and horizontal index."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Merkle.lean#L38-L80",
+      "relationship": "The GXMSS tree instantiates this reference with leafExtension and nodeExtension at horizontal index zero."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/Merkle/Construction.lean#L74-L98",
+      "relationship": "The interval scheme takes entries of the same addressed authPath with adapted leaf and node functions. This is the intended consumer, not an additional import."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2247",
+      "relationship": "Counts the interval frontier. Here each specific stored value is characterized by equality of the complete family of authentication paths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3104",
+      "relationship": "My earlier batch parser returns roots and a stream suffix from an honest witness. The new equivalence concerns all individual path entries and arbitrary boundary inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2867",
+      "relationship": "My earlier cache repair starts with an existing path and updates it after writes. Here every interior path is regenerated without a previous copy."
+    }
+  ],
+  "research_direction": "T1 functional correctness of interval authentication data for GXMSS using the pinned VCVio addressed tree",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean#L50-L100",
+        "title": "Addressed reference tree",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Uses the pinned merkleRoot and child recursion with height and horizontal index.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Merkle.lean#L38-L80",
+        "title": "GXMSS root interface",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The GXMSS tree instantiates this reference with leafExtension and nodeExtension at horizontal index zero.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/Merkle/Construction.lean#L74-L98",
+        "title": "GXMSS interval paths",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The interval scheme takes entries of the same addressed authPath with adapted leaf and node functions. This is the intended consumer, not an additional import.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Track intersecting parents using endpoint quotients. A child outside the active range must be a selected boundary sibling. Read each such label back from the corresponding reconstructed endpoint path."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interval-refinement.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/interval-refinement.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved boundary selection, addressed subtree reconstruction and the two directions of the exact path criterion in Lean."
+  },
+  "limitations": "This theorem concerns honest path reconstruction on the pinned PerfectMerkleTree engine. It does not assert that root equality implies path equality, that the selected labels are independent, or that their count is information-theoretically minimal. The functions supplying left and right entries are indexed by height. The theorem neither specifies a wire format nor instantiates a full signature scheme."
+}
