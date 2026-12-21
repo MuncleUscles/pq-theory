@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon Johnson bound at the predecessor square-root rate sqrtRate (m-1), exact denominator",
+  "research_direction": "Summit T5 RS proximity/list decoding: Johnson radius and list bound at sqrtRate (m-1) with exact denominator.",
+  "claim": "Over pinned Verified-zkEVM/ArkLib@08dd9464, for every finite nonempty coordinate type, every field F with decidable equality, every evaluation domain, every degree bound m >= 2, every eta > 0, every received word y and every finite set T of ReedSolomon.code domain m codewords within relative distance 1 - ReedSolomon.sqrtRate (m-1) domain - eta of y, the list size satisfies |T| <= (1 - s^2) / (2*eta*s + eta^2) where s = ReedSolomon.sqrtRate (m-1) domain. The pinned Johnson bound for this code (ReedSolomon.card_le_of_subset_closeCodewords) uses the larger square-root rate sqrtRate m domain in the radius and the weaker bound 1 / (2*eta*sqrtRate m domain), because it feeds the counting argument the pairwise agreement estimate agree <= min m |iota|. Distinct codewords of degree < m in fact agree in fewer than m positions (ReedSolomon.agree_lt_of_mem_code), so agreement is at most min (m-1) |iota| = s^2 * |iota|, which moves the Johnson radius out to 1 - s - eta; keeping the exact denominator of the Cauchy-Schwarz counting argument (diagonal terms contribute 1 - s^2, the agreement lower bound contributes the extra eta^2) gives the stated bound. For 2 <= m <= |iota| both the radius and the bound are strictly better than the pinned statement; for m > |iota| the radius is -eta and the bound is 0. No hypothesis on the field, domain size or eta beyond those stated.",
+  "novelty": "Dedup 2026-12-21 live: GitHub search in MuncleUscles/pq-theory (type:pr, incl. closed) for listDecodable_reedSolomon, card_le_of_subset_closeCodewords and agree_lt_of_mem_code each return 0; sqrtRate returns only closed/merged #2625 (square-root-rate census: zero/one/interior, monotonicity, saturation, no list bound); 'sqrtRate m-1' returns 0. Research-branch submission slugs (706) contain no predecessor-rate Johnson item (nearest: t5-johnson-counting-bound-sharp-denominator, the alphabet-agnostic counting bound for an abstract code, and arklib-rs-sqrt-rate-frontier-exact from #2625) and this slug's contents API returns 404 (empty). Live bricks.json (generated 2026-12-21T00:43:23Z, 4010 bricks): listDecodable_reedSolomon 0, card_le_of_subset_closeCodewords 0, agree_lt_of_mem_code 0; sqrtRate occurs only inside the #2625 census brick. The pinned ReedSolomon.ListDecodability module states the Johnson bound only at sqrtRate m with bound 1/(2*eta*sqrtRate m); the predecessor-rate radius and exact-denominator bound are not stated there or in the pinned AgreementBound module.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListDecodability.lean",
+      "relationship": "Pinned ReedSolomon.card_le_of_subset_closeCodewords / listDecodability_reedSolomon (Theorem 4.3 form): radius 1 - sqrtRate m domain - eta, bound 1 / (2*eta*sqrtRate m domain), proved from agree <= min m |iota|. This result improves both quantities by using agree < m, i.e. the predecessor rate sqrtRate (m-1), and the exact counting denominator; the pinned statement does not contain either improvement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/AgreementBound.lean",
+      "relationship": "Pinned Code.card_le_of_pairwise_agree_le: alphabet-agnostic Johnson counting bound 1 / (2*eta*s) from pairwise agreement at most s^2 * |iota|. The counting step here keeps the exact denominator (1 - s^2) / (2*eta*s + eta^2) and instantiates s at the Reed-Solomon predecessor rate via agree_lt_of_mem_code, which the pinned module does not do."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2625",
+      "relationship": "Merged sqrtRate census (arklib-rs-sqrt-rate-frontier-exact): zero/one/interior characterisation, monotonicity and saturation of ReedSolomon.sqrtRate. No list-decoding radius or list-size bound is stated there; this result is the Johnson bound at sqrtRate (m-1), a different statement about codeword lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-johnson-counting-bound-sharp-denominator.json",
+      "relationship": "Credited alphabet-agnostic sharp-denominator Johnson counting bound for an abstract code C with a pairwise-agreement hypothesis. Here there is no abstract pairwise hypothesis: the code is ReedSolomon.code domain m, the agreement bound is derived from agree_lt_of_mem_code, and the radius is expressed through the pinned sqrtRate (m-1), strictly improving the pinned Reed-Solomon Johnson theorem in both radius and bound."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The pinned Reed-Solomon Johnson proof bounds pairwise agreement by min m |iota| although agree_lt_of_mem_code gives the strict bound agree < m, i.e. at most min (m-1) |iota| = (sqrtRate (m-1))^2 * |iota|. Feeding the predecessor rate into the Cauchy-Schwarz counting argument and keeping its exact denominator yields a strictly larger Johnson radius and a strictly smaller list bound in the interior regime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-johnson-sqrt-rate-pred-radius-exact-bound.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-johnson-sqrt-rate-pred-radius-exact-bound.json; source compiles in verifier assembly form (imports + namespace wrapper + source) with Lean 4.36.0 --trust=0 against a stub mirroring the pinned declaration shapes (see candidate README); axioms propext/Classical.choice/Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: Reed-Solomon Johnson bound at the predecessor square-root rate sqrtRate (m-1) with exact denominator (1 - s^2) / (2*eta*s + eta^2), via agree_lt_of_mem_code and the Cauchy-Schwarz agreement count.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Requires m >= 2 so that sqrtRate (m-1) is positive; the m = 1 constant-code case (radius 1 - eta, bound 1/eta^2) is not claimed. The bound is the exact-denominator counting bound, not the integral pairwise-Johnson floor bound, and no equality case or sharpness construction is claimed."
+}
