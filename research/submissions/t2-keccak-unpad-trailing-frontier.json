@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact EthLib Keccak trailingPaddingSize frontier, 0/1/at-least-2 iff, rate-zero unpad dichotomy",
+  "claim": "Exact classification of the pinned EthLib Keccak trailingPaddingSize (EthLib@7e6e4b91) on arbitrary byte strings: it is 0 iff the string is empty, 1 iff the last byte is 0x81 (both pad10*1 bits in a single byte), and at least 2 iff the string is nonempty and does not end in 0x81. At the rate-zero boundary, EthLib pad 0 is the identity and EthLib unpad 0 succeeds exactly on the empty string with empty message, the sharp boundary below the positive-rate unpad law. Canonical rendered theorem is about 2349 bytes, far below the 32768-byte limit.",
+  "novelty": "No trailingPaddingSize or rate-zero unpad result exists on this track: credited slug/artifact searches for unpad, pad10 and trailing are empty (pad hits are Reed-Solomon padding), GitHub code search in MuncleUscles/pq-theory for unpad and trailingPaddingSize returns zero, and PR search for trailingPaddingSize returns zero. The pinned upstream Proofs module proves the positive-rate unpad law but not this arbitrary-string 0/1/at-least-2 classification of trailingPaddingSize nor the rate-zero dichotomy. Open PR #1828 covers pad10*1 block length and endpoint bytes, not the trailing-size function or unpad boundary; closed PR #459 is a self-contained bit-level suffix dichotomy.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #1999 (closed unmerged, exact EthLib Keccak trailingPaddingSize frontier; tracker: verification stopped, proof/bundle check failed before merit review)",
+      "relationship": "Closest prior attempt at the trailing-size classification; it never reached merit review and is not credited. This submission is an independently checked bundle (root 5 parts, strong-battery triviality 0/5, canonical 2349B) and additionally proves the rate-zero pad/unpad boundary."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1998 (closed unmerged, Keccak unpad exact frontier) and PR #2060 (closed unmerged, Keccak sponge unpad exact classification)",
+      "relationship": "Same unpad family, both closed without merge or credit and with no merit verdict on record. They targeted positive-rate inversion/fiber classification (the upstream law); this root classifies trailingPaddingSize on arbitrary strings (0/1/at-least-2 iff) plus the rate-zero boundary, and does not restate positive-rate inversion."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #1828 (closed unmerged, exact pad10*1 block frontier of pinned EthLib Keccak sponge)",
+      "relationship": "Covers padding length, padded length as rate times blockCount, endpoint bytes 0x01/0x80/0x81 and interior zeros. It does not classify trailingPaddingSize on arbitrary strings or the rate-zero unpad boundary proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #459 (closed, unmerged, exact sponge pad10*1 suffix domain-separation dichotomy)",
+      "relationship": "Self-contained bit-list model with suffixes and its own decoder. Here the object is the pinned EthLib byte-level trailingPaddingSize/unpad functions and their exact 0/1/at-least-2 and rate-zero classification."
+    },
+    {
+      "reference": "ethereum/EthLib Proofs.Hash.Keccak.Unpad at EthLib@7e6e4b91 (upstream positive-rate unpad law)",
+      "relationship": "Upstream proves unpad inverts pad at positive rates. This submission does not restate that law; it adds the arbitrary-string trailing-size classification and the rate-zero boundary where unpadding succeeds only on the empty string."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak sponge padding: exact trailingPaddingSize frontier and rate-zero unpad boundary",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak/Unpad.lean",
+        "title": "EthLib Hash.Keccak.Unpad: trailingPaddingSize and unpad",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Defines the pinned trailingPaddingSize/unpad (and via Keccak.lean pad/padding) that the root statement classifies exactly.",
+        "priority_evidence": "Pinned upstream definitions at EthLib@7e6e4b91; the 0/1/at-least-2 iff classification, rate-zero boundary and their Lean formalization are contributed here."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Section 5.1 Algorithm 9 defines pad10*1 multi-rate padding; EthLib implements it byte-wise as pad with trailingPaddingSize reading the padding back from the end and unpad inverting it.",
+        "priority_evidence": "Standardized Keccak padding; the exact pinned-function classification and Lean formalization are contributed here."
+      }
+    ],
+    "discovery_basis": "Fresh rescan 2026-12-21 before claim: pq-theory research tree 737 submission slugs, unpad/trailing/pad10 hits 0; bricks index hits 0 for KeccakUnpadFrontier/trailingPaddingSize/unpad; GitHub code search in MuncleUscles/pq-theory for trailingPaddingSize and KeccakUnpadFrontier total 0; PR search (open+merged) trailingPaddingSize/unpad/trailing padding/rate-zero unpad found no open or merged same-topic PR, only closed unmerged #1999/#1998/#2060/#1828/#459, all disclosed in prior_art. Canonical statement measured 2349 bytes; root 5 parts, strong battery (rfl/decide/simp/simp[upstream defs]/omega/grind/aesop/unfold+simp) closes 0/5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-unpad-trailing-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t2-keccak-unpad-trailing-frontier.json --lean with the pinned Policy v7 tools; locally the same source checks under Lean 4.36.0 with a signature stub for the upstream import and axioms only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCe7b1e13069F6Fab7a16719e7905b72b15f8115E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Rescanned credited slugs, bricks/artifacts index and open+merged PR titles, selected the uncovered pinned EthLib trailingPaddingSize small function on Summit T2, derived its exact 0/1/at-least-2 classification on arbitrary byte strings plus the rate-zero pad/unpad boundary, wrote the Lean formalization directly over the pinned upstream declarations, verified it locally under Lean 4.36.0 with --trust=0 and axioms only propext, Classical.choice, Quot.sound, and measured the canonical rendered statement at about 2349 bytes."
+  },
+  "limitations": "This classifies trailingPaddingSize and the rate-zero boundary only; it does not restate the upstream positive-rate unpad law, pad block-length frontier, or any sponge distinguisher bound. The 0x81 single-byte case is the byte-level pad10*1 collapse; bit-level suffix padding is out of scope."
+}
