@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.Basic.LinearCode",
+    "Mathlib.Tactic"
+  ],
+  "source": "namespace Contribution\n\nopen LinearCode\n\n/-- Exact frontier of the pinned ArkLib parity-check code\n`LinearCode.byCheckMatrix H` (ArkLib@08dd9464), the syndrome kernel of a\ncheck matrix `H` consumed by the dual-code and syndrome-decoding layers,\nwith no extra hypotheses over any field, check and coordinate types and\nmatrix `H`: membership is exactly vanishing syndrome `H *ᵥ c = 0`; its\ndimension plus the rank of `H` is exactly the block length; it is the whole\nambient space iff `H = 0`; and it is the zero code iff `H` acts injectively\non words. -/\ntheorem result :\n    ∀ {F ι κ : Type*} [Field F] [Fintype ι] [Fintype κ]\n      (H : Matrix ι κ F),\n      (∀ c : κ → F, c ∈ byCheckMatrix H ↔ H.mulVec c = 0) ∧\n      LinearCode.dim (byCheckMatrix H) + H.rank = Fintype.card κ ∧\n      (byCheckMatrix H = ⊤ ↔ H = 0) ∧\n      (byCheckMatrix H = ⊥ ↔ Function.Injective H.mulVec) := by\n  intro F ι κ _ _ _ H\n  classical\n  refine ⟨fun c => Iff.rfl, ?_, ?_, ?_⟩\n  · have h := LinearMap.finrank_range_add_finrank_ker H.mulVecLin\n    rw [Module.finrank_fintype_fun_eq_card] at h\n    unfold LinearCode.dim byCheckMatrix Matrix.rank\n    omega\n  · constructor\n    · intro htop\n      ext i j\n      have hmem : Pi.single j 1 ∈ byCheckMatrix H := by rw [htop]; trivial\n      have h0 : H.mulVec (Pi.single j 1) = 0 := hmem\n      have hi := congrFun h0 i\n      simp only [Matrix.mulVec, dotProduct, Pi.single_apply] at hi\n      rw [Finset.sum_eq_single j] at hi\n      · simpa using hi\n      · intro b _ hb; simp [hb]\n      · simp\n    · intro hH\n      rw [Submodule.eq_top_iff']\n      intro c\n      show H.mulVec c = 0\n      rw [hH]\n      simp [Matrix.mulVec]\n  · constructor\n    · intro hbot\n      unfold byCheckMatrix at hbot\n      exact LinearMap.ker_eq_bot.mp hbot\n    · intro hinj\n      unfold byCheckMatrix\n      exact LinearMap.ker_eq_bot.mpr hinj\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
