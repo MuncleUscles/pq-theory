@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 VCVio addressed Merkle paths: bidirectional transfer between arbitrary epochs using a short path prefix",
+  "claim": "For two distinct leaf indices under the same height-h addressed root, there is a unique level k where the indices lie in different children of a common parent. To reconstruct the new canonical path, retain the old entries above k, compute entry k by climbing the old leaf through its first k siblings, and prepend a packet. The resulting list equals the new VCVio authPath iff the packet is exactly the first k entries of the new path. The theorem also gives the reverse reconstruction.",
+  "novelty": "A signer or a batch-opening implementation can move between arbitrary requested epochs without access to the full tree. It needs the old leaf label and old authentication path plus k supplied labels. The changed slot at the divergence itself needs no supplied label. For sibling leaves the packet is empty. The proof uses the actual address-dependent climb and compares exact lists, including their order, even when node labels repeat. It covers both directions of a jump, skips and nonzero subtree indices.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean#L153-L249",
+      "relationship": "The construction uses authPath and climb directly and applies the upstream entry and completeness lemmas."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/Merkle/Construction.lean#L74-L98",
+      "relationship": "This GXMSS interface specializes the addressed path with interval-specific leaves and nodes. The theorem treats those labels and nodes parametrically."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1089",
+      "relationship": "Counts changing sibling indices for consecutive epochs. This result reconstructs actual path values for arbitrary jumps and supplies one changed entry from the old climb."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2342",
+      "relationship": "Identifies individual sibling roots. Here an entire new path is synthesized from an old opening and a packet with an exact acceptance criterion for list equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2867",
+      "relationship": "Repairs the cache for a fixed leaf under tree updates. Here the tree is fixed and the requested leaf changes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3131",
+      "relationship": "Regenerates all openings from an interval of leaf data and boundary values. The transfer needs no intervening leaf data and operates directly on an existing opening."
+    }
+  ],
+  "research_direction": "T1 functional correctness of reusing GXMSS authentication data for nonconsecutive openings in the pinned VCVio model",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean#L153-L249",
+        "title": "Addressed authentication paths and climb",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The construction uses authPath and climb directly and applies the upstream entry and completeness lemmas.",
+        "priority_evidence": "Pinned upstream source."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/Merkle/Construction.lean#L74-L98",
+        "title": "GXMSS authentication paths",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "This GXMSS interface specializes the addressed path with interval-specific leaves and nodes. The theorem treats those labels and nodes parametrically.",
+        "priority_evidence": "Pinned upstream source."
+      }
+    ],
+    "discovery_basis": "Find the unique meeting of the two ancestor chains. At the level below that meeting, the old partial climb is precisely the missing sibling of the new path. Above it the two paths coincide position by position."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/path-advance.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/path-advance.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Codex for kirilaa proved unique separation, shared upper path, partial-climb reconstruction and bidirectional transfer with exact packet characterization in Lean."
+  },
+  "limitations": "This is a functional identity for canonical VCVio paths in a fixed tree. The iff concerns this specific splice format. It does not assert information-theoretic minimality, authenticate an untrusted packet, or bound adversarial success."
+}
