@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: wire SUF-CMA transport iff message encoding injective: a collision makes a fresh wire pair decode to a replay",
+  "claim": "Establishes the exact injectivity frontier of the pinned wire wrapper SignatureAlg.Wire.scheme (VCVio.CryptoFoundations.SignatureAlg.Wire) on Summit T1: when the message encoding message : E -> M is injective, every wire adversary's strong-unforgeability advantage in the random oracle model is at most that of the named structured reduction SignatureAlg.Wire.reduce, with no extra hash or signing query; and when message is not injective, freshness transport fails for every canonical signature parser and every signature value: some wire signing log admits a wire pair fresh against it whose decoded structured pair already occurs in the decoded log. Querying one preimage of a collision and replaying the returned wire signature on the other preimage is thus a fresh wire forgery whose structured image is an exact replay, so injectivity of the message encoding is exactly the licence SUF-CMA transport spends, and a single encoding collision is a complete break of the transport rather than a quantitative loss.",
+  "novelty": "Upstream VCVio.CryptoFoundations.SignatureAlg.Wire proves the transport direction under injectivity (fresh_of_fresh, strongUnforgeableAdvantage_le) but records no converse. Anonymous pq-theory search (open+closed+merged, 2026-12-21) returned 0 for CanonicalEncoding, decodeLog, Wire.scheme, wire message encoding injective and message encoding injectivity SUF; the credited+open corpus likewise has no CanonicalEncoding/Wire.scheme/decodeLog occurrence. The new content is the sharpness half: non-injectivity makes a fresh wire pair decode to a replay for every canonical parser, closing the stated hypothesis as an exact frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+      "relationship": "Supplies pinned SignatureAlg.Wire.scheme, Wire.reduce, Wire.decodeLog, CanonicalEncoding and the injective transport direction whose exact converse is proved here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "The QROM strong-unforgeability framework for hash-based signatures whose wire-interface transport this frontier characterizes."
+    }
+  ],
+  "research_direction": "Summit T1 SUF-CMA library: exact injectivity frontier of wire message encoding transport",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (SignatureAlg Wire)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies pinned SignatureAlg.Wire.scheme, Wire.reduce, Wire.decodeLog, CanonicalEncoding and the injective transport direction whose exact converse is proved here.",
+        "priority_evidence": "Pinned library module VCVio.CryptoFoundations.SignatureAlg.Wire, in the VCVio root import chain."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "The QROM strong-unforgeability framework for hash-based signatures whose wire-interface transport this frontier characterizes.",
+        "priority_evidence": "IACR Cryptology ePrint Archive report 2025/2166 (Chiesa, Di, Hu, Zheng), the published QROM strong-unforgeability framework for hash-based signatures whose wire-interface transport this frontier characterizes."
+      }
+    ],
+    "discovery_basis": "Upstream Wire transport assumes message injective with no converse; if message e1 = message e2 with e1 != e2, the one-entry wire log [(e1, encode s)] makes (e2, encode s) fresh while decodeLog contains (message e2, s), giving exact sharpness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wire-message-encoding-injectivity-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-wire-message-encoding-injectivity-frontier.json --lean under Policy v7. Select WireInjectivityFrontier.result; conjuncts are injective transport and non-injective freshness failure."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: the exact injectivity frontier, combining upstream transport with the collision replay sharpness construction."
+  },
+  "limitations": "Transport is stated for the pinned Wire.scheme/reduce pair in the random oracle model; the sharpness half is at signing-log freshness level for every canonical parser, which is exactly the licence the reduction spends, not a claim about schemes whose verifier rejects the replayed pair for other reasons."
+}
