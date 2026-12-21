@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: hash-chain extraction is a canonical dichotomy - honest start with no merge, or exactly one first-merge position",
+  "claim": "Summit T1 (leanXMSS / WOTS+C hash-chain extraction), stated directly over the pinned VCVio declaration HashChain.FirstMerge for an addressed partial step function step, a label list, and an honest trajectory settled at every addressed step. For any candidate whose foldlM run reaches the honest endpoint, exactly one of two disjoint cases holds. Either the candidate is the honest starting value and no first-merge witness exists at any position; or the candidate differs from the honest start and there is exactly one first-merge position k: the candidate prefix run to k ends at a value different from honest k, the addressed step at labels[k] sends both that value and honest k to honest (k+1) - an explicit same-address collision - and every earlier prefix is unequal to the honest trajectory. Uniqueness is the new content: two witnesses at positions k1 < k2 cannot coexist, because the earlier witness merges onto the honest chain at k1+1, contradicting the later witness's earlier-prefix inequality at j = k1+1. Consequence for the WOTS/WOTS+C unforgeability reduction: the collision extracted from a forged chain payload is canonical - the extractor never chooses among several merge positions, and the honest-start case is provably disjoint from the merge case, so case analysis in the reduction is exhaustive and non-overlapping.",
+  "novelty": "Upstream VCVio proves existence only: a reaching candidate is the honest start or some first-merge witness exists (FirstMerge), and the antichain layer consumes that existence. It does not state that the two cases are disjoint, that an honest start admits no merge witness at any position, or that the first-merge position is unique. Those three facts are proved here from the witness's own earlier-prefix condition: at j = 0 it excludes the honest start, and at j = k1+1 it excludes any second, later witness. Neighbours are the antichain payload trichotomy and its necessity frontier (which accepted digit functions escape extraction), WOTS+C codeword geometry, and QROM/compressed-oracle support laws; none is a canonicity/uniqueness statement for the extracted merge position. Operation searches (FirstMerge, same_payload_or_first_merge_or_earlier) and title-concept searches (first merge unique, hash-chain extraction dichotomy, canonical merge position) over open, closed and merged pq-theory PRs return no same statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HashChain/Antichain.lean",
+      "relationship": "Pinned upstream VCVio first-merge extraction: existence of a same-address merge witness for a reaching candidate. The present result adds disjointness from the honest-start case and uniqueness of the merge position, neither stated upstream."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+      "relationship": "FIPS 205 (SLH-DSA) defines the WOTS/XMSS hash chains whose addressed steps and honest trajectories this extraction dichotomy formalizes; the extracted same-address collision is the event the unforgeability reduction charges to tweakable-hash second-preimage resistance."
+    }
+  ],
+  "research_direction": "Summit T1: canonical first-merge extraction dichotomy for addressed WOTS hash chains over pinned VCVio.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying HashChain.FirstMerge, over which the dichotomy is stated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the disjointness and uniqueness arguments are the new steps."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-21: operation-name searches (FirstMerge, same_payload_or_first_merge_or_earlier) and title-concept searches (first merge unique, hash-chain extraction dichotomy, canonical merge position, antichain necessity) over open, closed and merged pq-theory PRs, near neighbours (antichain trichotomy/necessity, WOTS+C codeword geometry) read at statement level; none states merge-position uniqueness or honest-start disjointness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hash-chain-first-merge-canonical-dichotomy.json",
+    "reproduce": "Run the pinned Policy v7 verifier on HashChainFirstMerge.main; Lean 4.36.0 compile against pinned VCVio (VCVio.CryptoFoundations.HashChain.Antichain) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "The dichotomy is about one addressed chain with a settled honest trajectory and a candidate that reaches the honest endpoint; it does not quantify merge probability, multi-chain antichain payloads, or which digit functions are accepted. Uniqueness is for the merge position k (the merging value is then forced by determinism of the prefix fold); it does not claim the extracted collision is hard to find, only that the reduction's case split is exhaustive, disjoint, and canonical."
+}
