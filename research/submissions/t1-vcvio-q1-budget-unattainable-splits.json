@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 limitation: the Theorem 8.4 q1 query budget is inflated without bound by splits exceeding the vector lengths (formal)",
+  "claim": "For every budget qs there are a one-scheme family of VCVio vector commitments of length 1 and nonadaptive checks for them (VectorCommitment.NonadaptiveCheck) such that Quantum.q2 chk = 1, every answer ans : PartialVec 1 Unit has (chk 0).qVC ans.dom.card <= 1, every attainable split v with v 0 <= 1 contributes sum_i (chk i).qVC (v i) <= 1, and yet Quantum.q1 chk qs = qs. The q1 definition sums declared budgets qVC (v i) over splits v of at most qs with no cap v i <= ell i, although no answer has dom.card > ell i and qVC is only required monotone and log-bounding, never attained or capped beyond ell i. Hence q1 is not bounded by any function of the attainable budget or of q2, and any Theorem 8.4 error term stated through q1 inherits arbitrarily large definitional inflation unless qVC is capped or tightened beyond the vector lengths.",
+  "novelty": "Upstream VCVio Quantum.VC.Conditions defines q1 and q2 for the Theorem 8.4 error bounds and proves attainable splits are bounded by q1, q1 is attained by some split, q1 is monotone, and qVC at the vector length is bounded by q2. It does not note that the attaining split may exceed every vector length, nor that q1 can exceed the attainable budget and q2 by an arbitrary amount. This formalizes that limitation with an explicit family where q2 and every attainable contribution equal at most 1 while q1 qs = qs for all qs, showing a cap or tightness hypothesis on qVC beyond ell i is necessary for q1 to measure actual check queries.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.VC.Conditions module (Conditions, q1, q2, sum_qVC_le_q1, exists_sum_qVC_eq_q1, qVC_le_q2)",
+      "relationship": "Defines the Theorem 8.4 algebraic conditions and the q1/q2 query counts and proves split upper bound, attainment, monotonicity and the q2 bound; no unattainable-split inflation or necessity of capping qVC beyond the vector lengths."
+    },
+    {
+      "reference": "VCVio CryptoFoundations.VectorCommitment.NonadaptiveCheck module (NonadaptiveCheck, qVC, qVC_mono, length_le, checkOn)",
+      "relationship": "Defines the nonadaptive check data: qVC is a monotone declared budget bounding the query log length at dom.card; no tightness or cap beyond the vector length is required."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, ePrint 2025/2166, Theorem 8.4 and pp. 53-54 query counts",
+      "relationship": "Source of the conditions and of q1/q2 in the offline and extraction error bounds; the formal q1 sums over splits uncapped by vector lengths."
+    }
+  ],
+  "research_direction": "T1 multi-extractable Merkle limitation: Theorem 8.4 q1 query-budget inflation by unattainable splits.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Upstream q1 split definition places no vector-length cap on split entries while qVC has no tightness or beyond-length cap hypothesis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-q1-budget-unattainable-splits.json",
+    "reproduce": "pnp check research/submissions/t1-vcvio-q1-budget-unattainable-splits.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: collision scan, formalization and proof."
+  },
+  "limitations": "Definition-level limitation of the formal q1 budget only: the witness check always rejects and its declared budget qVC v = v is not attained beyond the vector length, which is exactly the missing tightness hypothesis. No statement about the Merkle instantiation, whose concrete qVC may be capped or tight, and no concrete error bound is claimed."
+}
