@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: VCVio classical-to-quantum embedding exact query-budget frontier - budget iff classical query count, least budget attained",
+  "claim": "Theorem Contribution.toQuantum_query_budget_frontier (Lean 4.36.0, import VCVio.Quantum.Oracle.Classical from pinned VCVio 27feb655). For finite types X and Y with DecidableEq, an additive group structure on Y, and any classical oracle algorithm oa : OracleComp (X -> Y) alpha, the pinned classical-to-quantum embedding OracleComp.toQuantum oa (each classical query t is run as Quantum.classicalQuery t: prepare |t,0>, call the QROM oracle, measure the response) has an exact query-budget frontier in three components: (1) for every n, oa.toQuantum is within the constant quantum query budget n (QuantumComp.IsQueryBound (fun _ => n)) if and only if oa.IsTotalQueryBound n, i.e. the classical algorithm makes at most n oracle queries on every answer path - upstream proves only the forward implication isQueryBound_toQuantum, so the embedding neither creates nor hides oracle queries; (2) there is a least such budget n, attained by oa, such that oa.toQuantum fits in budget m if and only if n <= m; (3) a single pinned classicalQuery t fits in budget n if and only if 0 < n.",
+  "novelty": "New exact budget classification for the pinned OracleComp.toQuantum embedding itself. Upstream VCVio proves lossless_toQuantum and the one-way isQueryBound_toQuantum (a classical n-query bound gives a quantum budget n) and the QROM distribution laws, but does not prove the converse, the existence of a least attained budget, or the exact positive-budget frontier of a single classicalQuery. This candidate proves all three: the budget of the embedded program is exactly the classical worst-case query count, with a least attained value. Three-gate check 2026-12-20: pq-theory research branch 664 submission + 664 artifact slugs have no toquantum slug; live bricks index (655 pq-theory bricks) has 0 matches for toQuantum and classicalQuery; GitHub PR search in MuncleUscles/pq-theory returns 0 for toQuantum. Nearest neighbours are distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Classical.lean",
+      "relationship": "Pinned upstream definitions of Quantum.classicalQuery and OracleComp.toQuantum and the one-way theorem isQueryBound_toQuantum (classical total query bound n implies quantum budget n). This candidate proves the converse and the least-budget and single-query exact frontiers, which upstream does not state."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2800, exact frontier for pinned VCVio classical-randomized QROM embedding (open)",
+      "relationship": "Budget/law frontier for the different randomized embedding of algorithms over unifSpec + (X -> Y) with private coins. This candidate is about the deterministic OracleComp.toQuantum embedding over X -> Y alone and its exact equivalence with IsTotalQueryBound; it does not classify the randomized embedding."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2660 and PR #2187 (own pipeline, merit-rejected, closed)",
+      "relationship": "Exact frontiers for CompPoly NTT fast multiplication and Lagrange interpolatePow on Summit T5. Different pinned functions, track ladder and mechanism; neither determines the query budget of the classical-to-quantum QROM embedding."
+    }
+  ],
+  "research_direction": "T1.4 reusable QROM library: exact query-budget preservation of the pinned classical-to-quantum embedding.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Classical.lean",
+        "title": "VCVio Quantum.Oracle.Classical: classicalQuery, OracleComp.toQuantum, isQueryBound_toQuantum, pinned VCVio 27feb655",
+        "relationship": "Pinned upstream declarations substantively determining the statement: the embedding and its one-way budget theorem are exactly what is sharpened to an equivalence with a least attained budget.",
+        "authors": [
+          "Verified-zkEVM VCVio contributors"
+        ],
+        "priority_evidence": "Pinned upstream source at VCVio 27feb655 (live pq-theory policy v7 stack, protocol da044c0f, verified 2026-12-20; VCVio.Quantum.Oracle.Classical is inside the ArkLib@08dd9464/VCVio@27feb655 import closure built into the verifier image, recomputed from the pinned import graph, and every declaration used exists at the pin)."
+      }
+    ],
+    "discovery_basis": "Three-gate duplicate check 2026-12-20 (research branch 664 submission + 664 artifact slugs, no toquantum slug; GitHub PR search for toQuantum in MuncleUscles/pq-theory: zero hits; live bricks index 655 pq-theory bricks, zero matches for toQuantum and classicalQuery)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-classical-toquantum-query-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-classical-toquantum-query-budget-frontier.json and verify the formal artifact research/artifacts/vcvio-classical-toquantum-query-budget-frontier.json with the pinned pq-theory Policy v7 Lean stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C06A9ec18D1da05498d669C0394f37f418C132",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated the three-component exact query-budget frontier for pinned OracleComp.toQuantum, ran the three-gate duplicate check (research slugs, live bricks, PR search), proved the budget equivalence by induction through the exact one-query bind frontier of classicalQuery, proved existence of a least attained budget, and assembled the local candidate with AI agent assistance."
+  },
+  "limitations": "The frontier is about the deterministic pinned embedding OracleComp.toQuantum over a function oracle X -> Y with finite X and Y and an additive group structure on Y, and constant budgets on the single QROM port. It does not classify the randomized or parallel embeddings, private-coin algorithms, per-port budgets on multi-port specs, or query mass/weight of a run."
+}
