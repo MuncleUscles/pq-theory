@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon.Constrained",
+    "Mathlib.Tactic.Linarith"
+  ],
+  "source": "namespace Contribution\n\nopen ReedSolomon Domain\n\ntheorem result:∀(F:Type)[Field F][DecidableEq F](n m t:ℕ)\n(D:SmoothCosetFftDomain n F)\n(w:Fin t→MvPolynomial (Fin (m+1)) F),\n(⋃σ,multiConstrainedCode D m t w σ)=\n(code D (2^m)).carrier∧\n∀σ1 σ2,σ1≠σ2→Disjoint (multiConstrainedCode D m t w σ1) (multiConstrainedCode D m t w σ2) := by\n  intro F _ _ n m t D w\n  refine ⟨?_,?_⟩\n  · ext f\n    constructor\n    · intro hf\n      obtain ⟨σ',hσ'⟩ := Set.mem_iUnion.mp hf\n      exact hσ'.choose\n    · intro hf\n      refine Set.mem_iUnion.mpr ⟨fun i => ∑ b,(w i).eval\n        (toWeightAssignment (LinearMvExtension.linearMvExtension\n          (toPolynomialLT ⟨f,hf⟩)) b),hf,fun i => rfl⟩\n  · intro σ1 σ2 hne\n    rw [Set.disjoint_left]\n    rintro f ⟨h1,hall1⟩ ⟨h2,hall2⟩\n    apply hne\n    funext i\n    exact (hall1 i).symm.trans (hall2 i)\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
