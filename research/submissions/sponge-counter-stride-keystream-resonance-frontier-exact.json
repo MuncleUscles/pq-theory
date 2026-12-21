@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: counter-stride sponge keystream exact resonance frontier - repeat certain iff stride period divides lag, else suppressed",
+  "claim": "One Lean theorem, result, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher: a counter-mode sponge keystream feeds a uniform permutation P on N=r*c states (rate alphabet r, capacity alphabet c, rate of z is z/c, 3<=N) with counter inputs whose rate parts advance by a fixed stride s. At lags 0, t, 2t the inputs are u=(k%r)*c+cap, v=((k+t*s)%r)*c+cap, w=((k+2*t*s)%r)*c+cap with cap<c, and the keystream blocks are the rates of a=P u, b=P v, d=P w. The statement first proves the resonance classification u=v iff r divides t*s and u=w iff r divides 2*t*s, so the stride period r/gcd(r,s) governs input aliasing exactly. It then gives the exact joint law of (a,b,d) as weighted counts over the concrete triple range, scaled by N*(N-1)*(N-2), with no enumeration hypothesis assumed: equal inputs force equal outputs, two equal inputs leave the third output uniform off the diagonal, and three distinct inputs give three distinct outputs. Exactly: total weight N*(N-1)*(N-2); the lag-t repeat count rate b=rate a is the total (repeat certain) iff r divides t*s and otherwise N*(c-1)*(N-2); the lag-2t repeat count rate d=rate a is the total iff r divides 2*t*s and otherwise N*(c-1)*(N-2); so in the half-period regime r divides 2*t*s but not t*s the lag-t repeat is suppressed while the lag-2t repeat is certain. Finally, at either lag, if the lag is non-resonant and r>=2 then the repeat count times r is strictly below the total, i.e. the repeat probability is strictly below the random-function value 1/r.",
+  "novelty": "Sponge frontiers on this track squeeze one instance, interleave two instances, feed an output back, tag absorb positions, or run output-feedback duplexing. None studies counter-mode keystream generation where the counter advances by a stride s through the rate part, and none gives the exact resonance classification by stride period. Here aliasing is not an inequality but an iff at each lag, the repeat mass jumps between certainty and the exact suppressed value N*(c-1)*(N-2), and the half-period regime separates the two lags. Three-gate search 2026-12-21: live bricks index (705 pq-theory bricks) counter-stride, keystream and stride resonance zero hits; GitHub PR search open+merged+closed for stride, keystream repeat, CTR sponge, counter sponge, stride resonance and counter increment found no counter-stride keystream result; slug absent.",
+  "prior_art": [
+    {
+      "reference": "PR #2614, sponge affine-line squeeze exact advantage, step of order >q (closed)",
+      "relationship": "Affine steps inside one squeeze orbit and an advantage sign condition; here counter inputs at lags 0,t,2t with stride s, exact input-aliasing iffs, and repeat counts at two lags including the half-period regime."
+    },
+    {
+      "reference": "PR #1121, output-feedback duplex sponge optimal advantage, 2-torsion resonance (closed)",
+      "relationship": "Output feedback into the duplex state; here no feedback, the counter advances externally by a stride and resonance is r dividing t*s or 2*t*s in the rate counter."
+    },
+    {
+      "reference": "PR #2778, sponge rate-feedback probe, adaptivity reverses same-rate test (credited)",
+      "relationship": "Adaptive second input chosen from the first output rate; here inputs are fixed counter values, no adaptivity, and the sign reversal is governed by stride period rather than feedback."
+    },
+    {
+      "reference": "PR #1187, position-tagged sponge absorb, position/block binding (closed)",
+      "relationship": "Position tags prevent common-suffix merging of absorbed messages; here counter-mode keystream outputs, exact repeat masses, and aliasing when the stride period divides the lag."
+    },
+    {
+      "reference": "PR #2987, sponge squeeze lag autocorrelation spectrum (rejected, no retry)",
+      "relationship": "Difference spectrum within one squeeze sequence, merit-rejected; here a different family, counter-stride keystream inputs and resonance iffs, not squeeze differences or autocorrelation."
+    },
+    {
+      "reference": "PR #3013, two-instance interleaved sponge squeeze cross-repeat (open)",
+      "relationship": "Two instances sharing one permutation; here one counter-mode keystream, three counter lags, and period-governed certainty versus suppression."
+    }
+  ],
+  "research_direction": "Summit T2.5: exact resonance frontier of counter-stride sponge keystream repeats at lags t and 2t.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Rescanned 2026-12-21 before drafting: live bricks index counter-stride/keystream/stride-resonance zero hits; GitHub PR search open+merged+closed for stride, keystream repeat, CTR sponge, counter sponge, stride resonance and counter increment found no same-family result; nearest neighbours distinguished in prior_art. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-counter-stride-keystream-resonance-frontier-exact.json",
+    "reproduce": "Run the pinned verifier on result (core-only, imports [], root inlined over List.range sums, no self-defined declarations in the root statement); locally Lean 4.36.0 --trust=0 exit 0 plain and spliced, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1cCF32BeF7Dca3fA4446e51935f2070c478ffA8E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement, Lean proof, exact counter-stride resonance derivation, and local verification."
+  },
+  "limitations": "Classical ideal-permutation model: one uniform permutation on N=r*c>=3 states, counter inputs advance by a fixed stride s in the rate part with a fixed capacity part cap<c, and only lags 0, t, 2t are observed through output rates. It does not cover adaptive counters, keyed or nonce-varying keystreams, longer lag windows, or a concrete Keccak-f[1600] instantiation."
+}
