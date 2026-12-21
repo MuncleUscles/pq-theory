@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 drawUntil exact support frontier: terminal iff sub-permutation, exact count, last-accept or exhaustion",
+  "claim": "For the pinned VCVio without-replacement draw loop ProbComp.drawUntil p r l (the challenge-collection step of T1 threshold rewinding and coordinate-fork search), the possible outcomes are exactly classified: d is in the support iff d is a sub-permutation of the pool l, d contains exactly min r (count of accepting pool entries) accepting entries, and d is terminal in the exact sense that either r = 0 and d = [], or r > 0 and either the pool holds fewer than r accepting entries and d exhausts the whole pool, or d ends with an accepting entry whose preceding prefix contains exactly r - 1 accepting entries. Consequently every outcome under a deficient pool exhausts it with all its accepting entries, and under a sufficient pool every outcome has length between r and r plus the number of rejecting pool entries.",
+  "novelty": "Upstream WithoutReplacement proves that outcomes lie in the pool, are duplicate-free for duplicate-free pools, contain exactly min r G accepting entries, have negative-hypergeometric expected length, and are exchangeable with pinned per-element draw probabilities; it never characterizes which lists can occur. The converse is the new step: sub-permutation, exact accepting count and the terminal dichotomy are also sufficient, so a non-terminal list (for example an accepting entry followed by a rejecting one when r = 1, or a partial list under a deficient pool) is exactly excluded. This is the possibility frontier threshold-rewinding and coordinate-fork extractors read their success off: success is possible exactly in the sufficient regime and exhaustion is forced exactly in the deficient regime.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/Constructions/WithoutReplacement/Basic.lean and Exchangeable.lean at pinned VCVio@27feb655 (drawUntil, countP_of_mem_support_drawUntil, lintegral_evalDist_length_drawUntil, evalDist_mem_drawUntil_mul_countP)",
+      "relationship": "Pinned upstream layer this result characterizes. Upstream proves one-way outcome properties, expected length and per-element probabilities; the support iff, terminal dichotomy and length window are not stated upstream."
+    },
+    {
+      "reference": "VCVio CryptoFoundations/Rewinding/ThresholdRound.lean and CoordinateFork/Operational.lean at pinned VCVio@27feb655 (drawUntil used to collect accepting challenges/children)",
+      "relationship": "T1 consumers of the draw loop: threshold rewinding collects enough successful children and coordinate-fork search draws alternative challenges without replacement. Those modules use the accepting-count property; the exact possibility classification of the collected list is proved here."
+    },
+    {
+      "reference": "closed pq-theory #617/#674 adaptive grinding hypergeometric failure laws; closed #2340/#2779 FirstSuccess budget frontiers",
+      "relationship": "Nearest track families, disclosed: grinding failure probabilities and with-replacement first-success budgets. This result is the without-replacement drawUntil support classification, a different pinned object with no probability or budget-split statement."
+    }
+  ],
+  "research_direction": "T1 threshold rewinding / coordinate-fork without-replacement challenge collection: drawUntil support frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "drawUntil/WithoutReplacement family absent from track PR search (drawUntil, WithoutReplacement, NegHypergeom, threshold rewinding, theorem name and slug all total=0 open+closed; research-branch grep drawuntil 0 in submissions). Read pinned WithoutReplacement/Basic.lean at VCVio@27feb655 via GitHub contents API: upstream proves one-way support properties (members, nodup, accepting count), expected draws and exchangeability, but no converse support characterization or terminal dichotomy. Proof is induction on pool length through the one-step drawUntil_cons unfolding, with sub-permutation index extraction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-drawuntil-support-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-drawuntil-support-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact support classification of pinned VCVio ProbComp.drawUntil: sub-permutation plus exact accepting count min r G plus terminal dichotomy (zero budget, pool exhaustion under deficiency, or last-accept with r-1 accepting prefix), with exhaustion and length-window consequences. AI-assisted (Muse)."
+  },
+  "limitations": "Support (possibility) classification only: it does not give outcome probabilities, expected draw counts, or an extractor success/cost bound, and it is about the classical draw loop as pinned, not a quantum adversary. The pool is a list, so duplicate entries are distinct positions exactly as upstream defines drawUntil; the accepting predicate is a fixed Bool test."
+}
