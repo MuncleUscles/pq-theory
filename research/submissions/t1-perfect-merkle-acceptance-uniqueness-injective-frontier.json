@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Searched local novelty index and GitHub open/closed PRs (acceptance uniqueness, Injective2, authPath unique) and read closest open PRs #3038/#2867 clause-by-clause; formulated the acceptance iff under all-address Injective2 with bottom-level necessity counterexample; wrote the proof (leaf substitution via climb_binding, path malleability via findCollisionBetween, bottom collision realization) and verified against pinned VCVio oleans.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6"
+  },
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, PerfectMerkleTree.climb/authPath/merkleRoot): if the position-indexed node hash h is injective in its two child inputs at every address (Function.Injective2 (h a i) for all a i), then for every height z, index idx, leaf value y and path auth of length z, the verifier equation climb h idx y auth = merkleRoot leaf h z (idx / 2^z) holds if and only if y = leaf idx and auth = authPath leaf h idx z: acceptance is exactly the honest opening, with no malleable path or substituted leaf. Conversely bottom-level injectivity is necessary: at any t where h 1 t is not Injective2 there are a leaf assignment, a value y and a length-1 path climbing to its height-1 root at t that is not the honest opening. This is the deterministic acceptance-uniqueness frontier for leanXMSS Merkle openings on the T1 ladder.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-perfect-merkle-acceptance-uniqueness-injective-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-perfect-merkle-acceptance-uniqueness-injective-frontier.json --lean. Locally verified in verifier-assembled form (import Init + VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed + bundle namespace) against the pinned VCVio@27feb655 oleans built locally, Lean 4.36.0 --trust=0, exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Sufficiency assumes Injective2 at every address; necessity is proved at the bottom level only, since a collision pair at a higher address need not be realizable as honest child roots for arbitrary h, so no per-height necessity for a fixed h is claimed. The statement is deterministic and gives no QROM probability bound; collision resistance of a concrete hash remains a separate ladder rung.",
+  "novelty": "Crowding check 2026-12-21: GitHub search on MuncleUscles/pq-theory (open and closed) for acceptance+unique+merkle returned 0, verifier+accepts+exactly+merkle 0, Injective2+climb 1 (open #3038 bottom-pair binding necessity, read clause-by-clause: collision at height 1 propagates to all heights and height-1 injectivity alone does not bind height 2; it states no acceptance iff and no path uniqueness), authPath+unique 2 (open #2867 cached-path repair and closed #2025 sibling-substitution on leanXMSS inputs, both disjoint). Local novelty index (docs=771): acceptance_unique 0, Injective2 0, authPath only our extractor and a pqsig candidate. Upstream NatIndexed proves completeness (climb_authPath) and collision extraction (climb_binding/findCollisionBetween) but no exact acceptance characterization under injectivity and no necessity of bottom injectivity for acceptance uniqueness.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio PerfectMerkleTree.climb_authPath / climb_binding / findCollisionBetween_isSome_of_opening_ne (pinned 27feb655)",
+      "relationship": "Completeness and collision extraction for one opening. Neither states that under per-address injectivity acceptance is exactly the honest leaf and path, nor that bottom injectivity is necessary; this result combines both extractors (leaf substitution and path malleability) into the acceptance iff and adds the bottom-level counterexample."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3038 bottom-pair binding necessity",
+      "relationship": "A height-1 collision yields leaf assignments differing on the bottom pair with equal roots at every height, and height-1 injectivity alone does not bind height 2. Different statement: no verifier acceptance equation, no authPath uniqueness, and its second clause limits height-1-only assumptions rather than proving acceptance uniqueness from all-address injectivity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2623 extractor credited, #2831 graft credited, #3048 sibling openings in judging, #2432 leaf-support merit-rejected",
+      "relationship": "Extractor success iff, block-root grafting, sibling two-opening dichotomy and root leaf-support are different mechanisms; this is single-opening acceptance uniqueness under injectivity plus bottom necessity, with no support/graft/extractor-success/sibling statement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2867 cached-path refresh",
+      "relationship": "Maintains honest cached paths through leaf writes; it does not characterize which (y, auth) pairs a verifier accepts or assume node-hash injectivity."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "GitHub search pq-theory acceptance+unique+merkle 0, Injective2+climb 1 (#3038 read, disjoint), authPath+unique 2 (#2867/#2025 disjoint); novelty docs=771 acceptance_unique/Injective2 0. Read pinned NatIndexed: upstream has completeness and collision extraction only, so formulated and proved acceptance-exactly-honest under injectivity with bottom necessity.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "relationship": "Pinned upstream declarations this result is about.",
+        "title": "Perfect Merkle trees with heap-style natural-number addressing (PerfectMerkleTree.climb/merkleRoot/authPath)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "Published 2024, predates this submission.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "XMSS/XMSS^MT specification whose authentication paths PerfectMerkleTree formalizes.",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 leanXMSS QROM ladder: deterministic verifier-acceptance uniqueness frontier for pinned VCVio perfect-tree Merkle openings.",
+  "schema_version": 3,
+  "title": "Summit T1: perfect Merkle verifier acceptance exact frontier - injective node hash accepts exactly the honest opening, bottom injectivity necessary"
+}
