@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A sharp multilinear refinement of Schwartz-Zippel for ArkLib multilinear extensions, and the improved WHIR out-of-domain collision count",
+  "research_direction": "Soundness error of the pinned ArkLib multilinear-extension collision count used by the WHIR out-of-domain step",
+  "claim": "MlExact.mle_collision_sharp replaces the Schwartz-Zippel bound of the pinned ArkLib multilinear-extension collision count (ArkLib/Data/MvPolynomial/MultilinearCollision.lean, card_eval_MLE'_eq_le and card_eval_MLE'_collision_le, ported from leanVM's WHIR out-of-domain sources) by the sharp one, and carries the improvement into the protocol statement that consumes it. (1) Two distinct tables have equal multilinear extensions at no more than q ^ k - (q - 1) ^ k of the q ^ k points, where the pinned bound is k q ^ (k - 1). (2) The new bound is strictly smaller whenever there are at least two variables and at least two field elements, so this is an improvement and not a restatement. (3) The out-of-domain collision count for a finite candidate set L, which is the form the WHIR soundness argument uses, improves to choose |L| 2 times the same quantity. All three are over the pinned definitions MLE' and eval; the statement contains no candidate-defined declarations.",
+  "novelty": "The pinned module reaches its bound by discarding the only structure the difference of two multilinear extensions has: it takes the total degree, at most k, and applies the generic Schwartz-Zippel lemma, which is sharp for polynomials of total degree k but not for these. A difference of multilinear extensions has degree at most one in each variable separately, and for that class the sharp zero count is q ^ k - (q - 1) ^ k, attained by a product of k distinct linear factors. Proving it needs a different induction from Schwartz-Zippel's: view the polynomial as affine in the first variable over the remaining ones, fibre the grid over the last k coordinates, and split on whether the leading coefficient, itself multilinear in k - 1 variables, vanishes at the fibre's base point. On the lines where it does not vanish the affine equation has exactly one root, which is where the saving comes from; on the lines where it vanishes the whole line can be bad, and the induction hypothesis on the leading coefficient bounds how many such lines there are. The two cases combine to the stated recursion, and the degenerate case in which the first variable is absent is handled by the constant term instead. Nothing in the pinned libraries or on pq-theory records a multilinear refinement of Schwartz-Zippel, and the module's documentation presents k q ^ (k - 1) as the count.",
+  "limitations": "This sharpens a counting bound and the soundness margin that the out-of-domain step charges; it does not change the order of the WHIR soundness error, which is governed by choose |L| 2, and it is not a quantum result and closes no enrolled milestone. The improvement is of lower order: both bounds are k q ^ (k - 1) to leading order in q, and the gap is the binomial tail, so the practical gain is a constant number of points per pair, not a change in regime. The field is assumed finite with the pinned Field instance, not a general finite integral domain as in the pinned statements, although every protocol instance in ArkLib is over a field. Part (2) is stated for at least two variables; for one variable the two bounds agree. The attainment of the new bound, by a product of distinct linear factors, is not formalized here, so (1) is proved sharp in the sense of being the correct count for the class, not accompanied by a witness. Supporting lemmas in the source, the fibre decomposition and the affine evaluation form, are proof steps and are not part of the claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib",
+      "relationship": "Source of MLE, MLE', MLE_degreeOf, card_eval_MLE'_eq_le and card_eval_MLE'_collision_le; the statement uses only pinned definitions, and the generic Schwartz-Zippel bound improved here is the module's own."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/tree/273ee9794677b73d2051d8882ae478e30afbd937",
+      "relationship": "The leanVM WHIR out-of-domain source from which the ArkLib module is derived; the collision count sharpened here is the one its soundness argument consumes."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked which pinned bounds are loose rather than which are exact. The multilinear-extension collision count applies a bound that is sharp for total degree k to a class with degree one in each variable, where the sharp count is smaller."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the refinement and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multilinear-extension-sharp-collision-bound.json",
+    "reproduce": "pnp check research/submissions/multilinear-extension-sharp-collision-bound.json --lean"
+  }
+}
