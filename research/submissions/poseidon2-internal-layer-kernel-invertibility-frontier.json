@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Poseidon2 internal linear layer kernel equality rigidity - injective iff at most one zero diagonal and 1+sum d^-1 != 0 (formal)",
+  "claim": "For arbitrary Poseidon2.Params (pinned ArkLib Poseidon2.internalLinearLayer, M_I = J + D with diagonal d = params.internalDiagVectors, width and diagonal unrestricted since Params does not require linear-layer invertibility), a state s lies in the kernel of the internal linear layer if and only if: when some diagonal entry vanishes, the coordinate sum of s is 0 and s is supported on the vanishing diagonal positions; and when no diagonal entry vanishes, s i = t / d i for some scalar t with t * (1 + sum_i (d i)^-1) = 0. Consequently the internal linear layer is injective if and only if at most one diagonal entry vanishes and, when none vanishes, 1 + sum_i (d i)^-1 != 0.",
+  "novelty": "First exact kernel classification and invertibility frontier for the pinned Poseidon2 internal linear layer in general width and diagonal. Upstream Params explicitly does not require the linear layers to be invertible, so legal parameter choices can make the partial-round layer singular; this classifies exactly when: two or more zero diagonal entries give the e_i - e_j kernel, exactly one zero entry is still injective, and with no zero entry singularity is the single scalar condition 1 + sum d_i^-1 = 0 with kernel spanned by (d_i^-1). Kernel and invertibility are coupled in one iff frontier, not a numeric census for a fixed width (params16/24) and not a readout of the zipWith definition: the pointwise form S + d_i s_i is extracted and the two regimes are classified completely.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/Hash/Poseidon2.lean (Params, internalLinearLayer)",
+      "relationship": "Pinned definition and the upstream note that invertibility of the linear layers is not required; no kernel or invertibility result there."
+    },
+    {
+      "reference": "pq-theory credited slugs and PR search 2026-12-21 (poseidon total 0, internalLinearLayer total 0, open+merged+closed)",
+      "relationship": "No prior Poseidon2 internal-layer result on the track; nearest kernel classifications are Keccak theta (different permutation, fixed 5x5 geometry), not the Poseidon2 J+D partial-round layer in general width/diagonal."
+    },
+    {
+      "reference": "pq-theory credited PR #2936 Johnson equality rigidity",
+      "relationship": "Same equality-rigidity form (attained/injective iff exact boundary classification) on a different object; here the T2 Poseidon2 internal layer singular locus."
+    }
+  ],
+  "research_direction": "T2 Poseidon2 permutation structure: exact singular locus of the partial-round internal linear layer.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-21: credited slugs poseidon/internal 0, bricks 0, GitHub PR searches poseidon/internalLinearLayer total 0 (open+merged+closed, rerun pre-sign 2026-12-21 evening total 0). Constructed as T2 keep-1 after #2936 credited; proof compiled assembled --trust=0, trivial probe 0/5, canonical 10352B, estStmt 5215B."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/poseidon2-internal-layer-kernel-invertibility-frontier.json",
+    "reproduce": "Compile artifact source with Lean 4.36.0 --trust=0 against ArkLib@08dd9464 imports ArkLib.Data.Hash.Poseidon2 + Mathlib.Tactic; axioms propext/Classical.choice/Quot.sound. Then pnp check on the submission record with the pq-theory .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65A5E519E0Dbd5de07B5Da6298696870A95a79C6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the Poseidon2 internal-layer kernel/invertibility frontier after four-gate dedup, proved the two-regime kernel classification and injectivity iff in Lean under the pinned toolchain."
+  },
+  "limitations": "Internal linear layer only; does not classify the full Poseidon2 permutation or external layer, and injectivity of M_I alone does not imply security of a parameter choice. Field is the pinned KoalaBear.Field; width/diagonal are general within Params."
+}
