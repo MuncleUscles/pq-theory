@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: AHIV22 affine-line proximity exact frontier - e+2 close scalars force the line, at most e+1 close points, row-span bound (e+1)/|F| (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps): for the pinned ArkLib@08dd9464 AHIV22 affine-line setup, with e < dist(RS)/3, the pinned dichotomy ProximityToRS.e_le_dist_over_3 allows up to dist close points on a line that is not everywhere e-close, and the pinned row-span bound ProximityToRS.prob_of_bad_pts prices bad words at dist/|F|. This theorem improves both bounds to e+1: if at least e+2 scalars r put u + r*v within distance e of the Reed-Solomon code, then every point of the affine line and the direction v itself are e-close to the code; hence ProximityToRS.numberOfClosePts u v deg alpha e is at most e+1 unless the whole line is e-close, and for every interleaved word U_star more than e far from the interleaved code, a uniform row-span word is e-close with probability at most (e+1)/|F|. The mechanism is the incidence count in the pinned proof: decoded codewords lie on one codeword line, at each disagreement coordinate at most one close scalar avoids its error set, so D*(R-1) <= R*e for R close scalars and disagreement set D, which already forces D <= e once R >= e+2, far below the pinned threshold R > dist. Exact strictness frontier: e+1 <= dist always under e < dist/3, and e+1 < dist whenever 1 <= e, so the improvement over both pinned bounds is strict at every positive radius. The root statement references only pinned ArkLib baseline declarations (numberOfClosePts, ReedSolomon.code, RScodeSet, affineLineAtOrigin, WordStack, rowSpan), with no custom definitions and no match or if-let.",
+  "novelty": "New exact threshold for the pinned AHIV22 affine-line proximity dichotomy: upstream proves that more than dist close scalars force the line to be e-close, but the incidence inequality D*(R-1) <= R*e in its own proof closes already at R = e+2, since D >= e+1 would force R <= e+1. This theorem proves the e+2 forcing threshold, the resulting at-most-e+1 close-points dichotomy, the improved row-span probability bound (e+1)/|F| in place of the pinned dist/|F|, and the exact strictness frontier against the pinned bounds (strict at every positive radius). Closest prior work is distinguished in prior_art: the upstream AHIV22 lemmas themselves, unique-decoding correlated agreement, and caError/mcaError quantization price different quantities or use the weaker dist threshold; none states the e+1 close-points bound or the (e+1)/|F| row-span bound.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityToRS.e_le_dist_over_3 and prob_of_bad_pts (AHIV22 Lemmas 4.4-4.5): either all affine-line points are e-close or at most dist are; row-span bad probability at most dist/|F|",
+      "relationship": "Upstream bounds improved here: the forcing threshold drops from more than dist close scalars to e+2, the close-points cap from dist to e+1, and the row-span bound from dist/|F| to (e+1)/|F|, strict whenever 1<=e under e<dist/3. The proof reuses the upstream incidence mechanism but closes it at the exact scalar count where D*(R-1)<=R*e forces D<=e."
+    },
+    {
+      "reference": "pq-theory closed PR #342: Reed-Solomon affine-line correlated agreement, uniqueness, and sharpness",
+      "relationship": "Correlated-agreement threshold statements for affine lines. Here the quantity is the AHIV22 close-points count numberOfClosePts and the row-span bad-word probability at radius e<dist/3, with the e+1 cap; no correlated-agreement implication is stated."
+    },
+    {
+      "reference": "pq-theory closed PR #2438: exact quantization and saturation frontier of pinned ArkLib caError",
+      "relationship": "Prices caError quantization/saturation. This result bounds close points on one affine line and a row-span sampling probability, improving the pinned AHIV22 constants; no caError statement is made."
+    },
+    {
+      "reference": "ArkLib@08dd9464 BCIKS20 rs_epsCa_le_of_le_relUDR: epsCa bound in the unique-decoding range",
+      "relationship": "Unique-decoding-range CA error bound of order n/|F|. The present bound is (e+1)/|F| for the AHIV22 row-span event at e<dist/3 and comes with the line dichotomy; different event, radius regime and constant."
+    }
+  ],
+  "research_direction": "Summit T5 AHIV22 affine-line proximity close-points threshold and row-span bound improvement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned ArkLib AHIV22 proof: the core lemma assumes more than dist close scalars, but that hypothesis is only used to get at least two scalars; the incidence count D.card*(R-1) <= R*e then forces D.card <= e already when R >= e+2. Prior-art check 2026-12-21: credited ledger (1041 entries) and live bricks index (705 bricks) grep for AHIV, numberOfClosePts, prob_of_bad_pts give 0; GitHub pq-theory search for AHIV, numberOfClosePts, prob_of_bad_pts, e_le_dist_over_3 gives 0; screened neighbours: affine-line correlated agreement #342 closed, caError quantization #2438 closed, unique-decoding CA #378/#386 closed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ahiv-close-points-e-plus-one-exact-frontier.json",
+    "reproduce": "Check Contribution.ahiv_close_points_e_plus_one_exact_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 AHIV22 module and its pinned dependency closure (ArkLib, VCVio@27feb655, CompPoly@ab99722d) compiled from the pinned commits (exit 0); #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that the pinned AHIV22 incidence count closes at e+2 close scalars rather than dist, derived the at-most-e+1 close-points dichotomy and the (e+1)/|F| row-span bound with exact strictness frontier, and formalised all parts in Lean."
+  },
+  "limitations": "Radius regime e < dist/3 only, as in the pinned AHIV22 lemmas; at e=0 the e+1 bound can coincide with dist when dist=1 (classified by the strictness frontier). The e+1 cap is not claimed attained for every parameter choice in this statement."
+}
