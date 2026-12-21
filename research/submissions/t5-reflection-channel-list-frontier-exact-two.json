@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon reflection (orientation) channel list frontier exact: list at most 2, exactly 2 iff nonsymmetric, exactly 1 if symmetric (formal)",
+  "claim": "Theorem ReflectionChannel.result (Lean 4.36.0, Mathlib only, no dependency, baseline-only statement with no self definitions). Let F be a field, n,k positive with k at most n, and a+i*d (i<n) distinct domain points of an arithmetic progression. For a received word y, consider the list of polynomials p of natDegree below k whose evaluations on the progression equal y either in forward order or in reversed (reflected) order. Then: (1) the list has at most 2 elements; (2) if y is the forward evaluation of a nonsymmetric such p (p differs from its reflection at some domain point), the list has exactly 2 elements, p and its reflection p(c-X) with c=2a+(n-1)d; (3) if y is the forward evaluation of a symmetric such p, the list has exactly 1 element. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Differentiators first. The credited cyclic-rotation channel #2783 (475) has list uniqueness exactly when k at most 2, because a rotation is a fixed-point-free domain symmetry of large order. Reflection is the opposite extreme: an involution, so orientation ambiguity can never produce more than the pair {p, reflected p}, for every k at most n, and the frontier is governed instead by the symmetric sublattice: list size 2 exactly for nonsymmetric messages and 1 exactly for symmetric ones. The sticky-duplication (#2975, 475), one-deletion (#2964, 150) and burst (#2940, 150) channel frontiers are separation arguments in Hamming distance; here the two candidates can agree everywhere or nowhere depending on symmetry, so separation gives nothing and the load-bearing step is that reflection of the arithmetic progression is the affine map X maps to c-X, preserving natDegree. Live searches 2026-12-21 on pq-theory PRs: slug 0, ReflectionChannel 0, both slug files 404 on research; 'reflection channel Reed-Solomon' returns only the antipodal norm channel #3051 (open, RS(q,3) agreement, different channel); 'reversal channel list frontier', 'orientation channel Reed' and 'reflected codeword list' all return 0. No competing open PR states this frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2783",
+      "relationship": "Credited #2783 (475): cyclic-rotation channel exact frontier, unique iff k at most 2. Different domain symmetry (rotation vs reflection involution), different list law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2975",
+      "relationship": "Credited #2975 (475): sticky-duplication channel list frontier by separation. Different channel, separation mechanism does not apply here."
+    },
+    {
+      "reference": "https://doi.org/10.1137/0108018",
+      "relationship": "Reed-Solomon original construction; evaluations of natDegree-below-k polynomials on distinct domain points."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact list frontiers for domain-symmetry (orientation) channels",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2783",
+        "title": "Reed-Solomon cyclic-rotation channel exact frontier",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Credited rotation-channel predecessor whose uniqueness law this reflection result contrasts with.",
+        "priority_evidence": "Credited #2783 on this track is the rotation channel; the reflection statement, symmetric/nonsymmetric dichotomy and proof here are new and reuse no statement or proof from it."
+      },
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Original Reed-Solomon evaluation-code construction.",
+        "priority_evidence": "Classical Reed-Solomon construction paper; background only, no result or proof taken from it."
+      }
+    ],
+    "discovery_basis": "Channel-frontier sweep on this track (rotation credited #2783, sticky-duplication #2975, one-deletion #2964, burst #2940) left the orientation/reflection channel unclaimed: live searches for reflection, reversal and orientation channel list frontiers returned no competing statement. The involution structure gives an exact list size of at most 2 with a symmetry dichotomy, verified numerically over F5 and F7 for n up to 7 (max list 2, attained exactly for nonsymmetric messages) before formalising."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-reflection-channel-list-frontier-exact-two.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-reflection-channel-list-frontier-exact-two.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PASdeco with agent assistance: statement design, Lean formalisation, novelty search against track prior art, numeric sharpness checks and packaging."
+  },
+  "limitations": "The domain must be an arithmetic progression (equivalently, reflection of the ordered domain must be an affine map); for a general ordered domain the reflected word need not be a low-degree evaluation and the list can be larger. The theorem counts the list for a received word with unknown orientation only; it does not add substitutions or erasures on top of the reflection, and it does not count symmetric polynomials (that count is q to the ceil(k/2) in the usual regimes, not claimed here). natDegree below k is used with k at most n; for k above n the evaluation map is not injective and the bound fails."
+}
