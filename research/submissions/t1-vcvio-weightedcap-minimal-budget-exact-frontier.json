@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact minimal-budget frontier for pinned VCVio weighted query cap",
+  "research_direction": "T1 reusable oracle library: exact budget frontier of VCVio WeightedCap capCompOpt",
+  "claim": "For the pinned VCVio OracleComp.WeightedCap.capCompOpt, for every oracle specification, weight function, computation and outcome: some-outcomes are monotone in the budget (reachable at a budget implies reachable at every larger budget), none-outcomes are antitone (stopping at a budget implies stopping at every smaller budget), every outcome x of the uncapped computation has an exact minimal budget L at which some x first becomes reachable under the cap, attained at L and impossible at every smaller budget, and every some-outcome of a capped run is an outcome of the uncapped computation. Sharpness on pinned coinSpec: a weight-2 query at budget 1 is exactly pure none, at budget 2 it can return some true, and a weight-0 query at budget 0 can return some true and can never return none, so the weight-equals-budget boundary, the refusal boundary and the zero-weight exception are attained.",
+  "novelty": "No credited pq-theory record characterizes the support/minimal-budget frontier of WeightedCap.capCompOpt, and the exact slug search returns zero results. Disclosed near neighbour: open pq-theory PR #3052 (yaolan105, 2026-12-21) proves a distribution-mass truncation law for the same pinned capCompOpt (capped some-event mass equals uncapped event-and-cost-within-budget mass under ReportsCost); it states no per-outcome exact minimal budget, no support monotonicity/antitone stopping law, and no sharpness boundaries, which is the frontier added here. Upstream WeightedCap.lean proves cost-reporting handler couplings (distribution equality under a cost bound, cost growth at most the limit, query-count bounds), but no budget monotonicity, no antitone stopping law, and no exact minimal budget for an outcome. It is a different mechanism from the sibling oracle-handler frontiers (programmed-answer bad flag, pregenerated-seed consumption, cache replay): a computation transformer charging weighted budget, not a stateful handler law.",
+  "limitations": "This is a support-level (possible-outcome) frontier, not a distribution or probability bound and not a QROM security theorem for any scheme; the minimal budget is per outcome path, not a uniform budget that works for all outcomes of a computation at once, and it does not bound stopping probabilities, which are the separate cost-reporting coupling steps upstream.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/WeightedCap.lean (pinned baseline, VCVio@27feb655)",
+      "relationship": "Defines capCompOpt with one-step pure/query equations and cost-reporting handler couplings (evalDist equality under a cost bound, cost_capCompOpt_le, isQueryBoundP_capCompOpt). It states no budget monotonicity/antitone law and no exact minimal budget per outcome; that frontier is what this submission adds."
+    },
+    {
+      "reference": "research/submissions/t1-vcvio-programming-oracle-bad-flag-exact-frontier.json (pq-theory PR #2675, merged and credited 150 points 2026-12-20)",
+      "relationship": "Exact bad-flag frontier for the withProgramming handler, disclosed as credited. Different mechanism and law (programmed-answer bad event in a stateful handler vs weighted-budget threshold of a computation transformer); neither implies the other."
+    },
+    {
+      "reference": "research/submissions/t1-vcvio-seeded-oracle-consumption-exact-frontier.json (pq-theory PR #2878, merged and credited 225 points 2026-12-21)",
+      "relationship": "Exact seed-consumption suffix law for the withPregen handler, disclosed as credited. Different mechanism and law (pregenerated-seed consumption order vs weighted query-budget minimal threshold); neither implies the other."
+    },
+    {
+      "reference": "pq-theory PR #2806 and PR #2800 (open, generic-title search hits for minimal budget)",
+      "relationship": "Exact minimal-budget frontiers for parallel QROM sequentialization and classical-randomized QROM embedding, disclosed from generic-title search. Different pinned functions and statements (quantum sequentialization/embedding budgets vs classical WeightedCap.capCompOpt support frontier); no shared declaration or implication."
+    },
+    {
+      "reference": "pq-theory PR #3052 t1-weighted-cap-exact-truncation-frontier (open, yaolan105, claimed 2026-12-21)",
+      "relationship": "Closest prior, disclosed: distribution-mass truncation law for the same pinned capCompOpt under ReportsCost (some-event mass = event-and-cost-within-budget mass; refusal mass = over-budget mass). This submission is the support-level frontier instead: budget monotonicity of some-outcomes, antitone stopping, exact attained minimal budget per uncapped outcome with impossibility below it, and coinSpec sharpness at weight=budget and zero weight. Different statement type (possible outcomes vs probability mass), no ReportsCost hypothesis, and the exact minimal-budget threshold is not stated there."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-weightedcap-minimal-budget-exact-frontier.json",
+    "reproduce": "Locally lean --trust=0 (Lean 4.36.0) against the pinned baseline VCVio@27feb655 + PolyFun@ecbda703 (built oleans, WeightedCap module built in the pinned tree) on the artifact source with imports [VCVio.OracleComp.QueryTracking.WeightedCap] exits 0; proof_gate (pinned-env variant) PASS, canonical exact render 12331 bytes, local_defs=0, triviality parts_fallen=1 of 8, compile message 88 bytes, estStmt 1597 bytes, axioms propext/Classical.choice/Quot.sound. Coin witness computation and answer are explicitly type-annotated (OracleComp coinSpec Bool, coinSpec.Range ())."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Selected the uncharacterized WeightedCap budget frontier after triple dedup (novelty index, GitHub PR and generic-title searches in MuncleUscles/pq-theory, credited slug scan), stated budget monotonicity, antitone stopping, exact minimal budget per outcome and no-new-outcomes with coinSpec sharpness at the weight-equals-budget, refusal and zero-weight boundaries, and proved it by OracleComp induction plus well-ordering, referencing only pinned baseline declarations in the root statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Searched the novelty index for WeightedCap, capCompOpt, withCounting, enforceOracle, guardQueryBudget, ObservationOracle, ListCache and drawUntil (zero pq-theory hits for WeightedCap/capCompOpt on every track), GitHub issues/PRs in MuncleUscles/pq-theory for WeightedCap, capCompOpt, weighted query budget, minimal budget and the exact slug (capCompOpt/WeightedCap/slug zero; minimal-budget hits are the disclosed quantum sequentialization/embedding PRs #2806/#2800), and the credited pq-theory slug list; verified the WeightedCap module and capCompOpt equations at the Wave 2 pin VCVio@27feb655 in the pinned tree.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio OracleComp QueryTracking WeightedCap (pinned baseline)",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/WeightedCap.lean",
+        "relationship": "Pinned definition characterized by this submission (OracleComp.WeightedCap.capCompOpt, coinSpec).",
+        "priority_evidence": "Definition, one-step equations and cost-reporting couplings present at the pinned Wave 2 VCVio commit with no accompanying budget monotonicity, antitone stopping, or exact minimal-budget frontier."
+      }
+    ]
+  }
+}
