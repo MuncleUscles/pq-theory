@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Foundations.TraceComparison"
+  ],
+  "source": "set_option linter.unusedSimpArgs false\nset_option linter.unusedVariables false\n\nopen scoped ComplexOrder\n\nnamespace Contribution\n\n/-- Exact constant frontier for the supported isometry-difference trace weight\nin the pinned Wave 2 VCVio foundations: a real constant `c` bounds the trace\nweight of `conj (U - V) ρ` by `c` times the trace weight through the supporting\noperator `P`, for every pair of isometries `U, V` whose difference is supported\non `P` and every positive semidefinite input `ρ`, if and only if `4 ≤ c`.\nThe constant `4` is therefore optimal, attained at `U = 1`, `V = -1`, `P = 1`. -/\ntheorem result : ∀ c : ℝ,\n    (∀ {A B : Type} [Fintype A] [Fintype B] [DecidableEq A]\n      (U V : Matrix B A ℂ) (P : Matrix A A ℂ),\n      Matrix.conjTranspose U * U = 1 → Matrix.conjTranspose V * V = 1 → U - V = (U - V) * P →\n      ∀ {ρ : Matrix A A ℂ}, ρ.PosSemidef →\n      (Quantum.MatrixMap.conj (U - V) ρ).trace.re ≤\n        c * (Quantum.MatrixMap.conj P ρ).trace.re) ↔ 4 ≤ c := by\n  intro c\n  constructor\n  · intro h\n    have hw := h (A := Fin 1) (B := Fin 1) 1 (-1) 1 (by simp) (by simp) (by simp)\n      (ρ := 1) Matrix.PosSemidef.one\n    simp only [Quantum.MatrixMap.conj_apply, Matrix.trace, Fin.sum_univ_one,\n      Matrix.mul_apply, Finset.univ_unique, Fin.default_eq_zero, Finset.sum_singleton,\n      Matrix.conjTranspose_apply, Matrix.one_apply_eq, Matrix.sub_apply,\n      Matrix.neg_apply, Matrix.diag] at hw\n    norm_num at hw ⊢\n    linarith\n  · intro hc A B _ _ _ U V P hU hV hsup ρ hρ\n    refine (Quantum.MatrixMap.re_trace_conj_sub_le_of_support U V P hU hV hsup hρ).trans ?_\n    have hnn : 0 ≤ (Quantum.MatrixMap.conj P ρ).trace.re :=\n      (hρ.mul_mul_conjTranspose_same P).trace_re_nonneg\n    nlinarith\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
