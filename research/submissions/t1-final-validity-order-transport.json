@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: final-validity monitor is order-insensitive - poison bit iff final histories valid, any interleaving",
+  "claim": "Summit T1 (leanXMSS tweakable-hash multi-target games), stated directly over the pinned VCVio declarations TweakableHash.SourceFinalValidity.State.recordTarget, State.recordCollection and Valid. For every target cap numTargets, tweak map tweakOf and every finite interleaving (list of target queries and collection tweaks, in arrival order), folding the sticky poison-bit monitor from State.initial ends with valid = true if and only if the final histories satisfy Valid: at most numTargets target queries, pairwise-distinct target tweaks, and no target tweak reused by a collection query. Consequence: no interleaving order lets an adversary evade the final predicate - the monitor verdict depends only on the two histories, not on arrival order - so a security bound proved against the final-validity presentation transports to every adaptive interleaving of target and collection queries, and the distinct-tweak / cap / disjointness discipline cannot be dodged by reordering queries around the moment a violation occurs.",
+  "novelty": "Upstream VCVio proves the one-step invariant (Invariant.recordTarget, Invariant.recordCollection) and that validBool decides Valid, but does not state the transport over an arbitrary interleaving: that the folded monitor bit equals the final predicate on the extracted histories for every arrival order. That order-insensitivity - with the exact history extraction - is proved here by induction over the action list. Neighbours are tweakable-hash collision extraction/census/frontier results (digest collisions at a fixed tweak) and QROM/compressed-oracle support laws; none concerns the final-validity monitor or query-order transport. Operation searches (SourceFinalValidity, recordTarget) and title-concept searches (final validity monitor, tweakable hash validity interleaving, poison bit tweak) over open, closed and merged pq-theory PRs return no same statement, and the local credited+open corpus contains no SourceFinalValidity/recordTarget occurrence.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean",
+      "relationship": "Pinned upstream VCVio source-final-validity monitor: State, Valid, validBool, recordTarget/recordCollection and the one-step invariant. The present result adds the arbitrary-interleaving transport: folded poison bit iff Valid on the final histories."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/1709",
+      "relationship": "Huelsing-Kudinov tweakable-hash notions for SPHINCS+/XMSS (multi-target distinct-tweak discipline) formalized upstream; the order-insensitivity of the final-validity monitor is isolated here."
+    }
+  ],
+  "research_direction": "Summit T1: order-insensitive final-validity transport for tweakable-hash multi-target games over pinned VCVio.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying SourceFinalValidity.State, Valid, recordTarget and recordCollection, over which the transport is stated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the interleaving induction and exact history extraction are the new steps."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-21: operation-name searches (SourceFinalValidity, recordTarget) and title-concept searches (final validity monitor, tweakable hash validity interleaving, poison bit tweak) over open, closed and merged pq-theory PRs, near neighbours (tweakable-hash collision extraction/census/frontier) read at statement level; none states the order-insensitive monitor transport."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-final-validity-order-transport.json",
+    "reproduce": "Run the pinned Policy v7 verifier on FinalValidityOrder.main; Lean 4.36.0 compile against pinned VCVio (TweakableHash.FinalValidity) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Monitor-level transport only: it equates the sticky poison bit with the final predicate for every interleaving of recorded target/collection actions. It does not bound any adversary advantage, does not model oracle answers or digest values, and does not claim the rejection-on-arrival presentation has the same advantage - that conversion is upstream's separate step."
+}
