@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: VCVio Keccak slice-parity quotient exact dynamics - theta rotl1, pi fixed, chi defect, round formula, period 64 sharp (formal)",
+  "claim": "KeccakParityQuotient.result (Lean 4.36.0, pinned VCVio@27feb655 VCVio.Algorithms.Keccak.State, no dependencies) gives the exact dynamics of the slice-parity quotient of Keccak-f[1600]: for a state A let T(A) be the xor of all 25 lanes, so bit z of T(A) is the parity of slice z, and let D(A) be the xor of the 25 quadratic chi terms (~a[x+1,y] & a[x+2,y]). One theorem proves, with the pinned declarations State.theta/rho/pi/chi/iota/round/rotl in the root statement and T, D let-bound inline (no candidate-defined definitions in the root): (1) T(theta A) = rotl (T A) 1, T(pi A) = T A, T(chi A) = T A xor D A, T(rho A) is the xor of the 25 lanes rotated by the pinned rho offsets, and T(iota rc A) = T A xor rc for every rc; (2) the exact round formula T(round rc A) = T(rho (theta A)) xor D(pi (rho (theta A))) xor rc; (3) T(theta^[k] A) = rotl1^[k] (T A) for every k; (4) T(theta A) = T A iff T A = 0 or T A = all-ones; and (5) the parity orbit period 64 is sharp: some state has T = 1, no 0 < k < 64 returns its parity word to 1, and k = 64 does. So the 64-bit slice-parity quotient is a closed exact dynamical system for theta, pi and iota, chi enters it only through the explicit quadratic defect D, and rho is the only step that leaves the quotient, through the displayed rotated-lane formula.",
+  "novelty": "New quotient-dynamics family: tracks the slice-parity word (xor of all 25 lanes) through every pinned VCVio step mapping and the full round, with exact chi defect, round composition, theta-iterate closed form, fixed-parity iff and period-64 sharpness. Theta acts as bare rotl1 and pi trivially, isolating round nonlinearity in the explicit defect D. Three-gate rescan 2026-12-21: 702 research slugs and 649 pq-theory bricks have no slice-parity/parity-quotient/theta-slice entry; PR search parity-quotient returns only this PR plus #1768/#1560 (lambda-layer period/conjugacy, different readout).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2642 (open): Keccak theta slice exact frontier - one-step parity inverse, column-parity transform par(theta A) x = par A (x+4) + par A x + par A (x+1), fixed iff column parities constant.",
+      "relationship": "Column-parity (per-column) transform and theta inverse in an abstract slice model. Here the readout is the slice-parity word (xor of all 25 lanes, one bit per slice) over the pinned VCVio State, tracked through all five step mappings and the round; the column-parity transform is not stated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2391 (closed, credited): VCVio Keccak theta-pi commutation exact frontier, column parities of pi A are row parities of A, parity-correction constancy iff.",
+      "relationship": "Commutes theta past pi via column/row parities. Here no commutation is classified; the slice-parity word is shown pi-invariant and theta-rotated, and chi/rho/iota/round parity formulas are given."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2119 (closed): Keccak chi row-parity exact quadratic frontier, row parity of chi equals the cyclic adjacent-product form q, flip neutrality and constant/bijective dichotomy.",
+      "relationship": "One row's parity lane through chi over EthLib. Here the xor over all 25 lanes (all rows and slices) through chi is T(A) xor D(A) with D the xor of all 25 quadratic terms, bundled with theta/pi/rho/iota/round quotient dynamics and period sharpness."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2480 (closed, credited): T2 VCVio Keccak-f[1600] permutation exact frontier, every round, rounds8 block and keccakF bijective.",
+      "relationship": "Bijectivity of the full permutation, proved via theta column-parity kernel and chi inversion. Here nothing is inverted; the result is the exact evolution of the slice-parity readout, a quotient the bijectivity proof does not track."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2251 (closed, credited): VCVio Keccak iota differential exact frontier, rho/pi commutation, theta commutation iff rc = 0.",
+      "relationship": "Iota commutation classification. Here iota appears only through its parity readout T(iota rc A) = T(A) xor rc as one component of the quotient dynamics."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#620 (closed): Keccak rotational symmetry, theta/rho/pi/chi commute with lane rotation, full round iff constant rotation-invariant.",
+      "relationship": "Global lane-rotation equivariance of the step mappings. Here the rotation appears as the action of theta itself on the slice-parity word, with the chi defect and round formula; no equivariance classification is stated."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, 'Keccak specifications' / FIPS 202 step mappings theta, rho, pi, chi, iota.",
+      "relationship": "Defines the step mappings and column parities used by theta. The slice-parity quotient dynamics, chi defect formula at parity level, and period-64 sharpness for the parity word are not stated there."
+    }
+  ],
+  "research_direction": "Summit T2: machine-checked Keccak-f[1600] differential/linear structure over the pinned VCVio model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate scan 2026-12-20, rescanned 2026-12-21 before re-signing after an evidence-size stop (no merit judgement): 702 credited research slugs (no slice-parity/parity-quotient/theta-slice), 649 pq-theory bricks (same queries 0), GitHub PR searches (closest #2642 column-parity theta transform, #2391/#2119/#2480/#2251/#620, #1768/#1560 lambda layer; all differentiated in prior_art). No credited slug, brick or PR states slice-parity quotient dynamics over pinned VCVio State."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-vcvio-keccak-slice-parity-quotient-exact-dynamics.json",
+    "reproduce": "Run trusted open-agent check research/submissions/t2-vcvio-keccak-slice-parity-quotient-exact-dynamics.json --lean; locally Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source has no import lines. Compressed revision: source 12.7KB (single generic zsmul-mod-2 lemma replaces 50 coefficient lemmas) so artifact+formal_statement+metadata fits the 65,536B evidence limit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbC480bc18a15f4e3dBf35B923FB731222a536619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the slice-parity quotient readout for the pinned VCVio Keccak State, proved its exact dynamics through theta, rho, pi, chi, iota and the full round with the chi defect term, theta-iterate closed form, fixed-parity iff and period-64 sharpness in Lean, and checked prior art. Prepared with AI agent assistance."
+  },
+  "limitations": "The quotient is the 64-bit slice-parity word only: it does not determine the state, and rho leaves the quotient (its parity formula needs the individual rotated lanes, as displayed). No claim is made about differential trail weights, the full permutation's cycle structure, or rounds beyond the single-round composition formula and theta iterates."
+}
