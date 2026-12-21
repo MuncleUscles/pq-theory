@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: interleaved-target covering budget cliff - covering one full leaf needs exactly 2^a listed digests",
+  "claim": "Summit T1 (leanXMSS interleaved-target subset resilience, the SPHINCS+ message-compression hop), stated directly over the pinned VCVio declaration KeyedHash.Covering.Covered for digests Digest h a k = Fin (2^h) x (Fin k -> Fin (2^a)): a leaf (hypertree position) plus one digit per FORS tree index. Fix a leaf l and k >= 1. Then a list of digests covering every digest at leaf l exists with budget m if and only if 2^a <= m. Necessity: the constant digest (l, fun _ => v) can only be covered at index 0 by a listed digest whose index-0 digit is exactly v, so distinct digit values force distinct listed digests and any full-leaf covering list has at least 2^a entries; below that budget some constant digest escapes coverage entirely. Sufficiency: the saturating list of the 2^a constant digests at leaf l covers the whole leaf. Consequence: the saturation point of the fixed-list covering bound |L| / (2^h * 2^a) is a hard budget cliff - a signing-query budget below 2^a logged digests cannot cover even one hypertree leaf, so the interleaved-target hop's loss at multiples of 2^a is forced by an exact covering threshold, not by slack in the counting.",
+  "novelty": "Upstream VCVio proves the fixed-list covering probability bound and that the saturating list attains it at list sizes that are multiples of 2^a (evalDist_covered_le, evalDist_covered_satList_eq), and records that the saturating list is not itself covered. It does not state the matching necessity: that no list with fewer than 2^a entries covers every digest at a single leaf, i.e. that the budget threshold for full-leaf coverage is exactly 2^a as an iff. That lower bound - distinct constant digests need distinct coverers at a fixed index - is proved here and packaged with saturation as a budget cliff. Neighbours are interleaved-target tuple/cache coverage bounds (probabilistic, over uniform logged digests) and QROM/compressed-oracle support laws; none is a deterministic minimal covering-list threshold at one leaf. Operation searches (KeyedHash.Covering.Covered, satList) and title-concept searches (subset resilience covering budget, covering list minimum leaf, interleaved target cliff) over open, closed and merged pq-theory PRs return no same statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean",
+      "relationship": "Pinned upstream VCVio interleaved-target covering model: Covered, the fixed-list bound evalDist_covered_le and saturation evalDist_covered_satList_eq. The present result adds the necessity side - 2^a is the exact minimum budget for covering one full leaf - as an iff cliff."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/1709",
+      "relationship": "Huelsing-Kudinov interleaved target subset resilience for SPHINCS+: the covering relation and saturating-list phenomenon formalized upstream; the exact single-leaf budget threshold is isolated here."
+    }
+  ],
+  "research_direction": "Summit T1: exact covering-budget cliff for interleaved-target subset resilience over pinned VCVio.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned library supplying KeyedHash.Covering.Covered, satList and covered_satList, over which the cliff is stated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision; the distinct-coverer lower bound and iff packaging are the new steps."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-21: operation-name searches (KeyedHash.Covering.Covered, satList, evalDist_covered) and title-concept searches (subset resilience covering budget, covering list minimum leaf, interleaved target cliff) over open, closed and merged pq-theory PRs, near neighbours (tuple/cache coverage bounds) read at statement level; none states the exact 2^a full-leaf covering threshold."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-interleaved-target-covering-budget-cliff.json",
+    "reproduce": "Run the pinned Policy v7 verifier on CoveringCliff.main; Lean 4.36.0 compile against pinned VCVio (KeyedHash.Covering) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Deterministic single-leaf covering only: the threshold is for covering every digest at one fixed leaf with k >= 1 digit indices, in the abstract Digest model. It does not bound the probabilistic tuple/cache coverage events, multi-leaf lists, or byte-level digest instantiation, and it does not claim the fixed-list bound is tight at non-multiple budgets."
+}
