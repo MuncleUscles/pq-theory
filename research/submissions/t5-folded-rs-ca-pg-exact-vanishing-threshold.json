@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: folded RS epsCa and epsPg vanish exactly at the capacity block threshold",
+  "claim": "For the pinned ArkLib@08dd9464 folded Reed-Solomon code frsCode domain k s omega (0 < s, omega != 0, omega admissible on the domain, k < s * n where n = |domain|), over any finite field F: (1) projection onto a block set T is the whole space projectedCodeSubmod (frsCode domain k s omega) T = top if and only if s * |T| <= k; (2) the equal-radius correlated-agreement error epsCa' of the folded code at radius delta is 0 if and only if n <= floor(delta * n) + k / s (integer division), i.e. the agreement forced by the radius is at most floor(k / s) blocks, the capacity agreement; (3) the proximity-gap error epsPg has exactly the same vanishing threshold; (4) below the threshold both errors are at least 1 / |F|, witnessed by the stack (0, folded evaluations of X ^ k), which is not jointly close because X ^ k - p has more than k roots on any agreement set past the threshold, while the seed 0 gives the zero word; (5) at radius 0 both errors are exactly 1 / |F|, since an affine line meets the code in at most one seed unless both rows are codewords. Upstream proves the folded code dimension and minimum block distance and the general epsPg <= epsCa <= epsMca ordering, but no vanishing threshold for epsCa'/epsPg of frsCode.",
+  "novelty": "Upstream ArkLib@08dd9464 ReedSolomon/Folded.lean proves dim_frsCode and minDist_frsCode (block distance n - floor((k-1)/s)) and ProximityGap/Errors.lean defines epsCa/epsPg and proves epsPg_le_epsCa_le_epsMca, epsCa_eq_of_floors_eq and endpoint vanishing at radius >= 1, but states no exact radius at which epsCa' or epsPg of a folded Reed-Solomon code starts to vanish, and no projection-surjectivity classification projectedCodeSubmod (frsCode ..) T = top iff s * |T| <= k. This result closes both: the capacity block threshold floor(k/s) is exact for joint proximity of every stack (Lagrange interpolation on s*|T| distinct folded points), sharp via the X ^ k witness stack (root bound on X ^ k - p), and both pinned error quantities jump from 0 at/above the threshold to at least 1/|F| below it, with exact value 1/|F| at radius 0. Nearest credited records are different quantities: t5-folded-rs-distance-unique-decoding-frontier (minimum block distance / unique decoding), frs-capacity-list-decoding (list size at capacity), t5-folded-mutual-capacity-gap (mutual correlated agreement seed bound), and the merit-rejected repetition-2 MCA spectrum and symbol-map Lambda frontier (different code family and quantities; no tiny-code MCA spectrum and no Lambda statement here). Dedup 2026-12-21: research tree (1470 paths, 730 submission records, not truncated) has no epsCa/epsPg or folded-ca-pg record; GitHub PR search in MuncleUscles/pq-theory for frsCode+epsCa, epsPg+frsCode, epsCa+folded, frsCode+jointAgreement, projectedCodeSubmod+frsCode, the slug and the theorem name all returned 0 hits (rechecked immediately before bundling).",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ReedSolomon/Folded.lean: frsCode, frsEvalOnPoints, Admissible, admissible_foldedPoints_injective, dim_frsCode, minDist_frsCode",
+      "relationship": "Pinned folded code family classified here; dimension/distance known upstream, projection surjectivity and CA/PG vanishing threshold are new."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap/Errors.lean: epsCa, epsCa', epsPg, epsCa_eq, prob_le_caError, epsPg_le_epsCa_le_epsMca",
+      "relationship": "Pinned error quantities whose exact vanishing radius for frsCode is determined here; upstream only orders them and gives radius >= 1 endpoints."
+    },
+    {
+      "reference": "ArkLib@08dd9464 InterleavedCode.lean: jointProximity, interleavedCodeSet; Basic/LinearCode.lean: projectedCodeSubmod",
+      "relationship": "Pinned joint-proximity and projection notions used in the threshold classification."
+    },
+    {
+      "reference": "Credited t5-folded-rs-distance-unique-decoding-frontier, frs-capacity-list-decoding, t5-folded-mutual-capacity-gap (pq-theory research branch)",
+      "relationship": "Nearest credited folded-RS frontiers; distance/list-size/mutual-CA quantities, no epsCa'/epsPg vanishing threshold."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement: exact capacity thresholds for folded Reed-Solomon codes at the pinned Wave 2 baseline.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib folded Reed-Solomon codes and proximity-gap errors",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline imports (ReedSolomon/Folded.lean, ProximityGap/Errors.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit da044c0f7b80e61da5d03305fd5391083ab82a94."
+      }
+    ],
+    "discovery_basis": "Screened non-generator T5 families after the repetition-2 MCA spectrum and symbol-map Lambda frontier were merit-rejected: folded RS had credited distance/list/mutual-CA records but no epsCa/epsPg record in the research tree and no PR hits for frsCode+epsCa/epsPg, so the exact vanishing threshold of the pinned CA/PG errors for frsCode was chosen."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-folded-rs-ca-pg-exact-vanishing-threshold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-folded-rs-ca-pg-exact-vanishing-threshold.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the folded Reed-Solomon projection classification s*|T| <= k and the exact common vanishing threshold of epsCa' and epsPg at capacity agreement floor(k/s), with 1/|F| lower bound below the threshold and exact value 1/|F| at radius zero."
+  },
+  "limitations": "Below the threshold only the lower bound 1/|F| is claimed for epsCa'/epsPg (the exact value there depends on the parameters and is larger near capacity); exactness is the vanishing threshold itself plus the radius-zero value. The non-saturated regime k < s*n and admissibility of omega are assumed; at s = 1 this recovers the Reed-Solomon capacity agreement threshold k."
+}
