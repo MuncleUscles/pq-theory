@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: signing-hazard price q*ε is exact: one disallowed ambient query gives hazard 1 at q=0, ε=0",
+  "claim": "Establishes the exact signing-hazard pricing frontier of the pinned upstream theorem SignatureAlg.prEvent_run_unforgeableTranscriptExperiment_le (VCVio.CryptoFoundations.SignatureAlg.SigningHazard) on Summit T1: if key generation never raises a stateful handler's hazard predicate, no allowed ambient query raises it, verification never raises it, and every signing run raises it with probability at most ε, then every adversary with allowed ambient queries and at most q signing queries ends the unforgeability transcript experiment in the hazard with probability at most q*ε. Every licence is spent: dropping the allowed-query licence makes the bound false with hazard probability exactly 1 already at ε=0 and q=0, by an explicit one-query witness; and the price cannot be discounted by any constant c<1, since one surely-hazardous signing query attains hazard probability exactly 1=q*ε at q=1, ε=1. Hence a bad event charged to signing in a hash-based-signature reduction (hedged-signer nonce hazard, randomness fixed point, oracle-table clash during signing) costs exactly ε per signing query, and only while every non-signing stage is proved hazard-free; one unaccounted ambient query breaks the accounting completely rather than quantitatively.",
+  "novelty": "Upstream VCVio.CryptoFoundations.SignatureAlg.SigningHazard proves the q*ε bound (prEvent_run_unforgeableTranscriptExperiment_le) but records no sharpness, licence necessity or attainment. Anonymous pq-theory search (open+closed+merged, 2026-12-22) returned 0 for SigningHazard, prEvent_run_unforgeableTranscriptExperiment, prEvent_run_add_withLogging, signing hazard and hedged signer hazard; the credited+open corpus has no SigningHazard occurrence (its hazard hits are an unrelated probe-strategy domination lemma). The new content is the exact frontier: the allowed-query licence is necessary with hazard probability 1 at zero budget, and the q*ε price is attained, so no constant-factor improvement is possible.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+      "relationship": "Supplies pinned SignatureAlg.prEvent_run_unforgeableTranscriptExperiment_le, the q*ε signing-hazard bound whose licence necessity and price attainment are proved here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "The QROM strong-unforgeability framework for hash-based signatures whose signing-stage bad-event accounting this frontier prices exactly."
+    }
+  ],
+  "research_direction": "Summit T1 SUF-CMA library: exact q*ε signing-hazard price and licence frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (SignatureAlg SigningHazard)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies pinned SignatureAlg.prEvent_run_unforgeableTranscriptExperiment_le, the q*ε signing-hazard bound whose licence necessity and price attainment are proved here.",
+        "priority_evidence": "Pinned library module VCVio.CryptoFoundations.SignatureAlg.SigningHazard, in the VCVio root import chain."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "The QROM strong-unforgeability framework for hash-based signatures whose signing-stage bad-event accounting this frontier prices exactly.",
+        "priority_evidence": "IACR Cryptology ePrint Archive report 2025/2166 (Chiesa, Di, Hu, Zheng), the published QROM strong-unforgeability framework for hash-based signatures whose signing-stage bad-event accounting this frontier prices exactly."
+      }
+    ],
+    "discovery_basis": "Upstream SigningHazard bound assumes keygen/allowed-ambient/verify hazard-free and signing priced ε, with no converse; a one-query ambient oracle whose handler sets a Boolean flag, with exactly the tested stage querying it and all else pure, gives hazard probability 1 at ε=0,q=0 for the dropped allowed-query licence, and one surely-hazardous signing query attains 1=q*ε, proving exactness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-signing-hazard-price-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-signing-hazard-price-frontier.json --lean under Policy v7. Select SigningHazardFrontier.result; conjuncts are the q*ε bound, allowed-query licence necessity, and no-constant-discount attainment."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: the exact signing-hazard frontier, combining the upstream q*ε bound with explicit licence-necessity and price-attainment witnesses."
+  },
+  "limitations": "Sharpness is for the pinned transcript-experiment hazard statement: licence witnesses are minimal unit-type schemes isolating one stage, and attainment is at q=1, ε=1, which already rules out every constant-factor discount; no claim is made that a particular deployed signer's hazard probability equals its ε bound."
+}
