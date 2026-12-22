@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon weight distribution in every dimension, exact A_w probability law",
+  "claim": "T5RSWeightDistribution.result: let F be a finite field with q elements, 1 <= k <= n, and x : Fin n -> F injective evaluation points. For a uniform message vector a : Fin k -> F sampled in VCVio ProbComp (SampleableType binder), and every weight w with n-k+1 <= w <= n, the evaluation word (sum_j a_j x_i^j)_i has weight exactly w with probability A_w / q^k, where A_w = C(n,n-w)(q-1) * sum_{j=0}^{w-(n-k+1)} (-1)^j C(w-1,j) q^{w-(n-k+1)-j} is the classical MDS weight-distribution count. The root statement is baseline-only (evaluation sum and weight filter written out, no candidate definitions). Proof: nonzero messages vanish at at most k-1 points; exactly q^(k-|S|) messages vanish on any prescribed S with |S| <= k by Lagrange interpolation and fibre translation; double-counting pairs (a,S) and binomial inversion gives the exact zero-set census, and an alternating-sum identity collapses it to the closed form above, for every dimension, length, field and evaluation set.",
+  "novelty": "The credited dimension-two weight spectrum (rs-dimension-two-weight-spectrum) states in its limitations verbatim: 'Dimension two only; the general-dimension MDS weight distribution and proximity gaps beyond the zero-word list are not treated.' This closes exactly that stated gap: the full weight distribution A_w for every 1 <= k <= n, every finite field and every injective evaluation set, in uniform-message probability form over VCVio ProbComp. It is not the open generalized Hamming weight spectrum (#1985, r-dimensional subcode support sizes, no codeword counts), not Pless power moments (#832, binary linear codes, first three moments), and not the credited agreement factorial moments (full-field domain, moments to order d around a centre, no weight census). Collision screening 2026-12-19 over the credited+open pq-theory full-text corpus (493 credited / 456 open, fetched 2026-12-18): 'weight enumerator' and 'MDS weight' zero hits both sides; 'weight spectrum' only the credited dimension-two item, Keccak chi leakage, and open #1985; slug absent.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-dimension-two-weight-spectrum.json",
+      "relationship": "Credited dimension-two RS weight spectrum: weights n and n-1 only, n(q-1) minimum-weight codewords; limitations explicitly leave the general-dimension MDS weight distribution untreated. This is that distribution for every dimension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1985",
+      "relationship": "Open generalized Hamming weight spectrum: support sizes of r-dimensional subcodes, extremals classified. No single-codeword weight counts; neither implies the other."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/832",
+      "relationship": "Open Pless power moments for binary linear codes (first three weight-distribution identities). Binary and moment-level only; here the exact q-ary RS distribution itself."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity/list structure; exact weight distribution in every dimension (zero-word list census at every radius).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-dimension-two-weight-spectrum.json",
+        "title": "Summit T5: exact weight spectrum of dimension-two Reed-Solomon codes, n(q-1) minimum-weight codewords",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited dimension-two case whose limitations explicitly state the general-dimension MDS weight distribution is not treated; this result formalises that general distribution.",
+        "priority_evidence": "Credited on pq-theory research branch; limitations checked 2026-12-19 in the credited full-text corpus."
+      }
+    ],
+    "discovery_basis": "For s <= k-1, count nonzero messages vanishing at exactly s points by binomial inversion of the pair count sum_{a != 0} C(|Z a|, t) = C(n,t)(q^(k-t)-1), valid because evaluation at any t <= k points is surjective (Lagrange) with equal fibres (translation), and nonzero messages have |Z a| <= k-1. The inversion sum collapses via C(t,s)C(n,t) = C(n,s)C(w,t-s) and the partial alternating binomial identity to C(n,s)(q-1) sum_j (-1)^j C(w-1,j) q^{w-(n-k+1)-j} with w = n-s."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-weight-distribution-general-dimension.json",
+    "reproduce": "pnp check research/submissions/t5-rs-weight-distribution-general-dimension.json with the track-pinned tools. No dependencies. Imports: VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.LinearAlgebra.Lagrange, Mathlib.Data.Nat.Choose.Sum, Mathlib.Tactic. Selected theorem T5RSWeightDistribution.result is the general-dimension weight-distribution probability law, root statement baseline-only with [SampleableType F] binder. Local Lean 4.36.0 compile against VCVio@27feb655 + Mathlib of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the general-dimension regime stated as untreated in the credited dimension-two spectrum limitations, derived the double-count/binomial-inversion proof and closed-form collapse, wrote and compiled the Lean proof. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Weights at or above the minimum distance n-k+1 only (below it the count is zero for nonzero messages and the zero message has weight 0; not stated). Ordinary Reed-Solomon evaluation on an injective point set; no generalized multipliers, no list decoding around nonzero centres, no proximity-gap or correlated-agreement claim. The MDS weight-distribution formula is classical; the contribution is the exact all-dimension formalisation closing the credited dimension-two limitation."
+}
