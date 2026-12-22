@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.NearCapacity",
+    "ArkLib.Data.CodingTheory.ProximityGap.Errors"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nnamespace SmoothLower\n\nopen CodingTheory CoreDefinitions ProximityGap\nopen scoped NNReal\n\n/-- Summit T5 near-capacity lower bound (KKH26 Proposition 3 via CS25\nTheorem 2) for Reed--Solomon codes on smooth domains, transported from\ncorrelated agreement to affine-line MCA.  For a smooth domain of size\n`2^a * 2^b`, dimension `k = (khat - 1) * 2^a` and radius\n`(2^b - khat) * 2^a / n`, whenever `2 * T + 1 <= C(2^b, khat)` and\n`|F| >= n + 2 * k * T`, both the correlated-agreement error and the\naffine-line MCA error are at least `T / |F|`: pricing either error below\n`T / |F|` at this near-capacity radius is impossible, and the MCA hop\ninherits the full list-size obstruction with no loss. -/\ntheorem result\n    {ι : Type} [Fintype ι] [Nonempty ι] [DecidableEq ι]\n    {F : Type} [Field F] [Fintype F] [SampleableType F] [DecidableEq F]\n    (domain : ι ↪ F) [ReedSolomon.Smooth domain]\n    {a b khat : ℕ} (hn : Fintype.card ι = 2 ^ a * 2 ^ b) (ha : 1 ≤ a)\n    (hk2 : 2 ≤ khat) (hkh : khat ≤ 2 ^ b) (T : ℝ)\n    (hL : 2 * T + 1 ≤ ((2 ^ b).choose khat : ℝ))\n    (hq : (Fintype.card ι : ℝ) + 2 * ((khat - 1) * 2 ^ a : ℕ) * T ≤\n      Fintype.card F) :\n    ENNReal.ofReal (T / Fintype.card F) ≤\n        epsCa (F := F) (A := F)\n          (ReedSolomon.code domain ((khat - 1) * 2 ^ a) : Set (ι → F))\n          ((((2 ^ b - khat) * 2 ^ a : ℕ) : ℝ≥0) / Fintype.card ι)\n          ((((2 ^ b - khat) * 2 ^ a : ℕ) : ℝ≥0) / Fintype.card ι) ∧\n      ENNReal.ofReal (T / Fintype.card F) ≤\n        mcaError (AffineLineGenerator F)\n          (ReedSolomon.code domain ((khat - 1) * 2 ^ a))\n          (((((2 ^ b - khat) * 2 ^ a : ℕ) : ℝ≥0) / Fintype.card ι : ℝ≥0) : ℝ) := by\n  have hca := rs_epsCa_large_of_smooth domain hn ha hk2 hkh T hL hq\n  exact ⟨hca, hca.trans (epsCa_le_mcaError_affineLine _ _)⟩\n\nend SmoothLower\n",
+  "theorem": "SmoothLower.result",
+  "dependencies": []
+}
