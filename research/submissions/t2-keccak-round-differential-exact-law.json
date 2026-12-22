@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact one-round Keccak-f[1600] differential propagation law",
+  "claim": "For the pinned VCVio Keccak-f[1600] lane formalization, write X A B for the lane-wise XOR of two 25-lane states (the differential between them), Z for the zero state and L = pi after rho after theta for the linear layer of one round. The theorem proves the exact one-round differential propagation law in eighteen parts. The step mappings theta, rho and pi are each exactly GF(2)-linear: theta (X A B) = X (theta A) (theta B), and likewise for rho and pi, hence the full linear layer satisfies L (X A B) = X (L A) (L B); all five mappings theta, rho, pi, chi and L fix the zero state. The nonlinear step chi has an exact quadratic output-difference formula on each row: the lane-0 output difference is da ^ (~b & dc) ^ (db & c) ^ (db & dc) in the input row (a, b, c) and its difference (da, db, dc), with the same formula proved on rows starting at lanes 6 and 12. Iota is difference-transparent: iota rc (X A B) = X (iota rc A) B, and the difference of two iota applications with constants rc and rc' is exactly the constant difference rc ^ rc' in lane (0, 0) and zero elsewhere. Composing, the exact output difference of one full round - constant rc at A against constant rc' at A perturbed by input difference B - equals the constant-difference state XOR the chi difference at the linearly propagated difference L B, with no approximation at any step. Lane rotation distributes over XOR for every offset below 64, the differential X is a group operation with identity Z, pi iterated 24 times is the identity, and the array interface is pinned: ofArray after toArray is the identity, toArray has size 25, there are 24 round constants with first constant 1, and f1600Lanes is keccakF read through the array interface.",
+  "novelty": "Differential cryptanalysis of Keccak usually works with trail weights, differential uniformity and probability bounds - counting how many input pairs realize a given output difference. This result is the deterministic substrate those counts rest on, proved exactly for the pinned lane formalization: the linear layer is exactly GF(2)-linear as a whole, not step by step folklore; chi, the only nonlinear mapping, has a closed quadratic output-difference formula in the input row and its difference, so the output difference of a round is a deterministic function of the input state and input difference; iota contributes only the constant difference in lane (0, 0); and the composition law for one full round is stated and proved as a single identity over VCVio.Algorithms.Keccak.State.theta, rho, pi, chi, iota, round and rotl. The rotation-over-XOR distributivity for all offsets below 64 is the technical core that makes rho and theta linearity exact in the UInt64 lane representation, and it is proved through the BitVec rotateLeft characterization rather than by computation on examples. Trail-weight lower bounds, chi uniformity counts and theta kernel classifications all presuppose this propagation law; none of them states it, and it cannot be recovered from weight or count information. The exact law is what a formal differential-trail argument needs before any counting begins.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #3292 (open): one-round Keccak differential trail weight at least 4",
+      "relationship": "Nearest neighbour: a lower bound on one-round trail weight with an equality case. Weight bounds count active bits; the present law is the exact deterministic propagation identity for the full state difference, from which no weight bound is claimed here and which no weight bound implies."
+    },
+    {
+      "reference": "pq-theory #381 (merged): exact Keccak theta-kernel classification",
+      "relationship": "Classifies states killed by theta via column parities. Kernel classification is a statement about one linear map's nullspace; here theta, rho, pi and their composition are proved exactly linear for all input differences, and the round composition law is the conclusion."
+    },
+    {
+      "reference": "pq-theory #418 (merged): Keccak chi joint differential spectrum",
+      "relationship": "Spectrum/counting information for chi differentials. Counts of realizing pairs do not give the deterministic output-difference formula; here the chi output difference is computed exactly as a quadratic function of the input row and its difference, inside the full round law."
+    },
+    {
+      "reference": "pq-theory #636 (merged): Keccak iota differentially transparent, round constants repeat twice",
+      "relationship": "Iota transparency and round-constant repetition. The iota conjuncts here agree in spirit but are proved as part of the composed one-round law with the constant difference located exactly in lane (0, 0); constant repetition is not treated."
+    },
+    {
+      "reference": "pq-theory #14 (open): Keccak chi-row differential uniformity equals 8",
+      "relationship": "Differential uniformity of a chi row: at most 8 realizing inputs per output difference. Uniformity is a counting bound; the exact propagation formula here determines the output difference from the input and difference directly, for the whole 25-lane round."
+    },
+    {
+      "reference": "pq-theory #766 (merged) and #862 (merged): multi-round Keccak trail weight lower bounds",
+      "relationship": "Weight lower bounds for trails of 3k+1, 3k+2 and four states. Multi-round counting bounds presuppose exact one-round propagation; they neither state nor imply the deterministic law proved here."
+    },
+    {
+      "reference": "VCVio Algorithms/Keccak/Lanes.lean lines 36-145 (pinned stack)",
+      "relationship": "Defines roundConstants, State with theta, rho, pi, chi, iota, round, keccakF, rotl, ofArray, toArray and f1600Lanes, following FIPS 202. Upstream proves no differential statement; linearity of the linear layer, the chi difference formula, iota transparency and the composed round law are proved here."
+    }
+  ],
+  "research_direction": "T2 Keccak differential cryptanalysis: exact one-round propagation law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formulated by reading the pinned VCVio lane definitions and composing the step mappings: linearity of theta, rho and pi from rotation-over-XOR distributivity, the chi row difference by bitwise case analysis, iota transparency by lane inspection. Screened pq-theory open and merged titles and the credited index for Keccak differential, chi differential and trail weight: nearest items are weight bounds (#3292, #766, #862), uniformity counts (#14, #418), theta kernel (#381) and iota transparency (#636), none stating the exact composed propagation law. No external proof was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-round-differential-exact-law.json",
+    "reproduce": "Check KeccakRoundDifferential.keccak_round_differential_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned VCVio stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original statement and proof: rotation-over-XOR distributivity via the BitVec rotateLeft characterization, exact linearity of theta/rho/pi and the composed linear layer, closed quadratic chi difference formula, iota transparency and the one-round composition law."
+  },
+  "limitations": "This is the exact deterministic propagation law for one round of the pinned Keccak-f[1600] lane formalization. No trail-weight bound, differential probability, uniformity count or multi-round statement is claimed; iterating the law across rounds is possible in principle but the composed multi-round difference expression is not developed here. Rotation distributivity is proved for offsets below 64, which covers every offset occurring in theta and rho; offsets at or above 64 do not occur in Keccak-f[1600] and are not treated. The statement is about the pinned State representation and its array interface, not about any sponge construction, capacity or security claim built on top of the permutation."
+}
