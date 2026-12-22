@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib message composition fibre exact at d(k-1)+1 points: composed evaluations determine the message, sharp at X^2 (formal)",
+  "claim": "Theorem CompositionArkLib.result (Lean 4.36.0, pinned ArkLib@08dd9464 polynomialOfCoeffs, baseline-only statement, no self definitions). Let F be a field with DecidableEq, x injective, 1 at most k, 1 at most d, R a polynomial of natDegree d, d*(k-1)+1 at most n, and q r : Fin k -> F messages. If the composed evaluations of the ArkLib message encodings agree at every domain point, that is polynomialOfCoeffs q and polynomialOfCoeffs r take equal values at R(x i) for all i < n (polynomialOfCoeffs is the map ReedSolomon.encode applies to a message before evaluation), then q = r: the message is determined exactly. Converse: equal messages give equal composed evaluations everywhere. Sharp one step below the frontier: at k = 3, d = 2, n = 4 = d*(k-1) there is a field (the rationals in the proof) with four distinct points 1, -1, 2, -2, inner polynomial R = X^2 of natDegree 2, and messages q, r : Fin 3 -> G, q the coefficients of (T-1)(T-4) and r = 0, whose composed evaluations agree at all four points since R takes only the values 1 and 4 there, yet q is not r.",
+  "novelty": "Differentiators first. The kernel is composition with an arbitrary inner polynomial: the observation is the message encoding evaluated after R, so the fibre question is whether values on the image of R determine the message, where the credited and open channel fibres on this track apply a fixed scalar function (sign, scalar ratio, swap, Mobius, Artin-Schreier) to each evaluation. The obstacle is that degree multiplies under composition, so the frontier is d*(k-1)+1 for inner degree d, and the classification needs both the composed-difference root bound and the fact that a nonconstant inner polynomial cannot kill a nonzero outer polynomial (comp_eq_zero_iff), not only a root bound on the difference itself. Lagrange coded computing items on this track (for example closed #2899) use a d(k+t-1)+1 recovery frontier for worker outputs with collusion privacy; here two arbitrary ArkLib message encodings composed with an arbitrary inner polynomial are classified, with converse and sharpness. Live searches 2026-12-22 on pq-theory: slug 0, CompositionArkLib 0, composition channel Reed-Solomon 0, polynomial composition Reed-Solomon fibre 0, composed evaluations polynomialOfCoeffs 0, inner polynomial Reed-Solomon agreement 0, both slug files 404 on research. A derivative-channel lane was killed in-run: open #3227 already owns that fibre; this composition lane replaced it same run.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2899",
+      "relationship": "Closed #2899: Lagrange coded computing exact frontier d(k+t-1)+1 worker outputs recover a degree-d function with t colluding workers learning nothing. Recovery and privacy for coded computing; here two ArkLib message encodings composed with an arbitrary inner polynomial of degree d, fibre classified at d*(k-1)+1 with sharpness."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity and correlated agreement: exact fibres of polynomial composition channels over ArkLib message encodings.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2899",
+        "title": "Lagrange coded computing exact frontier - d(k+t-1)+1 worker outputs recover a degree-d function",
+        "authors": [
+          "unknown"
+        ],
+        "relationship": "Nearest degree-multiplication frontier on the track; coded-computing recovery/privacy, not a two-message composition fibre classification.",
+        "priority_evidence": "Recovery frontier with collusion parameter; here arbitrary inner polynomial, exact message determination at d*(k-1)+1, sharp at R = X^2."
+      }
+    ],
+    "discovery_basis": "Channel fibres on this track apply fixed scalar functions to evaluations; composition with an arbitrary inner polynomial was unclaimed in live searches 2026-12-22. Agreement of composed evaluations makes the composed difference vanish at n points; its natDegree is at most d*(k-1) by natDegree_comp_le over ArkLib polynomialOfCoeffs message encodings, so at d*(k-1)+1 points it is zero, and comp_eq_zero_iff with R nonconstant forces the difference itself to zero, hence q = r by coefficient extraction. Sharpness at k=3, d=2, n=4 over the rationals with R = X^2, points 1, -1, 2, -2, q = coeffs of (T-1)(T-4), r = 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-composition-arklib-message-fibre-frontier.json",
+    "reproduce": "Lean 4.36.0 --trust=0 on the artifact imports plus source; axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PASdeco with agent assistance: statement design, Lean formalisation, novelty search against track prior art and packaging."
+  },
+  "limitations": "This is an exact composition fibre at the d*(k-1)+1 frontier, not a proximity-gap or list-size bound at Johnson radius or beyond, and not a folding or correlated-agreement bound. The inner polynomial is arbitrary of degree d; no claim is made about the image size of R on a specific finite domain beyond the sharp symmetric example. The sharp example is stated over an abstract field with the rationals supplied in the proof, to keep the canonical statement under the size gate."
+}
