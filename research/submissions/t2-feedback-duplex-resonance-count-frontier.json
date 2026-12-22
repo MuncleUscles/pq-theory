@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: output-feedback duplex sponge over any rate group: exact optimum c(r-1)(r+t(r-2)) in the 2-torsion count t, unique optimal test, t=r for real sponges",
+  "claim": "Theorem sponge_feedback_duplex_resonance_count_frontier (Lean 4.36.0, Mathlib only, no dependencies). A sponge state is a pair (rate, capacity) written as the single index rate * c + capacity, with a rate alphabet of size r >= 2, a capacity of size c >= 1 and N = r * c states carrying one uniform random permutation, start state (0,0). The first call squeezes the rate a and hides the capacity k; the squeezed block is absorbed back, so the second call reads the state (d a, k), where d is the rate group's doubling map a |-> a + a; the second call squeezes b. The transcript is (a, b) and the ideal transcript is two independent uniform rate values. Counting is exact over both hidden capacities and all permutations, with the common factorial divided out: a forced resonant outcome weighs N - 1 and an ordinary one weighs 1. Resonance is the event that the second call reads the start state again, which happens exactly when d a = 0 and k = 0, and then b = a is forced. Wc a b is the weighted outcome count of the transcript and ADV D = r * Wc(D) - c * (N-1) * |D| is the scaled signed advantage of a Boolean test D on (a, b), both written out in the statement as sums over the experiment. With t the number of rates killed by the doubling map and v = c (r-1) (r + t (r-2)), the theorem proves seven things. (1) The exact cell-gain law: r * Wc a b - c (N-1) equals c (r-1)^2 on a resonant diagonal cell (d a = 0 and b = a), c on a non-resonant off-diagonal cell, and -c (r-1) on the two remaining cell types. (2) Every test satisfies ADV D <= v. (3) The resonance test, accept iff (b = a) agrees with (d a = 0), attains v. (4) Uniqueness: every test attaining v agrees with the resonance test on every cell with a, b < r. (5) t = 1 gives v = 2 c (r-1)^2. (6) t = 2 gives v = c (r-1) (3r-4). (7) t = r gives v = c r (r-1)^2. Finally, for r >= 3 the optimum is strictly increasing in t, so the frontier is monotone in the number of 2-torsion rates. Only the doubling map enters the counting, not the group axioms, so the same statement covers non-abelian rate groups with a |-> a * a and in fact any resonance set of size t.",
+  "novelty": "The credited #1121 proves this frontier for a cyclic rate group, where the doubling map kills t = 2 rates for even r and t = 1 for odd r, and names non-cyclic rate groups, 'where the torsion count differs', as outside its scope. This record decides every rate group at once, by showing that the whole experiment sees the group only through its doubling map, and that the optimum depends on the group only through the number t of 2-torsion rates. Three things are new beyond the parameter. First, the regime t = r, where every rate is 2-torsion: that is exactly the elementary abelian 2-group, the rate group of every deployed sponge, which the cyclic record's t in {1,2} can never reach; there the optimum is c r (r-1)^2, which is (r-1)/2 times the odd-order value and grows with the rate alphabet rather than staying fixed, and the optimal test degenerates to the plain collision test b = a, since the agreement condition is vacuous. Second, monotonicity in t, which says that elementary abelian 2-groups are the most distinguishable rate groups of a given order and odd-order groups the least, so the cyclic case the credited record settles is the favourable end of the range. Third, uniqueness of the optimal test for every t, not only for cyclic groups. Searched the credited slugs and open and closed pull requests for feedback, duplex, resonance and torsion. Of the credited records only #1121 states this frontier; the newer sponge-rate-feedback-probe-sign-reversal-frontier-exact also feeds an output rate forward, but into a fresh zero-capacity state rather than carrying the hidden capacity into the second call, and it decides the sign of one fixed test, whether the two output rates agree, against a uniform function, so it fixes neither an optimum over all transcript tests nor any dependence on the rate group. No open pull request touches either.",
+  "limitations": "Two feedback calls only, known start state (0,0), uniform random permutation in the exact weighted counting model, r >= 2 and c >= 1. The doubling map is given abstractly, as a function on the rate alphabet together with the count t of rates it kills, so the theorem does not say which values of t a group of order r can realise: for a finite abelian group t is the order of its 2-torsion subgroup, a power of 2 dividing r, and that arithmetic is not proved here. The optimum does not depend on t at r = 2, where r - 2 = 0, so the monotonicity clause is stated for r >= 3. No claim for longer feedback chains, for several squeezes per call, for keyed or secret-IV variants, for adaptive or chosen absorbs, for quantum adversaries, or for concrete Keccak parameters. Advantages are integer cleared-denominator counts; division into probabilities is arithmetic outside Lean. The result is a distinguisher frontier for the feedback mode, not a security proof for any deployed sponge.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1121",
+      "relationship": "Credited output-feedback duplex frontier for a cyclic rate group, slug sponge-feedback-duplex-torsion-frontier. Its limitations name non-cyclic rate groups, where the torsion count differs, as outside its scope; this record proves the frontier for every rate group through the 2-torsion count, adds monotonicity in that count and the elementary abelian 2-group regime, and reproves the cell law and uniqueness from scratch rather than importing them."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-duplex-inverse-probe-optimal-advantage.json",
+      "relationship": "Credited two-call duplex distinguisher with one targeted inverse query. That adversary chooses the second absorption and queries the inverse permutation; here the squeezed block is reabsorbed with no choice, so the second input is a function of the first output and the frontier is governed by resonance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/three-block-squeeze-optimal-advantage-dichotomy.json",
+      "relationship": "Credited exact optimum for a three-block sponge squeeze, whose cell law depends only on equality patterns of distinct states. Cited because it is the neighbouring exact-optimum record on the same ladder; feedback makes the second input depend on the first output, which that model has no analogue for."
+    }
+  ],
+  "research_direction": "Summit T2.5 sponge distinguishers: output-feedback duplexing, and how its frontier depends on the rate group.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-feedback-duplex-torsion-frontier.json",
+        "title": "T2.5: exact optimal advantage of output-feedback duplex sponge, 2-torsion resonance frontier, unique optimal test",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The record whose stated open case this answers; its model is restated with the rate group's doubling map left general, and its theorem is not imported.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-22."
+      }
+    ],
+    "discovery_basis": "The transcript law, the four cell gains and the optimum were checked against full enumeration of every permutation and both hidden capacities: for cyclic rate groups at (r,c) = (2,2), (3,2), (4,2), (2,3) and (3,3), for elementary abelian 2-groups at (2,2), (4,2) and (2,3), where the doubling map is identically zero and t = r, and for an arbitrary doubling map at (3,2) that belongs to no group, which is what showed that the group axioms never enter. Every case matched with no exception, including the optimum c (r-1) (r + t (r-2)) at t = 4 for r = 4. The gains of each row sum to zero, which is the normalisation check and says that the first squeeze alone is exactly uniform, so all of the advantage comes from the second call. Proof written from scratch against the pinned Mathlib, verified locally with Lean 4.36.0: exit 0, no warnings, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-feedback-duplex-resonance-count-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-feedback-duplex-resonance-count-frontier.json --lean with the track-pinned tools (Policy v7). No dependencies. Imports: Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith. Selected theorem sponge_feedback_duplex_resonance_count_frontier; the development also proves Fbk.W_res, Fbk.W_non, Fbk.gain_eq, Fbk.optV_eq, Fbk.adv_res_test and Fbk.adv_eq_forces. Local Lean 4.36.0 against the pinned Mathlib: exit 0, no warnings, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the open case in the credited record's limitations, saw that the experiment depends on the rate group only through its doubling map, derived the cell law and the optimum for an arbitrary resonance count, proved uniqueness and monotonicity, identified the elementary abelian 2-group regime that deployed sponges live in, checked everything by full enumeration, and wrote the Lean development from scratch. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
