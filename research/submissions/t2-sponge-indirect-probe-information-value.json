@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: exact information value of an indirect sponge preimage probe, closing #2047's open point: gain (q+1)M*(N-M-1)_q one way, exactly zero the other",
+  "claim": "Selected theorem sponge_indirect_probe_information_value, in exactly the one-block sponge preimage model of the credited records t2-sponge-preimage-probe-exact-frontier (#1073) and sponge-preimage-indirect-probe-frontier (#2047): a uniform random permutation on N = R*C rate-by-capacity states, R one-block message inputs, C target outputs, a state written (N, M, T) for unrevealed states, unprobed message inputs and unprobed targets, and values counted as numbers of successful outcome sequences (success probability times (N)_q). The theorem is stated over pinned-library constants only, for any F satisfying that game's Bellman equations for direct probes, and proves four things. (1) The optimum in closed form at every reachable state: for q <= min(M,T) and M + c = N with T <= M, F q N M T + (c).descFactorial q = (N).descFactorial q, so exactly (N - max(M,T))_q outcome sequences fail. (2) The exact information value of an indirect opening probe in the direction that cannot kill the larger side (T <= M, a forward probe off the message inputs): with that probe and then q'+1 optimal probes the value is exactly (N - q' - 1) times the direct optimum with q'+1 probes plus (q'+1)*M*(c')_{q'}, where M + c' + 1 = N; dividing by (N)_{q'+2} this is a gain in probability of exactly (q'+1)*M*(N-M-1)_{q'} / (N)_{q'+2} = q*M*(N-M-1)_{q-1} / (N*(N-q)*(N-1)_{q-1}) with q = q'+1. (3) In the other direction (T+1 <= M, a probe that can kill a target of the larger side) the value is exactly (N - q) times the direct optimum, so the gain is exactly zero. (4) At the sponge start state (N = R*C, M = R, T = C, C <= R) the gain of (2) is a positive number of outcome sequences for every q'+2 <= C. Standard axioms only; in fact only propext and Quot.sound.",
+  "novelty": "The credited #2047 proves that indirect probes never raise the optimum (the optimum with them equals the direct optimum) and that an indirect opening is strictly worse for q <= min(R,C) and ties otherwise, and its limitations state that the exact information value of an indirect probe is 'shown only by the single witness info_witness, not proved in general'. This record proves it in general and in closed form, and separates the two directions exactly: the probe that cannot kill the larger side is worth exactly q*M*(N-M-1)_{q-1}/(N*(N-q)*(N-1)_{q-1}) in probability, while the probe that can kill it is worth exactly nothing. Two steps are new to the track. First, the closed form of the direct optimum at every reachable state, not only at the start state: #1073 and #2047 price the start state, and #2047's no-help argument is stated at the start state as its limitations note. The closed form shows the optimum depends on the state only through max(M,T), which is what makes the one direction free of charge and the other worthless. Second, the exact value identities, proved as counting identities over descending factorials with no division. The positive gain is attained, so the bound is sharp. Prior-art search over open and merged pq-theory PRs on 2026-12-22 for indirect probes, probe information value and sponge preimage probes found #2047 as the only record on indirect probes and nothing on their exact value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-preimage-indirect-probe-frontier.json",
+      "relationship": "Credited #2047: indirect probes never help, strict for q <= min(R,C) and a tie otherwise, with the exact information value left open in its limitations. Its model and Bellman equations are restated verbatim here, as hypotheses on an arbitrary F; none of its lemmas is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-preimage-probe-exact-frontier.json",
+      "relationship": "Credited #1073: the direct-probe frontier at the sponge start state, with the optimal direction by rate against capacity. This record generalizes its optimum to every reachable state, which is what the value identities need."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1139",
+      "relationship": "Credited capacity-matching preimage frontier in the same family; a different split of the same game, cited by #2047 as prior art and not used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-duplex-inverse-probe-optimal-advantage.json",
+      "relationship": "Credited duplex inverse-probe advantage: inverse queries in a duplex distinguisher, a different game; no overlap with the preimage-search probe value priced here."
+    }
+  ],
+  "research_direction": "Summit T2.5: sponge preimage probe budgets -- the exact worth of an indirect probe in the credited one-block game.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/sponge-preimage-indirect-probe-frontier.json",
+        "title": "T2.5: indirect probes never help one-block sponge preimage search (closing #1073's direct-probe limitation): strictly worse iff q <= min(R,C), tie otherwise",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The record whose open point this answers; its model and Bellman equations are restated here as hypotheses and its theorem is not imported.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-22."
+      }
+    ],
+    "discovery_basis": "Solving the Bellman recursion by hand showed the direct optimum at a state (N, M, T) with q <= min(M, T) is 1 - (N - max(M,T))_q/(N)_q, so it depends on the state only through max(M,T). An indirect probe removes one unrevealed state and may lower one side. Lowering the smaller side leaves max(M,T) alone, so the whole probe is pure gain; lowering the larger side costs exactly what it gains. Both values were computed by exact Bellman search over all R, C <= 7 and every budget before formalization, and they matched the closed forms with no mismatch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-indirect-probe-information-value.json",
+    "reproduce": "pnp check research/submissions/t2-sponge-indirect-probe-information-value.json --lean with the track-pinned tools (Policy v7). No dependencies. Imports: Mathlib.Data.Nat.Factorial.Basic, Mathlib.Tactic.Linarith, Mathlib.Tactic.Ring. Selected theorem sponge_indirect_probe_information_value; the development also proves IndProbe.D_closed_core, IndProbe.XF_value, IndProbe.XF_gain, IndProbe.XI_value and IndProbe.D_unique. Local Lean 4.36.0 against the pinned Mathlib: exit 0, no warnings, axioms propext and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the open point in the credited record's limitations, solved the Bellman recursion in closed form at every reachable state, derived and verified the two exact value identities by Bellman search, and formalized the whole result in Lean.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One-block messages, classical adaptive probes and a uniform random permutation, as in the credited records; nothing is claimed for Keccak-f[1600]. Values are exact counts of successful outcome sequences in that game's sequential conditional law, not a measure-theoretic construction. The value identities cover an indirect probe used as the opening probe, with q+1 <= T, which is the regime where #2047 proves it strictly worse; for q >= min(M,T) both directions are worth nothing, which follows from #2047's tie and is not restated here. The equal-sides case T = M has no worthless direction: both probes are worth the gain of (2), and the record states only T <= M for (2) and T + 1 <= M for (3). Multi-block messages, keyed sponges and quantum queries are not covered."
+}
