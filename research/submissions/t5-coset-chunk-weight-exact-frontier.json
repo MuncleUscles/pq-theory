@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Coset-chunk recombination weights are all (-1)^(c-1)/c: exact frontier",
+  "claim": "Let w be a primitive (c*m)-th root of unity in a field K, s nonzero, c and m positive, splitting the coset s*<w> into c chunks of m points in the pinned ArkLib CosetChunks formalization (chunk polynomials Z_j, Lagrange chunk factors L_i, recombination weights, chunk interpolants and masks). The theorem proves the complete exact weight frontier in nine parts. Every chunk weight equals the same closed form (-1)^(c-1)/c, depending only on the number of chunks c and not on the chunk index, the coset shift s, the root w or the chunk size m. Every weight ratio in the mask definition is therefore 1: the last mask is exactly the unweighted negative sum of the other masks, and masked recombination holds with the unweighted mask. Each chunk polynomial Z_j has degree exactly m. Each chunk factor L_i is exactly the common weight (-1)^(c-1)/c times the product of the other chunk polynomials, and has degree exactly (c-1)*m. The chunk factors form a partition of unity, sum_i L_i = 1. The chunk points partition the coset: distinct chunk/position pairs give distinct points. Finally, for every Q of degree below c*m, Q is exactly the sum of L_i times its chunk interpolants. A verifier recombining quotient openings over a coset domain therefore needs only the single scalar (-1)^(c-1)/c, the same for every chunk.",
+  "novelty": "The mechanism is a derivative computation. Writing zeta = w^m, a primitive c-th root, the weight of chunk i is the inverse of the product over j != i of (zeta^i/zeta^j - 1). The numerator product of the differences zeta^i - zeta^j is the derivative of X^c - 1 at zeta^i computed from its factorization into linear factors, giving c*zeta^(i*(c-1)); the denominator product of the zeta^j over j != i is zeta^(c*(c-1)/2)/zeta^i, and the triangular power of a primitive root is exactly (-1)^(c-1), by the parity dichotomy on c. The quotient collapses to c*(-1)^(c-1) with every trace of i, s, w and m cancelling, which is why the weight depends only on c. Upstream ArkLib proves only that the weight is nonzero and defines the mask with weight ratios; the closed form, the equality of all weights, the unweighted mask and masked recombination, the exact degrees of Z_j and L_i, the partition of unity and the recombination form are proved here in one root statement over the pinned definitions Polynomial.CosetChunks.chunkWeight, chunkZ, chunkL, chunkInterp, mask and point. Exactness matters for quotient recombination over Reed-Solomon coset domains: the verifier scalar is not merely nonzero but a single explicit constant shared by all chunks, and masking needs no weight bookkeeping at all.",
+  "prior_art": [
+    {
+      "reference": "ArkLib Data/Polynomial/CosetChunks.lean (pinned stack)",
+      "relationship": "Defines point, chunkZ, chunkL, chunkInterp, chunkWeight and mask, and proves the indicator evaluation of chunk factors, recombination from chunk interpolants, masked recombination with weight ratios, degree bounds and chunkWeight_ne_zero. It does not compute the weight: the closed form (-1)^(c-1)/c, equality of all weights, the unweighted mask, exact degrees and the partition of unity are proved here."
+    },
+    {
+      "reference": "pq-theory #2217 (closed, unmerged): exact barycentric power-domain frontier, weights omega^i/n",
+      "relationship": "Nearest neighbour in shape: Lagrange-type weights on a power domain. Those weights depend on the node index i through omega^i and concern barycentric interpolation on the full domain; here the chunk recombination weight is independent of the chunk index, the shift, the root and the chunk size, and the mask cancellation is unweighted. Neither statement implies the other."
+    },
+    {
+      "reference": "pq-theory #2240 (closed, unmerged): barycentric moment spectrum exact frontier",
+      "relationship": "Moments of barycentric weights on a power domain. No chunk decomposition, no recombination weight closed form and no mask statement appear there."
+    },
+    {
+      "reference": "pq-theory #28 (merged): m-to-1 Reed-Solomon coset-folding proximity gaps and strong folding MCA",
+      "relationship": "Coset folding proximity gaps for Reed-Solomon codes. The present result is the exact algebraic recombination law for splitting a quotient over coset chunks, with the common weight computed in closed form; it makes no proximity-gap claim and is not a special case of folding soundness."
+    },
+    {
+      "reference": "pq-theory #2994 (closed, unmerged): roots-of-unity coset domain exact frontier, range iff x^n = s^n",
+      "relationship": "Characterizes a roots-of-unity coset as a set. Here the coset is partitioned into chunks and the recombination weights, masks, factor degrees and partition of unity are computed exactly; set characterization alone gives none of these scalars."
+    },
+    {
+      "reference": "pq-theory #430 (closed, unmerged): Lagrange-dual parity-check characterization, 1/|K| soundness",
+      "relationship": "Lagrange duality for Reed-Solomon parity checks with a 1/|K| soundness scalar. Different scalar, different object: no chunk factors, weights or masks."
+    },
+    {
+      "reference": "Mathlib IsPrimitiveRoot.prod_pow_sub_one_eq_order and X_pow_sub_C_eq_prod (pinned stack)",
+      "relationship": "The product of (zeta^k - 1) over nontrivial powers and the factorization of X^c - 1. Used as ingredients; the chunk-weight collapse, triangular-power sign and all recombination consequences are proved here."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon coset-domain quotient chunking: exact recombination weights and masks",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formulated by reading the pinned ArkLib CosetChunks definitions and asking for the closed form of chunkWeight, which upstream only proves nonzero. Screened pq-theory open, closed and merged titles for CosetChunks, chunkWeight, coset chunk quotient, chunk interpolation recombination, quotient chunk weight and Lagrange chunk factor: zero hits. Nearest items are the unmerged barycentric weight pieces #2217/#2240, whose weights depend on the node index, and merged coset-folding proximity #28. No external proof of this claim was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-coset-chunk-weight-exact-frontier.json",
+    "reproduce": "Check CosetChunkWeights.cosetChunk_weight_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream ArkLib and Mathlib names. Local check used Lean 4.36.0 with -DmaxHeartbeats=2000000 against the pinned ArkLib stack; axioms are propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original theorem statement and proof: derivative computation of the chunk-weight product, triangular-power sign of a primitive root, collapse of the weight to (-1)^(c-1)/c, unweighted mask and masked recombination, exact chunk factor degrees and partition of unity."
+  },
+  "limitations": "The field, root, shift and sizes satisfy the upstream hypotheses exactly: w is a primitive (c*m)-th root of unity, s is nonzero and c, m are positive; without primitivity the chunk points need not be distinct and the weight product need not collapse, and in characteristic dividing c no such primitive root exists, which the statement records as (c : K) nonzero. This is the exact algebraic recombination law for the pinned chunk decomposition: no proximity-gap, list-decoding, zero-knowledge or protocol soundness claim is made, and the interpolant degree bound and indicator evaluation taken from upstream are used only as anchors for the recombination form. The mask closed form is stated for the pinned mask definition; other masking conventions are not treated."
+}
