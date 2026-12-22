@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: adjoining an ancilla scales every outcome weight by exactly its trace: preserved iff trace 1, zero iff trace 0",
+  "claim": "Establishes the exact ancilla-trace dichotomy of the pinned runtime combinator Quantum.QuantumRuntime.addRegister (VCVio.Quantum.Comp.Combinators), the Init-to-Init' step of ePrint 2025/2166 p.51, on Summit T1: for every runtime R, adjoined register G prepared in a substate sigma, program, input substate and leaf p, the outcome weight of p against the enlarged runtime (trace of Quantum.QuantumRuntime.jointPost) equals sigma.matrix.trace times its weight against R; the weight is preserved if and only if sigma.matrix.trace = 1 or it was already 0, and it vanishes if and only if sigma.matrix.trace = 0 or it was already 0. Upstream proves only trace-one preservation of outcome laws; the exact scaling factor and both sharp thresholds show a subnormalized ancilla (lossy preparation, truncated purification, postselected coins) scales every forgery/collision/extraction weight uniformly by its trace, so bounds transport across the adjoining step only after division by that trace.",
+  "novelty": "Upstream VCVio.Quantum.Comp.Combinators defines Quantum.QuantumRuntime.addRegister and proves simulation by partial trace, lossless-step preservation, and outcome-law preservation under the hypothesis sigma.matrix.trace = 1 (outcomeLawWith_addRegister), but no converse, scaling factor, or zero-trace annihilation. Anonymous pq-theory search (open+closed+merged, 2026-12-20) returned 0 for addRegister, outcomeLaw_addRegister, ancilla trace, subnormalized ancilla, added register outcome, trace scaling outcome law and jointPost trace scaling. The new content is the two-sided threshold: exact trace scaling of every leaf weight, preservation iff trace 1, vanishing iff trace 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+      "relationship": "Supplies pinned Quantum.QuantumRuntime.addRegister, simulation_addRegister and the trace-one outcome-law preservation whose exact converse and scaling are proved here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "The Init-to-Init' adjoining step (p.51) whose outcome-weight accounting this exact trace scaling completes."
+    }
+  ],
+  "research_direction": "Summit T1 QROM library: exact outcome-weight accounting for adjoining an ancilla register to a runtime",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (Quantum Comp Combinators)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies pinned Quantum.QuantumRuntime.addRegister, simulation_addRegister and the trace-one outcome-law preservation whose exact converse and scaling are proved here.",
+        "priority_evidence": "Pinned library module VCVio.Quantum.Comp.Combinators at de1c84d6 in Policy v7 stack."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions",
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "relationship": "The Init-to-Init' adjoining step (p.51) whose outcome-weight accounting this exact trace scaling completes.",
+        "priority_evidence": "ePrint 2025/2166 (Chiesa-Di-Hu-Zheng), Init-to-Init' adjoining step, p.51."
+      }
+    ],
+    "discovery_basis": "Upstream outcomeLawWith_addRegister assumes trace one with no converse; applying the simulation intertwining equation to the product input and taking traces yields the exact scaling factor for arbitrary subnormalized ancillas."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-ancilla-trace-exact-scaling.json",
+    "reproduce": "Run pnp check research/submissions/t1-ancilla-trace-exact-scaling.json --lean under Policy v7. Select AncillaTraceExact.result; conjuncts are exact trace scaling, preservation iff trace 1, vanishing iff trace 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization: trace preservation of the amplified partial trace, simulation intertwining applied to the product input, exact scaling identity and both dichotomies."
+  },
+  "limitations": "Leaf-weight (joint post-state trace) scaling for the addRegister combinator only: outcome laws follow by summing leaf weights, but no claim is made about registers that ports act on nontrivially or about trace-one preservation beyond the stated dichotomy."
+}
