@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 exact over-rate Keccak squeeze frontier: every byte past the 200-byte state is zero, sharp at rate 200 (formal)",
+  "claim": "Over pinned VCVio@27feb655 Keccak (VCVio.Algorithms.Keccak.squeeze / squeezeXof), the theorem proves the exact 200-byte squeeze frontier in one statement: (1) for every state array s with s.size <= 25 and every output index i >= 200 below the requested length, (squeeze s n).data[i]! = 0; (2) for every rate > 200, every block count m, block j < m and offset k < rate - 200, the multi-block XOF output byte at position j*rate + 200 + k of squeezeXof s rate (m*rate) is 0, so an over-rate sponge emits rate-200 deterministically known zero bytes in every block regardless of the state (a probability-1 sponge distinguisher at those positions, where a random oracle would output zero with probability 2^-(rate-200) per block); (3) sharpness: some 25-lane state has (squeezeXof s 200 200).data[199]! = 0xFF, so 200 is the exact threshold, not an artefact of the proof.",
+  "novelty": "Collision check 2026-12-22 against all 400 open pq-theory PR titles: the only squeeze title is #3013 (two-instance interleaved squeeze cross-repeat law); no title mentions an over-rate, rate-201, byte-200, zero-tail or known-zero-byte result. The closest pinned-code defects are #2885 (absorb at rate 0 erases input) and #2984 (rotl64 amount cliff past 64); neither covers the squeeze side or the 200-byte state-width threshold. Credited records pnp list 0 50 contain no squeeze/absorb frontier (closest is the abstract sponge capacity birthday distinguisher pr-11). The new content is the general all-rates/all-blocks zero position law plus the rate-200 sharpness witness over the pinned definitions.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2885 (open): VCVio Keccak absorb erasure defect at rate 0",
+      "relationship": "Same pinned sponge code, opposite end of the rate domain and the absorb side; this result is the squeeze side at rates above the 200-byte state width, with a general block-position law and sharpness at rate 200."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3013 (open): two-instance interleaved sponge squeeze cross-repeat law",
+      "relationship": "Abstract squeeze combinatorics for two instances; it does not address the pinned VCVio squeeze/squeezeXof definitions, state width, or over-rate zero bytes."
+    },
+    {
+      "reference": "FIPS 202 Keccak sponge construction (rate + capacity = 1600 bits)",
+      "relationship": "Normative background: a valid Keccak sponge rate is at most 200 bytes with positive capacity. The pinned squeeze/squeezeXof impose no rate bound (squeezeXof only guards rate = 0), and this theorem formalizes exactly what breaks past 200."
+    }
+  ],
+  "research_direction": "T2.5 companion sponge distinguishers for the pinned Keccak-f[1600] sponge: exact rate-domain frontier of VCVio squeeze/squeezeXof.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned VCVio@27feb655 VCVio/Algorithms/Keccak.lean (squeeze, squeezeFullBlocks, squeezeXof definitions and docstrings) at the policy pin; searched 400 open pq-theory PR titles and credited pnp list 0 50 for squeeze/absorb/rate/zero-tail collisions on 2026-12-22. The absorb-side companion collision at rate 201 was verified by compiled evaluation only and is not claimed, because absorb's forIn loops do not kernel-reduce for decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-squeeze-overrate-zero-tail-fixed.json",
+    "reproduce": "Run pnp format on both JSON files, then pnp check research/submissions/keccak-squeeze-overrate-zero-tail-fixed.json (static) and the hosted/Docker --lean check for proof verification. Locally the identical proof body was compiled with Lean 4.36.0 against a verbatim local copy of the pinned Keccak definitions (Nat for the Mathlib Nat notation) in 0.6s with no errors or warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEC60Dc4dEf2b229B73853C17ba0B3e62A5559FA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unguarded over-rate domain in pinned VCVio squeeze/squeezeXof, formulated the exact 200-byte frontier with multi-block zero positions and rate-200 sharpness, proved it in Lean 4.36 (private size/tail/append/block-induction helpers), collision-checked open titles and credited records, and locally compiled the proof against the pinned definitions."
+  },
+  "limitations": "This is the squeeze side only: it does not formalize the absorb-side erasure at rate > 200 (verified by compiled evaluation for rate 201, inputs differing only at byte 200, but absorb's range forIn loops do not reduce in the kernel, so no decide proof exists), and it does not claim any deployed caller uses rate > 200; all pinned callers (keccak256, SHA3, SHAKE) use rates 72..168. It is a T2.5 companion distinguisher / exact rate-domain frontier for the pinned sponge code, not progress on the 6-round differential trail weight bound itself. Local Lean compilation used copied pinned definitions because the pinned Mathlib/VCVio libraries are not installed in this workspace; hosted Lean is the authoritative check."
+}
