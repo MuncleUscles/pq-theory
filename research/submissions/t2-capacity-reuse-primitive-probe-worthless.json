@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: capacity reuse between two users of one random function: a primitive probe is worth nothing, and for c>=3 every optimal test ignores it",
+  "claim": "Theorem sponge_capacity_reuse_probe_adds_nothing (Lean 4.36.0, Mathlib only, no dependencies). One uniform function F on R x C, with r = |R| rates (r >= 2) and c = |C| capacities (c >= 1). Two users and one probe address the primitive in the capacity-preserving way a sponge does: the first user reads a = rate F(m1, i) at the secret capacity i; the second user reads b = rate F(g a, j), choosing its rate by a public map g of what the first user saw, at capacity j; and the distinguisher may additionally run one primitive probe of its own, d = rate F(q a, 0), choosing its rate by a public map q of a. In the shared world j = i, in the independent world i and j are independent, and the question is whether a test on the transcript (a, b, d) can tell them apart. T a b d i j is the weight of the transcript at capacity pair (i, j) on the common scale r^3 c^2: an input repeating an earlier one forces the earlier answer, weight r on that one rate, a fresh input answers uniformly, weight 1. SH and IN are the two worlds on the common scale c^2 and ADV D is their signed difference over the cells a Boolean test D a b d accepts. The theorem proves eight things. (1) Every cell with g a /= m1 is worth exactly zero. (2) The cell law when the second user's rate repeats the first user's but the probe's does not: SH - IN = c (c-1) (r [b = a] - 1). (3) The cell law when the probe's rate repeats it too: SH - IN = (c-1) (r [b = a] r [d = a] + (c-1) r [b = a] - r [d = a] - r [d = b] - (c-2)). (4) Every test satisfies ADV D <= G r c (c-1) (r-1), where G = #{a : g a = m1}. (5) The test 'accept iff b = a and g a = m1' attains it, and it never looks at the probe answer d. (6) Every probe-free test obeys the same bound, so the optimum with the probe equals the optimum without it: the probe is worth exactly nothing. (7) For c >= 3 the optimal test is unique on the cells that matter: any test attaining the optimum accepts exactly the cells with b = a, for every a with g a = m1, whatever d is. (8) At c = 1 every cell is worth zero. In probability form the optimum is G (r-1) (c-1) / (r^2 c), which is the credited record's advantage for these addresses.",
+  "novelty": "The credited capacity-reuse record decides the optimal test on the transcript (a, b) of two users of one random function, and its limitations say in so many words: 'Two users, one exposed rate per user, no primitive oracle for the test.' This record gives the test that primitive oracle and prices it. New content: the three-variable cell law for the transcript (a, b, d) when a probe address is chosen adaptively from the first user's rate; the optimum over all tests on that larger transcript; an attaining test that ignores the probe answer; the proof that probe-free tests meet the same bound, so the two optima coincide; and uniqueness for c >= 3, which says every optimal test ignores the probe, not merely that one of them can. The reason is visible in the cell law: a probe whose rate repeats an earlier one moves weight between the cells of a fixed (a, b) but never changes the sign of a cell, and the sign is all an optimal test reads. The answer is not a formality: enumerating general public address maps found the probe strictly helping in 31 of 400 random instances, so it is the capacity-preserving shape of sponge addressing, not the probe's weakness, that makes it worthless here. That is the content of the result: the credited record's missing primitive oracle costs it nothing in the sponge case, and costs something outside it.",
+  "limitations": "The address maps are the capacity-preserving family A i = (m1, i), B(a, j) = (g a, j), P a = (q a, 0), which is how a sponge addresses its permutation: each party keeps the capacity coordinate it is given and chooses only the rate. For general public address maps the probe can strictly help, and enumeration found such instances, so no claim is made outside this family. The probe's capacity coordinate is fixed, taken as 0 without loss by relabelling the capacity alphabet, because the probing adversary does not know the users' capacity. One probe, one call per user, two users, classical queries, rate-only observation, r >= 2 and c >= 1. Random-function model, not a random permutation, as in the credited record. Uniqueness of the optimal test is claimed for c >= 3; at c = 2 the cells with g a = m1, q a = m1, b /= a and d outside {a, b} carry gain zero, so the optimal test is not unique there, and at c = 1 every cell is zero, as the theorem states. Advantages are integer cleared-denominator counts on the scale r^3 c^2; division into probabilities, and the comparison with the credited record's closed form, are arithmetic outside Lean. The credited record's general-address optimum is not reproved.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-capacity-reuse-two-user-optimal-test.json",
+      "relationship": "Credited capacity-reuse record. It decides the optimal test on (a, b) for general public address maps and names the missing primitive oracle in its limitations; this record adds that oracle in the capacity-preserving family, prices the three-variable transcript cell by cell, and does not reprove its general-address optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-duplex-inverse-probe-optimal-advantage.json",
+      "relationship": "Credited two-call duplex distinguisher with one targeted inverse query. A single user, a random permutation and an inverse query; this record has two users, a random function, a forward probe and the capacity-reuse question, so the models do not meet."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-sponge-preimage-probe-exact-frontier.json",
+      "relationship": "Credited sponge preimage probe frontier. Probes against a preimage target under a random permutation, not the detection of a shared capacity between two users."
+    }
+  ],
+  "research_direction": "Summit T2.5 multi-user sponge distinguishers: what a primitive probe is worth to a test for capacity reuse.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/pq-capacity-reuse-two-user-optimal-test.json",
+        "title": "T2.5: exact optimal test and advantage for detecting capacity reuse between two users of one uniform random function",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The record whose stated limitation this answers; its experiment is restated in the capacity-preserving family with a probe added, and its theorem is not imported.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-22."
+      }
+    ],
+    "discovery_basis": "The cell law and the optimum were checked against full enumeration of the function space R x C -> R x C for (r, c) = (2, 2), (3, 2) and (2, 3), over sampled public maps g and q: 15,264 cells, no mismatch, and in every instance the optimum with the probe equalled the optimum without it and equalled G (r-1) (c-1) / (r^2 c). The closed forms were separately checked on the integer scale for r <= 4 and c <= 4. The general-address counterexamples that show the probe can help were found by the same enumeration over random address maps."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-capacity-reuse-primitive-probe-worthless.json",
+    "reproduce": "pnp check research/submissions/t2-capacity-reuse-primitive-probe-worthless.json --lean with the track-pinned tools (Policy v7). No dependencies. Imports: Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith. Selected theorem sponge_capacity_reuse_probe_adds_nothing; the development also proves Probe.df_zero, Probe.df_nonres, Probe.df_res, Probe.optV_eq, Probe.adv_le, Probe.adv_blind_test and Probe.adv_forces. Local Lean 4.36.0 against the pinned Mathlib: exit 0, no warnings, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the primitive-oracle limitation in the credited capacity-reuse record, restated its experiment in the capacity-preserving address family, added an adaptively chosen primitive probe, priced every cell of the three-variable transcript in both worlds, derived the optimum and its attaining test, proved that probe-free tests meet the same bound and that for c >= 3 every optimal test ignores the probe, checked all of it against full enumeration of the function space, and wrote the Lean development from scratch. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
