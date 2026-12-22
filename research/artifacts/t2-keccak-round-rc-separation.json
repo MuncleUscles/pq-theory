@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.Keccak.Lanes"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact round-constant separation of the pinned VCVio Keccak round (T2)\n\nFIPS 202 section 3.3: one Keccak-f[1600] round is\n`iota rc (chi (pi (rho (theta A))))`, and `iota` xors `rc` into lane\n`(0,0)` only.  Hence two rounds at the same state agree exactly when\ntheir round constants agree: no distinct constant is masked by the\ntheta/rho/pi/chi layers, at every state and with no hypotheses. -/\nnamespace Contribution\nopen VCVio.Algorithms.Keccak\n\ntheorem result : ∀ (rc rc' : UInt64) (A : State),\n    State.round rc A = State.round rc' A ↔ rc = rc' := by\n  intro rc rc' A\n  constructor\n  · intro h\n    have h0 := congrArg State.a0 h\n    simp only [State.round, State.iota] at h0\n    exact (UInt64.xor_right_inj _).mp h0\n  · intro h\n    rw [h]\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
