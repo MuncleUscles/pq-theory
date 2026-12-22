@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: three-user keyed sponge, every block pattern: exact optima for one shared, two shared and three distinct blocks; the last two agree only at r=3, c=1",
+  "claim": "Theorem sponge_multiuser_block_pattern_optimum (Lean 4.36.0, Mathlib only, no dependencies). A keyed sponge state is a pair (rate block, capacity key) written as the single index block * c + key, with a rate alphabet of size r >= 3, a capacity of size c >= 1 and N = r * c states carrying one uniform random permutation. Three users each hold an independent uniform capacity key k0, k1, k2 in [c] and each absorbs one rate block b0, b1, b2 in [r] chosen by the adversary; user i queries the state b_i * c + k_i and sees only the rate part of the answer, giving the transcript (x, y, z); the ideal transcript is three independent uniform rate values. Counting is exact over keys, hidden output capacities and permutations, with (N-3)! divided out: a cell consistent with injectivity weighs (N-1)(N-2) when all three queries coincide, N-2 when exactly one pair coincides and 1 when the three are distinct, and an inconsistent cell weighs 0. ADV b0 b1 b2 D is the scaled signed advantage r^3 * real - c^3 * N(N-1)(N-2) of a Boolean test D on (x, y, z), written out in the statement as the sum over the experiment. With a1 = (r-1)^2 (3cr + r^2 - 4r - 2), ga = (r-1)(c r^2 - 3cr - r^2 + 2r + 2), g1 = c r^3 - 2c r^2 + 3cr - r^2 - 2, gd = 3cr - 2, K = c^4 r, V1 = K (r a1 + 3 r (r-1) max(0, ga)), V2 = K (r max(0, ga) + r (r-1) g1) and V3 = K r (r-1)(r-2) gd, the theorem proves six things. (1) When the three users share one block, every test satisfies ADV <= V1, and V1 is attained by an explicit test. (2) When exactly two users share a block, in each of the three ways b0 = b1 != b2, b0 = b2 != b1 and b1 = b2 != b0, every test satisfies ADV <= V2, and V2 is attained. (3) When the three blocks are pairwise distinct, every test satisfies ADV <= V3, and V3 is attained. (4) V1 - V2 = K * 2 r (r-1) ga when ga > 0 and K * (-(r (r-2) ga)) otherwise, so one shared block is strictly better than two in both regimes. (5) V2 < V1 and V3 <= V2, and V3 = V2 exactly when r = 3 and c = 1. (6) No block pattern beats one shared block: ADV b0 b1 b2 D <= V1 for all blocks and all tests. The development proves the other difference too, as MixPat.V2_sub_V3: V2 - V3 equals K r (r-1)(c r^3 - 4c r^2 + 6cr - 2 r^2 + 4r - 4) when ga > 0 and K r (r-1)(c r^3 - 5c r^2 + 9cr - r^2 + 2r - 6) otherwise. The development also proves ga > 0 exactly when 4 <= r and 2 <= c, which is what makes the two regimes in (4) and (5) the only ones, and ga != 0 for every r >= 3, by a divisibility argument that forces r to divide 2.",
+  "novelty": "The credited #1633 settles two users with distinct blocks and states in its limitations that 'U >= 3 users with mixed block patterns are not decided'; the credited #658 fixes one common block for all users and excludes adversarially chosen distinct blocks. This record decides the first open case of that gap, U = 3, for every block pattern at once. New content: the exact weighted transcript law for three keyed users of one permutation under an arbitrary block map, obtained by splitting each state index into its block and its key so that a query coincidence factors into a block coincidence and a key coincidence; the resulting reduction of the whole experiment to five transcript classes against five block-pattern shapes, with all twenty-five class margins in closed form; the three optima V1, V2, V3, each proved to be both an upper bound and attained; the exact value of each comparison in both regimes of ga; and the frontier, that the two-shared and three-distinct optima coincide exactly at r = 3, c = 1 and nowhere else. The ordering also extends #1633's U = 2 finding in the expected direction: there, one common block beats distinct blocks for r >= 3 with a tie at r = 2, and here V1 - V2 vanishes only at r = 2, which lies outside the claimed range, so for three users reusing a block is strictly better for every shape claimed. Searched open and closed pq-theory pull requests for 'multi-user keyed sponge', 'three users sponge', 'sponge block pattern', 'chosen blocks multi-user', 'keyed sponge users blocks' and for sponge submissions opened since 2026-12-18, and listed the credited submission slugs; nothing covers three or more users with chosen block patterns.",
+  "limitations": "Exactly three users, one absorbed block and one squeezed rate value each, independent uniform capacity keys, one uniform random permutation in the exact weighted counting model, r >= 3 and c >= 1. The case r = 2 is not claimed: there the one-block and two-shared optima coincide, which is the boundary #1633 already reports for two users. No claim for U >= 4 users, for blocks chosen adaptively from earlier users' outputs, for several absorbs or squeezes per user, for unknown or random blocks, for secret IV or other keying, for quantum adversaries, or for concrete Keccak parameters. The optimal test is exhibited and shown to attain each optimum; uniqueness is not claimed. Advantages are integer cleared-denominator counts; division into probabilities is arithmetic outside Lean. The comparison with #1633's and #658's published values is prose, not Lean: neither of those results is re-proved here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1633",
+      "relationship": "Credited two-user keyed sponge with distinct public blocks, slug two-user-sponge-block-choice. Its limitations state that U >= 3 users with mixed block patterns are not decided; this record decides U = 3 for every block pattern with its own counting, and does not re-prove its two-user law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/658",
+      "relationship": "Credited multi-user keyed sponge with one common public block, slug pq-theory-t25-multiuser-keyed-sponge. It covers only the all-shared pattern and excludes adversarially chosen distinct blocks; its U = 3 common-block case is the pattern whose optimum V1 is proved here from scratch, and its published values are not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/three-block-squeeze-optimal-advantage-dichotomy.json",
+      "relationship": "Credited record on one user squeezing three blocks from one permutation, with cell counts c^3, c^2(c-1), c(c-1)(c-2) and a sign dichotomy at r = 2. Closest neighbour in method: the same exact weighted counting and the same three-pattern split, but one user with successive squeezes rather than three keyed users with chosen blocks, so neither its model nor its optimum applies here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/726",
+      "relationship": "Closed, never-judged PR on u users with pairwise distinct capacities sharing one permutation. Distinct capacities rather than chosen blocks, so a different question; listed because it is the other multi-user record in this corner."
+    }
+  ],
+  "research_direction": "T2.5 companion distinguishers: multi-user keyed sponges with adversarially chosen blocks.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/two-user-sponge-block-choice.json",
+        "title": "T2.5: two-user keyed sponge, distinct public blocks: exact transcript law, optimal advantage r(r-1)c^2 N (N-2)! via the collision-free test (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The record whose stated open case this answers; its model is restated for three users and extended to arbitrary block patterns, and its theorem is not imported.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-22."
+      }
+    ],
+    "discovery_basis": "The transcript law was checked against full enumeration of every permutation, key triple and output triple for (r, c) = (2, 2), (3, 2) and (2, 3) with no mismatch, which fixes the cell weights and the consistency condition. The optimum for each of the five block-pattern shapes was then computed exactly for r = 2..8 and c = 1..8 and matched the closed forms V1, V2 and V3 with no exception, and the sum of all margins over a pattern was checked to be zero, which is the normalisation test. The two comparisons and the sign conditions were confirmed symbolically before formalization. Proof written from scratch against the pinned Mathlib, verified locally with Lean 4.36.0: exit 0, no warnings, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-multiuser-sponge-block-pattern-optimum.json",
+    "reproduce": "pnp check research/submissions/t2-multiuser-sponge-block-pattern-optimum.json --lean with the track-pinned tools (Policy v7). No dependencies. Imports: Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith. Selected theorem sponge_multiuser_block_pattern_optimum; the development also proves MixPat.wcell_one, MixPat.wcell_mix, MixPat.wcell_mix02, MixPat.wcell_mix12, MixPat.wcell_dist, the five optV lemmas, MixPat.V1_sub_V2, MixPat.V2_sub_V3 and MixPat.V3_eq_V2_iff. Local Lean 4.36.0 against the pinned Mathlib: exit 0, no warnings, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the open case in the credited two-user record's limitations, built the three-user model with an arbitrary block map, found the block-and-key factorisation of a query coincidence, derived the twenty-five class margins and the three optima, proved the ordering and the frontier, checked everything by exact enumeration, and wrote the Lean development from scratch. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
