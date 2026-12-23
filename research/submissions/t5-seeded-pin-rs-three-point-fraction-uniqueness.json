@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Seeded Reed–Solomon pinning on ArkLib: weighted list bounds, canonical fractions and an exact seed-pair threshold",
+  "claim": "RSPin.seeded_pin. Let B ⊆ F be finite fields, q = |F|, and take any n distinct evaluation points in B. Fix w > 0 arbitrary B-words U_i, indexed from 0, and an arbitrary F-word b. A uniform seed of m pairs (y_j,a_j) in F² gives z_i(X) = Σ_{j<m} y_j a_j^i X^j. Take the entire ArkLib Code.closeCodewords list for b + Σ z_i U_i in ReedSolomon.code of dimension parameter N = k+r at Hamming radius n−t. A decoder fails if on its full agreement set S the rows have no common B-solution of weight r: D ≠ 0, deg D ≤ r, deg P_i < k+r, D U_i = P_i at every point of S, including zeros of D.\n\nWrite c = q+(w−1)(q−1). For m ≤ r+1, N ≤ L, L+m ≤ t ≤ n and t ≥ k+3r, the sum over ALL seeds and ALL failing decoders of binom(|S|−m,L) is at most c^m binom(n,L+m). Hence the bad-seed count times binom(t−m,L) has this bound, and the probability is at most (c/q²)^m binom(n,L+m)/binom(t−m,L). In particular m=r+1, L=N gives the pin with sample size k+2r+1. At t=n (for N+m ≤ n and k+3r ≤ n) the count is at most c^m by taking L=n−m.\n\nOn ≥k+2r points any solvable tuple has a unique monic-denominator representative at a least weight l: all solutions at any d ≤ r are exactly its multiples by nonzero e with l+deg e ≤ d. Two individual fractions even on different supports coincide by cross multiplication if their overlap has ≥k+2r points.\n\nFor w ≤ |B| one tuple with b=0 has no common solution on any k+2r+1 or more sites. Simultaneously for all such thresholds t ≤ n and m ≤ r+1 its bad seeds are exactly those with y_j=0 or a_j in a fixed (w−1)-set for every j, numbering c^m. These seeds annihilate the sum even with arbitrary site weights instead of X^j. Thus for n ≥ max(k+3r,k+2r+1) the full-agreement worst case is exact, and every m<r+1 strictly exceeds the (c/q²)^(r+1) target on this instance.",
+  "novelty": "Anthropic already proves the three-point lemma, descent, Pascal count and adaptive seeded pin. The extension replaces its per-pair wq bound by the attainable c=wq−w+1. At most w−1 exceptional moments have q amplitude choices rather than one, so their excess cost is q−1 each. The same factor is necessary: take U_i = h_i X^(k+r) where h has w−1 distinct base-field roots and coefficients h_i. Large agreement forces the multiplier of X^(k+r) to vanish as a polynomial, not just at the sampled sites. This gives one exact witness for every truncation and a strict seed-length separation, not just the all-zero-amplitude lower bound.\n\nThe proof pulls ArkLib codes back to samples, uses CompPoly's degree-space basis for dimension descent, and starts from any L ≥ N coordinates. Distinct codewords in one list cannot charge the same enlarged sample. This yields a family of weighted bounds on simultaneous decoder multiplicity, not just an existential exceptional-seed estimate. Varying L is essential to recover the exact full-agreement constant without a binomial loss. A simultaneous Bezout reduction also classifies the entire common solution family, retaining equations at denominator zeros.\n\nUnlike deterministic two-word multiplier windows or whole-support rational pencil pinning, the input rows are unrelated, the challenge couples all rows via independent moment pairs per degree, and the denominator comes from the full row span, not two pencil secants. The domain is arbitrary rather than sampled as in #540.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/seeded-polynomial-pin",
+      "relationship": "Anthropic's Theorem 1 and Lean development are the direct source. The reference gives (w/q)^(r+1) times the sharp rigid-set ratio for full-field seeds. Here both the per-pair count and the weighted list conclusion change; a common minimal solution and matching seed thresholds are proved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/540 — t5-random-rs-polynomial-batching (179c8a397d0dab638a24c599783f28b5a1cd8c48)",
+      "relationship": "Independent polynomial masks and scalar-list packing on good random domains give polynomial lifting. Here the randomness is two field elements per degree across all rows; the conclusion on arbitrary domains is rational and the count is over the whole failing list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/99 — rs-polynomial-multiplier-window (88a540d8f250725d6f4bdb7ff7d31ddcae0c2233)",
+      "relationship": "Characterizes a deterministic two-word system h,fh in a degree window. The seeded pin instead starts with independent choices of row words and deduces a simultaneous denominator from an entire subspace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/94 — rs-multiplier-system-exact-joint-list-mass (aebaf6676e90454fe3d4da0f246c379f41d240a4)",
+      "relationship": "Lists and masses for prescribed polynomial multiples of a single word. Here sample incidence is over seeds and moving RS lists, with a rigidity condition and a shifted binomial charge rather than a deterministic list bijection."
+    },
+    {
+      "reference": "Sunghyeon Jo, Reed–Solomon Mutual Correlated Agreement Beyond the Johnson Radius, https://eprint.iacr.org/2026/1432",
+      "relationship": "Scalar correlated-agreement antecedent for the rigid-set counting step as credited in the seeded pin. This proof uses a polynomial denominator space and arbitrary starting sample dimension."
+    },
+    {
+      "reference": "Ames, Hazay, Ishai and Venkitasubramaniam, Ligero: Lightweight Sublinear Arguments Without a Trusted Setup, https://eprint.iacr.org/2022/1608",
+      "relationship": "Motivates the row combination and column agreement model. The result here is about seeded polynomial combinations, not the scalar test or an implementation of Ligero."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+      "relationship": "ReedSolomon.code, Code.closeCodewords and the evaluation and agreement interfaces are used directly. CompPoly@ab99722d supplies monomialBasisOfDegreeLT and finrank_degreeLT_n through ReedSolomon.lean."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon coding theory and proximity gaps — seeded polynomial combinations and simultaneous RS agreement lists",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/seeded-polynomial-pin",
+        "title": "The seeded pin: a single-use commitment with more bits per query — Lean proofs for the seeded pin",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "Direct adaptation under CC0-1.0 of the MIT/CC0-1.0 reference. ThreePointLemma, SeededPolynomialPin, MomentSeedCount and RigidSetCount supply substantial proof text and methods: least weight, span, descent, induction on seed fibres, extension and deletion counting. The joint factor theorem, refined count, ArkLib sample and list argument and sharp converse extend those proofs.",
+        "priority_evidence": "Public crypto-notes commit a9d52cd52f439085d5bcb306a8c318cd258878e9, seeded-polynomial-pin README and accompanying Theorem 1. No claim to originate the pin."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+        "title": "ArkLib finite-domain Reed-Solomon codes and list decodability",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The list is ArkLib's Hamming ball intersected with its RS code. Rigidity uses the same code on subtype domains. The pinned polynomial coefficient interface and CompPoly monomial basis connect seeds to the dimension argument.",
+        "priority_evidence": "Policy v7 baseline ArkLib@08dd9464, ReedSolomon.lean and ListDecodability.lean, importing CompPoly@ab99722d."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/1432",
+        "title": "Reed–Solomon Mutual Correlated Agreement Beyond the Johnson Radius",
+        "authors": [
+          "Sunghyeon Jo"
+        ],
+        "relationship": "Scalar antecedent of the combinatorial count, cited via the seeded-pin exposition. No external theorem is assumed in the proof.",
+        "priority_evidence": "Cryptology ePrint Archive 2026/1432, credited for the scalar counting idea in the seeded pin."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/1608",
+        "title": "Ligero: Lightweight Sublinear Arguments Without a Trusted Setup",
+        "authors": [
+          "Scott Ames",
+          "Carmit Hazay",
+          "Yuval Ishai",
+          "Muthuramakrishnan Venkitasubramaniam"
+        ],
+        "relationship": "Foundational row-combination test motivating seeded pinning. The extension studies agreement lists only and does not formalize the larger protocol.",
+        "priority_evidence": "Cryptology ePrint Archive 2022/1608, also cited in the seeded pin introduction."
+      }
+    ],
+    "discovery_basis": "Compared the specified seeded-pin proof, pinned ArkLib code and list interfaces, and merged multiplier and batching results. The new claims are relative to those references, not a claim of literature-wide priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-seeded-pin-rs-three-point-fraction-uniqueness.json",
+    "reproduce": "Run pnp check research/submissions/t5-seeded-pin-rs-three-point-fraction-uniqueness.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0. No credited proof dependencies."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty directed the extension. With AI assistance, the cited Anthropic proof was adapted to ArkLib, the joint factor classification and weighted list bound were proved, and matching seed-count witnesses were constructed and checked."
+  },
+  "limitations": "The solution is a tuple of fractions after clearing a denominator, not necessarily polynomial rows. Uniqueness is for the least monic tuple and rational values, not all representatives. RSPin.seeded_pin is stated over finite fields B ⊆ F (lifting internally to AlgebraicClosure F via helper RSPin.span_denominator and descending back to B). The count uses uniform independent full-field pairs, fixed words and offset, and consecutive powers from 0 for m ≤ r+1. The lower witness works for w ≤ |B|. Minimality compares against the full-agreement error in this seed family, not every generator or a lower bound on random bits for all tests. The upper bound can exceed one as a probability estimate and is not claimed tight at partial agreement. This is not a proof of general RS MCA, protocol security, or an efficient decoding algorithm."
+}
