@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Reed-Solomon agreement from WHIR openings with one sampler charge per OOD reply",
+  "claim": "Opening.result fixes a finite field F, a finite domain of size N and an ArkLib ProductEncoding E of message length 2^c. Write D = 2^c - 1. If each message of a finite list L agrees through E with a common word on at least a positions and a^2 > ND, then |L| ≤ floor(N(a-D)/(a^2-ND)), with natural subtraction. This supplies a list budget for the following opening bound, which also works for any fixed L and n ≥ |L|.\n\nFor a finite OutOfDomainSample P with CollisionBound, the fraction of challenges z in Z where two distinct list messages have equal inner products at every weight is at most d = P.collisionProbBound n = choose(n,2) P.maxCollisions / |Z|. The theorem also gives the certificate directly for monomial, powMultilinear and novelBasis on E.dom (with an independent basis prefix), and for the equality tensor sample.\n\nDraw z, a position challenge x and b batch seeds uniformly and independently from nonempty finite spaces. The reply vector and checked word may depend on z. Use any PositionSampler S with MissBound and any zero-evading BatchSchedule B of width S.queries. For each list message matching the reply at every OOD weight, take encoded minus checked values in the sample multiset toList order, padded with zeros to that width. Require these vectors to be B.Reachable for all z and x. Count a list collision, or a matching list message with all b combinations zero and at least one of the following: global agreement at most r, or a discrepancy in the sample. The fraction is at most 1 - (1-min(1,d))(1-μ)(1-β) ≤ d + μ + B.evasionProbBound^b, where β = min(1,B.evasionProbBound)^b. At every fixed collision-free z, the fraction over the remaining draws is at most 1 - (1-μ)(1-β). The maximum actual miss fraction μ over sets of size at most r is attained at size min(r,N) and bounded by S.miss there.\n\nFor a reachable nonzero vector the repeated zero fraction equals (B.evasionCount divided by seed count)^b ≤ β. For finite nonempty product spaces, if skipped rows have fraction at most u and each other row has event fraction at most v ≤ 1, the joint fraction is at most 1-(1-u)(1-v). For a set of size g and s queries the subset miss fraction is choose(g,s)/choose(N,s), at most the deduplicated and iid fractions which both equal (g/N)^s. Equality with the subset fraction holds exactly for s ≤ 1, g = 0, or g = N with s ≤ N. Full enumeration has zero misses exactly on proper sets.",
+  "novelty": "The opening event quantifies over the whole Reed-Solomon candidate list, yet only the OOD term pays for list size. On each collision-free row the reply names at most one list member before x is drawn. Its agreement set can vary with z. Conditional on that row, a small agreement set accounts for at most μ of the position challenges. On every remaining position challenge, a sampled discrepancy yields a nonzero padded vector, so repeated batch checks cost β only on the remaining mass. Two conditional counts give the product bound without assuming independence of the three events. This connects the Johnson list ceiling to an opening test with arbitrary ArkLib samplers and reachable-vector schedules. The exact sampler comparison distinguishes sampling without replacement from deleting repeats and handles the empty subset space separately.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/PositionSampler.lean",
+      "relationship": "Quang Dao proves the individual miss bounds and a union bound over candidates. The proof adapts the Lean count arguments to retain exact fractions, classifies equality and charges one reply-selected agreement set."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/OutOfDomainSample.lean",
+      "relationship": "Supplies the Lean collision count, the four sample certificates and the global product-encoding agreement bound. We use these to separate the reply before sampling and to bound intersections on the encoding domain."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/BatchSchedule.lean",
+      "relationship": "The single-seed Lean bound applies to one reachable nonzero error vector. We count seed tuples for the same vector and connect it to actual multiset reads including padding."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/ProductEncoding.lean",
+      "relationship": "Defines evalAt and its agreement with the encoded word on the evaluation domain. The checked values in the round use this map for arbitrary product encodings."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Finset/PairwiseIntersection.lean",
+      "relationship": "Provides the integral Johnson incidence inequality. Injecting shared agreement positions into the global equality set of two encodings supplies its intersection premise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/artifacts/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "This merged proof combines polynomial list disambiguation, a Johnson ceiling and iid final queries with folding. Here the new step is conditional position sampling and repeated linear batching on the candidate singled out by an OOD reply."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/artifacts/t5-whir-quotient-constraint-folding-multiround-soundness.json",
+      "relationship": "This merged proof handles quotient constraints and shift-query folding. The present result treats the separate list opening step with the pinned ArkLib sampler and schedule interfaces."
+    }
+  ],
+  "research_direction": "T5: Johnson-regime Reed-Solomon list agreement and conditional sampling soundness for WHIR openings",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed the reply-conditioned event and its two-stage counting argument from the assigned T5 target and the pinned Lean interfaces. The individual sampler, collision, schedule and incidence estimates are credited in prior art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-whir-ood-position-sampler-soundness.json",
+    "reproduce": "Run pnp check research/submissions/t5-arklib-whir-ood-position-sampler-soundness.json --lean with the pinned pq-theory Policy v7 image and inspect Opening.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The requester selected the opening-round target. The coding agent designed the reply-conditioned bound, adapted the credited sampler calculations, proved the Lean result, and prepared the record and verification checks."
+  },
+  "limitations": "This is a finite counting theorem for one Reed-Solomon list opening. It assumes a fixed candidate list, individual OOD matching before positions, and the stated sampler, pairwise collision and schedule guarantees. Each checked vector must be reachable. The Johnson clause uses a common reference word and can be applied separately to supply n. The round itself allows a different checked word for each z. The theorem bounds the stated joint event, not the existence of a matching candidate or a complete folding or commitment protocol. It permits zero queries and b = 0, where the upper bound can be one. Standalone fractions use rational division with zero denominator giving zero, including subset draws with s > N. Only nonempty spaces have the uniform probability interpretation. The concrete OOD samples use their ArkLib challenge spaces, including the whole field for univariate samples."
+}
