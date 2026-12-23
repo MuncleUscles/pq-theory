@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Exact feedback-key Feistel simulation in parallel QRPM and a 250-block beyond-birthday reduction",
+  "research_direction": "T1.4: Reusable two-sided quantum permutation bounds for many-round Feistel networks",
+  "claim": "Cascade.feistel_many_round_transfer proves an exact simulation and a quantitative reduction on VCVio's (permutationRuntime p).batch. Write B=|G|, N=B² and D=2q+k. Take any finite abelian half-block group G bijective with a finite field F, any number r of balanced rounds (x,y) ↦ (y,x+f(y)), and any IsPointBound q QuantumComp with arbitrary local interpretation, dependent leaves and input substate. The final bit can also use a leaf- and permutation-dependent set of at most k graph pairs, provided agreement there fixes both the set and bit. (1) Unconditionally, the expected bit under independent uniform tables equals that for fresh D field coefficients per round. In the latter network evaluate at the encoded address, add an arbitrary field mask depending on the address and entire permutation computed so far, then decode. The key law need not be a product of table laws. (2) Compare the resulting bit to a uniform permutation. Let a probability functional m be within δ on [0,1] tests of the actual s-round law. Let b(t) bound its squared tuple operator norm on functions zero off injections and centered in every coordinate, just for 2 ≤ t ≤ D. For r ≥ 2+ns the absolute gap is at most nδ + (1/2) sqrt(Σ_{t=2..D} choose(N,t) N^t b(t)^n). (3) For 0<ε<1, B≥32, B^(ε/12)≥3, q,k≤B^(1−ε), r≥250000/ε, this gives gap ≤1/B from the classical one-block estimates s≤914/η, δ=2/B³ and b(t)=(B^(−1/50))^t through B^(1−η), η=11ε/12. The existence of this classical approximation is not claimed here.",
+  "novelty": "The source's list-recovery argument supplies a classical one-block estimate. Here the quantum interface and the amplification change. At a batch entry we expose only the two lists of addresses and repartition inverse reads by their preimages. Closedness of the graph-degree space handles infinite sums of local outcomes. The ending is certified by disjoint stable views, not a fixed set of additional addresses. Conditioning on the running permutation makes Lagrange interpolation apply to correlated, translated round tables even though the clean proxy is only for the full-table law. No low-distance claim about the short-seed codebook is needed. For the quantitative bound we average two actual fresh rounds before amplifying, annihilating degree one even when the smoothed block does not. Conditional means on plaintext sets, centered tuple marginals, and centering the final bit at 1/2 give the sum starting at two and the factor 1/2. Retaining the factorial saving pays for a 250-block reduction rather than the note's 700-block route through an exactly independent proxy. The general bound does not require power-law biases or asymptotic parameters.",
+  "limitations": "This is a security reduction, not an unconditional reproof of the note's asymptotic theorem. The classical spreading, list-recovery and shifting estimates yielding the one-block proxy in note 000112 are external mathematics, not imported Lean dependencies. The displayed width and round specialization is conditional on the explicit classical estimates; no such estimates for all abelian groups are asserted. Exact simulation needs no proxy. The budget counts points, not batches. The direction is a VCVio port chosen by program control; coherent superposition within a batch is allowed, not quantum control of the port. Only the external permutation is queried, not the round tables. The mask can be expensive to compute. No concrete cipher, hash or signature security claim is made.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000112-quantum-feistel-beyond-birthday",
+      "relationship": "Source of the graph-degree and tuple-bias method, including the commuting conditional means proof in Degree/ConditionalMeans and the subnetwork estimate in Balanced. The new reduction omits degree one, works directly with VCVio observations and proves exact simulation with feedback masks."
+    },
+    {
+      "reference": "Beals, Buhrman, Cleve, Mosca and de Wolf, Quantum lower bounds by polynomials, https://arxiv.org/abs/quant-ph/9802049",
+      "relationship": "Background for counting two graph entries per queried point. Here dependent VCVio subinstruments and direction-dependent batches are treated explicitly."
+    },
+    {
+      "reference": "Mark Zhandry, How to Construct Quantum Random Functions, https://eprint.iacr.org/2012/182",
+      "relationship": "Limited independence for quantum function queries motivates the fresh coefficients. Here the oracle is the composed permutation with both directions, not the sampled functions themselves."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum",
+      "relationship": "Permutation.Model, Oracle.Parallel and Comp.RoundBound specify the runtime, batch action and charge used in the public theorem."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations",
+      "relationship": "The proof uses framed relabeling, subnormalized states and summability of composed branch maps, not a new circuit semantics."
+    },
+    {
+      "reference": "pq-theory merged #2859, parallel-qrpm-even-mansour-q1-q2-tight, 28362a70fd7ff0f0cb8696052506c41ff8c6a162",
+      "relationship": "Uses the same VCVio two-sided batch model for Even-Mansour. We instead prove a graph-degree reduction and table simulation for secret many-round Feistel."
+    },
+    {
+      "reference": "pq-theory merged #2153, qrpm-perm-commutator-bound, dad703ee8cd9cd49b978117192d476a34b958c0b",
+      "relationship": "Controls commutators in the compressed permutation database. Here the proof treats the actual permutation runtime and transfers centered classical tuple estimates without a database cutoff."
+    },
+    {
+      "reference": "pq-theory merged #401, qrom-kwise-independence-indistinguishability, c49ac1632136fe13ba201ea444209ca642977061",
+      "relationship": "Prior span and interpolation transfer for additive function oracles and fixed leaf address sets. We instead run a backward fixed-matrix induction, handle both permutation directions, stable adaptive views, feedback-key composition and spectral amplification."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000112-quantum-feistel-beyond-birthday",
+        "title": "Feistel networks resist quantum queries far beyond the birthday bound",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "The paper and its Lean development motivate the conditional means and tuple projection argument. Adapted those ideas to the pinned libraries, replaced the exact-independence detour with degree-one removal and bounded-test centering, and added adaptive masked-key transfer.",
+        "priority_evidence": "Commit a9d52cd52f439085d5bcb306a8c318cd258878e9, note 000112, Sections 8 and 12 and the corresponding Lean Degree and Balanced files. MIT / CC0-1.0."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2012/182",
+        "title": "How to Construct Quantum Random Functions",
+        "authors": [
+          "Mark Zhandry"
+        ],
+        "relationship": "The limited-independence method underlies the field-coefficient simulation, extended here to a running-permutation-dependent schedule.",
+        "priority_evidence": "IACR ePrint 2012/182, FOCS 2012; also cited as Zha12b by note 000112."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum",
+        "title": "VCVio quantum programs and random permutation model",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned source of the two-sided ports, parallel relabeling, point budget and observed program distribution used throughout the proof.",
+        "priority_evidence": "Policy v7 VCVio pin 27feb655, Oracle/Permutation/Model.lean, Oracle/Parallel.lean and Comp/RoundBound.lean."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations",
+        "title": "QuantumFoundations dependent subinstruments",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Provides the trace and summability results used to transport graph degree through dependent local branches.",
+        "priority_evidence": "Policy v7 QuantumFoundations pin 5ecbeec2, DSubInstrument.lean and MatrixMap/Family.lean."
+      }
+    ],
+    "discovery_basis": "The requester supplied the research direction, reference and baseline. The proof adapts the classical degree method and develops the VCVio batch, feedback-key and degree-one elimination arguments. No global priority claim."
+  },
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-quantum-feistel-beyond-birthday-many-round-security.json",
+    "reproduce": "Run pnp check research/submissions/t1-quantum-feistel-beyond-birthday-many-round-security.json --lean with the pinned pq-theory Policy v7 verifier. The selected theorem is Cascade.feistel_many_round_transfer."
+  },
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The requester selected the problem and the Anthropic reference. With AI assistance, playfaculty adapted the classical tuple argument, formalized the adaptive VCVio runtime and feedback-key simulation, derived the improved conditional round bound, and prepared the verification bundle."
+  }
+}
