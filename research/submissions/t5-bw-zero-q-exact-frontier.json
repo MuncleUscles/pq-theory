@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Berlekamp-Welch zero-Q exact frontier: spurious Q = 0 pair iff received word within e of zero, locator roots cover support",
+  "claim": "Over pinned ArkLib@08dd9464 BerlekampWelch.BerlekampWelchCondition e k omega f E Q with injective evaluation points omega, for every error bound e and message length k: (1) there exists a locator E with BerlekampWelchCondition e k omega f E 0 iff hammingDist f 0 <= e; (2) every such locator E vanishes at omega i for every support coordinate i with f i != 0. Upstream proves BerlekampWelch_Q_ne_zero only in the regime e < hammingDist f 0, with no converse and no locator description. This closes the exact frontier: inside radius e of the zero word a spurious Q = 0 Berlekamp-Welch pair always exists (explicit monic locator product over the support times a power of X), outside it none does, and any zero-Q locator is forced to vanish on the whole support.",
+  "novelty": "Pinned ArkLib Condition.lean proves BerlekampWelch_Q_ne_zero (Q nonzero when e < hammingDist f 0) as a decoder sanity lemma, but never asks whether the bound is sharp or what a Q = 0 pair looks like. This adds the converse construction for every k, joining both into an iff, plus the forced support-root property of every zero-Q locator. It is the exact spurious-solution boundary of the T5 Berlekamp-Welch decoder: the zero message polynomial is a valid BW output exactly on the radius-e ball around zero, which is where list-decoding radius arguments must exclude it. Dedup: 753 credited/merged research slugs scanned, no Berlekamp-Welch zero-Q slug; GitHub PR search for BerlekampWelch_Q_ne_zero and solutionToQ_ne_zero zero hits; nearest BW cards distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "ArkLib BerlekampWelch.BerlekampWelch_Q_ne_zero (pinned 08dd9464)",
+      "relationship": "One direction only: e < hammingDist f 0 forces Q != 0. This adds the converse existence construction at hammingDist f 0 <= e and the support-root property, making the threshold exact."
+    },
+    {
+      "reference": "pq-theory open #3371 Berlekamp-Welch zero-dimension decoder defect (k = 0)",
+      "relationship": "Decoder-output statement at k = 0 only (linsolve fabricates some 0 on the radius-e ball). This is the pair-level classification for every k: existence iff, plus forced locator roots on the support, with no decoder or linsolve involved."
+    },
+    {
+      "reference": "pq-theory closed #2449/#2285/#2584 Berlekamp-Welch decoder specification frontiers",
+      "relationship": "Decoder some/none specification and error-locator roots at disagreement points for genuine decoding. Neither characterizes when a Q = 0 pair exists nor forces support roots for zero-Q locators."
+    },
+    {
+      "reference": "pq-theory credited t5-rs-unique-decoding-radius-exact-frontier",
+      "relationship": "Unique-decoding radius formula for Reed-Solomon codes. Different object: BW key-equation spurious solutions, not codeword uniqueness radius."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: Berlekamp-Welch spurious zero-Q pair exact frontier and locator support roots",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-24: credited slug ledger (753), GitHub PR search by declaration name; nearest distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bw-zero-q-exact-frontier.json",
+    "reproduce": "Bundle imports ArkLib BerlekampWelch Condition (pinned ArkLib@08dd9464) and Mathlib.Tactic; theorem Contribution.result. Mirror-verified Lean 4.36.0 lean --trust=0 under maxHeartbeats 20000 against pinned Mathlib fc4f59e5 oleans."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection with strict merit screening and triple dedup over credited slugs and GitHub PR search, verbatim pinned-source signature audit of the BerlekampWelch declarations, exact iff frontier statement with explicit locator construction, proof assembly, mirror verification against pinned Mathlib."
+  },
+  "limitations": "Pair-level statement only: existence and support roots of Q = 0 Berlekamp-Welch pairs for injective evaluation points, every e and k. No decoder output, linsolve behaviour, list size, or proximity-gap bound is proved. The forward direction is the pinned upstream Q_ne_zero lemma; the new content is the converse construction and the forced support-root property joining it into an exact frontier."
+}
