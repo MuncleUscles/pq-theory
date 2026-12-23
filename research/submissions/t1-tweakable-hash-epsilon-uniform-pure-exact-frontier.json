@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: tweakable-hash epsilon-uniformity exact frontier - deterministic randomization iff epsilon at least 1-1/|Y|",
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, TweakableHash.EpsilonUniform, Definition 2 of DKKW25 on hash-based multi-signatures for post-quantum Ethereum; the SLH-DSA/SPHINCS+ F/H/T_l abstraction): for every tweakable hash th : TweakableHash PkSeed Tweak (M x R) Y with Y finite nonempty discrete and PkSeed/Tweak/M nonempty, and every fixed r0 : R and epsilon : ENNReal, th.EpsilonUniform ProbCompRuntime.probComp (pure r0) epsilon holds iff 1 - (card Y)^-1 <= epsilon. So the randomized message-hash input in DKKW25 Def. 2 is load-bearing: no deterministic choice of the random input is epsilon-uniform below the sharp statistical-distance floor 1-1/|Y| (approximately 1 at digest size), and the floor is attained exactly at the threshold for every public seed, tweak and message, with no extra hypotheses beyond the necessary nonemptiness.",
+  "novelty": "Crowding check 2026-12-24: GitHub search on MuncleUscles/pq-theory in:title for epsilon-uniform, deterministic randomization, DKKW and statistical distance returned 0 issues/PRs (open and closed); epsilon returned 2 (both T5 Reed-Solomon, unrelated); tweakable returned 6 (collision census/extraction, SPR/M-TCR separation #3098, framing - none is epsilon-uniformity); randomized message hash returned 3 closed XMSS SUF security theorems, not an epsilon-uniformity frontier. Local novelty index: epsilonUniform 0 hits, statEDist 0, uniformOn 0, DKKW 0. Upstream VCVio only defines EpsilonUniform (DKKW25 Def. 2) and proves no characterization of it; the exact deterministic-randomization frontier and the sharpness of the 1-1/|Y| floor are new here.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio TweakableHash.EpsilonUniform definition (pinned 27feb655)",
+      "relationship": "Definition only (DKKW25 Def. 2): epsilon-uniformity of a hash with randomized input as statistical distance to uniformOn univ. Upstream proves no theorem characterizing when it holds; this result is the exact iff for deterministic input randomization, including necessity of randomization and sharpness of the floor."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #3098 tweakable-hash SPR/M-TCR exact separation",
+      "relationship": "Same pinned TweakableHash object but a different security notion: single-target second-preimage resistance versus multi-target target-collision resistance separation. It does not mention EpsilonUniform or statistical distance to uniform; this result is about the uniformity assumption DKKW25 multi-signatures consume, not collision resistance."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PRs #2811/#2861/#2891 tweakable-hash collision frontier/census/extraction",
+      "relationship": "Collision counting, fibre census and multitarget collision extraction for tweakable hashes. Different mechanism: collision structure of eval, not the output distribution of eval under input randomization versus uniform."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #93 adaptive QROM SUF for multi-user XMSS with a randomized message hash",
+      "relationship": "A signature security theorem that consumes a randomized message hash. It does not characterize the epsilon-uniformity hypothesis itself or what deterministic randomization costs; this result isolates exactly that hypothesis and its sharp failure floor."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS/DKKW25 ladder: exact necessity frontier for the epsilon-uniformity assumption on the randomized message hash in hash-based multi-signatures.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/TweakableHash.lean",
+        "title": "Tweakable hash families and epsilon-uniformity (TweakableHash.EpsilonUniform)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declaration this result is about.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/055",
+        "title": "Hash-Based Multi-Signatures for Post-Quantum Ethereum (DKKW25)",
+        "authors": [
+          "Drake",
+          "Khovratovich",
+          "Kudinov",
+          "Wagner"
+        ],
+        "relationship": "Definition 2 (epsilon-uniformity) that the pinned VCVio declaration formalizes; randomized message hashing is a load-bearing assumption of the multi-signature proof.",
+        "priority_evidence": "Published 2025, predates this submission."
+      }
+    ],
+    "discovery_basis": "Searched GitHub issues/PRs (open and closed) on MuncleUscles/pq-theory in:title for epsilon-uniform/deterministic randomization/DKKW/statistical distance (0 hits, 2026-12-24), epsilon (2, T5 RS unrelated), tweakable (6, collision/SPR-M-TCR/framing, distinguished above) and randomized message hash (3 closed XMSS SUF theorems); local novelty index over merged artifacts/submissions/candidates/bricks (epsilonUniform/statEDist/uniformOn/DKKW 0). Read the pinned TweakableHash source: EpsilonUniform is defined but uncharacterized, so formulated and proved the exact deterministic-randomization iff."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-tweakable-hash-epsilon-uniform-pure-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-tweakable-hash-epsilon-uniform-pure-exact-frontier.json --lean. Locally verified against the pinned VCVio@27feb655 oleans (import VCVio.CryptoFoundations.TweakableHash + bundle source), Lean 4.36.0, exit 0, no sorry, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched local novelty index, credited/bricks records and GitHub open/closed PRs for collisions; designed the exact iff statement; wrote the proof (point-mass versus uniform statistical distance via the common lower measure (1/|Y|) dirac for the upper bound and the singleton event for the lower bound) and verified it against pinned VCVio oleans."
+  },
+  "limitations": "Deterministic input randomization only: this classifies exactly when a fixed random input can be epsilon-uniform and shows genuine randomization is necessary below 1-1/|Y|, but it does not prove that any particular randomized sampler (e.g. uniform over R) achieves small epsilon for a concrete hash, which is the separate DKKW25 assumption instantiation. Y is finite nonempty discrete and PkSeed/Tweak/M nonempty, both necessary for a non-vacuous exact frontier."
+}
