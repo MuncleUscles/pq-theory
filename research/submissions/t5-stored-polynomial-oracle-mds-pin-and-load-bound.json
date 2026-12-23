@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Pin-conditioned Reed–Solomon list moments and adaptive grouped loads at 2^−136 with 23 pins",
+  "claim": "PageBound.pinned_pages. Let q be the field size, 1 ≤ k ≤ n, K = km ≤ q. Use the K coefficients of a polynomial of degree < K in two ways: interleave m length-n ArkLib RS encodings of the coefficient streams at offsets j modulo m, or group evaluations of the single polynomial at nm distinct points into n leaves of m points. The first layout is proved to lie in Code.interleavedCodeSet of a LinearCode.IsMDS code. Both satisfy the following laws.\n\nFix any partial leaf word with u defined entries and any set L of possible stored messages. Write a(v) for whole-leaf agreement and W(v) = binom(a(v),k). For a tuple z of s field points, keep every v agreeing at those points with some different w in L. Summed over all z and all retained v, W(v) totals at most B = (K−1)^s Σ_{w in L} [binom(u,k)−W(w)]. Thus even below Johnson agreement, the number of retained pairs at agreement ≥ r ≥ k is at most B/binom(r,k).\n\nDraw z uniformly with replacement. Select any copy from z, then sample leaves. Each group partitions the leaves into equal strata, drawing one independent uniform position per stratum. A PolyFun tree may choose each new partition and when to stop from z and all previous draws, with at least t draws on every path. Let p be the probability that the copy is retained and all sampled leaves match. For k ≤ r ≤ n, b = (r−1)^t, n^t p ≤ b + (n^t−b)B/(q^s binom(r,k)). For t ≤ k the stronger dimension-threshold law is n^t p ≤ (k−1)^t + [k^t−(k−1)^t]B/q^s. At n=16384, k=1024, m=8, q ≥ 2^256, t=34, s ≥ 23 and |L| ≤ 2^53, p ≤ 2^−136. This includes 24 pins and 32+2 draws.\n\nFor any message, fixing its values at z distinct pins and i distinct leaves leaves between q^max(0,K−z−mi) and q^max(0,K−max(z,mi)) messages. This is exact for pins alone or leaves alone, including no observations.",
+  "novelty": "The reference splits at a list threshold and pays unit cost on exceptional pin tuples. Instead I count k-subsets on the entire pin-conditioned list before selecting the copy. Erasures shrink the available set and each possible stored polynomial removes its own occupied subsets. The resulting moment works even at r=k. The new conversion is x^t ≤ (k−1)^t + [k^t−(k−1)^t] binom(x,k) for t ≤ k. Its coefficient cannot decrease with this intercept (take x=k). The proof compares successive increments via Pascal and covers the lower powers by subsets containing each tuple's support. This avoids paying unit load probability for a candidate with just k agreements.\n\nThe same moment controls an adaptive sequence of stratified draws via two wpFold interpretations: a pathwise quota and the exact conditional mean, with a fresh partition permitted after observing every group. At P1, a blockwise binomial estimate gives binom(16384,1024) ≤ 2^5536. Since 5536+53=23(256−13), the moment costs at most q^s already with 23 pins. The sharper coefficient then gives (1024/16384)^34. The common two-sided observation count follows from translation and completion to determining sets; it quantifies why fixing the word before pins and the copy before draws matters. No claim of priority for packing, pin sampling or the equal-strata inequality separately.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/stored-polynomial-oracle",
+      "relationship": "Anthropic, PinLoadLemmas, PageGame and MultiPointLeaves/LinkSoundness. Supplies the page model, subset and root counting, equal strata, the 24-pin P1 calculation and timing conditions. This extends them with the full weighted list, adaptive partitions, two-sided fiber counts and a 23-pin certificate on both layouts."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2019/336",
+      "relationship": "Ben-Sasson, Goldberg, Kopparty and Saraf, DEEP-FRI. Sampling evaluations to disambiguate nearby polynomials is established prior work. Here uniform pins range over the whole field and the word can have missing leaves."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/390",
+      "relationship": "Arnon, Chiesa, Fenzi and Yogev, STIR, Lemma 4.5. Antecedent for separating candidates with sampled evaluations; this theorem concerns the joint agreement moment and subsequent grouped sampling, not STIR rounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+      "relationship": "ReedSolomon.code, isMDS_code, dim_eq_deg_of_le, LinearCode.IsMDS and Code.interleavedCodeSet supply the code interface. This proof transports it to the coefficient layout and the common partial-word analysis."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/PolyFun/blob/ecbda703308f84f08f5c3532abe8d136f025a652/PolyFun/PFunctor/Free/WP.lean",
+      "relationship": "Uses the baseline free program and wpFold for the adaptive sampler. The two interpretations and stratified load bound are supplied here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/1cb955a81390a3a39e91534f567196507da753e7/research/submissions/t5-heterogeneous-selected-packing-beyond-johnson.json",
+      "relationship": "Heterogeneous subset packing is already on the track. I use the same combinatorial principle, then exclude each anchor's mass, sum over pin fibers, and integrate against adaptive grouped load probabilities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/021c1ef32d1ba394c79b058f121d8eb3b6625162/research/submissions/t5-rs-ood-disambiguation-end-to-end-iopp-soundness.json",
+      "relationship": "Existing RS out-of-domain list disambiguation and folding analysis. The new result weights whole-leaf agreement with one partial word and does not require a Johnson-regime list estimate or a folding protocol."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/179c8a397d0dab638a24c599783f28b5a1cd8c48/research/submissions/t5-random-rs-polynomial-batching.json",
+      "relationship": "Counts query tapes after a challenge-dependent choice for polynomial masks on random domains. Here domains are arbitrary injections, challenges pin coefficients and the grouped draws form adaptive trees."
+    }
+  ],
+  "research_direction": "T5.2: Reed–Solomon list bounds beyond Johnson via pin-conditioned whole-leaf agreement moments",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/stored-polynomial-oracle",
+        "title": "Pages: the counting lemmas and one store and load in Lean",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT / CC0-1.0 reference. Adapted the subset packing, evaluation separation and exponential comparison for strata. Extended the fixed-group analysis to weighted pin lists and adaptive PolyFun trees, derived the sharper P1 profile and counted observation fibers for the two concrete layouts.",
+        "priority_evidence": "The cited snapshot contains PinLoadLemmas.lean, PageGame.lean and MultiPointLeaves/LinkSoundness.lean, including store_load and store_load_P1."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2024/390",
+        "title": "STIR: Reed–Solomon Proximity Testing with Fewer Queries",
+        "authors": [
+          "Gal Arnon",
+          "Alessandro Chiesa",
+          "Giacomo Fenzi",
+          "Eylon Yogev"
+        ],
+        "relationship": "The page construction cites Lemma 4.5 for pin disambiguation. I count weighted agreements across evaluation tuples rather than using a uniform exceptional-event cutoff.",
+        "priority_evidence": "IACR Cryptology ePrint Archive, 2024/390, cited in the page construction's discussion of pins."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+        "title": "ArkLib coding theory: ReedSolomon and InterleavedCode",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the pinned RS coefficient, dimension, MDS and interleaved membership APIs, proving the determining-set bridge and load estimates in this artifact.",
+        "priority_evidence": "The track's Policy v7 pins ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/PolyFun/blob/ecbda703308f84f08f5c3532abe8d136f025a652/PolyFun/PFunctor/Free/WP.lean",
+        "title": "PolyFun: Weakest preconditions over the free monad",
+        "authors": [
+          "PolyFun contributors"
+        ],
+        "relationship": "Provides the tree semantics used to express the path budget and exact load probability. I proved the power bound for the specific pair of folds.",
+        "priority_evidence": "The track's Policy v7 pins PolyFun at ecbda703308f84f08f5c3532abe8d136f025a652."
+      }
+    ],
+    "discovery_basis": "Compared the cited public page proofs with the pinned libraries and merged track work on heterogeneous packing, out-of-domain lists and challenge-dependent query counts. The extension is the combined moment and adaptive load law, not the underlying page construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-stored-polynomial-oracle-mds-pin-and-load-bound.json",
+    "reproduce": "Run pnp check research/submissions/t5-stored-polynomial-oracle-mds-pin-and-load-bound.json --lean with the pinned pq-theory Policy v7 tools and image. Check PageBound.pinned_pages and its axiom report."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty extended Anthropic's counting argument with AI assistance, formalizing the ArkLib layouts, weighted list bound, adaptive PolyFun sampling proof, numerical certificate and observation counts."
+  },
+  "limitations": "This is a finite coding-theory result for one store and one load with ideal sampling. The partial word and possible stored messages are fixed before the pins. The copy may depend on the pins but not on the subsequent draws. Each group partitions all leaves into equally sized strata and uses fresh uniform draws. The event counts agreement with any different member of L; it is not a claim that a verifier enumerates L. The second layout requires distinct points across all leaves. The observation counts are parameter constraints, not a mixed-rank equality in general. The 23 pins are sufficient, not proved minimal. No concrete hashing, commitment, random oracle, underlying IOP or implementation is verified. The moment controls a pin-conditioned list, not the unrestricted beyond-Johnson list capacity or an enrolled MCA milestone."
+}
