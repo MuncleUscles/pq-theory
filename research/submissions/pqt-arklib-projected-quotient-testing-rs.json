@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Exact projected-quotient Reed–Solomon proximity gap from the minimal polynomial, with a GF(9) boundary counterexample",
+  "claim": "Let D have n distinct points of a finite field B of size q and let ξ generate an extension K/B of degree r+1 ≥ 2. Fix any row U over B and any answer v in K before a uniform B-linear projection γ: K → B. Count γ for which the projected word γ((U(x)−v)/(x−ξ)) is within t errors of ArkLib ReedSolomon.code D d; the response may depend on γ. If d ≥ 1 and n ≥ d+r+2t, a degree ≤ d source polynomial within t errors with f(ξ)=v makes every projection pass. Otherwise the exact worst-case number out of q^(r+1) is the number m of polynomials of degree ≤ r vanishing somewhere on ANY prescribed t+1 sites. This maximum is attained by the indicator of those sites with v=0. It is at most (t+1)q^r, and for t ≤ r it is exactly q^(r+1)−(q−1)^(t+1)q^(r−t). The projection model includes the zero map. At n=3, d=r=t=1, B=F3, K=GF(9), the all-one word and zero answer have no consistent near decoder but exactly 7 of 9 projections pass, exceeding even the bound 6 at length one below the hypothesis. For n=256, d=128, t=62 the theorem supplies actual domains and power bases for the quintic extension of KoalaBear and for GF(2^128) over GF(2^32), with respective false-answer fractions strictly below 2^−25 and 2^−26.",
+  "novelty": "The contribution combines the two cited ideas in a restricted one-row setting and counts adaptive responses exactly, rather than porting a protocol theorem. Parameterize the entire dual space by polynomial masks H using the top power-basis coefficient. Clearing the quotient associates P to each passing mask, with P(ξ)=H(ξ)v. Two cross-products coincide off two error sets AND their difference contains the full minimal polynomial. This saves r+1 degrees in the comparison. Above q^r projections every mask direction occurs as a scaled difference; directions 1 and X^r force one common polynomial of the right degree without choosing shared interpolation sites. A false claim must then hide at least one of t+1 fixed errors. Factoring a linear root gives a puncturing recurrence showing the kernel-union size is support-independent, even for t>r. The spike construction reverses the bound. The GF(9) count uses three separate omitted-site families. In the concrete rows d+3t=314 exceeds 256, so a generic three-error-set comparison would not suffice.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash",
+      "relationship": "Projected-quotient testing supplies the test and the fixed-set cost viewpoint. Small-field agreement sets motivates decoding on a short fixed domain and counting realizable patterns. This result instead obtains a sharp extremum for one projected quotient on any such domain, without a cubic-geometry or fraction extraction theorem."
+    },
+    {
+      "reference": "rs-affine-space-exact-correlated-agreement-threshold (merged pq-theory artifact)",
+      "relationship": "The unrestricted affine-family count uses the d+3t condition. The quotient family here has a fixed extension sample, a homogeneous dual space, a smaller exact extremal statistic and a different length condition."
+    },
+    {
+      "reference": "rs-deep-fixed-value-profile (merged pq-theory artifact)",
+      "relationship": "Counts external sample points for an unprojected fixed-value quotient. Here the sample is fixed, the challenge is a linear functional, and the whole received row is optimized subject to no consistent source decoder."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Fields/KoalaBear/Basic.lean",
+      "relationship": "Pinned KoalaBear base field and primality proof. The degree-five field is Mathlib's GaloisField at this modulus, not a claim about a particular arithmetic implementation."
+    }
+  ],
+  "research_direction": "Summit T5.3/T5.4: sharp small-field thresholds and finite counterexamples for projected Reed–Solomon quotient tests",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash",
+        "title": "Testing Reed–Solomon rows with projected quotients; Decoding short agreement sets in a small-field polynomial test",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT / CC0-1.0 reference notes and Lean material. The one-row quotient projection and the idea of charging short agreement patterns are theirs. The pinned ArkLib extremal count, two-direction argument, boundary enumeration, and field instances are the extension here.",
+        "priority_evidence": "The referenced note contains both notes/short-proofs pages and the corresponding lean/short-proofs/projected-quotient-testing and small-field-agreement-sets directories."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2019/336",
+        "title": "DEEP-FRI: Sampling Outside the Box Improves Soundness",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Lior Goldberg",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "The out-of-domain quotient is prior art. The extremal question here concerns a random base-field projection after fixing that sample and its answer.",
+        "priority_evidence": "IACR ePrint 2019/336, in particular the out-of-domain sampling cited in the projected-quotient note."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/1573",
+        "title": "Threshold Computation in the Head: Improved Framework for Post-Quantum Signatures and Zero-Knowledge Arguments",
+        "authors": [
+          "Thibauld Feneuil",
+          "Matthieu Rivain"
+        ],
+        "relationship": "Prior linear degree testing, identified by the projected-quotient note as the projection step. We exploit the additional algebraic constraints of the quotient rather than asserting novelty for projection itself.",
+        "priority_evidence": "IACR ePrint 2023/1573, Theorem 1, as cited in the projected-quotient prior-work discussion."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib: Reed–Solomon Codes at 08dd9464",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The pinned library supplies ReedSolomon.code, evalOnPoints, and the polynomial message API used to pass between proximity and bounded-degree certificates.",
+        "priority_evidence": "The track's Policy v7 ArkLib pin fixes this public code definition and evaluation API before this bundle."
+      }
+    ],
+    "discovery_basis": "Compared the two external notes, pinned APIs, local merged research records and public open titles. The live ledger listing was unavailable with the supplied configuration. This is a scoped extension, not a claim of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-arklib-projected-quotient-testing-rs.json",
+    "reproduce": "Run pnp check research/submissions/pqt-arklib-projected-quotient-testing-rs.json --lean under the pinned pq-theory Policy v7 verifier. Check Contribution.result for the universal cap, matching indicator, three-site separation and the two finite extension instances."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty directed the ArkLib extension and selected the references and field targets. The AI assistant developed the extremal argument, wrote the Lean proofs and prepared the verification bundle."
+  },
+  "limitations": "One fixed row, one generator sample, one fixed answer and one uniform linear functional. The short-set result is for this projected quotient, not the notes' general cubic multiplier protocol, multirow fraction extraction, query sampling, or an end-to-end IOP. The bound is sharp as a maximum, not a count for every row. For t>r the exact answer is a finite root-union count; the simpler union bound need not be tight. One finite witness shows the length condition cannot be relaxed universally, not that it is necessary at every parameter. Concrete counts refer only to the projection round and field cardinalities, not deployed Ethereum security levels."
+}
