@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.2: A shared-table preimage bound for classical batches followed by parallel quantum queries and their sequentialization",
+  "claim": "Contribution.result works over finite decidable X and Y with Y an additive commutative group. Write p(m) = m / |Y|, R(d,k,m) = p(m) (1 + 2d sqrt(k))^2 and B = min(1,R). A fixed set T of m outputs defines success by testing the returned input on the same table used throughout.\n\nFor a randomized classical OracleComp with at most C list positions on every path, bind its toQuantumBatch embedding to any family K indexed by its result. Each K starts on the unit register, ends on a common register, returns an X and has at most d rounds of width at most k. From the unit basis state the sequentialization uses at most C + d*k queries and has success at most 1 - (1 - p(m))^C (1 - B(d,k,m)). The same ceiling holds for the mean parallel success when any fixed subset of inputs has specified answers outside T and all other answers are independent uniform values. This permits repeated inputs, empty batches and adaptive continuations.\n\nFor any parallel QuantumComp, interpretation, initial substate and leaf guess with the stated d,k budgets, sequentialization uses at most d*k queries and preserves every joint table and leaf observation into Prop. Sequential success for T is at most B(d,k,m), which is at most B(d*k,1,m). The parallel mean under the same partial specification is at most B(d,k,m). Each fixed target has preimageSearchAdvantage at most B(d,k,1). At d*k = 0 the advantage equals the execution mass at any reference table divided by |Y|.\n\nFor the classical program alone, with sampleable Y and function space and a measurable result type, the embedding is lossless. Its parallel and sequential output laws from the unit basis both equal the lazy classical random oracle law. A C-point budget gives a C-query sequential budget. Finally, for coordinatewise increases from (d,k,m) to (d2,k2,m2), B increases strictly exactly when R(d,k,m) < 1 and either m grows or m is positive and d^2*k grows.",
+  "novelty": "The shared table makes the choice of K depend on earlier answers. Applying a fresh uniform-table estimate to the selected program would require an independence argument. I prove a bound uniform over partial tables of known answers outside T, then expose one classical coordinate at a time by exchanging it with an independent uniform value. A repeated read keeps the same partial table. A fresh read outside T extends it and carries the quantum continuation estimate forward. This gives the multiplicative survival factor for the prefix instead of charging all C positions as quantum queries. The proof uses the actual VCVio bind, including the effect of local uniform coins on the continuation substate. The embedding laws, sequentialization map and fixed-target formula at zero points come from the pinned library. A direct square-root trace comparison on the projected input gives the per-round estimate. The new composition is a T1.2 bound for staged random-oracle access, with a precise strictness criterion for its quantum ceiling.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ClassicalParallel.lean",
+      "relationship": "Supplies the Lean embedding, point accounting, fixed-function run and lazy output laws. I use the run equality inside a bind to a quantum continuation selected by the classical result."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelFinding.lean",
+      "relationship": "Provides the reference success and summed query-weight estimates. I prove incidence after fixed nonmatching answers override sampled cells, then combine the estimates with a direct trace argument."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelPreimage.lean",
+      "relationship": "Defines preimageSearchAdvantage and proves the single-target ceiling and zero-point formula. I use the zero-point theorem and derive the ceiling here by specializing the residual bound to a singleton."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Sequentialize.lean",
+      "relationship": "Gives the joint observation identity and the point-to-query transfer used to retain the shared-table success test after serialization."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/ToMathlib/MeasureTheory/Measure/UniformTable/Target.lean",
+      "relationship": "Supplies the Lean predicate patch averaging law and point incidence. The residual estimate combines these with fixed partial answers and the quantum finding theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/submissions/t1-qrom-sequentialize-exact-frontier.json",
+      "relationship": "Establishes the budget equivalence and preservation properties of sequentialization. Here the forward transfer carries a separate mixed preimage estimate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/submissions/parallel-qrom-maxdepth-preimage-mtcr-wotsc-tight.json",
+      "relationship": "Includes parallel relational preimage bounds on a uniform table. This proof separates a classical prefix from a quantum suffix and retains the estimate under fixed nonmatching answers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/submissions/parallel-qrom-search-round-root-sum.json",
+      "relationship": "Prices parallel search by expected round widths and uses a norm-free comparison. Here I use the square-root trace triangle inequality on the projected state and price the classical basis prefix separately."
+    }
+  ],
+  "research_direction": "Summit T1.2: staged classical and parallel quantum preimage soundness for Ethereum leanXMSS random-oracle reasoning",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I derived a partial-table induction from the pinned VCVio batch and finding interfaces. It preserves the table shared by the embedded classical prefix, its selected continuation and the final test."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-parallel-preimage-sequentialize-bound.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-parallel-preimage-sequentialize-bound.json --lean with the pinned pq-theory Policy v7 image. The exported theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The coding agent derived the partial-table recurrence, formalized the quantum continuation, budget and strictness proofs in Lean, and prepared the submission for the contributor."
+  },
+  "limitations": "This is an ideal random-function T1.2 result. T and the specified answers are fixed independently of the uniform table. The partial-table bounds concern parallel execution and require every specified value to lie outside T. The sequential game samples a fully uniform table. The mixed theorem has one classical prefix followed by a fixed-final-register quantum program chosen from its output. The budgets count list positions and oracle queries rather than distinct inputs or local work. Success is unconditional and retains subnormalized mass. Strictness describes the numerical ceiling, not the success of an individual program. The real hash and full signature construction remain separate proof obligations."
+}
