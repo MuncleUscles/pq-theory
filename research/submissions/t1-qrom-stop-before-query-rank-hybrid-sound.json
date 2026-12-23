@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4 QROM history hybrids: first-stop transfer and a uniform-key bound from measured query ranks",
+  "claim": "For a VCVio QuantumComp with shared history updates and a positive semidefinite joint input, stopping before a port and history test preserves each IsQueryBoundAt bound. At every selected rank and arrival the original prefix matrix minus the stopped one is positive semidefinite. Write O for the original event mass, C for accepted ordinary leaves, F for first stops and B for the enlarged event. Then C ≤ O ≤ B and B = F + C. If triggers are selected and the Boolean port charge is bounded by q, F ≤ H and B ≤ H + C for H the sum of original trigger rank masses below q. For common local steps and query steps agreeing outside triggers the stopped instruments coincide. The event mass of the second full run also lies in [C,B].\n\nFor a uniform key k in a finite nonempty space of size N, fix a common program, input, framed local interpreter and reference runtime. Assume the q charge bound. A port and history locator names at most one key on selected ports only. Stop on naming k. Keyed steps agree off this stop with a comparison runtime. Reference and comparison have one Kraus operator U and W per result, equal on unselected ports. For each history and port a common input subinstrument G reports keys. For every key k, result and matrix M, conjugation by U - W gives the same matrix on G.branch k M as on M. Keyed acceptance implies base acceptance or a terminal locator naming k.\n\nLet E denote key average, d the input trace divided by N, A the full reference base mass and L the original keyed mass. Use B,F,C for the stopped reference with the keyed test. E B = E F + E C, E F ≤ qd, E C ≤ A + d and E B ≤ A + (q+1)d. At rank n let p be the stopped reference Kraus difference weight and g,f the key outcome masses on stopped and full reference prefixes. Then √p ≤ 2√g, g ≤ f, E g ≤ E f ≤ d and f = 0 for n ≥ q. For each key, √L ≤ √B + Σ√p and √L ≤ √B + 2Σ√g, summing n below q. Both bounds also hold with each mass averaged inside its root. In particular √(E L) ≤ √(A + (q+1)d) + 2q√d.",
+  "novelty": "The key selects a different stopped program, so the states feeding the input test can depend on the outcome being priced. The proof pushes prefix matrix domination through callInput and the corresponding key branch before summing over keys. This replaces those states with a single reference prefix and gives the trace budget at every rank. The local support identity factors conjugation by the Kraus difference through that same branch. A zero-charge ContinuationBudget step sums the two trace-contracting result families. This derives the rank prices from a measurement instead of assuming a mean rank estimate. The finite hybrid retains the measured rank profile for any Boolean selection of ports and separates classical first-stop and terminal costs from quantum input costs.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/StopBeforeQuery.lean",
+      "relationship": "Supplies the stopping transformation, agreement, prefix order, event split, finite rank charge and two uniform locator estimates. The proof uses them for two-sided event transfer and the stopped reference baseline."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/HistoryEventHybrid.lean",
+      "relationship": "Supplies the history event mass and single-run root hybrid. Its mean theorem takes a single selected port and a uniform rank bound as inputs. Here the charge may cover multiple ports and the input test yields a finite profile."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/ContinuationBudget.lean",
+      "relationship": "Provides step_zero and Step.tsum_rpow_le. At one arrival the two child potentials are result traces for the reference and comparison steps on the same measured input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/19a09cc7e6812d59db3d86b4cd4173b464e74812/research/artifacts/continuation-budget-step-composition-frontier.json",
+      "relationship": "This merged result composes two abstract steps with additive charges. The present argument uses the pinned single-step aggregation directly, not the composition theorem."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/904",
+      "relationship": "Ambainis, Hamburg and Unruh, Quantum security proofs using semi-classical oracles, CRYPTO 2019. This is context for relating event probabilities to query measurements. The statement here uses the pinned history and subinstrument semantics."
+    }
+  ],
+  "research_direction": "T1.4 reusable QROM soundness bounds for adaptive history computations with classical stops and quantum key measurements",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The requested T1.4 target identified separate VCVio stopping, history hybrid and budget APIs. Inspection of the pinned Lean files and the local merged and open indexes motivated deriving the rank estimate directly on a key-dependent stopped prefix. The support factorization, prefix comparison through the key branch and joint finite bounds were developed for this artifact. The paper is background only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-stop-before-query-rank-hybrid-sound.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-stop-before-query-rank-hybrid-sound.json --lean with the pinned pq-theory Policy v7 image. The only exported theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The requester supplied the target and pinned interfaces. The coding agent developed the measurement support argument, proved the two-sided transfer and averaged finite hybrid in Lean, and prepared the submission with AI assistance."
+  },
+  "limitations": "This is a T1.4 library theorem for idealized history runtimes, not a signature security theorem. Masses are unnormalized traces and become probabilities on substates. The comparison steps must admit the stated Kraus representatives and a common key measurement satisfying the local support identity. The keyed steps themselves may be arbitrary on a trigger. The common input, program and reference steps are independent of k. The classical locators each name at most one key. First-stop mass counts every arriving path, so the original accepted contribution above C can be smaller. The analytic aggregation uses a Step with rate and spent charge zero. The selected-call count comes from the program charge, not from a positive-rate continuation premise."
+}
