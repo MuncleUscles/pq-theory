@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Exact overlap law for QROM opening batches and comparison with shared Merkle errors",
+  "claim": "For any finite indexed family of nonadaptive VC checks with finite address space and finite additive commutative digest group of size N, fix an opening claim and a finite reference B. For batch W let L be its indexed log, S its set of cells, m = |S|, F and P the filled and partial projectors, A and D their identity lifts to B, and δ = ||A-D||. Good means every selected component returns a log and L is consistent. Both projectors have norm at most one. The distance x = ||F-P|| is at most min(1,sqrt(2 length(L)/N)). On good batches x² = 1-(1-1/N)^(2m), otherwise both projectors vanish. x = 1 exactly for good batches with N = 1 and m > 0. δ ≤ x with equality for nonempty B. For N > 1, x² fits the shared extract field at count n iff goodness implies m ≤ n(2*2^dmax-1), for all other budgets.\n\nFor the claim split W and V = W complement, both lifted products in order V times W equal the full checks. The full support is the union and the full log length is the sum. Put R = 1-δ² for each batch. For nonempty B and a good full batch, R(W)R(V) = R(full)(1-1/N)^(2|S(W) ∩ S(V)|) ≤ R(full), with equality in the inequality iff the supports are disjoint when N > 1. Put M = m(W)+m(V) and s = δ(W)+δ(V). M is at most the full length and s ≤ 2 sqrt(M/N). If the total answer domain size is at most qs, the full length is at most q1 chk qs and s ≤ 2 sqrt((q1 chk qs)/N). For any contraction U on the joint space, the distance between A(V) U A(W) and D(V) U D(W) is at most min(s, δ(full) + ||A(V)U-UA(V)|| + ||D(V)U-UD(V)||). If M ≤ r(dmax+1), min(1,2s²) fits the shared offline field at r for all other budgets.\n\nFor every shared round rule and encoding, extraction is prefix admissible and the shaped rule preserves active depths. For any injected selection of positions in a full schedule, q1 for standalone unsalted checks at their bounded depths equals qs times the supremum of depth plus one, at most qs(dmax+1). For all N, kc and dmax the shared errors satisfy MEErrors.Monotone. For positive N the extract field is monotone in n and the bundle is pointwise at most CDHZ, strictly smaller online at (1,1,1,1), so the reverse order fails.",
+  "novelty": "The merged two-log comparison counts distinct cells within each log. Here the log comes from an OpeningClaim and may omit a component that returns none. Multiplying complementary pass predicates before conjugation gives the full batch even in that case. Tracking the union of the indexed cells then gives an exact intersection correction and an equality criterion. With a joint operation between checks, the proof compares the separate cost to a second bound that retains the full batch and charges the two commutators. This can retain the overlap saving when the operation commutes with the second checks. The proof also inverts the shared extract formula into a necessary and sufficient cell budget, bounds the capped offline checker contribution using distinct cells, and calculates the declared q1 maximum on any selection of bounded path depths.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Proof/CheckerDistance.lean",
+      "relationship": "The pinned Lean file proves the exact single log norm, conflicting log and malformed component rules, contractions, reference distance and raw length bounds. The present proof combines these with complementary products and support overlap."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/VC/Merkle/SharedMultiExtractable.lean",
+      "relationship": "The Lean baseline already proves active depth preservation, prefix admissibility, bundle monotonicity and the pointwise CDHZ comparison. These are reused here. The checker thresholds and strict online witness are additional conclusions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Unsalted/Defs.lean",
+      "relationship": "Defines the unsalted path checker with declared cost q(depth + 1) for q openings. The result optimizes the sum of those costs over opening budget splits on a selected schedule."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/38d163d622ca9f698483475b331ec90efee14776/research/artifacts/checker-two-log-distinct-cell-budget-frontier.json",
+      "relationship": "This merged Lean proof gives a separate distinct cell sum and a sharp case for two logs around a contraction. The present result handles indexed opening batches with reference space, the exact intersection law for the two supports and a commutator bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/af8dd7fc692a322577c706d746369928f2ee29ee/research/artifacts/salted-merkle-multi-extractable-error-frontier.json",
+      "relationship": "This merged Lean proof analyzes the salted scalar error formulas. Here the comparison starts from actual batch operator distances and uses the shared error fields."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0f003d8aae1e6b769e523ea9c8bfa38648a4848e/research/artifacts/qrom-shared-merkle-multi-extractable-counterexample.json",
+      "relationship": "This merged Lean proof concerns the separate full shared oracle statement. Here the shared conclusions are prefix admissibility, active path accounting and numerical comparisons only."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-030-36033-7_1",
+      "relationship": "Chiesa, Manohar and Spooner, Succinct Arguments in the Quantum Random Oracle Model, TCC 2019. This is background on QROM succinct arguments, not a source of the overlap formula."
+    }
+  ],
+  "research_direction": "T1.4: Compressed oracle checker distances and finite opening budgets for QROM Merkle verification in Ethereum proof systems",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Starting with the pinned batch predicates, I observed that multiplication joins complementary predicates even when their indexed logs interleave. Counting the union instead of two separate lists reveals an intersection term. Moving the middle operation past the second check preserves that term up to commutator norms. The same exponential base occurs in the shared extraction formula, making an exact cell threshold possible."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-vc-checker-distance-shared-merkle-err.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-vc-checker-distance-shared-merkle-err.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the complementary batch product and overlap laws, joint contraction comparison, exact extraction threshold, distinct cell offline comparison, path budget maximum and strict online comparison with AI assistance."
+  },
+  "limitations": "This is a checker result in an idealized QROM model. The matrices act on indexed databases. Comparing numbers to shared error fields does not identify those databases with one shared oracle or establish full shared multi-extractability. Claim indices may repeat. The product law for R requires a consistent full log, present components and a nonempty reference. The two bounds for an intervening contraction are upper bounds. The opening count qs controls declared q1, not raw reads one for one. The path calculation uses the bounded depths even for inactive positions. It does not assign hash reads to plain rounds of the mixed program. Its maximum is for declared budgets, not necessarily attained by physical openings. The scalar comparison is strict at the stated online witness, not throughout all fields. The shared rule and encoding use the pinned finite ordered message and digest types with digest zero and decidable address equality."
+}
