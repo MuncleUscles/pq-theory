@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1: A one-way quantum memory bound for collisions across two random-oracle slices",
+  "claim": "For two disjoint input slices X and Z with independent uniform functions f : X → Y and H : Z → Y, write N = |Y|. An unrestricted first stage may encode the whole f into any QuantumFoundations SubState ρ(f) on a register A of dimension at most 2^S. A fixed VCVio QuantumComp₂ on qromSpec Z Y starts there, has IsQueryBound T and reports (x,z). It has no further access to f. For any finite additive abelian digest group Y, the unconditional probability P that H(z) = f(x), averaged over f and evaluated with qromEvalDistMap₂ over H, satisfies P ≤ 4(S+2)(1+2T)^2/N. Hence P ≥ 1/2 implies N ≤ 8(S+2)(1+2T)^2. At the 256-bit digest width (N = 2^256), S ≤ 2^20 and P ≥ 1/2 imply T > 2^115. This is a memory bound at a single transfer between slices; it does not assume a classical table, a basis encoding, losslessness or a fixed choice of x before the online run.",
+  "novelty": "The memory cost is linear in log₂(dim A), not in dim A. The proof pulls the online program back to positive effects on the transferred register, indexed by the first reported address and the second digest. A single-port hybrid bounds each effect by a preimage probability; the sum is a submeasurement. After scaling, changing one row of f gives an exchangeable pair of success operators. A spectral trace inequality and exact row resampling bound the average trace exponential by 4 dim A without assuming that effects commute. For the encoder-weighted Fourier sum the imaginary-axis value is thus at most exponential in S, while the slope at zero is proportional to success. A positive-weight Bernstein estimate converts that value to S+2. This adapts the complex-dial memory argument to a cut with arbitrary quantum encoding, not the note's full segment recursion. Unlike the ordinary cubic query bound it charges no queries at all to the first slice; unlike same-oracle advice estimates the dependence on the transfer dimension is logarithmic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/blob/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000095-quantum-collisions-need-memory/quantum-collisions-need-memory.pdf",
+      "relationship": "Fast quantum collision finding needs memory gives a general N^(1-o(1)) tradeoff, a separate concrete estimate and the complex-dial strategy. Here a different dial acts on positive success effects in a one-way game. The finite bound is not an improvement in the general game."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1201.6002",
+      "relationship": "Mackey et al. develop the exchangeable-pair trace method for matrix concentration. Here only a single tilt is needed, using row replacement and an elementary divided-difference bound."
+    },
+    {
+      "reference": "https://arxiv.org/abs/quant-ph/9711070",
+      "relationship": "Zalka's search analysis motivates the quadratic online query term. The proof uses VCVio's square-root event hybrid on an independently marked set."
+    },
+    {
+      "reference": "pq-theory: a1-qrom-collision-bound-capped and a2-qrom-preimage-bound",
+      "relationship": "The former counts queries to one function. The latter bounds preimage probability with independent input. Here the online estimate is proved from the pinned runtime and then lifted to an encoder-dependent collision target."
+    },
+    {
+      "reference": "pq-theory: qrom-entangled-advice-multi-target and parallel-qrom-maxdepth-ai-advice-tight",
+      "relationship": "These address oracle-dependent advice for other games. The present argument uses the independence of the fresh slice to get logarithmic dimension dependence for general quantum transfer states, without a coherence graph."
+    }
+  ],
+  "research_direction": "Summit T1.1 / T1.4: concrete QROM collision resistance across disjoint domains with a bounded quantum transfer register",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000095-quantum-collisions-need-memory",
+        "title": "000095: Fast quantum collision finding needs memory",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT / CC0-1.0 reference. The note charges the memory dimension off the real axis and uses a Bernstein inequality to recover a logarithmic cost. I adapt this idea to the spectrum of an online QROM success effect, with a positive-weight slope inequality instead of the general ellipse lemma. No note modules are imported.",
+        "priority_evidence": "The public note, accompanying paper and CollisionMemory Lean sources, particularly Definitions, Statements, Dial/Segment and Analysis/Bernstein."
+      },
+      {
+        "reference": "https://arxiv.org/abs/1201.6002",
+        "title": "Matrix concentration inequalities via the method of exchangeable pairs",
+        "authors": [
+          "Lester Mackey",
+          "Michael I. Jordan",
+          "Richard Y. Chen",
+          "Brendan Farrell",
+          "Joel A. Tropp"
+        ],
+        "relationship": "Background for trace comparisons under exchangeable perturbations. The bundle proves the finite spectral inequality and row resampling step used here directly.",
+        "priority_evidence": "Published in Annals of Probability 42 (2014), 906–945."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779",
+        "title": "VCVio quantum runtime and oracle bounds, Policy v7 with PR 1547 overlay",
+        "authors": [
+          "VCVio contributors",
+          "Alexander Hicks"
+        ],
+        "relationship": "Supplies qromSpec, QuantumComp₂, IsQueryBound and the hybrid lemmas. The fixed-target estimate adapts Alexander Hicks's Apache-2.0 ParallelFinding, ParallelHybrid and ParallelPreimage argument to the single port. The support projection follows OracleDisagreement, with a direct Gram-matrix estimate instead of the operator-norm bound.",
+        "priority_evidence": "Pinned base 27feb655 and the PR 1547 overlay in the pq-theory v7 verifier image."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19",
+        "title": "QuantumFoundations: substates, subinstruments and Kraus decompositions",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "The proof represents each actual runtime branch weight by a positive effect on the input SubState via the pinned Kraus decomposition, preserving missing mass as failure.",
+        "priority_evidence": "QuantumFoundations 5ecbeec2 pinned in the pq-theory v7 policy."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-quantum-collision-memory-tradeoff.json",
+    "reproduce": "Run pnp check research/submissions/pqt-quantum-collision-memory-tradeoff.json --lean with the pq-theory Policy v7 verifier (Lean 4.36.0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty selected the source and research target. With AI assistance, the contribution develops and formalizes the one-way game, effect extraction, spectral resampling argument, complex slope estimate, single-port bridge and numerical corollary."
+  },
+  "limitations": "Only cross-slice collisions count: the two addresses belong to different domains, and the online program can query only the fresh slice. The initial register is the only channel from the first stage; the online code and interpretation cannot depend on f. S bounds the transferred memory, not the full online workspace. T counts only online queries. This does not prove the general time-space conjecture with unrestricted revisits or a result for same-slice outputs. The 256-bit instance concerns ideal random functions of that output size, not Ethereum's concrete hash or an end-to-end leanXMSS theorem."
+}
