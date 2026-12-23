@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Exact scalar and monomial affine Reed-Solomon MCA certificates for ArkLib folding rounds",
+  "claim": "For a finite field F with decidable equality, finite positions ι and any product encoding E of c message bits on D = E.dom, result identifies the least mutual correlated agreement (MCA) budgets for two ArkLib folding rules.\n\nFor every degree cap d, threshold A and loss s, reindexing both scalar input arrays and a fixed candidate along any surjection Fin n → Fin k preserves and reflects IsInterleavedScalarExceptional at each challenge. The worst case error at k rows is at most that at n. At zero loss and every positive width n, interleavedScalarMcaError D n d A 0 equals scalarMcaError D d A 0.\n\nAt every j,d,A, McaBound holds exactly for budgets at least that scalar value for the scalar rule, and at least interleavedAffineMcaError D (2^j) d A 1 for the deployed monomial affine rule. SecurityProperties holds exactly for profiles dominating these respective values pointwise, on E for scalar and the monomial encoding on D for affine. This includes completeness, claim soundness, MCA and nonexceptional witness lifting.\n\nFor any message and finite family of linear claims, all claims hold iff every coefficient batch holds. Each batch error e is the same linear combination of individual errors. For j+1 row bits and c message bits the honest scalar update has error α²e. For any θ,α,β the monomial affine folded inner product minus affineFoldValue with the honest message and θ correction is αe. If input rows are supported below H < 2^c, the affine output is supported below H+1 and every encoded column commutes with affine folding.\n\nAt each j, rows and ofRows are mutual inverses. Interleaving two polynomial arrays of length 2^j preserves and reflects both a common degree cap and the parity bounds of any folding rule. At any position and evaluation point the mismatch predicate is the union of the two half predicates. For any evaluable code, folding all j+1 challenges r equals restricting the low bit then folding the tail. Both column folds read the final encoding. Table evaluation at z appends z to r. Pairing the final table with a sum of γᵢ times eq(zᵢ) + powEq(qᵢ), with γᵢ scaling each pair, gives the corresponding weighted sum of original evaluations at r extended by zᵢ and by (qᵢ^(2^w)) over the c coordinates w.",
+  "novelty": "ArkLib proves the scalar upper bound and the one-row identity. The converse for arbitrary positive width comes from a candidate-level equivalence at every loss. A section of the row surjection selects witnesses even when different copies used different polynomials. The shared agreement set is unchanged and the selected loss set is contained in the original one. Repeating witnesses gives the reverse implication.\n\nTo prove necessity for the actual round bounds, realize any combiner pair (f,g) by interleaving f with g+f for scalar and g with f for affine. Removing the singleton pre-challenge then gives the full supremum in each case. These converses identify exactly which profiles support the existing security structures. The same result tracks paired row conditions in both directions and computes the different residual factors for an arbitrary batch rather than assuming its value is correct.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/FoldingRound/Scalar.lean",
+      "relationship": "The pinned Lean formalization gives the one-row identity, projection upper bound and scalar security structure. The proof here adds the replication equivalence and recovers the least budget from the round predicate."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/FoldingRound/Affine.lean",
+      "relationship": "Supplies the affine rules, monomial shift, completeness and canonical affine security theorem. Here the reverse certificate uses odd and even input realization. Comparing reported and exact batch values gives the affine residual."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/FoldingRound.lean",
+      "relationship": "Defines the round contracts and proves the row inverses, forward degree transport, one direction of mismatch transport and weight interpolation. The proof also recovers both half bounds and the reverse mismatch implication."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/Claim.lean",
+      "relationship": "Provides error_combine, holds_combine and the zero error criterion. Unit coefficient vectors recover every constituent claim from universal batch validity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/Weight.lean",
+      "relationship": "Provides the linear inner product laws and ordinary and power evaluation weights used together across a full challenge prefix."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Whir/EvaluableCode.lean",
+      "relationship": "Provides foldRows_succ, tableEval_foldRows and column commutation. The result equates the two column reads and evaluates a mixed batch on the same final table."
+    },
+    {
+      "reference": "Arnon, Chiesa, Fenzi and Yogev, WHIR: Reed-Solomon Proximity Testing with Super-Fast Verification, https://eprint.iacr.org/2024/1586",
+      "relationship": "Protocol context for Reed-Solomon folding and the associated linear claims. The formal statement uses ArkLib predicates and addresses the one-round MCA certificates rather than the full protocol."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon mutual correlated agreement: least error profiles under row replication and scalar or affine folding",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I compared the pinned ArkLib Lean modules with the local research artifacts, merged and open title indexes and the first ledger page. I found the one-row scalar identity and the projection upper bound but no matching positive-width equivalence or pair of converse round certificates in that search. The question came from the supplied target. The proof uses the pinned Lean baseline, with no external proof source or credited dependency. The WHIR paper is context only. This is not a global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-whir-evaluable-weight-affine-fold.json",
+    "reproduce": "Run pnp check research/submissions/t5-arklib-whir-evaluable-weight-affine-fold.json --lean with the pinned pq-theory Policy v7 image for Lean 4.36.0. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the WHIR folding-round MCA width-independence, surjection row-replication, and exact residual proofs over ArkLib and prepared the verification bundle with AI assistance."
+  },
+  "limitations": "The exact values are ArkLib error suprema, not closed numerical estimates or a new proximity radius. Width independence is for scalar zero loss and positive width only. The affine profile uses the deployed rule with θ = 0, monomial encoding and loss one. Arbitrary θ applies to the affine algebra and columns. The residual identities use honest round data, including at α = 0, and a single valid batch need not certify its constituents. Column consistency and output support use the stated input support and headroom. This proves one-round properties and scalar evaluation recursion, not a full protocol theorem or an enrolled T5 milestone."
+}
