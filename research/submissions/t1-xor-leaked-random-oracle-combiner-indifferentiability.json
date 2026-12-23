@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: Online XOR oracle simulation for adaptive hints with bounded joint shift rank and parallel quantum continuation",
+  "claim": "For independent uniform bit tables a,b, give a VCVio OracleComp program private access to z=a+b and an adaptive one-bit port H(i,a,b). One simulator, chosen before all programs, simulates the hint port using at most 2t distinct ideal bit lookups on every path. Its growing cache and its normalized response law depend on the mask and hint history, never on the private reads. The theorem proves locality for every pair of ideal tables agreeing on the cache, even for impossible histories. A hint schedule is admitted if its answer histograms conditioned on z are invariant under nested shift subspaces with at most M annihilating characters. Alternatively, for hints G(i,a,F_i(b)) with arbitrary G and arbitrary global binary linear F_i, no subspace certificate is needed: M=2^q works for schedules of length at most q. This includes switching arms after each bit, reading individual entries, and joint hints.\n\nAfter at most p private reads and q hints, the result selects a VCVio parallel quantum computation with at most d calls and n total points. Its measured output can select two m-bit hashes under one tweak; any Boolean decision on the leaf, both digests and the pinned TweakableHash.IsCollision flag is allowed. For integer k>0 the absolute real/ideal event gap is at most (p+2m)/k + M(1-1/k)^(t+1) + 4 sqrt(d n/k). If the simulator's conditional probabilities are rounded with relative error r, add c/4 + q r^2/c for any 0<c<=1 (zero for exact coins).\n\nThis transfers collision tests, preimage tests against a supplied or privately read challenge and pseudorandomness tests on a supplied digest. Sample a secret input outside the program, read its digest on the private port for the real challenge, or supply independent bits for the comparison; average the pointwise bound and charge both games for a difference of probabilities. The theorem bounds the game gap, not the ideal game's own success probability.",
+  "novelty": "The cited classical proof fixes bits using extrinsic information after erasures. Here a single hidden mask is sampled up front. At each hint the simulator greedily acquires exactly the coordinates outside the current period space plus masked directions, until the hard cap. Bayes counts on the masked XOR fiber are local on this cache. If the cap is crossed, one surviving binary character has more than t nonzero coordinates, by translating the finite dual and double counting. A change of variables moves the entire adaptive path back to the true pair, independent of the mask: one final space pays for all rounds, without enumerating paths. For M=2^q, p and m at most q and no quantum calls this gives O(q(q+log(1/epsilon))/epsilon) lookups for gap epsilon, even for global joint parity hints. This is a different regime from unrestricted separate hints. The proof also extends the convex bend argument to relative errors of arbitrary posterior coins, proves the reverse averaged VCVio parallel hybrid on the same reference execution and charges both output-selected digest probes after the quantum stage. These give a T1.4 simulation bridge for T1.1/T1.2 games rather than a standalone character count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000099-xor-backdoored-oracles-secure/lean/BackdooredHashes",
+      "relationship": "Anthropic's classical arbitrary separate-hint theorem, erasure/fixing simulator, convex bend comparison and game transfers motivate this extension. We replace its extrinsic-information chain by a shift-space cache and add a parallel quantum stage. We do not claim its unrestricted nonlinear guarantee."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/770",
+      "relationship": "Bauer, Farshim and Mazaheri introduced the two-oracle combiner problem. We study an explicit simulation criterion on adaptive hint families, including a class of joint two-table hints."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1199",
+      "relationship": "Dodis, Farshim, Mazaheri and Tessaro develop simulation with bounded adaptivity. The new bound charges schedule rank and read counts rather than alternation depth."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio",
+      "relationship": "Pinned OracleComp/QueryTracking/QueryBound/Basic, CryptoFoundations/TweakableHash and Quantum/Oracle/ParallelHybrid and ParallelFinding supply the computation, charge predicates, collision test and one-sided weighted hybrid. The adaptive masked posterior and combined game comparison are additional."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/fe5e3509369298cf2d8284a310e9a0105ee9074a/research/artifacts/t1-parallel-reprogramming-distinct-input-exact-frontier.json",
+      "relationship": "Merged #2518 sharpens the singleton projector weight for parallel queries. This proof instead uses random erasure sets and adaptive hint histories, with a fresh proof of the simulation and no dependency on that artifact."
+    }
+  ],
+  "research_direction": "Summit T1.4: Random oracle combiners and indifferentiability for T1.1 collision and T1.2 preimage games",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "The supplied reference suggested erasures, greedy fixing and convex comparison. The distributional shift criterion, dual-support tail, cache-local exact posterior, coin stability and mixed classical/quantum composition were developed for this proof. Checked the pinned sources, research tree, open titles and first ledger page; no exhaustive priority claim.",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000099-xor-backdoored-oracles-secure/lean/BackdooredHashes",
+        "title": "The XOR of two backdoored random oracles is a secure hash function",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT/CC0-1.0 reference for the adaptive private-read model, erasure and greedy fixing ideas, convex bend potential and single-stage applications. Our Lean argument uses a different algebraic simulator and a quantum continuation on the pinned baseline.",
+        "priority_evidence": "Source frozen at crypto-notes a9d52cd52f439085d5bcb306a8c318cd258878e9, note 000099, especially Simulator, Analysis/Bend and Statements."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/770",
+        "title": "Combiners for backdoored random oracles",
+        "authors": [
+          "Bauer",
+          "Farshim",
+          "Mazaheri"
+        ],
+        "relationship": "Provides the original ideal-table combiner question and security notions. The new theorem is a conditional simulation result for a different hint class.",
+        "priority_evidence": "CRYPTO 2018, pp. 272–302; IACR ePrint 2018/770."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1199",
+        "title": "Towards defeating backdoored random oracles: indifferentiability with bounded adaptivity",
+        "authors": [
+          "Dodis",
+          "Farshim",
+          "Mazaheri",
+          "Tessaro"
+        ],
+        "relationship": "Earlier ideal-oracle simulation approach. We instead use masked XOR histograms with a dual certificate for the lookup cost and allow adaptive alternation.",
+        "priority_evidence": "TCC 2020, pp. 241–273; IACR ePrint 2020/1199."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio",
+        "title": "VCVio OracleComp, parallel QROM hybrids and tweakable hashing",
+        "authors": [
+          "Alexander Hicks",
+          "Matthias Meijers",
+          "VCVio contributors"
+        ],
+        "relationship": "Uses pinned query budgets and hash tests. The support comparison and weighted averaging adapt the Apache-2.0 ParallelReprogramming, ParallelHybrid and ParallelFinding arguments, with a direct trace parallelogram proof and both directions on the same reference input. The moving test and simulator composition are new here.",
+        "priority_evidence": "Pinned baseline 27feb655b193341c6405d05ec4b0028284b44779, including Quantum/Oracle/ParallelFinding.lean and ParallelHybrid.lean."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xor-leaked-random-oracle-combiner-indifferentiability.json",
+    "reproduce": "Run pnp check research/submissions/t1-xor-leaked-random-oracle-combiner-indifferentiability.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The requester supplied the direction and reference. The coding assistant designed the shift-space simulator, proved the adaptive and quantum comparisons in Lean, adapted the cited VCVio hybrid arguments and prepared the submission for playfaculty."
+  },
+  "limitations": "This is not the reference theorem for arbitrary nonlinear separate leakage at polynomial cost. With few shift symmetries M may be exponential in the table size and the estimate vacuous. The explicit parity case allows arbitrary dependence on one table but only one linear measurement of the other per bit. The classical program may interleave private reads and hints; coherent construction access comes afterward, not between hints, and hints are classical. The query cap is an information-theoretic locality certificate, not a running-time claim: exact finite counts can be expensive. Quantum input state and program may depend on the classical output but not directly on hidden tables or simulator coins. Digest layout is arbitrary; ordinary independent random word games require disjoint coordinates. This transfers bounded tests, not a proof of security for deployed hashes, iterated constructions or a full signature scheme."
+}
