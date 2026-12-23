@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.LocalPotential",
+    "VCVio.Quantum.Oracle.Compressed.CommutatorSharp"
+  ],
+  "source": "/-!\nSummit T1 (reusable compressed-oracle library theorems): the flipped\nphase component bound `‖cellAmp Y * ∑ y, χ y * (if y ∈ fl then ψ (some y)\nelse 0)‖² ≤ (|fl| / |Y|) ∑ a, ‖ψ a‖²` has exact coefficient `1`: a constant\n`c` works for every finite abelian answer group, character, flip set and\ncell vector if and only if `1 ≤ c`.  This is the error term priced into\n`norm_unflippedPhase_sq_le` and the flip-commutator drop, so its coefficient\ncannot be discounted in downstream leak budgets.\n-/\n\nnamespace FlippedPhaseCoefficientFrontier\n\nopen Matrix Quantum\nopen scoped BigOperators\n\ntheorem result :\n    ∀ c : ℝ,\n      (∀ {Y : Type} [Fintype Y] [DecidableEq Y] [AddCommGroup Y]\n        (χ : AddChar Y ℂ) (fl : Finset Y) (ψ : Option Y → ℂ),\n        ‖cellAmp Y * ∑ y, χ y * if y ∈ fl then ψ (some y) else 0‖ ^ 2 ≤\n          c * ((fl.card / Fintype.card Y : ℝ) * ∑ a, ‖ψ a‖ ^ 2)) ↔\n      1 ≤ c := by\n  intro c\n  constructor\n  · intro h\n    have h1 := h (Y := ZMod 2) signChar {0}\n      (Pi.single (some 0) 1)\n    simp [signChar, norm_cellAmp_sq, Fintype.sum_option, Pi.single_apply] at h1\n    rw [Fintype.sum_eq_single (0 : ZMod 2) (fun x hx => by simp [hx])] at h1\n    norm_num at h1\n    linarith\n  · intro hc Y _ _ _ χ fl ψ\n    refine (norm_phase_flipped_sq_le χ fl ψ).trans ?_\n    have hnonneg : (0 : ℝ) ≤ (fl.card / Fintype.card Y : ℝ) * ∑ a, ‖ψ a‖ ^ 2 := by\n      positivity\n    calc (fl.card / Fintype.card Y : ℝ) * ∑ a, ‖ψ a‖ ^ 2\n        = 1 * ((fl.card / Fintype.card Y : ℝ) * ∑ a, ‖ψ a‖ ^ 2) := by ring\n      _ ≤ c * ((fl.card / Fintype.card Y : ℝ) * ∑ a, ‖ψ a‖ ^ 2) :=\n          mul_le_mul_of_nonneg_right hc hnonneg\n\nend FlippedPhaseCoefficientFrontier\n",
+  "theorem": "FlippedPhaseCoefficientFrontier.result",
+  "dependencies": []
+}
