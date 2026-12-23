@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: VCVio QComp joint-state semantics for the signed clock and one-rewind QROM soundness reductions",
+  "research_direction": "T1.4: purified QROM program semantics and collapsing bounds for the compressed-oracle library",
+  "claim": "Certified.clockSoundness builds a fixed-register VCVio QComp from a schedule S of additive oracle calls among n steps, with arbitrary local isometries at all other steps. The query and message alphabets are finite, the answers form a finite abelian group, and the initial vector on the port and workspace is normalized. The theorem proves IsQueryBound (#S) and identifies the full joint post-state matrix of purifiedRuntime with the ket-bra of the final vector. For each point y, retain outputs whose point and message digest both equal y, whose oracle answer is valid and which satisfy win. Assume that for each point and message at most an ε fraction of the nonempty valid set admits any winning output with those labels. Write v for valid density, q = #S and b > 0 for any lower bound on total retained mass. The collapsing gap is the absolute difference of aggregate test weights before and after projecting onto message fibers.\nFor T ≥ max(n,4000) the certificate supplies finite-dimensional orthogonal projections, their history embedding and its exact edge, endpoint and transported-cell quadratic form. It evaluates the signed walk via the uniform mean of even powers of (I−2P)(2B−I). With t=T+1, d=2q+1, Q=(√(min(1,2√v)(q−q²/(2t)))+√v)² and Φ=t²(√(5.02Q/b)+1.16)², for every l≥2, z=4(l²−1)/3, the gap is at least b[max(z/(z+Φ+1000),1−(Φ+1000)/(4l²))−zd²vε/(t²Q)]. For Q≥1024 and b≤1, L=ceil(√Φ) is at most 2.28t√(Q/b) and gives at least 0.74998b−6.9312d²vε. The one-rewind gap is at least b²/(q+1)−4(q+1)vεb. When q=1, b=v<1/2 and ε=1/20 it is at least b²/10 while omitting v gives a strictly negative expression.",
+  "novelty": "Anthropic proved the clock and sweep estimates in an abstract real Hilbert model. We extend those arguments to the pinned QComp language by constructing the program and proving that its state agrees with the history model. The proof computes the framed port on both matrix indices and carries unequal table indices through local ket-bra conjugations, the uniform-function initialization and program bind. Equality of ordinary output laws would not justify measurement comparisons on the private cells. The same gates induce the query-local isometries used in the form proof, and coordinate lemmas transport both the marked-cell and no-hit recursions. The public certificate specifies the forward and inverse steps, the exact compressed quadratic form on the history subspace and the test statistic rather than assuming an advantage or a circuit-to-history equivalence. For the same long-clock threshold, we tighten the reference length factor 2.3 to 2.28, its main coefficient 0.74 to 0.74998 and its error coefficient 7 to 6.9312. The grinding comparison covers a range of densities rather than a single numerical density. This is a T1.4 pure-program bridge for the purification used by the compressed-oracle library.",
+  "limitations": "Single fixed setup, fixed schedule, one additive port, pure initial state, unitary local gates and computational-basis output predicates. This is not a compiler for adaptive instruments, a parallel-query bound, a bound on the collapsing advantage of a specific hash, or an XMSS security theorem. The runtime equality is for VCVio's purified table, not entrywise equality with a compressed database. Second-stage statistics are proved on finite Hilbert spaces, not compiled into QComp instructions; L is the walk parameter, not a gate or QRAM cost. The projector realization is certified by its range and quadratic form, not unique as an ambient representation. The grinding clause is conditional on the mass threshold; it does not construct a particular winning circuit or claim a tight constant.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/quantum-proofs/clock-test",
+      "relationship": "Anthropic's clock-test Lean development supplies the potential, spectral analysis, projectors and abstract reductions adapted here. The QComp semantics and coordinate certificate are additional."
+    },
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/single-challenge-proofs",
+      "relationship": "OnePassMeasurement.lean supplies the one-pass projection and measurement inequalities adapted in the rewind proof."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "Defines the purified runtime and proves outcome-law equivalences. Here we compute the full coherent joint matrix for the compiled schedule."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Pure/State.lean",
+      "relationship": "Pinned ket-bra and vector-state identities used to track off-diagonal blocks under an amplified local channel."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2015/361",
+      "relationship": "Unruh's collapsing framework motivates comparing coherence with measurement on message fibers."
+    },
+    {
+      "reference": "https://arxiv.org/abs/0904.2759",
+      "relationship": "Reichardt's span-program framework is background for the walk construction."
+    },
+    {
+      "reference": "https://arxiv.org/abs/2005.01323",
+      "relationship": "Cornelissen et al. connect span programs to quantum time complexity, background for the history-space analysis."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/777",
+      "relationship": "Ge, Liao and Xue's measure-rewind-extract framework is related to the single backwards pass."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "The requester specified the clock-test reference and T1 direction. The proof adapts the credited abstract Lean arguments and develops the QComp compilation, full joint-state correspondence, coordinate transport, quantified grinding comparison and sharper numerical conclusion against the pinned libraries. No claim of priority for the clock or rewind methods.",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/quantum-proofs/clock-test",
+        "authors": [
+          "Anthropic"
+        ],
+        "title": "Lean for the clock test",
+        "relationship": "MIT / CC0-1.0. Adapted ShortTest, TimeFrameBounds, SignedWalk, OracleModel, OneRewind, ClockStatements and the imported OnePassMeasurement.lean (see prior art). The form potential is used in variational form. The QComp runtime bridge is new here.",
+        "priority_evidence": "crypto-notes commit a9d52cd52f439085d5bcb306a8c318cd258878e9, clock-test README and Theorem 1."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "title": "VCVio quantum compressed-oracle equivalence",
+        "relationship": "Source of the purified table model; program and query semantics used directly.",
+        "priority_evidence": "Pinned VCVio revision 27feb655, QComp, QuantumRuntime and purifiedRuntime."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Pure/State.lean",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "title": "QuantumFoundations pure states",
+        "relationship": "Baseline for vector amplitudes, ket-bra matrix identities and oracle isometries.",
+        "priority_evidence": "Pinned QuantumFoundations revision 5ecbeec2, Pure.State and Oracle.Unitary."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2015/361",
+        "authors": [
+          "Dominique Unruh"
+        ],
+        "title": "Computationally binding quantum commitments",
+        "relationship": "Origin of the collapsing security notion used in the reduction.",
+        "priority_evidence": "IACR ePrint 2015/361."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-clock-walk-collapsing-potential-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-clock-walk-collapsing-potential-frontier.json --lean with the pinned pq-theory Policy v7 verifier and Lean 4.36.0 image. Check Certified.clockSoundness."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "With AI assistance, playfaculty adapted Anthropic's clock and one-pass proofs, built the VCVio program, proved that its joint state agrees with the history model and sharpened the long-clock constants."
+  }
+}
