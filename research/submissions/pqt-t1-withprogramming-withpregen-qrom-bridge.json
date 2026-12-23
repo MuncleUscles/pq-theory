@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Seed consumption, query budgets and joint variation for programmed VCVio oracles",
+  "research_direction": "T1.4: Classical oracle simulations for the leanXMSS proof stack, with explicit costs for programming a fixed set of addresses",
+  "claim": "Theorem result has three parts for classical OracleComp. First, for any same-spec base handler, policy, computation, initial cache and flag, running withProgramming over withPregen equals programming the forwarding handler and interpreting the resulting queries with withPregen. This retains the residual seed. For every seed, a total budget transfers if each base step uses at most one query. A predicate budget transfers from P to Q if a step at P uses at most one Q query and a step outside P uses none. A per-index budget transfers if each step queries only its own index at most once. Second, for any base handler into an oracle computation with an answer measure, any cache and fixed seed, start both flags clear. After discarding the residual seed, the programmed and tracking runs each equal their run with a fixed handler using the first seed value where present and the base handler elsewhere. The two flag probabilities agree. The discrete total variation distance on output and final cache is at most the tracking flag probability. Third, for any finite domain of size N, nonempty set S of size m and positive q with 2qm < N, program true exactly on S. With uniform Boolean replies, empty cache and empty seed, there exists a Boolean computation whose total budget n holds exactly when q ≤ n. The same two run identities and flag equality hold, the tracking probability is one, and qm/N < 1/2 ≤ the joint total variation distance.",
+  "novelty": "The first identity isolates the calls that reach the seed layer. The joint comparison then uses the fact that a changed seed list belongs to an address already in the cache. This replaces the mutable seed by fixed first replies in both runs, allowing the pinned variation theorem to apply. Equality of flag probabilities puts the cost on the unprogrammed tracking side. The exact-budget family separates uniform replies from uniform query addresses: repeating one address in S preserves the first reply in the cache, and the event that the output is false gives the variation lower bound.",
+  "limitations": "These are classical OracleComp laws, not coherent quantum query bounds or a signature security theorem. The variation statement is pointwise in a fixed initial seed and does not compare residual seeds. The universal qm/N upper bound for fixed sparse policies is false for both quantities. The family uses uniform Boolean replies and 2qm < N. No random placement or address distribution is assumed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/ProgrammingOracle.lean",
+      "relationship": "Defines both policy handlers and proves individual query bounds. The new factorization transfers the three budgets through the additional seed state."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/SeededOracle.lean",
+      "relationship": "Supplies the seed transformer, individual budgets and a generated-seed distribution theorem. Here each fixed seed is handled jointly with caching and programming."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/ProgramLogic/Relational/ProgrammingOracle.lean",
+      "relationship": "The joint comparison charges the programmed run and expects a base handler in OracleComp. The proof removes the extra state, transfers the charge to tracking and projects away the flag."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/ProgramLogic/Relational/SimulateQ/UntilBad.lean",
+      "relationship": "Provides the general flag probability equality. The proof verifies good-step agreement and flag persistence for the two policy handlers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5b36fe90d62b26f6a5141d4b1161850a7e7693df/research/artifacts/t1-vcvio-programming-oracle-bad-flag-exact-frontier.json",
+      "relationship": "Studies the final cache and flag on the support of programmed runs. This result also compares the tracking run under a seed layer and quantifies joint variation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/24ed35f1d4677b8e51b61da00d1d41148dd592c8/research/artifacts/t1-vcvio-seeded-oracle-consumption-exact-frontier.json",
+      "relationship": "Describes suffixes of seed lists after a run. The present proof identifies when only the initial head can matter and derives equality of computations after seed projection."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-t1-withprogramming-withpregen-qrom-bridge.json",
+    "reproduce": "Run pnp check research/submissions/pqt-t1-withprogramming-withpregen-qrom-bridge.json --lean using the pinned pq-theory Policy v7 image and Lean 4.36.0. Inspect result and its three quantified conclusions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the state factorization, fixed-head invariant, tracking comparison and exact-budget family with AI assistance. Prepared the Lean proof and submission record."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Compared the pinned VCVio handlers and their separate run laws with the merged seed and flag results. Derived the joint laws and tested the proposed fixed-set estimate directly from the query semantics.",
+    "sources": []
+  }
+}
