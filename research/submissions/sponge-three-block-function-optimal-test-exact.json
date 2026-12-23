@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: the exact optimal advantage against a three-block random-function sponge, (3N-1)(N-1)/N^3, attained by the forced-triple test",
+  "claim": "One Lean theorem, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher, rung B3. This is a sponge-security statement rather than a counting identity: it fixes the exact distinguishing advantage of the sponge construction against ideal output, which is what tightness of the sponge bound means, and it advances the rung by settling that advantage over every test rather than scoring one named test. The advantage is a probability, exactly (3N-1)(N-1)/N^3 on three squeezed blocks of an N-state sponge; the integer masses below are that probability multiplied by N^3, so the statement stays in Nat, and the law is derived from the model rather than assumed. a sponge whose permutation is idealised as a uniform FUNCTION f on N>=3 states is squeezed three times from a start x, giving a=f x, d=f a, e=f d; ideal output is a uniform independent triple. A function repeats a value whenever its argument repeats one already asked, so three branches are forced: a=x collapses the run to x, and d=x or d=a forces e=a. The weights of the real experiment, scaled by N^3, and the mass functionals of both experiments are given in the statement by hypothesis, with no enumeration hypothesis assumed. Proved: (1) for EVERY test p whatsoever, not just rate tests or collision tests, the real mass minus the ideal mass is at most N^2-1+2*(N-1)^2, that is no test distinguishes the three-block function sponge from ideal output with advantage above (3N-1)(N-1)/N^3; (2) the test that accepts exactly the forced triples - (x,x,x), and (a,x,a) and (a,a,a) for every a other than x - collects real mass exactly N^2+2N(N-1); (3) it collects ideal mass exactly 2N-1. Since N^2+2N(N-1)-(2N-1) = 3N^2-4N+1 = (3N-1)(N-1), the bound of (1) is attained, so the optimum is exact rather than bounded, the optimal test is explicit, and the advantage is positive at every N>=3 and tends to 3/N. The proof is a two-sided decomposition of both masses along the same three branches, so the free branch cancels and the comparison reduces to the forced triples. Locally verified in the pinned environment: Lean 4.36.0 exit 0, axioms propext and Quot.sound only, no sorry, no native_decide, no bv_decide, 1.4 s. The law and the optimum were also checked against brute force: enumerating all N^N functions and maximising the one-sided advantage over every test reproduces (3N-1)(N-1)/N^3 exactly, as do the forced-triple test's two masses, at the four settings (N,x) = (3,0), (3,2), (4,1) and (5,3).",
+  "novelty": "The exact optimal advantage of a three-block squeeze is credited only for a uniform PERMUTATION (PR #896, with the r=2 sign dichotomy), where no repeat is forced and the optimum comes from the transcript cell law. For the random-function idealisation the credited result (PR #513) fixes one named test, the output collision test, and asks when that test is optimal among all tests for aligned single-instance probes; it does not give the optimum for a chain of three squeezes. The two recent function-model results on this account (PR #3431, PR #3433) compute exact masses of named rate-repeat events and never quantify over tests. The new content here is the quantifier: a bound that holds for every test whatsoever, matched by an explicit attaining test, which makes (3N-1)(N-1)/N^3 the exact statistical distance rather than one test's advantage. The proof technique is also new in this lane - decomposing the real and the ideal mass along the same forced branches so the free branch cancels identically, which is what lets the bound be proved against an arbitrary Boolean test rather than a parameterised family. Note the statement needs no rate or capacity structure at all: it holds for every N>=3, so it covers every (r,c) factorisation at once. Search 2026-12-23: GitHub PR search over this repository, open plus merged plus closed, for optimal advantage three block function, statistical distance sponge ideal output, best test forced, every test advantage bound sponge, optimal distinguisher random function, total variation sponge and advantage over all tests returns only the neighbours distinguished above; the slug is absent.",
+  "prior_art": [
+    {
+      "reference": "PR #896, Summit T2.5, exact optimal advantage of a three-block sponge squeeze for every rate and capacity with the r=2 sign dichotomy (merged, credited)",
+      "relationship": "The same experiment and the same question - the optimum over tests - under a uniform permutation. Here the idealisation is a uniform function, where three branches are forced that a permutation forbids, and the optimum is (3N-1)(N-1)/N^3 attained by the forced-triple test. Its value is neither used nor reproved; the two optima are stated over different models and are not compared here."
+    },
+    {
+      "reference": "PR #513, Summit T2.5, exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes (merged, credited)",
+      "relationship": "Same idealisation and also a question about optimality, but for one named test against aligned single-instance probes, and the answer there is a threshold on when that test wins. Here the optimum itself is computed over all tests for a chain of three squeezes, and the attaining test is produced."
+    },
+    {
+      "reference": "PR #3433, Summit T2.5, three squeezed blocks over a random function, exact mass of every repeat event and the repeat probability rises at each step (this account, open)",
+      "relationship": "The same experiment, but masses of four named rate-repeat events and their ordering, with no quantifier over tests. This result bounds every test at once and names the optimum; the two share the branch decomposition as a private helper and no theorem."
+    }
+  ],
+  "research_direction": "Summit T2.5 (rung B3, sponge distinguishers): tightness of the sponge bound via an exact optimal distinguisher, over every test.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Drafted 2026-12-23 directly after the exact masses of PR #3433, by asking what the best test is rather than how good a named test is. GitHub PR search over this repository, open plus merged plus closed, for optimal advantage three block function, statistical distance sponge ideal output, best test forced, every test advantage bound sponge, optimal distinguisher random function, total variation sponge and advantage over all tests; nearest neighbours #896, #513 and #3433 distinguished in prior_art; slug absent. The optimum was derived from the branch structure and checked by exhaustive maximisation at small N before the Lean proof was written. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-three-block-function-optimal-test-exact.json",
+    "reproduce": "pnp check research/submissions/sponge-three-block-function-optimal-test-exact.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, posed the optimality question, derived the optimum and the attaining test, checked both numerically and wrote and verified the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Classical ideal-function model: one uniform function on N>=3 states, one start x, the first three squeezed blocks, and a single-shot test on the triple. The ideal reference is the uniform independent triple. The bound is one-sided, real mass minus ideal mass, which is the usual distinguishing advantage for a test that accepts; it is not stated as a symmetric total-variation identity. It does not cover adaptive or multi-shot distinguishers, keyed or multi-user instances, longer chains, quantum access, or a concrete Keccak-f[1600] instantiation, and it does not compare the optimum against the permutation-model optimum of PR #896, which is cited and not reproved."
+}
