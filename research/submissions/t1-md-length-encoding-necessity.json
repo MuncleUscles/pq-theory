@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: ambiguous MD length encoding breaks collision extraction even for bijective compression (advantage 1 vs 0)",
+  "claim": "Summit T1 (hash-based signature hash instantiation and reusable hash-transform reductions), stated directly over the pinned VCVio declarations MerkleDamgard.hash, MerkleDamgard.crReduction and CollisionResistance.crAdvantage. For the bijective compression function Nat.pair on natural-number chaining values and blocks, which has no collisions at all, the Merkle-Damgard collision-resistance reduction bound crAdvantage (MerkleDamgard.hash Nat.pair 0 encodeLen) adversary <= crAdvantage Nat.pair (MerkleDamgard.crReduction Nat.pair 0 encodeLen adversary) holds for every adversary if and only if the length encoding encodeLen is injective. Consequence in the root statement: the length-encoding hypothesis of the pinned reduction is sharp, not a proof artifact; when two message lengths share a length block, the all-zero messages of those lengths collide under the hash with advantage 1 while the pinned reduction extracts an equal pair with advantage 0, so a fixed-width length encoding is safe only on lengths where it remains injective.",
+  "novelty": "Pinned VCVio proves the sufficiency direction: MerkleDamgard.crAdvantage_le_crAdvantage_crReduction under the hypothesis that length blocks differ whenever message lengths differ. No pq-theory submission states the necessity direction or the resulting iff: operation searches (MerkleDamgard.hash, crReduction, collisionFinder_spec) and title-concept searches (Merkle Damgard length padding necessary, MD strengthening necessary, length padding collision resistance necessary, encodeLen collision) over open, closed and merged pq-theory PRs on 2026-12-24 return zero hits. The nearest neighbour is the open salt-tagged Merkle-Damgard quantum-advice collision result, a different statement about advice and online queries, not length-encoding sharpness. The new step is the exact necessity frontier with a bijective compression function, so the breakdown is caused by length ambiguity alone and the advantage gap 1 versus 0 is displayed in the statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Schemes/MerkleDamgard.lean",
+      "relationship": "Pinned upstream VCVio Merkle-Damgard transform: hash, pad, collisionFinder, crReduction and the sufficiency theorem crAdvantage_le_crAdvantage_crReduction under the length-block hypothesis. The present result proves that hypothesis is necessary, as an iff, even for bijective compression."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/CollisionResistance.lean",
+      "relationship": "Pinned upstream collision-resistance experiment and crAdvantage definition, over which the advantage 1 versus 0 gap for ambiguous length encodings is stated."
+    }
+  ],
+  "research_direction": "Summit T1: sharpness of the Merkle-Damgard length-encoding hypothesis for collision extraction over pinned VCVio.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned Policy v7 library supplying MerkleDamgard.hash, MerkleDamgard.crReduction, MerkleDamgard.collisionFinder and CollisionResistance.crAdvantage, over which the necessity iff is stated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision 27feb655; the Merkle-Damgard module header records the length-block condition and its fixed-width reading."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-24: operation-name searches (MerkleDamgard.hash, crReduction, collisionFinder_spec) and title-concept searches (Merkle Damgard length padding necessary, MD strengthening necessary, length padding collision resistance necessary, encodeLen collision) over open, closed and merged pq-theory PRs, all zero hits; nearest neighbour (open salt-tagged Merkle-Damgard quantum-advice collisions) read at statement level and is a different mechanism. P0 scout discovery on the 2026-12-24 daily snapshot was incomplete (needs_evidence, no rejected corpus), supplemented by the three-question review and the collision searches above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-md-length-encoding-necessity.json",
+    "reproduce": "Run the pinned Policy v7 verifier on MdLengthNecessity.result; Lean 4.36.0 compile against pinned VCVio (Schemes.MerkleDamgard) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "The iff is stated for the bijective compression function Nat.pair on natural-number chaining values and blocks with initial value 0; it characterizes when the pinned reduction bound holds for every adversary, and does not bound collision advantage for finite compression functions, keyed families, or adversaries restricted to lengths on which a fixed-width encoding is injective (that restricted safety is the upstream sufficiency theorem)."
+}
