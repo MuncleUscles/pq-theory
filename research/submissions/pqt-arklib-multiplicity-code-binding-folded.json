@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Exact curve MCA beyond the common-overlap bound, adaptive opening paths and sharp binding for ArkLib FRS and multiplicity codes",
+  "claim": "Contribution.result concerns ArkLib's frsCode and umCode on any embedding of n points into a finite field F of size q. For admissible geometric blocks of width s>0 and nonzero multiplier put w=s; for ordinary-derivative multiplicity blocks put w=min(s,char F).\n\nBinding at block error radius e for degree <k holds exactly when k≤w(n−2e) (truncated subtraction). Otherwise a nonzero message of degree exactly w(n−2e) and zero both explain one received word within e blocks.\n\nLet k≤w(a+1), a+e+1<n, B=ℓ(e+1)≤q. Assume either a+(ℓ+2)e<n or there are natural h,r with r<ℓ, a+(ℓ+2)e≤n+ℓh+r and n(e+Bh+r)<(B+1)e². Then CoreDefinitions.mcaError for univariatePowersGenerator F ℓ at e/n is exactly B/q. For m adaptive levels with the same encoder and radius, the input rows and local degree bound K≤k can be arbitrary functions of preceding coins. There is a tuple of degree-<K messages at each prefix, fixed before the next coin. On at least (q−B)^m paths, at every level, every polynomial opening on every set of ≥n−e blocks equals the power combination of those messages, and each original row agrees with its message on that very set.\n\nAt n=4096, s=8, ℓ=2 and e=858 the exact error is 1718/q for FRS with k=8192 at both q=2130706433^5 (KoalaBear^5) and q=2^128. For UM the same value holds at k=8192 and k=2048 respectively. In the latter field a nonzero polynomial of degree 8192 already maps to zero in the width-eight UM encoder.",
+  "novelty": "Instead of requiring that EVERY ℓ+1 close seeds leave enough common blocks to bind another opening, we find ONE such subset. Pad the errors to e. In its absence, fixing any seed, the sum of its intersections with any ℓ others is ≤ℓh+r: subtract those overlaps when taking their union. As r<ℓ all intersections above h fit in one such test. The complete intersection row on B+1 seeds, including the diagonal, thus costs at most e+Bh+r. The second moment on block incidences contradicts the stated strict inequality. Projecting to the quotient code on the resulting common set recovers one tuple; the root-mismatch count then controls all opening sets simultaneously. A matching family places ℓ disjoint challenge roots at each of e+1 positions.\n\nThe numerical row uses a=1023, h=179, r=1: the naive overlap test gives 4455<4096, which is false. Even replacing the integer row estimate by averaging the top two overlaps (179.5 per neighbour) would not certify this row. This is an exact-error region, not the existing near-capacity asymptotic bound. Ordinary jets are handled at all message degrees by capping their effective width, not by assuming k≤char F. The path count preserves a single pre-challenge tuple for all subsequent opening choices.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+      "relationship": "The ListBounds incidence count and UniqueDecodingLine/FoldChain single-family criterion motivate the proof. Here the second moment is on error supports across seeds, and the conclusion concerns actual polynomial openings on ArkLib block codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c1210dd2958ceaf107329cbf52850e13b3a4d64b/research/submissions/mca-hyperplane-cover.json",
+      "relationship": "Gives exact small-radius MCA for MDS generators under a worst-case union condition and general hyperplane realizations. The new upper certificate goes beyond that condition for power curves; the matching lower construction is not claimed as a new principle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/40f60888afaad393585eb3a41decbc0ab60d71d8/research/submissions/rs-curve-unique-decoding-count-past-condition.json",
+      "relationship": "Gives exact close-seed counts past the forcing condition for scalar Reed–Solomon CA and a grouped-root construction. We count same-set MCA for two vector alphabets, use no scalar RS curve theorem, and give a prefix-dependent opening statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/a55ded39ca6588f760b9742a31a9dd8d4d3b6afa/research/submissions/linear-codes-universal-line-correlated-agreement-bound.json",
+      "relationship": "Counts lines by common subsets of padded errors. Here the ℓ largest intersections per seed control the entire second moment, and the output pins polynomial messages across adaptive power folds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/2c27758111b8f3223d33b6a72081a8180426ce33/research/submissions/lxyyz26-um-curve-mca.json",
+      "relationship": "The matched UM milestone uses subspace designs with a characteristic restriction. The present regime uses ordinary derivatives even above characteristic and proves equality at a more restricted radius."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/4fbaf0d58301fed7bf4441991ebc91aac4f761b1/research/submissions/lxyyz26-frs-curve-mca.json",
+      "relationship": "The matched folded milestone gives an upper estimate for sufficiently wide blocks. Our exact region uses only admissibility and nonzero multiplier, including width eight."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2055",
+      "relationship": "Ben-Sasson et al., On Proximity Gaps for Reed–Solomon Codes: background on the scalar unique-decoding alignment branch cited by the tower note. We replace it with a block overlap and quotient argument."
+    }
+  ],
+  "research_direction": "T5: exact powers-generator mutual correlated agreement and adaptive opening soundness for folded RS and univariate multiplicity codes.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Compared Anthropic's public crypto-notes, the pinned ArkLib modules, merged pq-theory research records and the titles of open T5 pull requests. This is a formal extension, not a claim of exhaustive priority or of closing another milestone.",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+        "title": "Binding a long public string with short digests and multiplicity codes; Folded Reed–Solomon proofs are sound when close tables lie on few lines",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT / CC0-1.0. Extends the incidence second moment in multiplicity-code-binding/ListBounds.lean and the pre-challenge family approach of folded-tower-openings/FoldTower/UniqueDecodingLine.lean and FoldChain.lean. The integer row estimate, ordinary-characteristic block analysis and ArkLib MCA and path conclusions are the extension, not the notes' protocol theorem.",
+        "priority_evidence": "Anthropic's public crypto-notes repository, commit a9d52cd52f439085d5bcb306a8c318cd258878e9, notes/000012-pq-zcash/lean/short-proofs."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+        "title": "ArkLib: ReedSolomon/Folded, ReedSolomon/Multiplicity, ProximityGenerator/Basic and ProximityGap/CurveDecoding",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Uses the actual encoders, admissible folded points, projected codes, curve-root and mismatch counts and mcaError. Adapts the factorial/Hasse vanishing argument of Multiplicity to the effective width with a converse for higher derivatives.",
+        "priority_evidence": "Pinned Wave 2 commit 08dd9464, inspected in the Policy v7 image."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2051",
+        "title": "All Polynomial Generators Preserve Distance with Mutual Correlated Agreement",
+        "authors": [
+          "Sarah Bordage",
+          "Alessandro Chiesa",
+          "Ziyi Guan",
+          "Ignacio Manzur"
+        ],
+        "relationship": "The small-radius MDS generator and same-set MCA setting motivates the overlap comparison. Our powers certificate selects a small union rather than charging every possible union.",
+        "priority_evidence": "IACR ePrint 2025/2051, BCGM25 in the pinned ArkLib generator documentation."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2133",
+        "title": "How to Fold Linear Error-Correcting Codes with Optimal Proximity Gaps",
+        "authors": [
+          "Zhe Li",
+          "Chaoping Xing",
+          "Yizhou Yao",
+          "Chen Yuan",
+          "Ruiqi Zhu"
+        ],
+        "relationship": "Background for the T5 FRS and UM powers-MCA targets and the role of ℓ(e+1) aligned seeds. This proves an exact smaller-radius result, not their capacity theorem.",
+        "priority_evidence": "IACR ePrint 2026/2133, LXYYZ26 in ArkLib CurveDecoding and the T5 targets."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-arklib-multiplicity-code-binding-folded.json",
+    "reproduce": "Run pnp check research/submissions/pqt-arklib-multiplicity-code-binding-folded.json --lean with the pq-theory Policy v7 verifier and pinned Docker image. Check Contribution.result, the six kernel results and the baseline-only statement audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty extended the cited coding arguments with AI assistance, formalizing the support bound, adaptive paths, matching seed count and characteristic-sensitive binding examples over pinned ArkLib."
+  },
+  "limitations": "The extra numerical condition is sufficient for the MCA formula, not proved necessary. Binding concerns degree-bounded polynomial messages, including where the encoder is not injective. The tower models independent uniform field coins and adaptive rows and degrees on a fixed domain, encoder, width, curve degree and block radius, not a complete commitment, digest, Fiat–Shamir, list-recovery or knowledge-soundness protocol. It supplies no efficient extractor. Examples are conditional on field cardinality and a domain embedding, and for FRS on admissibility and nonzero multiplier. They are coding parameters, not assertions about deployed Ethereum layouts, a specific field representation or protocol security bits."
+}
