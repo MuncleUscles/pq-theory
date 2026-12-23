@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "Searched local novelty index (docs=777: IsCollision/levelNodeHash/addressedNodeHash/EpsilonUniform 0) and GitHub open/closed pq-theory PRs (levelNodeHash/addressedNodeHash/EpsilonUniform 0; TweakableHash 2 closed collision-census pieces #2811/#2861, read as disjoint); formulated the addressed/level tweak-separation exact frontier with collision transfer and separating witnesses; wrote and verified the proof against pinned VCVio oleans.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x41562fea8d28f4Ae94410079733594E3FE1a44D6"
+  },
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, AddressedMerkleTree.addressedNodeHash and TweakableHash.IsCollision, via the NatIndexed import): for any skeleton, internal addresses a b, tweakable hash th, seed pk and address-to-tweak map tweakOf, if tweakOf a = tweakOf b then the addressed node-hash functions at a and b are identical and collisions transfer between the two addresses in both directions for every pair of child inputs. The boundary is sharp: if tweakOf a differs from tweakOf b, an explicit tweakable hash (same tweak type, natural-number digests) carries a collision at a that is not a collision at b, so no collision-transfer guarantee across distinct tweaks is possible in general. Tweak equality, not address equality, is the exact domain-separation boundary for leanXMSS-style addressed hashing on the T1 ladder; via the upstream factorisation of level hashing through addressed hashing, same-depth addresses under level separation inherit the transfer and can never be separated by it.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-addressed-tweak-separation-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-addressed-tweak-separation-exact-frontier.json --lean. Locally verified in verifier-assembled form (import Init + VCVio.CryptoFoundations.MerkleTree.Addressed.NatIndexed + bundle namespace) against the pinned VCVio@27feb655 oleans built locally, Lean 4.36.0 --trust=0, exit 0, axioms exactly propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Deterministic domain-separation boundary only: the separating witness is an explicit toy tweakable hash showing sharpness of the tweak-equality condition, not an attack on any concrete hash; no QROM bound, target-collision resistance, or concrete XMSS parameter claim is made. Collision transfer is stated for the two-input node-hash message type Y x Y used by addressed node hashing, and the level-separation consequence is derived through the upstream factorisation rather than restated as a separate clause.",
+  "novelty": "Crowding check 2026-12-21: local novelty index (docs=777) IsCollision 0, levelNodeHash 0, addressedNodeHash 0, EpsilonUniform 0; GitHub search on MuncleUscles/pq-theory (open and closed) levelNodeHash 0, addressedNodeHash 0, EpsilonUniform 0, IsCollision 2 (closed #2811 tweakable-hash collision frontier and #2861 collision census: finite-type pair budgets and fibre counts for a fixed tweak, no addressed/level node-hash separation, no cross-address collision transfer, no sharpness witnesses). Upstream Basic.lean proves levelNodeHash factors through addressedNodeHash but states no separation boundary: neither that tweak equality forces identical node-hash functions with collision transfer, nor that level hashing cannot separate same-depth addresses, nor separating witnesses when tweaks or depths differ.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio AddressedMerkleTree.levelNodeHash_eq_addressed (pinned 27feb655)",
+      "relationship": "Level hashing factors through fully-addressed hashing with tweakOf = tweakAt ∘ subtreeDepth. It does not state when two addresses share a node-hash function, collision transfer across tweak-equal addresses, or sharpness witnesses for differing tweaks/depths; this result proves that exact boundary."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PRs #2811/#2861 tweakable-hash collision frontier/census",
+      "relationship": "Finite-type collision existence, ordered-pair budgets and fibre censuses at a fixed tweak. No addressed or level node hashing, no cross-address transfer, and no domain-separation sharpness; disjoint mechanism."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2623 extractor credited, #2831 graft credited, #3048/#3054/#3056 perfect-Merkle pieces in judging, #2432 leaf-support merit-rejected",
+      "relationship": "Single-opening extraction, grafting, sibling/acceptance/root-determination and support are PerfectMerkleTree climb/root mechanisms. This is the tweakable-hash domain-separation boundary for addressed/level node hashing on a general skeleton, with no climb, root, support or coordinate clause."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #2917 caching-oracle exact frontier",
+      "relationship": "One-step support dichotomy and repeat consistency for the QROM caching oracle. Different upstream surface (QueryImpl.withCaching) and no tweakable-hash separation content."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Novelty docs=777 IsCollision/levelNodeHash/addressedNodeHash/EpsilonUniform 0; GitHub pq-theory levelNodeHash/addressedNodeHash/EpsilonUniform 0, IsCollision 2 closed census pieces disjoint. Read pinned Addressed/Basic.lean: upstream only factors level through addressed hashing, so formulated and proved the exact tweak/depth separation boundary with collision transfer and witnesses.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Basic.lean",
+        "relationship": "Pinned upstream declarations this result is about.",
+        "title": "Node-addressed Merkle trees (addressedNodeHash/levelNodeHash)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "Published 2024, predates this submission.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "XMSS/SLH-DSA specification whose ADRS tweak domain separation this boundary formalizes.",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 leanXMSS QROM ladder: exact tweak domain-separation boundary for addressed and level node hashing in pinned VCVio.",
+  "schema_version": 3,
+  "title": "Summit T1: addressed tweak separation exact frontier - tweak equality is exactly where node-hash functions coincide and collisions transfer"
+}
