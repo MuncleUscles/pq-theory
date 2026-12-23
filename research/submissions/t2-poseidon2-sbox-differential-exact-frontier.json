@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Poseidon2 power S-box differential exact frontier - permutation iff coprime exponent, fiber dichotomy, Frobenius collapse (formal)",
+  "claim": "Exact differential frontier for the Poseidon2 power S-box layer used in leanXMSS-style arithmetization hashing, stated only with pinned-baseline constants (finite field, Finset filter card, Nat.card, ringChar). For a finite field F, exponent d >= 2 and width t >= 1, the S-box layer v |-> (v_i^d)_i satisfies five exact facts: it is a permutation iff gcd(d, |F|-1) = 1; every nonzero output fiber of the coordinate map x |-> x^d is either empty or has exactly gcd(d, |F|-1) elements, so non-coprime exponents collapse each attained fiber by exactly that factor; if the characteristic does not divide d, every nonzero input difference a has at most d-1 coordinate differential solutions (x+a)^d - x^d = b for every output difference b; Frobenius exponents d = (char F)^s collapse completely: (x+a)^d = x^d + a^d for every s, a and x, so the differential is the constant a^d with every input a solution; a full S-box layer with input difference a and output difference b has at most (d-1)^(active lanes) * |F|^(inactive lanes) solutions when char F does not divide d, where active lanes are those with a_i != 0. Together these pin the exponent-design boundary: coprimality to |F|-1 for invertibility, characteristic prime to d for the d-1 differential bound, and total differential collapse at Frobenius exponents.",
+  "novelty": "Poseidon2 searches return only the two open linear-layer pieces (external MDS M4 branch number and internal linear layer kernel rigidity); no Poseidon2 S-box piece exists in bricks or open/closed PRs. The nearest S-box work is for fixed Keccak chi, Ascon and Xoodoo rows. Here the object is the power S-box layer itself at arbitrary finite field, exponent and width, and the conclusion is its complete exact design frontier in one statement: permutation iff gcd(d, |F|-1)=1, the empty-or-gcd fiber dichotomy behind it, the d-1 coordinate differential bound under char not dividing d, the exact Frobenius-exponent differential collapse dichotomy, and the full-layer active-lane differential bound. This is the differential-cryptanalysis boundary that Poseidon2 exponent choice (for example alpha=7 over a field with gcd(7, |F|-1)=1 and char not 7) must satisfy, complementary to the linear-layer diffusion results.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#3239 leanXMSS Poseidon2 external MDS M4 exact frontier, branch number 5 sharp (open); #3223 Poseidon2 internal linear layer kernel equality rigidity (open)",
+      "relationship": "Those two open pieces classify only the Poseidon2 linear layers (external MDS matrix and internal diagonal-plus-ones layer). Here there is no matrix: the object is the nonlinear power S-box layer, classified by permutation iff coprime exponent, fiber dichotomy, differential bound and Frobenius collapse. Linear diffusion and S-box differential behavior are complementary round components."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1642 Xoodoo chi layer exact APN frontier (closed); Ascon S-box exact frontier, differential uniformity 8 (closed); Keccak chi differential branch number and APN-style row pieces (closed)",
+      "relationship": "Those fix a concrete Boolean S-box row (chi, Ascon, Xoodoo) and compute its differential uniformity. Here the S-box is the finite-field power map x^d at arbitrary field, exponent and layer width, with an iff permutation criterion, exact fiber sizes, a d-1 differential bound and the Frobenius collapse dichotomy. No Boolean row, round structure or fixed width appears."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#781 Cauchy matrix determinant, universal submatrix invertibility and sharp MDS Singleton bound (closed); Keccak theta differential branch number 4 (closed/open)",
+      "relationship": "Those are diffusion-layer results: MDS matrices and theta branch numbers bound active lanes across a linear layer. Here the bound is inside the nonlinear layer: at most (d-1) per active lane and |F| per inactive lane, with the exponent conditions (coprime to |F|-1, prime to characteristic, non-Frobenius) classified exactly. No matrix or branch number is stated."
+    },
+    {
+      "reference": "Same-author pq-theory submissions: theory10 integral-cube ANF, theory9 hypercontractivity, theory8 Walsh support uncertainty, theory6 RS withholding credited 475, WOTS timing/fault and Welch-Berlekamp families",
+      "relationship": "Those are integral, noise-operator, Walsh, Reed-Solomon withholding and chain/decoder themes. This is a new Poseidon2 S-box differential family on the T2/T1 ladder: power-map permutation, fiber and differential classification for the arithmetization hash S-box layer, with no Walsh spectrum, cube integral, codewords or chains."
+    }
+  ],
+  "research_direction": "Summit T2 Poseidon2 S-box differential cryptanalysis: exact power-map permutation, fiber and differential frontier for leanXMSS arithmetization hashing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only finite fields, Finset filter cardinality, Nat.card, Nat.Coprime/gcd and ringChar. No self-defined constants appear in the statement; the S-box layer is written out inline.",
+        "priority_evidence": "pq-theory Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/323",
+        "title": "Poseidon2: A Faster Version of the Poseidon Hash Function",
+        "authors": [
+          "Lorenzo Grassi",
+          "Arnab Roy",
+          "Christian Rechberger"
+        ],
+        "relationship": "Poseidon2 background: the permutation alternates power S-box layers x^alpha with external and internal linear layers; exponent choice requires gcd(alpha, |F|-1)=1 for the S-box to be a permutation, the boundary classified here together with its differential behavior.",
+        "priority_evidence": "Grassi, Roy and Rechberger, Poseidon2, IACR ePrint 2023/323 (AFRICACRYPT 2023)."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-23: pq-theory bricks index and GitHub open+closed PRs. Eliminated as occupied: RS dual/syndrome/parity-check (open #776, closed #430/#2364), syndrome moments/Prony (#3181), power-sum and zero-sum RS (#3119/#3278), sumcheck (open #2099, closed #915), FRI folding/quotient, Merkle multiproof/vector commitment/accumulator, secret sharing/Shamir/Feldman, tensor/Ligero/Brakedown/expander/Gabidulin/rank-metric, sponge padding/duplex/overwrite/Farfalle/KangarooTwelve/Sakura/KMAC framing, Keccak theta/rho/pi/chi/iota/rotational/invariant/truncated/zero-correlation/linear-hull/algebraic-degree/chi-iteration, XMSS L-tree/hypertree/traversal/aggregate/tweakable-hash, Hellman/rainbow, hash combiner, forking lemma, universal-hash/polynomial MAC, logUp lookup, Nova folding cross-term (open #3175), Cauchy MDS (#781), Poseidon2 linear layers (open #3239 external MDS, #3223 internal layer). Zero-hit families weighed and set aside as off-ladder or variant-shaped: entanglement-assisted quantum RS (nested CSS occupied), Raptor/spinal fountain (LT occupied), fuzzy vault/extractor (Shamir/syndrome variant), shuffle argument (grand-product/logUp variant), accumulation/Halo/HyperNova (Nova folding variant), Hirose/SPN-MDS/ChaCha/Trivium (off Keccak ladder), Pedersen/adaptor (off territory). Poseidon2 power S-box differential frontier selected as the strongest unoccupied T2/T1 family. Gate.py full online three-way search is the collision evidence and must be rerun before any submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-poseidon2-sbox-differential-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.FieldTheory.Finite.Basic, Mathlib.Algebra.Polynomial.Roots, Mathlib.GroupTheory.SpecificGroups.Cyclic and Mathlib.Data.Fintype.BigOperators (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms Sbox.result lists only propext, Classical.choice, Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is the exact power S-box layer x |-> x^d over an arbitrary finite field at arbitrary exponent d >= 2 and width t >= 1; it does not claim a differential trail bound for full Poseidon2 rounds, a linear-layer branch number, or security of a specific Poseidon2 parameter set. The differential bound requires characteristic not dividing d, Frobenius exponents are classified separately as total collapse, and the layer bound counts solutions for a fixed input/output difference pair."
+}
