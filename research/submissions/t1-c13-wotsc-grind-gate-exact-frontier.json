@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 WOTS+C: C13 grind-gate exact frontier - alignment defect, slicing partition, unsatisfiable grind hypotheses (formal)",
+  "claim": "Theorem Contribution.result proves, over the pinned VCVio C13 declarations (SLHDSA.C13.params, forsIdx, forcedZeroOk, htIdxOf, digit, digitSum, digitSumOk, htVerify, slhVerifyInternal): (1) the C13 parameter set is not SLHDSA.Params.Valid, and the failure is isolated to the alignment clause: every positivity clause and h = d*hp hold, but lgw = 3 does not divide 8*n = 128, so the 43 base-8 digits cover 129 bits, not the 128-bit input the generic validity predicate assumes; (2) digest slicing is an exact partition: the seven 19-bit FORS indices weighted by 2^(19i) plus htIdxOf * 2^133 reconstruct digest mod 2^155, and forcedZeroOk holds iff digest mod 2^133 < 2^114; (3) the WOTS+C digit sum is at most 301, equals 301 iff every digit is 7, equals 0 iff every digit is 0, and the digits weighted by 8^i reconstruct Hwots mod 8^43; (4) the pinned Primitives interface admits an instantiation (Hwots constantly 0) where digitSumOk is false for every address, node and counter and htVerify is false for every signature, hypertree index and root; (5) it admits an instantiation (Hmsg constantly 2^114) where slhVerifyInternal is false for every message, signature and public key; (6) conversely htVerify = true forces the layer-0 digit sum to equal targetSum and slhVerifyInternal = true forces forcedZeroOk of the message digest. Hence the grind hypotheses in the pinned C13 correctness theorems are exactly the verifier gates and are not implied by the Primitives interface: no counter or randomizer existence is guaranteed without an added range law on Hwots/Hmsg. No forgery bound for the concrete keccak instantiation is claimed.",
+  "novelty": "Checked 2026-12-23: local novelty index (6231 docs) has zero pq-theory hits for digitSum, digitSumOk, forcedZeroOk, forsIdx, htIdxOf, htVerify, slhVerifyInternal, Params.Valid or wots_input_aligned; GitHub issue search in MuncleUscles/pq-theory for forsIdx, htIdxOf, forcedZeroOk, digitSumOk, wots_input_aligned and Params.Valid each return 0. The pinned C13 modules prove correctness conditional on the grind hypotheses (htVerify_htSign, slhVerifyInternal_slhSignInternal) and document the gates, but nothing isolates the Params.Valid alignment failure, reconstructs the digest/digit slicing partition, bounds the digit sum with endpoint iff characterizations, or shows the Primitives interface admits instantiations where the gates are unsatisfiable and verification is identically false. This is a new structural family anchored on the pinned WOTS+C declarations themselves, not an incomparability/antichain, charge-scaling, Merkle-influence, cost-frontier or parameter-variant result.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 HashSig/SLHDSA/C13/{Params,WotsC,ForsC,Hypertree,Scheme,Primitives}.lean and HashSig/SLHDSA/Params.lean (Params.Valid, wots_input_aligned)",
+      "relationship": "Pinned upstream declarations this result is about. Their correctness theorems assume the grind conditions; none prove the alignment-clause failure, slicing reconstruction, digit-sum endpoint frontier, or gate unsatisfiability over the Primitives interface."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2349 WOTS+C same-message malleability exact frontier (merged); #3113 WOTS+C target-sum accepted-count (open); #3270 antichain necessity for hash-chain extraction (open)",
+      "relationship": "Different WOTS+C families: signature malleability, accepted digit-vector counting, and incomparability. This result counts no accepted vectors and proves no incomparability; it classifies the verifier grind gates and their hypothesis frontier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #2670 Merkle influence blindness and #2460 charge-scaling (both merit-rejected); #1614 qwalk (merit-rejected)",
+      "relationship": "Deliberately avoided templates: no influence/blindness classification, no query-charge scaling, no pure-arithmetic cost frontier. The statement is over the pinned C13 gate declarations and the counterexamples are interface instantiations."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C C13 grind gates: alignment defect, exact slicing partition, unsatisfiable grind hypotheses in Primitives.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/SLHDSA/C13/Scheme.lean",
+        "title": "VCVio C13 scheme composition (pinned)",
+        "relationship": "Pinned upstream slhVerifyInternal/htIdxOf and the conditional correctness theorem whose grind hypotheses this frontier classifies.",
+        "priority_evidence": "Pinned library source in the pq-theory Wave 2 policy v7 stack (VCVio@27feb655); no code or text copied.",
+        "authors": [
+          "Nicolas Consigny"
+        ]
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/SLHDSA/C13/WotsC.lean",
+        "title": "VCVio C13 WOTS+C (pinned)",
+        "relationship": "Pinned upstream digit/digitSum/digitSumOk/targetSum declarations over which the exact digit frontier is proved.",
+        "priority_evidence": "Pinned library source in the pq-theory Wave 2 policy v7 stack (VCVio@27feb655); no code or text copied.",
+        "authors": [
+          "Nicolas Consigny"
+        ]
+      }
+    ],
+    "discovery_basis": "2026-12-23: pq-theory policy v7 re-read (noSelfDefsInStatement + baselineOnlyStatement=true; libraries ArkLib@08dd9464, VCVio@27feb655, QuantumFoundations@5ecbeec2, PolyFun@ecbda703, CompPoly@ab99722d; protocol/client pin 6e34c177); pinned C13 Params/WotsC/ForsC/Hypertree/Scheme/Primitives and SLHDSA Params.Valid read at 27feb655. Novelty index and GitHub search show no C13 grind-gate result; Merkle-influence/charge-scaling/qwalk templates deliberately avoided after merit rejections."
+  },
+  "limitations": "Interface-level frontier only: the counterexamples instantiate the abstract Primitives bundle (which carries no range laws on Hwots/Hmsg by design) and do not break the concrete keccak C13 instantiation, whose grind feasibility is a separate analytic statement. Local verification used a shape-identical stub of the pinned C13 surface (same names, signatures and gate definitions; htVerify/slhVerifyInternal bodies reduced to their gate structure) because pinned oleans are not present locally; hosted pinned-library verification still required. The HashSig import root is part of the pinned VCVio package (default-target library) but has no prior pq-theory submission in the local index.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-c13-wotsc-grind-gate-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/t1-c13-wotsc-grind-gate-exact-frontier.json with --lean in the pinned pq-theory v7 image (imports HashSig.SLHDSA.C13.Scheme at VCVio@27feb655); source has no import line. Locally verified 2026-12-23 with Lean 4.36.0 --trust=0 (flock heavy.lock) against a shape-identical stub of the pinned surface assembled verbatim from the artifact source: exit 0, #print axioms Contribution.result reports propext, Quot.sound. Hosted pinned-library verification not performed locally. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x98a965C9a2390C075C9D130CbFDa4e9688b0a594",
+    "contributions": "Formulated and proved the exact C13 WOTS+C/FORS+C grind-gate frontier: isolated Params.Valid alignment failure, digest and digit slicing reconstruction with forced-zero iff characterization, digit-sum bound with endpoint iff characterizations, Primitives instantiations making htVerify/slhVerifyInternal identically false, and the converse gate implications.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
