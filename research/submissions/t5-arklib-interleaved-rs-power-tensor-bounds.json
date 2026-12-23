@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Packed interleaved Reed-Solomon lists and shared challenges for nested powers and height-three folds",
+  "claim": "Contribution.result takes a field F, a finite coordinate type with an embedding into F, decidable equality on both, and natural degree bound k and width t. Write C for the Fin t interleaving of RS of degree below k, R for scalar RS over RatFunc F at the constant images of the same points, and pack for tupleRatFunc. Packing is injective on columns, maps C into R and gives Lambda(C, delta) <= Lambda(R, delta) at every real radius. For every center y and L >= k, column packing bijects the C words agreeing with y in at least L places with the R words agreeing with packed y in at least L places.\n\nNow let F have q elements and L >= k. All count differences truncate at zero. Assume uniform exact scalar power agreement at k,L with budget e for every line. For any finite row type and any eight received arrays, the ArkLib tensorFoldBad set B has size at most 3 e q^2 and satisfies |B| + (q - e)^3 <= q^3. With Fin t rows, outside B every R word agreeing with the packed fold in at least L places is the packed fold of a unique family of C leaves whose common agreement set with the inputs equals that full scalar agreement set.\n\nFor m+1 groups of deg(g)+1 words with deg(g) <= d, padding to d+1 preserves each inner power batch. Uniform scalar exact agreement for all d+1 word inputs with budget a gives the padded interleaved guarantee. Assume this padded guarantee and scalar exact agreement with budget b for the outer batch of group words at every inner challenge. Put H = q^2 - (q - a)(q - b). Outside one set of at most min(q(a+b), H) pairs, every polynomial of degree below k with at least L nested agreements has exact nested power agreement. With SampleableType F the uniform pair probability of any exception is at most min((a+b)/q, H/q^2). Under the line hypothesis, for every finite row type and every tensor input there is a set of at least (q - (a+e))(q - (b+e))(q - e) triples r outside B with exact nested agreement for all such polynomials at inner r 2 and outer r 1.",
+  "novelty": "ArkLib already proves the forward packing comparison, padding identity, scalar transfer and additive bounds for the two tests separately. Here the converse at a packed center follows by interpolating all rows on the same k scalar agreement positions. Scalar determination fixes the entire packed word. Full agreement then determines each of the eight codeword leaves, not just their fold. For joint counting, the two tests share coordinates rather than drawing separate challenges. Fix the deepest coordinate first, retain the dependence of the outer exception set on that value and count extensions at each level over the surviving tails only. This yields the product lower bound without independence of the two events. The same counting principle saves the overlap in the pair and tensor ceilings. These statements concern shared randomness in Reed-Solomon proximity tests relevant to Ethereum proof aggregation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/AgreementBounds.lean",
+      "relationship": "Quang Dao's Lean proofs give injectivity, code membership and the Lambda ceiling via injective packing. We use them for the forward map and prove surjectivity on threshold lists at packed centers."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/PowerAgreement.lean",
+      "relationship": "The pinned Lean file proves the padding and exact nested agreement implications, the shared inner exceptional count and its uniform probability bound. We count surviving fibers and keep their dependence on the inner value through the tensor levels."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/TensorFoldAgreement.lean",
+      "relationship": "Supplies the Lean conversion from lines to equality weights, the interleaved level witness and the 3 e q^2 ceiling. We retain the same exceptional set for the product estimate and packed leaf conclusion."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/BinaryTensorFoldAgreement.lean",
+      "relationship": "Defines TensorFoldFamilyGood and proves decomposition outside tensorFoldBad. The Lean proof here uses the same child indexing and sum over tails, adding a condition on each tail and a separate exclusion set for its next challenge."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/PowerAgreement.lean",
+      "relationship": "Provides determinedByAgreement_code for the scalar and leaf uniqueness arguments. Its all-samples bound gives concrete scalar inputs to the conditional clauses."
+    },
+    {
+      "reference": "Eli Ben-Sasson, Dan Carmon, Yuval Ishai, Swastik Kopparty and Shubhangi Saraf. Proximity Gaps for Reed-Solomon Codes. FOCS 2020.",
+      "relationship": "Background on correlated agreement for Reed-Solomon proximity tests. The present result takes scalar agreement estimates as inputs and studies packing and reuse of challenges."
+    }
+  ],
+  "research_direction": "T5: List preservation and correlated agreement for nested batching and shared-level Reed-Solomon folds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The requested individual bounds are already in the pinned ArkLib Lean files. Comparing their quantifier order suggested reversing the list map at packed centers and counting shared triples from the deepest level. The common-sample reconstruction and the conditional extension counts were developed here using the pinned library."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-interleaved-rs-power-tensor-bounds.json",
+    "reproduce": "Run pnp check research/submissions/t5-arklib-interleaved-rs-power-tensor-bounds.json --lean with the pinned pq-theory Policy v7 image. The selected theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the packed-list converse, leaf uniqueness, and conditional extension counting proofs, integrated the pinned ArkLib results, and prepared the Lean bundle with AI assistance."
+  },
+  "limitations": "The list bijection uses packed centers and L >= k. The global Lambda comparison is one-sided. Leaf uniqueness includes equality of the full agreement set. Scalar line and outer guarantees are inputs, as is padded inner agreement unless obtained from the scalar transfer. These inputs already suffice for the separate additive bounds in ArkLib. The joint estimate uses the specified order of the two shared challenges, and a factor can be zero for large budgets. This is a coding-theory result, not an optimal radius or a full protocol theorem. As a separate Lean smoke test, four points over ZMod 101 with k = t = 2, L = 3 and group degrees 1 and 2 admit a = 24 and b = e = 12 by uniformExactPowerAgreement_of_all_samples. This gives at least 445445 joint triples. The example is separate from the universal artifact."
+}
