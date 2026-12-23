@@ -1,0 +1,95 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Single-rerun soundness for ArkLib vector IOPs and robust Reed–Solomon MCA under partial openings",
+  "claim": "Rerun.single_rerun proves a classical Kilian/interactive BCS transfer for ArkLib VectorSpec and OracleVerifier.verify. The input is a statistical error ε for bad statements against causal tables even after changing fewer than b cells (b=1: ordinary soundness). A key fixes the statement and private randomness. Each commitment sees only earlier public coins. Verification uses VCVio simulateQ: missing, unchecked or out-of-cover answers abort, and all checks must pass.\n\nWrite α=1−1/|A|. False acceptance is at most ε plus the smaller of (i) Σ_j √(length_j α C_j), with C_j the chance of any conflicting checked covered opening in row j on refreshing the coins after that message, and (ii) √(B α H)/b. For each site z, among N_z positive independent candidate tapes take the FIRST whose splice covers z, then check its opening against the original commitment. H sums over z the probabilities of conflict at z in that experiment. B sums Pr[covered]+Pr[uncovered]/N_z. With q distinct covered sites on each run, H/q is the success probability for a uniform one among them; common N gives B=q+(length−q)/N. The plain bound allows the full cover and arbitrary adaptive verifier queries. One message before the coins gives Kilian.\n\nFor any ArkLib generator G and ReedSolomon.code, let a uniform seed x determine a partial table of columns in A=L→F. Bound the probability that EVERY completion allowing fewer than b changes to opened columns has IsMCA at x by mcaError + min(√(n α C), √(n α D)/b), where n is the domain size, C is any conflict on two independent seeds and D the expected number of conflicting sites. At b=1 this includes a large MCA witness supported on opened columns.\n\nSharpness: distribute active mass θ uniformly on site-symbol pairs. A one-query VCVio program reads the designated site. The singleton opening always returns the target. Every fixed table misses mass θ α and pair conflict is θ² α/n, attaining the single-row loss. Neither length nor square root can generally be discarded. Pairs with the same target never conflict: allowing the target itself as a noncausal commitment would erase the conflict penalty despite the gap.",
+  "novelty": "Extends the cited plurality argument, not a new protocol. Instead of presupposing locality of an abstract predicate or enumerating queries, the proof replays an accepting Option handler by induction on the actual VCVio program behind an ArkLib vector verifier. The checked partial answers extend a causal table with exactly the required limited edits. The tape uses ArkLib's direction indices, arbitrary message and challenge lengths and independent, not necessarily uniform, coin laws.\n\nFor the plain estimate, recompute the mode among survivors at each site. A conflicting pair charged there cannot survive on both sides. This implements the reference discussion's binary refinement for arbitrary alphabets with the sharp factor 1−1/|A|, including erasures. A second table uses all runs per site. A finite first-hit recurrence with coefficient 1+(N−1)a rather than 1+Na at coverage a gives a heterogeneous screened bound, charging only the selected site, with no row count. The screen may overapproximate an adaptive path because it is enforced by the handler.\n\nThe RS application uses both estimates to transfer the fixed-family supremum to a robust bad event on seed-dependent sparse disclosures. No table-consistency hypothesis, decoder choice, or agreement set is fixed for these openings. The two conflict statistics differ when several positions disagree together. The equality family scales both alphabet and erasure mass rather than testing only two fixed finite examples.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/kilian-bcs-soundness",
+      "relationship": "Direct reference: KilianSoundness, InteractiveBCS and Witnesses give the finite plurality, splice and rejection arguments and examples. The companion text suggests survivor conditioning for bits. This extends those methods to the pinned verifier, the alphabet and screening constants, and RS MCA."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2016/116 — Ben-Sasson, Chiesa and Spooner, Interactive Oracle Proofs",
+      "relationship": "Underlying IOP and BCS setting. Only the interactive commitment and opening stage is analyzed here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/528 — Huang, Ilango and Ren, Theorem 5.8",
+      "relationship": "Earlier binary single-string bound. Here a pair is charged only while both runs survive, with a general finite-alphabet factor."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/1737 and https://eprint.iacr.org/2024/1434",
+      "relationship": "Chiesa et al. analyze interactive arguments from vector commitments and Kilian security, including reconstruction and aimed sampling. This result measures explicit finite conflict experiments, not computational costs."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib",
+      "relationship": "Uses the actual VectorIOR interface, ReedSolomon.code, IsMCA and mcaError. No upstream generalized BCS compiler is assumed."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp",
+      "relationship": "Uses the upstream query handler, simulation and induction principle to establish adaptive replay instead of assuming locality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/5271d17e391a20c5a178d540d6b4a722ce29a488/research/submissions/t5-rs-coset-folding-multiround-iopp-soundness.json",
+      "relationship": "The merged result analyzes RS folding and IOPP soundness with fixed messages. This addresses the additional cost of replacing tables with partial checked disclosures; no earlier proof body is imported."
+    }
+  ],
+  "research_direction": "T5: Interactive Oracle Proofs and BCS soundness — Reed–Solomon mutual correlated agreement under sparse openings",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000012-pq-zcash/lean/short-proofs/kilian-bcs-soundness",
+        "title": "Soundness of Kilian's protocol and interactive BCS from one rerun",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "Mathematical and Lean reference (MIT / CC0-1.0) for finite averaging, plurality, causal tape splicing, first eligible rerun and examples. Reworked for ArkLib and VCVio, with survivor peeling, per-site budgets, a parametric equality family and sparse MCA transfer.",
+        "priority_evidence": "Commit a9d52cd52f439085d5bcb306a8c318cd258878e9, KilianSoundness.lean, InteractiveBCS.lean, Witnesses.lean and the accompanying short-proofs article."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/528",
+        "title": "NP-Hardness of Approximating Meta-Complexity: A Cryptographic Approach",
+        "authors": [
+          "Yizhi Huang",
+          "Rahul Ilango",
+          "Hanlin Ren"
+        ],
+        "relationship": "Antecedent for two-run soundness on bits as identified by the reference article. We treat erasures and general finite alphabets in the interactive setting of Ben-Sasson, Chiesa and Spooner (https://eprint.iacr.org/2016/116).",
+        "priority_evidence": "IACR Cryptology ePrint Archive, report 2023/528, Theorem 5.8."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib",
+        "title": "ArkLib vector oracle reductions and coding theory",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned vector protocol, verifier, generator and Reed–Solomon definitions used in the public theorem and proof.",
+        "priority_evidence": "Policy v7 baseline commit 08dd9464aa25b80202f3877103676d59f24aa013."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp",
+        "title": "VCVio OracleComp and simulation semantics",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Baseline operational semantics for running the verifier on partial and total oracle answers, and sampling for the MCA bridge.",
+        "priority_evidence": "Policy v7 baseline commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Compared the cited commit, the pinned vector verifier and proximity definitions, and merged T5 IOPP work. The extension concerns these bridges and the stated refinements, not priority for plurality or rerunning."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-kilian-interactive-bcs-single-rerun-soundness.json",
+    "reproduce": "Run pnp check research/submissions/t5-kilian-interactive-bcs-single-rerun-soundness.json --lean with the pinned pq-theory Policy v7 configuration and verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty formalized and extended the cited rerun proof with AI assistance, including the ArkLib verifier replay, quantitative bounds, Reed–Solomon transfer and equality calculation."
+  },
+  "limitations": "Classical finite model, no shared or input oracles, abstract check predicate and no running-time or computational binding theorem. The verifier receives only answers via queries, not a reference table. Its statistical premise is explicit over causal tables, not ArkLib's bundled round-by-round security predicate. The screen is enforced, not inferred: for unchanged semantics use a genuine cover or the full set. H is a sum, not generally a probability, and no uniform query cap is assumed. For general b the statistical premise permits edits even before adaptive query paths are determined. The RS clause uses the same rerun lemmas independently of a particular IOP; it bounds unavoidable MCA across completions, not failure for an arbitrarily chosen completion. It transfers an existing mcaError rather than reducing the fixed-table radius. The equality witness is a mass calculation (probabilistic for 0≤θ≤1 with inactive remainder), not a commitment construction. No quantum result, Fiat–Shamir statement, concrete hash assumption or summit closure is claimed."
+}
