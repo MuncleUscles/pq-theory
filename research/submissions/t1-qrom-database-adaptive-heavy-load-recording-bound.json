@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Stateful VCVio recording with a single heavy-load charge, priced steps and sharp phase-cell coefficient two",
+  "research_direction": "T1: Post-quantum cryptographic foundations and QROM",
+  "claim": "For finite X, finite additive abelian Y and arbitrary finite memory, state and bucket types, consider R rounds starting with normalized amplitudes on the empty VCVio database. A query applies Quantum.phaseOracle (the Fourier conjugate of compressedOracle); other rounds idle on the database. A common linear map then mixes the memory, address and character wires in every database column. The new classical state marginal in each column must follow a stochastic kernel controlled by the old wire. Thus queries can be in superposition and repeated, and state updates can depend on the evolving workspace. The theorem derives size support and normalization, rather than assuming per-query leakage or a tail estimate.\n\nLet N count the queries, m = R-N, J be the number of buckets, and top = k+1. Initially no win, all loads and the cost are zero. Winning and loads are increasing under fresh fills. Below size N a uniform fresh answer raises each load by at most one and with probability at most η; it wins from a losing light database with probability at most δ. Up to size N state transitions preserve loads, and new-win probability is bounded both by the expected increase in state cost and by ε on step rounds (zero on query rounds). Set B = √J · choose(N,top) · (√(2η))^top and c = min(mε, expected final cost). The final measured compressed database satisfies Pr[Heavy] ≤ B² and Pr[win OR Heavy] ≤ (N√(2δ) + B + √c)². Heavy means some load reaches top. In particular the win estimate implies the corresponding positive-threshold bounds with coefficients 4 or 10 and N copies of their heavy amplitude, including N=0 where B=0.\n\nFor each nontrivial character the squared residual at any filled output after subtracting the diagonal phase is at most 2/|Y| times input energy on zero-filled-sum slices. An explicit energy-two witness attains equality at output zero.",
+  "novelty": "This T1.4 extension changes both the local estimate and the composition. The proof derives the zero-sum invariant for every address from empty initialization, the pinned phaseOracle matrix and database-independent mixing. On that subspace the filled residual is the difference of two empty amplitudes times cellAmp, one with a phase. Removing the initial empty coordinate does not affect the final empty amplitude for a nontrivial character. Unitarity then bounds their combined energy by the slice energy, yielding the sharp coefficient 2, without an unrestricted commutator claim.\n\nInstead of paying the full heavy tail on each query, the proof tracks the union of winning and heavy. On a losing light erased slice only buckets at the last level can cross. Integrating this variable rate over query slices gives a charge controlled by the previous level's population. Its square root fits the Pascal difference B(n+1)-B(n), so the entire run pays B only once. State steps contribute probability rather than amplitude; the integrated local charge fits both a count and a telescoping cost ledger, so their minimum sits inside one square root even with interspersed queries. These improvements concern compressed recording, not the more general classical-look interface of the reference.",
+  "limitations": "A finite, fixed query/step schedule in the compressed phase basis. The conclusion measures the final compressed database, not an external transcript of classical reads. It does not compile arbitrary QuantumComp programs, relays, recorded looks or stopped runs to this interface. The linear map and marginal identity are explicit hypotheses, not a claim that every such map is an unrestricted physical channel. For example a state-preserving workspace unitary with the identity kernel fits, as does splitting occupied memory wires into disjoint fresh branches with square-root draw amplitudes. State labels can include time and branch history. The price premise includes nondecreasing conditional mean cost also on already winning tables. The coefficient is sharp for the stated cell residual, not claimed optimal for the final probability. This is an ideal-model library theorem, not an end-to-end signature result or a new enrolled milestone.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000013-pq-vrf/lean/Vrf/Math/Database",
+      "relationship": "Anthropic, MIT / CC0-1.0. Statement, Priced and Main supply the stateful load waiver, step pricing, constants 10 and 4 and N-fold tail comparison. Here the state is on VCVio wires and the tail is charged once for the joint event."
+    },
+    {
+      "reference": "Chung, Fehr, Huang and Liao, EUROCRYPT 2021, https://eprint.iacr.org/2020/1305",
+      "relationship": "The compressed-oracle transition technique behind the reference. We bound a state-dependent fresh-fill rate on legal phase slices and compose with stochastic state changes."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio@27feb655b193341c6405d05ec4b0028284b44779, Quantum.Oracle.Compressed.{Oracle,Phase,LocalPotential,ProjectorEvent}; lean-crypto-foundations/QuantumFoundations@5ecbeec205ce3e9e4a5b7cb900c181884856ba19",
+      "relationship": "Provides the actual oracle, phase-cell entries, unitarity and Euclidean matrix estimates. The legal-slice residual, priced dynamics and joint-event recurrence are proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory: t1-4-compressed-oracle-mu-xmss (0196b7096e)",
+      "relationship": "Reusable database-predicate recording applied to multi-user XMSS. This result instead quantifies over state kernels, loads and a fresh-answer exception."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory: t1-local-potential-leak-rate-exact-frontier (0b66b6dd3a)",
+      "relationship": "Optimizes VCVio's two-weight LeakBound certificate. Our sharp residual restricts to legal slices, not the full commutator or that certificate family."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory: qrom-graph-collision-profile (a773295fc3)",
+      "relationship": "Weights graph-collision leakage by the actual query state. Here erased-slice prices depend on a population of near-full buckets and feed a joint-event bound."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory: tagged-merkle-recording-product (845bfe131f)",
+      "relationship": "Binomial amplification across Merkle tags. Here each load has a full level hierarchy and the final union includes a separate priced adaptive predicate."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory: qrom-collision-multiplicity-hierarchy (198ab1e543)",
+      "relationship": "Closest merged cutoff argument: counts repeated collision values and prices triples using a pair tail. The new union recurrence spends only the Pascal difference and also handles changing states."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-database-adaptive-heavy-load-recording-bound.json",
+    "reproduce": "Run pnp check research/submissions/t1-qrom-database-adaptive-heavy-load-recording-bound.json --lean with the pinned pq-theory Policy v7 Lean 4.36.0 image. The target is AdaptiveRecording.adaptive_database_bound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty selected the target and reference. With AI assistance, playfaculty formalized the VCVio phase-slice invariant and sharp residual, the single-charge heavy-load recurrence and the adaptive expected-cost proof."
+  },
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000013-pq-vrf/lean/Vrf/Math/Database",
+        "title": "The database lemma and its priced and sharp variants",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT / CC0-1.0 reference for the stateful recording game, load cutoff and expected cost formulation. This independent VCVio derivation proves a sharp legal-slice residual and a one-time cutoff charge for the final joint event. No note modules are imported.",
+        "priority_evidence": "Commit a9d52cd52f439085d5bcb306a8c318cd258878e9, Statement.lean, Priced.lean, Main.lean and Proof/Cells.lean."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work",
+        "authors": [
+          "Kai-Min Chung",
+          "Serge Fehr",
+          "Yu-Hsuan Huang",
+          "Tai-Ning Liao"
+        ],
+        "relationship": "Underlying compressed-oracle recording and transition framework. The state prices and the single heavy charge are not attributed to this paper.",
+        "priority_evidence": "EUROCRYPT 2021; see the database reference's attribution to Corollary 4.2, Lemma 5.6 and Theorem 5.17."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed",
+        "title": "VCVio compressed random oracle and phase cells",
+        "authors": [
+          "Quang Dao",
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned definitions and proofs of oracle entries, cell unitarity and amplitude identities. Used to derive the adaptive recording estimate from the actual matrix action.",
+        "priority_evidence": "Policy v7 baseline VCVio@27feb655, including Phase, LocalPotential and ProjectorEvent."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/ProjectorEvent.lean",
+        "title": "QuantumFoundations matrix projector event estimates",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "The pinned Euclidean triangle and matrix norm bounds are used for the phase-cell isometry and the recombination of weighted slices.",
+        "priority_evidence": "Policy v7 baseline QuantumFoundations@5ecbeec2."
+      }
+    ],
+    "discovery_basis": "Compared the cited database reference and merged T1 recording, multiplicity, graph and local-potential results against the pinned phase-cell equations. The contribution combines legal-state cancellation, a joint event and two cost budgets. No exhaustive priority claim."
+  }
+}
