@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization: exact attainment of the pinned geometric retry-simulation price on the full rational parameter grid, with explicit uniform-draw witnesses, and the no-constant-discount consequence.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5"
+  },
+  "claim": "Establishes the exact grinding-retry simulation price of the pinned upstream theorem VCVio.Algorithms.FirstSuccess.measureTVDist_run_le_geometric (VCVio.OracleComp.Constructions.FirstSuccess.Distance) on Summit T1: if two attempts are within total variation zeta and the second returns none with probability at most q, then their bounded first-success retry loops over budget n are within zeta*(1+q+...+q^(n-1)). The price is attained on the full rational grid: for every N, a, b, n with a+b <= N+1 there are attempts at total variation exactly a/(N+1) with failure probability exactly b/(N+1) whose retry loops are at distance exactly (a/(N+1))*(1+(b/(N+1))+...+(b/(N+1))^(n-1)), by explicit uniform-draw witnesses that move success mass which survives every failure and is re-exposed at each draw. Hence no constant c<1 discounts the price: replacing an ideal grinding attempt (WOTS+C target-sum randomizer search, encoding retry, aborting signer restart) by a real one costs the full geometric sum, approaching n*zeta when the single-attempt failure probability q approaches 1.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-grinding-retry-tv-geometric-price.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t1-grinding-retry-tv-geometric-price.json --lean under Policy v7. Select RetryTvPrice.result; conjuncts are the geometric price bound, rational-grid exact attainment, and no-constant-discount."
+  },
+  "kind": "lemma",
+  "limitations": "Attainment is on the rational grid zeta=a/(N+1), q=b/(N+1) with a+b<=N+1, which is every parameter pair a finite uniform attempt distribution realises and is dense in the feasible triangle; the witnesses are explicit uniform draws over Fin (N+1) moving success mass between two success values. No claim is made that a particular deployed signer's attempt distance or failure probability equals a grid point.",
+  "novelty": "Upstream VCVio.OracleComp.Constructions.FirstSuccess.Distance proves the geometric upper bound (measureTVDist_run_le_geometric) but records no attainment, sharpness or no-discount consequence. Anonymous pq-theory search (open+closed+merged, 2026-12-24) returned 0 for measureTVDist_run_le_geometric, FirstSuccess retry and grinding retry total variation; the credited+open corpus (749 credited, 504 open, fetched 2026-12-23) has no FirstSuccess occurrence. Credited grinding unforgeability prices signing slots, not retry-loop simulation distance. The new content is exact attainment of the geometric price on the full rational grid and the resulting no-constant-discount / budget-linear consequence.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+      "relationship": "Supplies pinned VCVio.Algorithms.FirstSuccess.measureTVDist_run_le_geometric, the geometric retry-simulation bound whose exact attainment is proved here."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "The QROM strong-unforgeability framework for hash-based signatures whose grinding-signer simulation hops this price charges exactly."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Upstream geometric retry bound assumes per-attempt TV at most zeta and failure at most q with no converse; uniform draws over Fin (N+1) failing on b outcomes and moving a success outcomes to a different success value realise TV a/(N+1), failure b/(N+1), and loop distance exactly the geometric sum, because the moved mass survives every failure and is re-exposed at each draw with geometric weights.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "priority_evidence": "Pinned library module VCVio.OracleComp.Constructions.FirstSuccess.Distance, in the VCVio root import chain.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "relationship": "Supplies pinned VCVio.Algorithms.FirstSuccess.measureTVDist_run_le_geometric, the geometric retry-simulation bound whose exact attainment is proved here.",
+        "title": "VCVio: Verified Cryptographic Verification in Lean 4 (FirstSuccess Distance)"
+      },
+      {
+        "authors": [
+          "Chiesa",
+          "Di",
+          "Hu",
+          "Zheng"
+        ],
+        "priority_evidence": "IACR Cryptology ePrint Archive report 2025/2166 (Chiesa, Di, Hu, Zheng), the published QROM strong-unforgeability framework for hash-based signatures whose grinding-signer simulation hops this price charges exactly.",
+        "reference": "https://eprint.iacr.org/2025/2166",
+        "relationship": "The QROM strong-unforgeability framework for hash-based signatures whose grinding-signer simulation hops this price charges exactly.",
+        "title": "How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions"
+      }
+    ]
+  },
+  "research_direction": "Summit T1 grinding-retry simulation: exact geometric total-variation price and no discount",
+  "schema_version": 3,
+  "title": "Summit T1: grinding-retry simulation price zeta(1+q+...+q^(n-1)) is exact, no discount"
+}
