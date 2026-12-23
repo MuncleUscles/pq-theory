@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.Sha2"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace Contribution\n\nopen VCVio.Algorithms.Sha2\n\n/-- Exact counter-wrap frontier for checked MGF1: the SHA-256 variant\naccepts exactly output lengths up to 2^37 and the SHA-512 variant\nexactly up to 2^38, with the exact maskTooLong payload above. -/\ntheorem result (seed : ByteArray) (outLen : Nat) :\n    (mgf1Sha256Checked seed outLen = .ok (mgf1Sha256 seed outLen) ↔\n      outLen ≤ 2 ^ 37) ∧\n    (mgf1Sha256Checked seed outLen =\n      .error (.maskTooLong \"MGF1-SHA-256\" outLen mgf1Sha256Maximum) ↔\n      2 ^ 37 < outLen) ∧\n    (mgf1Sha512Checked seed outLen = .ok (mgf1Sha512 seed outLen) ↔\n      outLen ≤ 2 ^ 38) ∧\n    (mgf1Sha512Checked seed outLen =\n      .error (.maskTooLong \"MGF1-SHA-512\" outLen mgf1Sha512Maximum) ↔\n      2 ^ 38 < outLen) := by\n  have hm1 : mgf1Sha256Maximum = 2 ^ 37 := by\n    unfold mgf1Sha256Maximum; decide\n  have hm2 : mgf1Sha512Maximum = 2 ^ 38 := by\n    unfold mgf1Sha512Maximum; decide\n  by_cases h1 : outLen ≤ mgf1Sha256Maximum <;>\n    by_cases h2 : outLen ≤ mgf1Sha512Maximum <;>\n    simp [mgf1Sha256Checked, mgf1Sha512Checked, h1, h2, hm1, hm2] <;>\n    omega\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}

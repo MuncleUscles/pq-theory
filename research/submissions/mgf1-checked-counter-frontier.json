@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact counter-wrap frontier of pinned VCVio checked MGF1 output lengths",
+  "claim": "Proves Contribution.result over pinned VCVio@27feb655 VCVio.Algorithms.Sha2 (imports [\"VCVio.Algorithms.Sha2\"], root anchored on mgf1Sha256Checked/mgf1Sha512Checked): for every seed and output length, checked MGF1-SHA-256 accepts exactly lengths up to 2^37 (= 2^32 counter blocks of 32 bytes) and returns the exact maskTooLong payload exactly above, and checked MGF1-SHA-512 accepts exactly up to 2^38 with its exact payload above. This pins the RFC 8017 counter-wrap boundary of the mask generation layer.",
+  "novelty": "Checked 2026-12-20: GitHub search repo:MuncleUscles/pq-theory for mgf1Sha256Checked, InputError and slug mgf1-checked-counter each returned total 0 (open+closed). Open #2505 states MGF1 size/prefix consistency of the unchecked function, not the checked counter-wrap acceptance frontier; the pinned module defines the maxima as 2^32*32 and 2^32*64 without the exact acceptance dichotomy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Sha2.lean",
+      "relationship": "Pinned baseline module defining the anchored declarations; this result adds the exact frontier stated in the claim, which the module does not state."
+    }
+  ],
+  "research_direction": "Summit T1 pinned VCVio SHA-2/HMAC/MGF1 exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Case split on the pinned guard / foldl push size and prefix lemmas for the padding loop."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mgf1-checked-counter-frontier.json",
+    "reproduce": "Lean 4.36.0 lean --trust=0 exit 0 on the local mock (proofs/reserve-pqtheory-mgf1-checked-counter-frontier.lean; mock in state/mock-vcvio-sha2.txt, checked definitions verbatim, hash functions opaque, pinned size theorems as mock axioms); artifact source has no import lines, imports field lists the pinned baseline module. proof_gate.py --lean PASS."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDC5beB24f4e41c89b58c3FB2598bb570C9796c2B",
+    "contributions": "Statement and Lean 4.36.0 proof over the pinned baseline definitions.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Frontier of the pinned SHA-2/HMAC/MGF1 guard and normalization layer only; does not by itself prove XMSS/SLH-DSA unforgeability, which needs the QROM game layers."
+}
