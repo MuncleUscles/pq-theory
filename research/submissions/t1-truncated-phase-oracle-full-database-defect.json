@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the phase-only step for full databases fails in the truncated compressed phase oracle, with the exact defect (formal)",
+  "claim": "Over pinned VCVio@27feb655 the decomposition step that treats an input whose database already holds the full t entries as acquiring only a phase under the truncated compressed phase oracle is false, and this filing measures the failure exactly. (1) For every finite abelian Y, every nonzero character chi, every query point x, every database r with r x = none, every content u and every truncation level t with size (update r x (some u)) <= t and size r <= t, the squared amplitude that Quantum.truncatedPhaseOracle X Y t puts on the emptied database ((x, chi), r) from the filled input ((x, chi), update r x (some u)) is exactly (card Y) inverse: the oracle moves mass from the size-t sector to the size-(t-1) sector, so no phase can describe its action there. (2) Hence for every complex scalar c the column of truncatedPhaseOracle - c * 1 at that input carries squared mass at least (card Y) inverse, uniformly in c. (3) At the cell level the defect is exact: the column of Quantum.phaseCell Y chi - c * 1 at a filled content u has squared mass exactly 1 - norm d ^ 2 + norm (d - c) ^ 2 with d = chi u + (card Y) inverse * (1 - chi u - chi u) the diagonal entry, so the best scalar is c = d and the minimal phase-only defect is exactly 1 - norm d ^ 2; for Y = ZMod 2 and chi u = -1 that minimum is 3/4. The phase cell is unitary, so every column of it has unit mass, which is what makes the frontier exact rather than one-sided.",
+  "novelty": "The pinned VCVio header of Quantum.Oracle.Compressed.CommutatorBound records the defect in prose - that [CDHZ, Lemma 5.9] treats inputs with a full database as acquiring only a phase, while the oracle also produces the t-1 and resized terms - but formalizes no counterexample and no size of the error. Upstream proves the cell entries (phaseCell_none_some, phaseCell_some_some), the cell unitarity (conjTranspose_phaseCell_mul_self) and the block entries of the truncated oracle (truncatedPhaseOracle_apply_update), and credited work on this oracle settles pinching constants, commutator constants and label-preserving transitions, all strictly below the truncation (database size strictly less than t). Nothing on the ledger quantifies the boundary case size = t, which is exactly where the published step is applied.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.CommutatorBound header note and truncatedPhaseOracle_apply_update at 27feb655",
+      "relationship": "Closest upstream: states the defect informally and gives the block entries used here; proves no counterexample and no bound on the error."
+    },
+    {
+      "reference": "VCVio Quantum.Oracle.Compressed.Phase phaseCell_none_some / phaseCell_some_some and LocalPotential conjTranspose_phaseCell_mul_self at 27feb655",
+      "relationship": "Inputs: the exact cell entries and the cell unitarity that make the defect exact; neither is about the full-database sector."
+    },
+    {
+      "reference": "Merged pq-theory claim: validity commutator constant 16 is optimal (#3129), and the pinching-constant frontier constants 8 and 6 (#1733, #2907)",
+      "relationship": "Credited neighbours on the same oracle: operator-norm constants for pinching and commutators, all for databases below the truncation; disjoint from the size = t boundary measured here."
+    },
+    {
+      "reference": "Merged pq-theory claim: exact truncated recording transition frontier (research/artifacts/qrom-exact-binary-recording-transition.json)",
+      "relationship": "Nearest filed frontier: label-projector transition norms for truncatedOracle with database size strictly below t; different operator, different sector, different quantity."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions, ePrint 2025/2166, Lemma 5.9",
+      "relationship": "The target: its proof applies the phase-only step to inputs with a full database. This filing shows that step fails and by exactly how much."
+    }
+  ],
+  "research_direction": "T1 compressed-oracle commutator and decomposition bounds over pinned VCVio: the full-database sector of the truncated phase oracle",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized over VCVio@27feb655 (the policy pin; the Compressed sources and every dependency revision are identical at the build root used). Screened on 2026-12-23 against the research head baac1b9: no filing in research/ mentions a phase-only decomposition step, and the five filings that cite phaseCell_none_some or truncatedPhaseOracle_apply_update settle pinching constants, recording transitions, commutators and cell spectra, none of them the size = t sector."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-truncated-phase-oracle-full-database-defect.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-truncated-phase-oracle-full-database-defect.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identification of the full-database sector as the point where the published decomposition fails, the exact emptied-cell amplitude, the uniform-in-c lower bound at the oracle level, and the exact phase-only defect frontier at the cell level via column unitarity."
+  },
+  "limitations": "This measures one decomposition step, not the lemma it serves: it does not reprove, repair or refute the final bound of [CDHZ, Lemma 5.9], and gives no corrected constant for it. The uniform-in-c bound is stated for the column at a single input, not for an operator norm over the whole size-t sector, and the exact defect frontier is proved at the level of one phase cell rather than of the full truncated oracle. Nothing here bounds a collision, preimage or unforgeability advantage."
+}
