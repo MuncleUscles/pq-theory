@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: salted Merkle P2 commutation error exact frontier - inner cap redundant, cap 4 iff N<=6(2s+1), below 1 iff 24(2s+1)<N (formal)",
+  "claim": "Summit T1 salted Merkle P2 commutation error exact frontier over pinned VCVio (SaltedMerkleComErrorFrontier.result): for every finite answer type Y with N=|Y|>0 and every query bound s, SaltedMerkle.comErrorBound s = min 4 (24(2s+1)/N) exactly, so the inner cap min 1 ((2s+1)/N) in the pinned definition is redundant. The cap 4 is attained iff N <= 6(2s+1); the error is below 1 iff 24(2s+1) < N; and below the cap it is strictly increasing in s (s<t and 6(2t+1)<=N imply comErrorBound s < comErrorBound t).",
+  "novelty": "Exact pricing of the one component of the pinned salted-Merkle multi-extractable error bundle that the credited error-frontier result #2242 did not price: the P2 commutation error SaltedMerkle.comErrorBound (the com component of SaltedMerkle.merkleErrors), which bounds both the ordinary-query and summed checked-read commutation defects after mixed prefixes (upstream SaltedMerkle.comBound). Upstream defines it as min 4 (24 * min 1 ((2s+1)/N)) and proves the bound, but never evaluates it: this claim proves the inner min-1 cap is redundant (the outer cap 4 absorbs it, since 24*1=24>4), giving comErrorBound s = min 4 (24(2s+1)/N), the exact cap-attainment threshold N <= 6(2s+1), the exact nontriviality threshold 24(2s+1) < N for error below 1, and strict increase in the query bound s below the cap. Three-gate search 2026-12-23: research slug submissions/artifacts/branch all 404, bricks index (741 pq-theory) comErrorBound/comBoundError 0 hits, PR search comErrorBound / P2 commutation error exact frontier 0 hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Commutativity.lean",
+      "relationship": "Pinned upstream definition SaltedMerkle.comErrorBound = min 4 (24 * min 1 ((2s+1)/|Y|)) with SaltedMerkle.comBound proving both commutation defects obey it. No evaluation of the formula, no redundancy of the inner cap, no cap/nontriviality thresholds or strict monotonicity; this claim proves exactly those."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2242",
+      "relationship": "Merged exact frontier of the salted-Merkle error bundle pricing the offline branch switch at t=2, the online error and the extraction error, with a total law. Closest prior: it does not price the com (P2 commutation) component at all; this claim prices exactly that remaining component, with its own cap threshold 6(2s+1) (not the offline t=2 switch) and below-1 threshold 24(2s+1)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3262",
+      "relationship": "Open claim that the certified offline error is halved relative to the pinned aggregate. Different component (offline, not com) and different statement (a factor-2 improvement of a bound, not the exact value/thresholds of comErrorBound)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3331",
+      "relationship": "Open claim that the shared-oracle P2 commutation field needs no assumption, with constant four for every shared oracle. Different statement: a hypothesis-removal result about the defect bound itself, not an evaluation of the pinned salted-Merkle comErrorBound formula or its thresholds."
+    }
+  ],
+  "research_direction": "T1 QROM/QRPM multi-extractable Merkle rung: exact P2 commutation error of salted Merkle extraction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Commutativity.lean",
+        "title": "Pinned VCVio SaltedMerkle commutativity at 27feb655",
+        "relationship": "Defines comErrorBound and proves SaltedMerkle.comBound: ordinary and checked-read commutation defects after mixed prefixes are at most comErrorBound s.",
+        "priority_evidence": "The definition carries a redundant inner cap min 1 ((2s+1)/N) inside 24 * _ capped at 4; upstream never simplifies it or records when the cap 4 binds, when the error is below 1, or that it strictly increases below the cap.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "The com component is the only unpriced component of the pinned merkleErrors bundle after the credited offline/online/extract frontier (#2242). Evaluating it exactly shows the P2 error is already capped at 4 once N <= 6(2s+1) (well before the inner instability cap at N <= 2s+1 could matter), is nontrivial below 1 exactly when N > 24(2s+1), and otherwise grows strictly with the query bound at rate 48/N per extra query."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-salted-merkle-com-error-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-salted-merkle-com-error-exact-frontier.json --lean. Locally verified 2026-12-23 Lean 4.36.0, imports as listed in the artifact, assembled lean --trust=0 exit 0; #print axioms SaltedMerkleComErrorFrontier.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide/decide/macro; triviality self-check recorded in the local gate file."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8E1c15F099CD4Ad1Ae93d7467911023f446414C3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unpriced com component of the pinned salted-Merkle error bundle after three-gate slug/bricks/PR search showed comErrorBound unevaluated on pq-theory; formalized the exact value min 4 (24(2s+1)/N) with inner-cap redundancy, cap-attainment and below-1 thresholds, and strict increase below the cap; verified locally lean --trust=0 with #print axioms, pp.all rendering and triviality self-check."
+  },
+  "limitations": "Exact evaluation of the certified bound comErrorBound only: it does not improve the constant 24 or the cap 4 as bounds on the actual commutation defects, and does not price the offline/online/extract components (already done in #2242)."
+}
