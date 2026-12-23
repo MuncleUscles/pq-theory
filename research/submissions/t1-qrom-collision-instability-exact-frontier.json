@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: compressed-oracle collision instability exact frontier - min(t-1,|X|-1,|Y|)/|Y|, attained, strict past domain/answer caps (formal)",
+  "claim": "Summit T1 compressed-oracle collision instability exact frontier over pinned VCVio (CollisionInstabilityFrontier.result): for finite key/answer types X,Y with uniform answers and every query bound t, Quantum.Database.instability collisionLabel t = min(t-1, |X|-1, |Y|)/|Y| exactly. The bound is attained by a collision-free database of that size with an empty cell (when 0<t and X is nonempty); and it is strictly below the upstream (t-1)/|Y| estimate exactly when |Y| is nonzero and min(|X|-1,|Y|) < t-1.",
+  "novelty": "New exact evaluation of the objective-named compressed-oracle collision quantity: the partition instability (Definition 5.3 of ePrint 2025/2166) of the pinned collision event Quantum.Database.collisionLabel. Upstream VCVio proves only the per-database flip-population bound card_collisionFlipSet_le (at most D.size changing answers) and uses instability at most (t-1)/|Y| in the collision potential; it does not evaluate instability collisionLabel. This claim proves the exact value min(t-1,|X|-1,|Y|)/|Y| with an extremal collision-free database attaining it, the exact strictness frontier against the upstream (t-1)/|Y| bound (the domain cap |X|-1 and answer cap |Y| are real improvements for large t or small domains). Three-gate search 2026-12-23: research slug submissions/artifacts/branch all 404, bricks index (736 pq-theory) collisionLabel/CollisionInstability 0 hits, PR search instability collisionLabel exact / collision instability exact frontier / Database.instability collision found no evaluation of this event's instability.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Collision.lean",
+      "relationship": "Pinned upstream definitions CollisionFree/values/collisionLabel with collisionFlipSet_subset_values and card_collisionFlipSet_le (changing answers at most D.size). No instability evaluation, no domain/answer caps, no attainment or strictness classification; this claim proves exactly those for Quantum.Database.instability collisionLabel."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Instability.lean",
+      "relationship": "Pinned upstream Quantum.Database.instability with instability_eq_iSup (supremum of flip proportions) and card_div_le_instability. Generic labelling infrastructure only; the collision labelling is not evaluated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1773",
+      "relationship": "Merged generic instability exact frontier for an arbitrary labelling pi (attained k/|Y|, stabilisation at |X|). Different statement: it does not evaluate any specific event; this claim computes the exact value for the collision event, including the |X|-1 and |Y| caps and strictness against (t-1)/|Y|, which the generic form cannot give."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1787",
+      "relationship": "Merged exact instability of the k-of-s recorded-target event (1/|Y| iff 1<=k<=min(s,t)). Different event and value: a target-recording label, not the collision label; this claim's value grows as min(t-1,|X|-1,|Y|)/|Y|."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2477",
+      "relationship": "Merged exact k-fold collision flip population per database ((k-1)|flip| <= D.size, equality at k=2 iff collision-free). Per-database flip-set statement, not the supremum instability value over databases of size < t; this claim evaluates that supremum exactly with attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1648",
+      "relationship": "Closed unmerged exact flip-set dichotomy of the collision event per database (empty if already bad, stored values if collision-free). Closest prior: same per-database flip description, but no instability supremum, no caps, no attainment/strictness frontier; this claim proves the instability-level exact value those per-database facts only bound."
+    }
+  ],
+  "research_direction": "T1 QROM compressed-oracle collision rung / reusable compressed-oracle library theorems: exact collision-event instability",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Collision.lean",
+        "title": "Pinned VCVio Quantum.Oracle.Compressed.Collision at 27feb655",
+        "relationship": "Defines CollisionFree, values, collisionLabel and proves the flip population is at most D.size; the exact instability value with caps is not stated there.",
+        "priority_evidence": "Upstream card_collisionFlipSet_le bounds changing answers by D.size and the collision potential charges instability at most (t-1)/|Y|; neither evaluates instability collisionLabel nor records the |X|-1/|Y| caps or attainment.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/Compressed/Instability.lean",
+        "title": "Pinned VCVio Quantum.Oracle.Compressed.Instability at 27feb655",
+        "relationship": "Defines Quantum.Database.instability (Definition 5.3 of ePrint 2025/2166) and spells it out as a supremum of flip proportions for uniform answers.",
+        "priority_evidence": "instability_eq_iSup is generic over labellings; no specific event, in particular not collisionLabel, is evaluated there.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "The collision instability is the quantity the compressed-oracle commutator/collision-potential bounds charge per query (instability at most (t-1)/|Y| upstream). Evaluating it exactly shows the charge saturates at min(|X|-1,|Y|)/|Y| once t-1 exceeds the domain/answer caps, with an extremal collision-free database attaining the value, so no smaller uniform per-query collision charge exists in any regime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-qrom-collision-instability-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-qrom-collision-instability-exact-frontier.json --lean. Locally verified 2026-12-23 Lean 4.36.0, imports as listed in the artifact, assembled lean --trust=0 exit 0 no warnings; #print axioms CollisionInstabilityFrontier.result = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide/decide/macro; fully explicit (pp.all) statement rendering about 7.8 KB, under the 32,768 B audit limit; triviality self-check 0/3 root parts (simp/aesop/trivial/decide each fail on every part)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8E1c15F099CD4Ad1Ae93d7467911023f446414C3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the exact collision-event instability after three-gate slug/bricks/PR search showed instability collisionLabel unevaluated on pq-theory; formalized the exact value min(t-1,|X|-1,|Y|)/|Y| via the pinned instability_eq_iSup spelling, an extremal collision-free database construction attaining it, strictness against the upstream (t-1)/|Y| bound; verified locally lean --trust=0 with #print axioms, pp.all rendering and triviality self-check."
+  },
+  "limitations": "Exact instability of the collision event only: it does not by itself improve the constant 24 in the commutator bound or the capped QROM collision bound C<=64, and the strictness clause is stated for nonzero |Y| (at |Y|=0 both sides degenerate in ENNReal)."
+}
