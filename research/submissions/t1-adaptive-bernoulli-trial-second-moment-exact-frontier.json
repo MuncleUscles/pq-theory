@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 adaptive Bernoulli trial second-moment exact frontier: variance ((1-p)/p)*E[trials spent], cap equality iff p=1 or budget spent, Chebyshev tail",
+  "claim": "For any adaptive caller of a pinned VCVio CountsTrials oracle handler (idle steps leave both counters alone, active steps spend one trial succeeding with fixed rate p in (0,1], at most q trials), starting from zero counts: expected successes equal p times expected trials spent; the expected squared centred count (v/p-n)^2 equals ((1-p)/p) times expected trials spent, hence at most ((1-p)/p)*q, with equality iff p=1 or the full budget is spent in expectation; and for every threshold t>0, Pr[t^2 <= (v/p-n)^2]*t^2 <= ((1-p)/p)*q (Chebyshev).",
+  "novelty": "Upstream VCVio proves a quadratic-reserve martingale identity and a first-moment identity for counted Bernoulli trials separately, but no variance identity for the centred success count under adaptive stopping. This composes them into the exact second moment ((1-p)/p) times expected trials actually spent (early stopping and idle operations retained), the budget cap ((1-p)/p)*q with equality iff p=1 or the budget is spent in expectation, and the Chebyshev tail bound at every threshold. It is a quantitative extractor/trial-counting bound for T1 oracle searches, not a support characterization.",
+  "prior_art": [
+    {
+      "reference": "VCVio BernoulliMoment.run_reserve / expected_successes (pinned 27feb655)",
+      "relationship": "Upstream reserve martingale and first-moment identities are composed (alpha=0,beta=1) into the centred second-moment identity; the budget cap, equality classification and Chebyshev tail are new."
+    },
+    {
+      "reference": "pq-theory closed #2367 multi-target QROM second-preimage tightness; closed #804 stopping-time adaptive QROM XMSS SUF",
+      "relationship": "Different objects: concrete QROM success bounds for specific schemes, not a handler-level adaptive trial-count variance frontier."
+    }
+  ],
+  "research_direction": "T1 QROM/QRPM trial counting: exact second moment and tail bound for adaptive Bernoulli trial counters",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "CountsTrials/BernoulliMoment/run_reserve/expected_successes/Chebyshev-oracle/adaptive-stopping-variance/second-moment-trials/martingale-variance-oracle/trial-counter-expectation/theorem/slug family searches in MuncleUscles/pq-theory all total=0 (open+closed, 2026-12-24); success-count-expectation total=2 (closed #2367 multi-target QROM second-preimage, #804 stopping-time XMSS SUF, different objects). Local research clone grep bernoulli/CountsTrials/chebyshev over research/ hits only unrelated artifacts. Upstream VCVio proves the reserve martingale identity (run_reserve) and first moment (expected_successes) separately; no centred second-moment identity, budget cap, equality classification or tail bound for adaptive callers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-adaptive-bernoulli-trial-second-moment-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-adaptive-bernoulli-trial-second-moment-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Adaptive Bernoulli trial second-moment exact frontier over pinned VCVio BernoulliMoment.CountsTrials: exact mean and centred second moment in terms of expected trials actually spent under any adaptive stopping rule, budget cap with exact equality classification, and Chebyshev tail bound. AI-assisted (Muse)."
+  },
+  "limitations": "The handler must satisfy the pinned CountsTrials law with a single fixed success rate p and a hard trial cap q, and counts start at zero; the bound is in terms of expected trials spent (cap form uses q), and the Chebyshev tail is the second-moment bound, not an exponential concentration bound."
+}
