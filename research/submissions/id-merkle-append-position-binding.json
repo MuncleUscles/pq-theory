@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Position binding of the plain-prefix-then-Merkle vector commitment: the library's own Id times MT round model, with the prefix contributing nothing",
+  "research_direction": "Summit T1 Wave 2: VCVio CryptoFoundations/VectorCommitment/Identity, the concatenation product whose completeness alone the pinned library proves",
+  "claim": "UnsaltedBinding.positionBindingAdvantage_append_le proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declaration in its statement, that the concatenation of the library's own identity commitment with its unsalted Merkle commitment, identityVC.append UnsaltedMerkle.scheme, is position binding: for every adversary whose whole experiment makes at most q queries to the hash oracle in the sense of IsQueryBoundP, the chance of one commitment with two accepted openings that conflict at any position of the joined vector is at most q * q / |Y|, with Y the digest type. This is the round model the module itself names: a round mixing plain scalars absorbed in the clear with a Merkle tree, which ePrint 2025/2166 section 11 and Naraghi's bridging lemma O1 treat as Id times MT. Two facts carry the composition, both shipped in the artifact. A conflict in a joined vector is a conflict in one of its halves, by the case split of Fin (l1 + l2). And the plain prefix contributes nothing at all: two openings that the identity check accepts against one commitment agree with that commitment pointwise, so they never conflict, with no oracle query and no error term. The whole error is therefore the Merkle factor's, which the artifact bounds by the same route as the single-tree case: a collision-free table makes two accepted openings agree, an accepted check leaves its whole log in the lazily sampled oracle's final table, and that table collides with probability at most q * q / |Y|.",
+  "novelty": "VCVio/CryptoFoundations/VectorCommitment/Identity.lean defines identityVC, the product DetVectorCommitment.append and their nonadaptive checks, and proves completeness and nothing else: its header lists perfect completeness as the only result, and no theorem in the pinned tree says anything about the product's binding or hiding. The notion the bound is stated in, VectorCommitment.positionBindingAdvantage, is itself instantiated for no scheme in the pinned tree, and the only pinned statement about the Id times MT shape, Quantum/VC/Merkle/SharedMultiExtractable.shared_isMultiExtractableWith, is stated with sorry, so the composition's security is open in the tree in both the classical and the quantum form. The composition is not inherited for free: the product's check runs both factors over the same oracle in one run, so a bound has to follow the two accepted openings through four interleaved check runs against one growing table, which is what the artifact's bridge and table-monotonicity lemmas do. The identity factor's zero contribution is also a statement about this product rather than about identityVC alone: it is what makes the prefix length free, so the bound does not degrade with the number of scalars absorbed in the clear.",
+  "limitations": "This is the same error as the single-tree bound of my filing on research/submissions/unsalted-merkle-position-binding.json, which the artifact reproves as a lemma: the content here is the composition, not a sharper constant. The budget is a hypothesis on the whole experiment rather than on the adversary alone, because the pinned tree has no additive bind rule for IsQueryBoundP. The bound is the square form q * q / |Y| rather than the tight q * (q - 1) / (2 * |Y|). The product is the two-factor one with the identity on the left; the general composition of two arbitrary position-binding schemes would need a reduction between experiments with different query interleavings, which is not attempted here.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/VectorCommitment/Identity.lean (identityVC, identityNonadaptiveCheck, identityVC_perfectlyComplete, DetVectorCommitment.append, appendNonadaptive, splitLeft, splitRight, splitSetLeft, splitSetRight)",
+      "relationship": "Pinned source of the construction. It proves completeness of the identity commitment and of the product and nothing else, and its header names the Id times MT round model this filing bounds."
+    },
+    {
+      "reference": "PowerVANO, research/submissions/unsalted-merkle-position-binding.json (UnsaltedBinding.positionBindingAdvantage_le), filed on the same branch family at this pin",
+      "relationship": "My own single-tree bound, which the artifact reproves as a lemma and whose error this filing inherits unchanged. The delta is the composition: the conflict split across the halves and the proof that the plain prefix contributes nothing."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Merkle/SharedMultiExtractable.lean (shared_isMultiExtractableWith, stated with sorry; the round-shape construction using identityVC.appendNonadaptive)",
+      "relationship": "The only pinned statement about the Id times MT shape. It is unproved in the pinned tree and is the quantum multi-extractability form; the classical position binding filed here is independent of it."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Unsalted/Defs.lean (scheme, checkOn, collisionFree, extract_binding) and VCVio/CryptoFoundations/VectorCommitment/PositionBinding.lean (positionBindingExperiment, positionBindingAdvantage)",
+      "relationship": "Pinned sources of the Merkle factor and of the notion. extract_binding assumes a collision-free table; the position-binding advantage is bounded for no scheme in the pinned tree."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/RandomOracle/FreshAnswer.lean (prEvent_run_le_of_fresh_bound_of_isQueryBoundP, enncard_le_of_mem_support_run_unifFwdImpl_add_randomOracle), VCVio/OracleComp/QueryTracking/Birthday.lean (card_responses_creating_cacheCollision_le) and VCVio/OracleComp/QueryTracking/CachingOracle.lean (withCaching_run_caches, withCaching_cache_le)",
+      "relationship": "Pinned sources of the probabilistic and cache machinery. The master theorem needs a per-answer bound uniform over caches, which a collision does not have; the counting lemma and a cache-size conjunct supply one in the artifact."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "After bounding the single-tree case, read the rest of the vector-commitment directory for constructions whose security is unstated, found that the identity product is proved complete and nothing else while its own header names it as the round model of a plain prefix with a Merkle tree, checked that the only pinned statement about that shape is stated with sorry, and composed the two factors by splitting a conflict across the halves."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found that the product's security is unproved, and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/id-merkle-append-position-binding.json",
+    "reproduce": "pnp check research/submissions/id-merkle-append-position-binding.json --lean"
+  }
+}
