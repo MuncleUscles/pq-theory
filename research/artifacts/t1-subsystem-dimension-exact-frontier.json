@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Subsystem"
+  ],
+  "source": "namespace Contribution\n\nopen Quantum Fintype\n\ntheorem result : ∀ {A B M : QReg} (S : Subsystem A M)\n    (T : Subsystem B S.rest) (U : Subsystem B M) (V : Subsystem A B),\n    card M = card A * card S.rest ∧\n    card S.complement.rest = card A ∧\n    card (U.comp V).rest = card V.rest * card U.rest ∧\n    card (S.pair T).rest = card T.rest ∧\n    card M = (card A * card B) * card T.rest ∧\n    card (Subsystem.whole A).rest = 1 ∧\n    (0 < card A → (card S.rest = 1 ↔ card M = card A)) ∧\n    (0 < card S.rest → (card A = 1 ↔ card S.rest = card M)) := by\n  intro A B M S T U V\n  have hcard : ∀ {X Y : QReg} (W : Subsystem X Y),\n      card Y = card X * card W.rest := by\n    intro X Y W\n    rw [Fintype.card_congr W.equiv, Fintype.card_prod]\n  have hS := hcard S\n  have hT := hcard T\n  refine ⟨hS, rfl, ?_, rfl, ?_, ?_, ?_, ?_⟩\n  · show card (V.rest × U.rest) = card V.rest * card U.rest\n    exact Fintype.card_prod _ _\n  · rw [hS, hT, Nat.mul_assoc]\n  · show card Unit = 1\n    exact Fintype.card_unit\n  · intro hpos\n    constructor\n    · intro hr\n      rw [hS, hr, Nat.mul_one]\n    · intro hM\n      rw [hS] at hM\n      have h1 : card A * card S.rest = card A * 1 := by\n        rw [Nat.mul_one]\n        exact hM\n      exact Nat.mul_left_cancel hpos h1\n  · intro hpos\n    constructor\n    · intro hA\n      rw [hS, hA, Nat.one_mul]\n    · intro hM\n      rw [hS] at hM\n      have h1 : card S.rest * card A = card S.rest * 1 := by\n        rw [Nat.mul_one, Nat.mul_comm]\n        exact hM.symm\n      exact Nat.mul_left_cancel hpos h1\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
