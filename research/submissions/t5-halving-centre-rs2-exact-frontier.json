@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: halving centre floor(x/2) vs RS(p,2) exact frontier: unique max (p+1)/2, unique second tier (p-1)/2, gap 3..(p-3)/2 empty (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps / correlated agreement, finite exact instance). Let p=2m+1 be prime, m>=3, and consider the halving centre f(x)=floor(x/2) on representatives x in [0,p), against RS(p,2) lines (a,b) in [0,p)^2 with agreement #{x<p : (a*x+b) mod p = floor(x/2)}. Exact frontier: every line has agreement at most m+1=(p+1)/2, with equality iff (a,b)=(m+1,0), the line y=x/2 agreeing exactly on the even representatives; agreement m=(p-1)/2 holds iff (a,b)=(m+1,m), agreeing exactly on the odd representatives; no line has agreement in 3..m-1, so at agreement >=3 (far above the Johnson agreement bound sqrt(p)) the list size is exactly 2; agreements 0,1,2 are all attained. Mechanism: two same-parity agreements x=2u+r, y=2v+r force (2a-1)(u-v)=0 in ZMod p, so a slope a!=m+1 agrees at most once per parity class (agreement <=2), while the special slope a=m+1 (the inverse of 2 mod p) agrees on a whole parity class for exactly one intercept each. Python enumeration for primes p=7..31 confirms the full spectrum {0:m^2+3m-1, 1:2m^2, 2:m(m+1), m:1, m+1:1}; the formal root proves the frontier, both tier classifications, the gap and attainability of 0,1,2 for all such p,m. No general proximity-gap or list-size claim beyond this centre family is made.",
+  "novelty": "Halving centre is new for pq-theory as far as checked 2026-12-23 (read-only GitHub connector, owner MuncleUscles/pq-theory): PR search \"halving centre\" 0 hits, \"right-shift centre\" 0, code search \"halving-centre\" total 0, slug artifact/submission research paths both 404. \"halving\" alone returns only FRI/even-odd folding and Simon period items, no representative-halving centre. The centre f(x)=floor(x/2) (right shift of the representative, two parity pieces of slope 1/2) is a different family from the credited absolute-value centre min(x,p-x) (interval pieces of slope +-1, maximisers y=x and y=-x) and from algebraic centres (monomial, Legendre, trace, norm, inverse, cyclotomic x/(x^2+x+1)): here both tiers are singletons with the same special slope m+1=2^{-1} mod p, separated by intercept, and the gap is 3..m-1. Prior-art checks rechecked at submission.",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #1240 (credited) T5 absolute-value centre min(x,p-x) vs RS(p,2) exact spectrum {0,1,2,m+1}",
+      "relationship": "Closest credited centre neighbour and same RS(p,2) agreement encoding, but a different centre and spectrum: absolute-value pieces are intervals [0,m]/[m+1,p-1] with slopes +1/-1 and two maximisers y=x, y=-x at agreement m+1 and no second tier. Halving centre pieces are parity classes, both slope 1/2; the maximiser (m+1,0) is unique and there is a unique second tier (m+1,m) at agreement m, with gap 3..m-1. Neither spectrum implies the other."
+    },
+    {
+      "reference": "pq-theory PR #1340 (open) character-shifted centre x+chi(x) spectrum {0,1,2,3,(q-1)/2} for RS(q,2)",
+      "relationship": "Different centre (Legendre-character shift, algebraic) and different spectrum shape: a single top tier near q/2 with values 0,1,2,3 below. Halving centre is representative-based (floor(x/2)), has two singleton top tiers m and m+1 sharing the special slope 2^{-1}, and no agreement 3 at all for m>3. The parity-class mechanism (2a-1)(u-v)=0 is unrelated to character sums."
+    },
+    {
+      "reference": "pq-theory PR #2939 (merged) cyclotomic centre x/(x^2+x+1) vs RS(n,2) exact agreement spectrum",
+      "relationship": "Rational-function centre with agreement at most 3 (cubic equation), spectrum counted by moments. Halving centre has agreement up to (p+1)/2, far above the Johnson bound, with list size exactly 2 there; the proof is a parity-class slope dichotomy, not a moment count. Different regime of the T5 proximity-gap ladder."
+    },
+    {
+      "reference": "Standard Johnson bound for RS(p,2): list size at agreement above sqrt(p) is polynomially bounded",
+      "relationship": "The classical bound does not determine the exact list for a specific centre. This result gives the exact frontier for the halving centre: maximum agreement (p+1)/2 attained once, second tier (p-1)/2 attained once, empty gap 3..m-1, hence list size exactly 2 at every agreement >=3. The exact tiers and gap are the claimed contribution."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity gap: exact halving-centre frontier vs RS(p,2), unique max/second tiers and empty gap above Johnson.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier found by exact Python enumeration: for primes p=7,11,13,17,19,23,29,31 (m=(p-1)/2), agreement of floor(x/2) centre against all p^2 lines has spectrum {0:m^2+3m-1, 1:2m^2, 2:m(m+1), m:1, m+1:1}, maximiser (m+1,0), second tier (m+1,m). Proof: same-parity agreements x=2u+r, y=2v+r give (2a-1)(u-v)=0 in ZMod p; a!=m+1 forces u=v so at most one agreement per parity class; special slope a=m+1=2^{-1} mod p agrees iff (x even and b=0) or (x odd and b=m), counted by parity-class cards m+1 and m; attainability by lines (m+1,1), (0,m), (0,0). Prior-art checks 2026-12-23 as in novelty."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-halving-centre-rs2-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.ZMod.Basic, Mathlib.Algebra.Field.ZMod, Mathlib.Tactic.Ring] (pinned Mathlib policy v7): root Contribution.result is baseline-only (Nat.Prime, Finset.card/filter/range, centre inlined as Nat division x/2, no self-defined constants, no match/if-let in root). Full assembled source (the five imports + artifact source + #print axioms Contribution.result) verified locally 2026-12-23 against real Mathlib v4.36.0 oleans in ~/workspace/ethpq/tools/mathlib-436-adj via ELAN_HOME=~/workspace/ethpq/tools/elan lake env lean --trust=0: exit 0, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide/decide. Python exact enumeration p=7..31 as in provenance."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered the exact halving-centre frontier vs RS(p,2) (unique maximiser (m+1,0) at agreement m+1, unique second tier (m+1,m) at agreement m, empty gap 3..m-1) by exact enumeration over primes p=7..31; proved it in self-contained Lean (parity-class slope dichotomy (2a-1)(u-v)=0 in ZMod p, special-slope characterisation, parity card counts), root baseline-only. AI agent work under human direction; no dependencies on credited bundles."
+  },
+  "limitations": "Halving centre f(x)=floor(x/2) on representatives x in [0,p) only, p=2m+1 prime with m>=3, lines (a,b) in [0,p)^2 (RS(p,2) full-length evaluation on all of ZMod p representatives). Exact counts of lines at agreement 0,1,2 (m^2+3m-1, 2m^2, m(m+1) by enumeration) are not formalised; the root proves the frontier bound, both tier classifications, the gap and attainability of 0,1,2. No claim for RS(p,k) k>2, extension fields, punctured domains, or a general proximity-gap theorem."
+}
