@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: interleaved ArkLib RS Johnson MCA without the jet cutoff, with a smaller line charge and exact prescribed bad sets",
+  "claim": "For q-element fields, every n-point embedding w, and ReedSolomon.code w (D+1), Contribution.result bounds CoreDefinitions.mcaError for AffineLineGenerator on the row-wise interleaved code, for any row type. Assume 0 < D < A ≤ n. Use ANY strict surplus johnsonWeightedRowSlots n m B H < johnsonWeightedSourceSlots D A m B H; such triples exist whenever nD < A². Put J = (2D−1)(2B−1) + 2 max(0,B−2D−1). At any real radius δ with ceil(n(1−δ)) ≥ A the bound is floor(H(2B−1) + H(n−D)(1+J)/(A−D) + B(n−A+1))/q. There is no B ≤ 2D+1 condition or row-count loss.\n\nAt δ = 1−A/n and D+2 ≤ A ≤ n, write r = n−A+1. For every nonempty interleaving the error is at least r/q. A scalar family has at least r bad seeds, exactly r if 2D+1 < A. For every finite row type κ and EVERY prescribed E ⊆ F of size at most min(r, |κ|(A−D−1)), a family has IsMCA iff the seed lies in E.\n\nAt n=65536 and dimension 4096, the proof constructs fields and samplers for GF(2^128) and GF(2130706433^5) (KoalaBear quintic), proves embeddings exist, and covers every embedding and row type. At A=18432 the upper bounds are 2^−101 and 2^−128 respectively; a scalar witness has exactly 47105 bad seeds. At A=16385 the bounds are 2^−73 and 2^−100, using B=12286 > 8191. These are single uniform challenge bounds.",
+  "novelty": "The pinned library already has Johnson MCA and interleaving transport. The change is in the exceptional count and the witness theorem. Adapt the positive-characteristic argument to the pinned truncated rows, including arbitrary surplus heights. Use exponent 2K−1 for a degree-K root and charge Frobenius excess beyond 2D+1 explicitly. In the common-line branch, reserve ALL the matches of one bad candidate: every other seed needs its own spoiled coordinate outside those matches. Thus the cost is n−A+1, not n−D. This branch and the incidence branch are alternatives, so one constant budget pays for both. In particular when B ≤ 2D+1 the pinned weighted refined expression before flooring is reduced by B((n−D)/(A−D) + A−D−2). The bound also handles the displayed larger cutoff.\n\nOn the lower side, reciprocal labels with a pole at a clean position rule out every nonzero matching decoder when A > 2D+1. Packing spoiled sites in rows of at most A−D−1 instead gives exact prescribed exceptional sets without that extra threshold. Both statements concern the actual ArkLib projection event, including all possible witness subsets, not just cancellation against zero.",
+  "limitations": "Only affine lines in ordinary Reed-Solomon codes, with uniform full-field seeds. The upper bound can exceed one; the witness realizes the stated lower count, not the worst-case supremum or the Johnson upper bound. The row budget for prescribing sets is sufficient, not proved necessary. The examples use mathematical finite fields of the indicated orders, not implementation encodings. GF(2^128) is a leanVM-related field-size example, not a claim about current protocol parameters, multiple rounds, or end-to-end security. No beyond-Johnson upper bound, folding milestone or first proof of Johnson MCA is claimed.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464, ReedSolomon/MutualCorrelatedAgreement/Johnson/Probability.lean and HiddenDerivative/Parameters/Johnson/WeightedCertificate.lean",
+      "relationship": "mcaError_affineLine_weightedJohnson_le uses the computed weighted certificate and B ≤ 2D+1. Compare the displayed johnsonWeightedRefinedExceptionCount to the new branch charge. ArkLib also has a separate all-characteristic Johnson gap estimate."
+    },
+    {
+      "reference": "ArkLib@08dd9464, ProximityGenerator/Interleaving.lean and ReedSolomon/MutualCorrelatedAgreement/FullAgreement.lean",
+      "relationship": "The lossless simultaneous row functional, the monotone embedding back into interleavings and the polynomial projection equivalence are existing baseline theorems used in this proof."
+    },
+    {
+      "reference": "pq-theory research/submissions/rs-johnson-tensor-mutual-correlated-agreement.json",
+      "relationship": "Prior track work includes row-independent Johnson bounds via extension fields for tensor batching. This submission instead treats the pinned affine-line MCA event, with a different count and prescribed-set converses."
+    },
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+      "relationship": "The short proof supplies much of the polynomial core, the closed arithmetic test and the spoiled-position idea. Its scalar lower bound is one-sided and its interleaving proof averages over row combinations."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/2056",
+      "relationship": "Dao, Kominers and Thaler supply the underlying Johnson technique, including refined derivative accounting. No priority claim for that technique is made."
+    }
+  ],
+  "research_direction": "Summit T5.1: explicit Johnson-regime mutual correlated agreement on pinned ArkLib Reed-Solomon codes",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+        "title": "A short proof of mutual correlated agreement up to the Johnson bound",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "Adapted the Lean polynomial and arithmetic proof blocks under CC0-1.0 (repository MIT / CC0-1.0): BivariateDegrees, EliminationStep, InterpolationStep, TaylorRecurrence, GenericPointValues, CorrelatedAgreementBound and ExceptionalChallengeCount. InterleavedAgreement, LargestThresholdRows and AgreementInstances inform the comparison and witness. The reduced common-line charge, ArkLib surplus and event bridges, reciprocal and packed exact witnesses and field rows are the extension.",
+        "priority_evidence": "Public crypto-notes snapshot a9d52cd52f439085d5bcb306a8c318cd258878e9, lean/short-proofs/johnson-correlated-agreement."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2056",
+        "title": "Reed-Solomon Codes Beyond Johnson: Efficient Decoding and Smaller Cryptographic Proofs",
+        "authors": [
+          "Quang Dao",
+          "Scott Duke Kominers",
+          "Justin Thaler"
+        ],
+        "relationship": "Underlying Johnson MCA argument and refined factor accounting, including the Frobenius correction. The Lean proof here follows the positive-characteristic short-proof route, not the paper's beyond-Johnson result.",
+        "priority_evidence": "IACR Cryptology ePrint Archive, Report 2026/2056, cited by the short proof and ArkLib."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory",
+        "title": "ArkLib: Reed-Solomon codes, weighted Johnson certificates, MCA and interleaving",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned code, slot counts, IsMCA and mcaError definitions, projection and simultaneous row transfer theorems. The new proof connects the strengthened transfer estimate and exact witness families directly to these interfaces.",
+        "priority_evidence": "Policy v7 baseline ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Compared the cited public Lean short proof with the pinned Johnson, line-to-affine and interleaving interfaces, the track's merged Johnson submissions and open submission titles. The claimed extension concerns these exact constants and witness statements, not worldwide priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-arklib-pos-char-johnson-mca-interleaved.json",
+    "reproduce": "Run pnp check research/submissions/pqt-arklib-pos-char-johnson-mca-interleaved.json --lean with the pinned pq-theory Policy v7 verifier. The selected theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty directed this extension with AI assistance. The assistant adapted the cited Anthropic Lean proof, developed the improved branch estimate and exact witness constructions, and formalized the ArkLib bridges and numerical instances."
+  }
+}
