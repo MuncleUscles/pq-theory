@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: query-budget support runtime indistinguishability exact frontier - step agreement on support iff identical runs (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.QuantumRuntime.run, Quantum.QuantumComp.IsQueryBound and Quantum.QuantumRuntime.run_congr_of_isQueryBound (Summit T1 query-budget runtime model underlying the compressed-oracle and hybrid arguments of ePrint 2025/2166), Contribution.t1_query_budget_support_runtime_indistinguishability_exact_frontier proves the exact frontier of budget-support runtime indistinguishability: for two runtimes on the same private register, with arbitrary possibly different initial substates, and a per-port query budget b, (1) their steps agree on every port with b i != 0 if and only if they run every program within budget b to the identical dependent subinstrument, for every local signature, interpretation, leaf family, starting register and program; (2) only the support of b matters: indistinguishability for all b-bounded programs is equivalent to indistinguishability for all programs bounded by the indicator budget of the support of b, so budget magnitudes above one are irrelevant to which runtime steps a bounded adversary can detect; (3) sharpness is witnessed explicitly: any step difference at a supported port is detected by a one-query program within budget b. Hence the set of ports whose oracle implementation can affect a query-bounded adversary is exactly the support of its budget.",
+  "novelty": "New structural axis: the converse and support-only sharpening of the upstream unused-ports congruence. Upstream proves only that agreement on nonzero-budget ports implies identical runs. It does not prove necessity: that a step difference at any supported port is detectable by a program within budget (here an explicit one-query witness, with the step recovered entrywise from the run branch), nor that budget magnitudes above one are irrelevant, i.e. indistinguishability depends only on the support of the budget. This is the exact obstacle boundary for hybrid/runtime-replacement arguments: replacing an oracle step is invisible to a b-bounded adversary iff the replacement agrees on supp b.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.QuantumRuntime.run_congr_of_isQueryBound, Quantum.QuantumComp.IsQueryBound, Quantum.QuantumRuntime.queryStep (Quantum/Comp/QueryBound and Quantum/Comp/Runtime modules, Wave 2 pin VCVio@27feb655; QueryBound.lean verified byte-identical to the local checkout used for compilation).",
+      "relationship": "Upstream gives the sufficiency direction (agreement on nonzero-budget ports implies identical runs, initial substates irrelevant) and the budget/queryStep definitions. It does not prove the converse detection direction, the explicit one-query separating witness, or the support-only (magnitude-irrelevance) equivalence."
+    },
+    {
+      "reference": "Closed PR #2533 (QuerySupportedOn minimal query-support exact frontier) and credited query-mass frontier #2604.",
+      "relationship": "Different objects: #2533 concerns support of a state operator under a grading, #2604 query-mass accounting. This card concerns which runtime steps a per-port-budgeted program can distinguish, stated over IsQueryBound and run; it makes no state-support or query-mass claim."
+    }
+  ],
+  "research_direction": "Summit T1 query-budget runtime model: exact support frontier for runtime replacement against query-bounded adversaries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1494 entries / 742 merged artifact slugs (budget-support/runtime-indistinguishability slug hits 0; only unrelated k-wise indistinguishability), local bricks (no such card), and GitHub PR search (open+closed) for run_congr_of_isQueryBound (0), unused ports (0), budget support runtime (0), runtime indistinguishability (1 unrelated closed O2H card), IsQueryBound (17 hits, none on unused-port congruence; nearest open #3190 classical-to-quantum embedding budget and closed #2533 state-support, both distinguished in prior_art). Pinned VCVio@27feb655 QueryBound.lean verified byte-identical (19573 bytes) to the local checkout used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-budget-support-runtime-indistinguishability-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.QueryBound] (Wave 2 pin VCVio@27feb655; pinned QueryBound.lean byte-identical to the local checkout, compiled against the already-built pinned dependency oleans): timeout 180 lean --trust=0 on the artifact source with the import prepended exits 0 with no warnings, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact budget-support runtime indistinguishability frontier over the pinned Quantum.QuantumRuntime.run / Quantum.QuantumComp.IsQueryBound declarations (step agreement on supp b iff identical runs for all b-bounded programs, support-only magnitude irrelevance, explicit one-query separating witness), and verified it with lean --trust=0 and pnp check."
+  },
+  "limitations": "This is a runtime-indistinguishability frontier at the level of dependent subinstruments: it does not prove a hybrid error bound, a compressed-oracle simulation bound, or any unforgeability statement. Programs are quantified over local signatures in the universe class containing the instruments signature and leaf families in the result universe; the separating witness is a single query on a unit remainder register. It does not reprove the upstream sufficiency congruence, which it uses as the forward direction."
+}
