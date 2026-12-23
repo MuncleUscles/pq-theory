@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly NTT Reed-Solomon encoder truncation defect: tail coefficients erased, k=n+1 all-ones encodes to zero, exact tail criterion (formal)",
+  "claim": "CompPolyNttTrunc.result proves, anchored to the pinned upstream CompPoly declarations Forward.forwardSpec, Forward.forwardImpl, evalOnDomain, ReedSolomon.encode, ReedSolomon.messagePoly and ReedSolomon.nttDomainToRS in the root statement (import CompPoly.Univariate.ReedSolomon.NTTEncode, CompPoly commit ab99722d), an exact truncation-defect frontier of the NTT Reed-Solomon encoder. The pinned forwardImpl_eq_encode identifies the forward NTT with the definitional RS encoder only under k <= D.n, and nttCodeword packages that hypothesis; the raw forwardSpec/forwardImpl entry points take no such hypothesis and silently truncate instead of folding. Exactly, for every NTT domain D of size n: (1) tail erasure: forwardSpec D a depends only on the first n coefficients of a, so any two coefficient arrays agreeing below n have identical forward NTTs, however their tails differ; (2) sharp defect witness at the first over-full length: some message of length n+1 (the coefficient vector of X^n) has forwardImpl output the all-zero array while its definitional ReedSolomon.encode codeword on the induced domain is the all-ones array, maximal disagreement in every coordinate, so the hypothesis k <= n in forwardImpl_eq_encode is sharp and cannot be dropped or weakened to k <= n+1; (3) exact criterion: forwardSpec D a equals the true evaluation evalOnDomain D a iff at every domain node the tail contribution sum over j in [n, a.size) of a[j] * node^j vanishes. Together these pin the exact boundary where the fast NTT path stops being the Reed-Solomon encoder: beyond full rate it erases high coefficients rather than reducing them modulo X^n - 1.",
+  "novelty": "Three-gate duplicate check 2026-12-23: (1) refreshed research-branch submission slugs (743, untruncated) contain no NTT-encode, forwardSpec or nttCodeword record (the only forward slug is a compressed-permutation consistency record); (2) GitHub PR search in pq-theory for forwardSpec, forwardImpl, nttCodeword, nttDomainToRS and evalOnDomain each returns zero; (3) nearest neighbours are the closed CompPoly RS encode-kernel frontier #2241 (zero word iff messagePoly is a vanishing-polynomial multiple, a statement about the definitional encoder alone, with no NTT path), the open Gao decoder full-rate cliff #3378 (decoder fabricates some 0 for k > n, a decoding statement), and the open Berlekamp-Welch zero-dimension defect #3371 (ArkLib decoder at k = 0). None states tail erasure of the forward NTT, the all-ones versus all-zero encoder disagreement at k = n+1, or the exact tail criterion for forwardSpec versus evalOnDomain. No local definitions occur in the root statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/ReedSolomon/NTTEncode.lean",
+      "relationship": "Pinned upstream NTTEncode module: forwardImpl_eq_encode and nttCodeword_eq_encode identify the forward NTT with ReedSolomon.encode only under k <= D.n, with the hypothesis packaged into nttCodeword. This submission proves that hypothesis is sharp for the raw forwardImpl/forwardSpec entry points and classifies the truncation exactly; it does not restate the upstream equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2241",
+      "relationship": "Closed CompPoly RS encode kernel frontier: zero codeword iff messagePoly is a vanishing-polynomial multiple, threshold k = n sharp for the definitional encoder. Different statement: no NTT transform, no tail erasure, no encoder-versus-NTT disagreement witness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3378",
+      "relationship": "Open Gao decoder full-rate cliff defect: k = n recovers the interpolant, every k > n fabricates some 0 on error-free words. Different API and direction: Gao decoding, not NTT encoding truncation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3371",
+      "relationship": "Open Berlekamp-Welch zero-dimension decoder defect in ArkLib at k = 0. Different library, decoder and parameter boundary."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly NTT Reed-Solomon encoder truncation defect: tail erasure, sharp k = n boundary, exact tail-vanishing criterion",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/commit/ab99722d732540d50314d07589c202266ed0b845",
+        "title": "CompPoly pinned stack: NTT Forward.forwardSpec/forwardImpl, NTT.Evaluation evalOnDomain, ReedSolomon encode/messagePoly/nttDomainToRS",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Defines the pinned NTT forward transform, evaluation map and Reed-Solomon encoder whose truncation defect is classified exactly in the claim.",
+        "priority_evidence": "Pinned Policy v7 library commit cited in the claim text."
+      }
+    ],
+    "discovery_basis": "Read the pinned CompPoly NTTEncode, NTT Forward and NTT Evaluation modules (CompPoly commit ab99722d732540d50314d07589c202266ed0b845): forwardSpec sums only coefficients below the domain size n, forwardImpl_correct identifies forwardImpl with forwardSpec unconditionally, while forwardImpl_eq_encode needs k <= D.n. Three-gate duplicate check 2026-12-23 as in novelty: refreshed research slugs and GitHub PR search. Anchoring: the root statement directly uses upstream CompPoly declarations (non-standard-library) with no self-written definitions in the root statement. Formalized from scratch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-comppoly-ntt-rs-encode-truncation-defect-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/t5-comppoly-ntt-rs-encode-truncation-defect-exact-frontier.json; locally the artifact source with its imports compiles under Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 against the pinned CompPoly NTTEncode module closure, no sorry/native_decide/bv_decide, no direct Std.* constants in the artifact declarations, and #print axioms CompPolyNttTrunc.result reports exactly propext, Classical.choice and Quot.sound. The theorem is CompPolyNttTrunc.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7D1A8F6d88F83E46AFd42fFfE9b44C6cDb04958a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: duplicate check against pq-theory records and CompPoly-anchored formalization of the NTT Reed-Solomon encoder truncation defect exact frontier."
+  },
+  "limitations": "The defect is outside the packaged encoder domain: nttCodeword requires k <= D.n and is unaffected, and at every k <= n the forward NTT is the definitional encoder by the upstream theorem. No list-decoding, proximity-gap or correlated-agreement bound is claimed; the criterion characterizes agreement of the raw NTT path with true evaluation, not decoding performance beyond full rate."
+}
