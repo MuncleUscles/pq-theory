@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 Gao decoder full-rate cliff defect: k=n recovers interpolant, every k>n fabricates some 0 on error-free words",
+  "claim": "Contribution.result over every field F with decidable equality, pinned CompPoly@ab99722d Reed-Solomon domain D of length n=D.n>0 and received word r, stated baseline-only (Wave 2 noSelfDefsInStatement/baselineOnlyStatement) over the upstream entry points CompPoly.ReedSolomon.Gao.decode, CompPoly.ReedSolomon.encode and Gao.receivedInterpolant: (1) at full rate k=n, Gao.decode n D r = some (receivedInterpolant D r), exact recovery of the interpolant, extending the upstream completeness regime k<n to k=n; (2) for every k>n, Gao.decode k D r = some 0, for every received word r: the partial-EEA threshold (n+k+1)/2 exceeds the nodal degree n, the EEA stops at its initial triple with error locator v=0, and the CompPoly conventions p.mod 0 = 0 and p/0 = 0 make the Gao success test pass with quotient 0; (3) at k=n+1 the word is nevertheless error-free: some message msg of length n+1 has encode D msg = r. So one step past full rate the supported decoder entry silently fabricates the zero message instead of refusing or recovering, and the k<n hypothesis of the upstream Gao correctness theorems is sharp up to the single full-rate step.",
+  "novelty": "First decoder-entry parameter-cliff witness for the pinned CompPoly Gao decoder: GitHub search in pq-theory 2026-12-23 gives exact slug 0, 'overfull Gao' 0, 'Gao full-rate' 0 and 'Gao zero fabrication' 0; research-branch submission and artifact paths for the slug both 404; all 499 open PR titles scanned, the only Gao entries are #1616 (unique-decoding list bridge, k<n) and #3071 (partial-EEA xgcd stop-spec threshold frontier), neither stating the Gao.decode behaviour at k=n or k>n. The new step is the exact cliff at the decoder entry itself: full-rate recovery of the interpolant at k=n, universal some-0 fabrication for every k>n via the mod-zero convention, against an error-free length-(n+1) message encoding to the same word.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1616",
+      "relationship": "Open: Gao decoder unique-decoding list bridge for k<D.n (refusal iff farness, radius list at most one). That stays inside the upstream k<n regime; here the decoder entry is evaluated at k=n (exact interpolant recovery) and every k>n (universal some-0 fabrication), with an error-free length-(n+1) message. No theorem of #1616 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3071",
+      "relationship": "Open: partial-EEA xgcd stop-spec frontier, BezoutStopSpecOf iff 1<=thr<=deg g0. That is the EEA-level threshold specification; here the consequence is at the Gao.decode entry: threshold overshoot at k>n plus the p.mod 0 = 0 convention turns the success test into some-0 fabrication on error-free words, contrasted with exact recovery at k=n. No theorem of #3071 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2216",
+      "relationship": "Closed: Gao decoder exact radius frontier for 1<=k<D.n (refusal iff farness, recovery within radius, radius optimal). Different parameter regime and different failure mode: no radius or farness statement occurs here; the cliff is in the message-length parameter k at and past full rate. No theorem of #2216 is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3371",
+      "relationship": "Open: Berlekamp-Welch zero-dimension decoder defect, k=0 fabricates some 0 on the radius-e ball via its weight shortcut. Different decoder, different root cause: here the Gao partial-EEA threshold overshoots the nodal degree for k>n and the mod-zero convention passes the success test. No theorem of #3371 is used."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon Gao decoding: exact full-rate parameter cliff of the pinned CompPoly decoder entry.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/ReedSolomon/GaoDecoder.lean",
+        "title": "Pinned CompPoly Gao decoder entry (decode, partialGcd, receivedInterpolant, nodalPoly)",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Gao.decode at the pinned CompPoly commit is the entry point the root theorem is stated over; its threshold (D.n+k+1)/2, success test g.mod v == 0 and degree test are the upstream clauses the cliff is measured against.",
+        "priority_evidence": "GaoDecoder.lean at ab99722d defines decode k D r via partialGcd with threshold (D.n+k+1)/2 and success iff g.mod v == 0 and (g/v).degree < k; it states no behaviour at k>=D.n."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/ReedSolomon/GaoCorrectness.lean",
+        "title": "Pinned CompPoly Gao correctness theorems (k<D.n regime)",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "decode_sound/decode_eq_some at the pinned commit cover only k<D.n; receivedInterpolant_degree_lt, natDegree_nodalPoly and receivedInterpolant_eval_node are upstream ingredients. The k=n recovery, k>n fabrication and error-free message are original here.",
+        "priority_evidence": "GaoCorrectness.lean at ab99722d proves soundness/completeness under hkn : k < D.n only."
+      }
+    ],
+    "discovery_basis": "GitHub search in pq-theory 2026-12-23 via authenticated helper (all status 200): exact slug 0, 'overfull Gao' 0, 'Gao full-rate' 0, 'Gao zero fabrication' 0; research contents submission+artifact slug 404x2; open-PR title scan 499 open, only Gao neighbours #1616/#3071 distinguished in prior_art; credited research slugs contain no Gao entry. Rejected directions this round: nodal/resultant family (same slug as #3219 already jury-rejected), Berlekamp-Welch shortcut fabrication (occupied #3371), Keccak absorb/squeeze over-rate truncation (occupied #2885/#3293), folding MCA boundary (credited frontier plus #3304/#3361)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gao-decoder-overfull-rate-zero-fabrication-defect.json",
+    "reproduce": "Compile the artifact source assembled as import Init plus the imports field (CompPoly.Univariate.ReedSolomon.GaoDecoder) plus the bundle namespace plus source, Lean 4.36.0 --trust=0, against pinned CompPoly ab99722d732540d50314d07589c202266ed0b845 (19-module GaoDecoder closure built locally from the pinned sources) and Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842; audit Contribution.result. Real pinned compile 2026-12-23: assembled and bundle-wrapped forms both exit 0, axioms exactly propext, Classical.choice, Quot.sound (no sorryAx); source has no import/notation/macro/syntax line, no self or noncomputable definition and no sorry/native_decide/bv_decide; root statement baseline-only over CompPoly.ReedSolomon.Gao.decode/encode/receivedInterpolant, no match or if-let."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x76951a21c4665Cd1eaF95A4a5fA0Eb031aD887cb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this exact full-rate cliff of the pinned CompPoly Gao decoder (interpolant recovery at k=D.n, universal some-0 fabrication for every k>D.n via EEA threshold overshoot and the mod-zero convention, error-free length-(D.n+1) message) with a Wave 2 baseline-only root statement over CompPoly.ReedSolomon.Gao.decode/encode/receivedInterpolant; no theorem of another record is used."
+  },
+  "limitations": "Parameter-regime defect only: inside the upstream regime k<D.n the Gao decoder is sound and complete as proved upstream, and at k=D.n it recovers the interpolant exactly as shown here. The fabrication is for k>D.n, where the Reed-Solomon code has no redundancy; the point is that the supported entry accepts those parameters and returns some 0 instead of none, so a caller extending the message length past full rate gets a silently wrong message on error-free words. No proximity-gap or list-decoding bound is claimed."
+}
