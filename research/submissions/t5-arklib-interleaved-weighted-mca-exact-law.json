@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Interleaved MCA is exactly a weighted score gap after linear batching and projection, with exact lift counts",
+  "claim": "Theorem result uses a finite field F, a linear code C of positive length n, a finite nonempty row type K and D the K-row interleaving of C. Let G have sampleable seeds S and finite output index L. Multiply G on the right by M with columns J and retain a finite subset P of J to form H. Only the retained submatrix N needs a left inverse. Take any real radius delta, t = 1 - delta and a = ceil(n t) in naturals. For every P-family U of interleaved words and seed x, IsMCA for H,D,U is equivalent to IsMCA for G,D,N U at x.\n\nFor rational coordinate weights mu in [0,1], B is the best weighted agreement of the H(x)-combination with D. W is ArkLib weightedCorrelatedAgreement with C for the scalar stack flattened by any Fin k equivalence to P times K. Both use denominator n. Always W <= B. IsMCA holds exactly when some mu has B >= t and W < B, and binary weights suffice. Its complement is equivalent to HasExactAgreement for every mu and decoder c in D scoring at least t that is compatible, meaning H(x) = 0 implies c = 0.\n\nFor every c in D let T be its entire agreement set with the combination. HasExactAgreement holds iff c is compatible and goodRowFunctionals C U T is top. The number of P-tuples in D combining to c with common agreement set exactly T is then |C_T|^(|K| (|P| - 1)), with natural subtraction and C_T the scalar codewords vanishing on T. The count is zero otherwise.\n\nThe supremum over U of the probability of a weighted gap equals E = mcaError H D delta. E <= mcaError G D delta and the same monotonicity holds on C. If |S| <= |F| then E equals the H error on C. If C is determined by a agreements then D is too and UniformExactAgreement for H,D,U with budget b is equivalent to at most b weighted gap seeds.\n\nFor fixed U and mu, if Pr[B >= t] > E, the interleaved agreement list at a of the full P times K stack contains a word scoring at least t. Under that premise, for natural d and positive reals r and eta with d <= r n, C determined by d+1 agreements and (sqrt(r) + eta)n <= a, the list size is at most 1/(2 eta sqrt(r)).",
+  "novelty": "The weighted optimum of the full scalar stack detects the entire MCA event, even at the threshold. A binary mask on a witnessing projection forces a strict difference of optima. Conversely, an optimal decoder at a sufficient score extends all the inputs on its full support outside the event. The same support controls multiplicity: choose one nonzero pivot coefficient and vary the other extensions freely by shortened scalar words in each row. Correct the pivot by the residual to obtain a bijection. At zero coefficients, compatibility forces the zero decoder and full support. This gives a count even below the agreement determination threshold. The exact event transport uses just the retained columns, so discarded columns are unrestricted. The probability and Johnson conclusions apply directly to a flattened batch of Reed-Solomon words by taking C to be the evaluation code.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/MCAGenerator.lean",
+      "relationship": "Provides the generator maps and forward MCA transport. The theorem also transports the event back on the same family after retaining the selected columns."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "Supplies equality of scalar and interleaved MCA errors for the small seed regime and the bridge to integer projection thresholds. Here these apply to the weighted gap event."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/ExactAgreement.lean",
+      "relationship": "Provides HasExactAgreement and the uniform count criterion under determination. The compatible decoder criterion and exact multiplicity here apply to arbitrary linear codes at every support size."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/Projection.lean",
+      "relationship": "The top row functional criterion translates simultaneous projected membership into the row test used by the exact count."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/WeightedAgreement/Exact.lean",
+      "relationship": "Provides monotonicity of weighted mass and comparison with ordinary cardinality. Its weighted existence result motivates the converse via binary masks and the equality of optima above threshold."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/AgreementList.lean",
+      "relationship": "The pinned Johnson bound controls the entire list. The weighted probability step provides a member in that list on the combined batch and row index."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/submissions/t5-rightmul-mca-error-exact-threshold.json",
+      "relationship": "The merged result classifies universal right multiplication bounds. Here the equivalence concerns a transported family at a fixed seed and includes the weighted optimum and the full decoder fiber."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/ae3db92900e4147fb06f64f73ef5172254e54ead/research/submissions/t5-determined-by-agreement-threshold-interleaving-frontier.json",
+      "relationship": "The merged result characterizes the determination threshold. Here determination enters the uniform count and Johnson clauses, while the weighted event and lift count stand independently."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon correlated agreement: retain exact weighted supports and count codeword tuples through linear batching in proximity tests.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original derivation from the pinned ArkLib definitions and the assigned T5 scope. The indicator of a projection serves as a separating weight, and the nonpivot rows give coordinates for each exact lift. Checked related generator and determination results in the merged research tree."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-interleaved-weighted-mca-exact-law.json",
+    "reproduce": "Run pnp check research/submissions/t5-arklib-interleaved-weighted-mca-exact-law.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0. The single selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "codex-pi"
+    },
+    "contributions": "The requester selected the T5 scope. The agent developed the weighted optimum equivalence, the exact lift enumeration and the retained matrix transport, composed the uniform and list bounds, and prepared the Lean proof and submission."
+  },
+  "limitations": "The theorem concerns one right multiplication followed by projection. Equality of events compares the specified transported families. The resulting error comparisons for changing generators are inequalities. The gap weights may depend on the seed. The list implication uses a fixed weighting and strict probability excess. The Johnson ceiling uses the pinned bound with its stated numerical hypotheses. The result is a coding theory law for finite field alphabets, with the underlying generator error as a parameter."
+}
