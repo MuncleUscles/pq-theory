@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.1: Quantum advice and online queries in salt-tagged Merkle–Damgård collision resistance",
+  "claim": "Contribution.result bounds an actual VCVio QROM experiment. Write N = |Y| for a finite abelian group and choose a public tag : Y → I with at most w salts per tag. Each tag has an independent uniform compression table H_i : Y × Y → Y. Before a uniform IV s is drawn, preprocessing of the entire family H supplies an arbitrary QuantumFoundations SubState ρ(H) of dimension D ≤ 2^S. Given s, a QComp may query H_(tag s) in superposition up to T times (T ≥ 1). Its output decodes to two equal-length messages of at most T blocks. P is the average mass of distinct messages whose foldl hashes from s coincide. For every natural k, P^(k+1) ≤ D ((1728 T³ + 4 w k)/N)^(k+1). Hence P ≤ (8 S w + 3456 T³)/N. In particular, when w ≤ T² this gives the additive (8 S T² + 3456 T³)/N bound. At N = 2^256, P ≤ 2^(-120) for w ≤ T², S ≤ 2^52 and T ≤ 2^40. The same numerical guarantee holds for S ≤ 32 and T ≤ 2^31 with no further restriction on w, including one common table.",
+  "novelty": "The new step is a finite matrix-moment transfer for one oracle-dependent quantum register and irregular salt classes, proved here rather than assumed. Kraus decomposition of the actual accepting branch gives effects on the input register. Summing effects for a tag gives a positive matrix bounded by w times the identity, with no commutation or independence assumption within that class. Exchange one entire table with a fresh copy. A two-eigenbasis trace estimate and the exchange symmetry give a two-step recurrence for the moments of the total effect. The fixed-input QROM estimate enters only on the independent copy. Taking order S+1 absorbs the input dimension without multiplying the cubic term by S. Unlike a classical advice enumeration or a memory bound on the online program, this argument permits mixed advice with arbitrary dependence on all the tables. Compared with note 000101, this is a different, restricted model giving explicit finite constants; it does not remove that note's loss in the unrestricted model.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000101-quantum-advice-collision-bound",
+      "relationship": "The source of the advice-to-trace idea and the additive target. Its single-function Merkle–Damgård theorem permits unequal lengths and has subpolynomial losses. We instead quantify the maximum number of salts sharing a table."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/831",
+      "relationship": "Dong, Liu and Wu, Tight Characterizations for Preprocessing against Cryptographic Salting. Independent salt functions are a known setting. Here the verifier iterates the selected function and salts within one tag may share it; online access is limited to that table."
+    },
+    {
+      "reference": "https://arxiv.org/abs/1201.6002",
+      "relationship": "Mackey, Jordan, Chen, Farrell and Tropp develop matrix concentration via exchangeable pairs. We prove the requisite power-difference and bounded-effect inequalities directly in Lean and close a finite, uncentered trace recurrence."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/1384",
+      "relationship": "Liu, Non-uniformity and Quantum Advice in the Quantum Random Oracle Model. Background on eliminating quantum advice by higher moments; our argument works directly on VCVio branch effects."
+    },
+    {
+      "reference": "pq-theory pr-25-3cfddce85a80-9c2b1c8d8b2c and pr-2-a44654984c1e-d765d4bf891d",
+      "relationship": "The credited path-binding theorem and its collision-bound dependency give the oracle-independent per-salt input estimate. Neither supplies a bound for the joint oracle-dependent state used here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research/artifacts/parallel-qrom-maxdepth-ai-advice-tight.json",
+      "relationship": "The credited parallel-QROM result treats classical advice and permits a broader query interface. Our selected-table theorem handles a quantum input and iterated compression, not arbitrary cross-tag parallel calls."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory research/artifacts/qrom-entangled-advice-multi-target.json",
+      "relationship": "That result uses a marginal and a coherence coloring to bound multi-target search. The present collision proof uses neither condition and charges the logarithm of dimension via trace moments."
+    }
+  ],
+  "research_direction": "Summit T1.1/T1.4: transfer fixed-input QROM binding bounds to nonuniform quantum advice for salt-tagged iterated hashes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000101-quantum-advice-collision-bound",
+        "title": "Quantum and precomputation speed-ups for hash collisions do not multiply",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "MIT / CC0-1.0 reference. The definition of advice and the step from averaged success to a trace moment follow the ideas in Definitions and Reduction/Trace. The Lean proof here uses the pinned runtimes and whole-table resampling, not the source's memory compression or analytic extrapolation.",
+        "priority_evidence": "Public note 000101, especially Section 3.3 and the Lean file AdviceCollisions/Reduction/Trace.lean."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2244",
+        "title": "An operator-norm approach to security with quantum advice",
+        "authors": [
+          "M. Hhan",
+          "S. Jo",
+          "Q. Liu"
+        ],
+        "relationship": "The operator view of quantum advice used by note 000101. Here the effects are extracted from instrument branches and bounded by a direct spectral and exchange argument.",
+        "priority_evidence": "IACR ePrint 2026/2244, Section 3.4, cited by note 000101."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779",
+        "title": "VCVio quantum computation and additive random-oracle semantics",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Supplies qromSpec, QComp, IsQueryBound, additiveOracleRuntime and sampled evaluation. We relate the accepted branch of each fixed runtime to the random-table mean with correlated advice.",
+        "priority_evidence": "Policy v7 VCVio pin 27feb655, in particular Quantum/Oracle/Model.lean."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/tree/5ecbeec205ce3e9e4a5b7cb900c181884856ba19",
+        "title": "QuantumFoundations: substates, instruments and Kraus representations",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Supplies SubState and completely positive trace-nonincreasing branch maps. We restrict the accepting Kraus effect to the input register and apply the trace recurrence.",
+        "priority_evidence": "Policy v7 QuantumFoundations pin 5ecbeec2, Observe.lean and MatrixMap/Kraus.lean."
+      }
+    ],
+    "discovery_basis": ""
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-quantum-advice-collision-additivity.json",
+    "reproduce": "Run pnp check research/submissions/pqt-quantum-advice-collision-additivity.json --lean with the pq-theory Policy v7 verifier and pinned Lean 4.36.0 image. Inspect Contribution.result, its axiom report and its verified path-binding dependency."
+  },
+  "dependencies": [
+    {
+      "id": "pr-25-3cfddce85a80-9c2b1c8d8b2c",
+      "use": "In uniform_md, specialize PathBinding.qrom_adaptive_merkle_path_binding to the identity packing, two identical starting values s and aligned block pairs, with both query and length budgets T.",
+      "importance": "Provides the nontrivial fixed-input upper bound 64(3T)^3/N for iterated hashing. The proof transfers that bound to all positive test matrices for the independent-table term of the recurrence."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty formalized the resampling recurrence, quantum advice transfer, fixed-runtime effect bridge and concrete bounds on pinned VCVio and QuantumFoundations with AI assistance."
+  },
+  "limitations": "The explicit additive ST² term requires a tag map with at most T² salts per table. This is an external domain separator retained throughout the fold, not a property inferred from the query count. Online queries access only the selected table. With one table for all N salts, w = N and the linear advice bound need not be informative; order one still gives D·1728 T³/N, exponential in S in the worst case. We do not prove the full shared-table additive conjecture. The event is for equal-length messages with blocks in Y. The probability includes any trace deficit, without postselection. The 256-bit cases are ideal-model parameters, not a proof about Ethereum's deployed hash functions, SHA-2, Keccak or an end-to-end signature scheme."
+}
