@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the ArkLib large-alphabet barrier holds from half the coordinates its pinned local-neighborhood chain demands",
+  "research_direction": "ArkLib large-alphabet barrier: how many coordinates the pigeonhole really needs, against the number the pinned chain asks for",
+  "claim": "LargeAlphabetSharpPigeonhole.large_alphabet_barrier_half_local_count states the alphabet-size barrier for a rate-rho linear code whose list size at radius l/(l+1)*(1-rho-eta) is at most l (ArkLib@08dd9464, Bounds/LargeAlphabet), in pinned constants only, under the coordinate hypothesis ceil(4*l / p0^l) <= |iota| with p0 = l/(l+1)*((1-rho)/2). The pinned consumer of robust_minimum_distance_barrier asks for ceil(8*l / p0^l). Two roundings account for the gap. balanced_center_arithmetic is guarded by 8*l <= p^l*n, while the inequality it proves, l*t <= p^l*n/2 + l <= (3/4)*p^l*n, holds exactly when 4*l <= p^l*n; and local_neighborhood_bound caps the boosted-radius neighborhood at l + ceil(4*l^2/p), while the incidence pigeonhole it rests on supports l + ceil(4*l*(l-1)/p), which is strictly smaller for every l >= 2. Both savings carry through the consumer unchanged, so the barrier itself needs only half the coordinates.",
+  "novelty": "The pinned chain rounds twice and says so nowhere. The 8*l guard is not what its own arithmetic needs: the proof passes through p^l*n/2 + l <= c*p^l*n at c = 3/4, which is equivalent to l <= (c - 1/2)*p^l*n and so, at that c, to 4*l <= p^l*n exactly. The 4*l^2 is the convenience rounding of l*(l-1) in the incidence count, where the Bernoulli step needs only ceil(l*(l-1)/((1-c)*p)) subsets to force an l-wise intersection of size ceil(c*p^l*|iota|). Neither constant is load-bearing, and the barrier is the end of that chain: it is what bounds the alphabet of a code with a small list at the boosted radius, so the coordinate count is the hypothesis a consumer has to meet. Halving it is a strictly stronger theorem with the same conclusion, proved from the pinned definitions with no new axioms and no definition of its own in the statement. No merged or open pq-theory PR mentions large_alphabet_lambda_lower, local_neighborhood_bound, balanced_center_arithmetic or common_disagreement_intersection.",
+  "limitations": "This sharpens the hypothesis of the pinned chain, not the barrier itself: the exponential shape in l and the alphabet bound 2^(alpha/eta) are unchanged, and no claim is made that either is optimal. The constant 4*l is what the pinned arithmetic supports at c = 3/4, and the family behind it admits any c in (1/2, 1), so 4*l is not a floor either; the exact threshold for a given c is l <= (c - 1/2)*p^l*n, which this result records but does not push to its limit. The neighborhood saving from l*(l-1) is a factor that vanishes relatively as l grows, so for large l the halved coordinate count is the substantive half of the improvement. Nothing here touches deterministic_pigeonhole_bound, whose final step has no rounded constant left to tighten.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of Lambda, boostedRadius, relRadius, robust_minimum_distance_barrier, local_neighborhood_bound, balanced_center_arithmetic and common_disagreement_intersection, of the rounded constants this result removes and of the barrier it strengthens; the statement uses only these pinned definitions and Mathlib."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned large-alphabet barrier chain for hypotheses stronger than the arithmetic under them, found the 8*l guard where the proof needs 4*l and the 4*l^2 neighborhood cap where the incidence pigeonhole gives 4*l*(l-1), and carried both through the consumer."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the rounded constants, derived the sharp hypotheses and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-large-alphabet-barrier-half-local-count.json",
+    "reproduce": "pnp check research/submissions/arklib-large-alphabet-barrier-half-local-count.json --lean"
+  }
+}
