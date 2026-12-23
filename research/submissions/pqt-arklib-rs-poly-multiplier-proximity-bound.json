@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: ArkLib RS polynomial-power masks — sharper fraction bound, exact boundary count and a tight 129-query test",
+  "claim": "Contribution.result counts correlated-agreement failures for polynomial multipliers on every finite domain D in a base field B, with seed field K extending B, q=|K|. There are w≥1 arbitrary B-valued rows and an arbitrary K-valued offset. The r+1 independent pairs (ξ_j,α_j) define z_i=Σ_j ξ_j α_j^i X_j for any basis of degree ≤r. A seed is bad if some ArkLib RS(k+r) response agrees with offset+Σ_i z_i U_i on some set S of at least A sites, but there is no single nonzero degree-≤r polynomial d over B for which each d U_i agrees there with an ArkLib RS(k+r) codeword over B. RS(m) means degree strictly below m. For A≥max(k+2r+1,k+3r), the bad count times choose(A−r−1,k+r) is at most [q+min(w−1,q)(q−1)]^(r+1) choose(|D|,k+2r+1), hence also the plain_power_bound with (wq)^(r+1).\n\nFor k≥1, r≥2, n=|D|=k+3r−1, D⊂K excluding zero and q>2^(r+1) choose(n,k+2r+1), two rows with zero offset and monomial masks have no common denominator on D but exactly q^(r+2) of q^(2r+2) seeds give codewords on D. This strictly violates the plain bound at A=n.\n\nFor q=2130706433^5 or 2^192, n=128, k=16, r=1, w=64 and monomial masks, call an input far when no 66 sites admit those common fractions. For every integer 0≤L≤160 the acceptance fraction is strictly below 2^(−L) uniformly over far inputs, offsets and seed-dependent RS(17) responses iff the number t of independent uniform column queries is >L. In particular 129 queries are necessary and sufficient for strict 128 bits, 161 for strict 160 bits. The exact finite inequality counts accepting tapes by summing the t-th powers of the hit counts over all q^4 seeds.",
+  "novelty": "The polynomial test, direct parity-check argument, binomial witness gain and nodal obstruction are credited to the sources below. I retain the overlap in the dual block estimate: zero coefficient vector costs 1, not 1+δ, where δ=min(w−1,q)/q. Expanding δ+(1−δ)1[zero] yields the smaller base. I also prove necessity of the nodal example's seed constraints, not just a passing family: subtract the top coefficient of mask two times the nodal polynomial. The remainder has degree below n; coprimality forces mask one modulo X^r to equal that coefficient. Thus all passing scales are determined by the powers and the last scale.\n\nThe query result needs more than plugging the seed bound into a union bound with (65/128)^t, which would miss the cutoff. On exactly 65 hits, simultaneous degree-<17 fits of both U and XU force degree-<16 fits; adding one denominator zero would extend to 66. Consequently one of two scalar slices is exceptional. Condition on the other block, bound each slice using the zero-degree instance, and charge only this shell at (65/128)^t. The ≥66 shell pays the two-block bound. A half-domain step is fraction-far yet always yields at least 64 hits. This handles fixed domains, unlike the earlier random-domain independent-mask polynomial batching result.",
+  "limitations": "This is a one-round coding-theory test, not ordinary scalar MCA, the full T5 conjecture or an enrolled milestone. Fractions are cleared equalities: d may vanish on sites and ordinary RS(k) recovery is not claimed. The boundary count is exact for the constructed family, not a minimax classification; the field lower bound for strict violation is sufficient. The query theorem uses both rows and seeds over K, arbitrary 128-element domains, a response fixed before independent whole-column sampling with replacement and a strict error target. Field sizes are specified by cardinality. The 1/8 rate and binary 192-bit challenge size allow comparison with leanVM WHIR; KoalaBear^5 is a separate parameter case. The polynomial-power masks, 64-row test and query counts are not assertions about leanVM's deployed algorithm or query table. No conclusion about commitments, folding composition, grinding, or Fiat–Shamir security.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+      "relationship": "Testing Reed–Solomon rows with polynomial multipliers, Theorem 1 and §6; trusting-proximity-bound/PowerBound.lean. Provides the base count and ≥q^(−r) boundary construction. This artifact strengthens the count, classifies passing seeds for that construction and proves a tight sampled cutoff on ArkLib codes."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2026/2481",
+      "relationship": "Frigo and shelat, Polygero: Proximity Testing From Polynomial Challenges. Antecedent for replacing scalar batching with polynomial challenges; no priority claimed for the challenge idea."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/179c8a397d0dab638a24c599783f28b5a1cd8c48/research/submissions/t5-random-rs-polynomial-batching.json",
+      "relationship": "Independent row masks and a sharp 107-query result on random domains, with ordinary codeword recovery. Here powers couple the rows, the conclusion is fraction agreement on arbitrary fixed domains, and the matching query threshold needs a separate adjacent-shell estimate. No credited proof imported."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/1dc25498/crates/verifier/src/field.rs",
+      "relationship": "The verifier describes a cubic extension of a 64-bit binary field. Its whir.rs allows log inverse rate 3, and transcript.rs specifies a 128-bit target. These motivate one comparison point; this is not the verifier's folding or sampling algorithm."
+    }
+  ],
+  "research_direction": "Summit T5: fixed-domain Reed–Solomon correlated agreement, a finite threshold obstruction, and tight sampling for polynomial challenges.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/main/notes/000012-pq-zcash",
+        "title": "Testing Reed–Solomon rows with polynomial multipliers; Stating the proximity bound in ten lines of Lean",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "Substantial Lean adaptation under CC0-1.0 (also offered under MIT): the test definitions, probability and degree lemmas, many witnesses, descent, common denominators, independence, direct parity-check and transposed-system argument, and nodal example. The reference plain_power_bound is the comparison, not a new discovery. New work includes the refined block loss, converse boundary analysis, ArkLib word-level statements and shell-sensitive sampling proof.",
+        "priority_evidence": "Anthropic PBC 2026, crypto-notes revision a9d52cd52f439085d5bcb306a8c318cd258878e9, lean/short-proofs/reed-solomon-polynomial-multipliers/PolyMultipliers and lean/systems/trusting-proximity-bound/PowerBound.lean."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2481",
+        "title": "Polygero: Proximity Testing From Polynomial Challenges",
+        "authors": [
+          "Matteo Frigo",
+          "abhi shelat"
+        ],
+        "relationship": "Underlying polynomial-challenge proximity-testing idea, cited by the Anthropic note. This proof focuses on power seeds and common fractions rather than porting the Polygero protocol.",
+        "priority_evidence": "Cryptology ePrint Archive report 2026/2481, credited in the note's related work."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib.Data.CodingTheory.ReedSolomon",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned code submodule and mem_code_iff_eval connect both the varying response and base-field cleared rows to polynomial witnesses, in both directions.",
+        "priority_evidence": "Policy v7 baseline ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013."
+      }
+    ],
+    "discovery_basis": "Compared the public notes and Lean statements with the pinned ArkLib code API, track research submissions on polynomial masks and multiplier windows, and open titles. The refinement and shell proof extend those sources; no exhaustive literature or first-discovery claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pqt-arklib-rs-poly-multiplier-proximity-bound.json",
+    "reproduce": "Run pnp check research/submissions/pqt-arklib-rs-poly-multiplier-proximity-bound.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861D3258B98449a9444f35D5aEFEbE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty adapted the credited Anthropic proof to pinned ArkLib and formalized the improved block count, exact threshold witness and sharp sampling theorem with AI assistance."
+  }
+}
