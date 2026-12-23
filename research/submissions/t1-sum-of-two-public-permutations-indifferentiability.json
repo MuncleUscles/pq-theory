@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Compiling the weighted two-public-permutation simulator to q + floor(q/4) + 3s reads, uniformly over adaptive clients",
+  "research_direction": "T1.4 reusable VCVio oracle simulation: symmetric permutation-based random oracle indifferentiability, classical two-sided interface",
+  "claim": "weighted_sum_oracle_transfer is a read-budget reduction for the sum P(x)+Q(x) of two independent uniform public permutations on an additive abelian group of size N=128m, m>0. One exceptional set of at most a 4^(-m) fraction of functions F works simultaneously for every table-weight rule in the ranges [0.96,1.04] for available outputs and [0.98,1.02] for sums, every security parameter s, and every adaptive VCVio OracleComp bit client with at most q<=m primitive calls. The client can freely interleave private F calls; the compiler sees only the forward/inverse calls to either permutation. On a miss the reference simulator samples proportional to the product of the two available vertex weights (forward) or the opposite vertex and sum weights (inverse), recording the entire row. The compiled program uses uniform proposals, single F reads and private biased coins. Its IsQueryBoundP for F reads is q+floor(q/4)+3s on ALL paths, including for exceptional F. Outside the exceptional set, expected reads are at most (1000/823)q and the absolute gap in acceptance probability from the normalized simulator is at most 2^(-s), pointwise in F. Consequently its indifferentiability advantage is at most the normalized simulator's advantage plus 2^(-s)+4^(-m). No assumption on the latter advantage enters the proof. At N=2^128, q=2^121 and s=128 this gives 5*2^119+384 simulator reads and additive loss 2^(-128)+4^(-2^121). The reduction also applies in the reference's asymptotic q<=2^n/n^(2/3) range once it lies under N/128. These are instantiations of the general theorem, not a new absolute real-world advantage bound.",
+  "novelty": "The source budgets 2q+n function queries for its efficient simulator via lazy sampling and a global retry credit. This result separates read complexity from time, lowers the leading worst-case read coefficient from 2 to 5/4 and gives a simultaneous conditional guarantee, not just a bound averaged over the hidden function. In particular there is no charge against the simulator's sparsity analysis for private construction queries. Count all rectangles sending 8m inputs into m colors to exclude a single set of functions before choosing the client. For any surviving F even adaptively selected forbidden coordinates remove at most 9m inverse proposals or 2m forward proposals. Direction-specific product envelopes give success at least 823/1000. A residue-sensitive reserve (50/53)^(4c+j mod 4), with j insertions and c retry tokens, pays for all continuations including exhaustion. The proof compiles an actual VCVio query tree, separates hidden reads, proves the pathwise bound after wiring sampling and F ports, and folds the same tree a second way for expected reads. This supplies a reusable classical simulation step for the T1 two-sided permutation interface, not just a numerical evaluation of the source theorem.",
+  "limitations": "This is a reduction from exact weighted simulation to bounded reads, not a proof of the source's real-versus-normalized estimate, weight fixed point, or 0.095 total advantage at 128 bits. The residual normalized advantage can be large for arbitrary weights or clients with many private calls. Apply a separate real-world bound only to the weights and total client budget for which it holds. Used outputs are excluded explicitly; values of the weight functions there may be filled with 1. Exact real-valued coins and table computations are free in this query model, so the comparison with 2q+n is about function reads only, not time or elementary operations. The additive startup term is larger for s=n. Zero total mass in the normalized game and exhausted retries in the compiled game contribute zero acceptance. Classical queries and finite ideal functions/permutations only; no coherent-query guarantee, signature theorem, or concrete-hash claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000098-sum-of-permutations-indifferentiable",
+      "relationship": "Source of the weighted matching rule, the full indifferentiability estimate and the 2q+n simulator budget. The new part is the uniform exceptional-set argument, smaller amortized read cap and mean bound for the explicit VCVio compilation."
+    },
+    {
+      "reference": "S. Kim, Indifferentiability of the sum of two permutations: tight 3n/4 security for the uniform simulator and a new simulator for 4n/5 security, https://eprint.iacr.org/2026/2092",
+      "relationship": "Prior public-permutation security result discussed by the source. This proof concerns compiling the later weighted rule, not Kim's security exponent."
+    },
+    {
+      "reference": "A. Gunsing, R. Bhaumik, A. Jha, B. Mennink and Y. Shen, Revisiting the indifferentiability of the sum of permutations, CRYPTO 2023, https://eprint.iacr.org/2023/840",
+      "relationship": "Background on regular indifferentiability and limitations of uniform choices. The theorem retains adaptive private construction access and implements nonuniform choices."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio",
+      "relationship": "Pinned OracleComp.recOn, queryBind, IsTotalQueryBound, IsQueryBoundP and Quantum.PermutationPort. The two-table weighted simulation, read wiring, numeric semantics and transfer proof are supplied here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/0bd3052d1ad446e9eff5ffa447c02c9b2121f105/research/submissions/t1-vcvio-seeded-oracle-consumption-exact-frontier.json",
+      "relationship": "Classical T1.4 resource accounting for a pregenerated VCVio handler. Consuming existing seeds differs from compiling fresh random-function reads under weighted inverse queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c680fdb5ed963cdfb7aa6e69bcad8c91e1832534/research/submissions/t1-qrpm-transcript-conditioning-exact-frontier.json",
+      "relationship": "Counts completions of a single partial permutation. Here two tables share the constraints given by a sum oracle; no uniform-completion hypothesis or dependency is used."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000098-sum-of-permutations-indifferentiable",
+        "title": "The sum of two public permutations is a random function, to almost 2^n queries",
+        "authors": [
+          "Anthropic"
+        ],
+        "relationship": "The weighted edge sampler, inverse proposals, weight ranges and retry-budget problem come from the note. The proof here replaces its query-cost argument with a simultaneous histogram bound and a four-unit reserve on VCVio programs.",
+        "priority_evidence": "Note 000098, commit a9d52cd52f439085d5bcb306a8c318cd258878e9, MIT / CC0-1.0, especially the simulator section and its cost lemma."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2026/2092",
+        "title": "Indifferentiability of the sum of two permutations: tight 3n/4 security for the uniform simulator and a new simulator for 4n/5 security",
+        "authors": [
+          "S. Kim"
+        ],
+        "relationship": "Earlier simulator and security range cited by the weighted construction; not a Lean dependency.",
+        "priority_evidence": "IACR ePrint 2026/2092."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2023/840",
+        "title": "Revisiting the indifferentiability of the sum of permutations",
+        "authors": [
+          "A. Gunsing",
+          "R. Bhaumik",
+          "A. Jha",
+          "B. Mennink",
+          "Y. Shen"
+        ],
+        "relationship": "Regular two-sided public access model underlying the question; motivates nonuniform simulation.",
+        "priority_evidence": "CRYPTO 2023, IACR ePrint 2023/840."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655b193341c6405d05ec4b0028284b44779/VCVio",
+        "title": "VCVio OracleComp query tracking and permutation model",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Baseline free oracle programs, structural cost predicates and direction ports on which the compiler and both experiments are stated.",
+        "priority_evidence": "Pinned VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Read the cited note and compared its lazy cost proof with pinned VCVio query tracking and the merged T1.4 handler results. The simultaneous rectangle count, direction-dependent acceptance floors, resource conversion and Lean proof were developed for this extension."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sum-of-two-public-permutations-indifferentiability.json",
+    "reproduce": "Run pnp check research/submissions/t1-sum-of-two-public-permutations-indifferentiability.json --lean with the pinned pq-theory Policy v7 image for Lean 4.36.0 and VCVio 27feb655."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty formalized the weighted simulator on VCVio and developed the simultaneous exceptional set, adaptive read budget, mean cost and advantage transfer proofs with AI assistance."
+  }
+}
