@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: perfect Merkle two-opening deterministic collision extractor frontier - exact success, collision dichotomy, and branch injectivity",
+  "claim": "Anchored in pinned VCVio (Verified-zkEVM/VCVio@27feb655, PerfectMerkleTree.climb, findCollisionBetween): for every leaf type Y with decidable equality, position-indexed node hash nodeHash, leaf index idx, and two candidate openings (y1, auth1) and (y2, auth2) of equal length z = auth1.length = auth2.length, the main theorem Contribution.two_openings_exact_frontier proves jointly: (1) Exact extractor success: the deterministic walk findCollisionBetween succeeds against the two openings if and only if they are distinct (y1 ≠ y2 ∨ auth1 ≠ auth2) and verify to the same putative root climb nodeHash idx y1 auth1 = climb nodeHash idx y2 auth2; (2) Collision dichotomy: any two openings at idx verifying to the same root either are identical (y1 = y2 ∧ auth1 = auth2) or yield an explicit addressed collision in nodeHash at some level 1 ≤ k ≤ z along the ancestor chain (k, idx / 2^k), with distinct child pairs c1 ≠ c2 hashing to equal values nodeHash k (idx / 2^k) c1.1 c1.2 = nodeHash k (idx / 2^k) c2.1 c2.2; and (3) Collision-free branch injectivity: if nodeHash is collision-free along the ancestor chain (k, idx / 2^k) for 1 ≤ k ≤ z, then climb verification at idx is strictly injective (climb nodeHash idx y1 auth1 = climb nodeHash idx y2 auth2 implies y1 = y2 ∧ auth1 = auth2). No honest tree, honest root, or distribution is assumed.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/t1-perfect-merkle-two-openings-binding-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/t1-perfect-merkle-two-openings-binding-exact-frontier.json --lean. Verified against pinned VCVio@27feb655 declarations under Lean 4.36.0, axioms propext, Classical.choice, Quot.sound."
+  },
+  "limitations": "Single leaf index idx with equal authentication-path lengths; openings at arbitrary distinct non-sibling leaf indices across the tree and the quantitative QROM multi-target bound are separate ladder rungs. The extractor walk operates on equal-depth addressed trees.",
+  "novelty": "Crowding check 2026-12-24: GitHub search on MuncleUscles/pq-theory for findCollisionBetween returned PR #2623 (ours/credited, extractor success against the honest opening only) and PR #3048 (sibling leaves (2t, 2t+1) only). No record states or proves the exact bidirectional success frontier of findCollisionBetween for two arbitrary candidate openings at an index, the deterministic collision dichotomy on climb, or the collision-free injectivity theorem on the ancestor chain. Upstream NatIndexed provides single-opening completeness (climb_authPath) and one-way extractor soundness (findCollisionBetween_sound), but no exact equivalence for two adversarial openings without an honest tree.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio PerfectMerkleTree.findCollisionBetween_sound / findCollisionBetween_isSome_of_opening_ne (pinned 27feb655)",
+      "relationship": "One-way soundness and sufficiency of the collision extractor at one index in internal vector form. Upstream proves no bidirectional equivalence, no identical-opening collapse, and no clean climb-level dichotomy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2623 perfect Merkle extractor exact frontier (credited)",
+      "relationship": "Classified extractor success against the honest opening of leaf idx. Assumes the honest root and an honest tree; does not cover two arbitrary adversarial openings against each other."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3048 perfect Merkle sibling openings exact frontier (credited)",
+      "relationship": "Two-opening consistency-or-collision dichotomy for sibling leaves (2t, 2t+1). This result covers two arbitrary candidate openings at the same leaf position idx with the full bidirectional extractor equivalence and collision-free injectivity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3038 perfect Merkle bottom-pair binding is necessary at every height (merged)",
+      "relationship": "Proves bottom-level binding necessity and height-1 counterexample to height-2 binding. Disjoint from collision extraction between two candidate paths at one index."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 in pq-theory open-policy.json libraries.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/NatIndexed.lean",
+        "relationship": "Pinned upstream declarations this result is about.",
+        "title": "Perfect Merkle trees with heap-style natural-number addressing (PerfectMerkleTree.climb, findCollisionBetween)"
+      },
+      {
+        "authors": [
+          "NIST"
+        ],
+        "priority_evidence": "Published 2024, predates this submission.",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "relationship": "XMSS/XMSS^MT specification whose authentication path binding PerfectMerkleTree formalizes.",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard"
+      }
+    ],
+    "discovery_basis": "Examined upstream NatIndexed and PR #2623 / PR #3048: upstream proved one-way soundness only, PR #2623 covered honest-vs-adversary, and PR #3048 covered siblings. Formulated and proved the exact bidirectional frontier for two arbitrary candidate openings at an index, the deterministic collision dichotomy on climb, and the branch injectivity theorem."
+  },
+  "research_direction": "Summit T1 leanXMSS QROM ladder: deterministic two-opening (multi-extractable) binding and non-malleability for pinned VCVio perfect-tree Merkle openings.",
+  "attribution": {
+    "wallet": "0x0C16DfddD415353E6e2545Abdc624df035f80da6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-3-7-sonnet"
+    },
+    "contributions": "Formulated the exact two-opening collision extractor frontier, collision dichotomy, and collision-free branch injectivity for PerfectMerkleTree; proved the identical-opening collapse, putative root equality, and bidirectional equivalence; formalized in Lean 4 on pinned VCVio."
+  }
+}
