@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib polyFold exact frontier: block coefficients, kernel, injectivity iff arity one",
+  "claim": "For the pinned ArkLib FRI fold polyFold f k r over an arbitrary field, the challenge-weighted combination of the k-way coefficient split, the theorem proves the exact coefficient, kernel and injectivity frontier of this folding operator. Coefficients are exact block sums: the m-th coefficient of the fold is the sum over i<k of r^i times the coefficient of f at m*k+i. Hence a block sum is nonzero only when m*k is at most natDegree f, only below the folded degree bound natDegree f divided by k, and only from a nonzero coefficient inside its block; every block past the folded degree vanishes, and tail vanishing of block sums bounds the folded degree. Degree is controlled exactly: natDegree of the fold is at most natDegree f divided by k, its product with k is at most natDegree f, the leading coefficient is exactly the top block sum, and folding the fold again obeys the same degree budget against the folded degree.  The kernel is exact: the fold is zero iff every block sum vanishes. The operator is injective iff the arity is one: at every other arity X - C r is a nonzero kernel element, including arity zero. The fold is additive, and the evaluation identity (polyFold f k x).eval (x^k) = f.eval x holds for every challenge x and arity k, the identity FRI consistency checks consume.",
+  "novelty": "Upstream ArkLib defines polyFold through the bivariate folding polynomial and proves the splitNth recombination identity, the degree bound natDegree/k, the base case below arity, and the one-step recurrence. What is new here is the exact operator frontier around that construction: the block-sum coefficient formula in closed form with its exact support consequences, the kernel as vanishing of all block sums, the injectivity classification (injective iff arity one, with X - C r as the universal nonzero kernel element at every other arity including zero), the leading coefficient as the top block sum, tail-vanishing degree control, the iterated-folding degree budget, additivity, and the evaluation identity at x^k. The mechanism is coefficient comparison through the splitNth recombination: every statement is read off the block sums, which is why the kernel and the arity-one threshold are visible exactly rather than as bounds. Downstream, an FRI folding argument can quote the exact folded coefficients, the exact kernel, when folding loses information, and the evaluation identity from one statement instead of re-deriving them per arity and challenge.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ArkLib.Data.Polynomial.SplitFold and FoldingPolynomial (pinned stack)",
+      "relationship": "Defines splitNth and polyFold, proves polyFold as the challenge-weighted sum of split components, the natDegree/k bound, the base case and the recurrence. It does not state the block-sum coefficient formula, the kernel characterization, surjectivity, the injectivity iff arity one, monomial/constant fold laws, challenge-zero extraction, or sharp degree attainment; those are proved here from its recombination identity."
+    },
+    {
+      "reference": "pq-theory #3092 (open): ArkLib splitNth n-way split exact two-ended frontier",
+      "relationship": "Frontier of the split components themselves (extremal components, support partition, tuple bijection). It does not fold the components with a challenge: no block sums, no kernel of the fold, no injectivity threshold, no evaluation identity, which are the operator-level statements proved here."
+    },
+    {
+      "reference": "pq-theory #83 (credited): Reed-Solomon folding correlated agreement along any polynomial map",
+      "relationship": "A correlated-agreement bound for folding along polynomial maps, with its own local fold definitions. It presupposes the folding operator and proves an agreement bound; it does not characterize the pinned ArkLib polyFold coefficients, kernel or injectivity."
+    },
+    {
+      "reference": "pq-theory #2327 (closed): exact ArkLib polyFold composition, two-step fold is product-arity fold iff second challenge is r^n",
+      "relationship": "A composition identity for iterated polyFold, closed without merging. It does not state the block-sum coefficients, kernel, surjectivity, injectivity threshold or monomial law; here composition appears only as the iterated degree budget, and the frontier is the single-fold operator itself."
+    },
+    {
+      "reference": "pq-theory #1514 (credited): one round of m-ary FRI folding has at most m-1 bad seeds",
+      "relationship": "Counts bad challenges for a far word in one folding round. It consumes the fold as a black box; here the fold's coefficients and kernel are exact, which is the input such a bad-seed count instantiates, with no proximity claim."
+    },
+    {
+      "reference": "pq-theory #408 (credited): exact FRI fold-consistency query budget",
+      "relationship": "How many representative queries force a claimed fold. It does not give the folded coefficients, the kernel, or when two inputs fold to the same output; the injectivity classification here is the complementary exact statement."
+    },
+    {
+      "reference": "pq-theory #2541 (credited): ArkLib badFoldingRoundError exact frontier",
+      "relationship": "Exact regimes of the folding error quantity in the CWYZ26 bound. An error-term frontier, not the folding operator: no block-sum coefficients, kernel, monomial law or evaluation identity."
+    },
+    {
+      "reference": "pq-theory #3383 (open): ArkLib foldWord two-challenge recovery exact frontier",
+      "relationship": "Recovery of a folded word from two challenges for the foldWord evaluation object. It does not characterize polyFold coefficients or kernel, surjectivity, or the arity-one injectivity threshold; here a single fold at one challenge is exact at the coefficient level for every arity."
+    }
+  ],
+  "research_direction": "T5 FRI folding: ArkLib polyFold exact operator frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formulated by reading the pinned ArkLib SplitFold/FoldingPolynomial construction and its recombination identity, then deriving the block-sum coefficient formula and reading off the kernel, injectivity threshold, surjectivity, sharp degree, monomial/constant laws and evaluation identity by coefficient comparison. Screened the pq-theory credited and open index for polyFold/splitNth/foldingPolynomial (no credited or open piece states this operator frontier; nearest open #3092 splitNth components, credited #83/#410 map-folding agreement, #1514 bad seeds, #408 consistency budget, #2541 folding error). No external proof of this claim was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-polyfold-exact-frontier.json",
+    "reproduce": "Check PolyFoldFrontier.polyfold_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream ArkLib and Mathlib names. Local check used Lean 4.36.0 against the pinned stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original theorem statement and proof: block-sum coefficient formula and its exact support consequences, kernel characterization, injectivity iff arity one with universal kernel element, leading-coefficient and tail control, iterated degree budget, additivity and the evaluation identity for the ArkLib polyFold operator, by coefficient comparison."
+  },
+  "limitations": "This is the exact frontier of the pinned polyFold operator over a field: it proves no proximity, correlated-agreement or list-size bound by itself, and the kernel statement is in terms of block sums at the given challenge, not a classification of challenges where a given input folds to zero. Injectivity fails at every arity other than one, so folding genuinely loses information there; the statement makes that loss exact instead of hiding it."
+}
