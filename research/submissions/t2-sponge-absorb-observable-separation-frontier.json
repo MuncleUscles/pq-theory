@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5 sponge absorb: two blocks are enough - the capacity-separation converse from an observable hypothesis",
+  "claim": "Selected theorem sponge_absorb_observable_separation_frontier (Lean 4.36.0, root statement in baseline constants only: List.foldl, Nat.xor, Nat.land; no dependencies, helper definitions only inside the proof). The absorb step is widened so that the capacity update may see the rate through a mask M: (s, x) maps to (s.1 ^^^ x ^^^ hm s.2, g (s.1 &&& M) s.2), with hm and g arbitrary. (1) Closed form, under separation: if g ignores the masked rate, then any two block lists of the same length with the same block XOR end at the same state from (r, c). This half restates, inside the masked model, the closed form of the credited record sponge-absorb-multiblock-exact-frontier (PR #2840, another author), and no novelty is claimed for it. (2) The observable converse, which is the new content: it is enough to watch the capacity after two blocks from one starting state. If every pair of two-block messages with the same XOR leaves the same capacity from (r, c), then g already ignores the masked rate at the capacity reached after one absorption, that is g (a &&& M) (g (r &&& M) c) = g (b &&& M) (g (r &&& M) c) for all a and b. The credited record's converse assumes instead that the capacity after one absorb is independent of the initial rate for every rate, capacity and block, which is a structural property of the step function that no amount of querying can establish. The hypothesis here is a property of the transcript: two chosen messages of two blocks each, read off the capacity. So the price of weakening the hypothesis to what an adversary can actually observe is paid exactly once, in the reach of the conclusion, which becomes local to the state the two blocks pass through rather than global in the rate.",
+  "novelty": "The credited converse (PR #2840) is stated over the separated step, where the capacity update takes the capacity alone, and its hypothesis quantifies over every rate, capacity and block. In a design review neither is available: the step is given, the question is whether its capacity path leaks the rate, and all that can be measured is the capacity after a chosen message. This record closes that gap in the masked model, where the leak is explicit as a mask M, and shows the measurement needed is as small as it can be: two blocks, one starting state, equal XOR. One pair of such messages pins the update at the next capacity; nothing weaker does, since a single block fixes only one argument of g. The conclusion is correspondingly local, and saying so is part of the result: an observable hypothesis buys a local conclusion, and the global one of the credited record genuinely needs its global hypothesis. The masked step itself is the second new element, since it is what lets partial leakage be stated at all; the credited frontier has only the two extremes. The credited closed form is restated rather than imported, and is disclosed above as carrying no novelty claim.",
+  "limitations": "The rate is a natural number with Nat.xor and Nat.land, so the mask is a bitmask on an unbounded word rather than a fixed-width lane, and nothing is claimed about a concrete permutation such as Keccak-f. The converse pins the update only at the capacity reached after one absorption from the given starting state; it says nothing about other capacities, and iterating it to a global statement would need the hypothesis at every reachable capacity, which is again unobservable in bounded time. Part (1) needs equal lengths as well as equal XOR, so it does not cover messages of different lengths, and the padding that would force equal lengths in a real sponge is outside the statement. The model is deterministic and information-theoretic: no query bound, no adversary, no probability, so this is a statement about the absorb map, not a security bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2840",
+      "relationship": "The credited exact absorb frontier. Its closed form is restated here in the masked model with no novelty claimed, and its structural converse is the statement this record weakens to an observable hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+      "relationship": "The credited block-order frontier, on commutativity of absorption rather than on capacity leakage; unused here."
+    }
+  ],
+  "research_direction": "Summit T2.5: what an adversary must observe before the sponge absorb step is forced to be capacity-separated.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2840",
+        "title": "Summit T2.5: exact multi-block sponge absorb frontier - closed form and necessity of capacity separation (formal)",
+        "authors": [
+          "another contributor (wallet 0x6dAC2c42183a51D6423F79e0c755CDa211247752)"
+        ],
+        "relationship": "The credited record this one extends. Its part (1) is restated here inside the masked model with no novelty claimed; its part (2) is the structural converse whose hypothesis this record replaces by an observable one.",
+        "priority_evidence": "Credited on the research branch as PR #2840 with head 01a832e3a747 before this submission; its submission file was read at that head on 2026-12-22 and its claim is quoted in this record. The evidence index was searched on 2026-12-22 for credited records mentioning both absorb and separation, which returned PR #2840 and PR #1631 and nothing else."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1631",
+        "title": "Summit T2.5: exact sponge absorb block-order frontier - commutativity iff capacity-separated translation, associativity iff identity (formal)",
+        "authors": [
+          "another contributor (wallet 0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85)"
+        ],
+        "relationship": "The other credited record in this area, on when absorbing blocks commutes. It is about block order, not about what the capacity reveals of the rate, and nothing of it is used here.",
+        "priority_evidence": "Credited on the research branch as PR #1631; read from the evidence index on 2026-12-22."
+      }
+    ],
+    "discovery_basis": "The question came from reading the credited converse and asking what a reviewer could check. Its hypothesis is a property of the step function at every argument, so it cannot be tested; the weakest test that could work is a chosen pair of messages. One block fixes only one argument of the capacity update, so two is the first length that can separate anything, and equal XOR is what keeps the rate out of the comparison. Writing the two-block run out by hand showed the second block's capacity argument is g (r &&& M) c whatever the blocks are, and the first block's masked rate is the only thing the hypothesis can move, which is the conclusion. A Python sweep of 300 random instances over 3-bit words checked the equivalence before any Lean was written: in every instance, two-block equal-XOR capacity independence held exactly when g was constant in its masked first argument, with no mismatch."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-absorb-observable-separation-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-sponge-absorb-observable-separation-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the credited absorb frontier, saw that its converse rests on a hypothesis no adversary can check, introduced the masked absorb step so partial leakage can be stated, found that one pair of two-block equal-XOR messages is the smallest observation that forces separation, checked the equivalence numerically, and proved both halves in Lean with the root statement in baseline constants only.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
