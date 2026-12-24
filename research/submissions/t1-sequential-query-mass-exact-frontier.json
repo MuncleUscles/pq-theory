@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: sequential query mass decomposes exactly, budgets add, weights and index blocks account through sequencing",
+  "claim": "Over pinned VCVio@27feb655 QuantumRuntime.queryMass, queryWeight and indexMass, fix a runtime R, a program x calling port i at most n times on every path, continuations k each calling i at most m times, and a positive semidefinite input. Then exactly: (1) the query mass of the sequenced program x.bind k on i is the mass of x plus, over every leaf branch of x, the mass of the continuation run from that branch state; (2) the sequenced mass is at most (n+m) times the trace of the input, so per-port mass budgets add under sequencing with no interaction term; (3) every query weight dominated portwise by C i times trace has total weight over all calls of the sequenced program at most the C-weighted total query masses; (4) for a complete block family on port i, the total index masses of its blocks for the sequenced program sum exactly to its query mass on i. This is the exact sequential accounting frontier for the square-root hybrid query-mass bookkeeping: sequencing neither creates nor loses mass beyond the additive budget cap.",
+  "novelty": "Wave2 T1 ladder over the VCVio baseline: upstream QueryMass proves the sequencing decomposition, the one-program budget cap, weight-by-mass domination and index-mass refinement separately, but states no additive (n+m) mass cap for a sequenced program from separate per-port budgets of the head and continuations, and no joint frontier packaging it with exact decomposition and weight/index accounting through sequencing. The additive cap is derived here by composing queryMass_bind with queryMass_le_of_isQueryBoundAt on the head and on every continuation branch and the branch trace bound. Dedup 2026-12-24: GitHub pq-theory slug, theorem-name and queryMass_bind searches 0 hits open+closed; queryMass returns open #3203 (quantum comb budget/mass) and open #3412 (emulated tensor oracle), different mechanisms; research submissions+artifacts slug contents 404.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Comp/QueryMass.lean: Quantum.QuantumRuntime.queryMass, queryMassAt, queryWeight, indexMass, queryMass_bind, queryMass_le_of_isQueryBoundAt, tsum_queryWeight_le_tsum_mul_queryMass, tsum_indexMass_eq_queryMass",
+      "relationship": "Upstream baseline definitions and separate decomposition, one-program cap, domination and refinement laws; no additive sequenced-program cap or joint sequential frontier is stated upstream."
+    },
+    {
+      "reference": "Open pq-theory PR #3203 quantum comb exact budget/mass frontier; open #3412 emulated tensor oracle frontier; closed #2806 parallel QROM sequentialization frontier",
+      "relationship": "Near neighbours by queryMass/sequencing vocabulary only: comb interleaving, tensor emulation and parallel sequentialization. None decomposes query mass of a bind, caps it by additive head-plus-continuation budgets, or accounts weights/index blocks through sequencing."
+    },
+    {
+      "reference": "pq-theory #3133 forgetReg and #3513 list-decoder in judging; local t1-graded-runtime-support queue head",
+      "relationship": "Different mechanisms: register forgetting, Reed-Solomon decoder dimension transport and graded support growth. None concerns query-mass accounting under sequencing."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact sequential query-mass accounting frontier under additive per-port budgets",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean",
+        "title": "VCVio QueryMass (pinned 27feb655)",
+        "relationship": "Defines queryMass, queryWeight and indexMass and proves the separate decomposition, budget, domination and refinement laws used unchanged.",
+        "priority_evidence": "Pinned upstream definitions predate this work; the additive sequenced cap and joint frontier are proved here.",
+        "authors": [
+          "Verified-zkEVM"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-24: GitHub pq-theory slug/theorem-name/queryMass_bind searches 0 hits; queryMass near neighbours open #3203/#3412 disclosed in prior_art; research submissions+artifacts slug 404. Statement only pinned baseline constants, no own definitions, match/if-let, pattern-matching declarations or index proof terms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sequential-query-mass-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-sequential-query-mass-exact-frontier.json --lean with the pinned Policy v7 verifier (VCVio@27feb655, protocol 6e34c177); proof_gate.py --dir drafts/t1-sequential-query-mass-exact-frontier passes locally; assembled bundle-namespace Lean 4.36 --trust=0 exit 0, axioms within propext/Classical.choice/Quot.sound; each of the four parts resisted grind/simp_all/decide/aesop."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed pq-theory PRs by slug, theorem name and key function, authored the exact frontier statement and complete Lean proof, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Theorem about the pinned query-mass interface only; it does not prove a compressed-oracle security bound, a hybrid error bound, or running time."
+}
