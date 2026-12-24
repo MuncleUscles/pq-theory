@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.4: two rounds before a light two-slice Keccak-f[1600] kernel state the trail weighs at least 38, up from 30",
+  "claim": "Selected theorem Res52.keccak_f1600_kernel_predecessor_weight38, over the pinned EthLib round, lambda, bitIndex and State.bit, with the row restriction weight wt written out as in PR #966. For every pair of witnessed round transitions x -> y -> z of Keccak-f[1600], if z has all column parities zero (it lies in the theta kernel), is active in two distinct slices, and has wt z at most 6, then 38 <= wt x. The credited bound for this configuration is 30 (PR #966 k30, from 15 active rows; PR #420 had 28 from 14 rows). The gain is a corrected charge, not a new search: PRs #420 and #966 charge every affected slice the three active rows that their uniform column cap capA/capB guarantees, and that cap is attained at exactly one of the 64 relative slice positions. capA1 and capB1 prove by kernel evaluation that away from relative position 20 no column of pattern A admits more than one inactive row, and capB1_all proves pattern B admits at most one at every position including 20, so core5 charges four rows per affected slice and subtracts a single row for the one exceptional position: 19 active rows (p3plus19) and weight 38 (k38two) in place of 15 and 30. The charge is classified completely: capA1_attained exhibits the two-row column at position 20, and capA_full_count and capB_full_count show that at 46 of the 64 positions no row of any column may be inactive, so an affected slice there carries all five of its rows.",
+  "novelty": "Checked on 2026-12-24 against all pq-theory PRs by object and by prose, not by identifier (PR titles do not name internal lemmas). The trail-weight ladder stands at five states 52, six states 74 and the residue laws 37k+7 and 37k+15 (PRs #966, #899, #607, #493, all merged 13-14 December; PR #1000 open at 37k+17). No filing addresses the per-slice row charge: searches for active rows, affected slice, row count and p3plus return only the trail-weight filings themselves. The 15-row bound of PR #966 is the strongest published row count for this configuration and this filing is the first to show it is not tight.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/966",
+      "relationship": "Source of the copied apparatus and of the bound improved: k30 at 30, p3plus15 at 15 rows, core4 with the uniform three-row charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/420",
+      "relationship": "Our own earlier filing; origin of s19, kern6 and the namespaces P3 and P3p, and of the 14-row predecessor bound that #966 raised to 15."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/493",
+      "relationship": "Declared dependency, for the six-state weight 74 that the copied residue laws rest on. Not improved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/292",
+      "relationship": "Origin of few5, out_bit, T and rho_T, reached through the copied code."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2012/163",
+      "relationship": "Daemen and Van Assche, differential propagation analysis of Keccak: the slice and kernel geometry the charge counts."
+    }
+  ],
+  "research_direction": "Summit T2 machine-checked multi-round Keccak-f[1600] differential trail weight lower bounds",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2012/163",
+        "title": "Differential propagation analysis of Keccak",
+        "authors": [
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "The kernel and row-cost vocabulary used in the case split comes from this paper; every case is proved in Lean.",
+        "priority_evidence": "Published at FSE 2012 (LNCS 7549), years before this repository."
+      },
+      {
+        "reference": "https://keccak.team/files/NewTechniquesAndResultsForBoundingDifferentialTrailsInKeccak.pdf",
+        "title": "New techniques for trail bounds and application to differential trails in Keccak",
+        "authors": [
+          "Silvia Mella",
+          "Joan Daemen",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Reports far stronger computer-search bounds. This record proves weaker bounds in Lean with a different, junction-based argument.",
+        "priority_evidence": "Published in IACR Transactions on Symmetric Cryptology 2017(1)."
+      }
+    ],
+    "discovery_basis": "The per-slice charge was found by re-implementing PR #966's okPA, okPB and column walk in Python from the pinned rho offsets TN, reproducing its published numbers (the cap-4 walk closes at all ten of its start positions) and then tabulating the number of inactive-admitting rows per column: for pattern A the maximum over columns is 2 at relative slice 20 only, 1 at 17 positions and 0 at 46; for pattern B it is 1 at 18 positions and 0 at 46. Every such count is restated in Lean and proved by decide +kernel over Fin 5 x Fin 64; nothing is taken from the Python."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-kernel-predecessor-weight-38.json",
+    "reproduce": "pnp check research/submissions/keccak-f1600-kernel-predecessor-weight-38.json --lean with the track-pinned tools. Selected theorem Res52.keccak_f1600_kernel_predecessor_weight38. Built locally against EthLib@e01e59681bcd8bafc31f57d379922995829e2a2c with the dependency closure of PR #493 assembled as one file: 4 minutes 47 seconds, 8.6 GB peak."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "KNBench.keccak_f1600_six_round_weight74 appears in the final proof term. light with NK.closed, left_junction and tripleLB give the light-triple branches and the 3k law used by the induction; minRows and wWindow give win22; PR #140's kernel and slice lemmas come through its closure.",
+      "importance": "Essential: the light-triple junction closes the light branch, and the closure supplies PR #92's window bound and PR #140's lemmas used by every other case."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder directed the work. Claude re-implemented PR #966's column walk to find where its charge is loose, proved the sharper caps and the row count in Lean, and checked that the new code leaves no equation lemma under a pinned namespace."
+  },
+  "limitations": "This sharpens one local lemma; it does not move any published trail bound. The five-state 52 of PR #966 is tight in two independent cases, and only one of them passes through this lemma: with weight 38 the kernel case gives 8 + 38 + 8 + 6 = 60, but the other case, a light triple with the next two states at 15, still gives exactly 52, so the five-state, six-state and residue-law numbers are unchanged. The bound 38 is itself not claimed to be tight: the same walk shows that a pattern-A state is forced into eight affected slices rather than five, which would give 31 rows and weight 62 for that half of the case split, but the proof of that needs the walk re-run with its affected-slice cap at 7 and is not part of this filing. Pattern B, where the 19-row bound binds, carries four rows at 18 of the 64 positions and five at the other 46, so 19 is the honest floor for the pair."
+}
