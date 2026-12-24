@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact SIS frontier - binary collisions weigh ternary kernel vectors, threshold 2^m > q^n (formal)",
+  "claim": "Contribution.sis_ternary_kernel_exact_frontier proves the exact counting frontier for the short integer solution (SIS) problem on Summit T1. Let F be a finite field with q = |F| and 1 != -1, and let A : (Fin m -> F) -> (Fin n -> F) be additive (in particular any matrix over F). Let B be the 2^m binary vectors (coordinates 0/1, as the image of Fin m -> Bool), T the ternary kernel vectors z (coordinates 0, 1, -1, as the image of Fin m -> Fin 3) with A z = 0, and P the ordered pairs (x,x') of binary vectors with A x = A x'. Then exactly |P| = sum over z in T of 2^(number of zero coordinates of z): a colliding pair is determined by its difference z = x - x' together with the free common support on the zero coordinates of z. Cauchy-Schwarz over the q^n output fibers gives (2^m)^2 <= q^n |P|. Hence if q^n < 2^m there is a nonzero ternary z with A z = 0 - the exact pigeonhole threshold for SIS - and for m >= 1 the ternary kernel count satisfies (2^m)^2 <= q^n (2^m + (|T|-1) 2^(m-1)), since every nonzero ternary vector has a nonzero coordinate and contributes at most 2^(m-1) colliding pairs. Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-25: local contrib-pq-theory/research/submissions (309 records) has no SIS, ternary-kernel or short-vector record; slug absent. GitHub search (gh.py /search/issues, open+closed) for 'SIS short integer solution' returns 0, 'ternary kernel' and 'lattice exact frontier' return no SIS counting result (nearest lattice items are ML-KEM/LWE noise frontiers #3112/#3493, closed unmerged). Nearest prior: #1203 universal-hash target-collision fiber frontier and #757/#2599 leftover-hash collision identities count hash collisions but have no additive map, no ternary kernel, and no weighted identity |P| = sum_z 2^(zero coordinates of z); the NTRU decryption frontier is a different lattice scheme statement. The exact weighted collision-to-ternary-kernel identity, the q^n < 2^m existence threshold derived from it, and the ternary kernel count bound are the contribution here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1203",
+      "relationship": "Closed: universal-hash target-collision fiber frontier, balanced fibers optimal. Hash-family collisions only; here an additive map A, binary inputs, and collisions weighed exactly by ternary kernel vectors of A."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/757",
+      "relationship": "Closed: leftover-hash extraction exact collision identity. Entropy/collision-probability identity for hash families; here no hash family and no entropy, the identity counts SIS solutions z in {-1,0,1}^m with A z = 0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3112",
+      "relationship": "Closed unmerged: LWE homomorphic noise-budget exact frontier. Noise decoding budget, not SIS existence/counting; here the exact threshold q^n < 2^m for a nonzero ternary kernel vector of an additive map."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2599",
+      "relationship": "Closed: sharp leftover-hash collision frontier. Expected collision bound; here an exact finite identity |P| = sum over ternary kernel z of 2^(zero coordinates of z) plus a kernel-count lower bound."
+    }
+  ],
+  "research_direction": "T1 post-quantum foundations: exact SIS ternary-kernel counting frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/1203",
+        "title": "Summit T1.3: universal-hash target-collision fiber frontier exact, balanced fibers uniquely optimal",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Collision fiber counting background; the second-moment/Cauchy-Schwarz step over output fibers is adapted here to an additive map and binary inputs.",
+        "priority_evidence": "Closed PR #1203 on MuncleUscles/pq-theory, checked 2026-12-25."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/757",
+        "title": "Summit T1.4: leftover-hash extraction exact collision identity",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Exact collision identity background; here the collision pairs are classified by their ternary difference, giving the weighted kernel identity.",
+        "priority_evidence": "Closed PR #757 on MuncleUscles/pq-theory, checked 2026-12-25."
+      }
+    ],
+    "discovery_basis": "Group ordered binary collisions (x,x') by their difference z = x - x', which is ternary and lies in the kernel of the additive map A. For fixed z the coordinates with z_i = 1 or -1 force (x_i,x'_i), while each zero coordinate of z leaves the common value free, giving exactly 2^(zero coordinates of z) pairs. Cauchy-Schwarz over the q^n output fibers lower-bounds the collision count, and separating the z = 0 term gives both the q^n < 2^m existence threshold and the ternary kernel count bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sis-ternary-kernel-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/sis-ternary-kernel-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Finite field with 1 != -1 (characteristic not 2, where ternary vectors collapse to binary), additive A only (matrix SIS included), ternary solutions only - no Gaussian/short-vector norm bound, no hardness or quantum claim, and no sharpness construction for q^n >= 2^m. B, T, P are bound by their defining equations in the root statement (binary/ternary sets as images of Fin m -> Bool and Fin m -> Fin 3) to keep the rendered statement small."
+}
