@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon maximal CA domain exact frontier - common agreement set, deg threshold, subset counting",
+  "claim": "RsMaxCaDomainFrontier.result proves in Lean 4.36.0, for the pinned ArkLib LinearCode.IsMaxCADomain (Definition 6.3 of the BCGM25 correlated-agreement layer) specialised to a Reed-Solomon code ReedSolomon.code domain deg over a field, for every finite coordinate type, evaluation domain, degree deg, word family U and coordinate set T: (1) T is a maximal correlated-agreement domain iff T is exactly the common agreement set of a family of Reed-Solomon codewords (i in T iff every row U j agrees with its codeword at i) and either deg <= |T| or T is the full coordinate set, with no other hypotheses; (2) two distinct maximal CA domains of the same family meet in fewer than deg coordinates; (3) consequently any finite collection D of maximal CA domains each of size at least a satisfies |D| * C(a, deg) <= C(n, deg), where n is the block length, by disjointness of their deg-subset families; (4) a maximal CA domain is the full set iff every row of U is itself a Reed-Solomon codeword, and otherwise deg <= |T| < n; and (5) the extending codeword rows are unique once deg <= |T|.",
+  "novelty": "Resubmission disclosure: this is the same result as our PR #3142, which closed INVALID on 2026-12-24 before any merit review (isolated verifier: Invalid name after end, Expected RsMaxCaDomainFrontier, because the artifact source left its namespace unclosed); the only change is the closing end RsMaxCaDomainFrontier line, retested in the verifier wrapper shape. Fresh survey 2026-12-24 of the pq-theory PR corpus up to #3521 (title and body search): IsMaxCADomain and maximal CA domain each return exactly two hits, #3142 itself and the generic-code PR #3060 (now closed unmerged), which has no Reed-Solomon degree threshold, no intersection bound below deg, and no deg-subset counting bound; RsMaxCaDomainFrontier and deg-subset counting return only #3142. The single-word analogue #2615 (closed) concerns IsMaxAgreementDomain for one word and states neither the family threshold characterisation with the full-set alternative, nor distinct-domain sparsity, nor the counting bound |D| * C(a, deg) <= C(n, deg). The pinned library defines IsMaxCADomain, proves extension to a maximal domain and a generic distinct-domain overlap lemma in terms of minDist, but no Reed-Solomon characterisation: the deg threshold here comes from Lagrange interpolation of every row on any deg coordinates (below deg every feasible set extends) against agreement rigidity of distinct degree-<deg polynomials (at deg coordinates the extending rows are forced). Root statement is in baseline/pinned terms only (LinearCode.IsMaxCADomain, ReedSolomon.code), with no candidate-defined declaration in the statement and canonical size 21,125 bytes",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #3142 (closed INVALID, ours): same Reed-Solomon maximal CA domain frontier",
+      "relationship": "Identical theorem and proof; closed 2026-12-24 by the isolated verifier before merit review because the artifact source did not close namespace RsMaxCaDomainFrontier (Invalid name after end). This resubmission adds only the closing end line and retests the wrapper shape; no merit verdict was ever reached on the result."
+    },
+    {
+      "reference": "pq-theory PR #3060 (closed unmerged): ArkLib maximal CA domain exact frontier for a generic module code",
+      "relationship": "Closest record and the only other IsMaxCADomain hit. It is code-generic: single-coordinate-insertion maximality, common agreement set, full-set iff, extension, empty-family uniqueness. It does not specialise to Reed-Solomon, so it has no deg threshold (below deg interpolation always extends a feasible set), no fewer-than-deg intersection bound for distinct maximal domains, and no C(a,deg)/C(n,deg) counting bound."
+    },
+    {
+      "reference": "pq-theory PR #2615 (closed): Reed-Solomon maximal agreement domain exact frontier for a single word",
+      "relationship": "Single-word IsMaxAgreementDomain analogue. This submission is the family (correlated-agreement) version consumed by mutual correlated agreement, and adds distinct-domain sparsity below deg, the deg-subset counting bound for collections of maximal domains, the full-set iff in terms of all rows being codewords, and uniqueness of extending rows."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Basic.LinearCode: IsMaxCADomain, exists_subset_isMaxCADomain, IsMaxCADomain.eq_of_card_compl_inter_lt_minDist (pinned upstream)",
+      "relationship": "Upstream defines maximal CA domains, proves every feasible set extends to one, and proves distinct maximal domains whose intersection misses fewer than minDist coordinates coincide. This submission adds the exact Reed-Solomon characterisation (common agreement set plus the sharp deg-or-full threshold, via Lagrange interpolation below deg and polynomial agreement rigidity at deg), the resulting fewer-than-deg intersection bound, and the deg-subset counting bound."
+    },
+    {
+      "reference": "pq-theory PR #2948 (closed, rejected): Reed-Solomon (delta,epsilon) correlated-agreement frontier",
+      "relationship": "Parameter frontier of the BCIKS20 (delta,epsilon) predicates, rejected as routine boundary/vacuity observations using no Reed-Solomon-specific mathematics beyond nonemptiness. The present result is a different quantity (maximal CA domains, BCGM25 Definition 6.3) whose proof essentially uses Reed-Solomon interpolation and agreement rigidity."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and correlated agreement: maximal CA domains (BCGM25) exact frontier and counting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "IsMaxCADomain is the BCGM25 maximal correlated-agreement domain consumed by the mutual correlated agreement layer, and the corpus contains only the generic-code frontier #3060. For Reed-Solomon codes the degree deg is the exact pivot: Lagrange interpolation extends every row on any set of at most deg coordinates, so a maximal domain below deg must already be everything; at deg coordinates two extending codeword rows agree on deg points and hence coincide, so common agreement sets of size at least deg are maximal and distinct maximal domains share fewer than deg coordinates. The counting bound follows because the deg-subsets of distinct maximal domains are disjoint families inside the C(n,deg) deg-subsets of the block."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-rs-maximal-ca-domain-frontier-v2.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 -DwarningAsError=true with imports [ArkLib.Data.CodingTheory.ReedSolomon, ArkLib.Data.CodingTheory.Basic.LinearCode] prepended against the pinned ArkLib/Mathlib stack; #print axioms RsMaxCaDomainFrontier.result gives exactly propext, Classical.choice, Quot.sound. Canonical statement size 21,125/32,768 bytes with 0 appended candidate definitions; triviality probe first|rfl|decide|omega|simp does not prove the statement."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD29C8D9A14baa2139C81fdBc5f458874302858C1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: identification of the Reed-Solomon specialisation gap for pinned IsMaxCADomain in the pq-theory corpus, exact-frontier formulation, and the Lean formalisation."
+  },
+  "limitations": "The result characterises maximal correlated-agreement domains of a fixed word family for Reed-Solomon codes and counts large ones; it does not prove a mutual correlated agreement or proximity-gap bound at any nontrivial radius, which remains the open Summit T5 content. The counting bound is the deg-subset (Corradi-style) bound and is not claimed sharp for every parameter choice."
+}
