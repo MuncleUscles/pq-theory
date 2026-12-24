@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: tweakable-hash SPR/M-TCR exact separation - bijective tweaks collide across, tagged hash M-TCR perfect, both iff joint injective (formal)",
+  "claim": "Model: a tweakable hash H : Tweak -> Msg -> Digest as in leanXMSS/SPHINCS (tweak = ADRS address). Perfect SPR means H t injective for every tweak t; perfect M-TCR means no collision between distinct tweaks. Four exact results are packaged. (1) SPR does not imply M-TCR, maximally: if every phi t is a bijection X -> X (perfect SPR), then for any two tweaks t, t' there is a bijective cross-tweak collision map g with phi t' (g x) = phi t x for all x, g x != x iff phi t' x != phi t x, and every message under t has a unique colliding message under t'; if the two tweaks act differently some cross-tweak collision uses distinct messages. (2) M-TCR does not imply SPR, maximally: for the tweak-tagged hash (t, f a), collisions are classified exactly by (t, f a) = (t', f b) iff t = t' and f a = f b, so M-TCR is perfect for every f while SPR fails at every tweak as soon as f has one collision. (3) SPR + M-TCR hold iff the joint map (t, a) |-> H t a is injective; hence a tweakable hash with perfect SPR and non-injective joint map necessarily carries a cross-tweak collision, so SPR alone cannot substitute for M-TCR in the XMSS reduction. (4) Sharp Bool witness phi t x = Bool.xor x t: perfect SPR at both tweaks and a distinct-message cross-tweak collision at every message. Statement baseline-only core Lean, imports [], no candidate-defined declarations in any statement.",
+  "novelty": "The SPR versus M-TCR separation for tweakable hashes is the exact necessity statement behind the leanXMSS reduction hypothesis: the reduction needs multi-target collision resistance across ADRS tweaks, and this package proves neither perfect notion implies the other, with maximal witnesses in both directions (bijective-per-tweak hashes collide across tweaks at every message via a bijective collision map whose moved points are classified exactly; tweak-tagged hashes are M-TCR perfect for arbitrary f while SPR collapses with any f-collision), plus the iff that both notions together are exactly joint injectivity. This is different from the track's tweakable-hash fibre census work, which counts collisions inside one fixed tweak and says nothing about cross-tweak collisions or the SPR/M-TCR implication graph, and from multitarget extraction bounds, which bound adversary advantage rather than classify when perfect SPR/M-TCR can hold. Deduplication 2026-12-21: 386 open PR titles (no SPR, M-TCR, second-preimage or tweakable title; no open PR by this account in the track), 710 merged submission slugs (no spr/mtcr/tweakable-hash-separation slug), full-text search SPR 0 hits and tweakable-hash separation 0 hits.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2861",
+      "relationship": "Closed tweakable-hash collision census: fibre partition and multi-collision threshold inside one fixed tweak of the pinned VCVio TweakableHash. It does not address cross-tweak collisions, the SPR versus M-TCR implication graph, or joint injectivity, which are classified here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2811",
+      "relationship": "Closed tweakable-hash collision frontier: ordered colliding-pair budget per seed/tweak. A within-tweak pair budget does not separate SPR from M-TCR or give the bijective cross-tweak collision map and tagged-hash witness proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2891",
+      "relationship": "Closed XMSS tweakable multitarget collision extraction frontier over pinned VCVio: an extraction/advantage statement. Here the question is the perfect-notion implication graph itself: SPR does not imply M-TCR and M-TCR does not imply SPR, both maximally, and both together iff joint injectivity."
+    },
+    {
+      "reference": "Hulsing, Rijneveld, Song, Wagner: From 5-pass MQ-based identification to MQ-based signatures (tweakable hash functions, M-TCR notion for XMSS/SPHINCS)",
+      "relationship": "The M-TCR notion for tweakable hashes originates in the XMSS/SPHINCS literature, where it is assumed as a hypothesis of the security reduction. This submission formalises the exact separation frontier of the perfect notions (both non-implications with maximal witnesses, moved-point classification of the cross-tweak collision map, and the joint-injectivity iff) in core Lean; no such separation package exists on the track."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM strong unforgeability: tweakable-hash M-TCR hypothesis, exact SPR/M-TCR separation frontier.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Own deduplication re-run 2026-12-21: gh API scan of 386 open pq-theory PR titles against research (no SPR/M-TCR/second-preimage/tweakable title, no open PR by this account in the track, slot free after #2882 closed), research-branch tree listing (710 merged submission slugs, no spr/mtcr separation slug), and search-API queries (SPR 0 hits; MTCR only parallel-QROM advantage bounds; tweakable-hash separation 0 hits). Closest items distinguished in prior_art. Artifact source compiled with Lean 4.36.0 --trust=0 -DwarningAsError=true standalone and inside a wrapper namespace simulating the isolated verifier; axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-tweakable-hash-spr-mtcr-separation-frontier.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 -DwarningAsError=true (imports []); theorem TweakableHashSprMtcr.tweakable_hash_spr_mtcr_separation_frontier, axioms propext, Classical.choice, Quot.sound only, statement baseline-only with no candidate-defined declarations and no def in the file. Then run pnp format and pnp check on research/submissions/t1-tweakable-hash-spr-mtcr-separation-frontier.json with the track main-branch .open-math config."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after open-title, merged-slug and full-text deduplication and study of credited/rejected neighbours (sponge spectrum/distinguisher rejections, tweakable-hash census closures); derived the SPR/M-TCR separation package (bijective cross-tweak collision map with moved-point classification, tweak-tagged exact collision classification, joint-injectivity iff with necessity corollary, Bool sharp witness); formalised the proof in core Lean with imports [] and a baseline-only statement, and verified locally with Lean 4.36.0 --trust=0 standalone and inside a wrapper namespace (axioms propext, Classical.choice, Quot.sound only). Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Perfect (information-theoretic) SPR/M-TCR only: no computational advantage bounds, query bounds or QROM statement is claimed, and the abstract tweak/message/digest types are not the pinned VCVio TweakableHash structure. The separation shows the two perfect notions are independent and jointly equivalent to joint injectivity; it does not prove M-TCR for any concrete hash function or parameter set."
+}
