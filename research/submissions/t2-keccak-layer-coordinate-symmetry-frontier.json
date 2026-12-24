@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2: coordinate symmetries of the Keccak mixing layers - theta keeps rotations, rows and translations, distinct rho offsets leave only the 64 slice translations",
+  "claim": "Theorem keccak_layer_coordinate_symmetry_frontier (Lean 4.36.0, Mathlib only, no dependencies). A Keccak-f state is a map from five sheets, five rows and w slices to ZMod 2, written over ZMod 5, ZMod 5 and ZMod w, with w >= 2 (w = 64 for Keccak-f[1600]). TH is theta, TH A x y z = A x y z + sum over rows of A (x-1) u z + sum over rows of A (x+1) u (z-1); RH is the slice-shift layer rho with lane offsets R, RH A x y z = A x y (z - R x y); and ACT p q r is the coordinate permutation acting by p on sheets, q on rows and r on slices, ACT p q r A x y z = A (p x) (q y) (r z). All three are taken as parameters with those identities as hypotheses, so the statement defines nothing of its own, and R is assumed to have pairwise distinct entries, which the 25 Keccak offsets do. The theorem proves four things. (1) Every slice translation z -> b + z commutes with both layers, for every b. (2) If ACT p q r commutes with theta on every state and p is injective, then p is a rotation and r is a translation: p x = p 0 + x for every sheet and r z = r 0 + z for every slice, while the row map q stays entirely free, so theta's own symmetries are the rotations times all row permutations times all slice translations. (3) If ACT p q r commutes with rho on every state and r is a translation, then the offset table is invariant, R (p x) (q y) = R x y for all x and y, and with distinct offsets this pins both maps to the identity: p x = x and q y = y. (4) Together: a coordinate permutation commuting with both layers has p and q the identity and r a translation, so the two mixing layers leave exactly the w slice translations and nothing else. The proof is structural, not a census: commutation with theta is shown to be equivalent to a condition on column parities alone, because the row structure cancels, and then a state carrying a prescribed column parity, and one carrying a single-point parity, force the index conditions, with the two degenerate cases ruled out by 2 being nonzero in ZMod 5 and 1 being nonzero in ZMod w. For rho a single-slice state forces the offset identity directly. No state space is enumerated anywhere.",
+  "novelty": "The credited t2-keccak-chi-rotation-symmetry-exact-frontier settles the coordinate-symmetry group of chi, exactly the cyclic group C5, and its limitations say in so many words that it 'does not address ... symmetries of the full Keccak round including theta/rho/pi/iota'. This record answers that for the two mixing layers and gives the intersection, which is what a trail classification actually quotients by. New here: theta's group, where the row map is unconstrained and the sheet and slice maps are pinned to a rotation and a translation, so theta shares chi's sheet group but adds all 120 row permutations; rho's rigidity, which follows from the offsets being pairwise distinct and leaves no sheet or row freedom at all; and the intersection, exactly the w slice translations, so a classification of trails for the mixing layers may quotient by 64 translations and no more. Searched the credited slugs and the open and closed pull requests on 2026-12-22 for theta, rho, coordinate symmetry, rotation symmetry and Keccak layer: the three other credited Keccak records of this series treat chi's rotation symmetry, the rho-chi skew and the pi-chi conjugation, and none states a symmetry group for theta or for rho, nor an intersection.",
+  "limitations": "Axis-wise coordinate permutations only: a permutation acting separately on sheets, rows and slices. General affine, EA or CCZ symmetries, permutations mixing the three axes, and translations of the state are not addressed, and no trail weight is bounded. The two mixing layers are treated, not the composite round: a coordinate permutation that commutes with the composition without commuting with each layer is not excluded by the theorem, although an exhaustive enumeration over all 120 sheet permutations, all 120 row permutations and all 64 slice translations found none for the iota-free round, which is reported as evidence rather than as a conjunct. Iota is outside the statement, and it matters: no Keccak round constant has a nontrivial rotation symmetry along the slice axis, so iota removes the slice translations too and the full round keeps no axis-wise coordinate symmetry at all. The lane offsets enter as a hypothesis of pairwise distinctness rather than as the concrete table, which the 25 Keccak offsets satisfy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-keccak-chi-rotation-symmetry-exact-frontier.json",
+      "relationship": "Credited coordinate-symmetry frontier for chi, whose stated limitation that it does not address theta, rho, pi or iota this record answers for the two mixing layers; its chi result is not imported and not restated."
+    },
+    {
+      "reference": "t2-keccak-rho-chi-skew-exact-frontier",
+      "relationship": "Credited record on how rho skews a chi pattern; it fixes no symmetry group, and this record's rho statement is about which coordinate permutations leave the offset table invariant."
+    },
+    {
+      "reference": "t2-keccak-pi-chi-directional-conjugation-exact-frontier",
+      "relationship": "Credited record on conjugating chi by pi; again no symmetry group, and pi is outside this statement."
+    }
+  ],
+  "research_direction": "Summit T2: the coordinate symmetries each Keccak layer keeps, and what a trail classification may therefore quotient by.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-keccak-chi-rotation-symmetry-exact-frontier.json",
+        "title": "Summit T2: Keccak chi coordinate-symmetry exact frontier - rotations C5 only, DDT rotation-invariant",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The credited record whose limitation names theta, rho, pi and iota as outside its scope. This record takes the two mixing layers; chi's own group is neither imported nor re-proved.",
+        "priority_evidence": "Credited on the research branch before this submission; read 2026-12-22. GitHub searches of pq-theory pull requests in all states on 2026-12-22 for theta, rho, coordinate symmetry and Keccak layer found no record or open pull request stating a symmetry group for theta or rho."
+      }
+    ],
+    "discovery_basis": "The symmetry groups were first found by exhaustive enumeration over the real Keccak-f[1600] maps on the 5 x 5 x 64 state: all 120 sheet permutations, all 120 row permutations and all 64 slice translations were tested against theta, rho, pi, chi and the iota-free round, each on a probe set that determines the map. That sweep gave theta and chi the rotations, all row permutations and all slice translations; rho and pi the identity in sheets and rows; and the iota-free round the slice translations alone. The 25 lane offsets were checked to be pairwise distinct modulo 64, and each of the 24 round constants to have only the trivial rotation symmetry. The structural proof was written afterwards, and it uses no enumeration."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-layer-coordinate-symmetry-frontier.json",
+    "reproduce": "pnp check research/submissions/t2-keccak-layer-coordinate-symmetry-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the credited chi record's limitation naming theta, rho, pi and iota, enumerated every axis-wise coordinate permutation against the real Keccak maps to find each layer's group, checked the lane offsets and the round constants, then found the reduction of theta's commutation to a condition on column parities and proved all four conjuncts in Lean with no enumeration and nothing defined inside the statement.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
