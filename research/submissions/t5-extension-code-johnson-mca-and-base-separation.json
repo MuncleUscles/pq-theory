@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: Sharp challenge density for affine and powers tests under scalar extension and exact Reed-Solomon submodule equality",
+  "claim": "Let F extend a finite field B with presentation P of degree e. Both fields have decidable equality and uniform samplers. Write b = |B|, q = |F| and s = b/q. Let C be any B-linear code of finite length n > 0 and D = extensionCodeSubmodule P C. Each error uses challenges from the field of its code. (1) For affine correlated agreement (CA), s times epsCa(C,r,t) is at most epsCa(D,r,t) for all nonnegative fold and joint radii r and t independently. For mutual correlated agreement (MCA), the same lower bound holds for mcaError with weights (1,x,...,x^m) for every natural m and every real radius. In particular s times epsMca(C,r) is at most epsMca(D,r) for every nonnegative r, where epsMca denotes affine MCA. (2) If some word lies outside C, epsCa(C,0,0) = epsMca(C,0) = 1/b and epsCa(D,0,0) = epsMca(D,0) = 1/q. Both scaled comparisons are equalities and both unscaled errors strictly decrease if e > 1. For the length-two repetition code over GF(2) extended to GF(4), the two errors each drop from 1/2 to 1/4. (3) For every embedding a of the positions into B and every natural cutoff k, extending RS(a,k) gives exactly RS(a',k) as an F-submodule, with a' the composition of a and the field embedding. The same two-radius CA bound holds for this pair. Both for this pair and for general C,D, let d = minDist(C)/n, 0 < η < d and y = 1 - d + η. For 0 ≤ r ≤ 1 - y^(1/3), epsMca(D,r) is at most affineLineMcaJohnsonError(n,q,d,η). For 1 ≤ m < q and 0 ≤ r ≤ 1 - y^(1/(m+2)), degree-m powers MCA error on D is at most ENNReal.ofReal of powers_middle_bound(n,q,m,d,η).",
+  "novelty": "The proof compares the native error probabilities over two different challenge spaces. On any chosen set of positions, an embedded word fits D exactly when the original word fits C. Dividing a basis coordinate nonzero at 1 by its value at 1 gives a projection that fixes base symbols and preserves agreement on every position in the chosen set. No particular basis is required. This rules out a new joint fit for CA and preserves both the fitting combination and the obstructing row on the same set for powers MCA. Injecting the successful base challenges gives the factor b/q. A line through zero in any direction outside C attains the affine bound at radius zero. For Reed-Solomon codes, mapping coefficients gives one inclusion and spanning by monomial evaluations gives the reverse even at cutoff zero. The 1.5-Johnson and powers estimates are applications of existing bounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b745efafcc567991d2edf081ede5b8b4b2ddd3/research/submissions/pq-rs-subfield-affine-batching-exact-challenges.json",
+      "relationship": "Characterizes exact affine batching challenges for Reed-Solomon words and descends simultaneous agreement using custom polynomial definitions. It does not use ArkLib extensionCodeSubmodule or compare native epsCa densities across fields for arbitrary linear codes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ExtensionCodes.lean",
+      "relationship": "Provides the span description, membership test for embedded words and minimum distance identity. Here the fit test works on every subset of positions and yields a probability comparison."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Gives the sampling formula for epsCa and the comparison with affine MCA within one field. The proof injects challenges between fields and keeps the two CA radii independent."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Frs/LineDecoding.lean",
+      "relationship": "Supplies the affine MCA upper bound at zero. The noncodeword direction gives a matching CA lower bound for every proper code and its extension."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b745efafcc567991d2edf081ede5b8b4b2ddd3/research/submissions/ca-error-proximity-loss-exact.json",
+      "relationship": "Computes errors in one field under strict proximity loss and distance restrictions. Here the field changes and the CA transfer allows either radius order, including equality."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Defines the evaluation submodules. The proof identifies the full extended submodule on the embedded domain, not only its base-valued words."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/JohnsonMca.lean",
+      "relationship": "Supplies the affine 1.5-Johnson estimate applied with the original minimum distance and the extension field size."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/Powers.lean",
+      "relationship": "Supplies the restricted-radius powers upper bound. The density lower bound here needs neither a radius restriction nor a degree cutoff."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement under scalar extension and Reed-Solomon codes on subfield domains",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I tested whether a fit on selected positions descends through a normalized basis coordinate. Counting embedded challenges then gave the same factor for affine lines and powers. A direction outside the code shows why that factor is sharp."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-extension-code-johnson-mca-and-base-separation.json",
+    "reproduce": "Run pnp check research/submissions/t5-extension-code-johnson-mca-and-base-separation.json --lean with the pinned pq-theory Policy v7 image and Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the projection argument, affine and powers transfers, sharp zero-radius law, finite example and Reed-Solomon identification with AI assistance."
+  },
+  "limitations": "The density comparison is a lower bound for uniform challenges over finite fields. Exact attainment and strict decrease concern affine CA and MCA at zero radii for proper codes. The Reed-Solomon identity uses evaluation points from the base field. The upper bounds retain the existing radii, degree restrictions and constants."
+}
