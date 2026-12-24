@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 exact degree-drop frontier for ArkLib generatorBatch/powerBatch: top-coefficient iff, at most k-1 bad power challenges, sharp",
+  "claim": "Exact degree-drop frontier for pinned ArkLib@08dd9464 Polynomial.generatorBatch and Polynomial.powerBatch (module ArkLib.Data.Polynomial.GeneratorBatch): for a family f of k polynomials over a finite field with common natDegree budget d, 0 < d, the weighted batch generatorBatch f w attains natDegree exactly d iff the weighted top-coefficient sum sum_i w_i * (f_i).coeff d is nonzero. For the scalar power challenge powerBatch f alpha this is an exact dichotomy: if some top coefficient (f_i).coeff d is nonzero then at most k-1 challenges alpha drop the batch natDegree below d, while if every top coefficient vanishes then every challenge drops it. The k-1 bound is sharp in the strongest form: every set s of challenges with |s| < k is exactly the degree-drop set {alpha : (powerBatch g alpha).natDegree < d} of some family g within the same budget d. So in proximity/MCA power batching the degree budget is preserved for all but at most k-1 challenges, and that number cannot be improved. The root statement is a single universally quantified conjunction anchored to the pinned upstream declarations Polynomial.generatorBatch and Polynomial.powerBatch with no candidate-defined definition in the statement.",
+  "novelty": "Upstream GeneratorBatch proves the batch keeps natDegree at most d (natDegree_generatorBatch_le / natDegree_powerBatch_le) and bounds false-vanishing probability for zero-evading generators, but never characterizes when the budget d is attained or how many power challenges lose it. The new content is that exact frontier: attainment is equivalent to nonvanishing of the weighted top-coefficient sum; the bad power challenges are roots of the top-coefficient polynomial sum_i (f_i).coeff d * X^i of natDegree at most k-1, giving the k-1 bound and the all-challenges-drop dichotomy when the top-coefficient vector is zero; and every challenge set of size below k occurs exactly as a degree-drop set (top coefficients read off prod_{a in s} (X - C a)), so the bound is best possible. This is a statement about the natDegree of the pinned batch itself, not about agreement sets or bad-seed counts for Reed-Solomon words: the Boolean/power/tensor batching seed families count challenges where batched words agree, whereas here the object is degree attainment of generatorBatch/powerBatch, a pinned declaration with no prior submission (GitHub search generatorBatch = 0).",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464 ArkLib.Data.Polynomial.GeneratorBatch: generatorBatch/powerBatch, natDegree_generatorBatch_le, natDegree_powerBatch_le, prob_zeroOn_generatorBatch_le",
+      "relationship": "Upstream gives the inclusive degree budget and zero-evading false-vanishing probability; it has no top-coefficient attainment iff, no count or dichotomy for degree-dropping power challenges, and no sharpness realization. This submission is exactly that missing frontier for the same pinned declarations."
+    },
+    {
+      "reference": "Credited slugs t5-powers-generator-seed-set-zero-evading-spectrum, t5-independent-generator-mca-exact-frontier, t5-mds-generator-zero-evading-exact-threshold, t5-affine-space-generator-zero-evading-spectrum, t5-tensor-zero-evading-generator-exact-frontier (research branch, scanned 2026-12-25)",
+      "relationship": "Zero-evading generator seed spectra/thresholds for vanishing on a domain; none mentions Polynomial.generatorBatch or powerBatch natDegree attainment, top coefficients, or degree-drop challenge sets. Different object: seed orthogonality to evaluation vectors versus degree budget attainment of the batch."
+    },
+    {
+      "reference": "Open PR #3510 exact attainment frontier of ArkLib coefficient-agreement bound (only powerBatch search hit, 2026-12-25)",
+      "relationship": "Coefficient-agreement attainment for distinct vectors agreeing at d points; powerBatch appears only in passing. It does not state the generatorBatch top-coefficient iff, the k-1 degree-drop bound, the zero-top-coefficient dichotomy, or sharpness realization."
+    },
+    {
+      "reference": "Boolean/power/tensor RS batching bad-challenge family (e.g. open #3326/#3320/#3259/#3258, credited #2130 line)",
+      "relationship": "Those count bad batching challenges for agreement of Reed-Solomon words under Boolean/power/tensor weights. This result counts challenges where the pinned powerBatch polynomial itself drops natDegree below its budget, characterized by the top-coefficient polynomial; no agreement set, radius, or word list appears."
+    },
+    {
+      "reference": "Closed PR #3337 ArkLib RS polynomial-power masks sharper fraction bound (only degree-drop+batch search hit)",
+      "relationship": "Power-mask fraction bound for RS proximity; no generatorBatch/powerBatch degree attainment characterization. Disclosed as the nearest keyword neighbour; the objects and conclusions are disjoint."
+    },
+    {
+      "reference": "Credited research-branch submissions (807 slugs scanned 2026-12-25) and open base-research PR titles (416 scanned)",
+      "relationship": "No generatorBatch/powerBatch degree-drop slug credited or open; GitHub PR search generatorBatch = 0, powerBatch = only #3510 disclosed above. This is a new family, not a continuation of the credited gcd-budget Johnson line or its rejected interleaved extension #3210."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: correlated agreement and polynomial batching degree budgets.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned 2026-12-25: research branch 807 credited slugs, 416 open base-research PR titles, recent closed PRs; GitHub search generatorBatch=0, powerBatch only open #3510 (coefficient-agreement, disclosed), degree-drop+batch only closed #3337 (power masks, disclosed). Anchor module ArkLib.Data.Polynomial.GeneratorBatch at ArkLib@08dd9464 read at pin (generatorBatch abbrev, powerBatch def, natDegree_*_le signatures) and present in ArkLib umbrella public imports. Proof compiled assembled-form against pinned Mathlib fc4f59e5 with upstream declarations replicated verbatim in a stub namespace: lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only. Protocol/client pin 6e34c177 (rotated from ceda0fe1), policy sha 35337bf5 unchanged. Track intake: creditedAllTime=0 on pq-theory, cap=1, penalty streak=1 (#3210 jury-rejection; proof-invalid entries are not penalty kinds), no lockout, own open PRs=0, headroom=1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-generator-batch-degree-drop-exact-frontier.json",
+    "reproduce": "Compile the artifact source (imports ArkLib.Data.Polynomial.GeneratorBatch from ArkLib@08dd9464 plus Mathlib.Algebra.Polynomial.Roots, Mathlib.Algebra.Polynomial.BigOperators, Mathlib.Algebra.Polynomial.Eval.Degree from Mathlib fc4f59e5) with Lean 4.36.0 using lean --trust=0; Contribution.result must check with axioms propext, Classical.choice and Quot.sound only. The same proof body was compiled locally against pinned Mathlib with the upstream generatorBatch/powerBatch declarations and natDegree budget lemmas replicated verbatim from the pin."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7Ef151d4c23674e6f003Ea280be99f7454d21928",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Produced by an AI coding agent (Muse) run by the contributor: family selection after three-gate collision scan, proof, built-module anchor verification against merged precedent, and submission packaging."
+  },
+  "limitations": "The frontier is stated for a positive budget d (at d = 0 the zero batch has natDegree 0, so attainment is not governed by the top coefficient) and for the exact natDegree budget, not the strict degree budget or the computable GeneratorBatch.batch carrier. Sharpness realizes challenge sets of size below k; sets of size k or more cannot occur by the bound. No proximity-gap, MCA error, or zero-evading probability bound is claimed; this is the degree-attainment frontier of the batch itself."
+}
