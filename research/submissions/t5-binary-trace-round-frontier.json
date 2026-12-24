@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib binary trace wrong-round frontier: period 2k, vanishing iff even multiple of k",
+  "claim": "On a field F of characteristic two with |F| = 2^k, the ArkLib Frobenius sum binaryTrace m x = x + x^2 + ... + x^(2^(m-1)) at an arbitrary round count m is classified exactly. Splitting rounds gives binaryTrace (m+t) x = binaryTrace m x + binaryTrace t (x^(2^m)) = binaryTrace m x + (binaryTrace t x)^(2^m), the value at 1 is the parity of m, and shifting by k rounds adds the absolute trace: binaryTrace (m+k) x = binaryTrace m x + binaryTrace k x. Hence binaryTrace (q*k) is the absolute trace for odd q and zero for even q, and for k >= 1 every round count decomposes as binaryTrace m x = (binaryTrace k x if m/k is odd, else 0) + binaryTrace (m mod k) x. The function binaryTrace m vanishes identically if and only if k divides m with even quotient m/k, and attains a nonzero value exactly otherwise. It has period 2k in m, shifting the round count by t changes nothing for all inputs if and only if t is an even multiple of k, and binaryTrace m and binaryTrace t are the same function if and only if m and t agree modulo 2k, so the 2k representatives below 2k are pairwise distinct. Odd multiples of k recover the absolute trace and its trace-one element, even multiples vanish, Frobenius iterates pass through the sum, the Artin-Schreier value binaryTrace m (z^2+z) equals (binaryTrace m z)^2 + binaryTrace m z and vanishes at m = k, every fiber has at most 2^(m-1) points for m >= 1 and at most 2^(k-1) points when the value is not attained everywhere, nonempty fibers all have the zero-fiber cardinality, and the 2k zero fiber is the whole field.",
+  "novelty": "Upstream ArkLib treats only the correct round count m = k for a field of size 2^k: the trace takes values in {0,1}, a trace-one element exists, both fibers have half the field, and a trace-one parameter excludes a quadratic root. What is new here is the complete wrong-round classification for arbitrary m: the shift-by-k law, the quotient/remainder decomposition into absolute trace plus remainder trace, the exact vanishing criterion (even multiple of k), period exactly 2k in the round count with function equality if and only if the counts agree modulo 2k, and fiber bounds at arbitrary m. Downstream, a binary Reed-Solomon or trace-line argument that runs a Frobenius sum for a round count other than the field degree can quote exactly when that sum is the absolute trace, when it is identically zero, and when two round counts are interchangeable, instead of assuming m = k or re-deriving the periodicity.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ArkLib.Data.FieldTheory.BinaryTrace (pinned stack)",
+      "relationship": "Defines binaryTrace and proves, at the correct round count m = k for |F| = 2^k, values in {0,1}, existence of a trace-one element, half-field fibers, and the quadratic exclusion. It does not classify arbitrary round counts m, the shift-by-k law, period 2k, or the vanishing criterion proved here."
+    },
+    {
+      "reference": "ArkLib ArkLib.Data.Polynomial.BinaryTrace (pinned stack)",
+      "relationship": "Defines binaryTracePoly and its natDegree 2^(m-1). Used here only for the fiber root bound; the polynomial file states no function-level periodicity, decomposition, or equality classification in m."
+    },
+    {
+      "reference": "pq-theory #3309 (closed): Binary trace line exact spectrum: half agreement at quarter degree",
+      "relationship": "Agreement spectrum of the affine trace line of Reed-Solomon words at the correct degree m. It uses the trace quotient at scale parameters; it does not classify binaryTrace at wrong round counts or when two counts give the same function."
+    },
+    {
+      "reference": "pq-theory #3025 (closed): binary trace polynomial exact Frobenius fixed-field dichotomy",
+      "relationship": "Trace in {0,1} and Frobenius invariance iff x^(2^m) = x for the trace polynomial. A fixed-field criterion at a single m; no period, decomposition, or vanishing classification over all round counts on a field of size 2^k."
+    },
+    {
+      "reference": "pq-theory #3026 (closed): exact frontier for ArkLib binaryTrace quadratic: root iff trace zero",
+      "relationship": "Root existence and count for the Artin-Schreier quadratic governed by the absolute trace. It concerns solving z^2+z = tau at m = k, not the behaviour of binaryTrace m for arbitrary m."
+    },
+    {
+      "reference": "pq-theory #3214 (open): trace-quantized Reed-Solomon list recovery, complete fibre formula",
+      "relationship": "Fibers of the relative trace observation f(x) + f(x)^r for Reed-Solomon messages over a quadratic extension. Different operator (relative trace on evaluations) and different fibers; no absolute binaryTrace round-count classification."
+    },
+    {
+      "reference": "pq-theory #706: trace centre Tr(x) vs RS(q,2) exact agreement spectrum",
+      "relationship": "Agreement spectrum of the trace centre against dimension-two Reed-Solomon words. It consumes the absolute trace as a centre word; it does not determine binaryTrace m for m different from the field degree."
+    },
+    {
+      "reference": "pq-theory #2384 (closed): ArkLib binary trace quotient agrees with modified power word at exactly half the field iff parameter is 1",
+      "relationship": "Agreement count for the binary trace quotient word. A quotient-word statement at the correct degree; the present result is the round-count function classification of binaryTrace itself."
+    }
+  ],
+  "research_direction": "T5 binary trace: exact wrong-round-count frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formulated by reading the pinned ArkLib BinaryTrace file, which proves the absolute-trace facts only at m = k for |F| = 2^k, and asking what the same Frobenius sum does at other round counts. The shift-by-k law follows from x^(2^k) = x and the {0,1} values of the absolute trace; the decomposition, vanishing criterion, period 2k and function-equality classification follow by quotient/remainder reduction and the fiber root bound from binaryTracePoly. Screened the pq-theory credited and open index and live search for binaryTrace: nearest work is closed #3309/#3025/#3026/#2384, open #3214 and #706, all named and distinguished in prior_art. No external proof was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-trace-round-frontier.json",
+    "reproduce": "Check BinTraceFrontier.trace_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream ArkLib and Mathlib names. Local check used Lean 4.36.0 against the pinned stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original theorem statement and proof: wrong-round classification of the ArkLib binary trace, including shift-by-k law, quotient/remainder decomposition, exact vanishing criterion, period 2k, function equality modulo 2k, and fiber bounds at arbitrary round counts."
+  },
+  "limitations": "This classifies binaryTrace m as a function on a field of size exactly 2^k in characteristic two: it does not give the exact fiber cardinality for a general remainder m mod k (only the 2^(m-1) root bound, the half-field bound for nonconstant values, and equality of nonempty fibers), does not treat relative traces over extension fields, and the vanishing and equality criteria are stated for k >= 1. The case m = k recovers the upstream absolute trace; no new Reed-Solomon agreement bound is claimed."
+}
