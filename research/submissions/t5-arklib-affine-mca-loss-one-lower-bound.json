@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 loss-one affine MCA lower bound: secant challenges force ((n-A+2)(n-A+1)/2)/q^2 error",
+  "claim": "For the pinned ArkLib@08dd9464 affine combiner (ReedSolomon.affineMcaError, ReedSolomon.IsAffineExceptional and ReedSolomon.le_affineMcaError in ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Separation.lean and Basic.lean), every evaluation domain of n points over a field of q elements, and all d, A with d + 3 <= A <= n: the loss-one affine MCA error affineMcaError domain d A 1 is at least ((n - A + 2)(n - A + 1)/2) / q^2. Loss one is the deployed WHIR affine fold round (Definition 3.1 of CWYZ26); upstream ArkLib bounds the affine error from below only at loss zero, by (n - A + 1)(q - 1)/q^2, and the scalar error at general loss. The witness words are g zero on A - 2 coordinates and one elsewhere, f zero there and minus the squared domain point elsewhere; each pair of distinct outside coordinates gives a secant challenge at which the zero candidate agrees on A coordinates and every witness pair loses at least the two pair coordinates, because a loss-at-most-one second component would vanish on at least A - 3 >= d zero coordinates and hence be zero. Distinct pairs give distinct challenges, since sum and product recover the pair. Kernel-checked; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Triple dedup 2026-12-21: the live research-branch ledger (738 pq-theory submissions) has no slug containing affineMcaError, affine-mca, loss-one or mca-lower; the bricks index in the live ceda0fe1 verifier contains none of affineMcaError, IsAffineExceptional, le_affineMcaError or agreementLoss; GitHub search in MuncleUscles/pq-theory returns zero PRs for le_affineMcaError_zero_loss and one merged PR for affineMcaError (#2164, vanishing/quantization/antitonicity, disclosed in prior_art), none stating a loss-one lower bound. Upstream Separation.lean proves the affine lower bound only at loss zero and the scalar lower bound at general loss; the loss-one affine bound, the deployed case, is new and is not a parameter variant of either: the secant-pair construction forces two lost coordinates, which the zero-loss one-coordinate construction cannot.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/Separation.lean at pinned commit 08dd9464 (le_affineMcaError_zero_loss, le_scalarMcaError_of_degree_add_loss_add_one_lt)",
+      "relationship": "Upstream proves the affine error lower bound (n - A + 1)(q - 1)/q^2 at loss zero with a one-coordinate vanishing construction, and the scalar lower bound at general loss. Distinct: no affine lower bound at loss one, where that construction is witnessed with loss exactly one; the present secant-pair words force loss at least two for every witness pair."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2164 (merged), affine/scalar MCA error vanishing, quantization gap, antitonicity, scalar <= q * affine",
+      "relationship": "Nearest pq-theory card over ReedSolomon.affineMcaError: it characterizes when the errors vanish and their granularity and monotonicity. Distinct: it gives no positive lower bound at loss one beyond the q^-2 quantization gap; the present bound is ((n - A + 2)(n - A + 1)/2)/q^2 in the regime d + 3 <= A <= n."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon mutual correlated agreement: loss-one affine combiner error lower bound via secant challenges.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib AffineCombiner/Separation.lean and Basic.lean: ReedSolomon.affineMcaError and IsAffineExceptional at pinned commit 08dd9464",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The theorem is stated and proved directly over the pinned declarations affineMcaError, IsAffineExceptional and le_affineMcaError, imported via the bundle imports array: affineMcaError at loss one is the one-round WHIR affine fold escape probability that the integer affine count bounds above.",
+        "priority_evidence": "ArkLib pin 08dd9464aa25b80202f3877103676d59f24aa013 in the track Policy v7 library set; Separation.lean proves le_affineMcaError_zero_loss with no loss-one affine analogue."
+      }
+    ],
+    "discovery_basis": "At loss one a witness may sacrifice one agreement coordinate, so the zero-loss construction (g zero on A - 1 coordinates, challenge vanishing at one outside coordinate) is witnessed by the zero pair with loss one. Shrinking the zero set to A - 2 and putting f = -(domain i)^2 outside makes every pair of outside coordinates simultaneously agree for its secant challenge; a loss-at-most-one witness second component then vanishes on at least A - 3 >= d zero coordinates, is zero, and loses both pair coordinates. Sum and product of the pair recover it, giving (n - A + 2)(n - A + 1)/2 distinct exceptional challenges."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-affine-mca-loss-one-lower-bound.json",
+    "reproduce": "Bundle v2 with imports [ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.Separation]; compile the assembled source (imports field + namespace wrapper + source) with Lean 4.36.0 against ArkLib@08dd9464 via lean --trust=0 under the Lean lock, exit 0, and check #print axioms Contribution.affineMcaError_loss_one_lower_bound gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "The bound requires d + 3 <= A <= n and is a lower bound only: it does not match the integer affine count upper bound, and for q much larger than n it is weaker than the zero-loss bound (n - A + 1)(q - 1)/q^2 at loss zero. It says nothing at loss two or above, where a line meets the parabola in at most two points."
+}
