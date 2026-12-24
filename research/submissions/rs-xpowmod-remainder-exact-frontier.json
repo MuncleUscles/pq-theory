@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly xPowModWith exact remainder frontier, zero-modulus dichotomy (formal)",
+  "claim": "Summit T5 exact remainder frontier for the pinned CompPoly@ab99722d finite-field modular exponentiation kernel CompPoly.CPolynomial.Roots.FiniteField.xPowModWith, the X^e mod modulus computation inside the finite-field root splitter used by Reed-Solomon list decoding (Guruswami-Sudan root finding). Contribution.xpowmod_exact_frontier proves, for every field F with BEq/LawfulBEq/DecidableEq, every raw multiplication/remainder backend pair M D, every modulus and every exponent e, the sharp dichotomy: if modulus = 0 there is no reduction and xPowModWith M D modulus e = X^e exactly; if modulus is nonzero then (xPowModWith M D modulus e).toPoly = Polynomial.X^e % modulus.toPoly exactly (the Mathlib remainder, not merely a congruent representative), and consequently its degree is strictly below the modulus degree. Upstream eval_xPowModWith_eq_pow records only evaluation at roots of the modulus; the zero-modulus boundary, the exact remainder identity for arbitrary backends, and the degree bound are new. The proof tracks the binary exponentiation accumulator modulo the monic normalization of the modulus and shows the accumulator is always already reduced, so congruence upgrades to equality with the remainder.",
+  "novelty": "Fresh claim-level dedup 2026-12-21: merged pq-theory research tree not truncated, 709 submission slugs searched (xpow/powmod/modular-exp/root-split/linear-factor 0); GitHub PR search in MuncleUscles/pq-theory: xPowModWith 0, powModWith 0, xPowSubXModWith 0, isRepresentedLinearFactor 0, xpowmod 0, powmod 0, slug 0, theorem name 0. Neighbours distinguished: judging partial-EEA xgcd stop-spec #3071 (different kernel, EuclideanAlgorithm), closed received-interpolant #2656 and affine-subspace #2866 (ReedSolomon/GaoCorrectness imports, isolated-verifier olean missing); the sole import CompPoly.Univariate.Roots.Correctness is in the ArkLib@08dd9464 root closure (ArkLib.lean root imports ArkLib.Commitments.Functional.KZG.AGM.Polynomial, which public-imports CompPoly.Univariate.Roots.Correctness, pin-verified 2026-12-21), unlike ReedSolomon/Gao modules. Keyword search may miss differently-worded work.",
+  "prior_art": [
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Univariate/Roots/Splitter.lean: xPowModWith; CompPoly/Univariate/Raw/Modular.lean: powModWith, mulModWith",
+      "relationship": "Upstream executable X^e mod modulus kernel for the finite-field root splitter. This submission gives its exact zero/nonzero-modulus dichotomy: X^e with no reduction at zero modulus, exact Mathlib remainder and strict degree bound otherwise."
+    },
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Univariate/Roots/Correctness.lean: eval_xPowModWith_eq_pow",
+      "relationship": "Upstream evaluation-at-roots correctness only. The exact remainder identity, degree bound and zero-modulus case proved here are not recorded upstream."
+    },
+    {
+      "reference": "Guruswami-Sudan list decoding of Reed-Solomon codes, finite-field root-finding step",
+      "relationship": "Classical decoder stage whose pinned CompPoly modular-exponentiation kernel is classified here; no list-decoding or proximity-gap claim beyond the exact kernel contract is made."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon: exact xPowModWith remainder frontier for finite-field root splitting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/main/AGENTS.md",
+        "title": "pq-theory track territory (T5 Reed-Solomon proximity ladder)",
+        "authors": [
+          "MuncleUscles contributors"
+        ],
+        "relationship": "Defines T5 territory: Reed-Solomon proximity gaps and correlated agreement, whose list-decoding root-finding kernel is classified here.",
+        "priority_evidence": "Track AGENTS.md on main, read 2026-12-21."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/Roots/Splitter.lean",
+        "title": "CompPoly pinned library ab99722d",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Pinned xPowModWith definition classified here; Roots/Correctness.lean at the same pin public-imports Splitter and Raw/Modular.",
+        "priority_evidence": "Policy libraries pin CompPoly ab99722d; Splitter.lean and Correctness.lean verified present at pin via GitHub contents 2026-12-21, byte-identical to local checkout (1818B and 46822B). ArkLib@08dd9464 root closure verified same day: ArkLib.lean imports ArkLib.Commitments.Functional.KZG.AGM.Polynomial, which public-imports CompPoly.Univariate.Roots.Correctness."
+      }
+    ],
+    "discovery_basis": "Scouted pinned CompPoly small functions whose modules are in the ArkLib root closure after the ReedSolomon/Gao olean failures (#2656/#2866) and with xgcd consumed by judging #3071: xPowModWith had zero merged/open hits and only evaluation-at-roots upstream. Proof: binary-exponentiation accumulator congruence modulo the monic normalization plus an always-reduced invariant upgrades congruence to the exact Mathlib remainder; zero modulus collapses to X^e."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-xpowmod-remainder-exact-frontier.json",
+    "reproduce": "Extract artifact source, assemble import Init + imports field + namespace B_<hash> + source + end, compile Lean 4.36.0 --trust=0 against CompPoly@ab99722d; axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xadF9aa1e77337fD7D255a592cCbFf7450dADAf95",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization: exact zero/nonzero-modulus dichotomy (X^e at zero modulus; exact Mathlib remainder X^e % modulus and strict degree bound otherwise) for pinned CompPoly xPowModWith, for arbitrary raw backends."
+  },
+  "limitations": "Exact contract of the deterministic pinned xPowModWith kernel only: no root-finding completeness, list-decoding, proximity-gap or concrete field/domain parameter claim is made."
+}
