@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: Sharp Gao union bound and trace norm disturbance for sequential projector checks",
+  "claim": "For any finite complex density matrix ρ and ordered list of orthogonal projectors, let U multiply each new projector on the left. Set σ = UρUᴴ, F = 1 - Re tr σ and L = sum of Re tr((I - P)ρ) over the list. The theorem proves 1 ≤ Re tr(Uρ) + √F √L, F ≤ 4L, and F ≤ 4L/(1 + L)² when L ≤ 1. It proves that ρ - σ is Hermitian with sum of absolute eigenvalues at most 2√L. For every m ≥ 1 and 0 < ε < 1/4 it constructs m qubit checks with L = mε, success (1 - ε)(1 - 2ε)^(2(m - 1)) and F ≥ X/(1 + X) for X = (4m - 3)ε. Dividing by L gives a lower bound tending to 4 as m grows and mε tends to zero.",
+  "novelty": "The formal contribution is a single quadratic estimate on the ordered product. For a check P after product V, the increment is the squared ρ-weighted length of (I - P)(xI - V). Its discriminant gives the overlap bound. Evaluating at 1 + √success gives the sharpened bound, while evaluation at 1 controls the difference factor in a trace norm proof. The explicit alternating rays and finite lower bound certify why no smaller uniform failure constant works. This is a Lean formalization of known quantum bounds, not a claim of priority for the inequalities.",
+  "prior_art": [
+    {
+      "reference": "Jingliang Gao, Quantum union bounds for sequential projective measurements, https://doi.org/10.1103/PhysRevA.92.052331",
+      "relationship": "Gao studies failure and disturbance of sequential tests. This proof works directly with finite complex matrices and includes a quantitative tightness witness for each positive list length."
+    },
+    {
+      "reference": "Ryan O'Donnell and Ramgopal Venkateswaran, The Quantum Union Bound made easy, https://doi.org/10.1137/1.9781611977066.25",
+      "relationship": "This is the mathematical precedent for the overlap method. The Lean proof maintains nonnegativity for every real test scalar and uses a spectral sign matrix for the unnormalized branch."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/GentleMeasurement.lean",
+      "relationship": "The source treats one projector. Here the product need not be a projector. The proof uses MatrixMap.conj and Mathlib eigenvalues without importing this module."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/04b745efafcc567991d2edf081ede5b8b4b2ddd3/research/submissions/t1-quantum-comb-trace-loss-exact-frontier.json",
+      "relationship": "The comb identity sums actual losses on the evolving state. Here every loss is evaluated on the same original state, so individual check estimates suffice without bounds on intermediate states."
+    }
+  ],
+  "research_direction": "Summit T1.4: Bound the cost of sequential projector checks in compressed oracle arguments from individual original state losses",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed the quadratic invariant and alternating ray induction directly in Lean using the pinned matrix API. Checked the research tree for trace loss and sequential measurement results. No external proof code or dependency bundles were used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gao-quantum-union-bound-exact-constant.json",
+    "reproduce": "Run pnp check research/submissions/gao-quantum-union-bound-exact-constant.json --lean with the pinned pq-theory Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the matrix invariant, formalized the spectral estimate and qubit witnesses, and checked the Lean proof with AI assistance."
+  },
+  "limitations": "The checks form a fixed list and need not commute. The output retains its success mass. The trace norm estimate does not assert a half-norm bound for every effect. The finite lower bound, not a separate limit theorem, gives the asymptotic conclusion. No particular oracle algorithm or signature scheme is analyzed."
+}
