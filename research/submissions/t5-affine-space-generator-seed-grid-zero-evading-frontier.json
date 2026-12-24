@@ -1,0 +1,44 @@
+{
+  "attribution": {
+    "contributions": "Authored by an AI agent run by the PR author (contributor of record and credit recipient): chose the affine-space generator over a restricted seed grid after three-way collision audit, derived the exact per-coordinate frontier with attainment at a smallest seed set and the collapse cliff, wrote and checked the Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf5D34Ac3eFda02AC5B057bA7c1D386F8004A716B"
+  },
+  "claim": "Contribution.result settles the exact zero-evading frontier of the pinned ArkLib affine-space generator AffineSpaceGenerator (ArkLib@08dd9464, Data/CodingTheory/ProximityGenerator/Basic.lean: x |-> Fin.cons 1 x) restricted to a seed grid: seeds x lie in Fintype.piFinset S for nonempty finite seed sets S i in a field F, n i = |S i|, the generator output Fin.cons 1 x is let-inlined verbatim as the dot product v 0 + sum i, x i * v i.succ, and cnt v counts grid seeds orthogonal to a test vector v. (1) Per-coordinate frontier: for every coordinate i with v i.succ nonzero, cnt v * n i <= prod j, n j, i.e. cnt v <= prod j, n j / n i, because fixing the other coordinates the orthogonality equation is affine linear with nonzero slope in x i and has at most one solution in S i. (2) At a smallest seed set i0 (n i0 = minSeedCard of the grid in the pinned PolynomialGenerator terminology), every nonzero v has cnt v * n i0 <= prod j, n j, so the zero-evading error over the grid is at most 1 / min n in count form, with the smallest seed set, not the field size, as the binding constraint. (3) Sharpness: the frontier is attained, by the test vector supported on the smallest coordinate alone with its root inside that seed set. (4) Collapse cliff: some nonzero v is orthogonal at every grid seed (cnt v = prod j, n j, zero-evading error exactly 1) if and only if the smallest seed set is a singleton, min n = 1. Upstream proves the full-field affine zero-evasion bound 1 / |F| and uses minSeedCard in its polynomial-generator MCA bounds, but states no restricted-grid affine count; here the exact count frontier, its attainment, and the precise collapse threshold are settled for arbitrary seed grids.",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-space-generator-seed-grid-zero-evading-frontier.json",
+    "reproduce": "Run pnp check on the record. Contribution.result bundles the per-coordinate frontier cnt * n i <= prod n, the 1 / min n bound at a smallest seed set, its attainment, and the collapse iff min n = 1 for the pinned ArkLib AffineSpaceGenerator let-inlined verbatim (v 0 + sum i, x i * v i.succ) over Fintype.piFinset S. Locally verified Lean 4.36.0 lean --trust=0 -DwarningAsError=true exit 0 in assembled B_test form, pp.all statement 14317 bytes, axioms within propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide, artifact source zero import lines, statement let-inlined with no self-definitions, 0/4 conjuncts closed by rfl/simp/decide/omega/tauto/aesop."
+  },
+  "kind": "lemma",
+  "limitations": "Exact seed-count frontier of the generator dot product only: it identifies the zero-evading error of the affine-space generator over a restricted seed grid as exactly 1 / min n in count form, but does not by itself bound MCA error over a Reed-Solomon code. The seed sets S i are arbitrary nonempty finite subsets of an arbitrary field; the full-field case n i = |F| recovers the credited spectrum bound and is not claimed as new, and intermediate spectrum values between 0 and prod n / min n are not claimed (they depend on the arithmetic of the seed sets). Attainment and the collapse characterisation are stated at a smallest seed set, so they require at least one coordinate.",
+  "novelty": "New exact frontier for the pinned ArkLib AffineSpaceGenerator over a restricted seed grid, whose zero-evading count was unstated: upstream proves isZeroEvadingGenerator_affineSpaceGenerator over the full field with error 1 / |F|, and the credited full-field spectrum (PR #2457) is the special case n i = |F| for all i, where min n = |F|; the new content is the per-coordinate frontier cnt * n i <= prod n, the resulting 1 / min n grid error governed by minSeedCard, attainment at a smallest seed set, and the collapse iff min n = 1, none of which has a full-field analogue. The tensor powers generator frontier over a seed grid (open PR #3400, same author) concerns the multilinear monomial family prod i, x i ^ (j i), frontier prod n - prod (n - d); here the affine monomial family {1} union {x i}, frontier prod n / min n, a different generator with a different binding quantity. The restricted univariate powers spectrum (credited PR #2631) is the one-coordinate degree-d curve, not the multi-coordinate affine generator. Three-way collision check 2026-12-25: research branch tree (808 submission slugs, no affine-space-generator seed-grid zero-evading slug; nearest are the affine product-grid correlated-agreement thresholds and the Reed-Muller grid affine sections fiber spectrum, different objects), GitHub open+merged search AffineSpaceGenerator (6 hits: full-field spectrum/MCA/CA only) and minSeedCard (0 hits).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2457",
+      "relationship": "Credited affine-space generator zero-evading spectrum over the full field, fiber 0 or q^(l-1) uniform over every value. That is the special case where every seed set is the whole field; here arbitrary restricted seed sets S i, per-coordinate frontier cnt * n i <= prod n, grid error 1 / min n, attainment at a smallest seed set, and collapse iff min n = 1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3400",
+      "relationship": "Open (same author) tensor powers generator zero-evading frontier over a seed grid, max prod n - prod (n - d), collapse iff some n i <= d i. Different generator: multilinear monomials of per-coordinate degree d i versus the affine monomials {1} union {x i} here, whose frontier prod n / min n is governed by the smallest seed set alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2631",
+      "relationship": "Credited restricted univariate powers generator zero-evading spectrum, max min(d, |s|), collapse iff |s| <= d. One-coordinate degree-d curve; here the multi-coordinate affine generator over a product grid."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3072",
+      "relationship": "Credited Reed-Muller grid affine sections quantized fiber spectrum by column-span membership. That counts codeword fibers of affine sections of a Reed-Muller code; here the zero-evading seed count of the affine-space MCA generator itself over a restricted grid."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Audited 2026-12-25 against Wave 2 policy (ArkLib@08dd9464): research tree 808 submission slugs with no affine-space-generator seed-grid zero-evading slug; GitHub open+merged AffineSpaceGenerator 6 hits (full-field only), minSeedCard 0 hits; full-field affine spectrum (#2457), tensor grid frontier (#3400, open, same author), restricted powers spectrum (#2631) and Reed-Muller affine sections (#3072) disclosed as nearest neighbours stating different generators or the full-field case."
+  },
+  "research_direction": "T5 RS proximity / MCA generators: exact zero-evading frontier of the pinned ArkLib affine-space generator over a restricted seed grid.",
+  "schema_version": 3,
+  "title": "Summit T5: ArkLib affine-space generator zero-evading exact frontier over a seed grid: max prod n / min n, attained, collapse iff min n = 1"
+}
