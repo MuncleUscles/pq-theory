@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: near capacity the MCA error itself is at least n^c/|F| for smooth RS codes",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds), stated directly over the pinned ArkLib declarations CodingTheory.mcaError, CodingTheory.AffineLineGenerator, ReedSolomon.code and ReedSolomon.Smooth. Unconditionally, for every c and every rate rho in (0, 1/2), for all large K and primes p = 1 (mod 2^K) with p >= n^(c+2) (n = 2^K), some smooth Reed-Solomon code of length n over ZMod p and rate within O(1/log n) of rho has affine-line MCA error at least n^c/p at radius 1 - rho - Theta(1/log n), with the rate and slack controls displayed in the root statement. Consequence in the root statement: near capacity, MCA soundness cannot be priced as B/|F| with B < n^c for any fixed exponent c; enlarging the field only divides the error while the numerator grows like a power of the block length, which bounds every folding, folded-RS and multiplicity MCA upper bound at near-capacity radii from below.",
+  "novelty": "Pinned ArkLib proves the correlated-agreement version only: CodingTheory.exists_rs_epsCa_large_near_capacity_of_prime (KKH26 Proposition 3) lower-bounds epsCa, and no pq-theory submission states the MCA-error family form. Operation searches (rs_epsCa_large, NearCapacity, KKH26) and title-concept searches (near capacity MCA, failure of proximity gaps, capacity MCA lower bound) over open, closed and merged pq-theory PRs on 2026-12-24 return only merged #2525, which characterises the prime-supply and CA-lower-bound predicates (antitone, infinitude, failure at rate 1) without any MCA statement, and #2080, a bad-seed floor mentioning KKH26. The new step is the transport through CodingTheory.epsCa_le_mcaError_affineLine to the affine-line MCA error itself at every polynomial scale n^c/p, so the impossibility side is stated for the quantity protocol soundness actually charges, with explicit rate and slack control.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/NearCapacity.lean",
+      "relationship": "Pinned upstream ArkLib near-capacity CA lower bounds rs_epsCa_large_of_smooth and exists_rs_epsCa_large_near_capacity_of_prime (KKH26 Proposition 3 via CS25 Theorem 2). The present result transports both to the affine-line MCA error mcaError, which upstream does not state."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Pinned upstream error definitions mcaError, epsCa, AffineLineGenerator and the ordering theorem epsCa_le_mcaError_affineLine used for the CA-to-MCA transport."
+    }
+  ],
+  "research_direction": "Summit T5: near-capacity lower bounds for the affine-line MCA error of smooth Reed-Solomon codes over pinned ArkLib.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib: verified arguments of knowledge in Lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned Policy v7 library supplying rs_epsCa_large_of_smooth, exists_rs_epsCa_large_near_capacity_of_prime, epsCa_le_mcaError_affineLine, mcaError, AffineLineGenerator, ReedSolomon.code and ReedSolomon.Smooth, over which the MCA lower bounds are stated and proved.",
+        "priority_evidence": "Upstream library at the pinned Policy v7 revision 08dd9464; the NearCapacity module header records the KKH26 Proposition 3 CA lower bound and that the prime-supply family statement needs a prime number theorem ArkLib does not prove, which is why the unconditional per-prime form is used here."
+      }
+    ],
+    "discovery_basis": "Collision double search on 2026-12-24: operation-name searches (rs_epsCa_large, NearCapacity, KKH26) and title-concept searches (near capacity MCA, failure of proximity gaps, capacity MCA lower bound) over open, closed and merged pq-theory PRs; only merged #2525 (prime-supply predicate frontier, no MCA statement) and #2080 (bad-seed floor) hit, both read at statement level and different mechanisms. P0 scout screening and prior on the 2026-12-24 daily snapshot were incomplete (needs_evidence, no rejected corpus), supplemented by the three-question review and the collision searches above."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-nearcapacity-mca-lower-bound.json",
+    "reproduce": "Run the pinned Policy v7 verifier on NearCapacityMca.result; Lean 4.36.0 compile against pinned ArkLib (ProximityGap.CapacityBounds.NearCapacity, ProximityGap.Errors) is clean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "The lower bounds are for smooth Reed-Solomon domains and the affine-line MCA error at the stated near-capacity radii; the family form is the unconditional per-prime statement (rate rho in (0, 1/2), p = 1 mod 2^K, p >= n^(c+2)) and does not prove the prime-supply hypothesis behind the Theta(n^beta) field-size family, nor does it bound MCA error away from capacity, where Johnson-regime and folding upper bounds apply."
+}
