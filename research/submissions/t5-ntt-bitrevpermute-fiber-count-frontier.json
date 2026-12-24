@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact fiber count of the pinned CompPoly NTT bit-reversal input permutation (formal)",
+  "claim": "Contribution.bitrevpermute_exact_fiber_cardinality_frontier gives the exact fiber count of the pinned CompPoly@ab99722d NTT input permutation CompPoly.CPolynomial.NTT.Transform.bitRevPermute over CompPoly.CPolynomial.NTT.Domain (imports [CompPoly.Univariate.NTT.Transform, CompPoly.Univariate.NTTFast.Permutation, Mathlib.SetTheory.Cardinal.Finite]), with no self-defined declaration in the root statement. For every finite field R, every radix-2 NTT domain D of size D.n = 2^D.logN, every reference array b and every length m >= D.n, the number of arrays a of length m with bitRevPermute D a = bitRevPermute D b is exactly (Nat.card R)^(m - D.n). The first D.n entries of a are forced entry by entry, because bit reversal inside the width is an involution and every entry below the width is seen exactly once; the m - D.n tail entries are never read by the permutation and are completely free. Hence the fiber over the forward transform's starting array (forwardStageSpec D 0 a = bitRevPermute D a upstream) is a singleton exactly at m = D.n, and each additional tail slot multiplies the fiber by Nat.card R. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only.",
+  "novelty": "Search 2026-12-23: 745 credited submission slugs on the pq-theory research branch contain no bitrev or ntt slug (encode/fiber neighbours rs-folded-encoder-kernel-exact-frontier and finite-rs-power-fiber-seed-spectrum treat folded-encoder kernels and power-map fibers, not the NTT input permutation); the bricks index (ethpq.org/bricks.json, generated 2026-12-23T10:38:59Z, 4833 bricks) contains no bitRevPermute or bitRevNat brick; GitHub open+merged PR search in MuncleUscles/pq-theory returned zero PRs for bitRevPermute, butterflyStage, forwardMathStageSpec, bit-reversal permutation and the theorem name. Upstream CompPoly proves the reversed index fits the width and involutivity inside the width, and defines the forward stage recursion starting from bitRevPermute; it does not count the permutation's fibers on arrays of arbitrary length at least the domain size, nor state the singleton threshold at m = D.n with the exact tail multiplier. That exact count, with the forced prefix and free tail separated, is proved here at CompPoly@ab99722d.",
+  "prior_art": [
+    {
+      "reference": "Upstream CompPoly@ab99722d, CompPoly.CPolynomial.NTT.Transform.bitRevPermute, bitRevNat_lt, bitRevNat_involutive; CompPoly.Univariate.NTT.Forward.forwardStageSpec_zero",
+      "relationship": "Pinned declarations used as the root anchor: the input permutation, its width bound and involution, and the forward transform starting from it. Upstream does not count its fibers on longer arrays; the exact fiber cardinality and singleton threshold are proved here."
+    },
+    {
+      "reference": "Open pq-theory PR #3384, CompPoly NTT Reed-Solomon encoder truncation defect",
+      "relationship": "Tail coefficients erased by the NTT Reed-Solomon encoder at k = n+1. Here the input permutation itself, before any butterfly stage or encoding: its fiber on length-m arrays is exactly (Nat.card R)^(m-D.n), for every domain and reference array."
+    },
+    {
+      "reference": "rs-folded-encoder-kernel-exact-frontier (credited submission)",
+      "relationship": "Kernel of a folded Reed-Solomon encoder. Here no encoder or code: the radix-2 NTT input permutation's fiber count, with the forced prefix below D.n and free tail above it."
+    },
+    {
+      "reference": "finite-rs-power-fiber-seed-spectrum (credited submission)",
+      "relationship": "Fibers of power maps in a Reed-Solomon list setting. Here fibers of the pinned bit-reversal array permutation, counted exactly as a power of the field cardinality in the tail length."
+    },
+    {
+      "reference": "pq-theory PR #1716, bit-reversal word rev_m vs RS(2^m,2) over Rat exact frontier",
+      "relationship": "Agreement of an abstract bit-reversal word with a Reed-Solomon code. Here the pinned CompPoly permutation function on arrays and its exact fiber cardinality, with no codeword agreement claim."
+    }
+  ],
+  "research_direction": "T5: exact fiber count of the CompPoly NTT bit-reversal input permutation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-23: 745 credited submission slugs on the pq-theory research branch (GitHub tree API) contain no bitrev/ntt slug; bricks index ethpq.org/bricks.json (generated 2026-12-23T10:38:59Z, 4833 bricks) contains no bitRevPermute or bitRevNat brick; GitHub open+merged PR search in MuncleUscles/pq-theory returned zero PRs for bitRevPermute, butterflyStage, forwardMathStageSpec, bit-reversal permutation and the theorem name, with the nearest NTT-encoder neighbour open PR #3384 distinguished in prior_art. Fresh pq-theory policy (ArkLib@08dd9464, VCVio@27feb655, CompPoly@ab99722d, noSelfDefsInStatement, baselineOnlyStatement) is respected: the root statement quantifies directly over the pinned CompPoly.CPolynomial.NTT.Domain and Transform.bitRevPermute declarations (signatures and forwardStageSpec_zero verified at the pin via the GitHub contents API) with no self-defined declaration, no getElem/match/by term in the statement, and a single substantive equation. Verified locally with lean --trust=0 against same-name upstream stubs, axioms propext, Classical.choice and Quot.sound only, pp.all statement rendering about 950 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-ntt-bitrevpermute-fiber-count-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-ntt-bitrevpermute-fiber-count-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact fiber-count statement for the pinned CompPoly NTT input permutation, proved the forced-prefix/free-tail bijection in Lean 4.36.0 from the upstream width bound and involution, and verified locally with lean --trust=0; axioms are only propext, Classical.choice and Quot.sound. AI-assisted formalization."
+  },
+  "limitations": "Finite coefficient field and lengths m >= D.n only: for infinite R the same forced-prefix/free-tail description holds entrywise, but the cardinal is not a natural-number power, and lengths below the domain size have fibers cut by the zero padding in getD, which are not counted here. Butterfly stages after the input permutation and any proximity or folding error bound are separate statements about the stages applied to this starting array."
+}
