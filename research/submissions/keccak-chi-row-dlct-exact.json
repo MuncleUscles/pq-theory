@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi row differential-linear exact spectrum {0,16,32}, census 61/870/30 (formal)",
+  "claim": "Core-only Lean 4.36 (imports []): a chi row is a 5-bit word, chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) indices mod 5 (FIPS 202 section 3.2.4), defined once via rot/chi/par/cnt let-bindings inside the statement itself, with no candidate-defined declarations (compact encoding after the 2026-12-24 checker verdict that the fully inlined statement exceeded the 32768-byte canonical pilot limit; same theorem, same census). For nonzero input difference a and nonzero output mask m, the differential-linear count of inputs x in 0..31 whose masked output difference m AND (chi x xor chi (x xor a)) has even parity takes only the values 0, 16 and 32: there is no partial differential-linear bias at row level, every pair is either deterministic (count 0 or 32) or exactly balanced (count 16). The exact census over all 961 ordered pairs is 61 pairs with count 0, 870 with count 16, and 30 with count 32, proved by kernel decision. This is the row-level DLCT input that differential-linear trail accounting for T2 consumes: a chi row contributes either a deterministic parity relation or none, never a fractional correlation.",
+  "novelty": "Credited chi-row work on this track covers single-differential uniformity (PR #14, duplicate of the earlier draft), the joint two-differential kernel spectrum 750/120/60, truncated differentials, weight leakage, rotation symmetry and circulant complete mappings; boomerang census is on keccak-proving and inverse-chi differential-linear was closed PR #2231 with spectrum {0,8,12,16,20,24}. None states the forward chi-row differential-linear table: the exact spectrum {0,16,32} with census 61/870/30 over all 961 ordered nonzero difference/mask pairs, i.e. the absence of any partial DL bias in the forward direction, in contrast to inverse chi. Searched credited slugs and open PR titles on 2026-12-21 for DLCT, differential-linear and chi spectrum; no forward DLCT census found. The mathematics is a finite census formalized core-only, grouped as one theorem.",
+  "prior_art": [
+    {
+      "reference": "FIPS 202, SHA-3 Standard, section 3.2.4 (chi step mapping)",
+      "relationship": "Defines chi; this contribution formalizes its row differential-linear table, it does not claim the classical definition as new."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #14, Keccak chi-row differential uniformity 8",
+      "relationship": "Single-differential DDT bound; it does not compute masked-parity differential-linear counts or their census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory closed PR #2231, inverse-chi differential-linear spectrum {0,8,12,16,20,24}",
+      "relationship": "Inverse direction, which has partial biases; the forward chi DLCT proved here has none, spectrum exactly {0,16,32}."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited keccak-chi-joint-differential-spectrum",
+      "relationship": "Joint two-differential kernel sizes 1/2/4; a different observable from masked output parity under one difference."
+    }
+  ],
+  "research_direction": "T2 Keccak differential trail weight bounds: exact chi-row differential-linear foundation",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "FIPS 202 SHA-3 Standard",
+        "relationship": "Section 3.2.4 defines the chi step mapping whose row DLCT is formalized here.",
+        "priority_evidence": "FIPS 202 published 2015, long before this submission; chi formula is classical.",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-21: credited pq-theory submission slugs (717) grepped for DLCT, differential-linear, boomerang and chi spectrum; open PR titles on base research screened; closed inverse-chi DL PR #2231 and credited joint-differential spectrum distinguished. Census first computed by exhaustive enumeration outside Lean, then formalized core-only and kernel-checked; enumeration is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published DLCT tables is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-row-dlct-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-row-dlct-exact.json --lean (imports [], self-contained Lean 4.36 source, kernel decision)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x860D4c13540f17A3Af9f65D65Ca001048152FfDd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Searched prior art, selected the forward chi-row DLCT census after finding the chi differential draft duplicated PR #14, computed the census by enumeration, wrote the baseline-only Lean statement with the chi bitwise formula written out, and verified locally with Lean 4.36.0 --trust=0 (axioms: propext only). AI-assisted."
+  },
+  "limitations": "Row-level foundation only: it does not prove any multi-round differential or differential-linear trail bound, does not treat theta/rho/pi/iota or the full 1600-bit state, and the census is a finite kernel decision over 961 pairs rather than a structural classification of the 91 deterministic pairs. Credit, if any, is for the exact forward DLCT spectrum and census that T2 differential-linear accounting can cite."
+}
