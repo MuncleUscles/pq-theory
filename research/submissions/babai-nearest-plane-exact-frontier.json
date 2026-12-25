@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact Babai nearest-plane frontier - CVP decoding succeeds iff Gram-Schmidt error coefficients lie in [-1/2,1/2) (formal)",
+  "claim": "Contribution.babai_nearest_plane_exact_frontier proves the exact success frontier of Babai's nearest-plane algorithm for lattice CVP / bounded-distance decoding on Summit T1. Work in Gram-Schmidt coordinates: a : Fin n -> Fin n -> R is upper triangular (a i j = 0 for j < i, diagonal a i i != 0 the Gram-Schmidt lengths up to sign), c : Fin n -> Z is the true lattice coefficient vector, and e : Fin n -> R is the error, so the target coordinates are sum_j a i j c j + e i. Nearest plane processes coordinates from last to first: Y i is the rounding of the residual (target_i - sum_{j>i} a i j Y j) / a i i. The theorem proves this output Y exists and is unique, and Y = c if and only if every normalised Gram-Schmidt error coefficient satisfies -1/2 <= e i / a i i < 1/2 - the exact half-open frontier, endpoint -1/2 included and +1/2 excluded by the rounding tie rule. In particular |e i| < |a i i|/2 for all i (error inside half the shortest Gram-Schmidt length, the bounded-distance decoding radius) always decodes correctly, and correct decoding forces |e i| <= |a i i|/2 for all i. Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-25: local contrib-pq-theory/research/submissions (309 records) has no Babai, nearest-plane, CVP or Gram-Schmidt decoding record; slug absent. GitHub search (gh.py /search/issues, open+closed) on MuncleUscles/pq-theory: 'Babai' 0, 'CVP' 0, 'SVP' 0, 'triangular lattice' 0, 'nearest plane' only unrelated T5/T2 items, 'Gram-Schmidt' only a compressed-oracle Gram law. Nearest lattice prior: #893 Construction A shortest norm, #939 Thue's lemma, #3112/#769 LWE noise/decryption frontiers, and the open #3559 SIS ternary-kernel counting frontier - none states or proves when nearest-plane CVP decoding recovers the true coefficient vector. The exact iff frontier -1/2 <= e i / a i i < 1/2 for every Gram-Schmidt coordinate, with existence and uniqueness of the nearest-plane output and the half-Gram-Schmidt-length bounded-distance radius, is the contribution here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/893",
+      "relationship": "Closed: Construction A lattice exact shortest squared norm min(4,d) and dual. Shortest-vector geometry of a code lattice; here the Babai nearest-plane decoding algorithm and its exact success frontier in Gram-Schmidt coordinates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/939",
+      "relationship": "Closed: Thue's lemma, short nonzero congruence in every large box. Existence of a short lattice-style vector; here exact recovery of a planted coefficient vector by successive rounding, iff every normalised error coefficient lies in [-1/2,1/2)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3112",
+      "relationship": "Closed unmerged: LWE homomorphic noise-budget exact frontier. Noise budget for LWE decoding; here lattice CVP bounded-distance decoding via nearest plane, with radius half the Gram-Schmidt lengths and a sharp half-open endpoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/769",
+      "relationship": "Closed: Regev LWE decryption correctness. Scheme decryption correctness; here the general nearest-plane algorithm on any triangular Gram-Schmidt system, with existence, uniqueness and the exact iff success condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3559",
+      "relationship": "Open: exact SIS frontier, binary collisions weigh ternary kernel vectors. SIS solution existence/counting for an additive map; here CVP decoding of a planted lattice point, a different lattice problem with no kernel counting."
+    }
+  ],
+  "research_direction": "T1 post-quantum foundations: exact Babai nearest-plane CVP decoding frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/893",
+        "title": "Summit T5: Construction A lattice of a binary linear code - exact shortest squared norm min(4,d), dual (1/2)Lambda_A(C-perp), index 2^(n-k)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Lattice geometry background on this track; the present result is the algorithmic CVP counterpart, nearest-plane decoding in Gram-Schmidt coordinates.",
+        "priority_evidence": "Closed PR #893 on MuncleUscles/pq-theory, checked 2026-12-25."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3112",
+        "title": "Summit T1: LWE homomorphic noise-budget exact frontier, decode iff noise in budget, k-fold growth sharp, centred representative unique",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Exact decoding-budget framing background; here the budget is per Gram-Schmidt coordinate with the sharp half-open interval [-1/2,1/2).",
+        "priority_evidence": "Closed PR #3112 on MuncleUscles/pq-theory, checked 2026-12-25."
+      }
+    ],
+    "discovery_basis": "In Gram-Schmidt coordinates the lattice basis is upper triangular, so nearest plane is back-substitution with rounding from the last coordinate. If all higher coordinates are recovered correctly, the residual at coordinate i is exactly c i + e i / a i i, which rounds to c i iff -1/2 <= e i / a i i < 1/2. Descending induction gives sufficiency for all coordinates at once; necessity is immediate since output c forces every residual equation to hold with the true higher coordinates. Existence and uniqueness of the output follow by the same descending recursion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/babai-nearest-plane-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/babai-nearest-plane-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Stated in Gram-Schmidt coordinates: a is an arbitrary upper-triangular real system with nonzero diagonal (a i i the signed Gram-Schmidt lengths), not an explicit basis of vectors with an inner product, and no LLL reduction quality, approximation factor, hardness or quantum claim is made. The half-open endpoint asymmetry is the Mathlib round tie rule (round x = floor (x + 1/2)); with the opposite tie rule the interval mirrors. Exact real arithmetic only - no floating-point or finite-precision analysis."
+}
