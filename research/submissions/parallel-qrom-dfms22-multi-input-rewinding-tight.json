@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Universal n-Input Parallel-QROM Measure-and-Reprogram (DFMS22) and Generalized k-Special-Soundness Quantum Rewinding with Exact Sharpness",
+  "claim": "Proves two unified post-quantum Fiat-Shamir and interactive-proof extraction theorems in VCVio@27feb655 / QuantumFoundations@5ecbeec2 (theorem `ParallelQromDfms22RewindingTight.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Universal n-input Parallel-QROM Measure-and-Reprogram (`DFMS22` in `MAXDEPTH`): for any `n >= 1`, finite `[Nonempty X]`, `[AddCommGroup Y]`, arbitrary `LocalSig`, adaptive variable-width `d`-round `Q`-point program `prog : QuantumComp L (qromBatchSpec X Y) W A`, mixed input `ρ : SubState A`, output map `out : (Σ B, W B) -> (Fin n -> X) × Z`, and predicate `V`, there exists a universal `n`-stage online reprogramming simulator `(T, p₀, stage, idx, commit, fin, evalS)` (independent of `H₀, x, Θ, V`, preserving `(d, Q)` bounds in every stage) that adaptively commits and reprograms `n` oracle slots `(idx r p', commit r p')` to `Θ (idx r p')` via `reducedPost` and satisfies BOTH the pointwise bound `Pr[prog^{H₀[x ↦ Θ]} outputs (x, z) ∧ V x Θ z] <= (2Q + 1)^(2n) * evalS_n(H₀, Θ)` (for every `H₀`, injective `x : Fin n -> X`, and `Θ : Fin n -> Y`) AND the uniform-oracle bound `E_H[Pr[prog^H outputs injective x ∧ V x (H ∘ x) z]] <= (2Q + 1)^(2n) * E_{H₀, Θ}[evalS_n(H₀, Θ)]`, with every output coordinate `(i, x i)` recorded in the simulator's reprogramming log; (2) Generalized `k`-special-soundness quantum rewinding for arbitrary `k >= 1` and mixed ensembles: for any finite `B`, `[Nonempty Y]`, projective measurement family `(P Θ)_{Θ ∈ Y}`, and convex mixture `(w_i, ψ_i)` (`‖ψ_i‖^2 <= 1`) with average acceptance `p = ∑_i w_i * |Y|⁻¹ ∑_Θ ‖P_Θ ψ_i‖^2`, sequential `k`-fold projection satisfies `rawExtProb >= p^(2k - 1)` and distinct-challenge `k`-extraction satisfies `distinctExtProb >= p^(2k - 1) - C(k, 2) * (p / |Y|)`; moreover, for every `k >= 1` and `p ∈ [0, 1]`, an explicit unit-vector and projective-family witness on `Option Y` attains `accProb = p` and exact `distinctExtProb = (|Y|.descFactorial k / |Y|^k) * p^(2k - 1)`.",
+  "novelty": "Lifts `DFMS22` multi-input quantum measure-and-reprogram from single-query sequential QROM to full adaptive variable-width parallel-QROM (`qromBatchSpec` / `MAXDEPTH`, handling multi-hit width-`k` batches and arbitrary slot collisions) with the exact `(2Q + 1)^(2n)` factor, and pairs it with generalized `k`-special-soundness mixed-ensemble quantum rewinding and its exact sharpness witness. New proof steps: (i) a `(2Q + 1)^n`-indexed block-PSD multi-input telescoping invariant `block_psd_dfms_multi` over `Idx Q n = Fin n -> Option (Fin Q × Bool)` that tracks exact per-slot hit sets inside variable-width batches (`sum_slotStepMat_fiber`, `weightedSum_batchStep`) without unrolling width-`k` batches into sequential rounds; (ii) a `(d, Q)`-preserving `n`-stage online splitting simulator (`SimLeaf`, `splitAtStep`, `contMass_mid_ge`) supporting arbitrary adaptive schedules and slot collisions; (iii) operator-convexity pinching iteration `pinchMap_iter_ge_avgProj_pow` proving `p^(2k - 1)` for arbitrary `k >= 1` and mixed states via Jensen, plus the collision-union bound `C(k, 2) * p / |Y|` and rank-1 `Option Y` sharpness witness.",
+  "prior_art": [
+    {
+      "reference": "J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2022, 'Online-Extractability in the Quantum Random-Oracle Model' / DFMS22)",
+      "relationship": "Establishes n-input sequential-QROM measure-and-reprogram with factor `(2q + 1)^(2n)` on paper. This PR gives a machine-checked, 0-self-def formalization lifted to adaptive variable-width parallel-QROM (`MAXDEPTH`) over VCVio with exact `(2Q + 1)^(2n)` loss."
+    },
+    {
+      "reference": "D. Unruh (EUROCRYPT 2012); J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2019 / EUROCRYPT 2022)",
+      "relationship": "Establishes 2-special-soundness (`p^3`) and generalized k-special-soundness (`p^(2k - 1)`) quantum rewinding on paper. This PR proves the mixed-ensemble `k >= 1` rewinding lower bound `p^(2k - 1) - C(k, 2) * p / |Y|` and its exact `(|Y|.descFactorial k / |Y|^k) * p^(2k - 1)` sharpness witness."
+    }
+  ],
+  "research_direction": "Summit T2 multi-input parallel-QROM measure-and-reprogram (DFMS22) and k-special-soundness quantum rewinding with exact sharpness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized directly in VCVio@27feb655 / QuantumFoundations@5ecbeec2 to supply the multi-input parallel-QROM measure-and-reprogram and k-fold quantum rewinding foundations for multi-round Fiat-Shamir and post-quantum proof systems."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-dfms22-multi-input-rewinding-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-dfms22-multi-input-rewinding-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromDfms22RewindingTight.result has statement_hash ddb3ff5a32a946e5b5fed2315fab6cc47146b7e04638eaeadcba3b40d80f34bc, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the n-input parallel-QROM measure-and-reprogram theorem, the generalized k-special-soundness mixed-ensemble rewinding bound and sharpness witness, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The multi-input measure-and-reprogram bound requires the n reprogrammed input points `x : Fin n -> X` to be pairwise distinct (`Function.Injective x`) and incurs the standard DFMS22 factor `(2Q + 1)^(2n)` in total oracle points `Q`. The k-fold rewinding bound is stated for projective measurement families `(P Θ)_{Θ ∈ Y}` with uniform challenge distribution over finite `[Nonempty Y]`."
+}
