@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Stinespring minimal environment exact - env dim = rank(choi), no smaller dilation, r+1 witness, trace-defect stability bound (formal)",
+  "claim": "SELECTED THEOREM `MinEnv.result`. Differentiator first: this closes the minimality limitation of merged #3428 (credited 900 points), whose limitations state verbatim: \"The environment basis is the sufficient, possibly nonminimal B x A of the upstream dilation; this does not claim a minimal environment dimension, a rank formula, or a quantitative stability bound for approximately CP or approximately TP maps, and adding any of those would be a separate increment.\" Upstream QuantumFoundations.MatrixMap.Kraus (pinned 5ecbeec2) likewise records under 'Not covered': \"Minimality. The environment B x A and the |A| * |B| Kraus operators are sufficient, possibly nonminimal; the Kraus rank is not defined.\" Here, for finite registers A and B and a channel Phi (pinned Quantum.MatrixMap.IsCP and IsTP), with r = rank (Quantum.MatrixMap.choi Phi): (1) an isometric Stinespring dilation exists with environment exactly Fin r: Phi = traceRight B (Fin r) o conj S, S^H * S = 1; (2) no dilation at all, isometric or not, exists with a finite environment E of cardinality below r: every S with Phi = traceRight B E o conj S has r <= |E|, so r is the exact minimal environment dimension and the Kraus rank; (3) a nonminimal isometric dilation with environment Fin (r+1) always exists, so the bound in (2) is not an artifact of a unique environment size; (4) quantitative stability: for every finite E, every operator S and every input rho, the trace defect of the dilation form obeys |tr((traceRight B E o conj S) rho) - tr rho| <= sum_{a,a'} |(S^H * S - 1) a a'| * |rho a' a|, so approximately isometric S gives an approximately trace-preserving dilation with an explicit entrywise rate, and exactly isometric S gives defect zero. Mechanism, in neither parent: spectral factorization of the positive semidefinite Choi matrix restricted to its nonzero eigenvalues (rank = number of nonzero eigenvalues) yields Kraus operators indexed by Fin r; conversely the Choi matrix of any dilation factors as V * V^H through its environment, bounding its rank by the environment cardinality; the stability bound is the exact defect identity tr defect = tr((S^H * S - 1) * rho) estimated entrywise. Root statement is let-bound in r over pinned QuantumFoundations and Mathlib symbols only, no candidate-defined declaration. Audit criterion: the four quantified statements as stated.",
+  "novelty": "Checked live 2026-12-25 in pq-theory: 340 open research-base PR titles contain no stinespring, minimal-environment or dilation item (nearest: #3684 qubit Pauli Choi PSD frontier and #3600 Kraus-weight frontier, different objects); research tree (1776 paths, not truncated) contains exactly one stinespring/dilation slug, merged #3428 stinespring-dilation-channel-exact-frontier, one kraus slug (basis-read-kraus-gram-frontier, compressed-oracle blocks), no choi slug except two-user-sponge-block-choice, and this slug is absent. Author open PRs are #3602 (three-variable product centre) and #3625 (multi-coordinate stuck-at), different families; cap 2/3.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3428",
+      "relationship": "Merged Stinespring dilation channel exact frontier (CP and TP iff isometric dilation with environment B x A), credited 900 points. Its limitations state verbatim that it does not claim a minimal environment dimension, a rank formula, or a quantitative stability bound. This closes all three: minimal environment dimension equals rank(choi Phi) exactly, with a nonminimal r+1 witness and an entrywise trace-defect stability bound for arbitrary S."
+    },
+    {
+      "reference": "QuantumFoundations.MatrixMap.Kraus (pinned 5ecbeec2), module doc 'Not covered'",
+      "relationship": "Upstream states minimality is not covered and the Kraus rank is not defined; it proves existence of Kraus operators indexed by B x A and the Stinespring form, plus choi_sum_conj_apply and eq_sum_conj_krausOfFactor used here. It gives no rank formula, no lower bound on environment size, and no stability bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3684",
+      "relationship": "Open qubit Pauli channel Choi frontier (PSD iff weights nonnegative). Single-qubit Pauli family, no Stinespring environment dimension or rank formula for general channels."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: exact minimal Stinespring environment dimension (Kraus rank) and quantitative trace-defect stability.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3428",
+        "title": "T1 Stinespring dilation channel frontier: a matrix map is CP and TP iff it is an isometric Stinespring dilation traced over B x A, 0 hypotheses",
+        "priority_evidence": "Merged #3428 limitations state verbatim: \"The environment basis is the sufficient, possibly nonminimal B x A of the upstream dilation; this does not claim a minimal environment dimension, a rank formula, or a quantitative stability bound for approximately CP or approximately TP maps, and adding any of those would be a separate increment.\"",
+        "relationship": "This closes the minimal-environment, rank-formula and quantitative-stability increments named there.",
+        "authors": [
+          "rmib593193352"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-25 from merged #3428 limitation (credited 900). Spectral factorization of the PSD Choi matrix on nonzero eigenvalues gives Fin(rank choi) Kraus operators; any dilation's Choi factors through its environment giving the matching lower bound; zero-padding gives the r+1 witness; exact defect identity gives the stability bound. Novelty live 2026-12-25: 340 open research titles, zero stinespring/minimal-environment; research tree 1776 paths, one stinespring slug (#3428). Python numeric check: 1285 checks bad 0 (Choi rank vs spectral Kraus count, reconstruction, defect identity and bound on random channels/operators)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-stinespring-minimal-environment-choi-rank-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-stinespring-minimal-environment-choi-rank-frontier.json for static diagnostics; hosted Lean verification of MinEnv.result. Python model check: 1285 checks bad 0 (see provenance). Lean 4.36.0 clean with -DwarningAsError=true in the isolated bundle (imports QuantumFoundations.MatrixMap.Kraus at pinned 5ecbeec2 compiled from source plus Mathlib.Tactic, no import lines in source), zero sorry, axioms [propext, Classical.choice, Quot.sound]; constant audit external=374 bad=[] missing=[] (no foreign _private/match/splitter); statement pp.all 22172 chars, under 32768; triviality probe 4 conjuncts x rfl/simp_all/decide/omega/grind/aesop at 200k heartbeats fallen 0/24."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact minimal Stinespring environment dimension equals Choi rank, with nonminimal witness and trace-defect stability bound, closing the minimality limitation of merged #3428."
+  },
+  "limitations": "Finite registers with DecidableEq; environment in the lower bound and stability clauses is a finite type in Type (the minimal and padded dilations use Fin r and Fin (r+1)). Stability is the trace defect only, entrywise in the isometry defect S^H * S - 1; no diamond-norm or CP-defect bound for approximately CP maps, and no uniqueness-up-to-isometry of minimal dilations, is claimed. Novelty is live open-title plus research-tree search 2026-12-25, not a full-text search of every open PR body."
+}
