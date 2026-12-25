@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.VC.Merkle.Online"
+  ],
+  "theorem": "result",
+  "dependencies": [],
+  "source": "open Quantum OracleSpec SaltedMerkle\nopen scoped ENNReal\n\n/-- Global root-set cardinality cap across all commitment indices and joint monotonicity of\n`SaltedMerkle.merkleOnlineError` in query count and weight over salted Merkle recording. -/\ntheorem result :\n    (∀ {Y : Type} [LinearOrder Y] {k : ℕ} (tic : TpIC k Y),\n      (∑ j : Fin k, (onlineRoots tic j).card) ≤ tic.1.len) ∧\n    (∀ {N t₁ t₂ : ℕ} {w₁ w₂ : ℝ≥0∞},\n      t₁ ≤ t₂ → w₁ ≤ w₂ → merkleOnlineError N t₁ w₁ ≤ merkleOnlineError N t₂ w₂) := by\n  refine ⟨?_, ?_⟩\n  · intro Y _ k tic\n    classical\n    unfold onlineRoots\n    split_ifs with hinj\n    · calc ∑ j : Fin k, ((Finset.univ.filter fun i : Fin tic.1.len => (tic.2 i).1 = j).image fun i => (tic.2 i).2).card\n          ≤ ∑ j : Fin k, (Finset.univ.filter fun i : Fin tic.1.len => (tic.2 i).1 = j).card :=\n            Finset.sum_le_sum fun _ _ => Finset.card_image_le\n        _ = (Finset.univ : Finset (Fin tic.1.len)).card := by\n            rw [← Finset.card_biUnion]\n            · congr 1; ext i; simp\n            · intro j₁ _ j₂ _ hne\n              change Disjoint _ _\n              rw [Finset.disjoint_left]\n              intro i h1 h2\n              exact hne ((Finset.mem_filter.mp h1).2.symm.trans (Finset.mem_filter.mp h2).2)\n        _ = tic.1.len := by simp\n    · simp\n  · intro N t₁ t₂ w₁ w₂ ht hw\n    unfold merkleOnlineError\n    apply min_le_min le_rfl\n    refine ENNReal.div_le_div_right ?_ _\n    gcongr\n"
+}
