@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 WHIR affine-fold survival spectrum exact: distinct transcripts agree on 0, q-1, q, 2q-1 or 2q challenges, evasion at most 2/q (formal)",
+  "claim": "A false WHIR affine-fold transcript survives a uniform challenge pair with probability at most 2/|F|, and the exact surviving-challenge count of two distinct transcripts over a finite field of size q is one of 0, q-1, q, 2q-1 or 2q, with every value attained. Contribution.result proves this exact survival spectrum in Lean 4.36.0 against the pinned ArkLib@08dd9464 declarations Whir.AffineMsg and Whir.affineFoldValue, the value Whir.affineUpdateClaim installs in the folded claim: for distinct transcripts (sigma, U) and (tau, V), (1) the number of challenge pairs (alpha, beta) with affineFoldValue sigma alpha beta U = affineFoldValue tau alpha beta V lies in {0, q-1, q, 2q-1, 2q}; (2) the cap 2q is attained if and only if the c-components of U and V agree (U.c0 = V.c0 and U.c1 = V.c1) and the beta = 0 slice already agrees at exactly two challenges alpha; (3) every one of the five spectrum values is attained by explicit distinct transcripts, so no value can be removed and the 2/q evasion cap is sharp; (4) the evasion probability, the count divided by q^2, is at most 2/q. The proof decomposes the fold-value difference as A alpha + beta * B alpha with A quadratic and B affine, counts the beta-fibres exactly, and bounds the roots of A by two. Zero custom definitions occur in the root statement.",
+  "novelty": "New exact surviving-challenge spectrum for the pinned WHIR affine folding round. Upstream ArkLib proves the affine round claim-sound through a private counting bound (affine_count: at most 2|F| surviving challenge pairs) and states no public count, no spectrum, no sharpness and no equality case; the credited transcript-binding result determines the transcript from agreement at every challenge and explicitly leaves the quantitative surviving-challenge count as a separate statement. Ours is that quantitative statement, sharpened to the exact five-value spectrum {0, q-1, q, 2q-1, 2q} with attainability of every value and an exact characterisation of the cap 2q (c-components agree and the beta = 0 slice has exactly two agreements), so the evasion probability 2/q is best possible and the next level below the cap is exactly (2q-1)/q^2. Nearest credited WHIR work prices batching evasion over seed schedules and quotient-constraint multiround soundness, neither of which counts the surviving challenges of two affine-fold transcripts. Collision check 2026-12-26: 893 credited research-branch submission slugs scanned (only three whir slugs: transcript-binding, batch-evasion, quotient-constraint; proposed slug absent); GitHub search over open and closed PRs for affineFoldValue, AffineMsg and affineUpdateClaim returned no competing count statement, and the nearest neighbours were read in the original and are disclosed in prior_art. The root statement contains zero custom definitions and is anchored directly to Whir.affineFoldValue.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/FoldingRound/Affine.lean (Whir.AffineMsg, Whir.affineFoldValue, Whir.affineUpdateClaim, private affine_count, FoldingRound.affine_claimSoundness)",
+      "relationship": "Pinned upstream round and its private bound: at most 2|F| surviving pairs, used only inside claim soundness. It states no exact count, no five-value spectrum, no attainability and no equality case for the cap. Ours proves exactly those, publicly, on affineFoldValue itself."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-affine-fold-transcript-binding",
+      "relationship": "Determination law: agreement at every challenge pair iff claim values and messages are equal (field with a third challenge). Its limitations explicitly leave the quantitative surviving-challenge count as a separate statement. Ours is that count: the exact spectrum, sharpness of every value, and the cap equality case, over every finite field including q = 2 where determination fails."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-batch-evasion-floor-exact-frontier",
+      "relationship": "Batching evasion floor (q^(t-1)-1)/(q^t-1) over seed schedules with reachable error vectors. Different quantity: schedule evasion, not the surviving challenges of two affine-fold transcripts; no affineFoldValue count appears there."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-quotient-constraint-folding-multiround-soundness",
+      "relationship": "Multiround quotient-constraint soundness of WHIR folding. It does not count surviving challenge pairs of a single affine round or characterise when the 2q cap is attained."
+    },
+    {
+      "reference": "pq-theory credited rs-scalar-combiner-error-exact-line-condition",
+      "relationship": "Exact MCA error (1+floor(e/(s+1)))/q of the RS scalar combiner with loss s below a line condition. A proximity-gap error for Reed-Solomon codes, not the transcript-survival count of the WHIR affine round; the affine combiner case is left untreated there and is different from the present fold-value count."
+    },
+    {
+      "reference": "pq-theory credited t5-rs-general-epspg-exact-threshold-necessity",
+      "relationship": "Exact epsPg min(q-1,e+1)/q for Reed-Solomon codes in a radius regime. Proximity-gap error of a code, not claim soundness of a folding round; no AffineMsg or affineFoldValue quantity appears."
+    },
+    {
+      "reference": "CWYZ26 / ACFY24 WHIR affine combiners (cited in pinned ArkLib Affine.lean)",
+      "relationship": "Paper-level affine folding round and its soundness error 2/|F|. The papers state the cap, not the exact finite-field spectrum of surviving counts, its attainability at every value, or the c-component equality characterisation proved here in Lean."
+    }
+  ],
+  "research_direction": "Summit T5: WHIR affine folding round claim-soundness surviving-challenge count over pinned ArkLib",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-26 over 893 credited research-branch slugs, open and closed PR search (affineFoldValue/AffineMsg/affineUpdateClaim no competing count), nearest neighbours read in the original including credited transcript-binding limitations naming the quantitative surviving-challenge count as a separate statement. Milestone routes assessed first: the 11 Wave 2 T1/T5 milestones are research-grade, foldingMcaError has 16 competing PRs, so a non-milestone exact consequence quantity on the T5 ladder was chosen."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-affine-fold-survival-spectrum-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-affine-fold-survival-spectrum-exact.json with the pinned pq-theory config and protocol tools; the bundle imports ArkLib.ProofSystem.Whir.FoldingRound.Affine plus narrow Mathlib modules, theorem Contribution.result, Lean 4.36.0, axioms propext/Classical.choice/Quot.sound. Local verification used a verbatim stub of Whir.AffineMsg/affineFoldValue with the pinned Mathlib; the real pinned import is checked by hosted Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the exact surviving-challenge spectrum of the pinned WHIR affine fold (five values, all attained, cap equality iff c-components agree and the beta=0 slice has exactly two agreements, evasion probability at most 2/q), proved it by the A alpha + beta B alpha decomposition with exact fibre counting and a quadratic root bound, with zero custom definitions in the root statement, and collision-checked it against credited, open and closed work."
+  },
+  "limitations": "Single affine round, finite field, distinct transcripts (sigma, U) != (tau, V) at the affineFoldValue level; the pre-challenge shift theta of affineUpdateClaim is absorbed into sigma, so the same spectrum holds for updated claim values with distinctness read on (value, message). It does not reprove the round's MCA bound or multiround soundness, and the spectrum is for uniform challenge pairs (alpha, beta), not restricted challenge sets."
+}
