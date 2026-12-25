@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact first-query answer law of both CM26 compressed-permutation oracles is the random-function law, not the permutation law (formal)",
+  "claim": "Proves `cm26_first_query_random_function_law` over the pinned VCVio#1547 constants `cpSwapForward`, `cpPermForward`, `PermDatabase.empty`, `compressedPermRuntime`, `SimulatesQRPM` and QuantumFoundations' `oracleUnitary` (VCVio@27feb655, module VCVio.Quantum.Oracle.Permutation.Compressed). Write `N = |S|` for a finite additive group `S` and `∅ = PermDatabase.empty`. The conjunction:\n(S) swap oracle of Carolan–Majenz Def. 3.6, fresh query: for all `x y v w : S`, `Σ_D cpSwapForward S ((x, some v),D) ((x, ⊥),∅) · conj cpSwapForward S ((y, some w),D) ((y, ⊥),∅)` is `[v = w]/N` if `x = y` and `1/N²` if `x ≠ y` (the random-function law `E_f[f x = v][f y = w]`; a permutation gives `0` at `x ≠ y, v = w`); the proof establishes the full swap Gram law for every input;\n(A) first-query law of the additive variant, forward port: for all `a b c d : S × S`, `Σ_D cpPermForward S (a,D) (c,∅) · conj cpPermForward S (b,D) (d,∅)` equals `[a.1 = c.1 ∧ b.1 = d.1]` times `[a.2 − c.2 = b.2 − d.2]/N` when `c.1 = d.1` and `1/N²` when `c.1 ≠ d.1`;\n(B) for every nontrivial additive character `χ : AddChar S ℂ` and `ψ(x,y) = χ(y)/N`: `Σ_D |Σ_{a,c} conj ψ(a) · cpPermForward S (a,D) (c,∅) · ψ(c)|² = 1/N`;\n(C) runtime level: if `1 < |S|`, then for every `κ : ℕ → ℝ≥0∞`, `SimulatesQRPM S (compressedPermRuntime S) κ → ∀ t ≥ 1, 1/N ≤ κ t` (witness: the `QComp` over `qrpmSpec S` that makes one forward call on `ψ` and measures `{|ψ⟩⟨ψ|, 1 − |ψ⟩⟨ψ|}`, `IsTotalQueryBound 1`; it accepts with probability exactly `1/N` against `compressedPermRuntime S` and `0` under `qrpmEvalDistMap`, a nontrivial character existing by Pontryagin duality);\n(P) for the same `χ, ψ` and every permutation `π`: `Σ_{a,c} conj ψ(a) · oracleUnitary π a c · ψ(c) = 0`;\n(D) rank-one Gram discrepancy bound: if `1 < |S|`, for all `θ, φ : S × S → ℂ` with `Σ|θ|² ≤ 1`, `Σ|φ|² ≤ 1`: `Σ_D |Σ_{a,c} conj θ(a) · cpPermForward S (a,D) (c,∅) · φ(c)|² − (1/N!) Σ_π |Σ_{a,c} conj θ(a) · oracleUnitary π a c · φ(c)|² ≤ 1/N`. With (B) and (P), the two first-query rank-one Gram forms (the CM26 additive oracle and the uniform permutation average) differ by exactly `1/N`, a rank-one difference attained at `ψ`.\n(A) is the complete reduced one-query law (the bundle proves the same closed form for the inverse port `cpPermInverse`, `inv_gram`); it is the random-function law `E_f[f c.1 = a.2 − c.2][f d.1 = b.2 − d.2]`, not the permutation law. Proof: column formulas from the empty table, the Gram of the compression columns, the flip, `Σ_v χ(v) = 0`, a generic one-call evaluation against any runtime with a conjugation step, and for (D) centered shift correlations, Cauchy–Schwarz and the counts `(N−1)!`, `(N−2)!`. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "Upstream VCVio#1547 proves only structural facts about the CM26 oracle (unitarity, involution, flip symmetry, single-edge size growth) and states the Carolan–Majenz simulation bound `cm26SimError N q = min 1 (120q/√(N−q+1) + q(q+1)/(N−2q+1))` and `SimulatesQRPM` with no theorem about how the oracle actually answers. This record gives the law of the first query of both pinned CM26 oracles — the swap oracle `cpSwapForward` of the paper's Def. 3.6 (fresh queries) and the additive variant `cpPermForward`/`cpPermInverse` used by `compressedPermRuntime` (all input states, both ports): it is exactly the random-function law, not the permutation law, so the defect lies in the construction itself, not in the additive adaptation. Consequently the additive oracle's first-query answer law already departs from the permutation law: the first-query Gram form differs from it by exactly 1/N (a rank-one difference). Czajkowski (ePrint 2021/192, Thm 15) gives the Θ(1/N) one-query random-function/permutation gap (≤ 1/(N−1), example 1/(2(N−1))); (B)/(D) give the exact rank-one value 1/N, above that example for N > 2, and the formal transfer to CM26. Closest record: merged #2167 (two-query laws: basis-input round trip and distinct-input collision 2/N², hence lower bounds at q = 2). This record is a different fact on the same oracle: the full one-query law (all input states, Gram form, both ports) and a q = 1 separation, which #2167's basis-input experiments cannot see (on basis inputs one query of either oracle returns a uniform answer). Search 2026-12-18 08:5xZ over pq-theory PR titles (CM26, Carolan, compressed permutation, one query, first query, simulation) and PR bodies (`cpPermForward`, `SimulatesQRPM`): only #2167.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+      "relationship": "Defines `compressPermAt`, `cpPermForward`, `cpPermInverse`, `permFlip`, `cm26SimError` and `SimulatesQRPM`; supplies `compressPermAt_mul_self`, `conjTranspose_compressPermAt` and `erase_eq_of_compressPermAt_ne_zero`, used in the proof."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Permutation/Database.lean",
+      "relationship": "Defines `PermDatabase`, `empty`, `ofPerm`, `lookup`, `erase`, `insert`, `symm`."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2167",
+      "relationship": "Merged: exact two-query basis-input laws of the same oracle (round trip, distinct-input collision 2/N²). Disjoint statements; this record is the one-query law and the q = 1 separation."
+    },
+    {
+      "reference": "A. Carolan, C. Majenz, Compressed Permutation Oracles Revisited, arXiv:2609.28469, Def. 3.4–3.6 and Cor. 4.3",
+      "relationship": "Source of the construction and of the simulation bound; the paper bounds the error from above, this record bounds it from below at q = 1."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2021/192, J. Czajkowski, Quantum Indifferentiability of SHA-3, App. A Thm 15",
+      "relationship": "one-query random function vs random permutation advantage ≤ 1/(N−1) for every distinguisher, 1/(2(N−1)) attained; with (A) this bounds every one-query CM26-vs-QRPM test by 1/(N−1); this record gives the exact CM26 first-query law that makes the transfer, an explicit test with exactly 1/N, and the rank-one optimum 1/N, formally"
+    }
+  ],
+  "research_direction": "T1.4 reusable QRPM library: exact behaviour of the pinned compressed permutation oracle",
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Found while computing the post-query database states of `cpPermForward` from the empty table: the Gram matrix of the states `N^{-1/2}|∅⟩ + |x↦v⟩ − N^{-1}Σ_w|x↦w⟩` is that of a random function. The character test and the formal proof were written for this record.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/Quantum/Oracle/Permutation/Compressed.lean",
+        "title": "Two-sided compressed permutation oracle (Carolan–Majenz style)",
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "relationship": "Supplies the oracle studied here.",
+        "priority_evidence": "`cpPermForward := controlled (compressPermAt S) * tableOracle (fun D ↦ D.lookup) * controlled (compressPermAt S)`; module docstring: unitarity, involution laws, flip symmetry and size growth are what is proved."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cm26-first-query-is-random-function.json",
+    "reproduce": "Run `pnp check research/submissions/cm26-first-query-is-random-function.json` (Policy v7, Lean 4.36.0; imports VCVio.Quantum.Oracle.Permutation.Compressed (VCVio@27feb655 with #1547), QuantumFoundations.Pure.State and Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality; no accepted-record dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent found the first-query law, designed the character test, and wrote the proofs and the formalization."
+  },
+  "limitations": "The swap oracle part of the root states fresh (`⊥`) queries only (the full swap Gram law is proved in the bundle as `swap_gram`; the root was trimmed to the 32 KB canonical-statement limit), and the swap inverse port is not stated. (C) instantiates the universe-polymorphic `SimulatesQRPM.{v, w}` at `v = w = 0` (the witness program lives there). Only the first query from the empty database is characterised; from the second query on the oracle is neither a random function nor a random permutation (compare #2167). (D) establishes the exact 1/N rank-one Gram discrepancy without ancilla; general one-query tests (ancilla, POVMs) are bounded by 1/(N−1) on paper via (A) and Czajkowski 2021/192 Thm 15, which is not formalized here, nor the gap to the upper bound 120/√(N−q+1) + … at q = 1."
+}
