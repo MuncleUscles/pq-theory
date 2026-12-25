@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 exact frontier: sponge challenge decoder bias floor 2r(m-r)/(m*256^n), arbitrary decoder, mod-order sharp",
+  "claim": "For pinned CompPoly@ab99722d CanonicalNat challenge decoding from n uniform sponge bytes to a residue type with m = bound F elements, N = 256^n and r = N % m: (1) every decoder D : Vector UInt8 n -> F has l1 distance from uniform at least 2*r*(m-r)/(m*N), an arbitrary-decoder lower bound; (2) the pinned reduce-modulo-order decoder ofBytesModOrder attains the floor exactly; (3) its bias vanishes iff m divides 256^n; (4) the exact bias is at most half the pinned upstream bound bound F / 256^n. Upstream proves only the upper bound tv_ofBytesModOrder_le, with no lower bound, no exact value and no vanishing criterion.",
+  "novelty": "Non-routine component: an arbitrary-decoder lower bound plus sharpness and a vanishing criterion for the pinned CompPoly CanonicalNat challenge decoder, the byte-sponge challenge layer of duplex-sponge Fiat-Shamir. Upstream proves only that ofBytesModOrder is within bound/256^n of uniform in l1 (tv_ofBytesModOrder_le, from the balanced fiber count card_fiber_ofBytesModOrder); it has no lower bound for an arbitrary decoder, no exact bias value and no criterion for zero bias. This result proves every decoder from n uniform bytes to m residues has l1 bias at least 2*r*(m-r)/(m*256^n) with r = 256^n % m, by the supporting line at the two balanced fiber sizes, that ofBytesModOrder attains the floor exactly, that the bias vanishes iff m divides 256^n, and that the exact bias is at most half the upstream bound. Downstream consumer: the per-round codec bias epsilon_cdc of duplex-sponge Fiat-Shamir (ProtocolSpec.Codec.DecoderBias and Deserialize.CloseToUniform in pinned ArkLib), which no challenge decoder can push below this floor at a given byte width. Prior-art search 2026-12-25: pq-theory PR full-text ofBytesModOrder 0, decoder bias 0, DecoderBias 0, CloseToUniform 0, CanonicalNat 0, reduce modulo bias 0; pinned Bias.lean contains only the fiber count and the upper bound. The supporting-line argument is classical; the exact floor, sharpness, vanishing criterion and factor-two improvement for the pinned decoder are the contribution, disclosed as such.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Data/Bytes/Bias.lean",
+      "relationship": "Pinned upstream card_fiber_ofBytesModOrder and tv_ofBytesModOrder_le: balanced fiber sizes and the l1 upper bound bound/256^n for the reduce-modulo-order decoder. This result does not restate those: it lower-bounds the bias of every decoder by 2*r*(m-r)/(m*256^n), proves ofBytesModOrder attains it exactly, gives the vanishing iff m | 256^n, and halves the upstream bound."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/OracleReduction/NARG/FiatShamir/DecoderBias.lean",
+      "relationship": "Pinned ArkLib DecoderBias structure for duplex-sponge Fiat-Shamir codecs, the downstream consumer of the bias floor. It defines the per-round bias bound but proves no lower bound on what any decoder can achieve."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3487",
+      "relationship": "Credited WHIR batching evasion floor on this track (merged 2026-12-25). Different family: batching coefficient schedules versus sponge challenge byte decoding; no shared statement component."
+    }
+  ],
+  "research_direction": "T1 duplex-sponge Fiat-Shamir challenge decoding: exact decoder bias floor for byte-sponge challenges",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Arbitrary-decoder lower bound, sharpness and vanishing criterion for pinned CompPoly CanonicalNat ofBytesModOrder. Prior-art search 2026-12-25: pq-theory PR full-text ofBytesModOrder 0, decoder bias 0, DecoderBias 0, CloseToUniform 0, CanonicalNat 0; pinned Bias.lean has only the fiber count and upper bound. Search limits: GitHub full-text may lag very recent PRs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sponge-challenge-decoder-bias-floor-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, Mathlib pin fc4f59e5: artifact source has no import lines. Locally verified both ways against a verbatim stub of the pinned CompPoly CanonicalNat/Bytes/Bias declarations: declared-imports strength (the artifact Mathlib imports plus the Bias module's public Mathlib imports plus stub) and Mathlib.Tactic strength, lake env lean --trust=0 -DwarningAsError=true exit 0 both, #print axioms Contribution.result = [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide, pp.all rendered root type 5731 bytes. Hosted Lean is the final check of the real pinned import."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdfcaF7fA80a9565FcCE3AC2F3373BB7a8463211a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact bias floor 2*r*(m-r)/(m*256^n) for arbitrary sponge challenge decoders: supporting-line lower bound, sharpness attained by ofBytesModOrder, vanishing iff m | 256^n, and half the upstream bound."
+  },
+  "limitations": "The bias is the l1 distance from uniform of the decoded challenge distribution at a fixed byte width n; a decoder with rejection sampling or variable-length input can beat the floor. Local verification used a verbatim stub for the CompPoly declarations; the real pinned import is checked by hosted Lean. The supporting-line argument is classical."
+}
