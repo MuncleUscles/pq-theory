@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: partial-trace trace-distance contractivity exact frontier - both marginals contract at constant 1, attained on orthogonal product states (formal)",
+  "claim": "Stated over the pinned QuantumFoundations declarations partialTrace₁, partialTrace₂, traceNormH, IsEffect, exists_effect_achieves and effect_trace_le (QuantumFoundations@5ecbeec2, PartialTrace.lean / TraceNorm.lean), Contribution.t1_partial_trace_trace_distance_contractivity_exact_frontier proves exact partial-trace contractivity of trace distance: for every bipartite matrices rho, sigma on Fin (d1*d2) with equal trace (in particular density matrices), both marginals satisfy traceNormH (partialTrace₂ rho - partialTrace₂ sigma) <= traceNormH (rho - sigma) and traceNormH (partialTrace₁ rho - partialTrace₁ sigma) <= traceNormH (rho - sigma), i.e. discarding either register cannot increase trace distance. The proof lifts the Helstrom effect attaining the marginal trace norm to a joint effect E (x) 1 resp. 1 (x) E and uses the pinned pairing identities partialTrace₂_kronecker_one_mul / partialTrace₁_one_kronecker_mul with trace_partialTrace₂ / trace_partialTrace₁. The constant 1 is exact: on two qubits the orthogonal product states diag(1,0,0,0) and diag(0,0,1,0) are density matrices whose first-register marginals diag(1,0), diag(0,1) still have trace norm 2; since the joint trace norm of two density matrices is at most 2, contractivity forces it to be exactly 2 here, so no constant below 1 works in general. Downstream consumer: QROM hybrid / state-restoration arguments control the joint-state distance; this frontier is what licenses transferring that bound to any distinguisher that only sees one register (database register or answer register marginal), with no loss factor, and shows the no-loss factor cannot be improved.",
+  "novelty": "New axis: marginal contractivity with exact constant. The pinned QuantumFoundations library defines partialTrace₁/₂, proves PSD preservation, trace preservation and local pairing identities, and defines traceNormH with Helstrom attainment, but nowhere proves that partial trace contracts trace distance. This submission proves both-register contractivity at constant 1 and exactness via an orthogonal product-state witness whose marginal remains perfectly distinguishable.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations partialTrace₁/₂, partialTrace₁_psd, partialTrace₂_psd, trace_partialTrace₁/₂, partialTrace₂_kronecker_one_mul, partialTrace₁_one_kronecker_mul, traceNormH, exists_effect_achieves, effect_trace_le (QuantumFoundations@5ecbeec2).",
+      "relationship": "Upstream supplies the marginal maps, pairing identities and Helstrom attainment but no contractivity statement; this submission proves both-marginal contractivity and exactness of constant 1."
+    },
+    {
+      "reference": "Closed PR #3001 (bipartite marginals classified by local trace pairings, proof-invalid before merit) and open PR #3631 (partial-trace ancilla erasure iff trace preserving) on MuncleUscles/pq-theory.",
+      "relationship": "Different statements: local-pairing classification and ancilla-erasure characterisation, not trace-distance contractivity of the marginals or its exact constant."
+    }
+  ],
+  "research_direction": "Summit T1 state-restoration/QROM marginal indistinguishability: joint-state hybrid bounds transfer to single-register distinguishers with no loss.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-26 on MuncleUscles/pq-theory: research tree 1808 entries / 900 submission slugs (no partial-trace, contractivity or trace-distance slug; only unrelated qrom-unqueried-partial-credit and t5-grs-partial-coincidence); PR search partialTrace 1 hit closed #3001 (local-pairing classification, proof-invalid pre-merit), contractivity 0 hits, traceNormH 1 hit open #3653 (Fuchs-van de Graaf, different statement), 'partial trace' open #3631 ancilla-erasure iff (different statement). Pinned QuantumFoundations checkout is exactly 5ecbeec2, the config pin, and was used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-partial-trace-trace-distance-contractivity-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [QuantumFoundations.PartialTrace, QuantumFoundations.TraceNorm, QuantumFoundations.KroneckerPSD, QuantumFoundations.ForMathlib.Analysis.Matrix.PosSemidef] (pin QuantumFoundations@5ecbeec2). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved both-marginal trace-norm contractivity by lifting the Helstrom effect to a joint effect, computed the exact orthogonal product-state attainment witness, and verified locally with lean --trust=0."
+  },
+  "limitations": "Finite-dimensional bipartite systems Fin (d1*d2) with the pinned partial-trace convention; equal-trace hypothesis for the contractivity clause (density matrices included). No CPTP-map generalisation, diamond norm, or smooth/approximate variant is claimed."
+}
