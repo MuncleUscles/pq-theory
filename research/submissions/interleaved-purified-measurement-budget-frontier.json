@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 interleaved purified-measurement budget: oracle queries between measurements priced at their own truncation",
+  "claim": "On Summit T1 (reusable compressed-oracle library theorems and permutation commutator bounds), InterleavedPurifiedMeasurement.result proves over pinned VCVio@27feb655 that for a finite list L of steps p = (t_p, pi_p, U_p), where pi_p labels databases, U_p i are unitary ancilla operators, M_p is the purified measurement labelControlled (pi_p on the database) (1 tensor U_p i) and O_p = truncatedOracle X Y t_p tensor 1 is the compressed oracle truncated at that step's own query count t_p, the interleaved composite in which every oracle query is moved past its measurement satisfies ||prod_p (M_p O_p) - prod_p (O_p M_p)|| <= sum_p sqrt(24 * instability pi_p t_p), with each step priced at its own truncation t_p and its own labelling pi_p (labellings may change from step to step, as in an adaptive sequential extractor whose truncation grows between measurements). Since instability is monotone in the truncation, pricing each step at t_p is sharper than pricing the whole sequence at the final truncation. This closes the interleaved-query and adaptive-labelling gap left open by credited #2273, whose sequential budget fixes one truncation for all measurements and has no oracle factors in the composite, and gives the hybrid error budget consumed by sequential extractable-binding and multi-extractable Merkle arguments in which measurements and oracle queries alternate.",
+  "novelty": "Credited #2273 prices a sequence of purified measurements against one fixed truncated oracle O^(t): its composite contains no oracle factors, every instability is evaluated at the same t, and its limitations explicitly state that interleaved oracle queries between measurements (where t would grow) and adaptive labellings depending on earlier outcomes are not treated. Upstream VCVio proves only the one-step commutator bound with constant 24. Neither states the interleaved hybrid bound prod (M_p O_p) versus prod (O_p M_p) with per-step truncations t_p and per-step labellings pi_p; the new obstacle is the hybrid decomposition of the interleaved composite, which must control contractions of both measurement and oracle factors together with the per-step commutator prices. Duplicate searches over credited and open pq-theory records (2026-12-25 corpus, credited 788/open 443) for sequential commutator and purified measurement found only #2273 and open #3379 (hypothesis characterization), and GitHub search for interleaved purified measurement returned no results; nearest neighbours #3413 (single measComm norm) and #3129 (commutator constant) prove different statements.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory #2273 (purified-measurement sequential commutator budget, fixed truncation)",
+      "relationship": "Closest precedent: sequence of measurements against one fixed O^(t), budget sum sqrt(24 instability pi t); limitations explicitly leave interleaved oracle queries with growing t and adaptive labellings untreated, and the composite has no oracle factors."
+    },
+    {
+      "reference": "VCVio@27feb655 one-step purified-measurement commutator bound (constant 24)",
+      "relationship": "Upstream single-step bound l2_opNorm_commutator_purifiedMeasurement_sq_le_twentyFour_mul; no sequential or interleaved composition is stated upstream."
+    },
+    {
+      "reference": "Open pq-theory #3379 (purified measurement hypothesis frontier)",
+      "relationship": "Characterizes when the purified measurement operator is an isometry; no sequential, interleaved or budget statement."
+    }
+  ],
+  "research_direction": "Summit T1: compressed-oracle commutator, interleaved purified-measurement budget",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/27feb655",
+        "title": "VCVio compressed oracle: labelControlled, truncatedOracle, Database.instability, one-step commutator bound",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream compressed-oracle vocabulary and one-step constant-24 commutator bound for the Summit T1 territory; upstream states no interleaved sequential budget.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the live pq-theory open policy; duplicate search over credited/open/closed pq-theory records on 2026-12-25 found no interleaved purified-measurement budget."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2273",
+        "title": "Fixed-truncation sequential budget; interleaved queries and adaptive labellings not treated",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Stated gap this result closes: measurements interleaved with oracle queries at growing truncation and step-dependent labellings.",
+        "priority_evidence": "Limitations text of credited #2273 in the 2026-12-25 corpus snapshot."
+      }
+    ],
+    "discovery_basis": "Credited #2273 fixes one truncation and omits oracle factors; real sequential extractors interleave measurements with queries, so the truncation and labelling change per step and the hybrid price must be charged per step at t_p."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/interleaved-purified-measurement-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/interleaved-purified-measurement-budget-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the interleaved purified-measurement hybrid budget with per-step truncation pricing."
+  },
+  "limitations": "The bound is an operator-norm hybrid price for purified measurements interleaved with truncated-oracle factors; it does not improve the one-step constant 24, does not by itself prove extractable binding or a Merkle multi-extraction bound, and labellings are step-indexed operators (outcome-dependent classical adaptivity inside a step is modelled only through the choice of the step labelling). Truncations t_p are arbitrary per step; no monotonicity of the sequence t_p is assumed or needed."
+}
