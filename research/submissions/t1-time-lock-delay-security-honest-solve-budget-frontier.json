@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 time-lock delay security honest-budget frontier: correct solver wins with advantage 1, DelaySecure iff eps >= 1 at or above solve budget",
+  "claim": "For a pinned VCVio time-lock puzzle that is Correct in the random-oracle model and whose honest solver has online query bound b (rounds and points), the honest solver itself is a two-phase delay adversary with zero preprocessing budget and online budget exactly b whose delay advantage is exactly 1. Consequently, for every preprocessing budget Q and every online budget b' at or above b coordinatewise, DelaySecure Q b' eps holds if and only if 1 <= eps: no nontrivial delay security is possible at or above the honest solve budget, however large the preprocessing allowance, and the threshold eps = 1 is sharp. Delay security is monotone: security at (Q, b', eps) implies security at every smaller preprocessing and online budget and every larger eps.",
+  "novelty": "Upstream VCVio TimeLockPuzzle.lean defines Correct, IsSolveQueryBound, the two-phase delay experiment, delayAdvantage and DelaySecure, and notes informally that meaningful online budgets are below the honest solver's round count, but proves no relation between correctness, the solve budget and delay security. This adds the exact frontier: the honest solver is itself an in-budget delay adversary with advantage exactly 1 (both experiments are readouts of one joint generate-and-solve run against the same oracle, and the delay readout dominates the correctness readout), so DelaySecure at any preprocessing budget and any online budget at or above the solve budget holds iff eps >= 1, with monotonicity in all three parameters.",
+  "prior_art": [
+    {
+      "reference": "VCVio CryptoFoundations/TimeLockPuzzle.lean at pinned VCVio@27feb655 (TimeLockPuzzle, Correct, IsSolveQueryBound, Adversary, delayExperiment, delayAdvantage, DelaySecure)",
+      "relationship": "Upstream defines the puzzle, correctness, budgets and delay security and remarks that meaningful budgets lie below the honest round count, but proves no correctness-versus-security frontier, no honest-solver adversary, and no monotonicity of DelaySecure; those are added here."
+    },
+    {
+      "reference": "pq-theory closed #2980/#3040 Fischlin online-extraction error frontier; closed #2470 universal-hash AU/AXU frontier; closed #3808 seeded-forking aggregation frontier",
+      "relationship": "Nearest screened neighbours, all different objects (Fischlin extractor, universal hash family, seeded forking); disclosed to show those families were avoided, not reused."
+    }
+  ],
+  "research_direction": "T1 oracle-round delay bounds: exact budget frontier where honest solving breaks delay security in the random-oracle model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-26 behind credited QRPM transcript-conditioning #2628, weighted cap #3052, Alekhnovich GS #3448, and merit-0 ticket-bound #3633 / assignment-product #3638 / Bernoulli second-moment #3450 / drawUntil support #3050 / uniform-preimage TV #2846 / WOTS+C LYM #2434 families (rules 34/42/56/61/65), avoiding exact quantitative frontier forms of those families and any own match/definition auxiliary in the root statement (rule 66: root uses only pinned VCVio TimeLockPuzzle/Correct/IsSolveQueryBound/DelaySecure/delayAdvantage/Adversary/IsQueryBound declarations, no own definitions at all). Candidates screened and rejected this round: Fischlin extraction guarantee (closed #2980/#3040 same acceptance-minus-error family), universal-hash AU/AXU (closed #2470), seeded forking (closed #3808), commitment perfect-hiding/binding (classic impossibility lift, rule 34 risk), sigma challenge restriction necessity (helper classification). TimeLockPuzzle clean: GitHub issue search in MuncleUscles/pq-theory (open+closed+merged) TimeLockPuzzle 0, delayAdvantage 0, DelaySecure 0, TwoPhaseAdversary 0, IsSolveQueryBound 0, delay security 0, honest solver delay 0, solve budget delay 0, pointer chain 0, theorem name 0; time-lock 1 (closed #404 pin rotation, unrelated). Local research clone artifacts/submissions slug listing (2026-12-14 snapshot) has no time-lock/delay slug. Hosted-olean evidence: no pq-theory PR imports VCVio.CryptoFoundations.TimeLockPuzzle, so module presence in the isolated verifier is unproven and must be rechecked at submit (rule 53); import prefix VCVio is in the V7 allowlist."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-time-lock-delay-security-honest-solve-budget-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-time-lock-delay-security-honest-solve-budget-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact honest-budget frontier for pinned VCVio time-lock delay security: a Correct puzzle's own solver, run online with no preprocessing, is a delay adversary within the honest solve budget b winning with probability exactly 1; hence DelaySecure at any preprocessing budget Q and any online budget at or above b holds iff eps >= 1, sharp; plus monotonicity of DelaySecure in preprocessing budget, online rounds/points, and eps. AI-assisted (Muse)."
+  },
+  "limitations": "The frontier is at and above the honest solve budget b: it shows delay security with eps < 1 is impossible there for every preprocessing budget Q, but says nothing about budgets strictly below b in either coordinate, where security may hold. Correctness is the pinned random-oracle-model notion (probability-one solver success from the empty cache) and the adversary needs an inhabited key type for the malformed-output default; the online budget counts rounds and total points exactly as IsSolveQueryBound/IsQueryBound define them."
+}
