@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: conditional leftover hash with side information exact frontier - (1/2)sqrt((|Y|-1) condGuessProb), attained at full leakage (formal)",
+  "claim": "Stated over the pinned QuantumFoundations declarations Quantum.TwoUniversalHashFamily, pushVec, collisionProb, expectedCollision, guessProb and condGuessProb (QuantumFoundations@5ecbeec2, LeftoverHash.lean / MinEntropySplit.lean / PrivacyAmplification.lean), Contribution.t1_conditional_leftover_hash_side_information_exact_frontier proves the conditional leftover hash lemma with classical side information, which the pinned leftover_hash_guessProb_bound explicitly does not model: for every joint distribution p on side information E and source X and every 2-universal hash family F : X -> Y, the joint law of (e, h, h(X)) with uniform seed h is within statistical distance (1/2) * sqrt((|Y| - 1) * condGuessProb p) of (e, h, U_Y), where condGuessProb p is the optimal guessing probability of X given the side information. The |Y| - 1 factor sharpens the pinned unconditional |Y| factor: only off-diagonal collision mass pays the 1/|Y| rate, via a sharpened sub-distribution collision engine expectedCollision F r <= collisionProb r + ((sum r)^2 - collisionProb r)/|Y| proved from the public pushCollision_eq. The bound is attained and side information cannot be dropped: for X uniform on Fin 4 fully leaked to E = Fin 4 and Y = Bool, every 2-universal family has conditional distance exactly 1/2, matching the bound at condGuessProb p = 1, while the marginal guessing probability is 1/4, so applying the unconditional bound to the marginal would falsely promise distance 1/4. This is the extraction obstacle for adversaries holding side information (e.g. a compressed-oracle database register correlated with the source): security must be charged to conditional min-entropy, not the marginal.",
+  "novelty": "New axis: side information. The pinned PrivacyAmplification.lean proves only the unconditional seeded extraction bound hashStatDist F p <= (1/2)sqrt(|Y| guessProb p) and its header states security against an adversary holding side information needs the conditional leftover hash lemma, not proved there. This submission proves that conditional lemma over joint distributions p : E x X with the sharpened |Y|-1 factor (the pinned collision engine expectedCollision_le charges the diagonal collision mass at the 1/|Y| rate as well; the sharpened engine proved here charges only off-diagonal mass), and shows the bound is attained and that dropping side information is unsound by an exact full-leakage computation.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations Quantum.leftover_hash_lemma, leftover_hash_guessProb_bound, expectedCollision_le, pushCollision_eq, condGuessProb (QuantumFoundations@5ecbeec2, LeftoverHash.lean, PrivacyAmplification.lean, MinEntropySplit.lean).",
+      "relationship": "Upstream gives the unconditional lemma and the conditional guessing probability definition, and explicitly leaves the conditional lemma unproved; this submission proves it with the sharpened |Y|-1 factor and the exact attainment/separation witness."
+    },
+    {
+      "reference": "Closed unconditional leftover-hash frontier PRs on MuncleUscles/pq-theory (#757, #2476, #2599) and conditional-guessing frontier PRs (#2673, #3108).",
+      "relationship": "Different statements: unconditional collision/guessing frontiers and bounds on condGuessProb itself, not the conditional extraction distance for joint distributions with side information."
+    }
+  ],
+  "research_direction": "Summit T1 extraction library: conditional leftover hashing against side-information adversaries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-26 on MuncleUscles/pq-theory: research-branch tree 1800 entries / 895 submission slugs (no leftover, condGuessProb, hashStatDist or side-information slug); PR search leftover 6 hits all closed unconditional frontiers (#757/#2476/#2599) or unrelated, condGuessProb 2 hits closed guessing-probability frontiers (#2673/#3108), CPTPMap 0. Pinned QuantumFoundations checkout is exactly 5ecbeec2, the config pin, and was used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-conditional-leftover-hash-side-information-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [QuantumFoundations.LeftoverHash, QuantumFoundations.MinEntropySplit, QuantumFoundations.PrivacyAmplification] (pin QuantumFoundations@5ecbeec2). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound], pp.all statement about 19.6KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the conditional leftover hash lemma via a sharpened sub-distribution collision engine, per-side-information-value l1 deviation bound and Cauchy-Schwarz across side-information values, computed the exact full-leakage attainment witness, and verified locally with lean --trust=0."
+  },
+  "limitations": "Classical side information only: the joint law is a probability vector on E x X; no quantum side-information register, smooth min-entropy, or strong-extractor composition is claimed. The seed is uniform over the pinned TwoUniversalHashFamily index type."
+}
