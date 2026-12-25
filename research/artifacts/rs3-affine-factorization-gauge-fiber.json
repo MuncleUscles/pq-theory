@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon"
+  ],
+  "source": "namespace AffineFactorGaugeRS3\nopen Polynomial\n/-- RS(q,3) gauge-fixed affine-factorization fiber exact frontier. -/\ntheorem result : ∀ {F : Type} [Field F], ∀ t q s t' q' s' : F, t ≠ 0 →\n      C t * (X + C q) * (X + C s) = C t' * (X + C q') * (X + C s') →\n      ∃ u : F, u = t ∧ u = t' ∧ ((q', s') = (q, s) ∨ (q', s') = (s, q)) ∧\n        ∀ {ι : Type} {domain : ι ↪ F}, ReedSolomon.evalOnPoints domain ((X + C q) * (X + C s)) =\n            ReedSolomon.evalOnPoints domain (X + C q) * ReedSolomon.evalOnPoints domain (X + C s) := by\n  intro F _ t q s t' q' s' ht h\n  have expand : ∀ t q s : F, C t * (X + C q) * (X + C s) = C t * X ^ 2 + C (t * (q + s)) * X + C (t * q * s) := by\n    intro t q s; simp only [C_add, C_mul]; ring\n  rw [expand, expand] at h\n  have k2 := congrArg (fun u : Polynomial F => u.coeff 2) h\n  have k1 := congrArg (fun u : Polynomial F => u.coeff 1) h\n  have k0 := congrArg (fun u : Polynomial F => u.coeff 0) h\n  simp only [coeff_add, coeff_C_mul, coeff_X_pow, coeff_C, coeff_X] at k2 k1 k0\n  norm_num at k2 k1 k0\n  have hsum : q + s = q' + s' := mul_left_cancel₀ ht (by rw [k1, k2] : t * (q + s) = t * (q' + s'))\n  have hprod : q * s = q' * s' := mul_left_cancel₀ ht (by linear_combination k0 - (q' * s') * k2 : t * (q * s) = t * (q' * s'))\n  have key : (q' - q) * (q' - s) = 0 := by linear_combination -q' * hsum + hprod\n  refine ⟨t, rfl, k2, ?_, fun {_ _} => ReedSolomon.evalOnPoints_mul⟩\n  rcases mul_eq_zero.mp key with hcase | hcase\n  · have hq : q' = q := eq_of_sub_eq_zero hcase\n    exact Or.inl (Prod.ext hq (by linear_combination -hsum - hq))\n  · have hq : q' = s := eq_of_sub_eq_zero hcase\n    exact Or.inr (Prod.ext hq (by linear_combination -hsum - hq))\nend AffineFactorGaugeRS3\n",
+  "theorem": "AffineFactorGaugeRS3.result",
+  "dependencies": []
+}
