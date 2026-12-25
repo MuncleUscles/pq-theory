@@ -1,0 +1,57 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization: dimension count for multilinear polynomials via hypercube interpolation, the sharp 2^m leaf lower bound for deterministic multilinear identity testing over arbitrary evaluation sets, and hypercube sharpness.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5"
+  },
+  "claim": "Over any finite field F and any m, every set S of fewer than 2^m evaluation points in F^m admits a nonzero Boolean-hypercube table v whose multilinear extension MvPolynomial.MLE v vanishes on all of S, so evaluations on S cannot certify a multilinear identity H = 0; and 2^m points suffice in the grid configuration, since a multilinear extension vanishing on the whole Boolean hypercube is the zero table. The threshold is exact. This is the dimension-count obstruction recorded as not formalized in the pinned ArkLib audit of Hachi [NOZ26] Lemma 10: a zero-check transcript tree with fewer than 2^m leaves cannot deterministically extract H0 = 0 or H_alpha = 0 from leaf evaluations, whatever its shape, so the complete-tree leaf count of the ArkLib repair is a lower bound on every such certificate.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/multilinear-identity-leaf-lower-bound.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/multilinear-identity-leaf-lower-bound.json --lean under Policy v7. Select MultilinearLeafBound.result; conjuncts are the 2^m leaf lower bound over arbitrary evaluation sets and hypercube sharpness."
+  },
+  "kind": "lemma",
+  "limitations": "Deterministic evaluation certificates only: the bound does not price randomized identity testing (Schwartz-Zippel error (m)/|F| for a uniform point), does not formalize the Hachi commitment, escape reduction, or Module-SIS conclusion, and does not show every set of 2^m points determines a multilinear polynomial (only the Boolean hypercube grid does).",
+  "novelty": "Upstream ArkLib proves hypercube interpolation (MvPolynomial.MLE) and the axis-cross counterexample for one coordinate-wise star shape, and its Hachi zero-check audit explicitly records the dimension-count argument (D < 2^m points cannot pin down the multilinear space) as not formalized. No prior result quantifies over arbitrary evaluation sets: this proves the sharp 2^m threshold for every leaf set, with the identity-testing consequence for Hachi-style zero-check extraction stated in the theorem.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib",
+      "relationship": "Pinned ArkLib: MvPolynomial.MLE hypercube interpolation and axis-cross counterexample (Data/MvPolynomial/Multilinear), and the Hachi Lemma 10 audit recording the dimension-count argument as not formalized (Commitments/Functional/Hachi/ZeroCheck/Reduction)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/main/docs/kb/audits/noz26-zero-check-lemma10.md",
+      "relationship": "Audit of Hachi [NOZ26] Lemma 10: coordinate-wise star shape and dimension-count obstructions to deterministic identity certification."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Pinned ArkLib Hachi zero-check audit states the dimension-count argument is not formalized: when D < 2^m, D evaluation points cannot pin down the space of m-variate multilinear polynomials, while its repair uses a complete binary tree with 2^(m0+m1) leaves. Multilinear polynomials have dimension 2^m by hypercube interpolation, so evaluation at fewer points has nonzero kernel; the hypercube shows 2^m grid points determine the table, making the leaf threshold exact.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "priority_evidence": "Pinned ArkLib module ArkLib.Data.MvPolynomial.Multilinear (MLE, MLE_eval_zeroOne, MLE_mem_restrictDegree, eq_of_degreeOf_le_one_of_eval_zeroOne_eq, exists_nonzero_vanishing_on_axis_cross) and ArkLib.Commitments.Functional.Hachi.ZeroCheck.Reduction audit text.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Supplies the upstream multilinear extension and interpolation used in the statement and proof, and states the unformalized dimension-count gap this closes.",
+        "title": "ArkLib: multilinear polynomials and Hachi zero-check"
+      },
+      {
+        "authors": [
+          "Nguyen",
+          "O'Rourke",
+          "Zhang"
+        ],
+        "priority_evidence": "Hachi [NOZ26] Lemma 10 / Figure 5 zero-check, as audited in pinned ArkLib docs/kb/audits/noz26-zero-check-lemma10.md.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/main/docs/kb/audits/noz26-zero-check-lemma10.md",
+        "relationship": "The scheme argument consuming the bound: deterministic extraction of H0 = 0 and H_alpha = 0 in the Hachi zero-check needs at least 2^m leaves.",
+        "title": "Hachi: Efficient Lattice-Based Multilinear Polynomial Commitments over Extension Fields (Lemma 10 audit)"
+      }
+    ]
+  },
+  "research_direction": "Hachi zero-check: sharp 2^m leaf lower bound for deterministic multilinear identity testing",
+  "schema_version": 3,
+  "title": "Multilinear identity testing needs 2^m leaves: below 2^m points a nonzero MLE vanishes, hypercube sharp (formal)"
+}
