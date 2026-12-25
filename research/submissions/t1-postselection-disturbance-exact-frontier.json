@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: post-selection disturbance exact frontier - Born probability eps conditioning moves state at least 1-eps, sharp (formal)",
+  "claim": "Stated over the pinned QuantumFoundations declarations Quantum.QuantumBayes.jeffreyUpdate, Quantum.traceNormH and Quantum.FuchsVanDeGraaf.isEffect_of_projector (QuantumFoundations@5ecbeec2, QuantumBayes.lean / TraceNorm.lean / FuchsVanDeGraaf.lean), Contribution.t1_postselection_disturbance_exact_frontier proves the exact post-selection disturbance frontier for Summit T1 state restoration: conditioning a density matrix sigma on a projector outcome P of Born probability eps = tr(P sigma) > 0 via the pinned Luders/Jeffrey update jeffreyUpdate sigma P necessarily moves the state by at least 1 - eps in trace distance (1/2)||sigma - jeffreyUpdate sigma P||_1 >= 1 - eps, while the conditioned state accepts P with probability exactly 1. The bound is attained at every eps in (0,1] by the diagonal qubit family sigma = diag(eps, 1-eps), P = diag(1,0), whose conditioned state is P itself and whose trace distance from sigma is exactly 1 - eps, so the frontier is sharp with no constant-factor slack. Consequently any state-restoration guarantee that restores the pre-conditioning state to within trace distance delta after conditioning on an acceptance event must have Born probability at least 1 - delta: rare-acceptance conditioning cannot be restored, and restoration-based QROM/QRPM arguments must charge the acceptance probability accordingly. This complements the pinned gentle-measurement upper bound, which treats only the unnormalized state P sigma P in the high-probability regime; here the normalized conditioned state is shown to be far from the original exactly when acceptance is rare.",
+  "novelty": "New direction and normalized state. The pinned GentleMeasurement.lean proves only an upper bound ||rho - P rho P||_1 <= 2 sqrt(eps) for the unnormalized post-measurement state when tr(P rho) >= 1 - eps, and QuantumBayes.lean defines jeffreyUpdate and proves it is a density matrix but states no disturbance bound for the normalized conditioned state. This submission proves the matching lower-bound frontier for the normalized Luders/Jeffrey update at every Born probability eps: trace distance at least 1 - eps, acceptance exactly 1, attained by an explicit diagonal qubit family at every eps in (0,1], plus the restoration-necessity corollary eps >= 1 - delta. The lower bound is the obstruction direction needed by state-restoration arguments: it limits how well any restoration after rare acceptance can possibly work, which the gentle upper bound cannot give.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations Quantum.QuantumBayes.jeffreyUpdate, jeffreyUpdate_density, jeffreyUpdate_denominator (QuantumBayes.lean); Quantum.GentleMeasurement.gentle_measurement (GentleMeasurement.lean); Quantum.traceNormH, helstrom_traceless, effect_trace_le (TraceNorm.lean) (QuantumFoundations@5ecbeec2).",
+      "relationship": "Upstream defines the normalized Luders/Jeffrey update and proves an upper disturbance bound only for the unnormalized P rho P in the high-probability regime; no lower bound, sharpness family, or restoration-necessity statement for the normalized conditioned state is proved there."
+    },
+    {
+      "reference": "Closed gentle-measurement / disturbance PRs on MuncleUscles/pq-theory (#2106, #2202 gentle-measurement exact frontier; #3517 Gao union bound sequential projector disturbance) and open #3653 qubit Fuchs-van de Graaf frontier.",
+      "relationship": "Different statements: #2106/#2202 give overlap/acceptance-gap upper bounds for a semiclassical query measurement, #3517 is a sequential-check union bound, and #3653 is a fidelity/trace-distance identity; none states the normalized jeffreyUpdate lower frontier 1-eps with attainment at every eps or the restoration necessity eps >= 1-delta."
+    }
+  ],
+  "research_direction": "Summit T1 state restoration: exact disturbance frontier for post-selection conditioning, the obstruction direction for restoration-based QROM/QRPM bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-26 on MuncleUscles/pq-theory: research-branch tree 1804 entries / 897 submission slugs (no postselection, jeffrey, disturbance, luders or quantum-bayes slug; restoration hits only q2-duplex-state-restoration-framing-refutation); PR search postselection 0, jeffreyUpdate 0, QuantumBayes 0, disturbance 7 all closed adjacent (#3517 Gao, #2202/#2106 gentle upper bound), traceNormH 1 open #3653 Fuchs-van de Graaf identity. Local bricks/ grep jeffrey/postselection/disturbance 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-postselection-disturbance-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [QuantumFoundations.QuantumBayes, QuantumFoundations.FuchsVanDeGraaf] (pin QuantumFoundations@5ecbeec2, local checkout exactly at pin). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound], pp.all statement 22477B."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the 1-eps disturbance lower bound for the pinned jeffreyUpdate via the Helstrom effect bound, computed the exact diagonal-qubit attainment family at every eps in (0,1] via the Helstrom dual, derived the restoration-necessity corollary, and verified locally with lean --trust=0."
+  },
+  "limitations": "Projector outcomes only (P PSD, P*P = P, (1-P) PSD) and Born probability eps > 0; general POVM effects, sequential conditioning, and approximate-restoration protocols beyond the stated necessity bound are not claimed. The sharpness family is a diagonal qubit, which suffices for exact attainment at every eps."
+}
