@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: shaped shared-oracle P3, the first instance of the pinned extraction-correctness field, with error 1 - (1 - 1/|Y|)^(2nq)",
+  "research_direction": "Summit T1 Wave 2 (VCVio#1547 multi-extractable Merkle over one shared compressed oracle): the shape-dependent conditions of CDHZ Def 7.3'",
+  "claim": "SharedP3.shapedExtractionCorrect_of_openingQueryBound_explicit proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, that for every shaped vector-commitment family F over one shared compressed oracle sharedCompressedVCOracle X Y, every shared multi-extractor ME, every tuple code and every opening-query budget q that bounds the nonadaptive check of F at every shape vector, the pinned predicate Quantum.ShapedExtractionCorrect holds with the explicit error function fun _ _ _ n => ENNReal.ofReal (1 - (1 - (Fintype.card Y)^{-1}) ^ (2 * n * q)), under the validity hypothesis written out inline: that whenever ME.extract of the full shared tuple-input configuration at a database D returns tdm, every proof in the support of the corresponding opening passes the family's check on D. The error is independent of the adversary's own query bound t and of the two total-mass budgets wVC and wME, and depends on the extraction parameter n only through the product 2 n q.",
+  "novelty": "Quantum.ShapedExtractionCorrect is defined in the pinned library (VCVio/Quantum/VC/SharedOracle.lean, marked there as shape-dependent Shared P3) and is required as the extract field of Quantum.ShapedIsMultiExtractableWith, the shape-dependent shared-oracle multi-extractability bundle, but the pinned tree contains no theorem that concludes it: a grep of the pinned VCVio for ShapedExtractionCorrect finds only the definition and the bundle field. Every shaped shared-oracle result in the library is therefore conditional on a field nobody has discharged. This artifact discharges it for the first time, and does so quantitatively rather than abstractly: the leaf-by-leaf argument bounds the shaped challenger's true outcome measure by ENNReal.ofReal (1 - (1 - 1/|Y|)^(2 n q)) times the input trace, so the error carries the concrete per-opening miss probability of a single shared compressed oracle rather than an unspecified kappa. Reaching it required building the shared-oracle analogue of the salted machinery that the pinned library only has in the salted setting: the unsalted path-length bound (at most 2 * 2^d - 1 distinct checks per opened trapdoor), the shared read port and its replay projectors, the shared prescribed fold, the shared extraction query and its branch law, losslessness of the shared read programs, and the shared filled batch. The field is load-bearing for an open target the library itself states: SharedMerkle.shared_isMultiExtractableWith, the O4 target of leanvm-pq-soundness, is stated in the pinned tree with sorry, and its bundle requires exactly this extraction-correctness field; with no instance of the predicate anywhere, that target had no discharged P3 to build on.",
+  "limitations": "This discharges P3 only. The other fields of Quantum.ShapedIsMultiExtractableWith (admissibility, P1 simulation, the two halves of P2, P4 offline extractability and P5 online indistinguishability) are untouched, so no complete shaped bundle follows from this artifact alone. The error is an upper bound on the challenger's outcome measure and is not claimed to be attained; the validity hypothesis and the opening-query budget are assumptions on the family, carried over verbatim from the pinned definitions rather than established for any concrete family, and the budget q is required uniformly over all shape vectors. The result is stated for the shared compressed oracle sharedCompressedVCOracle X Y specifically, not for an arbitrary SharedVCOracle.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/SharedOracle.lean (ShapedExtractionCorrect, ShapedIsMultiExtractableWith, sharedCompressedVCOracle, sharedExtractQuery, sharedExtractProj, shapedExtractChallenger, SharedMultiExtractor, ShapedVCFamily, TpDCode)",
+      "relationship": "Pinned source of every definition in the statement. It defines the P3 predicate and requires it as a bundle field, and proves no instance of it."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Conditions.lean (OpeningQueryBound) and VCVio/Quantum/VC/Proof/Extraction.lean (the unshared opening-query extraction lemmas)",
+      "relationship": "Pinned source of the opening-query budget and of the unshared single-oracle extraction argument that this artifact transposes to one shared oracle; those lemmas conclude the unshared extraction conditions, not the shaped shared one."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Merkle/SharedMultiExtractable.lean (shared_isMultiExtractableWith, sharedMerkleErrors_monotone, sharedMerkleErrors_le_cdhz) and VCVio/Quantum/VC/Merkle/MultiExtractable.lean",
+      "relationship": "Nearest pinned neighbour: assembles the unshaped shared Merkle bundle with its own error budget. The shape-dependent P3 field is not among the conditions it establishes."
+    },
+    {
+      "reference": "Chiesa, Di, Hu and Zheng, How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions, ePrint 2025/2166, Definition 7.3' and Lemma 9.3",
+      "relationship": "The shape-dependent multi-extractability definition and the extraction-correctness lemma whose shared-oracle analogue this artifact formalises."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Looked for load-bearing fields of the pinned shared-oracle bundles that nothing in the pinned tree concludes, found that the shape-dependent P3 predicate is defined and consumed but never discharged, then built the shared-oracle analogues of the salted path, read-port, fold, extraction-query and batch machinery needed to run the leaf-by-leaf argument, and computed the resulting error from the opening-query budget in Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the undischarged field and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/shared-oracle-shaped-extraction-engine.json",
+    "reproduce": "pnp check research/submissions/shared-oracle-shaped-extraction-engine.json --lean"
+  }
+}
