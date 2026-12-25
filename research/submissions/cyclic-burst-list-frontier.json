@@ -1,0 +1,76 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 cyclic burst Reed-Solomon list frontier: starts pack at distance n-k-b+1, cap floor(n/(n-k-b+1)), endpoint list exactly n",
+  "claim": "On Summit T5 (Reed-Solomon list-size bounds), CyclicBurst.result proves over Lean 4.36.0 for codewords of the ArkLib ReedSolomon.code (domain : ZMod n -> F an embedding, dimension k), the exact cyclic (wrap-around) burst list frontier left untreated by credited #2940. Coordinates are ZMod n, dom : ZMod n -> F is injective, codewords lie in ReedSolomon.code domain k (1 <= k < n), and a codeword is close to a centre w at start s with burst length b <= n-k when it agrees with w at every coordinate outside the cyclic window {s, s+1, ..., s+b-1}. (1) Packing cap: every finite family of pairwise distinct close codewords satisfies (n-k-b+1) * card <= n, i.e. the list has at most floor(n/(n-k-b+1)) codewords, because the n-k-b+1 cyclic translates of distinct starts are all distinct: starts closer than that force agreement on k coordinates outside both windows; code membership is essential, since arbitrary words can all be close to one centre. (2) Uniqueness: if 2b <= n-k, any two close codewords coincide. (3) Endpoint sharpness: at b = n-k there is a centre w(t) = (domain t)^k with n pairwise distinct close codewords, the evaluations of p_s = X^k - prod_{j<k} (X - domain(s+n-k+j)), one per cyclic start, so with (1) the exact endpoint maximum is n, against the linear-window endpoint value k+1 of credited #2940. Wrap-around bursts therefore have a strictly larger endpoint list (when n > k+1) and a different packing cap floor(n/(n-k-b+1)) than linear bursts floor((n-b)/(n-k-b+1))+1, which is the parameter budget a cyclic or streaming burst list decoder must use.",
+  "novelty": "Credited #2940 proves the linear-window burst frontier (separation n-k-b+1, cap floor((n-b)/(n-k-b+1))+1, endpoint k+1) and states verbatim in its limitations that cyclic (wrap-around) bursts are not treated; open #3236 treats intermediate linear lengths and is explicitly non-cyclic. The cyclic case is not a corollary: the linear cap and endpoint value are false for cyclic windows, since the endpoint list is n, not k+1. The independent obstacles are the cyclic translate packing of starts (wrap-around defeats the linear block argument) and distinguishing the n endpoint polynomials by root-set recovery with the predecessor-uniqueness argument. Credited #2964 (one deletion), #2771 (insertions) and #2975 (sticky duplication) are different channels with no burst window.",
+  "prior_art": [
+    {
+      "reference": "Credited pq-theory #2940 (linear burst list frontier)",
+      "relationship": "Closest precedent: linear windows, separation n-k-b+1, cap floor((n-b)/(n-k-b+1))+1, endpoint k+1; limitations explicitly leave cyclic wrap-around bursts untreated. This submission closes exactly that gap with cap floor(n/(n-k-b+1)) and endpoint n."
+    },
+    {
+      "reference": "Open pq-theory #3236 (linear burst intermediate lengths)",
+      "relationship": "Linear non-cyclic windows only; intermediate-b exact values there do not cover cyclic windows or the cyclic endpoint."
+    },
+    {
+      "reference": "Credited pq-theory #2964 (one-deletion list frontier)",
+      "relationship": "Deletion channel separation/cap; no burst window, no cyclic coordinates."
+    },
+    {
+      "reference": "Credited pq-theory #2771 (insertions list bound)",
+      "relationship": "Insertion staircase channel; different error model."
+    },
+    {
+      "reference": "Credited pq-theory #2975 (sticky duplication frontier)",
+      "relationship": "Duplication channel separation; different error model."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon list-size bounds, cyclic burst lists",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory",
+        "title": "Credited #2940 linear burst frontier and its stated cyclic gap",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Gap source: limitations state cyclic wrap-around bursts are not treated; no code copied.",
+        "priority_evidence": "Credited #2940 limitations in the 2026-12-25 corpus snapshot (credited 788/open 443) state cyclic wrap-around bursts are not treated; duplicate search over credited full text and gh open search 'cyclic burst'/'wrap-around burst' zero hits on 2026-12-26."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib Polynomial roots and degree API",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Pinned upstream library: polynomial agreement uniqueness and monic degree lemmas.",
+        "priority_evidence": "Pinned Mathlib commit fc4f59e577feb1a4956671bc04ac18aaaf8cd842 in the Wave 2 pq-theory stack; polynomial roots/degree API only, no code copied."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+        "title": "ArkLib ReedSolomon.code",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned Wave 2 upstream code definition: the root theorem quantifies over codewords of ReedSolomon.code domain k; no code copied.",
+        "priority_evidence": "Pinned ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013 in the live pq-theory open policy; ReedSolomon.code definition only, no code copied."
+      }
+    ],
+    "discovery_basis": "Credited #2940 proves the linear-window burst frontier and states in its limitations that cyclic wrap-around bursts are not treated. Moving coordinates to ZMod n makes the n-k-b+1 cyclic translates of distinct starts pairwise distinct, giving cap floor(n/(n-k-b+1)); at the endpoint b=n-k the n polynomials X^k minus the product over each length-k window are pairwise distinct close codewords, so the exact endpoint list is n rather than the linear value k+1. Duplicate search over credited full text and GitHub open search for cyclic burst found no cyclic-window precedent."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cyclic-burst-list-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cyclic-burst-list-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original Lean proof of the cyclic burst packing cap, uniqueness regime and endpoint construction."
+  },
+  "limitations": "Sharpness of the packing cap is proved at the endpoint b = n-k (exact maximum n) and the uniqueness regime 2b <= n-k (exact value 1); at intermediate b only the packing cap floor(n/(n-k-b+1)) is proved, not an exact list size. Single cyclic burst window per codeword; multiple bursts and erasures combined with bursts are not treated. Stated for ArkLib ReedSolomon.code codewords over a cyclically indexed evaluation domain ZMod n; the endpoint comparison n versus k+1 is strict only when n > k+1."
+}
