@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Kraus-weight exact frontier: parallelogram identity, complex rescaling, zero iff branchwise annihilation",
+  "claim": "KrausWeightFrontier.main, Lean 4.36, import VCVio.Quantum.Comp.Hybrid (VCVio@27feb655). For any oracle spec, private register D, Kraus operator families F, G at a port i, and positive semidefinite call inputs sigma, tau, the pinned Quantum.QuantumRuntime.krausWeight satisfies with no further hypotheses: (1) exact parallelogram identity w(F+G) + w(F-G) = 2 w(F) + 2 w(G) at input sigma; (2) for every complex c, w(c F) = ofReal (||c||^2) * w(F); (3) additivity in the input, w_F(sigma+tau) = w_F(sigma) + w_F(tau), and nonnegative homogeneity w_F(a sigma) = ofReal a * w_F(sigma) for real a >= 0; (4) w_F(sigma) = 0 iff every Kraus branch annihilates the input, Quantum.MatrixMap.conj (F i r) sigma = 0 for all results r; (5) monotonicity in the positive semidefinite order on inputs; (6) charging bound w(F+G) <= 2 w(F) + 2 w(G).",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-23, all states) returns 0 PRs for krausWeight and the local novelty index returns 0 for krausWeight and parallelogram. Pinned upstream defines Quantum.QuantumRuntime.krausWeight and proves only the operator-norm bound krausWeight_le and its use in the square-root hybrid bound; it does not prove the exact algebra here: parallelogram identity in the Kraus family, complex-rescaling homogeneity with factor ||c||^2, input additivity/homogeneity, the zero iff branchwise annihilation classification, PSD-order monotonicity, and the resulting two-sided charging bound. This is the exact charging layer of the hybrid argument on the T1 QROM ladder: perturbing or rescaling the difference family U-W and splitting call inputs changes the charged weight by exactly these laws, and zero charge is exactly annihilation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean",
+      "relationship": "Pinned upstream: defines Quantum.QuantumRuntime.krausWeight as the summed trace weight of a Kraus family and proves krausWeight_le (operator-norm bound) and the square-root hybrid bound. Present result adds the exact algebra: parallelogram identity, complex rescaling, input additivity/homogeneity, zero iff branchwise annihilation, PSD monotonicity, charging bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3375",
+      "relationship": "In-judging neighbour by the same account: summed query-weight budget frontier for totalWeight/queryWeight (additivity/homogeneity in the weight function). Present result is a different declaration family (krausWeight of an operator family at one port) with the parallelogram identity and zero-annihilation classification; the additivity shape is analogous and disclosed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2731",
+      "relationship": "Closed neighbour: Kraus-rank exact frontier (k Kraus operators iff completely positive and Choi rank at most k). Present result does not characterize Kraus rank or complete positivity; it gives exact identities for the trace weight of a fixed Kraus family on a PSD input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2805",
+      "relationship": "Closed neighbour: exact Kraus Gram frontier of compressed basis reads. Present result is about summed trace weights of arbitrary Kraus families at an oracle port, not Gram matrices of compressed-oracle reads."
+    }
+  ],
+  "research_direction": "Summit T1 QROM hybrid bounds: exact algebra of Kraus weights charging runtime differences",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-25 before submission: GitHub all-state search krausWeight 0 hits and Kraus parallelogram only closed parallel-QROM neighbours; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-kraus-weight-parallelogram-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-kraus-weight-parallelogram-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Comp.Hybrid']) compiles with lean --trust=0 and #print axioms KrausWeightFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS 2026-12-19)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact frontier of Quantum.QuantumRuntime.krausWeight: parallelogram identity w(F+G)+w(F-G)=2w(F)+2w(G), complex rescaling w(cF)=||c||^2 w(F), additivity and nonnegative homogeneity in the positive semidefinite call input, zero iff every Kraus branch annihilates the input, monotonicity in the PSD order, and the charging bound w(F+G)<=2w(F)+2w(G); swept pq-theory PRs in all states and the local novelty index for krausWeight/parallelogram prior art."
+  },
+  "limitations": "Inputs must be positive semidefinite for the ofReal trace terms to add without cancellation; this is exact weight accounting for the hybrid charging step, not itself a hybrid distance bound or an unforgeability proof, and the operator-norm bound on a single weight remains the upstream krausWeight_le."
+}
