@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.VC.Tuples"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact fixed points of the pinned VCVio multi-extraction tuple prefix (T1)\n\nMulti-extraction for a family of `k` vector commitments works on\ncommitment tuples `Quantum.TpIC k Cm` (CDHZ ePrint 2025/2166, §7).\nThe prefix operation of Def 7.1 property 2 truncates a tuple to a\nshorter length `j`.  Its fixed points are exactly the full-length\nprefixes: `tic.prefix j h = tic` iff `j.len = tic.1.len`, with no\nhypotheses on `k` or on the commitment type. -/\nnamespace Contribution\n\ntheorem result : ∀ {k : Nat} {Cm : Type} (tic : Quantum.TpIC k Cm)\n    (j : Quantum.TupleLen k) (h : j.len ≤ tic.1.len),\n    tic.prefix j h = tic ↔ j.len = tic.1.len := by\n  intro k Cm tic j h\n  constructor\n  · intro heq\n    have hlen := congrArg (fun t : Quantum.TpIC k Cm => t.1.len) heq\n    rw [Quantum.TpIC.prefix_fst] at hlen\n    exact hlen\n  · intro hlen\n    obtain ⟨j0, f⟩ := tic\n    have hj : j = j0 := Subtype.ext (Fin.ext hlen)\n    subst hj\n    show (⟨j, fun i => f (Fin.castLE h i)⟩ : Quantum.TpIC k Cm) = ⟨j, f⟩\n    have hfun : (fun i => f (Fin.castLE h i)) = f :=\n      funext fun i => congrArg f (Fin.ext rfl)\n    rw [hfun]\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
