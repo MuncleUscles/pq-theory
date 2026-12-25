@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: subnormalized Helstrom exact frontier - effect optimum (tr X + traceNormH X)/2, attained (formal)",
+  "claim": "Stated over the pinned QuantumFoundations declarations IsEffect and traceNormH (QuantumFoundations@5ecbeec2, TraceNorm.lean), Contribution.t1_subnormalized_helstrom_exact_frontier proves the exact Helstrom effect optimum for every Hermitian matrix X, with no traceless hypothesis: every effect E satisfies Re tr(E X) <= (Re tr X + traceNormH X)/2, and the spectral projection onto the positive eigenspace of X attains equality. The pinned library proves effect_trace_le, exists_effect_achieves and helstrom_traceless only under X.trace = 0, i.e. for distinguishing equal-trace states. QROM/QComp branch states are subnormalized (trace = branch success weight), so the difference of two branches generally has nonzero trace and the pinned hypothesis fails exactly where hybrid/state-restoration arguments need to price a success-weight gap. This frontier prices that gap exactly: the optimum is half the trace gap plus half the trace norm, with no loss term, and at trace zero it recovers the pinned traceless Helstrom value. Proof: in the eigenvector basis of X an effect conjugates to an effect whose diagonal entries lie in [0,1], bounding Re tr(E X) by the sum of positive eigenvalues, which equals (Re tr X + sum |eigenvalues|)/2; the positive spectral projection is an effect attaining that sum.",
+  "novelty": "New axis: Helstrom optimum without the traceless hypothesis. The pinned QuantumFoundations TraceNorm.lean proves effect_trace_le / exists_effect_achieves / helstrom_traceless only for traceless Hermitian X (equal-trace state discrimination). Subnormalized QComp branch states have trace equal to their success weight, so branch differences are generally not traceless. This submission proves the exact optimum (Re tr X + traceNormH X)/2 for every Hermitian X, with attainment by the positive spectral projection, recovering the pinned value at trace zero and pricing the success-weight gap with no loss.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations IsEffect, traceNormH, effect_trace_le, exists_effect_achieves, helstrom_traceless (QuantumFoundations@5ecbeec2, TraceNorm.lean).",
+      "relationship": "Upstream supplies the effect/trace-norm definitions and the traceless Helstrom bound with attainment, but every statement assumes X.trace = 0; this submission removes that hypothesis and identifies the exact trace-gap correction term."
+    },
+    {
+      "reference": "Closed PRs #3261/#3314/#3405 (POVM outcome total variation bounded by trace distance) on MuncleUscles/pq-theory.",
+      "relationship": "Different statement: those bound a fixed POVM outcome law by traceDist of equal-trace density matrices; this is the exact effect optimum for arbitrary Hermitian (subnormalized branch-difference) X."
+    }
+  ],
+  "research_direction": "Summit T1 QROM/state-restoration branch discrimination: exact distinguishing advantage for subnormalized branches with unequal success weights.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-26 on MuncleUscles/pq-theory: research tree 1810 entries / 900 submission slugs (no helstrom, effect, subnormalized or discrimin slug); PR search helstrom 4 hits (closed POVM total-variation #3261/#3314/#3405 and gentle-measurement #2106, different statements), effect_trace 0 hits, IsEffect 0 hits, Jordan decomposition 0 hits, traceNormH 1 hit open #3653 (qubit Fuchs-van de Graaf, different statement). Pinned QuantumFoundations checkout is exactly 5ecbeec2, the config pin, and was used for compilation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-subnormalized-helstrom-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [QuantumFoundations.TraceNorm] (pin QuantumFoundations@5ecbeec2). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the non-traceless Helstrom optimum by the eigenvector-basis effect-diagonal bound and positive spectral projection attainment, and verified locally with lean --trust=0."
+  },
+  "limitations": "Finite-dimensional Hermitian X over a Fintype index; the optimum is over effects (0 <= E <= 1) for the linear functional Re tr(E X). No POVM multi-outcome, diamond-norm, or approximate/smooth variant is claimed."
+}
