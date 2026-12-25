@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib's one-sided MCA witnesses are canonical and ordered - the pinned library proves uniqueness of the index but nothing about the witnesses",
+  "claim": "GrandMcaWitnessFrontier.toLowerWitness_delta_eq proves, over the pinned ArkLib@08dd9464 definitions and with no hypothesis beyond the instances the definitions require, that any two GrandMcaResolution values for the same code and threshold yield the same certified safe radius. The bundle also carries toUpperWitness_delta_eq for the unsafe radius and toLowerWitness_delta_le_toUpperWitness_delta for their order. All three depend only on propext, Classical.choice and Quot.sound.",
+  "novelty": "ArkLib@08dd9464 defines GrandMcaResolution.toLowerWitness and .toUpperWitness in ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges.lean, turning an adjacent affine-line MCA boundary into the one-sided witnesses McaLowerWitness and McaUpperWitness. A whole-name scan of every .lean file in the pinned library finds each of them exactly once, at its own definition: nothing is proved about either. The library does prove GrandMcaResolution.kStar_unique, that the boundary index is determined by the code and the threshold, but no theorem carries that uniqueness through the construction, so the derived radii are not known to be canonical and the two witnesses are not known to be ordered. This supplies both, over the pinned definitions, and adds the monotonicity of the certified pair.",
+  "limitations": "These are statements about the radii the construction produces, not about mcaError beyond what a resolution's own fields already assert. They do not establish that a resolution exists for a given code and threshold, which is the substance of the grand challenge itself; they presuppose one. The first two follow by carrying kStar_unique through the construction and the third by grid monotonicity, both existing library lemmas, so this is library completeness rather than a new bound. Nothing here is claimed about the list-decoding resolution in the same file.",
+  "research_direction": "Summit T5 (ArkLib@08dd9464 exact frontiers): give the proximity-gap grand-challenge scaffolding the theorems its derived objects lack.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGap/GrandChallenges.lean (toLowerWitness, toUpperWitness)",
+      "relationship": "The definitions this characterises. Each occurs once in the pinned library, at its own declaration, with no theorem about it."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, GrandMcaResolution.kStar_unique",
+      "relationship": "Uniqueness of the boundary index. The first two theorems carry it through the construction; the library itself does not."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, gridPt_mono, gridPt_le_one",
+      "relationship": "Grid monotonicity, which gives the ordering of the certified pair."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, GrandMcaResolution.to_challenge",
+      "relationship": "Shows a resolution satisfies grandMcaChallenge. Disjoint from this: it is about the challenge predicate, not about the witnesses' radii."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-grand-mca-witness-canonical-frontier.json",
+    "reproduce": "lean against the pinned ArkLib build; compiles with no errors and no warnings, and #print axioms reports only propext, Classical.choice, Quot.sound."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Whole-name scan of every definition in ArkLib/Data/CodingTheory against the whole library, with unicode subscripts and greek admitted in the identifier pattern, keeping those that occur only at their own declaration; then a pull-request search on each surviving name to exclude anything already filed on by anyone."
+  },
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "PowerVANO, with AI assistance, found these two derived objects carry no theorem in the pinned library, and wrote and checked the Lean proof."
+  }
+}

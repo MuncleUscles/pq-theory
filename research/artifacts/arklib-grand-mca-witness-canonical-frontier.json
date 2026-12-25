@@ -1,0 +1,9 @@
+{
+  "dependencies": [],
+  "imports": [
+    "ArkLib.Data.CodingTheory.ProximityGap.GrandChallenges"
+  ],
+  "source": "open scoped NNReal\nopen ProximityGap ProximityGap.GrandChallenges\n\nnamespace GrandMcaWitnessFrontier\n\nvariable {F ι : Type} [Field F] [SampleableType F] [DecidableEq F]\nvariable [Fintype ι] [Nonempty ι]\nvariable {C : LinearCode ι F} {ε_star : ℝ≥0}\n\nomit [DecidableEq F] [Nonempty ι] in\n/-- The safe radius a resolution certifies does not depend on which resolution is used.\nThe library proves the boundary index is unique (`kStar_unique`) but says nothing about\nthe witnesses derived from it, so `toLowerWitness` is left with no theorem at all. -/\ntheorem toLowerWitness_delta_eq (R R' : GrandMcaResolution C ε_star) :\n    (R.toLowerWitness).δ = (R'.toLowerWitness).δ := by\n  show gridPt (ι := ι) R.kStar = gridPt (ι := ι) R'.kStar\n  rw [GrandMcaResolution.kStar_unique R R']\n\nomit [DecidableEq F] [Nonempty ι] in\n/-- The unsafe radius is canonical in the same sense. -/\ntheorem toUpperWitness_delta_eq (R R' : GrandMcaResolution C ε_star) :\n    (R.toUpperWitness).δ = (R'.toUpperWitness).δ := by\n  show gridPt (ι := ι) (R.kStar + 1) = gridPt (ι := ι) (R'.kStar + 1)\n  rw [GrandMcaResolution.kStar_unique R R']\n\nomit [DecidableEq F] [Nonempty ι] in\n/-- The certified safe radius never exceeds the certified unsafe one. -/\ntheorem toLowerWitness_delta_le_toUpperWitness_delta (R : GrandMcaResolution C ε_star) :\n    (R.toLowerWitness).δ ≤ (R.toUpperWitness).δ := by\n  show gridPt (ι := ι) R.kStar ≤ gridPt (ι := ι) (R.kStar + 1)\n  exact gridPt_mono (Nat.le_succ _)\n\n\nend GrandMcaWitnessFrontier\n",
+  "theorem": "GrandMcaWitnessFrontier.toLowerWitness_delta_eq",
+  "version": 2
+}
