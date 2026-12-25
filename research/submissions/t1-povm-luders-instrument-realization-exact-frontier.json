@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: POVM Lueders-instrument realization exact frontier - every POVM is a QComp instrument, branch trace = Born probability (formal)",
+  "claim": "Stated over the pinned QuantumFoundations declarations Measurement.POVM, Measurement.MeasurementOps, Measurement.measureOps and Measurement.bornProb (QuantumFoundations@5ecbeec2, Measurement.lean), Contribution.t1_povm_luders_instrument_realization_exact_frontier realizes every POVM as a QComp instrument with no loss: there are measurement operators M with (M.op a)^H * M.op a = E.effect a for every outcome a, and the branch trace of measureOps M on every input rho equals bornProb E rho a exactly. The pinned Measurement.lean defines POVMs and measurement-operator instruments side by side and proves only that Born probabilities sum to tr rho; it proves no bridge between the two forms. QROM hybrid and state-restoration arguments consume distinguishers as QComp instruments, while security statements specify them as POVMs, so this missing bridge is where outcome-law bounds would otherwise pick up an unproved conversion. The realization is the Lueders family M_a = (E_a)^{1/2} via the pinned psdSqrt: completeness is E.sum_eq_one after (sqrt E_a)^H sqrt E_a = E_a, and the branch trace is tr(E_a rho) by the pinned trace_sqrt_conj. POVM outcome laws and QComp branch weights therefore coincide on the nose, constant 1.",
+  "novelty": "New bridge: POVM-to-instrument realization. Pinned Measurement.lean has POVM/bornProb and MeasurementOps/measureOps with no connecting theorem (bornProb_sum only). This submission proves every POVM is realized by Lueders measurement operators whose instrument branch traces equal the Born probabilities exactly, so POVM-specified distinguishers can be run as QComp instruments in T1 hybrid/state-restoration arguments with constant 1.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations Measurement.POVM, Measurement.MeasurementOps, Measurement.measureOps, Measurement.bornProb, Measurement.bornProb_sum (QuantumFoundations@5ecbeec2, Measurement.lean); Quantum.psdSqrt/psdSqrt_mul_psdSqrt (PetzRecovery.lean); Quantum.QuantumBayes.trace_sqrt_conj (QuantumBayes.lean).",
+      "relationship": "Upstream defines both measurement forms and the Born rule but proves no realization bridge between them; this submission supplies the Lueders realization with exact branch-trace/Born equality."
+    },
+    {
+      "reference": "Closed PRs #3261/#3314/#3405 (POVM outcome total variation bounded by trace distance) on MuncleUscles/pq-theory.",
+      "relationship": "Different statement: those bound a fixed POVM outcome law by traceDist; this constructs the instrument realizing an arbitrary POVM and identifies its branch weights with the Born law."
+    }
+  ],
+  "research_direction": "Summit T1 QROM/state-restoration distinguisher interface: POVM-specified measurements as QComp instruments with exact outcome law.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-26 on MuncleUscles/pq-theory: research tree 1818 entries, no povm/naimark/born/luders slug (measurement slugs are purified-measurement, different); PR search POVM 5 hits (closed outcome-TV #3261/#3314/#3405, gentle #2106, BBBV #2801, different statements), naimark 0, MeasurementOps 0, luders 0, bornProb only the closed TV PRs. Pinned QuantumFoundations checkout is exactly 5ecbeec2, the config pin; Measurement.lean compiled from that pinned source locally for verification."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-povm-luders-instrument-realization-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [QuantumFoundations.Measurement, QuantumFoundations.QuantumBayes] (pin QuantumFoundations@5ecbeec2). lean --trust=0 exit 0, axioms exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the Lueders realization of an arbitrary pinned POVM with exact branch-trace/Born equality, and verified locally with lean --trust=0."
+  },
+  "limitations": "Finite outcome type and finite-dimensional register, as in the pinned POVM definition. The realizing instrument is the Lueders (square-root) instrument on the same register; no Naimark dilation to a projective measurement on a larger register and no uniqueness of the realization is claimed."
+}
