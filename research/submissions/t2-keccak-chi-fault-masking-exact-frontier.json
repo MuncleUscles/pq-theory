@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi single-bit fault masking exact frontier - fault hiding, three-lane spread, adjacent-fault cancellation (formal)",
+  "claim": "Exact fault-injection frontier for the Keccak chi layer on a binary lane of arbitrary width n>=5, stated only with pinned-baseline constants (ZMod lanes, Function.update), for every layer f satisfying the chi equation f x i = x i + (1 + x (i+1)) * x (i+2) over ZMod 2. An adversary flips one lane bit at position j. (1) The output fault support is exactly lane j, plus lane j-1 iff x (j+1)=1, plus lane j-2 iff x (j-1)=0: the fault is never hidden at its own lane and never spreads beyond three lanes. (2) Perfect fault hiding, no output change outside lane j, holds iff x (j+1)=0 and x (j-1)=1. (3) Full three-lane spread is attained. (4) Perfect hiding with support exactly {j} is attained. (5) A second adjacent fault at j+1 hides the output at lane j iff x (j+2)=1, the exact cancellation boundary. (6) The adjacent fault pair is never hidden at lane j+1, so two-fault cancellation cannot conceal the pair. Together these pin exactly when a chi fault attack is detectable, confined, or cancelled.",
+  "novelty": "Fault-injection searches return no pq-theory piece: chi fault, fault propagation, fault injection, single-bit fault, fault diffusion and differential fault return zero hits in the bricks index and zero open or closed pq-theory PRs, while neighboring Keccak work classifies chi input-output differentials over all input differences (differential uniformity, APN rows, branch number, truncated and zero-correlation differentials) at the fixed 5-bit row. Here the object is the adversarial fault itself at arbitrary lane width n>=5, and the conclusion is its complete exact masking frontier in one statement: the three-lane support iff, the perfect-hiding iff, attainment of both full spread and perfect hiding, and the adjacent second-fault cancellation iff with its never-hidden lane. This is the detectability boundary a differential fault attack on the Keccak chi layer must respect, complementary to differential trail weights.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory Keccak chi differential pieces: chi differential branch number and APN rows, truncated and zero-correlation differentials, differential uniformity rows (closed/open)",
+      "relationship": "Those distribute output differences over all input differences of the fixed chi row. Here the input difference is a single adversarial bit flip at arbitrary width, and the classification is fault masking: exact support, perfect-hiding condition, and adjacent-fault cancellation. No differential uniformity, APN property or trail weight is stated."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving chi fault and parity-check neighbourhood: linear fault checks classified in #998/#1203/#1746, chi-derivative-parity-check #3227 merit-rejected 2026-12-22",
+      "relationship": "Those are circuit fault-detection checks on the keccak-proving track: whether a parity or derivative check catches a chi fault. This is a T2 differential result about the fault itself: where one flipped bit can appear at the chi output, when it hides, and when a second fault cancels it. No check circuit, parity equation or AND-gate bound is stated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2793 t5-rs-withholding-censorship-exact-frontier credited 475 (theory6); open #3410 integral-cube and #3414 Poseidon2 S-box differential",
+      "relationship": "The credited piece is a T5 Reed-Solomon withholding boundary and the open pieces are integral cryptanalysis and Poseidon2 S-box differentials. This is a new T2 fault-injection family on the Keccak chi layer, with no codewords, cube integrals or power S-boxes; the shared shape is only the exact attacker-boundary form."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#717 Keccak chi monomial threshold masking exact frontier: non-interfering share assignment iff d>=3 (open)",
+      "relationship": "That masking is Boolean threshold masking against side-channel leakage: additive shares of the chi monomial factors and which output share may carry each cross term. This masking is fault masking: whether an adversarial bit flip is visible at the chi output, where it spreads, and when a second fault cancels it. No shares, leakage or component assignment is stated."
+    },
+    {
+      "reference": "Same-author pq-theory submissions: theory12 rotational-differential period (withdrawn reserve), theory11 Poseidon2 S-box, theory10 integral-cube ANF, theory9 hypercontractivity, theory8 Walsh support uncertainty",
+      "relationship": "Those are rotational symmetry, S-box differential, integral, noise-operator and Walsh themes. This piece is none of those families: it classifies single-bit fault masking and cancellation in the chi layer, with no period lattice, cube integral, Walsh spectrum or named inequality."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak chi differential fault attack: exact single-bit fault masking, hiding and adjacent-fault cancellation frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only ZMod lanes and Function.update. No self-defined constants appear in the statement; the chi layer is quantified through its defining equation and a fault is written as Function.update flipping one lane bit.",
+        "priority_evidence": "pq-theory Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines the Keccak chi step mapping whose lane equation f x i = x i + (1 + x (i+1)) * x (i+2) over ZMod 2 is the object classified here under single-bit fault injection.",
+        "priority_evidence": "FIPS 202, Keccak-p permutation chi step definition."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-24: pq-theory bricks index and GitHub open+closed PRs. Zero hits for chi fault, fault propagation, fault injection, single-bit fault, fault diffusion, differential fault, stuck-at and fault attack in bricks; zero pq-theory PRs for chi fault propagation, single bit fault chi and fault diffusion. Eliminated as occupied or refused shapes: RS errors-and-erasures unique decoding (credited #1496), RS permutation automorphisms are affine maps (credited #398/#434), batched RS opening exceptional challenges (#661/#2022), challenge and transcript grinding (#617/#674), Merkle root binding and domain separation (#529), XMSS state rollback and index reuse (#1172/#1236, bricks #547), sponge padding and duplex overwrite, rotational differential period (theory12 reserve withdrawn under the no-protocol-boundary gate), Walsh and hypercontractivity textbook shapes (merit-rejected #3004/#3014). The chi fault masking family is unoccupied and carries an explicit attacker consequence on the T2 ladder."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-chi-fault-masking-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Data.ZMod.Basic, Mathlib.Tactic.Ring, Mathlib.Logic.Function.Basic (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms ChiFault.result lists only propext, Classical.choice, Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is one Keccak chi layer on a binary lane of arbitrary width n>=5 with a single-bit flip fault, plus one adjacent second fault; it does not claim a fault trail bound through full Keccak-f rounds, a differential probability, or security of a specific parameter set. Widths below 5 are excluded because the three fault lanes j-2, j-1, j must be distinct. The chi layer is quantified through its defining equation, so the result applies to every layer satisfying that equation."
+}
