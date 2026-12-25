@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the image of ArkLib's message-polynomial widening is exactly the smaller degree class - the embedding its neighbour's simp lemma was written for",
+  "claim": "MsgEmbFrontier.mem_range_messagePolynomialEmbedding proves, over the pinned ArkLib@08dd9464 definition ReedSolomon.ListDecoding.messagePolynomialEmbedding and with no hypothesis beyond Semiring F, that a message polynomial of the larger design dimension lies in the image of the widening embedding exactly when its underlying polynomial already satisfies the smaller degree bound. The bundle also carries the apply lemma messagePolynomialEmbedding_coe, functoriality (messagePolynomialEmbedding_trans and _refl) and compatibility with messagePolynomialValue. All five depend only on propext, Classical.choice and Quot.sound.",
+  "novelty": "ArkLib@08dd9464 defines messagePolynomialEmbedding in ArkLib/Data/CodingTheory/ReedSolomon/ListSpecification.lean as the widening of a message polynomial into a larger design space, and a whole-name scan of every .lean file in the pinned library finds it exactly once, at its own definition. Fourteen lines below it the library defines the neighbouring embedding messagePolynomialValue and immediately proves messagePolynomialValue_apply for it, marked @[simp]. The widening embedding gets no apply lemma, no functoriality, and above all no description of its image, so nothing in the library says when a design-space polynomial comes from the message space. The range characterisation supplies that, and it is the one statement here that is not definitional.",
+  "limitations": "Four of the five statements are definitional identities, true by rfl: the apply lemma, the two functoriality statements, and the compatibility with messagePolynomialValue. They are worth stating because the library states the analogue for the neighbouring embedding and omits these, but they carry no mathematical content. Only mem_range_messagePolynomialEmbedding has content, and that content is modest: it unfolds to the observation that the degree proof a message polynomial carries is exactly the membership the range demands. Nothing here is claimed about the decoder certificates that occupy the rest of the file, nor about list-decoding bounds.",
+  "research_direction": "Summit T5 (ArkLib@08dd9464 exact frontiers): give the list-decoding specification's embeddings the lemmas their neighbours already have.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/ListSpecification.lean (messagePolynomialEmbedding)",
+      "relationship": "The definition this characterises. It occurs once in the pinned library, at its own declaration, with no theorem about it."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, messagePolynomialValue and messagePolynomialValue_apply",
+      "relationship": "The neighbouring embedding, defined fourteen lines later, which does get an apply lemma and a simp attribute. That contrast is the gap this closes."
+    },
+    {
+      "reference": "mathlib4@fc4f59e5 Polynomial.degreeLT, Polynomial.degreeLT_mono, Set.range",
+      "relationship": "The ambient degree filtration the definition is built on. degreeLT_mono is what the embedding itself uses; the range characterisation is not a consequence of it."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, CandidateCertificate and DecoderCertificate theorems",
+      "relationship": "The decoder results that occupy the rest of the file. Disjoint from this: none of them mentions the widening embedding."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-message-polynomial-embedding-frontier.json",
+    "reproduce": "lean against the pinned ArkLib build; the five theorems compile with no errors and no warnings, and #print axioms reports only propext, Classical.choice and Quot.sound."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Whole-name usage ranking of every definition in ArkLib/Data/CodingTheory against the whole library, keeping those that occur only at their own declaration, then a pull-request search on each surviving name to exclude anything already filed on by anyone."
+  },
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "PowerVANO, with AI assistance, found this embedding carries no theorem while its neighbour fourteen lines later carries a simp lemma, and wrote and checked the Lean proof."
+  }
+}
