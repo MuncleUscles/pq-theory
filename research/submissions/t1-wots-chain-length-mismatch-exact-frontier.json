@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: leanXMSS WOTS chain-length mismatch forgery exact frontier - acceptance iff endpoints equal, longer verifier forgeable from public endpoint (formal)",
+  "claim": "Exact chain-length mismatch frontier for Winternitz one-time signatures on the T1 leanXMSS ladder, stated only with pinned-baseline constants (Function.iterate and Function.Injective), for an arbitrary hash function f, secret x, signer chain length a and verifier chain length b. (1) Digit-independent acceptance: for every digit d <= b, hashing the signature element f^[d] x forward b-d times reaches the signer endpoint f^[a] x iff the verifier endpoint f^[b] x already equals f^[a] x, so no digit choice repairs a length mismatch. (2) Longer-verifier forgery: when a <= b, presenting the public endpoint f^[a] x itself as the signature element for digit a verifies against the longer endpoint f^[b] x, a forgery from public data alone. (3) Aperiodic dichotomy: for injective f with no cycle at x, honest signatures verify at every digit iff a = b exactly. (4) Shorter-verifier rejection: when b < a and the shorter endpoint is aperiodic, every honest signature element is rejected. (5) Cycle boundary: when a < b, endpoint equality holds iff the signer endpoint is periodic with period b-a, and without aperiodicity endpoint equality does not imply equal lengths. Together these give the exact parameter-mismatch boundary at which WOTS verification becomes forgeable or rejecting.",
+  "novelty": "WOTS chain-length parameter mismatch, signer/verifier length disagreement and public-endpoint forgery themes have no matching pq-theory credited brick and no open or closed pq-theory PR (searched 2026-12-25: wots parameter mismatch verifier, chain length mismatch winternitz, hypertree layer truncation). The nearest results classify WOTS+C constant-sum fault reveal, Winternitz checksum antichains and chain endpoint binding trichotomy for a correctly matched verifier; none states the mismatch classification: digit-independent acceptance iff endpoint equality, forgery from the public endpoint against a longer verifier, exact a = b dichotomy under injectivity plus aperiodicity, rejection under a shorter verifier, and the period-b-a cycle boundary. The new step is that boundary classification for arbitrary hash functions and lengths, which is the precise reason signer and verifier chain lengths must agree in leanXMSS parameter sets.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2472 WOTS+C fault-reveal exact frontier, one-step fault tolerance iff degenerate codebook (merit-rejected)",
+      "relationship": "That studies a faulty signer revealing early chain positions under constant-sum digits with matched parameters. Here parameters themselves disagree between signer and verifier, there is no constant-sum codebook, and the forgery uses only the public endpoint against a longer verifier."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2026 leanXMSS WOTS checksum antichain exact frontier and #478 Winternitz checksum incomparability frontier (closed)",
+      "relationship": "Those classify checksum digit vectors for a fixed chain length. Here the digit is irrelevant to acceptance under mismatch; the classification is over signer and verifier lengths, endpoint equality and periodicity."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#978 WOTS chain overshoot period law and MuncleUscles/pq-theory#3285 WOTS+C chain-length term necessity for the 26(q+w+1)^2 bound (merged/closed)",
+      "relationship": "The overshoot law classifies periods of an overshot chain element and #3285 shows a QROM bound term is necessary. Here neither periods of a single overshoot nor bound tightness is the object: signer and verifier lengths disagree, acceptance is digit-independent iff endpoints agree, a longer verifier is forgeable from the public endpoint, and a shorter verifier rejects under aperiodicity."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#547 Winternitz chain endpoint binding trichotomy (closed)",
+      "relationship": "That binds a signature element to its chain endpoint under matched verification. Here verification itself uses the wrong length, and endpoint equality, public-endpoint forgery and aperiodic rejection are classified exactly."
+    },
+    {
+      "reference": "RFC 8391 XMSS: Extended Hash-Based Signatures, WOTS+ chain lengths and parameter sets",
+      "relationship": "RFC 8391 defines WOTS+ hash chains whose length is fixed by the parameter set shared by signer and verifier. The mismatch boundary classification is the new formal content."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact signer/verifier WOTS chain-length mismatch forgery and rejection boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only Function.iterate and Function.Injective over an arbitrary type. No self-defined constants appear in the statement; a WOTS chain position is the iterate f^[d] x and endpoints are f^[a] x and f^[b] x.",
+        "priority_evidence": "pq-theory AGENTS.md Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "title": "RFC 8391 XMSS: Extended Hash-Based Signatures",
+        "authors": [
+          "Andreas Huelsing",
+          "Denis Butin",
+          "Stefan-Lukas Gazdag",
+          "Joost Rijneveld",
+          "Aziz Mohaisen"
+        ],
+        "relationship": "Defines WOTS+ hash chains and parameter sets fixing the chain length used by both signer and verifier, the agreement whose failure is classified here.",
+        "priority_evidence": "RFC 8391 WOTS+ construction and parameter sets."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-25: pq-theory bricks index and open+closed pq-theory PRs by wots parameter mismatch verifier, chain length mismatch winternitz, hypertree layer truncation, lamport reuse, overwrite sponge and merkle odd leaf; chain-length mismatch had zero matching bricks and zero matching PRs, while lamport reuse (#1157/#1168), overwrite sponge (#894/#1145) and merkle duplicate-last (#1342) were occupied and avoided."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-wots-chain-length-mismatch-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Logic.Function.Iterate (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms WotsMismatch.result lists only propext and Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is one WOTS hash chain with signer length a and verifier length b over an arbitrary hash function; it does not claim a QROM unforgeability bound, a checksum analysis, or security of a specific leanXMSS parameter set. Aperiodicity and injectivity are explicit hypotheses for the exact-length dichotomy, and the cycle conjuncts mark precisely where they are needed. Forgery is at the single-chain element level against the longer verifier endpoint."
+}
