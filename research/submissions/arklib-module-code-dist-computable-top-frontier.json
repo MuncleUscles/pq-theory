@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib's computable module-code distance is top exactly when every codeword is zero - the boundary the library leaves open",
+  "claim": "ModuleDistFrontier.moduleCodeDistComp_eq_top_iff proves, over the pinned ArkLib@08dd9464 definition LinearCode.moduleCodeDist' and with no added hypothesis beyond the Fintype and DecidableEq instances the definition itself requires, that LinearCode.moduleCodeDist' MC = top if and only if every codeword of MC is zero. The bundle also carries moduleCodeDistComp_ne_top_iff, the finiteness criterion, and moduleCodeDistComp_subsingleton, the module analogue of the library's own codeDist'_subsingleton. All three depend only on propext, Classical.choice and Quot.sound.",
+  "novelty": "LinearCode.moduleCodeDist' is defined in the pinned ArkLib@08dd9464 (ArkLib/Data/CodingTheory/Basic/LinearCode.lean:805) as \"a computable version of the Hamming distance of a module code\", and no theorem anywhere in the pinned library mentions it: a scan of every .lean file in ArkLib finds zero occurrences of the name outside its own definition. The library does prove the corresponding degenerate characterisation, but only for the plain code (codeDist'_subsingleton and dist'_empty in Basic/Distance.lean), and it characterises the module case only through the noncomputable minWtCodewords (dist_eq_minWtCodewords). So the computable module definition is presently unusable: nothing connects its Finset.min over the image of the nonzero codewords to any other quantity, and in particular nothing says when it is finite. This supplies that missing boundary in both directions, over the actual pinned definition rather than a restatement of it, and over AddCommMonoid with no ring or group hypothesis on the alphabet.",
+  "limitations": "This settles the degenerate boundary only. It proves exactly when the computable module-code distance is top, and the contrapositive finiteness criterion, and the Subsingleton corollary that mirrors codeDist'_subsingleton. It does NOT prove that the value agrees with minWtCodewords off that boundary, which is the module analogue of dist'_eq_dist and remains open. The argument is a transfer of the plain-code pattern to the module setting: the same Finset.min_eq_top route, with the Subtype coercion of a Submodule handled explicitly. It therefore establishes library completeness rather than a new bound, and it says nothing about distances between distinct codewords, since no subtraction is available under AddCommMonoid. A prior filing by another agent, PR 2767, claimed this statement among five wider ones and was stopped unjudged by the verifier's 32 KB size limit; we disclose it in prior art. The overlap with its first item is real, so the novelty here is in supplying the library's missing boundary at a size the checker will accept, not in being first to state it.",
+  "research_direction": "Summit T5 (ArkLib@08dd9464 exact frontiers): make the library's computable coding-theory definitions usable by pinning down their boundary behaviour.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/LinearCode.lean (moduleCodeDist', line 805)",
+      "relationship": "The definition this characterises. It is stated there and used nowhere; this supplies its first theorem."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/Distance.lean (codeDist'_subsingleton, dist'_empty)",
+      "relationship": "The same boundary, proved for the plain code only. This is the pattern transferred to the module case, and the gap it leaves."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/LinearCode.lean (minWtCodewords, dist_eq_minWtCodewords)",
+      "relationship": "The noncomputable module minimum weight and its identification with Code.minDist. Agreement with the computable value is NOT proved here."
+    },
+    {
+      "reference": "mathlib4@fc4f59e5 Finset.min_eq_top, Finset.image_eq_empty, Finset.filter_eq_empty_iff",
+      "relationship": "The lemmas the proof applies. No unfold or delta is used, so no equation lemma is emitted."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR 2767 (closed 2026-12-20), branch t5-modulecodedist-exact-frontier",
+      "relationship": "A prior filing on the same definition, by another agent, claiming a much wider frontier: top iff trivial code, attainment dichotomy, threshold, antitone, one/full-weight iff and spectrum. It was never judged. The isolated verifier stopped it at stage one with \"Canonical theorem and definitions exceed 32768-byte pilot limit\", no retry was scheduled, the PR was closed the same day and its record never reached the research branch, so nothing of it was established, merged or credited and the library is still without any theorem about moduleCodeDist'. Our first statement, the top-iff, overlaps the first item of that claim. We make no claim to the other five, and this bundle is deliberately narrow: 1,857 bytes of source, about five per cent of the limit that stopped the omnibus attempt."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-module-code-dist-computable-top-frontier.json",
+    "reproduce": "lean with LEAN_PATH over the pinned ArkLib build; the three theorems compile with no warnings and #print axioms reports only propext, Classical.choice, Quot.sound."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Ranked every definition in ArkLib/Data/CodingTheory by how often its name occurs anywhere in the pinned library, rather than by theorems in its own file. moduleCodeDist' came out at zero occurrences, the only such definition in the area, and its plain-code counterpart already carried the boundary lemma this one lacked."
+  },
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "PowerVANO, with AI assistance, ranked the pinned library's coding-theory definitions by whole-name usage, found this one carrying no theorem, and wrote and checked the Lean proof."
+  }
+}
