@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 transcript strong-win gap exact frontier: EUF and SUF bits differ exactly on fresh re-signatures",
+  "claim": "TranscriptWinFrontier.main, Lean 4.36, import VCVio.CryptoFoundations.SignatureAlg.Transcript (VCVio@27feb655). For every transcript o of the pinned unforgeability experiment, with no hypotheses on the message, key, or signature types and none on the transcript, the plain success bit SignatureAlg.UnforgeableTranscript.wins and the strong success bit SignatureAlg.UnforgeableTranscript.strongWins satisfy: (1) strongWins = true and wins = false iff the forgery verifies, the exact forged pair (msg, sig) is absent from the signing log, and some different signature sigma' != sig on the forged message is present in the log; (2) wins = strongWins iff the forgery does not verify, or the forged message was never signed, or the exact forged pair was returned; (3) appending one further signing-oracle answer (m, sigma) to the log keeps wins set iff it was set and m != msg, and keeps strongWins set iff it was set and (m, sigma) is not the forged pair; (4) enlarging the signing log can only clear either bit; (5) a non-verifying forgery clears both bits.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-25, all states) returns 0 PRs for strongWins, UnforgeableTranscript, and signingLogContains, and the local novelty index returns 0 for all three. Pinned upstream defines wins and strongWins, proves each bit's membership characterization (wins_eq_true_iff, strongWins_eq_true_iff), and proves wins implies strongWins; it does not state the exact gap between the two bits, the exact agreement frontier, the effect of one appended signing-oracle answer on each bit, or antitonicity in the signing log. This is the exact transcript-level boundary between plain (EUF-CMA) and strong (SUF-CMA) unforgeability: the only separating transcripts are verified forgeries that re-sign an already signed message with a fresh signature, and one extra signing query kills the plain bit exactly when it signs the forged message but kills the strong bit exactly when it returns the forged pair itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg/Transcript.lean",
+      "relationship": "Pinned upstream: defines UnforgeableTranscript with wins and strongWins, proves wins_eq_true_iff and strongWins_eq_true_iff membership characterizations and strongWins_of_wins. Present result adds the exact gap and agreement frontiers between the two bits, the appended-answer laws, and log antitonicity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg.lean",
+      "relationship": "Pinned upstream: defines signingLogContains, the exact-pair log predicate underlying strongWins, distinguishing two signatures on one message. Present result characterizes exactly when that distinction separates the strong bit from the plain message-membership bit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/750",
+      "relationship": "Closed neighbour: adaptive multi-user QROM strong unforgeability of leanXMSS, a scheme-level SUF-CMA bound. Present result is scheme-independent transcript success-bit algebra and proves no advantage bound for any scheme."
+    }
+  ],
+  "research_direction": "Summit T1 signature security definitions: exact EUF-CMA versus SUF-CMA boundary at the unforgeability transcript level",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-26 before submission: GitHub all-state issue search strongWins/UnforgeableTranscript/signingLogContains all 0 hits in pq-theory; nearest scheme-level strong-unforgeability PRs #804/#576 closed and distinguished in prior_art. Replaces merit-rejected #3600 (kraus-weight, provisional accept flipped to terminal reject). Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg/Transcript.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-transcript-strong-win-gap-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-transcript-strong-win-gap-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.SignatureAlg.Transcript']) compiles with lean --trust=0 and #print axioms TranscriptWinFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact frontier of SignatureAlg.UnforgeableTranscript.wins versus strongWins: gap iff (verified, forged pair absent, different signature on the forged message present), agreement iff (unverified, message unsigned, or forged pair returned), one-appended-answer laws for both bits, antitonicity under signing-log enlargement, and both bits cleared by a non-verifying forgery; swept pq-theory PRs in all states and the local novelty index for strongWins/UnforgeableTranscript/signingLogContains prior art."
+  },
+  "limitations": "This is exact success-bit accounting for a single transcript, not an advantage bound: it does not compare EUF-CMA and SUF-CMA advantages of any scheme or adversary, and it says nothing about how often separating transcripts arise. The characterizations are relative to the pinned wins/strongWins definitions and their upstream membership lemmas."
+}
