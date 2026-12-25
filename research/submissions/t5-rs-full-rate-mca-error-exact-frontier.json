@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon full-rate exact frontier - code is top iff k >= n, affine-line MCA error zero iff k >= n or delta < 0, sharp 1/|F| below full rate",
+  "claim": "For the pinned ArkLib@08dd9464 Reed-Solomon code code domain k over a finite field F with evaluation domain domain : iota -> F, n = |iota|, and real radius delta: (1) code domain k = top if and only if n <= k; the degree bound reaching the block length is exactly the full-rate threshold, not merely sufficient. (2) The affine-line mutual correlated agreement error mcaError (AffineLineGenerator F) (code domain k) delta is zero if and only if n <= k or delta < 0. (3) The threshold is sharp quantitatively: whenever k < n and 0 <= delta, ofReal (1/|F|) <= mcaError (AffineLineGenerator F) (code domain k) delta. The witness is the word pair (0, x^k evaluated on the domain): its projected word on a coordinate set T lies in the projected code if and only if |T| <= k (interpolation one way, the nonzero polynomial X^k - p of degree at most k the other), so for k < n the only bad affine-line seed is r = 0, giving bad-seed probability exactly 1/|F| for this pair at every delta >= 0, while for delta < 0 no agreement set can meet the size threshold n(1-delta) > n.",
+  "novelty": "Upstream ArkLib@08dd9464 (ReedSolomon/MutualCorrelatedAgreement/Johnson/FullCode.lean) proves only the sufficient directions code_eq_top_of_card_le (n <= k gives code = top) and mcaError_eq_zero_of_card_le / mcaError_affineLine_fullRate_eq_zero (zero MCA error at full rate), with a doc remark that the code is a proper subspace for k < n. It does not state the converse for either statement, the delta < 0 dichotomy, or any positive lower bound on the MCA error below full rate. The exact projected-code criterion for the monomial word x^k (|T| <= k iff its projection is in the projected code) and the resulting single bad seed are new here. Nearest credited records are different: t5-rs-unique-decoding-radius-exact-frontier concerns the unique-decoding radius at fixed k < n, and the credited MCA-error exact records (e.g. repetition-code and exceptional-set budget records) concern other codes/generators, not the full-rate threshold in k. Dedup 2026-12-25: research tree (1768 paths, 879 submission records, not truncated) has no full-rate slug; GitHub PR search in MuncleUscles/pq-theory for code_eq_top_of_card_le, fullRate_code_eq_top, mcaError_eq_zero_of_card_le, the slug and the theorem name all returned 0 hits.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ReedSolomon/MutualCorrelatedAgreement/Johnson/FullCode.lean: code_eq_top_of_card_le, fullRate_code_eq_top, mcaError_eq_zero_of_card_le, mcaError_affineLine_fullRate_eq_zero",
+      "relationship": "Pinned sufficient directions whose converses and sharp quantitative form are proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Basic.lean: CoreDefinitions.IsMCA, CoreDefinitions.mcaError, CoreDefinitions.AffineLineGenerator; Basic/LinearCode.lean: LinearCode.projectedWord, LinearCode.projectedCodeSubmod",
+      "relationship": "Pinned MCA definitions used in the exact zero-error dichotomy and the single-bad-seed witness."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ReedSolomon.lean: ReedSolomon.code, ReedSolomon.mem_code_iff_eval, ReedSolomon.dim_eq_min_deg_card",
+      "relationship": "Pinned RS code definition; dimension formula min k n is consistent with, but does not state, the top-code iff or the MCA-error dichotomy proved here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and mutual correlated agreement: exact full-rate threshold for affine-line MCA error.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib Reed-Solomon codes at full rate and affine-line MCA",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ReedSolomon/MutualCorrelatedAgreement/Johnson/FullCode.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the rejected affine-line Johnson error family and the credited WPC family after #3550/#3551 verdicts: Johnson/FullCode had zero PR hits for its key declarations, and its sufficient-only full-rate statements left the necessity direction, the delta<0 dichotomy and the sharp 1/|F| lower bound open, with a small statement (pp.all about 5.7KB)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-full-rate-mca-error-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-full-rate-mca-error-exact-frontier.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact full-rate frontier for pinned ArkLib Reed-Solomon codes: top-code iff k >= n, affine-line MCA error zero iff k >= n or delta < 0, and the sharp 1/|F| lower bound below full rate via the monomial projected-code criterion and its single bad seed."
+  },
+  "limitations": "The MCA-error dichotomy is stated for the affine-line generator over a finite field (the seed space must be sampleable with the uniform 1/|F| atom); the lower bound 1/|F| is the exact bad-seed probability of the exhibited witness pair, not a claim that the supremum mcaError equals 1/|F| in general."
+}
