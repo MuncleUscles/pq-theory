@@ -1,0 +1,9 @@
+{
+  "dependencies": [],
+  "imports": [
+    "ArkLib.Data.CodingTheory.Basic.LinearCode"
+  ],
+  "source": "namespace ColGenFrontier\n\nvariable {ι : Type*} [Fintype ι]\nvariable {F : Type*} [Field F]\n\n/-- The column generator matrix has the same rank as the row one it transposes. -/\ntheorem genMatrixCols_rank_eq_rank_matrixFromBasis (LC : LinearCode ι F) :\n    (LinearCode.genMatrixCols LC).rank = (LinearCode.matrixFromBasis LC).rank := by\n  show (LinearCode.matrixFromBasis LC).transpose.rank = _\n  exact Matrix.rank_transpose _\n\n/-- The rank of the column generator matrix is the dimension of the code. The library proves\nthis for the row convention (`rank_genMatrix_eq_dim`) and for a code *built from* a column\nmatrix (`rank_eq_dim_fromColGenMat`), but not for `genMatrixCols` itself. -/\ntheorem genMatrixCols_rank_eq_dim (LC : LinearCode ι F) :\n    (LinearCode.genMatrixCols LC).rank = LinearCode.dim LC := by\n  rw [genMatrixCols_rank_eq_rank_matrixFromBasis, ← LinearCode.rank_genMatrix_eq_dim]\n\n/-- Transposing the column generator matrix returns the row generator matrix. -/\ntheorem genMatrixCols_transpose (LC : LinearCode ι F) :\n    (LinearCode.genMatrixCols LC).transpose = LinearCode.matrixFromBasis LC := by\n  show (LinearCode.matrixFromBasis LC).transpose.transpose = _\n  exact Matrix.transpose_transpose _\n\n\nend ColGenFrontier\n",
+  "theorem": "ColGenFrontier.genMatrixCols_rank_eq_dim",
+  "version": 2
+}

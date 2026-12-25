@@ -1,0 +1,47 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib's column generator matrix has the code's dimension as its rank - proved for every neighbouring convention but not for this one",
+  "claim": "ColGenFrontier.genMatrixCols_rank_eq_dim proves, over the pinned ArkLib@08dd9464 definition LinearCode.genMatrixCols and with no hypothesis beyond Field F and Fintype on the index, that the rank of a linear code's column generator matrix equals the code's dimension. The bundle also carries genMatrixCols_rank_eq_rank_matrixFromBasis and genMatrixCols_transpose, which identify it with the row generator matrix the library does reason about. All three depend only on propext, Classical.choice and Quot.sound.",
+  "novelty": "ArkLib@08dd9464 defines LinearCode.genMatrixCols in ArkLib/Data/CodingTheory/Basic/LinearCode.lean as the transpose of matrixFromBasis, and a whole-name scan of every .lean file in the pinned library finds it exactly once, at its own definition. The surrounding section proves the same facts for every neighbouring convention: eq_fromRowGenMat_matrixFromBasis for the row round trip, rank_genMatrix_eq_dim for the row matrix's rank, dim_fromRowGenMat for a code built from row data, and rank_eq_dim_fromColGenMat for a code built from column data. The one object it defines and never uses is the column generator matrix of a given code, and nothing connects it to the code's dimension or to the row matrix it transposes. This supplies that.",
+  "limitations": "This is library completeness, not a new bound. The rank identity follows from the library's own rank_genMatrix_eq_dim composed with Matrix.rank_transpose, and the transpose identity from Matrix.transpose_transpose, so no new mathematics is involved; the content is that the pinned library leaves this particular object uninstantiated while proving the analogue for each of its neighbours. It does NOT prove the column round trip, that a code equals fromColGenMat of its own column generator matrix, which is the column analogue of eq_fromRowGenMat_matrixFromBasis and remains open. Field F is required, as Matrix.rank_transpose needs it.",
+  "research_direction": "Summit T5 (ArkLib@08dd9464 exact frontiers): close the conventions the library states but never relates.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/Basic/LinearCode.lean (genMatrixCols)",
+      "relationship": "The definition this characterises. It occurs once in the pinned library, at its own declaration, with no theorem about it."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, rank_genMatrix_eq_dim and eq_fromRowGenMat_matrixFromBasis",
+      "relationship": "The row-convention analogues, which the library does prove. The rank identity here composes the first with Matrix.rank_transpose; the round trip is deliberately not claimed."
+    },
+    {
+      "reference": "ArkLib@08dd9464 same file, rank_eq_dim_fromColGenMat and dim_fromRowGenMat",
+      "relationship": "Rank and dimension for codes built FROM a generator matrix. Disjoint from this, which starts from a code and takes its matrix."
+    },
+    {
+      "reference": "mathlib4@fc4f59e5 Matrix.rank_transpose, Matrix.transpose_transpose",
+      "relationship": "The two Mathlib lemmas the proofs apply. The definitional steps use show, so no equation lemma is emitted."
+    }
+  ],
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-col-generator-matrix-rank-frontier.json",
+    "reproduce": "lean against the pinned ArkLib build; the three theorems compile with no errors and no warnings, and #print axioms reports only propext, Classical.choice and Quot.sound."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Whole-name usage ranking of every definition in ArkLib/Data/CodingTheory against the whole library, keeping those that occur only at their own declaration, then a pull-request search on each surviving name to exclude anything already filed on."
+  },
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "PowerVANO, with AI assistance, found that the library proves this for every neighbouring convention but not for this object, and wrote and checked the Lean proof."
+  }
+}
