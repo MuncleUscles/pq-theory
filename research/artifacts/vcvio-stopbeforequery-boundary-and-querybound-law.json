@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Comp.StopBeforeQuery"
+  ],
+  "theorem": "result",
+  "dependencies": [],
+  "source": "open Quantum Quantum.QuantumComp\n\n/-- History-independence under the constant-false stopping rule and per-port query-bound\npreservation for `Quantum.QuantumComp.stopBeforeQuery` across arbitrary quantum oracle programs. -/\ntheorem result :\n    (∀ {spec : QuantumOracleSpec} {L : LocalSig} {Z : QReg → Type}\n      {H₁ H₂ : Type} {A : QReg}\n      (lh₁ : ∀ {B : QReg} (o : L.Op B), L.Outcome o → H₁ → H₁)\n      (qh₁ : ∀ i, spec.Result i → H₁ → H₁)\n      (lh₂ : ∀ {B : QReg} (o : L.Op B), L.Outcome o → H₂ → H₂)\n      (qh₂ : ∀ i, spec.Result i → H₂ → H₂)\n      (x : QuantumComp L spec Z A) (h₁ : H₁) (h₂ : H₂),\n      stopBeforeQuery lh₁ qh₁ (fun _ _ => false) x h₁ =\n        stopBeforeQuery lh₂ qh₂ (fun _ _ => false) x h₂) ∧\n    (∀ {spec : QuantumOracleSpec} {L : LocalSig} {Z : QReg → Type}\n      {H : Type} {A : QReg}\n      (localHistory : ∀ {B : QReg} (o : L.Op B), L.Outcome o → H → H)\n      (queryHistory : ∀ i, spec.Result i → H → H)\n      (stop : spec.Port → H → Bool)\n      {i : spec.Port} {n : ℕ} (x : QuantumComp L spec Z A),\n      x.IsQueryBoundAt i n → ∀ (h : H),\n      (x.stopBeforeQuery localHistory queryHistory stop h).IsQueryBoundAt i n) := by\n  refine ⟨?_, ?_⟩\n  · intro spec L Z H₁ H₂ A lh₁ qh₁ lh₂ qh₂ x h₁ h₂\n    induction x using QuantumComp.inductionOn generalizing h₁ h₂ with\n    | pure B y => simp\n    | primBind B o k ih =>\n      simp only [stopBeforeQuery_primBind]\n      congr 1; funext b; exact ih b _ _\n    | queryBind B i E e k ih =>\n      simp only [stopBeforeQuery_queryBind, Bool.false_eq_true, ↓reduceIte]\n      congr 1; funext r; exact ih r _ _\n  · intro spec L Z H A localHistory queryHistory stop i n x hx h\n    exact hx.stopBeforeQuery localHistory queryHistory stop h\n"
+}
