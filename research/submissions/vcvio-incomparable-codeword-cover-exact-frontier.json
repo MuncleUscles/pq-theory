@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: VCVio incomparable codeword cover exact frontier - cover iff digit-sum gap one, unique step, exact cover counts",
+  "claim": "For the pinned VCVio declarations IncomparableEncoding.Codeword and Codeword.digitSum (VCVio@27feb655b193341c6405d05ec4b0028284b44779, Policy v7 library), for every length n, radix and codewords x y, the cover relation of the coordinatewise codeword order is classified exactly: (1) x <= y coordinatewise with x != y and no strict intermediate word z (x <= z <= y, z != x, z != y) if and only if x <= y coordinatewise and y.digitSum = x.digitSum + 1; (2) this holds if and only if there is a unique coordinate i with (y i).val = (x i).val + 1 and y j = x j for every j != i, i.e. a cover is exactly one single-coordinate unit step; (3) the number of upper covers of x equals the number of coordinates i with (x i).val + 1 < radix, and the number of lower covers of x equals the number of coordinates i with 0 < (x i).val; (4) x has no upper cover if and only if every digit is maximal, (x i).val + 1 = radix for all i, and no lower cover if and only if every digit is 0. On Summit T1 this pins the one-step forwarding frontier of the WOTS+C incomparable encoding: a comparable pair admits an intermediate accepted word exactly when the digit-sum gap is at least two, and gap one is a unique single chain step.",
+  "novelty": "Upstream Code.lean proves distinct equal-digit-sum words are incomparable, the total word count and the findLt API, but no cover relation, intermediate-word or one-step statement. Our credited #3565 proves constant-digit-sum slices are maximal incomparable codes and #3205 counts words above, below and incomparable to one codeword; neither classifies covers or counts them. Closed #2788 bounds the digit-sum gap of an incomparable pair (rejected) and closed #2863 gives a variation bound and slice census; open #1700 is the WOTS+C transfer-graph diameter via meet deficit, a graph-distance statement, not the cover iff digit-sum-gap-one iff unique-coordinate-step classification with exact upper/lower cover counts and extremal-digit iff proved here. Searches 2026-12-25: credited research-branch submissions 881 contain no codeword-cover slug (cover hits are Reed-Solomon recovery); live bricks.json (2026-12-25T09:45Z) pq-theory 869 bricks contain no cover, lattice or meet theorem over Codeword/digitSum and IncomparableWords hits only our #3205; GitHub pq-theory searches: digitSum cover 0 hits, codeword intermediate digitSum 0, digitSum update increment 0, digitSum adjacent slice 0, codeword complement digitSum 0, IncomparableWords exactly closed #2788/#3205/#3565/#2863. The proof works over the same pinned module already verification-passed and credited for #3205 and #3565.",
+  "prior_art": [
+    {
+      "reference": "VCVio CryptoFoundations/IncomparableEncoding/Code.lean: Codeword, Codeword.digitSum, IncomparableWords, IncomparableCode, incomparableWords_of_sum_eq, findLt (pinned 27feb655)",
+      "relationship": "Upstream: equal-sum incomparability, word count, findLt API. This work adds the exact cover classification (cover iff digit-sum gap one iff unique single-coordinate step), exact upper/lower cover counts and extremal-digit iff; upstream states none of these."
+    },
+    {
+      "reference": "pq-theory #3565 constant-digit-sum slice maximal exact frontier (merged, credited, ours); #3205 domination-count exact frontier (merged, credited, ours)",
+      "relationship": "#3565: constant-sum slices are maximal incomparable codes with attainability iff. #3205: above/below/incomparable region counts around one word. Ours classifies the cover relation between comparable words and counts covers of a word; no slice maximality or region count is claimed."
+    },
+    {
+      "reference": "pq-theory #2788 digit-sum gap exact frontier (closed, ours, merit-rejected); #2863 variation bound and slice census (closed); #2311 even-excess variation budget and deletion robustness (closed)",
+      "relationship": "Digit-sum gap/variation bounds for incomparable pairs, slice census, deletion robustness. Ours is about comparable pairs: intermediate-word existence dichotomy at gap two, unique step coordinate, cover counts; no incomparable-pair gap bound or census is claimed."
+    },
+    {
+      "reference": "pq-theory #1700 WOTS+C codeword transfer graph exact diameter 59, distance is meet deficit (open)",
+      "relationship": "Transfer-graph diameter and meet-deficit distance between codewords. Ours proves the cover relation of the coordinatewise order itself (gap-one iff, unique step, cover counts, extremal iff) with no graph distance, diameter or meet statement."
+    }
+  ],
+  "research_direction": "Summit T1 WOTS+C incomparable encoding: cover relation of the codeword order classified exactly by digit-sum gap one.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/IncomparableEncoding/Code.lean",
+        "title": "VCVio IncomparableEncoding Code",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations Codeword and Codeword.digitSum, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-25: credited research-branch submissions 881 fresh, no codeword-cover slug; live bricks.json (2026-12-25T09:45Z) pq-theory 869 bricks, no cover/lattice/meet theorem over Codeword/digitSum, IncomparableWords only #3205; GitHub pq-theory open+closed searches digitSum-cover 0, codeword-intermediate-digitSum 0, digitSum-update-increment 0, digitSum-adjacent-slice 0, IncomparableWords exactly closed #2788/#3205/#3565/#2863, transfer-graph neighbour open #1700 distinguished. Occupied/rejected families avoided: domination count (#3205 credited), constant-sum slice maximal (#3565 credited), digit-sum gap (#2788 rejected), variation/slice census (#2863), findLt least-witness (#2311/#2863), antichain extraction (#3270/#3036), theta-pi/theta-rho commutation (#2391/#2574 rejected), chi fixed points (#2282), pi order (#2024 open)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-incomparable-codeword-cover-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio VCVio/CryptoFoundations/IncomparableEncoding/Code.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice and Quot.sound); assembled import+source form recompiles exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio IncomparableEncoding.Codeword/Codeword.digitSum, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only the cover relation of the coordinatewise order over the pinned VCVio declarations: cover iff digit-sum gap one iff unique single-coordinate unit step, exact upper/lower cover counts, and no-cover iff extremal digits, for arbitrary n, radix and codewords. It does not prove any slice maximality or census, domination count, incomparable-pair gap bound, transfer-graph distance/diameter, antichain size bound, extraction or unforgeability statement. Merit rests on the exact one-step forwarding frontier over the Policy v7 pinned declarations."
+}
