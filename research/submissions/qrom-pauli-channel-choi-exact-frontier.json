@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: qubit Pauli channel Choi exact frontier - PSD iff all weights nonnegative, PD iff positive (formal)",
+  "claim": "For real weights p0 p1 p2 p3, PauliChoi.result exhibits the Choi matrix C of the qubit Pauli channel Phi(M)=p0*M+p1*X*M*X+p2*Y*M*Y+p3*Z*M*Z in row-major basis, namely the 4x4 matrix with diagonal p0+p3,p1+p2,p1+p2,p0+p3 and off-diagonal corners p0-p3 and middle entries p1-p2, and proves the exact frontier with zero hypotheses: C is positive semidefinite (Matrix.PosSemidef, pinned Mathlib) iff 0<=p0, 0<=p1, 0<=p2 and 0<=p3, so complete positivity of the Pauli channel holds exactly on the nonnegative orthant and no negative weight can be compensated by the others; C is positive definite iff all four weights are strictly positive; trace(C)=2*(p0+p1+p2+p3), so on the PSD side trace preservation is exactly p0+p1+p2+p3=1; and for every v:Fin 4->Complex the quadratic form star v dot (C mulVec v) equals p0*|v0+v3|^2+p3*|v0-v3|^2+p1*|v1+v2|^2+p2*|v1-v2|^2, the Bell-coordinate splitting that makes both iff directions sharp (the four Bell test vectors isolate 4*p0,4*p3,4*p1,4*p2). This is the exact admissible region for Pauli-twirled oracle noise in QROM adversary models.",
+  "novelty": "Evidence index (2674 entries, 866 credited-ish) scan 2026-12-25: pauli 0, depolariz 0, qubit channel 0, choi only in two rejected entries (IKNP OT-extension and Kraus-rank/Choi-rank), neither credited and neither computing a Pauli channel. GitHub PR search on pq-theory: Pauli channel, PauliChoi, depolarizing, Choi Pauli and qubit channel all return 0 PRs in any state. Nearest quantum-channel frontiers on the track (Stinespring dilation, POVM total variation, Fuchs-van de Graaf) classify general channels/measurements/states and never give the Pauli-channel admissible orthant, its PD interior, trace, or Bell-coordinate form.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory evidence index: T1 Kraus-rank exact frontier (rejected, not credited)",
+      "relationship": "General Kraus/Choi-rank characterization of complete positivity. This work computes the explicit Choi matrix of the qubit Pauli channel and its exact PSD/PD weight orthant, trace and Bell-coordinate quadratic form; no Kraus rank is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3428 (merged): Stinespring dilation channel frontier",
+      "relationship": "General CP+TP maps are isometric dilations traced over an ancilla. This work is the concrete Pauli-channel instance frontier: which weights are admissible at all, with sharp iff in both PSD and PD regimes."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3653 (open): qubit Fuchs-van de Graaf exact frontier",
+      "relationship": "Trace distance versus fidelity for qubit states. No channel, no Choi matrix, no weight classification; disjoint statement."
+    }
+  ],
+  "research_direction": "Summit T1 reusable quantum-channel library: exact complete-positivity frontier of the qubit Pauli channel for QROM adversary noise models",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/LinearAlgebra/Matrix/PosDef.lean",
+        "title": "Mathlib Matrix.PosSemidef / PosDef",
+        "relationship": "Pinned Mathlib declarations Matrix.PosSemidef and Matrix.PosDef over which the Choi frontier is stated.",
+        "priority_evidence": "Matrix.PosSemidef/PosDef are pinned baseline Mathlib declarations; no priority for them is claimed. The Pauli Choi matrix, its PSD/PD iff classification, trace and quadratic form are proved here.",
+        "authors": [
+          "leanprover-community/mathlib4 contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Evidence index (evidence branch index.json, 2674 entries) scan 2026-12-25: pauli/depolariz/qubit channel 0 hits, choi only in rejected entries; GitHub PR search Pauli channel/PauliChoi/depolarizing/Choi Pauli/qubit channel all 0; slug absent from research submissions and artifacts (404/404); own open PRs on track: 0. Bricks index has no local entry point on this machine, disclosed here; nearest neighbours distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-pauli-channel-choi-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/qrom-pauli-channel-choi-exact-frontier.json; locally the assembled source (imports Mathlib.LinearAlgebra.Matrix.PosDef, Mathlib.Analysis.Complex.Order, Mathlib.Tactic prepended, extracted from the final bundle) compiles with Lean 4.36.0 --trust=0 exit 0 with zero diagnostic output against Mathlib fc4f59e5, and #print axioms PauliChoi.result = [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x19Cba26820787c43b72f78dC67318864c1a448d5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the qubit Pauli channel Choi frontier as an unclaimed T1 quantum-channel library target, computed the Choi matrix and its Bell-coordinate quadratic-form splitting, proved PSD iff all weights nonnegative and PD iff all weights positive with sharp Bell test vectors, proved the trace formula, wrote the complete Lean proof over pinned Mathlib only, and ran the three-gate collision scan."
+  },
+  "limitations": "Qubit Pauli channels only: the classification is for the four-weight Pauli family, not general qubit channels, and complete positivity is identified via the exhibited Choi matrix as stated; no QROM security bound, noise threshold, or multi-qubit Pauli channel claim is made. Security of hash-based signatures holds only in idealised models such as QROM/QRPM."
+}
