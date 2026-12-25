@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Algorithms.IndexedChain.Basic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact trajectory specification of the pinned VCVio indexed hash chain (T1)\n\n`VCVio.Algorithms.IndexedChain.chain` runs a position-dependent step\nat consecutive positions `start, start + 1, ...`, the shape of a\nWOTS/XMSS hash chain whose step carries its address.  The terminal\nvalue is exactly the endpoint of a trajectory: `chain step start\nsteps x = y` iff some `f` starts at `x`, follows\n`f (j + 1) = step (start + j) (f j)` at every visited position, and\nends at `y` after `steps` steps, with no hypotheses. -/\nnamespace Contribution\nopen VCVio.Algorithms.IndexedChain\n\ntheorem result : ∀ {H : Type} (step : Nat → H → H) (start steps : Nat)\n    (x y : H),\n    VCVio.Algorithms.IndexedChain.chain step start steps x = y ↔\n      ∃ f : Nat → H, f 0 = x ∧\n        (∀ j, j < steps → f (j + 1) = step (start + j) (f j)) ∧\n        f steps = y := by\n  intro H step start steps x y\n  constructor\n  · intro h\n    exact ⟨fun j => chain step start j x, chain_zero step start x,\n      fun j _ => chain_succ step start j x, h⟩\n  · rintro ⟨f, hf0, hfstep, hfend⟩\n    have key : ∀ k, k ≤ steps → chain step start k x = f k := by\n      intro k\n      induction k with\n      | zero => intro _; rw [chain_zero, hf0]\n      | succ k ih =>\n        intro hk\n        rw [chain_succ, ih (by omega), ← hfstep k (by omega)]\n    rw [key steps (Nat.le_refl steps), hfend]\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
