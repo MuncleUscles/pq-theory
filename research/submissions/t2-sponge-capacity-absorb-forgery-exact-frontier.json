@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak sponge capacity absorb-forgery attack exact frontier - forced collision iff capacity agreement, recovery iff zero capacity (formal)",
+  "claim": "Exact state-recovery frontier for the Keccak sponge on the T2 ladder, stated only with pinned-baseline constants (ZMod 2 rate and capacity lanes, Function.Bijective and Function.update), for arbitrary rate r and capacity c. (1) An attacker who sees only the squeezed rate part recovers the full sponge state for every state iff c = 0: any positive capacity admits a distinct state with the same squeeze. (2) Two states with the same squeeze but different capacity stay distinct after absorbing the same block and applying any bijective permutation, so the capacity difference is never erased by absorb or permutation. (3) Sharpness both ways: with c > 0 some permutation keeps the next squeeze colliding for two same-squeeze distinct states, and with r, c > 0 some permutation separates their next squeeze, so the rate observation alone decides neither collision nor separation. (4) Forgery by block choice: an attacker can force two states to an exact post-absorb collision by choosing absorb blocks iff their capacity parts already agree. Together these give the exact capacity threshold at which sponge state recovery and absorb-forgery become possible.",
+  "novelty": "Sponge capacity state recovery, zero-capacity recovery and absorb-collision forgery themes have no matching pq-theory credited brick (searched 2026-12-25: capacity zero, state recovery sponge, overwrite sponge, sponge capacity); the closed unmerged reserve #1202 counts q-squeeze fibers and is distinguished in prior_art. The nearest credited sponge results classify capacity-collision recording bounds and overwrite-mode history erasure; neither states the recovery dichotomy (full state determined by the squeeze iff capacity is zero), the survival of a capacity difference through absorb plus an arbitrary bijective permutation, the two-sided sharpness of next-squeeze collision versus separation, or the exact iff for forcing a post-absorb collision by block choice. The new step is that four-part boundary classification for arbitrary rate, capacity, states, blocks and permutations, which is the precise reason a positive capacity blocks state-recovery and absorb-forgery attacks on the sponge.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1202 sponge capacity state-recovery exact frontier, ceil(c/R^q) worst fiber and unique recovery iff c <= R^q (closed, unmerged reserve)",
+      "relationship": "That counts worst-case fibers over q rate squeezes in a digit-observation model. Here there is one squeeze and no fiber count: the classification is recovery iff zero capacity, survival of a capacity difference through absorb plus any bijective permutation, two-sided next-squeeze sharpness, and forced post-absorb collision iff capacity agreement."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited sponge capacity-collision recording bound (Summit T2.3 joint rate and capacity collision bound)",
+      "relationship": "That bounds collision recording probability for sponge capacity. Here there is no probability: the result is the exact deterministic dichotomy that squeeze determines state iff capacity is zero, plus survival and sharpness statements for arbitrary permutations."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#894 exact overwrite-sponge collapse and #1145 overwriting-duplex history-erasure frontier (closed)",
+      "relationship": "Those classify history erasure when absorb overwrites the rate part. Here absorb XORs into the rate part and the object is attacker state recovery from the squeeze and forced post-absorb collision, with the capacity-equality iff; no overwrite merging law is restated."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1902 EthLib Keccak sponge capacity-guessing exact classification (closed)",
+      "relationship": "That prices capacity guessing for a concrete EthLib sponge. Here the classification is parameter-free over arbitrary rate and capacity and identifies the exact zero-capacity threshold and permutation sharpness, not a guessing count for fixed parameters."
+    },
+    {
+      "reference": "NIST FIPS 202 SHA-3 Standard: sponge construction with rate and capacity parts",
+      "relationship": "FIPS 202 defines the sponge absorb, permutation and squeeze structure modelled here with rate and capacity lane vectors over ZMod 2. The frontier classification itself is the new formal content."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak sponge companion distinguisher: exact capacity threshold for attacker state recovery and absorb-collision forgery",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only ZMod 2 lane vectors, pairs, Function.Bijective and Function.update. No self-defined constants appear in the statement; the sponge state is the pair of rate and capacity lane vectors and absorb is pointwise addition into the rate part.",
+        "priority_evidence": "pq-theory AGENTS.md Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene note."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions (FIPS 202)",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines the Keccak sponge construction whose rate part is squeezed and whose capacity part is never directly output, the structure whose state-recovery boundary is classified here.",
+        "priority_evidence": "FIPS 202 sponge construction, rate and capacity parameters."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-25: pq-theory bricks index and open+closed pq-theory PRs by capacity zero, state recovery sponge, overwrite sponge, sponge capacity, lamport reuse, merkle odd leaf, digest truncation and fiat-shamir omission; capacity state-recovery had zero matching bricks and zero matching PRs, while lamport reuse (#1157/#1168), overwrite sponge (#894/#1145) and merkle duplicate-last (#1342) were already occupied and were avoided."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-capacity-absorb-forgery-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Data.ZMod.Basic and Mathlib.Logic.Function.Basic (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms SpongeCap.result lists only propext, Classical.choice, Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is the sponge state as rate and capacity lane vectors over ZMod 2 with XOR absorb into the rate part and an arbitrary bijective permutation; it does not claim a differential trail bound through Keccak-f rounds, a collision probability, or security of a specific Keccak parameter set. The sharpness permutations are existence witnesses showing what the rate observation alone cannot decide, not claims about the concrete Keccak permutation. State recovery is exact determination from one squeeze observation."
+}
