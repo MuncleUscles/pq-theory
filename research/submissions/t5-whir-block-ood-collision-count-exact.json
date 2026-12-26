@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR block out-of-domain sample collision count is the exact power of the single count (formal)",
+  "claim": "Contribution.whir_block_ood_collision_count_exact proves the exact collision count of a block out-of-domain sample for the pinned ArkLib@08dd9464 WHIR sampler interface (imports [ArkLib.ProofSystem.Whir.OutOfDomainSample]), with no self-defined declaration in the root statement. For every field F, message length parameter c, finite challenge and answer-index types, every sample P : Whir.OutOfDomainSample F c Chal Idx, every block length s and every pair of messages m m' : Fin (2^c) -> F, the number of block challenges z : Fin s -> Chal with Whir.AgreeOnWeights ((P.block s).weights z) m m' equals the s-th power of the number of single challenges z : Chal with Whir.AgreeOnWeights (P.weights z) m m'. A block challenge collides exactly when every coordinate collides, so the block collision set is the s-fold product of the single collision set. Upstream proves only the bound maxCollisions ^ s for a block (Whir.OutOfDomainSample.block_collisionBound) from the single-sample bound; here the count itself is exact for every pair, distinct or not, so for s >= 1 the block bound is attained exactly when the single-sample bound is, and the collision frequency charged for a WHIR block sample in soundness is the exact power of the single-sample frequency. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only.",
+  "novelty": "Search 2026-12-27: 970 credited submission slugs on the pq-theory research branch contain no outofdomain, agreeonweights, collisionbound or block-ood slug (nearest are rs-deepfold-ood and t5-rs-ood-disambiguation, distinguished in prior_art); the bricks index (ethpq.org/bricks.json, generated 2026-12-26T16:22:06Z, 6032 bricks) contains no OutOfDomainSample, AgreeOnWeights or maxCollisions mention; GitHub PR search in MuncleUscles/pq-theory returned zero open PRs for OutOfDomainSample, AgreeOnWeights, block_collisionBound and maxCollisions by declaration name, and zero open PRs for the title keywords out of domain WHIR and block collision sample (one closed PR #3388 uses the sampler interface for opening soundness upper bounds, no exact block count). Upstream ArkLib proves the block pair bound maxCollisions ^ s; the exact power law for the collision count itself is proved here at ArkLib@08dd9464.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.OutOfDomainSample.block and Whir.AgreeOnWeights (ArkLib/ProofSystem/Whir/OutOfDomainSample.lean)",
+      "relationship": "Pinned definitions used as root anchors: a block of s samples has challenge tuples Fin s -> Chal, answer indices Fin s x Idx and weights of P at each coordinate; two messages agree on weights when every answer inner product matches. The exact collision count of this block is proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.OutOfDomainSample.block_collisionBound and block_pair_le (ArkLib/ProofSystem/Whir/OutOfDomainSample.lean)",
+      "relationship": "Nearest upstream law: a distinct pair collides in a block at at most maxCollisions ^ s challenges, from the single-sample bound. Here equality of counts for every pair: block count is exactly the s-th power of the single count, identifying when the upstream bound is attained."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.OutOfDomainSample.CollisionBound.collision_le and collisionProbBound",
+      "relationship": "Downstream consumer: list collision bounds and the collision probability fraction charged per sample in WHIR soundness. The exact power law makes the block frequency the exact power of the single-sample frequency that these bounds consume."
+    },
+    {
+      "reference": "pq-theory credited rs-deepfold-ood-quotient-folding-soundness and t5-rs-ood-disambiguation-end-to-end-iopp-soundness",
+      "relationship": "Nearest credited out-of-domain results: DeepFold quotient folding soundness and end-to-end OOD disambiguation for Reed-Solomon lists. Neither mentions OutOfDomainSample or AgreeOnWeights; this is the exact block collision count of the pinned WHIR sampler interface, a different component."
+    },
+    {
+      "reference": "pq-theory PR #3388 (closed), WHIR openings with one sampler charge per OOD reply",
+      "relationship": "Opening soundness upper bounds using the sampler interface. Here no opening or soundness bound: an exact product formula for the block collision set of an arbitrary sample and message pair."
+    }
+  ],
+  "research_direction": "T5: WHIR out-of-domain sampling, exact block collision count power law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-27: 970 credited submission slugs on the pq-theory research branch (GitHub tree API, untruncated) contain no outofdomain/agreeonweights/collisionbound/block-ood slug; bricks index ethpq.org/bricks.json (generated 2026-12-26T16:22:06Z, 6032 bricks) contains no OutOfDomainSample, AgreeOnWeights or maxCollisions mention; GitHub PR search in MuncleUscles/pq-theory by declaration name returned 0 open PRs for OutOfDomainSample, AgreeOnWeights, block_collisionBound and maxCollisions, and by title keywords 0 open PRs for out of domain WHIR and block collision sample (closed #3388 distinguished in prior_art). Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with lean --trust=0 against same-name, same-body upstream stubs, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-block-ood-collision-count-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-block-ood-collision-count-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact collision-count power law for WHIR block out-of-domain samples and proved in Lean 4.36.0 that for every pinned ArkLib sample P, block length s and message pair m m', the number of block challenges at which m and m' agree on all block weights equals the s-th power of the number of single challenges at which they agree on all weights of P, identifying the upstream block bound maxCollisions ^ s as attained exactly when the single-sample bound is and the block collision frequency as the exact power of the single-sample frequency."
+  },
+  "limitations": "The identity holds for every sample, block length and message pair, with no distinctness, field-size or collision-bound hypothesis; it is an exact count of colliding challenges, not a soundness bound by itself. It does not bound the single-sample collision count, which is where the WHIR proximity analysis spends its error budget through maxCollisions; it shows repeating the sample in a block multiplies the collision frequency by the exact power, with no slack or correlation loss between coordinates."
+}
