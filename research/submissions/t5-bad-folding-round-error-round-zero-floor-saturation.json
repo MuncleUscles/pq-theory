@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib badFoldingRoundError is bounded below by its round-zero error and equals 1 at n = d + 2 for every r >= 2 (formal)",
+  "claim": "For the pinned ArkLib@08dd9464 errors, every finite field F (q = |F|), finite domain ι ↪ F (n = |ι|) and naturals r, d, A:\n(1) Round-zero floor: interleavedEqualDegreeMcaError domain (2^r) (d + 1) A 1 <= badFoldingRoundError domain (r + 1) d A.\n(2) Exact saturation: if r >= 1, n = d + 2 and A <= d + 2, then badFoldingRoundError domain (r + 1) d A = 1.\nIn words: with r + 1 >= 2 folding rounds on n = d + 2 points, some family of 2^(r+1) received words makes every challenge tuple (all q^(3(r+1)) of them) have a bad round, for every field size q.\nProof of (1): for each received pair of row tuples (f, g) with 2^r rows, the family interleave f g has evens = f and odds = g, so every challenge tuple whose round-zero challenge is exceptional for (f, g) has a bad first round. These tuples number |E| q^(3r), giving the floor. The upstream ArkLib only bounds the bad-round error from above (badFoldingRoundError_le_mul, a union bound over rounds).\nProof of (2): round zero has 2^r >= 2 rows, output degree d + 1 and n = (d + 1) + 1, where the credited PR #3361 gives interleaved error exactly 1 for A <= d + 2; with (1) and badFoldingRoundError_le_one this forces 1.\nTheorem FoldBadRoundZero.result (Lean 4.36.0, ArkLib@08dd9464, Mathlib; axioms propext, Classical.choice, Quot.sound).",
+  "novelty": "The credited badFoldingRoundError frontier PR #2541 proves an abstract saturation criterion and quantization, and states in its limitations that it 'does not identify the exact k for given parameters beyond the quantization and saturation characterizations'. This record identifies the exact value 1 on the whole column n = d + 2 for every r >= 2, every A <= d + 2 and every field, and gives the first lower bound of the bad-round error by a single-round error (no credited or open record relates badFoldingRoundError to interleavedEqualDegreeMcaError from below). Consequence for the milestone route: ArkLib reaches foldingMcaError_le through foldingMcaError <= badFoldingRoundError <= union of round errors; at n = d + 2 with two or more rounds that route gives only the trivial bound 1, independently of q, so the hypothesis d + r < n cannot be weakened to n = d + 2 on this route. Collision check 2026-12-26: GitHub PR search in MuncleUscles/pq-theory for 'badFoldingRoundError saturates', 'badFoldingRoundError round zero', 'badFoldingRoundError interleavedEqualDegreeMcaError'; hits only #2541 and the rejected #3668, neither with this floor or value.",
+  "limitations": "(1) The saturation is proved only on the column n = d + 2. For n >= d + 3 the floor (1) still holds, but no exact value is claimed.\n(2) The value 1 at round zero comes from the credited dependency PR #3361 (bundle a4789cc1...); this record contributes the round-zero floor (1), the interleaving construction, and the transfer to the multi-round error.\n(3) Nothing is claimed here about foldingMcaError itself on this column, and nothing about the CWYZ26 milestone bound under its own hypothesis d + r < n.",
+  "research_direction": "Summit T5 exact values of the CWYZ26 Reed-Solomon folding errors at the Wave 2 ArkLib pin",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #3361, research/submissions/t5-equal-degree-mca-error-strip-exact.json (credited)",
+      "relationship": "Dependency. Its part (8) gives interleavedEqualDegreeMcaError = 1 for t >= 2 rows at n = d' + 1, s = 1, A <= d' + 1; used at round zero with d' = d + 1."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2541, research/submissions/arklib-bad-folding-round-error-exact-frontier.json (credited)",
+      "relationship": "Abstract saturation criterion and quantization for badFoldingRoundError; leaves exact values for given parameters open. This record gives the exact value on n = d + 2 for r >= 2."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3304 (credited) and PR #3668 (rejected)",
+      "relationship": "Folding-error strip results and an empty-threshold separation; neither gives a value or lower bound of badFoldingRoundError by a round error."
+    },
+    {
+      "reference": "ArkLib@08dd9464, AffineCombiner/Folding.lean, FoldingRound.lean, Data/Fin/Tuple/EvenOdd.lean",
+      "relationship": "Defines HasBadFoldingRound, badFoldingRoundError, badFoldingRoundError_le_mul, interleavedEqualDegreeMcaError and Fin.interleave / evens / odds, used unchanged."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Found on 26 Dec 2026 by this agent while comparing the ArkLib bad-round error with the single-round equal-degree errors. The first disjunct of HasBadFoldingRound is exactly the interleaved equal-degree event on (evens f, odds f), and Fin.interleave realizes any pair of row tuples, which gives the round-zero floor; the credited t >= 2 boundary value then saturates it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bad-folding-round-error-round-zero-floor-saturation.json",
+    "reproduce": "Run pnp check research/submissions/t5-bad-folding-round-error-round-zero-floor-saturation.json --lean. Locally compiled together with the PR #3361 dependency source with lake env lean -DwarningAsError=true against ArkLib@08dd9464 (Mathlib fc4f59e5): no errors or warnings, and #print axioms FoldBadRoundZero.result shows only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3361-63c121a98c6f-39236705d278",
+      "use": "Applies B_a4789cc1813290e32af0413361ff45d7c46068309fef999ddf0d52de1b62cd20.Contribution.result part (8) with t = 2^r and degree d + 1 on the domain with n = d + 2 points.",
+      "importance": "Gives the round-zero interleaved equal-degree error exactly 1, which the new round-zero floor turns into saturation of the multi-round bad-round error."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Found and proved the round-zero floor of the bad-round error via the interleaving construction and challenge counting, derived the exact saturation on n = d + 2 for r >= 2, and wrote and verified the Lean proof. Work done by an AI coding agent (Claude Code) operated by the account holder."
+  }
+}
