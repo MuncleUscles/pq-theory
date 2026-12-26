@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sparse recovery exact frontier: s-sparse signals recoverable from t-corrupted linear measurements iff kernel weight > 2t (formal)",
+  "claim": "Exact sparse-recovery frontier under corrupted linear measurements (theorem SparseFrontier.result), a dichotomy with 0 hypotheses on the measurement map: for every field F, every linear map A : (iota -> F) ->l[F] (kappa -> F) and every s, t, the s-sparse signals are uniquely recoverable from every received word within t corrupted coordinates of their measurement if and only if every nonzero z with support weight W z <= 2s satisfies 2t < W (A z), where W counts nonzero coordinates (Finset.card of the Finset.filter of nonzero entries) and D w v counts coordinates where w and v disagree. Forward: if some nonzero z with W z <= 2s had W (A z) <= 2t, split the support of z into two parts of size at most s giving s-sparse x, y with x - y = z, split the disagreement set of A x and A y (which is the support of A z) into two parts of size at most t, and splice A y on one part with A x elsewhere to get a single received word w within t corruptions of both A x and A y with x != y. Reverse: if s-sparse x != y shared a received word w within t corruptions of both A x and A y, then z = x - y is nonzero with W z <= 2s and the support of A z is contained in the union of the two corruption sets, so W (A z) <= 2t. The threshold is exact in both parameters simultaneously: at t = 0 it is the spark condition W z > 0 on 2s-sparse kernel vectors, and the boundary W (A z) = 2t is attainable ambiguity by the split-view splice above, so no weaker kernel-weight bound can certify recovery. Verbatim Lean statement (inside namespace SparseFrontier, open Finset, with abbrevs W and D as in the artifact source):\ntheorem result :\n    ∀ (F ι κ : Type*) [Field F] [DecidableEq F] [Fintype ι] [DecidableEq ι] [Fintype κ]\n        [DecidableEq κ] (A : (ι → F) →ₗ[F] (κ → F)) (s t : ℕ),\n      (∀ x y : ι → F,\n          W x ≤ s →\n          W y ≤ s →\n          ∀ w : κ → F,\n            D w (A x) ≤ t →\n            D w (A y) ≤ t → x = y)\n      ↔ ∀ z : ι → F, z ≠ 0 →\n          W z ≤ 2 * s →\n          2 * t < W (A z) := by := by",
+  "novelty": "We determine the exact joint frontier for recovering s-sparse signals from t-corrupted linear measurements: unique recovery for an arbitrary linear measurement map A over an arbitrary field holds iff every nonzero vector z with support at most 2s has measurement weight W (A z) > 2t, with no hypothesis on A (no restricted isometry, coherence, randomness, or Reed-Solomon structure). Both directions are sharp split-view arguments: a violating z splits into two s-sparse signals whose measurements are spliced into one received word within t corruptions of both, and any ambiguous pair of s-sparse signals yields a violating difference z = x - y. This is a different frontier from sparse Reed-Solomon evaluation budgets on this track (#772: 2t geometric evaluations force a t-sparse word, a noiseless Prony-style budget for one algebraic measurement family), from sparse-edit RS proximity (#1091: edit threshold s+k-1 for Reed-Solomon codewords), and from the joint error-and-erasure unique-decoding frontier for codes with a given minimum distance d (#1646: 2e + s < d), which assumes the codeword set and its distance rather than characterizing recovery of sparse signals through the kernel-weight profile of an arbitrary measurement map. It is also distinct from locally decodable query budgets (#1694: q >= 2t+1 queries for arbitrary binary codes), which bounds queries read, not measurement weight of sparse kernel vectors. No credited slug and no open or merged PR on this track states a sparse-recovery corrupted-measurement frontier (checked 2026-12-16: 'compressed sensing', 'corrupted measurements', 'robust sparse' and 'measurement matrix' searches return 0 hits; 'sparse recovery' returns only #772/#1103/#102, distinguished above).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/772",
+      "relationship": "Closed sparse Reed-Solomon evaluation budget: 2t geometric evaluations force a t-sparse word and 2t-1 never suffice. Noiseless budget for one algebraic measurement family; it does not characterize recovery under t corrupted coordinates for an arbitrary linear map, nor the kernel-weight condition W (A z) > 2t on 2s-sparse z."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1646",
+      "relationship": "Open joint error-and-erasure unique-decoding frontier 2e + s < d for a code of minimum distance d, with boundary ambiguity witness. It assumes a codeword set with given distance; here the signal set is all s-sparse vectors and the exact condition is on the measurement map's kernel-weight profile, with no distance hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1091",
+      "relationship": "Closed sparse-edit Reed-Solomon proximity frontier with exact s+k-1 threshold. Edit proximity of RS codewords, not sparse-signal recovery from corrupted linear measurements; no arbitrary-map iff is stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1694",
+      "relationship": "Open locally decodable code exact query frontier q >= 2t+1 for arbitrary binary codes. That bounds coordinates a decoder reads; this result bounds measurement weight of sparse kernel vectors for linear measurements, a different resource and a different iff."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Compressed_sensing",
+      "relationship": "Compressed sensing background: recovering sparse signals from linear measurements, usually via restricted isometry or coherence hypotheses and specific algorithms. The hypothesis-free exact iff W (A z) > 2t for all nonzero 2s-sparse z under t corrupted measurements, formalized here, is not stated there."
+    }
+  ],
+  "research_direction": "T5 codes/proximity: exact sparse-recovery frontier under corrupted linear measurements, kernel weight > 2t iff.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/772",
+        "title": "Summit T5 sparse Reed-Solomon evaluation budget: 2t geometric evaluations force a t-sparse word, 2t-1 never suffice",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "Nearest sparse-recovery result on this track (noiseless RS evaluation budget); corrupted-measurement arbitrary-map frontier is different.",
+        "priority_evidence": "Closed pull request #772 in MuncleUscles/pq-theory (checked 2026-12-16)."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Compressed_sensing",
+        "title": "Compressed sensing",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background for sparse recovery from linear measurements; no formalized hypothesis-free exact corrupted-measurement frontier.",
+        "priority_evidence": "Public reference page (checked 2026-12-16)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-16: credited submissions on pq-theory research branch (480 slugs) contain no sparse-recovery/measurement/robust/sensing slug (sparse hits only qrom-exact-sparse-relation-readout and rs-sparse-edit-proximity-frontier); GitHub search in repo:MuncleUscles/pq-theory for 'compressed sensing', 'corrupted measurements', 'robust sparse', 'measurement matrix' and 'SparseFrontier' returns 0 hits, 'sparse recovery' only #772/#1103/#102. Nearest neighbours distinguished above. Exhaustive enumeration over all matrices over GF(2) and GF(3) with at most 4 inputs and 3 outputs, all s and t, confirms the iff before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-sparse-recovery-corrupted-measurement-frontier.json",
+    "reproduce": "Run the pinned verifier on SparseFrontier.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms SparseFrontier.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Canonical statement size measured locally at 22,180 bytes (limit 32,768), with abbrevs W/D factorized. Independent exhaustive enumeration over all GF(2)/GF(3) measurement matrices with <=4 inputs and <=3 outputs, all s,t, agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Uniqueness of recovery only: no efficient decoder, restricted-isometry or coherence sufficient condition, or list-decoding version is claimed; measurements are exact field values with adversarial coordinate corruptions, not Gaussian noise, and the iff characterizes a given map rather than constructing maps attaining a given (s,t) budget."
+}
