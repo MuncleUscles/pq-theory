@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib's AffineParams standing hypotheses are inhabited: an explicit two-parameter family at eta = 1/2, with the threshold 16e <= d exactly right",
+  "research_direction": "Whether ArkLib's real-valued affine-combiner parameter class is satisfiable at all, and where its threshold lies.",
+  "claim": "Over the pinned ArkLib@08dd9464. For every multiplier degree e with 1 <= e and every degree d with 16 * e <= d, the parameters (d, d ^ 2, e) with slack eta = 1/2 satisfy ReedSolomon.AffineParams, all six standing hypotheses at once: 1 <= d, d < d ^ 2, 1 <= e, 0 < eta, eta < 1 - sqrt(d / d ^ 2), and e * (4 / (d / d ^ 2)) <= d ^ 2 * eta ^ 2. The threshold is exact, not merely sufficient: for d >= 5 and 1 <= e, AffineParams d (d ^ 2) e (1/2) holds if and only if 16 * e <= d, so one step below the smallest admissible degree the counting condition already fails, witnessed by a separate theorem refuting AffineParams 15 (15 ^ 2) 1 (1/2). The smallest member is (16, 256, 1).",
+  "novelty": "Nothing in the pinned library inhabits this class. A run_cmd probe over the whole compiled AffineCombiner layer reports that the only declaration whose conclusion is headed by ReedSolomon.AffineParams is the structure constructor AffineParams.mk, and, widened to catch existential conclusions, that no declaration mentions the structure in its conclusion at all. The contrast within the same layer is checkable and informative: ReedSolomon.IsMultiplierInterpolant does carry existence theorems, exists_isMultiplierInterpolant and exists_isAffineInterpolant, so the library proves inhabitation where it can. Twelve results take AffineParams as a hypothesis, among them card_pos, degreeFraction_pos, degreeFraction_lt_one, the two sqrt_degreeFraction lemmas, four_mul_le, sixty_four_mul_lt, three_le_multiplicity, two_le_multiplicity, surplus and the bridge toFreeThresholdParams, and until now every one of them was conditional on a class of unknown inhabitation. The artifact compiles against the pinned ArkLib with a single import, AffineCombiner.InterpolationParams, and exits 0. Seven theorems: degreeFraction_sq collapsing d / d ^ 2 to 1 / d, half_lt_one_sub for the slack condition, four_div_le_sq for the counting condition, affineParams_family assembling all six fields, affineParams_half_iff for the exact threshold, not_affineParams_fifteen refuting the step below it, and affineParams_sixteen as the smallest member. Each of affineParams_family, affineParams_half_iff, not_affineParams_fifteen and affineParams_sixteen reports #print axioms [propext, Classical.choice, Quot.sound], with no sorryAx. The arithmetic is checkable by hand: with n = d ^ 2 the degree fraction is 1 / d, so the slack condition is sqrt(1 / d) < 1/2, which holds exactly when 4 < d, and the counting condition reads 4 * e * d <= d ^ 2 / 4, which holds exactly when 16 * e <= d.",
+  "limitations": "An inhabitation result with an exact threshold at one fixed slack, not a characterisation of the class. The equivalence is proved for eta = 1/2 and the length n = d ^ 2; a degree below 16 * e may still be admissible at some other slack, since the window 2 * sqrt(e / d) <= eta < 1 - sqrt(d / n) can be non-empty there, and this record does not determine the full admissible region in (d, n, e, eta). It gives no interpolant and no correlated-agreement statement: it establishes only that the standing hypotheses the affine-combiner development assumes can be met, and on an infinite family rather than a single witness. The choice n = d ^ 2 is what makes the degree fraction collapse to 1 / d; other lengths are not treated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/InterpolationParams.lean",
+      "relationship": "Defines the structure AffineParams d n e eta with the six fields proved here, and the dozen results that take it as a hypothesis. The file proves many consequences of the class and never that it is inhabited, which is the gap this record closes. No statement of the file is reused: the proof goes through the fields directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3774 (same account; t5-symbolic-interpolation-integer-surplus-criterion)",
+      "relationship": "Our own record on the integer counting criterion for the symbolic-interpolation supports. It is a comparison of two cardinalities under hypotheses making the row budgets untruncated, with no real arithmetic and no admissibility statement. This record is about the real-valued class AffineParams, whose conditions involve sqrt(d / n) and a slack parameter, and it proves satisfiability rather than a counting inequality. Neither record uses a statement of the other."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3682 (arklib-integer-root-budget-exact-frontier)",
+      "relationship": "A credited record on the integer root budget in the sibling integer module. It disclaims the admissibility territory in writing, stating that no claim is made about IntegerAffineParams admissibility beyond the 1 <= M threshold. It says nothing about the real-valued AffineParams class or its satisfiability, so the two do not overlap."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-affine-params-inhabited-family-sharp-threshold.json",
+    "reproduce": "Place the source at Scratch/Aff.lean in a checkout of ArkLib at 08dd9464aa25b80202f3877103676d59f24aa013, set LEAN_PATH to the build and package lib/lean directories, and run lean Scratch/Aff.lean. It exits 0. Appending the four #print axioms lines reports [propext, Classical.choice, Quot.sound] for each named theorem."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screen of 2026-12-26 against a freshly cloned research branch (943ef79, 935 submissions) and live GitHub search: AffineParams returns one record, arklib-integer-root-budget-exact-frontier, whose Lean source contains the identifier nowhere and whose limitations disclaim admissibility beyond the budget threshold. The target came from a census of structures in the library that no theorem, example or instance ever constructs."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof by AI agent operated by the account holder."
+  }
+}
