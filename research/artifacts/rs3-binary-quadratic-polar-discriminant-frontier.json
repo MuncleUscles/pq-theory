@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon"
+  ],
+  "source": "namespace PolarDiscriminantRS3\nopen Polynomial\n/-- Binary-quadratic polar/discriminant exact frontier for RS(q,3). -/\ntheorem result : ∀ {F : Type} [Field F] (a b c : F),\n      ((∀ x y : F, 2 * a * x + b * y = 0 → b * x + 2 * c * y = 0 →\n          x = 0 ∧ y = 0) ↔ b * b - 4 * a * c ≠ 0) ∧\n      (b * b - 4 * a * c = 0 → ∃ x y : F, (x ≠ 0 ∨ y ≠ 0) ∧\n          2 * a * x + b * y = 0 ∧ b * x + 2 * c * y = 0) ∧\n      ∀ {ι : Type} {domain : ι ↪ F},\n        ReedSolomon.evalOnPoints domain (X * X) =\n          ReedSolomon.evalOnPoints domain X *\n            ReedSolomon.evalOnPoints domain X := by\n  intro F _ a b c\n  refine ⟨⟨?_, ?_⟩, ?_, fun {_ _} => ReedSolomon.evalOnPoints_mul⟩\n  · intro h hd\n    by_cases hb : b = 0\n    · by_cases ha : 2 * a = 0\n      · have h1 := h 1 0 (by rw [hb, ha]; ring) (by rw [hb]; ring)\n        exact one_ne_zero h1.1\n      · have h1 := h b (-2 * a) (by ring) (by linear_combination hd)\n        exact ha (by linear_combination -h1.2)\n    · have h1 := h b (-2 * a) (by ring) (by linear_combination hd)\n      exact hb h1.1\n  · intro hd x y h1 h2\n    constructor\n    · apply eq_zero_of_ne_zero_of_mul_left_eq_zero hd\n      linear_combination b * h2 - (2 * c) * h1\n    · apply eq_zero_of_ne_zero_of_mul_left_eq_zero hd\n      linear_combination b * h1 - (2 * a) * h2\n  · intro hd\n    by_cases hb : b = 0\n    · by_cases ha : 2 * a = 0\n      · exact ⟨1, 0, Or.inl one_ne_zero, by rw [hb, ha]; ring,\n          by rw [hb]; ring⟩\n      · exact ⟨b, -2 * a, Or.inr (fun h => ha (by linear_combination -h)),\n          by ring, by linear_combination hd⟩\n    · exact ⟨b, -2 * a, Or.inl hb, by ring, by linear_combination hd⟩\nend PolarDiscriminantRS3\n",
+  "theorem": "PolarDiscriminantRS3.result",
+  "dependencies": []
+}
