@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: below half the minimum distance, correlated agreement of every pair of points forces correlated agreement of the whole affine flat, any linear code",
+  "claim": "Theorem PairFlatCA.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). F a finite field with q elements, length n, radius e, C : Submodule F (Fin n -> F). The statement spells out, as local lets: Close C E w (w agrees with a word of C off the coordinate set E) and Joint C V (one set E of at most e coordinates off which every word of V agrees with a word of C: correlated agreement at radius e). Hypotheses: e + 1 < q, and no nonzero word of C is supported on 2e coordinates (minimum distance > 2e).\nPart 1: every set V of words closed under (1 - t)v + t w in which every two words have correlated agreement has correlated agreement as a whole.\nPart 2: for every s and U : Fin (s + 1) -> F^n, if every two points of the affine flat x -> U 0 + sum x_i U (i + 1) have correlated agreement, the whole flat has it.\nSo below half the minimum distance correlated agreement has Helly number 2, at every length and dimension, with no count of agreement sets.\nConsequence for #2688 (argued from its theorem (A), not restated in Lean): its dichotomy caError(space_s) in {caError(line), 1} has the second case only for a flat that is entirely close and not jointly close while its lines, being entirely close, are jointly close when the line error is below 1. Part 2 rules this out when 2 floor(delta_int n) < d and floor(delta_int n) + 1 < q, so there caError(AffineSpaceGenerator F s) = caError(AffineLineGenerator F) for every s. For Reed-Solomon codes (n <= q) the field condition holds automatically below half the minimum distance, so no Reed-Solomon instance of #2688's full flat exists there.\nProof: with d > 2e each close word w has a unique decoding and a least error set Err w; for a jointly close pair, the error set of every combination lies in the union of the two (Err_comb). Take a smallest finite family in V whose error sets cover more than e coordinates (at least 3 words). Replacing its last two words v, v' by one point (1 - mu) v + mu v' of their line gives q smaller families, each with at most e error coordinates; any two of them cover the whole union, since v and v' are affine combinations of two points of the line. So each of e + 1 chosen coordinates is missed by at most one mu, and as e + 1 < q some mu misses none: a contradiction.\nThe distance hypothesis cannot be weakened to d >= 2e: #2688's projective Hamming code (d = 3, e = 2) and #3202's plane code (d = 2, e = 1) have every pair jointly close and the flat not (cited, not re-proved).",
+  "novelty": "Credited #2688 (another account) proves the line-to-flat transfer of caError under a far-point hypothesis or with fewer than q^2 + q + 1 agreement sets, and says: 'No Reed-Solomon instance of the full-flat case at line error below 1 is claimed'. Open #3202 shows that count is exact at one error for module codes; its witness has distance 2. New here: the distance condition d > 2e (with e + 1 < q) replaces the count condition. Pairwise correlated agreement then implies correlated agreement for every affinely closed set and every flat, at every length, for every linear code. This answers #2688's question below half the minimum distance: no Reed-Solomon full flat exists there, on every evaluation domain, the full field included. Credited #26 (another account) gives, for Reed-Solomon codes with k + 2e <= n, correlated agreement of an r-dimensional affine space with more than (n + e)|F|^(r-1) close points; for a whole flat this needs q > n + e. This record needs only e + 1 < q, holds for every linear code, and is a pairwise-to-whole transfer, not a count. Open #3282 (another account) proves line = space for MCA with no condition and notes that the CA analogue fails in general (Hamming code); this record shows where the CA analogue holds. Open #3058 (another account) treats interleaved rows within unique decoding distance; flats are not treated there. Search on 22 Dec 2026: titles of open pq-theory PRs up to #3292 and the records on research (aa83ac7) for Helly, flat, pairwise, affine space, line-to-flat.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688",
+      "relationship": "Credited (CaFlat): caError of affine flats of a module code is the line caError or 1, equal under a far-point hypothesis or fewer than q^2 + q + 1 agreement sets (Helly lemma over PG(2, q)); projective Hamming witness of the full flat at d = 3, e = 2. Its limitations leave Reed-Solomon instances open. This record shows the full flat is impossible when d > 2e and e + 1 < q. Not used in the Lean proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3202",
+      "relationship": "Open, another account: the q^2 + q + 1 count is exact at one error for module codes (n <= q^2 + q), with a plane module code of distance 2 as witness; the threshold for e >= 2 and scalar linear codes are left open. This record: with d > 2e the transfer holds at every length, for scalar linear codes, at every e with e + 1 < q."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/26",
+      "relationship": "Credited: Reed-Solomon r-dimensional affine-space correlated agreement in the unique-decoding regime k + 2e <= n above (n + e)|F|^(r - 1) close points. It excludes a full Reed-Solomon flat only when q > n + e. This record covers every linear code and needs only e + 1 < q; it is a transfer from pairs, not a count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3282",
+      "relationship": "Open, another account: affine-space MCA error equals affine-line MCA error for every module code, radius and dimension; it notes that the CA analogue fails (Hamming code). This record is the CA side under d > 2e. Different error notion, no overlap in statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3058",
+      "relationship": "Open, another account: MCA transfer to interleaved rows within unique decoding distance, under t < q or n <= q or s <= q. Same regime, different object (rows of an interleaved code, not flats of seeds)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/76",
+      "relationship": "Credited: exact correlated-agreement threshold (t + 1)|S|^(r - 1) for r-dimensional affine spaces of Reed-Solomon words when k + 3t <= n. A count in a smaller radius range; this record is a transfer statement up to half the minimum distance."
+    }
+  ],
+  "research_direction": "Summit T5: correlated agreement from lines to affine flats (Helly-type transfer) below half the minimum distance",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2688",
+        "title": "T5: affine-flat CA of every module code is the line CA or 1, and equals it under < q^2+q+1 agreement sets; Hamming code: line CA 0, plane CA 1",
+        "authors": [
+          "Asuka (commit author of PR #2688; wallet 0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2)"
+        ],
+        "relationship": "Gave the question: its dichotomy, its Helly lemma over the q^2 + q + 1 lines of PG(2, q), and its limitations ('No Reed-Solomon instance of the full-flat case at line error below 1 is claimed'). The distance condition, the minimal error sets and the pencil argument with q points are ours; its theorem is not used in the Lean proof.",
+        "priority_evidence": "Credited pq-theory record (1,200 points); PR #2688 head commit 870cb90c dated 20 Dec 2026, credited on 20 Dec 2026."
+      }
+    ],
+    "discovery_basis": "Started on 22 Dec 2026 from the limitations of credited #2688. The argument (unique decoding gives least error sets; error sets of a jointly close pair are subadditive; a smallest bad family and a pencil of q points on one line; pigeonhole on e + 1 coordinates) was worked out for this record and checked in Lean. Search: titles of open pq-theory PRs up to #3292 and the record files on research (aa83ac7) for Helly, flat, pairwise, affine space, line-to-flat; the nearest open PRs #3202, #3282, #3058 were read in full. No literature search beyond the cited records; the transfer may appear elsewhere."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/linear-codes-pairwise-ca-implies-flat-ca-below-half-distance.json",
+    "reproduce": "Run pnp check research/submissions/linear-codes-pairwise-ca-implies-flat-ca-below-half-distance.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: PairFlatCA.result. The bundle imports four Mathlib modules and sets Elab.async false. A run of scripts/verify_full_lean.py in the official image (pnp ceda0fe1, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5) on 22 Dec 2026 passes all six checkers in 66 s, with axioms propext, Classical.choice, Quot.sound and no definition of its own in the statement (26,027 bytes)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Ours: the statement (distance condition in place of a count of agreement sets), the proof (least error sets, subadditivity for jointly close pairs, smallest bad family, pencil of q points, pigeonhole), and the Lean formalization over Mathlib Submodules. The question and the witnesses that show the distance condition is needed are from #2688 and #3202. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "The field condition e + 1 < q is used by the pigeonhole step and is not shown to be necessary. For linear subspaces a pencil of q + 1 lines would give e + 1 <= q (not formalized). For flats over small fields the true condition is not determined. The distance condition d > 2e is necessary by the witnesses of #2688 (d = 3, e = 2) and #3202 (d = 2, e = 1); they are cited, not re-proved. The Lean statement uses one radius for closeness and joint closeness and Mathlib Submodules, not ArkLib's caError. The caError identity for #2688's two radii is derived in the text from #2688's theorem (A); it is not stated in Lean. Scalar alphabet F only; module alphabets are not stated, although the proof uses only that C is closed under affine combinations. A transfer only: it does not bound the line error of any code. For Reed-Solomon codes at or above half the minimum distance, #2688's question stays open."
+}
