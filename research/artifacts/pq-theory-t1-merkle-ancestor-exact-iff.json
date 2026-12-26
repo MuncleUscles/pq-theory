@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "EthLib.Cryptography.Merkle.Tree"
+  ],
+  "source": "/-\npq-theory T1 candidate (local only, not submitted).\nExact characterization of pinned EthLib Merkle Position.IsAncestor\n(the leanXMSS tree ancestor relation): a is an ancestor of p iff\na is at a level at least p's and a.index is p.index divided by\n2^(level gap). Bundle imports: EthLib.Cryptography.Merkle.Tree.\n-/\nopen EthLib.Cryptography.Merkle\n\ntheorem t1_merkle_ancestor_exact_iff (a p : Position) :\n    Position.IsAncestor a p ↔\n      p.level ≤ a.level ∧ a.index = p.index / 2 ^ (a.level - p.level) := by\n  constructor\n  · rintro ⟨k, rfl⟩\n    simp [Position.ancestor]\n  · rintro ⟨hlev, hidx⟩\n    refine ⟨a.level - p.level, ?_⟩\n    apply Position.ext <;> simp [Position.ancestor, hidx] <;> omega\n",
+  "theorem": "t1_merkle_ancestor_exact_iff",
+  "dependencies": []
+}
