@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: capacity reuse at c=2 is used by every optimal test: exact signed-cell frontier, sharp phase boundary against c>=3 (formal)",
+  "claim": "c2_capacity_reuse_cell_frontier and c2_capacity_reuse_sign_frontier. Merged PR #598 gives the exact optimal test and advantage for detecting capacity reuse between two users of one uniform random function. Open PR #3296 states in its title that for c>=3 every optimal test ignores capacity reuse; it does not cover c=2. This submission closes the c=2 rung in the same two-user model: for labels a b d : Fin r, message maps g q : Fin r -> Fin r and distinguished message m, the signed cell weight W(a,b,d)=T(0,0)-T(0,1)-T(1,0)+T(1,1), the c=2 shared-vs-independent difference scaled by 4r^3, has the exact closed form formalized here: 0 if g a != m; if g a = m and q a != m then 2(r-1) when b=a and -2 otherwise; if g a = m and q a = m then r(r-1) when b=a,d=a, r when b=a,d!=a, -r when b!=a and (d=a or d=b), else 0. For r>=2 the sign frontier is exact: W>0 iff g a=m and b=a; W=0 iff g a!=m or (q a=m, b!=a, d!=a, d!=b); W<0 exactly on the remaining g a=m, b!=a cells. Consequences (verified numerically, exhaustive r=2,3 over all (g,q) and all tests at r=2, sampled r=4..8, exact function enumeration r=2,3): every optimal test contains all positive cells, excludes all negative cells, and is arbitrary exactly on zero cells; optimal advantage G(r-1)/(2r^2) with G=#{a | g a=m}; exactly 2^((r-G)r^2+Gq(r-1)(r-2)) optimal tests with Gq=#{a | g a=m and q a=m}. In particular at c=2, whenever G>=1 and r>=2, every optimal test uses capacity reuse (it must include the b=a cells), in sharp contrast to the c>=3 ignoring behaviour stated in #3296: c=2 is a genuine phase boundary. The Lean statement is fully inlined with no self-definitions, so it is checkable without importing #598 or #3296.",
+  "novelty": "Exact frontier closing the explicitly uncovered c=2 rung of a credited family. #598 (merged) settles the optimal test/advantage for capacity reuse; #3296 (open) states c>=3 optimal tests ignore reuse and leaves c=2 open in its own title. Title searches on 2026-12-26 for 'capacity reuse' returned only #3296 open, #598 merged, #3209/#647 closed and unrelated sponge results; 'c=2 capacity' returned nothing; 'optimal test ignores' returned only #3296. The new content is the c=2 signed-cell closed form and its exact sign classification, showing reuse is forced into every optimal test at c=2 rather than ignored: a phase boundary between c=2 and c>=3, not a restatement of #598 and not a classical textbook law. The zero-cell structure (q a=m off-diagonal cells with d outside {a,b}) and the exact optimal-test count are specific to c=2.",
+  "prior_art": [
+    {
+      "reference": "Merged PR #598, T2.5: exact optimal test and advantage for detecting capacity reuse between two users of one uniform random function",
+      "relationship": "Anchored credited result for the same two-user capacity-reuse model. This submission does not reuse its proof; it formalizes the c=2 signed-cell weight and sign frontier inlined."
+    },
+    {
+      "reference": "Open PR #3296, T2.5: capacity reuse between two users of one random function: a primitive probe is worth nothing, and for c>=3 every optimal test ignores it",
+      "relationship": "States the c>=3 ignoring behaviour in its title and leaves c=2 uncovered. Only its title-level c>=3 statement is referenced for contrast; no claim is made about its internal model or proof, and no text or proof is reused."
+    },
+    {
+      "reference": "Closed PR #3209 (capacity reuse exact advantage via meeting-profile gap) and closed PR #647 (permutation variant)",
+      "relationship": "Neighbouring capacity-reuse formulations; neither states the c=2 signed-cell frontier or phase boundary proved here."
+    }
+  ],
+  "research_direction": "Summit T2.5: multi-user sponge / capacity reuse optimal tests; exact frontiers and phase boundaries in c.",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #598 contributors"
+        ],
+        "title": "T2.5: exact optimal test and advantage for detecting capacity reuse between two users of one uniform random function",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/598",
+        "priority_evidence": "Merged 2026-12-13; title verified by search 2026-12-26.",
+        "relationship": "Anchored credited model/result."
+      },
+      {
+        "authors": [
+          "Open PR #3296 contributors"
+        ],
+        "title": "T2.5: capacity reuse between two users of one random function: a primitive probe is worth nothing, and for c>=3 every optimal test ignores it",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3296",
+        "priority_evidence": "Open at title search 2026-12-26; only its title-level c>=3 statement is used.",
+        "relationship": "Contrast statement leaving c=2 open; no internal claims relied on."
+      }
+    ],
+    "discovery_basis": "The c>=3 title of #3296 explicitly leaves c=2 uncovered against merged #598. The c=2 signed cell weight was derived in closed form, verified numerically (exhaustive r=2: all 81 (g,q) and all 256 tests each; r=3: 729 (g,q) subset-sum DP; sampled r=4,5,6,8; exact function enumeration r=2,3 confirming advantage G(r-1)/(2r^2)), and formalized in plain Lean 4.36 (compiles clean, no Mathlib, statement fully inlined, no self-definitions). Race re-verified by title search 2026-12-26."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t25-capacity-reuse-c2-phase-boundary.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t25-capacity-reuse-c2-phase-boundary.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified c=2 as the rung left open by #3296 against merged #598, derived the exact signed-cell closed form and sign frontier, verified optimal-test consequences numerically, and formalized both theorems in Lean with inlined statements. Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "The formalized theorems are the exact c=2 signed-cell closed form and sign classification (r>=2 for the sign frontier); optimal-test inclusion/exclusion, advantage formula and optimal-test count are stated as numerically verified consequences of the sign frontier in this model, not separately formalized. No claim is made about #3296's internal proof or model beyond its title-level c>=3 statement, and no c>=3 result is reproved. The phase-boundary reading assumes the same two-user capacity-reuse model as #598/#3296 titles."
+}
