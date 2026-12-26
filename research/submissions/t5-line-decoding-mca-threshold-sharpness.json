@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: one fewer aligned challenge breaks the line-decoding MCA bound: a (1/4,2,2)-decodable code with error 3/5",
+  "claim": "One theorem, Contribution.result, over pinned ArkLib@08dd9464 (CodingTheory.IsLineDecodable, CoreDefinitions.mcaError, CoreDefinitions.AffineLineGenerator). It negates the line-decoding MCA bound at one fewer aligned challenge than the threshold: it is false that (delta,2,floor(delta n)+1)-line-decodability implies affine-line MCA error at most 2/5, witnessed at n=4, delta=1/4 (so floor(delta n)=1 and the lowered threshold is b=2, against the threshold b=floor(delta n)+2=3 of IsLineDecodable.mcaError_le_of_floor_add_two and credited #3709 part 3). The witness is the [4,2,2] code over ZMod 5 spanned by ![1,0,1,1] and ![0,1,1,0]. The proof has two parts. (1) Every linear code is (delta,2,2)-line-decodable for every radius: two nearby codewords on the sampled line interpolate to an affine pair of codewords aligned at both challenges, so the lowered hypothesis is satisfiable and the failure is not vacuous. (2) For the witness family rows ![0,3,2,1] and ![4,0,2,0], the mutual event fires at challenges 1, 2 and 4 (agreement sets {1,2,3}, {0,1,2}, {0,1,3} respectively, on each of which the combination agrees with a codeword while the first row does not extend), so mcaError at delta=1/4 is at least 3/5 > 2/5. Consequence in the root statement: the aligned-challenge budget floor(delta n)+2 cannot in general be shaved by one; at b=floor(delta n)+1 a decodable code can have MCA error strictly above the bound the threshold gives.",
+  "novelty": "Credited #3709 proves the upper bound at b>=floor(delta n)+2 (LXYYZ26 Theorem 4.9 line case, every finite field) and its limitations state the threshold's sharpness is not claimed, recording only a computer search (not in Lean) over F_5 suggesting b=floor(delta n)+1 does not suffice. Pinned ArkLib IsLineDecodable.mcaError_le_of_floor_add_two likewise states sufficiency only, under n<|F|. This record proves the missing necessity direction in Lean: the implication at b=floor(delta n)+1 is false, with the decodability hypothesis shown satisfiable for every linear code at (delta,2,2) by interpolation and the MCA error lower bound 3/5 proved from three explicit firing challenges. The quantifier is the negation of the lowered implication, not a parameter variant of the upper bound. Anonymous collision double search 2026-12-27 (open/closed/merged pq-theory): IsLineDecodable only #2671/#3709, 'line decodable sharp' only #2486/#3709, 'curve decodable sharpness' only #1634/#3709, 'mcaError threshold sharp' 9 hits none stating threshold necessity. Closest neighbours: #3709 upper bound at the threshold (opposite direction), #2486 exact frontier of IsCurveDecodable (monotonicity/caps/degree-0, no MCA threshold necessity), #2154 multiplicity curve MCA (smaller alignment threshold named unproved, no necessity).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3709",
+      "relationship": "Credited LXYYZ26 Theorem 4.9 curve/line MCA upper bound at b>=floor(delta n)+2 over every finite field; its limitations state the threshold sharpness is not claimed and record a non-Lean computer search suggesting b=floor(delta n)+1 fails. The present result formalizes that necessity direction."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/LineDecoding.lean",
+      "relationship": "Pinned ArkLib line decoding: IsLineDecodable definition and mcaError_le_of_floor_add_two sufficiency at b>=floor(delta n)+2 under n<|F|; no necessity or sharpness statement for the aligned-challenge threshold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2486",
+      "relationship": "Credited exact frontier of IsCurveDecodable (monotonicity, field-size cap, degree-0 and zero-radius characterizations); it does not address whether the MCA aligned-challenge threshold floor(delta n)+2 can be lowered."
+    }
+  ],
+  "research_direction": "Summit T5 MCA milestone: sharpness of the aligned-challenge threshold in line/curve decodability MCA bounds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/CurveDecoding.lean",
+        "title": "ArkLib CurveDecoding at the pinned Wave 2 commit",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "IsCurveDecodable/IsLineDecodable threshold floor(delta n)+2 for the MCA bound (GG25/LXYYZ26); the necessity counterexample at one fewer aligned challenge is proved here.",
+        "priority_evidence": "ArkLib@08dd9464 is the pq-theory Wave 2 Policy v7 pin; CodingTheory.IsLineDecodable, CoreDefinitions.mcaError and CoreDefinitions.AffineLineGenerator are the pinned upstream declarations in the root statement."
+      }
+    ],
+    "discovery_basis": "Source: credited #3709 limitations verbatim record that the threshold l(floor(delta n)+1)+1 sharpness is not claimed and that for l=1 a computer search (not in Lean) found a [4,2,2] code over F_5 at floor(delta n)=1 with MCA error 3/5 although every code is (delta,2,2)-line decodable, so b=floor(delta n)+1 does not suffice there. This record formalizes exactly that gap: interpolation gives (delta,2,2)-decodability for every linear code, and an explicit [4,2,2] code and family over ZMod 5 fire the mutual event at 3 of 5 challenges. Witness found by independent finite search and verified in Lean; anonymous collision double search 2026-12-27 as recorded in novelty. Local Lean compile against pinned ArkLib clean, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-line-decoding-mca-threshold-sharpness.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with imports ArkLib.Data.CodingTheory.ProximityGap.CurveDecoding and Mathlib.FieldTheory.Finite.Basic against pinned ArkLib@08dd9464, lean --trust=0 exits 0 and #print axioms Contribution.result reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Sharpness is proved at floor(delta n)=1 (n=4, delta=1/4, a=b=2 over ZMod 5), which refutes any general lowering of the aligned-challenge threshold from floor(delta n)+2 to floor(delta n)+1 at a=2; no necessity statement is made for larger floor(delta n), for curve degree l>=2, or for a>2, and the exact MCA error of the witness code is not computed (only the lower bound 3/5). The (delta,2,2)-decodability used is the interpolation fact for linear codes, so the record does not exhibit a code that is decodable at b=floor(delta n)+1 for a>2 while violating the bound."
+}
