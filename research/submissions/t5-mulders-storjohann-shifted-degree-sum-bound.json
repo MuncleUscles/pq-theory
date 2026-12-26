@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 Mulders-Storjohann shifted reduction: weak Popov, same row span, total shifted degree never increases, conflict-free input returned unchanged",
+  "claim": "For a well-formed polynomial matrix M over a field and a shift of length equal to its width, the pinned CompPoly Mulders-Storjohann shifted row reducer muldersStorjohannReduce returns a shifted weak-Popov matrix with exactly the same row span as M, and the sum over rows of the shifted row degrees (zero rows counted as 0) of the output is at most that sum for the input. If M has no shifted leading-position conflict the reducer returns M itself, so the degree-sum bound is attained with equality on already-reduced inputs. Moreover every nonzero row in the row span of M has an output row of no larger shifted degree (least-row minimality).",
+  "novelty": "Upstream CompPoly proves the Mulders-Storjohann reducer preserves shape and row span, terminates in weak-Popov form, and is least-row minimal, via a lexicographic measure, but states no bound on the sum of shifted row degrees of the output. This adds the composed quantitative bound: every cancellation step replaces a row by one of no larger shifted degree (the reducer row has no larger shifted degree and the monomial shift is exactly the degree gap at the shared leading position), so the total shifted degree is monotone through the whole reduction, with equality on conflict-free inputs. Key-function searches across the org return zero PRs for MuldersStorjohann, muldersStorjohannReduce, weakPopov and rowShiftedDegree (2026-12-26).",
+  "prior_art": [
+    {
+      "reference": "CompPoly MuldersStorjohannCorrectness at pinned CompPoly@ab99722d (muldersStorjohannReduce_weakPopov, muldersStorjohannReduce_rowSpan_eq, muldersStorjohannReduce_least_row_minimal, muldersStorjohannReduce_no_conflict)",
+      "relationship": "Pinned upstream reducer characterized here. Upstream gives weak-Popov form, row-span preservation, termination via a lexicographic measure and least-row minimality, but no shifted degree-sum bound for the output and no equality case; the per-cancellation degree monotonicity and its composition over the fuel loop are new."
+    },
+    {
+      "reference": "CompPoly ShiftedRowReducerContext contract at pinned CompPoly@ab99722d",
+      "relationship": "The backend contract packages shape, row span, weak Popov and least-row minimality only; it imposes no degree-sum control. This result shows the concrete Mulders-Storjohann backend additionally never increases total shifted degree."
+    },
+    {
+      "reference": "pq-theory #3810 GS two-backend agreement list bound (provisional); credited #3448 Alekhnovich GS root-list; closed #1709 GS decoder contract replication merit-0",
+      "relationship": "Screened neighbours, not rebuilt: #3810 bounds high-agreement candidate counts for interpolation backends, #3448 bounds one root backend output list, #1709 showed the decoder contract alone gives no list-size bound. This bounds total shifted degree of the row-reduction engine used by approximant-basis interpolation."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity / GS list decoding: approximant-basis row reduction degree control",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 2026-12-26 as T5 reserve behind credited Alekhnovich #3448 and in-judging/provisional GS two-backend #3810, avoiding classic-lift/regular-fiber/TV/support/second-moment/ticket-assignment/sigma-parallel-repetition/self-defs families (rules 11/34/42/56/61/65/66) and the merit-rejected GS decoder-contract replication family (#1709). GitHub issue search open+closed: org:MuncleUscles MuldersStorjohann total=0, muldersStorjohannReduce 0, weakPopov 0, rowShiftedDegree 0, PolynomialMatrix 0, theorem name 0, slug 0; pq-theory row reduction total=18 (interleaving MCA and unrelated), approximant basis degree total=1 (own-track #3810 GS two-backend, different statement: candidate list bound, not reducer degree sum). Local research clone grep MuldersStorjohann = 0 files. Hosted-olean evidence: no track PR mentions this module (searches total=0); module presence unproven, recheck at submit (rule 53)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mulders-storjohann-shifted-degree-sum-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-mulders-storjohann-shifted-degree-sum-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Composed degree-sum bound for the pinned CompPoly Mulders-Storjohann shifted row reduction engine behind approximant-basis GS interpolation: output is weak Popov with identical row span, total shifted degree never increases through any cancellation step or the full fuel-bounded reduction, equality holds on conflict-free inputs, and least-row minimality holds for every row-span row. AI-assisted (Muse)."
+  },
+  "limitations": "The degree sum counts zero rows as 0 and uses the pinned shifted degree (max over entries of entry degree plus shift); it bounds total shifted degree of the reducer output, not the determinant degree or the approximant-basis output size directly. Well-formedness (rectangular matrix) and shift length equal to width are required, as upstream. Equality is shown on conflict-free inputs; with conflicts the sum can stay equal while leading positions move, so no strict decrease of the sum is claimed."
+}
