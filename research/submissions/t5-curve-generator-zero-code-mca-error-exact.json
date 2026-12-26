@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: degree-ell curve generator MCA error at the zero code is exactly min(|F|, ell*(n+1-max(1,ceil(n(1-delta)))))/|F| at every radius",
+  "claim": "For the pinned ArkLib@08dd9464 univariate powers (degree-ell curve) generator CoreDefinitions.univariatePowersGenerator F ell over a finite field F, the zero module code (bot : ModuleCode iota F F) of length n = |iota|, and every real radius delta: mcaError (univariatePowersGenerator F ell) bot delta equals ofReal (min(|F|, ell * (n + 1 - max(1, ceil(n(1-delta))))) / |F|), with natural subtraction. Writing t = max(1, ceil(n(1-delta))) for the least agreement-set size and a = n + 1 - t, the exact bad-seed budget is min(|F|, ell*a): at delta = 0 it is min(|F|, ell)/|F|, it grows by ell/|F| per unit decrease of t as delta increases, saturates at 1 once ell*a >= |F|, and is 0 exactly when ell = 0 or t > n (in particular for delta < 0 with n >= 1). Upper bound: for a family U with s support coordinates, a bad seed vanishes on at least max(1, t + s - n) support coordinates (its agreement set meets the support and misses at most n - s coordinates), while each support coordinate is a root of a nonzero degree-<=ell polynomial in the seed, so incidences give |bad| * max(1, t + s - n) <= s * ell, hence |bad| <= ell * a in both regimes s <= a and s > a. Sharpness: partition min(|F|, ell*a) distinct seeds into a groups of at most ell, put on the a chosen coordinates the coefficient words of the group root polynomials prod (X - seed), and zero elsewhere; each seed is bad with agreement set its own coordinate plus the n - a zero coordinates, of size exactly t.",
+  "novelty": "Upstream ArkLib@08dd9464 (ProximityGenerator/AffineGenerator.lean) proves only the affine-line (ell = 1) upper bound mcaError_affineLine_bot_le <= n/|F| at every radius, with no exact value, no radius dependence, and no curve-degree form; the exact budget min(|F|, ell*a) is strictly smaller than n/|F| whenever ell*a < n (e.g. ell/|F| at delta = 0) and the saturation at 1 and the vanishing regime are new. Nearest prior submissions are different and uncredited: PR #2290 (checker-stopped, not credited) gave the ell = 1 value 1/|F| only in the small-radius window 0 <= delta, delta*n < 1, plus degree monotonicity and radius-boundary laws for general codes; PR #2758 (cap-closed, not credited) treated a codimension-one code, not the zero code, at delta >= 0. The credited curve-MCA milestones (gg25/lxyyz26) bound nonzero Reed-Solomon/subspace-design codes and use a bot-code estimate only internally. Dedup 2026-12-26: research tree (1878 paths, not truncated) has no zero-code/bot curve-MCA record; GitHub PR search in MuncleUscles/pq-theory for mcaError_affineLine_bot returned 0 hits and univariatePowersGenerator hits are the milestone/codim-one/checker-stopped items above.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/AffineGenerator.lean: CoreDefinitions.mcaError_affineLine_bot_le, CoreDefinitions.mcaError_le_ofReal_of_forall_card_le, CoreDefinitions.mcaError_top_eq_zero",
+      "relationship": "Pinned affine-line zero-code upper bound n/|F| whose exact curve-degree, radius-dependent value is determined here; the uniform bad-seed count transfer is reused."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGenerator/Basic.lean: CoreDefinitions.univariatePowersGenerator, CoreDefinitions.IsMCA, CoreDefinitions.mcaError",
+      "relationship": "Pinned curve generator and MCA definitions whose zero-code error is computed exactly."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2290 (checker-stopped) and PR #2758 (cap-closed)",
+      "relationship": "Nearest prior exact-value attempts: ell=1 small-radius zero-code value, and codimension-one code at delta>=0; neither credited, neither gives the all-radius curve spectrum."
+    }
+  ],
+  "research_direction": "Summit T5 curve MCA: exact error spectrum of the degree-ell powers generator at the zero code.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib proximity generators and mutual correlated agreement",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ProximityGenerator/AffineGenerator.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the merit-rejected RS full-rate and agreement-CS families and the blacklisted WPC/affine-Johnson/tiny-code/generator/symbol-map/pairwise-Johnson/Lambda/sample-incidence/codim-one/epsPg families after #3713/#3716 verdicts: the pinned zero-code bound was affine-line only and radius-independent, leaving the exact curve spectrum open, with a small statement (pp.all about 3.5KB)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-curve-generator-zero-code-mca-error-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-curve-generator-zero-code-mca-error-exact.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Determined the exact MCA error of the pinned degree-ell univariate powers generator at the zero code at every real radius: min(|F|, ell*(n+1-max(1,ceil(n(1-delta)))))/|F|, via support-coordinate incidence counting against per-coordinate root bounds and a sharp grouped-root-polynomial construction."
+  },
+  "limitations": "The exact value is for the zero code over alphabet F (a nontrivial alphabet is necessary for sharpness); it is the degenerate endpoint of the curve-MCA ladder and does not by itself bound any nonzero Reed-Solomon code."
+}
