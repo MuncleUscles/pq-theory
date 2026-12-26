@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib pickClosestCodeword exact frontier - optimal decoder pick, fixed-point and radius iff, half-distance uniqueness sharp, insert min law",
+  "claim": "Anchored on pinned ArkLib@08dd9464 Code.pickClosestCodeword_of_Nonempty_Code (ArkLib/Data/CodingTheory/Basic/Distance.lean), the closest-codeword choice function selected upstream by Classical choice, for which upstream states only that the pinned Code.distFromCode equals the distance to the picked word. Root theorem Contribution.pick_closest_codeword_exact_frontier proves jointly for every nonempty code and received word: (1) the pick lies in the code, attains Code.distFromCode, and is at least as close as every codeword; (2) decoding is a fixed point exactly on codewords, equivalently the pick distance is zero iff the received word is a codeword; (3) a radius e reaches some codeword iff it reaches the pick, and e is below every codeword distance iff it is below the pick distance; (4) if twice the pick distance is below the pinned Code.dist then the pick is the unique closest codeword; (5) this uniqueness threshold is sharp, with an explicit two-word code having two distinct optimal codewords at equal distance; (6) the pick maximises pinned Code.agree, with agreement plus distance equal to the block length; (7) enlarging the code never worsens the pick distance; and (8) inserting a word gives pick distance exactly the minimum of the new word distance and the old pick distance, the pick moves to the inserted word exactly in the strict improvement case, and stays in the old code when the old pick is strictly closer. This is the exact frontier specification of the pinned nearest-codeword decoder output underlying the T5 proximity and unique-decoding ladder.",
+  "novelty": "The pinned library defines Code.pickClosestCodeword_of_Nonempty_Code by Classical choice and states a single distance-equality lemma about it; quoted PR searches on the pq-theory ledger for pickClosestCodeword_of_Nonempty_Code, pick_closest_codeword, distFromPickClosest and 'closest-codeword choice' all return 0, and the local novelty index returns 0 for pickclosestcodeword. New content is the complete exact specification: optimality against every codeword, fixed-point and zero-distance iff codeword membership, radius reachability and strict-below iff through the pick alone, unique closest codeword below half the pinned Code.dist with an explicit sharpness example showing two distinct optimal codewords, agreement maximality for pinned Code.agree, code-enlargement monotonicity, and the exact insert law with its strict-comparison cases. Distinct from the credited distToCode and possibleDists spectrum frontiers and from the in-flight eCodeDistNew reconciliation: here the object is the decoder's chosen output word itself and when it is forced, not a distance value or spectrum.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/CodingTheory/Basic/Distance.lean (Verified-zkEVM/ArkLib@08dd9464)",
+      "relationship": "Upstream pinned definitions Code.pickClosestCodeword_of_Nonempty_Code, Code.distFromCode, Code.dist and Code.agree supply the anchored vocabulary; upstream states only the distance-equality lemma for the pick, and the optimality/fixed-point/radius/uniqueness/insert specification is new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2763",
+      "relationship": "Credited Code.distToCode exact frontier: WithTop distance from a received word to the nearest other codeword. Different object: no chosen decoder output word, no fixed-point or uniqueness-of-pick statement there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3168",
+      "relationship": "Credited Code.possibleDists exact frontier: the full pairwise-distance spectrum of a code. Different object: this submission centres on the single picked closest codeword for a received word and exactly when it is forced."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3185",
+      "relationship": "In-flight Code.eCodeDistNew/codeDistNew exact frontier: reconciliation of alternative code-distance definitions. Different object: no alternative distance definition is introduced or reconciled here; the pinned choice function itself is specified."
+    }
+  ],
+  "research_direction": "Summit T5 exact frontier: pinned ArkLib closest-codeword pick optimality, uniqueness threshold and insert law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/commit/08dd9464aa25b80202f3877103676d59f24aa013",
+        "title": "ArkLib Code.pickClosestCodeword_of_Nonempty_Code / Code.distFromCode / Code.dist / Code.agree (ArkLib/Data/CodingTheory/Basic/Distance.lean)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Defines the pinned closest-codeword choice function and distance/agreement vocabulary specified exactly in the claim.",
+        "priority_evidence": "Pinned Policy v7 library commit cited in the claim text; same Distance.lean import as the credited distToCode and possibleDists frontiers."
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-25: GitHub PR searches on MuncleUscles/pq-theory - pickClosestCodeword_of_Nonempty_Code 0, pick_closest_codeword 0, distFromPickClosest 0, 'closest-codeword choice' 0; novelty_index.py pickclosestcodeword 0. Nearest neighbours distToCode #2763 credited, possibleDists #3168 credited, eCodeDistNew #3185 in flight distinguished in prior_art; framing/digits/lazy/multi-target queues belong to the retired Statement library stack and chi/sponge/agree families are merit-dead or occupied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-pick-closest-codeword-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact-frontier formulation, Lean 4.36 proof over pinned ArkLib declarations, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Exact specification of the pinned closest-codeword pick only; it proves no list-decoding, proximity-gap, or correlated-agreement bound, and where several codewords are equally close the pick is the upstream Classical choice, specified by optimality rather than by identity except in the strict cases proved. Stub-verified locally against verbatim same-signature ArkLib definitions (agree/dist/distFromCode/pickClosestCodeword_of_Nonempty_Code and their upstream lemmas) and Mathlib (Lean 4.36.0 --trust=0 -DwarningAsError, axioms propext/Classical.choice/Quot.sound); real-import compile against the pinned ArkLib build remains to be confirmed by preflight/hosted Lean."
+}
