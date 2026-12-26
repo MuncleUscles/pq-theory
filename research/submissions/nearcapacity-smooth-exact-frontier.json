@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact near-capacity frontier for smooth RS codes - epsCa >= (L-1)(q-n)/(q(q-n+k(L-1))), no T, up to 2x pinned T/|F| (formal)",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps and correlated agreement bounds): for a smooth domain of size n = 2^a * 2^b with 1 <= a and 2 <= khat < 2^b, k = (khat-1) * 2^a, L = C(2^b, khat) and q = |F| > n, the pinned ArkLib@08dd9464 bound CodingTheory.rs_epsCa_large_of_smooth gives epsCa(RS[F, domain, k], (2^b-khat)2^a/n) >= T/q only under the two symmetric side conditions 2T+1 <= L and n+2kT <= q. This theorem removes the auxiliary parameter T and both side conditions and proves the exact frontier epsCa >= (L-1)(q-n)/(q*(q-n+k(L-1))) at the same radius. It is the exact inversion of the pinned CS25 ceiling bound rs_Lambda_extended_le_of_epsCa_int_radius against the smooth-domain list choose_le_Lambda_rs_vanilla_of_smooth: below the frontier value the ceiling bound forces the list below L-1, contradicting the C(2^b, khat) list. Every T feasible for the pinned bound satisfies T <= (L-1)(q-n)/(q-n+k(L-1)) (proved in the bundle), so the frontier dominates the pinned T/q bound and improves it by a factor approaching 2 at both extremes (q >> n and k(L-1) >> q-n), with equality only at L-1 = (q-n)/k. The root statement is a single conjunct referencing only pinned ArkLib baseline declarations (epsCa, ReedSolomon.code, ReedSolomon.Smooth), with no custom definitions, no candidate-defined instances, and no match or if-let.",
+  "novelty": "First exact-frontier form of the pinned smooth-domain near-capacity CA lower bound: upstream rs_epsCa_large_of_smooth routes through le_rs_epsCa_of_le_Lambda, which symmetrises the CS25 ceiling bound into 2T+1 <= L and n+2kT <= q and thereby loses a factor approaching 2. Inverting the ceiling bound exactly against the C(2^b, khat) smooth list gives epsCa >= (L-1)(q-n)/(q*(q-n+k(L-1))) with no auxiliary T and neither side condition, dominating every pinned-feasible T/q (proved in the bundle). Closest prior work is distinguished in prior_art: the closed smooth near-capacity card restates the pinned T/|F| conclusion, the merged direct sum-set bounds use a different construction and radius, and the credited ambient-density bound prices epsCa by direction averaging for arbitrary linear codes; none states the exact list-inversion frontier or removes the symmetric conditions.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.rs_epsCa_large_of_smooth: smooth domain n=2^a*2^b, epsCa(RS(k), (2^b-khat)2^a/n) >= T/|F| under 2T+1 <= C(2^b,khat) and n+2kT <= |F|",
+      "relationship": "Upstream bound sharpened here: its proof symmetrises the CS25 ceiling bound via le_rs_epsCa_of_le_Lambda, losing a factor approaching 2. Exact inversion gives (L-1)(q-n)/(q*(q-n+k(L-1))) with no T and neither side condition, dominating every pinned-feasible T (proved in the bundle)."
+    },
+    {
+      "reference": "ArkLib@08dd9464 CodingTheory.rs_Lambda_extended_le_of_epsCa_int_radius: Lambda(RS(k+1), f/n) <= ceil(eps*q*(q-n)/(q-n-k*eps*q))",
+      "relationship": "Pinned CS25 ceiling bound inverted exactly here against the smooth list L = C(2^b, khat): epsCa below (L-1)(q-n)/(q*(q-n+k(L-1))) forces the ceiling below L-1, contradicting the list. The new content is the exact frontier and removal of both symmetric side conditions."
+    },
+    {
+      "reference": "pq-theory PR #3308 (closed, unmerged): smooth-domain near-capacity list obstruction forces CA and MCA errors at least T/|F|",
+      "relationship": "Packages the pinned T/|F| conclusion for epsCa and mcaError under the pinned symmetric conditions 2T+1 <= L and n+2kT <= q, without improving it. This result improves the epsCa value itself to the exact frontier (L-1)(q-n)/(q*(q-n+k(L-1))), removes T and both conditions, and makes no MCA claim."
+    },
+    {
+      "reference": "pq-theory merged PR #3502: Direct Sum-Set and Characteristic-2 Additive-Subgroup Near-Capacity Correlated Agreement Lower Bounds",
+      "relationship": "Merged near-capacity CA lower bounds via direct sum-set / additive-subgroup constructions at their own radii and degree barriers. Here the bound is the exact inversion of the pinned CS25 ceiling bound against the pinned smooth-domain C(2^b, khat) list at radius (2^b-khat)2^a/n; different construction, radius and mechanism."
+    },
+    {
+      "reference": "pq-theory merged PR #3573: epsCa ambient-density core bound ceil((q-1)G/(N-1))/q below covering radius",
+      "relationship": "Lower-bounds epsCa of an arbitrary linear code by ambient close-word density via direction averaging. Here epsCa of a smooth Reed-Solomon code near capacity is lower-bounded by exact inversion of the list-size ceiling bound; different code class, regime and mechanism."
+    },
+    {
+      "reference": "pq-theory PR #3740 (in judging): exact 1.5-Johnson MCA frontier, and merged PR #3729 subspace-design MCA floor",
+      "relationship": "Upper-bound affine-line mcaError in the 1.5-Johnson and subspace-design regimes via powers/gap maximisation and pinning. This is a lower bound on epsCa near capacity for smooth RS codes via CS25 list inversion; different error, direction, regime and mechanism."
+    }
+  ],
+  "research_direction": "Summit T5 smooth RS near-capacity epsCa exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib@08dd9464 NearCapacity.lean and CS25.lean: rs_epsCa_large_of_smooth routes through le_rs_epsCa_of_le_Lambda, which symmetrises the exact ceiling bound rs_Lambda_extended_le_of_epsCa_int_radius into 2T+1 <= L and n+2kT <= q. Inverting the ceiling bound exactly against choose_le_Lambda_rs_vanilla_of_smooth gives epsCa >= (L-1)(q-n)/(q*(q-n+k(L-1))), dominating every feasible T (frontier_ge_feasible in bundle), factor approaching 2 at both extremes. Prior-art check 2026-12-26: credited ledger and bricks grep rs_epsCa_large/NearCapacity/near_capacity/le_rs_epsCa/Lambda_extended/smooth = 0; GitHub pq-theory search rs_epsCa_large 0, near-capacity 12 incl. closed unmerged #3308 T/|F| packaging and merged #3502 direct sum-set, both distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nearcapacity-smooth-exact-frontier.json",
+    "reproduce": "Check Contribution.rs_epsCa_smooth_exact_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally against ArkLib@08dd9464 NearCapacity module and its pinned dependency closure (lean --trust=0 exit 0), assembled form included; #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the factor-2 symmetrisation loss in the pinned near-capacity corollary, derived the exact list-inversion frontier with both side conditions removed, proved dominance over every pinned-feasible parameter, and formalised all parts in Lean."
+  },
+  "limitations": "Lower bound only, for smooth Reed-Solomon codes with 1 <= a, 2 <= khat < 2^b and |F| > n at radius (2^b-khat)2^a/n; it does not determine epsCa exactly, and the frontier is exact for the CS25 ceiling-bound inversion route, not claimed optimal for the CA bound itself."
+}
