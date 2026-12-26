@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Payload hiding for the salted Merkle vector commitment: the unopened payloads cost a distinguisher 2q(2^d-|Q|)/|Salt|",
+  "research_direction": "Summit T1 Wave 2: VCVio CryptoFoundations/VectorCommitment/Hiding, the hiding notions the pinned library states and never instantiates",
+  "claim": "SaltedHiding.payload_hiding proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declaration in its statement, the first quantitative hiding bound for the pinned salted Merkle vector commitment. Fix a depth d, an opened set Q of leaf positions, the opened salts, and a continuation k, and let the commitment phase be the addressed tree build that hashes each opened leaf at its salted payload through the shared oracle and reads each unopened leaf as a derivation, with the vector of unopened salts as the secret of SecretEncoding. Then for any two messages that agree on Q, for any distinguisher whose run has at most q public hash queries in the sense of IsQueryBoundP, and for any event of its output, the two real games differ by at most 2 * q * (card of the unopened positions) / (card of Salt). The statement quantifies over the secret encoding and over the program, pinned down by equations to the library's own leaf encoding and to the library's buildMerkleTreeAddressedM, so that no definition of this filing appears in it. The artifact also carries the two ingredients in reusable form: that a fixed oracle input is a salted unopened payload with probability at most the number of unopened leaves over the number of salts, and that the library's hidden-seed coupling may be started from the adversary's own cache rather than from the empty one, which is what lets the adversary's first phase sit inside the coupled program. It also instantiates the library's own SimulationHidingWith predicate for the scheme at full opening with error zero, the first instance of that predicate in the pinned tree.",
+  "novelty": "VCVio/CryptoFoundations/VectorCommitment/Hiding.lean defines HidingSimulator, SimulationHidingWith and the simulation-hiding advantage, cites Chiesa-Yogev Lemma 18.6.3 for them, and the two names occur nowhere else in the pinned tree: no scheme is shown to hide, and no error is attached to any scheme. The salted Merkle scheme is the pinned library's own salted commitment, and its extraction side is proved there in full while its hiding side is absent. The proof is not a specialization of the shipped coupling. Every end point of HiddenSeed.lean starts from an empty public cache, which would force the distinguisher's first phase outside the argument, and the natural encoding depends on the message that phase would choose; this filing closes that gap by proving the coupling and its flag characterization from an arbitrary initial cache that holds no encoded point, and by taking the secret to be the unopened salts alone, with the opened salts drawn as public randomness and glued back by a bijection. The remaining work is the identification of the two handler runs: under the real handler the derivation program is the scheme's own commitment, hashed by the shared random oracle, and the program never reads an unopened payload, which is what makes the two messages interchangeable. The error is the honest one, the chance that a lucky public query lands on a salted payload nobody revealed, and it is proved from the library's own per-answer freshness and a union bound over the unopened leaves.",
+  "limitations": "The bound is for messages whose unopened payloads are pairwise distinct, which is what makes the leaf encoding injective; without that hypothesis the real tree can repeat a leaf hash and the error carries a second, birthday term. The ideal game of the argument is the library's own derivation game rather than a HidingSimulator of the scheme, so the quantitative statement is the two-real-game form; the SimulationHidingWith instance in the artifact is the full-opening case only, where the error is zero. The opened salts are a parameter of the statement rather than drawn inside it, and the query bound is the library's IsQueryBoundP on the coupled program.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/VectorCommitment/Hiding.lean (HidingSimulator, SimulationHidingWith, SimulationHiding, simulationHidingAdvantage, SimulationHidingAdversary)",
+      "relationship": "Pinned source of the hiding notions. It states them, cites Chiesa-Yogev Lemma 18.6.3, and instantiates none of them; the two names occur in no other file of the pinned tree, so no scheme in the library is shown to hide."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean (scheme, commitTree, opening, Td, Pf, nonadaptiveCheck, length_pairs_opening_le)",
+      "relationship": "Pinned source of the salted Merkle vector commitment whose hiding is proved here. The file fixes the commitment, the opening and the query budget; it proves nothing about what an unopened payload reveals."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean (extractErrorBound, extractionCorrect)",
+      "relationship": "The extraction side of the same scheme, proved in the pinned tree with its exponential error. It is the binding direction; the hiding direction filed here is its missing counterpart, and the two share no lemma."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/RandomOracle/HiddenSeed.lean (SecretEncoding, realImpl, idealImpl, flaggedIdealImpl, prEvent_realImpl_le_add_mul, flag_eq_true_iff_of_mem_support_flaggedIdealImpl, deriveImpl_comp_withDerivationsLift)",
+      "relationship": "Pinned source of the coupling this proof runs on. Its end points all start from the empty public cache; the initial-cache form and its flag characterization are proved in this artifact, and the encoding, the per-point probability and the two handler identifications are new here."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/Constructions/SampleableType/Measure.lean (evalDistEq_uniformSample_pair_of_bijective, prEvent_uniformSample_le_encard_div) and VCVio/OracleComp/EvalDist/PiSampling.lean (FinEnum.mPi_map_eval, evalDist_mPi_const_uniform)",
+      "relationship": "Pinned sources of the sampling facts used: the salt vector splits into its opened and unopened halves by a bijection, and a coordinate of a uniform table has the law of one uniform draw."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Looked for a pinned module whose notions are defined and never instantiated, found the vector-commitment hiding module, checked that its two predicates occur in no other file of the tree and that the salted Merkle scheme has its extraction side proved and its hiding side absent, then built the simulator, found the library's own hidden-seed coupling, generalized it to a nonempty initial cache, and proved the two handler identifications that turn one derivation-world program into the scheme and into the payload-independent game."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the uninstantiated hiding notions, built the simulator and the coupling instance, generalized the pinned coupling to a nonempty initial cache, and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-payload-hiding.json",
+    "reproduce": "pnp check research/submissions/salted-merkle-payload-hiding.json --lean"
+  }
+}
