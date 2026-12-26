@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: collisions at other addresses cannot break addressed Merkle extraction; same-address shadowing can",
+  "claim": "One theorem, Contribution.addressed_extraction_address_local_determinism_frontier, over the pinned VCVio addressed Merkle transcript extractor (AddressedMerkleTree.Extractor.tree / ChainInLog / ResponseInjectiveOn, Wave 2 VCVio@27feb655), in three parts. (1) Address-local determinism suffices: if every two logged entries sharing an address and a response share their input, then for every skeleton, address key map, root, leaf, leaf index and authentication path, a complete addressed query chain in the log determines the recovered leaf and full sibling path. No global collision-freeness of the transcript is assumed. (2) The hypothesis is sharp at the opening's own address: for any address a and labels x != x', there is a log containing the complete chain for opening (x, y) at root in which a shadowing entry with the same address and response but different children (x', y') is logged first, and the extractor does not recover that opening. (3) Global response injectivity is strictly stronger than needed: for a != a' there is a log violating ResponseInjectiveOn (a collision at address a') in which address-local determinism holds, the chain is present, and extraction of the opening still succeeds. Consequence in the root statement: extraction failure is governed by same-address shadowing, not by collisions elsewhere in the transcript.",
+  "novelty": "Upstream opening_eq_of_chainInLog and credited #3704 (exact addressed extraction frontier, recovered opening iff query chain in log) both state sufficiency only under the global ResponseInjectiveOn hypothesis on the whole log; neither weakens that hypothesis, neither shows it is unnecessary, and neither exhibits the same-address shadowing log that breaks extraction despite a complete chain. The present result characterizes the hypothesis itself: address-local determinism is sufficient for every skeleton/opening, sharp at the opening's address, and strictly weaker than global injectivity, with both separations proved in the root statement. Collision double search 2026-12-26 (anonymous, open/closed/merged pq-theory): ChainInLog 0, ResponseInjectiveOn 0, 'addressed Merkle extraction' only #3704 merged, 'Merkle extractor collision' 0, 'transcript projection Merkle extractor' 0, 'first matching log extractor shadowing' 0, openingQueries only closed #3542. Closest neighbours: #3704 chain-presence iff under global injectivity (different quantifier: chain presence, not hypothesis strength), upstream Addressed Extractability rom_bound (probabilistic ROM bound, no deterministic hypothesis frontier), #3580 addressed Merkle binding injectivity frontier (binding of openings, not extractor log hypothesis).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3704",
+      "relationship": "Credited exact addressed Merkle extraction frontier: under a collision-free (ResponseInjectiveOn) log, recovered opening iff complete query chain in log; its limitations record the iff is stated under the collision-free hypothesis exactly as upstream sufficiency requires. The present result removes that global hypothesis in favour of address-local determinism and proves both separations (same-address shadowing breaks extraction; other-address collision does not)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Extractor.lean",
+      "relationship": "Pinned Wave 2 VCVio addressed extractor: Extractor.tree, ChainInLog, ResponseInjectiveOn and opening_eq_of_chainInLog (sufficiency under global ResponseInjectiveOn) used in the root statement; no weaker-hypothesis or sharpness statement there."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Extractor.lean",
+      "relationship": "Generic transcript extractor owning children/treeAt/ChainInLogAt and opening_eq_of_chainInLogAt under global injectivity; the address-local child-lookup lemma and recovery induction here adapt that recurrence to the weaker hypothesis."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM reusable library: sharp hypothesis frontier for addressed Merkle transcript extraction.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Addressed/Extractor.lean",
+        "title": "VCVio MerkleTree Addressed Extractor at the pinned Wave 2 commit",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Definitions of the addressed transcript extractor, chain predicate and ResponseInjectiveOn plus the global-injectivity sufficiency theorem; the address-local frontier and both separations are proved here.",
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; AddressedMerkleTree.Extractor.tree, ChainInLog and ResponseInjectiveOn are the pinned upstream declarations used in the root statement."
+      }
+    ],
+    "discovery_basis": "Read credited #3704 submission and artifact in full; its limitations state the iff is under the collision-free log hypothesis exactly as upstream sufficiency requires, and the necessity proof uses no injectivity. That hypothesis gap is the source: the child lookup matches address and response, so only same-address determinism can matter. Anonymous collision double search 2026-12-26 over open/closed/merged pq-theory PRs (operation names ChainInLog/ResponseInjectiveOn and title concepts addressed Merkle extraction / extractor collision / shadowing) returned only #3704; upstream Addressed/Extractability rom_bound and #3580 binding frontier read at statement level and differ as recorded. Local Lean compile against pinned VCVio clean, axioms propext/Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-addressed-extraction-address-local-determinism.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with import VCVio.CryptoFoundations.MerkleTree.Addressed.Extractor against pinned VCVio@27feb655, lean --trust=0 exits 0 and #print axioms Contribution.addressed_extraction_address_local_determinism_frontier reports only propext and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Deterministic transcript-extraction hypothesis frontier for addressed openings; it proves no probability bound, no extractability or multi-extractability statement and no leanXMSS security statement by itself. Address-local determinism is a condition on the whole log at each address, not only on the opening's chain ancestors; the sharpness separations are exhibited at depth one, while sufficiency is for every skeleton and opening."
+}
