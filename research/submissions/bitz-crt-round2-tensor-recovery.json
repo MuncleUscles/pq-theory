@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization joining the pinned per-column CRT exponent lift to BitZ Round 2: tensor recovery under the relaxed overflow bound q-1 < |F|-1 with CRT second grand products, plus honest second-product existence.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5"
+  },
+  "claim": "For BitZ Round 2 over a finite field F with generator g of F units, a bit matrix f, and reduced tensor factors at (q, alpha): under only q-1 < |F|-1, ell1 coprime to |F|-1, and ell1^2 < |F|-1 (no ell1 factor multiplying q-1), any message passing BitZ.Round2Check and BitZ.GrandProductClaim together with CRT second grand products with range-checked quotients a_j < ell1 satisfies every per-column integer claim sum_i gamma_i f_ij = mu_j over Nat and the reduced tensor claim in F_q; conversely integer claims admit range-checked quotients making every second grand product true. This removes the witness-width dependence ell1*(q-1) < |F|-1 from Round 2 recovery, as in BGKLSW26 Remark A.1 Method 2.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/bitz-crt-round2-tensor-recovery.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/bitz-crt-round2-tensor-recovery.json --lean under Policy v7. Select BitZCrtRound2.result; conjuncts are CRT-relaxed Round 2 extraction (integer claims plus tensor claim) and honest second-product existence."
+  },
+  "kind": "lemma",
+  "limitations": "This closes the Round 2 recovery step only: it does not formalize Round 0, the passage from a fixed witness f to exists w (unique decoding/proximity), the knowledge-state function, or the full BitZ commitment soundness, and it does not by itself reprove the fixed-witness probability bound with the enlarged prime set; it supplies the recovery lemma that bound consumes. Coprimality of ell1 with |F|-1 is assumed in general and is automatic for power-of-two ell1 in characteristic 2.",
+  "novelty": "Pinned ArkLib proves the CRT exponent lift for a single column (CrtVariant) and Round 2 tensor recovery only under ell1*(q-1) < |F|-1 (FixedWitnessError), and its roadmap lists the use of the CRT overflow bound in Round 2 as in progress. No pq-theory record mentions BitZ (corpus and GitHub search zero). This joins the two into tensor-level Round 2 recovery under the width-independent bound q-1 < |F|-1, with honest completeness of the second batch.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib",
+      "relationship": "Pinned ArkLib: BitZ CrtVariant per-column CRT lift, FixedWitnessError Round2Check/GrandProductClaim and unrelaxed recovery, ROADMAP BitZ CRT Round 2 in progress."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/main/ROADMAP.md",
+      "relationship": "Public roadmap documenting the gap: BitZ in progress, the use of the CRT overflow bound in Round 2."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "ArkLib ROADMAP.md at pin 08dd9464 lists BitZ in progress: the use of the CRT overflow bound in Round 2. CrtVariant header states Remark A.1 Method 2 relaxes ell1*maxP < |F|-1 to maxP < |F|-1 per column; FixedWitnessError recovery still assumes ell1*(q-1) < |F|-1. Joining them gives width-independent Round 2 tensor recovery.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib BitZ CRT overflow bound in Round 2",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Documented public gap in pinned upstream roadmap; per-column CRT lift and unrelaxed Round 2 recovery are upstream, tensor-level relaxed recovery is new.",
+        "priority_evidence": "Pinned ArkLib modules ArkLib.Commitments.Functional.BitZ.CrtVariant and FixedWitnessError (Round2Check, GrandProductClaim, reduceAt, sum_mul_eq_of_prod_bitFactor_eq_pow_of_coprime, exists_prod_bitFactor_mod_eq_pow) and ROADMAP.md BitZ entry."
+      }
+    ]
+  },
+  "research_direction": "BitZ Round 2: CRT overflow relaxation of tensor claim recovery, width-independent prime bound",
+  "schema_version": 3,
+  "title": "BitZ Round 2 tensor recovery under CRT overflow relaxation q-1 < |F|-1 (formal)"
+}
