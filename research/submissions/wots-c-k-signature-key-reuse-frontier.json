@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.5: exact k-signature WOTS+C key-reuse reduction, 2-signature forgery dichotomy, and leanXMSS total-compromise threshold k = 4",
+  "claim": "Summit T1.5 concrete WOTS+C (leanXMSS constant-sum Winternitz) key-reuse security frontier in core Lean 4.36 (imports: []). Quantifies directly over any concrete digest type alpha, any tagged hash function H : Nat -> Nat -> alpha -> alpha, any secret key sk : Nat -> alpha, and core Nat.rec hash chains (zero abstract recurrences, zero self-definitions in statement). WotsCKeyReuseFrontier.result proves: (1) Concrete k-signature key-reuse reduction: any target message m* dominated by the pointwise-minimum envelope of k revealed signatures (forall i < L, exists t < k, m t i <= m* i) is universally forgeable against pk = chain(0, w, sk); conversely, any valid forgery sigma* on a non-dominated target m* (exists i < L, forall t < k, m* i < m t i) yields EITHER an exact chain preimage sigma* i = chain(0, m* i, sk i) inverting every revealed node chain(0, m t i, sk i) at depth >= 1 OR an explicit tagged hash collision (step, x, y) with m* i <= step < w and H i step x = H i step y; (2) Exact k = 1 constant-sum unforgeability: zero distinct constant-sum messages are dominated; (3) Exact k = 2 third-forgery dichotomy (iff): two distinct constant-sum WOTS+C messages m != m' (m_i, m'_i <= w, sum = S) allow a forward-hashable third forgery m* not in {m, m'} iff either half-L1 distance sum (m_i - min(m_i, m'_i)) >= 2 or some agreed coordinate is unsaturated (m c = m' c < w); (4) Exact k-signature total key-compromise threshold (iff): k constant-sum messages force the pointwise-minimum envelope to 0 everywhere (universal forgery of the entire message space with zero hash queries) iff L <= k * (L - (S + w - 1) / w); (5) Exact leanXMSS (L = 64, w = 3, S = 133) instantiation: total key compromise is impossible for k <= 3 (57 < 64) and attainable at k = 4 (76 >= 64).",
+  "novelty": "Existing merged Summit T1.5 WOTS+C submissions cover single-signature QROM unforgeability (#32, #364, #412), single-signature tagged extraction (#555), and total chain work (#3036). No merged pq-theory submission establishes the multi-signature (k-time) WOTS+C key-reuse security frontier. This proves both the concrete tagged hash-chain reduction (preimage vs explicit collision extraction for any non-dominated target under k revealed signatures), the exact iff dichotomy for 2-signature third-forgery existence, and the exact iff k-signature total key-compromise threshold L <= k * (L - ceil(S/w)), pinpointing k = 4 as the sharp total-compromise threshold for leanXMSS (L = 64, w = 3, S = 133).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/wotsc-tagged-extraction.json",
+      "relationship": "Establishes single-signature tagged WOTS+C forgery extraction (#555); this establishes the general k-signature key-reuse reduction, 2-signature third-forgery iff dichotomy, and exact k-signature total key-compromise threshold (leanXMSS k = 4)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-5-winternitz-total-chain-work-exact.json",
+      "relationship": "Establishes Winternitz total chain work quotient classes (#3036); this establishes the concrete k-signature key-reuse forgery-to-preimage/collision reduction and total-compromise threshold for constant-sum WOTS+C."
+    }
+  ],
+  "research_direction": "Summit T1.5: exact k-signature WOTS+C key-reuse reduction, 2-signature forgery dichotomy, and leanXMSS total-compromise threshold k = 4.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the exact k-signature WOTS+C pointwise-minimum envelope reduction over concrete tagged Nat.rec hash chains, proved the exact iff dichotomy for 2-signature third-forgery existence, proved the exact iff total key-compromise threshold L <= k * (L - ceil(S/w)) yielding k = 4 for leanXMSS (L = 64, w = 3, S = 133), and formally verified all results in pure core Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-c-k-signature-key-reuse-frontier.json",
+    "reproduce": "Run Policy v7 verifier on WotsCKeyReuseFrontier.result (core Lean 4.36.0, imports: [], baselineOnlyStatement: true, zero native_decide/sorry)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD91053D00d3838495d417C731Fed619428CEb5BE",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Theorem discovery, concrete hash-chain reduction and key-reuse threshold proofs, and core Lean 4.36.0 formalization with AI assistance."
+  },
+  "limitations": "Self-contained core-only Lean 4.36.0 formalization (imports: []) for classical multi-signature WOTS+C key-reuse reductions and worst-case/chosen-message total compromise. Exact average-case compromise probabilities under random messages and QROM multi-signature bounds remain for future work."
+}
