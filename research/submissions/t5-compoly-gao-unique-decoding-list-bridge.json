@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly Gao decoder unique-decoding list bridge - success iff nonempty list, cardinal <= 1, recovered messagePoly",
+  "claim": "Over the pinned CompPoly Reed-Solomon encoder (`CompPoly.ReedSolomon`: `Domain`, `messagePoly`, `encode`) and Gao decoder (`CompPoly.ReedSolomon.Gao.decode`, correctness from `CompPoly.Univariate.ReedSolomon.GaoCorrectness`), the root theorem `GaoListBridge.result` proves, for every field `F` with decidable equality, every evaluation domain `D : Domain F`, every received word `r : Vector F D.n`, and every message length `k < D.n`: (1) `Gao.decode k D r = none` iff every message codeword is beyond the unique-decoding radius, i.e. `D.n - k < 2 * hammingDist r.get (encode D msg).get` for every `msg : Vector F k`; (2) `Gao.decode k D r != none` iff the radius-`floor((D.n-k)/2)` list is nonempty, i.e. some message satisfies `2 * hammingDist r.get (encode D msg).get <= D.n - k`; (3) that list has cardinal at most one: any two messages satisfying the radius inequality are equal (the below-Johnson unique-decoding threshold for the upstream encoder); and (4) whenever `Gao.decode k D r = some f`, every message inside the radius has `messagePoly msg = f`, so the decoded polynomial is the unique incumbent of the list.",
+  "novelty": "Implementation bridge for Summit T5 between the pinned upstream CompPoly Gao decoder and the track encoder-facing proximity/list specification. Checked against all merged and open pq-theory PRs: earlier CompPoly bridges transfer `encode` agreement/support/weight/symbol-pair facts (#1580, #1335, #1100, #1556) but none states or uses `Gao.decode`, `GaoCorrectness`, `decode_sound`, `decode_eq_some`, `decode_eq_none_iff`, or `decode_unique`. The new content is the exact radius-list incumbency correspondence: decoder failure iff the radius list is empty, decoder success iff it is nonempty, the radius list is a singleton frontier (at most one message), and the decoder output equals the unique message polynomial in the list. This packages Gao decoder correctness as the upstream encoder list-size-one frontier rather than a one-off restatement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1335",
+      "relationship": "Open CompPoly agreement-spectrum reserve PR: distinct messages agree at fewer than k positions and encode is injective iff k <= n; it does not treat the Gao decoder, the radius-(n-k)/2 list, decoder success/refusal, or unique message recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1580",
+      "relationship": "Open CompPoly encode zero-pattern and minimum-support rigidity PR; anchored on messagePoly/encode support classification, with no decoder correctness, radius list cardinality, or decoding bridge."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/commit/afb9b1363984a70f10e24bd597f6ff40ebc8afbb",
+      "relationship": "Pinned upstream CompPoly commit afb9b1363984 supplies Domain, messagePoly, encode, Gao.decode, and the GaoCorrectness theorems decode_sound, decode_eq_some, decode_eq_none_iff, and decode_unique used by this bridge."
+    },
+    {
+      "reference": "https://doi.org/10.1109/SFCS.1998.743492",
+      "relationship": "Sudan (FOCS 1998) studies list decoding beyond the unique-decoding radius; the bridge covers exactly the upstream encoder unique-decoding singleton frontier, not beyond-unique-decoding lists."
+    }
+  ],
+  "research_direction": "Summit T5: CompPoly Reed-Solomon Gao decoder implementation bridge and unique-decoding list frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/commit/afb9b1363984a70f10e24bd597f6ff40ebc8afbb",
+        "title": "CompPoly: Gao Reed-Solomon decoder correctness over the pinned ReedSolomon encoder",
+        "authors": [
+          "CompPoly contributors"
+        ],
+        "relationship": "Pinned Policy v7 CompPoly commit supplies the upstream ReedSolomon Domain/encode definitions and Gao.decode soundness, completeness, refusal, and uniqueness theorems packaged by this bridge.",
+        "priority_evidence": "CompPoly commit afb9b1363984a70f10e24bd597f6ff40ebc8afbb is the pinned CompPoly revision in the pq-theory stack."
+      },
+      {
+        "reference": "https://doi.org/10.1109/SFCS.1998.743492",
+        "title": "Decoding Reed-Solomon codes beyond the error-correction bound",
+        "authors": [
+          "Madhu Sudan"
+        ],
+        "relationship": "Classical Reed-Solomon list decoding boundary; the present theorem is the upstream encoder unique-decoding singleton frontier, one side of that boundary.",
+        "priority_evidence": "Published at FOCS 1998."
+      }
+    ],
+    "discovery_basis": "Searched pq-theory PRs for CompPoly, Gao, GaoCorrectness, and unique decoding on 2026-12-15; CompPoly PRs #1335/#1580/#1100/#1556 do not use the upstream Gao decoder and no PR mentions Gao.decode/GaoCorrectness. The bridge faces the upstream encoder and decoder directly with self_defs = 0 besides private injectivity helpers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-compoly-gao-unique-decoding-list-bridge.json",
+    "reproduce": "Run `pnp check research/submissions/t5-compoly-gao-unique-decoding-list-bridge.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 stack; the selected theorem is GaoListBridge.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA61B91ac218a0053eB4c2873CDE990833A440B1f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the CompPoly Gao decoder list-incumbency bridge, wrote the Lean proof reducing to upstream GaoCorrectness theorems, and prepared the submission record and artifact."
+  },
+  "limitations": "This is an implementation bridge packaging the pinned upstream Gao decoder correctness theorems in encoder-facing list form at the unique-decoding radius floor((D.n-k)/2). It proves no list bounds beyond the unique-decoding radius, no Johnson-regime correlated agreement, no finite-field parameter census, and no new decoding algorithm; it assumes k < D.n, a field with decidable equality, and the pinned CompPoly commit afb9b1363984."
+}
