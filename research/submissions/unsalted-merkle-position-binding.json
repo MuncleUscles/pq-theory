@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Position binding of the unsalted Merkle vector commitment: the first instance of the pinned position-binding notion, at q squared over the digest count",
+  "research_direction": "Summit T1 Wave 2: VCVio CryptoFoundations/VectorCommitment/PositionBinding, the binding notion the pinned library states and never instantiates",
+  "claim": "UnsaltedBinding.positionBindingAdvantage_le proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declaration in its statement, the first bound on VectorCommitment.positionBindingAdvantage for any scheme in the pinned tree. For the library's own unsalted Merkle commitment UnsaltedMerkle.scheme at any leaf role and depth, and for every position-binding adversary whose whole experiment makes at most q queries to the hash oracle in the sense of IsQueryBoundP, the probability that the adversary outputs one root with two accepted openings that conflict at some position is at most q * q / |Y|, where Y is the digest type. The proof has three parts, each shipped in the artifact as a reusable lemma. The deterministic part: on a collision-free table two accepted openings of one root cannot conflict, since the library's own extraction recovers the same message vector from both. The bridge: a run of the scheme's check under the lazily sampled random oracle that accepts leaves every prescribed query of its log in the oracle's final table, proved by induction over the query log, and acceptance survives any later extension of that table. The probabilistic part: a birthday bound in the shared random-oracle model, that a computation making at most q hash queries ends with a colliding cache with probability at most q * q / |Y|, obtained from the library's fresh-answer master theorem by charging the collision event to a cache-size side condition, which is what lets a constant per-answer bound carry an argument whose true per-step risk grows.",
+  "novelty": "VCVio/CryptoFoundations/VectorCommitment/PositionBinding.lean defines the adversary, the experiment and the advantage, cites Chiesa-Yogev Lemma 18.4.1 for them, and those three names occur in no other file of the pinned tree: no scheme is shown to be position binding, and no advantage is bounded. The payoff is absent too, not only the notion. The binding work the tree does ship is deterministic and says so: MerkleTree/Hashing/Binding.lean proves a trichotomy for two payloads opening to one root and states in its own header that it 'does not package the result as a probabilistic hash assumption'; UnsaltedMerkle.extract_binding assumes a collision-free table outright; and PartialVec.Conflict and UnsaltedMerkle.collisionFree are each used in no file but their own. No theorem anywhere in CryptoFoundations mentions OracleComp.CacheHasCollision, so no scheme-level collision probability is pinned. The shipped birthday bounds do not apply as they stand: they are for cachingOracle over a single specification with a total query bound, while the experiment runs over unifSpec plus the hash oracle under the random-oracle runtime, whose state is the hash cache alone and whose budget counts hash queries only. The bridge from an accepted check to the oracle's own table is new here as well: the pinned log-check lemmas compare a log against a fixed total answer function, which is useless for a collision argument, since a uniform total function on a domain larger than its range collides almost surely.",
+  "limitations": "The query budget is a hypothesis on the whole experiment rather than on the adversary alone, because the pinned tree has no additive bind rule for IsQueryBoundP; with one, the budget would read as the adversary's own t plus twice the nonadaptive check's q * (d + 1). The bound is the square form q * q / |Y| rather than the tight q * (q - 1) / (2 * |Y|), which is what charging the collision event to a constant per-answer bound costs. The scheme is the unsalted one, whose leaf hashing has no salt; the salted scheme's position binding is a separate statement, and its extraction side is already pinned.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/VectorCommitment/PositionBinding.lean (PositionBindingAdversary, positionBindingExperiment, positionBindingAdvantage, positionBindingAdvantage_def, PositionBindingAdversary.MakesAtMostQueries)",
+      "relationship": "Pinned source of the notion bounded here. It defines the experiment and the advantage, cites Chiesa-Yogev Lemma 18.4.1, and bounds the advantage of no scheme; the three names occur in no other file of the pinned tree."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Unsalted/Defs.lean (scheme, checkOn, pairs, collisionFree, extract, extract_binding, extract_path_of_checkOn, leafLog_sub_of_checkOn, perfectlyComplete)",
+      "relationship": "Pinned source of the scheme and of the deterministic binding step. extract_binding assumes a collision-free table and concludes agreement with the extracted vector; collisionFree is used in no other file, and nothing in the tree bounds the probability that the table is not collision-free."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Hashing/Binding.lean (EncodingCollision, DigestMapCollision, the binding trichotomy)",
+      "relationship": "The pinned deterministic binding result for hashed Merkle leaves. Its own header states that it does not package the result as a probabilistic hash assumption, which is precisely the step supplied here."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/RandomOracle/FreshAnswer.lean (prEvent_run_le_of_fresh_bound, prEvent_run_le_of_fresh_bound_of_isQueryBoundP, enncard_le_of_mem_support_run_unifFwdImpl_add_randomOracle) and VCVio/OracleComp/QueryTracking/Birthday.lean (card_responses_creating_cacheCollision_le, prEvent_cacheCollision_le_birthday_total_tight)",
+      "relationship": "Pinned sources of the probabilistic machinery. The master theorem needs a per-answer bound uniform over caches, which the collision event does not have; the counting lemma and a cache-size conjunct supply one here. The shipped birthday bound is for cachingOracle over one specification with a total query bound, not for the random-oracle runtime with a hash-query budget."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/CachingOracle.lean (withCaching_cache_le, withCaching_run_caches, PreservesInv.withCaching_le) and VCVio/OracleComp/QueryTracking/QueryLogCheck.lean (recheck, agreesWith, agreesWith_eq_true_iff, evalWithAnswerFn_recheck)",
+      "relationship": "Pinned sources for the bridge. The log-check lemmas evaluate a log against a fixed total answer function; the identification of an accepted recheck with the lazily sampled oracle's own final table is proved here by induction over the log."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Listed every definition of the vector-commitment directory and counted its occurrences outside that directory; three families came back with none, of which position binding is the one with a scheme to apply it to. Checked that the payoff itself is unpinned as well, by searching the Merkle and vector-commitment trees for any probability statement and the whole of CryptoFoundations for any mention of the cache-collision event, then assembled the deterministic step the tree already proves with a bridge and a birthday bound proved here."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the uninstantiated position-binding notion, checked that its payoff is unpinned, and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/unsalted-merkle-position-binding.json",
+    "reproduce": "pnp check research/submissions/unsalted-merkle-position-binding.json --lean"
+  }
+}
