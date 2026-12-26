@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 sync-signature zero-error support frontier: completeness iff signer never fails at any epoch",
+  "claim": "SyncZeroErrorFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.SyncSignatureAlg.Correctness and VCVio.OracleComp.EvalDist.Measure (VCVio@27feb655). For every pinned epoch-indexed SyncSignatureAlg alg over ProbComp, alg.CompletePerKey ProbCompRuntime.probComp 0 holds iff for every key pair ks in the support of alg.keygen, every epoch ep and message msg, and every signing output o in the support of alg.sign ks.2 ep msg, there is a signature sig with o = some sig and alg.verify ks.1 ep msg sig = true. Returned none failure and verification rejection are exactly the two ways zero error breaks, and one reachable failing output at one epoch already destroys it; conversely no reachable failure anywhere gives unit success mass at every generated key.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-26, all states) returns 0 PRs for SyncSignatureAlg, CompletePerKey, successMass, and sync signature epoch, and the local novelty index returns 0 for SyncSignatureAlg and CompletePerKey. Pinned upstream defines CompletePerKey/successMass with failure and rejection counting against the error, proves zero error iff unit success mass at generated keys, and proves generated keys are exactly keygen-support keys in the canonical runtime; it does not give the support-level characterization of the signer itself. Present result connects unit success mass, via the probability-1 support characterization, to the exact statement that no reachable signing output at any generated key, epoch, or message is none or rejecting.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SyncSignatureAlg/Basic.lean",
+      "relationship": "Pinned upstream: defines SyncSignatureAlg with epoch-indexed sign returning Option S, accepts, successMass, CompletePerKey, and proves completePerKey_zero_iff (zero error iff unit success mass at generated keys). Present result adds the exact support-level signer characterization of that unit mass."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SyncSignatureAlg/Correctness.lean",
+      "relationship": "Pinned upstream: canonical ProbComp runtime facts, including generated_probComp_iff_mem_support identifying generated keys with keygen-support keys. Present result uses that identification to state zero error purely over reachable keys and signing outputs."
+    }
+  ],
+  "research_direction": "Summit T1 synchronized hash-based signatures: exact zero-error correctness boundary across epochs for epoch-indexed signing with explicit failure",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-26 before submission: GitHub all-states search on MuncleUscles/pq-theory returns 0 PRs for SyncSignatureAlg, CompletePerKey, successMass; local novelty index 0 for SyncSignatureAlg/CompletePerKey; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SyncSignatureAlg/Basic.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sync-signature-zero-error-support-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-sync-signature-zero-error-support-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.SyncSignatureAlg.Correctness', 'VCVio.OracleComp.EvalDist.Measure']) compiles with lean --trust=0 and #print axioms SyncZeroErrorFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact iff between zero-error CompletePerKey for a pinned SyncSignatureAlg in the canonical ProbComp runtime and the support statement that every reachable signing output at every generated key, epoch, and message is some sig accepted by verify; swept pq-theory PRs in all states and the local novelty index for SyncSignatureAlg/CompletePerKey/successMass prior art."
+  },
+  "limitations": "This characterizes zero-error per-key correctness only: it does not bound nonzero error delta, does not address unforgeability at any epoch, and quantifies over all epochs rather than an active-epoch restriction, so schemes that legitimately fail outside their active window satisfy the support side only after restricting epochs."
+}
