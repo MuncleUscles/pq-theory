@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "leanSeal hiding: the certified nonce term is the ordered-pair collision count, not its square",
+  "research_direction": "leanSeal / pointer-chain puzzle hiding: the nonce-reuse term in the hiding advantage of sealScheme with sealDEM, VCVio Schemes/PointerChainPuzzle",
+  "claim": "HidingNonceSharp.hiding_sharp proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, the end-to-end hiding bound of PointerChainPuzzle.hidingAdvantage for sealScheme n m mkCtx initAcc N K with sealDEM prf codec encodePuzzle, under the same hypotheses as the pinned hidingAdvantage_sealScheme_le (prf.UniformKey, injective mkCtx, adv.IsQueryBound Qpre (keyRound n m - 1, Qon), adv.MakesAtMostQueries qEnc), with the nonce term ((qEnc * (qEnc - 1) : Nat) : ENNReal) / (2 * Fintype.card N) in place of the pinned (qEnc : ENNReal) ^ 2 / (2 * Fintype.card N), every other term unchanged. The supporting hop HidingNonceSharp.absDiff_privateExperiment_indexed_le_sharp states the sharpened G1-to-G2 bound that the pinned absDiff_privateExperiment_indexed_le weakens. The sharpened rate is the ordered-pair collision count that the pinned adaptive birthday argument already delivers, so the pinned bound overcharges the nonce term by exactly (qEnc : ENNReal) / (2 * Fintype.card N) at every query bound, and at qEnc = 1 the sharp bound carries no nonce term at all where the pinned bound still charges 1 / (2 * Fintype.card N).",
+  "novelty": "The pinned chain proves the tight count and then discards it. absDiff_privateExperiment_counterExperiment_le (HidingNonce.lean:632) bounds the private-to-counter gap by ((qEnc * (qEnc - 1) : Nat) : ENNReal) / (2 * Fintype.card N), the number of ordered pairs of accepted encryptions, which is what the adaptive birthday bound prEvent_counterJointImpl_nonceBad_le gives. absDiff_privateExperiment_indexed_le (HidingNonce.lean:1076) composes that with the equality in law counterExperiment_eq_prfReal and then, in its last two lines, replaces the count by qEnc ^ 2 using Nat.mul_le_mul_left qEnc (Nat.sub_le qEnc 1). Every downstream consumer carries the weakened rate: hidingAdvantage_sealScheme_le, hidingAdvantage_sealScheme_le_paper, hidingSecureAgainst_sealScheme, cappedHidingAdvantage_sealScheme_le_paper and LeanSeal.hidingAdvantage_byteScheme_le. Nothing pinned states the end-to-end bound at the rate the nonce hop proves. This result restates the hop without the weakening and re-runs the five-hop game chain of hidingAdvantage_sealScheme_le at it, so the consumer-level bound is the one the library already earned.",
+  "limitations": "Only the nonce term moves. The BadK term, the solve-point terms, the per-round L and Salt terms and the PRF advantage are untouched, and the factor two in front of the bracket, which comes from the symmetric five-hop telescoping, is unchanged. The improvement is the factor 1 - 1 / qEnc on one summand, so it matters where the nonce term dominates, for instance a short codomain N or a large encryption budget; it is exact rather than asymptotic but it does not change the security regime. No enrolled milestone is closed, nothing is claimed about the optimality of the adaptive birthday bound that supplies the count, and the capped and byte-level variants in LeanSeal are not restated at the sharper rate.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Schemes/PointerChainPuzzle/HidingNonce.lean (absDiff_privateExperiment_counterExperiment_le, counterExperiment_eq_prfReal, absDiff_privateExperiment_indexed_le) and HidingTheorem.lean (hidingAdvantage_sealScheme_le, hidingAdvantage_sealScheme_le_paper, hidingSecureAgainst_sealScheme)",
+      "relationship": "Pinned source of every definition in the statement and of both the tight nonce hop and the weakening step this result removes; the proof of hiding_sharp follows the pinned five-hop chain with the sharp hop in place of the weakened one."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/Oracle/Compressed/Birthday.lean (prEvent_logCollision_le_birthday_total, prEvent_cacheCollision_le_birthday_total)",
+      "relationship": "The same square-versus-ordered-pair gap appears there in the quantum setting, but those weak forms have no consumer, which is why the nonce hop and not the birthday file is where the loss is worth removing."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned VCVio modules with no research-repo prior art for a hand-picked constant looser than its own proof, found that the leanSeal nonce hop proves the ordered-pair count and then squares it one line later, checked that every end-to-end hiding consumer carries the squared rate, and re-proved the end-to-end bound at the sharp rate in Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, located the discarded bound and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanseal-hiding-nonce-collision-sharp.json",
+    "reproduce": "pnp check research/submissions/leanseal-hiding-nonce-collision-sharp.json --lean"
+  }
+}
