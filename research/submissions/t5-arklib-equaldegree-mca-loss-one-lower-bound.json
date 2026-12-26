@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 loss-one equal-degree MCA lower bound: ((n-A+1)(n-A)/2)(q-2)/q^3 via pair challenges",
+  "claim": "For the pinned ArkLib equal-degree combiner (ReedSolomon.equalDegreeMcaError, ReedSolomon.IsEqualDegreeExceptional and ReedSolomon.le_equalDegreeMcaError in ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/EqualDegree.lean), every evaluation domain of n points over a field of q elements, and all d, A with d + 3 <= A <= n: the loss-one equal-degree MCA error equalDegreeMcaError domain d A 1 is at least ((n - A + 1)(n - A)/2)(q - 2)/q^3. Upstream bounds this error from above by the affine error plus a bad-challenge term and from below only by the one-word-pair counting lemma; no concrete positive lower bound is stated. The witness words are g zero on A - 2 coordinates and the domain point elsewhere, f zero there and minus the squared domain point elsewhere, so f + theta*g = g(theta - g) off the zero set. For each pair of distinct nonzero outside coordinates and each theta distinct from both domain points, the line through -(theta - domain z)^-1 at the pair makes the zero candidate agree on A coordinates, and every witness pair loses both pair coordinates, because a loss-at-most-one second component vanishes on at least A - 3 >= d zero coordinates and hence is zero, and then the first component is zero too. Each exceptional triple comes from at most two ordered pairs, since the pair points are roots of the quadratic (alpha + beta X)(theta - X) + 1. Kernel-checked; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Triple dedup re-run 2026-12-26: research ledger (935 pq-theory submissions) has no equaldegree/loss-one slug; the only equal-degree slug is t5-equal-degree-mca-error-strip-exact (credited #3361, exact error in the disjoint high-degree regime n < d + s); evidence index (2878 entries) equal-degree titles are credited #3361/#3284 and rejected #2540/#2320, none a loss-one lower bound in d + 3 <= A <= n; GitHub PR search: equalDegreeMcaError 3 (#3361 credited/closed, #2320/#2761 closed unmerged), theorem name 0, loss-one equal-degree 0. Upstream EqualDegree.lean proves upper bounds and one-pair counting only; the concrete loss-one lower bound, with the theta dimension forcing quadratic root recovery, is new and not a parameter variant of the affine loss-one bound: the equal-degree word needs f + theta g = g(theta - g) and exclusion of theta equal to a pair point.",
+  "prior_art": [
+    {
+      "reference": "ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/EqualDegree.lean at the pinned ArkLib commit (le_equalDegreeMcaError, IsEqualDegreeExceptional.isAffineExceptional_or_exists_degree_eq, card_badEqualDegreeChallenges_mul_le)",
+      "relationship": "Upstream gives the one-word-pair counting lower bound and the bad-challenge upper-bound machinery for the equal-degree error. Distinct: no concrete positive lower bound at loss one in any regime; the present pair-challenge construction supplies ((n - A + 1)(n - A)/2)(q - 2)/q^3 for d + 3 <= A <= n."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3361 (credited, slug t5-equal-degree-mca-error-strip-exact), exact single-round equal-degree MCA error in the high-degree regime n < d + s",
+      "relationship": "Nearest pq-theory card over ReedSolomon.equalDegreeMcaError: it treats the regime n < d + s where the output degree bound exceeds the domain. Distinct: the present bound is in the complementary proximity regime d + 3 <= A <= n at loss one, where the error is small but positive."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #2320 and #2540 (closed, unmerged), equal-degree vanishing/quantization/antitonicity frontiers",
+      "relationship": "These characterize when the equal-degree error vanishes and its q^-3 quantization gap. Distinct: they give no positive lower bound beyond the quantization gap in the regime d + 3 <= A <= n; the present bound grows quadratically in n - A and linearly in q - 2."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon mutual correlated agreement: loss-one equal-degree combiner error lower bound via pair challenges.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib AffineCombiner/EqualDegree.lean: ReedSolomon.equalDegreeMcaError and IsEqualDegreeExceptional at the pinned commit",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The theorem is stated and proved directly over the pinned declarations equalDegreeMcaError, IsEqualDegreeExceptional and le_equalDegreeMcaError, imported via the bundle imports array: the loss-one equal-degree error is the three-challenge combiner escape probability that the integer triple count bounds above.",
+        "priority_evidence": "Pinned ArkLib EqualDegree.lean proves le_equalDegreeMcaError (one word pair) and the bad-challenge upper bounds, with no concrete loss-one lower bound."
+      }
+    ],
+    "discovery_basis": "Writing the received words as g = domain point and f = -(domain point)^2 off an A - 2 zero set gives f + theta g = g(theta - g), so the equal-degree word factors as g(1 + (alpha + beta x)(theta - x)) there. A line through -(theta - z)^-1 at two outside points z makes the zero candidate agree on A coordinates for every theta distinct from both points; a loss-at-most-one witness second component then vanishes on at least A - 3 >= d zero-set coordinates, is zero, forces the first component zero, and loses both pair points. The pair points are roots of (alpha + beta X)(theta - X) + 1, so each triple has at most two ordered preimages, giving ((n - A + 1)(n - A)/2)(q - 2) exceptional triples."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-equaldegree-mca-loss-one-lower-bound.json",
+    "reproduce": "Bundle v2 with imports [ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.AffineCombiner.EqualDegree]; compile the assembled source (imports field + namespace wrapper + source) with Lean 4.36.0 against the pinned ArkLib via lean --trust=0 under the Lean lock, exit 0, and check #print axioms Contribution.equalDegreeMcaError_loss_one_lower_bound gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "The bound requires d + 3 <= A <= n and is a lower bound only: it does not match the affine-plus-bad-challenge upper bound, it loses one outside coordinate to the possible zero domain point, and it is vacuous at q = 2. It says nothing at loss two or above, where a witness may sacrifice both pair coordinates."
+}
