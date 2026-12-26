@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak linear layer lambda has exact period 1536 via the 24-step rotation defect",
+  "claim": "Contribution.result is a Lean 4.36 proof about the pinned EthLib linear layer lambda = pi (rho (theta A)) (EthLib.Cryptography.Hash.Keccak.Rounds.lambda, EthLib@7e6e4b91), with the root statement referencing lambda and State directly. It proves: (1) 24-step rotation defect: for every state A there is a state B with lambda^24 A = A ^^^ (B ^^^ rotS B), where rotS rotates every lane by one bit; equivalently the defect lambda^24 A ^^^ A lies in the image of B |-> B ^^^ rotS B, i.e. every lane of the defect has even parity, because the 25-bit lane-parity quotient dynamics of lambda has period dividing 24. (2) Doubling law: for every k and A there is B with iter (24*2^k) A = A ^^^ iterSh (2^k) B, where iter is iteration of lambda and iterSh iterates the defect operator. (3) Period: iter (24*2^6) A = A for every A, i.e. lambda^1536 = id, since iterSh 64 = 0 ((1+S)^64 = 1+S^64 = 0 in characteristic 2). (4) Sharpness: lambda^768 != id and lambda^512 != id, witnessed by the single-bit state. Every proper divisor of 1536 = 2^9*3 divides 768 or 512, so lambda has exact period 1536. This pins down the exact repetition period of differential/linear trails through the Keccak linear layer: no trail pattern through lambda can repeat with a smaller period, and the 24-round defect is confined to the rotation-defect subspace.",
+  "novelty": "Duplicate sweep 2026-12-15: slug absent on research and main (404); credited slug ledger (403 submissions on research) contains no lambda, rotation-defect, linear-layer-period or 1536 result; GitHub search of pq-theory for 'keccak lambda defect', 'lambda 1536 keccak' and 'keccak linear layer period' returned no matching result. Closest work distinguished in prior_art: credited theta-kernel classification and linear-trail weight bounds, and open theta-order / rho-pi-orbit / pi-order PRs, none of which states the period of the composed layer lambda, its 24-step rotation-defect form, or the doubling law.",
+  "prior_art": [
+    {
+      "reference": "pq-theory credited keccak-theta-kernel-exact-classification",
+      "relationship": "Exact kernel of theta alone (column parities). It does not consider iterates of the composed layer lambda = pi rho theta, the lane-parity quotient period 24, the rotation-defect image, or the period 1536."
+    },
+    {
+      "reference": "pq-theory credited keccak-f1600-linear-trails-multiround and keccak-linear-thin-return",
+      "relationship": "Linear-trail correlation weight bounds through the dual linear layer. Weight bounds, not the exact period of lambda or the algebraic form of its 24th iterate defect."
+    },
+    {
+      "reference": "pq-theory open PRs #1174/#1255 theta exact order 192, #385 rho-pi orbit order 192, closed pi order 24 PRs",
+      "relationship": "Orders of individual step mappings theta, rho-pi and pi. The period of the composition lambda is not the product or lcm of component orders; it is 1536 = 24*64, forced by the rotation defect at step 24 and killed only after 64 defect iterations. None of those PRs states the defect form or doubling law."
+    },
+    {
+      "reference": "pq-theory credited keccak-chi-joint-differential-spectrum",
+      "relationship": "Differential spectrum of the nonlinear chi layer. This bundle is about the linear layer lambda only and its exact iteration period."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential/linear trails: exact period and defect structure of the linear layer lambda",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-15: research-branch credited submission list (403 slugs) scanned for lambda/order/defect/period/1536 (no match); GitHub search API on MuncleUscles/pq-theory for keccak lambda defect, lambda 1536, linear layer period, lambda order, rotation defect (closest: open theta-order and rho-pi-orbit PRs); slug path 404 on research and main. Statement formulated and proved against pinned EthLib EthLib.Cryptography.Hash.Keccak.Rounds.lambda and .State (EthLib@7e6e4b91); local Lean 4.36.0 --trust=0 exit 0 with the pinned EthLib modules compiled locally, axioms propext/Quot.sound only, no sorry/native_decide/bv_decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-lambda-rotation-defect-exact-period.json",
+    "reproduce": "Run pnp preflight PR_NUMBER --wait for hosted static diagnostics, then sign/submit for hosted 6-checker Lean verification of Contribution.result; imports are the pinned EthLib Keccak Rounds and State modules, source compiles with lean --trust=0 (exit 0, axioms propext/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf60c5bec42a8c2d5fbdcb4c49c7c79d2e006b051",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): identified the 24-step rotation-defect structure of the pinned EthLib lambda after the duplicate sweep, formulated the doubling law and exact period 1536 with sharpness at 768/512, proved and locally verified them in Lean 4.36.0 against the pinned EthLib modules, and prepared this record."
+  },
+  "limitations": "Honest scope: exact period and defect structure of the linear layer lambda only; no claim about the full Keccak round (chi/iota), differential trail weights, or sponge security. Sharpness is stated as lambda^768 != id and lambda^512 != id; exactness of the period 1536 follows because every proper divisor of 1536 divides 768 or 512."
+}
