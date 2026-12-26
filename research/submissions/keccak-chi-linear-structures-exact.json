@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi masked components have exactly 8 or 2 linear structures, unique nonzero a*(m) with a*_i = m_i m_{i+2}, other derivatives balanced",
+  "claim": "For every output mask m on one Keccak chi row, let g_m(x) = sum_i m_i chi_i(x) over ZMod 2, chi_i(x) = x_i + (1 + x_{i+1}) x_{i+2} (FIPS 202, indices mod 5). The derivative in any direction a is exactly g_m(x+a) + g_m(x) = g_m(a) + (m_4 a_1 + m_3 a_4) x_0 + (m_0 a_2 + m_4 a_0) x_1 + (m_1 a_3 + m_0 a_1) x_2 + (m_2 a_4 + m_1 a_2) x_3 + (m_3 a_0 + m_2 a_3) x_4, so a is a linear structure (constant derivative) if and only if the five radical equations hold. The distinguished direction a*(m) with a*_i = m_i m_{i+2} is always a linear structure. The number of linear structures is 32 for the zero mask, exactly 8 when a*(m) = 0 for a nonzero mask, and exactly 2 otherwise, in which case a*(m) is the unique nonzero linear structure. Moreover a*(m) = 0 with m nonzero holds for exactly ten masks: the five single output bits and the five cyclically adjacent output pairs. Every direction that is not a linear structure has a perfectly balanced derivative, taking each value exactly 16 of the 32 inputs, so its autocorrelation is zero while linear-structure directions have autocorrelation plus or minus 32. All of this is one Lean theorem over all masks, directions and inputs.",
+  "novelty": "New content is the complete linear-structure and autocorrelation frontier of masked Keccak chi components: the explicit radical equations, the closed-form distinguished direction a*_i = m_i m_{i+2}, the sharp 8-versus-2 dichotomy governed by whether a*(m) vanishes, the exact ten exceptional masks (single bits and cyclically adjacent pairs), uniqueness of the nonzero linear structure for the other 21 masks, and perfect balance of every remaining derivative. A live sweep on 14 Dec 2026 over all 456 pq-theory PRs with base research (198 open, 258 merged) found zero titles mentioning linear structure, autocorrelation, propagation, resiliency, correlation immunity, nonlinearity or radical, and GitHub body searches for linear structure, autocorrelation, propagation criterion, radical chi and balanced derivative chi returned no chi linear-structure result. Closest prior chi work: open #423 (Walsh spectrum, interval-mask dichotomy), open #427 (differential-linear connectivity table), open #522 (integral census), open #613 (DDT spectrum), open #625/#626 (second-derivative census), open #637 (invariant affine subspaces), open #651 (algebraic immunity). None states a linear structure, a radical direction, an autocorrelation value, or the a*(m) law; the second-derivative census counts direction pairs with vanishing second derivative, a strictly weaker condition than a constant first derivative classified here mask by mask.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/423",
+      "relationship": "Open: exact Walsh spectrum of the Keccak chi row, interval-mask dichotomy. Linear correlations of masked components; no linear structures, radical directions or autocorrelation census."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/427",
+      "relationship": "Open: exact differential-linear connectivity table of the Keccak chi row. Joint differential-linear transitions; it does not classify constant-derivative directions of a masked component."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/625",
+      "relationship": "Open: exact second-derivative census of one Keccak round, 154^320 vanishing direction pairs. Vanishing second derivative is weaker than a constant first derivative; no maskwise linear-structure count or a*(m) formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/637",
+      "relationship": "Open: Keccak chi row invariant affine subspaces classified exactly. Invariance of subspaces under chi itself, not linear structures of masked output components."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/651",
+      "relationship": "Open: Keccak chi component algebraic immunity exactly 2 with quadratic annihilator families. Polynomial annihilators, not derivative constancy or autocorrelation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/522",
+      "relationship": "Open: exact integral census of the Keccak chi row, cube-dimension threshold 3. Cube sums; no linear-structure classification."
+    }
+  ],
+  "research_direction": "Linear structures, radical directions and autocorrelation of masked Keccak chi components toward T2 differential and linear trail bounds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard, Keccak chi step mapping",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the chi row map whose masked components are studied.",
+        "priority_evidence": "FIPS 202 was published in 2015, before this proof."
+      }
+    ],
+    "discovery_basis": "Refreshed overlap on 14 Dec 2026 over all 456 pq-theory PRs with base research (198 open, 258 merged): title sweeps for linear structure, autocorrelation, propagation, resiliency, correlation immunity, nonlinearity, radical and chi terms (zero hits for the first seven), plus GitHub body searches for linear structure, autocorrelation, propagation criterion, radical chi and balanced derivative chi (no chi linear-structure hit). Linear structures and autocorrelation are standard Boolean-function notions; the contribution is the exact maskwise frontier for chi: radical equations, the a*_i = m_i m_{i+2} law, the 8-versus-2 dichotomy with the ten exceptional masks named, uniqueness outside them, and balance of all other derivatives."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact derivative formula for every masked Keccak chi component, classified linear structures by the five radical equations, found the closed-form distinguished direction a*_i = m_i m_{i+2}, proved the 32/8/2 census with the ten exceptional masks and uniqueness of the nonzero linear structure otherwise, and proved every other derivative is balanced 16/16, all in Lean with Mathlib imports and no credited dependency. Statement and proof produced by an AI agent (Muse Spark) for the contributor of record, who reviews, opens the pull request, and signs the claim."
+  },
+  "limitations": "One chi row and masks on its five outputs: the classification is exact for every masked component of a single row, and row symmetry gives the same law at every row position, but a full 1600-bit round output bit composes chi with the theta-rho-pi linear layer, so round-level linear structures additionally depend on that layer and are not claimed here. Autocorrelation values plus/minus 32 and 0 follow from the proved constant-versus-balanced derivative dichotomy over the 32 row inputs.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-linear-structures-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-linear-structures-exact.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact) in about 18 seconds, with no sorry, no native_decide, and axioms propext, Classical.choice and Quot.sound only. The selected theorem is Contribution.result."
+  }
+}
