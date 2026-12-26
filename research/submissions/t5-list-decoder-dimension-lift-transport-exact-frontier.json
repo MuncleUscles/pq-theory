@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact frontier: RS list-decoder dimension lift transports exactly, list size monotone in dimension",
+  "claim": "Over pinned ArkLib@08dd9464 ReedSolomon.ListDecoding.filteredDecoder and messagePolynomialEmbedding, for every candidate certificate at design dimension designDim, message dimension messageDim <= designDim and received word: (1) a message polynomial lifted by messagePolynomialEmbedding is returned by the design-dimension filtered decoder iff it is returned by the message-dimension filtered decoder; (2) the message-dimension list is no larger than the design-dimension list; (3) every design-dimension returned polynomial of degree below messageDim comes from a unique returned message polynomial; (4) every lifted returned message meets the absolute agreement threshold minAgreement <= Code.agree of its evaluation. So running candidate generation/interpolation at the larger design dimension and filtering back to the message dimension neither gains nor loses returned messages: the dimension-lift frontier is exact.",
+  "novelty": "Wave2 T5 ladder over the ArkLib baseline: upstream ListSpecification proves filteredDecoder exactness and cardinality bound at one dimension (filteredDecoder_isExact, filteredDecoder_card_le) and defines messagePolynomialEmbedding, but states no transport law between the filtered decoders at two dimensions, no list-size monotonicity in dimension, and no classification of the low-degree part of the design-dimension list. The composition of filteredDecoder with messagePolynomialEmbedding proved here is not stated upstream. Dedup 2026-12-24: GitHub pq-theory slug, theorem-name and messagePolynomialEmbedding searches 0 hits open+closed; filteredDecoder/ListDecoding return only open #3080 (threshold existence frontier, different statement); research submissions+artifacts slug contents 404.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/ListSpecification.lean: ReedSolomon.ListDecoding.CandidateCertificate.filteredDecoder, mem_filteredDecoder, filteredDecoder_isExact, filteredDecoder_card_le, messagePolynomialEmbedding, Accepts",
+      "relationship": "Upstream baseline definitions and one-dimension exactness/cardinality laws; no two-dimension transport, monotonicity or low-degree classification is stated upstream."
+    },
+    {
+      "reference": "Open pq-theory PR #3080 Summit T5 exact existence frontier of ArkLib RS exact list decoder (nonempty iff threshold within block length)",
+      "relationship": "Near neighbour on the same module: threshold-versus-block-length existence for IsExactDecoder. It does not compose filteredDecoder with messagePolynomialEmbedding or compare lists at two dimensions; this result states no threshold existence claim."
+    },
+    {
+      "reference": "Credited pq-theory #2164 t5-affine-scalar-mca-error and local t5-exact-enumeration-completeness reserve; theory #3126/#3133 in judging",
+      "relationship": "Different T5/T1 mechanisms: MCA error vanishing, generic filtered-enumeration completeness necessity, instrument lifting and register forgetting. None concerns Reed-Solomon decoder dimension transport."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding: exact dimension-lift transport frontier for filtered decoders",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/ListSpecification.lean",
+        "title": "ArkLib ReedSolomon ListSpecification (pinned 08dd9464)",
+        "relationship": "Defines CandidateCertificate, filteredDecoder, messagePolynomialEmbedding, Accepts and IsExactDecoder used unchanged.",
+        "priority_evidence": "Pinned upstream definitions predate this work; the dimension-transport composition is proved here.",
+        "authors": [
+          "Verified-zkEVM"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-24: GitHub pq-theory slug/theorem-name/messagePolynomialEmbedding searches 0 hits; filteredDecoder and ListDecoding return only open #3080 threshold-existence frontier, disclosed in prior_art; research submissions+artifacts slug 404. Statement only pinned baseline constants, no own definitions, match/if-let, pattern-matching declarations or index proof terms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-list-decoder-dimension-lift-transport-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-list-decoder-dimension-lift-transport-exact-frontier.json --lean with the pinned Policy v7 verifier (ArkLib@08dd9464, protocol 6e34c177); proof_gate.py --dir drafts/t5-list-decoder-dimension-lift-transport-exact-frontier passes locally; assembled bundle-namespace Lean 4.36 --trust=0 exit 0, axioms within propext/Classical.choice/Quot.sound; each of the four parts resisted grind/simp_all/decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeaf2A8479d54E0B7FC33593E598527b443983142",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after dedup against open/closed pq-theory PRs by slug, theorem name and key function, authored the exact frontier statement and complete Lean proof, and prepared this submission record locally; no credited dependency is reused."
+  },
+  "limitations": "Theorem about the pinned filteredDecoder/messagePolynomialEmbedding specification interface only; it does not construct a candidate certificate, prove a list-size bound beyond dimension monotonicity, or address running time of an executable decoder."
+}
