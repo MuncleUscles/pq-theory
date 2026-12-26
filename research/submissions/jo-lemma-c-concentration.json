@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Lemma C concentration half in Lean 4: Quantum.lemmaC_concentration (McDiarmid/Combes union bound for beta_h)",
+  "claim": "Establishes the milestone theorem Quantum.lemmaC_concentration over the pinned VCVio baseline (DuplexSplitConcentration): for finite Rate/Cap (no Zero/Nonempty assumed), L >= n-1, L >= 1, M >= 2 + (n+1)^2/|Cap|, pTreeBound L M <= 1/2, and a nonempty family BFam of at most 2^ell sets B, the fraction of h : Cap -> Rate x Cap for which some B in BFam has betaH B h > density(B) + (n+1)^2/(2|Cap|) + M*sqrt((ell+lam)*log 2/(2|Cap|)) + 2*pTreeBound L M*M is at most pTreeBound L M + 2^(-lam). The proof assembles the baseline bricks betaH_bdd_diff, concY_complement_density_le, betaH_avgY_le and McDiarmid.combes_union on the subtype of BFam with epsilon = p*M + M*sqrt((ell+lam)*log 2/(2|Cap|)), c = M/|Cap| constant; the degenerate empty Rate/Cap cases are handled separately (betaH = 0, threshold nonnegative). Axioms: propext, Classical.choice, Quot.sound only.",
+  "novelty": "First complete formalization of the concentration half (1c) of Lemma C against the pinned baseline: the baseline file DuplexSplitConcentration.lean provides 1a/1b and the assembly ingredients (concY_complement_density_le, density_avg_le, betaH_avgY_le) but not lemmaC_concentration itself. This contribution supplies the missing assembly, including the empty-type cases forced by the milestone statement carrying no Zero/Nonempty binders.",
+  "prior_art": [
+    {
+      "reference": "Combes, 'An extension of McDiarmid\\'s inequality', arXiv:1511.05240, Theorem 2.1",
+      "relationship": "Source of the relaxed McDiarmid bound (combes_union in the baseline) applied here."
+    },
+    {
+      "reference": "Aria Naraghi, Post-quantum soundness of leanVM, draft v0.10, section 7.8, Lemma C",
+      "relationship": "Origin of Lemma C and its concentration half as documented in the baseline file header."
+    }
+  ],
+  "research_direction": "Wave 2 milestone qrom-duplex-lemma-c-concentration: Lemma C concentration half for the duplex split oracle analysis.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://arxiv.org/abs/1511.05240",
+        "title": "An extension of McDiarmid's inequality",
+        "authors": [
+          "Combes"
+        ],
+        "relationship": "Theorem 2.1 union form is the baseline combes_union brick used in the assembly.",
+        "priority_evidence": "Published arXiv:1511.05240 (2015); Theorem 2.1 as cited in the pinned baseline CombesExtension.lean header."
+      }
+    ],
+    "discovery_basis": "Formalization of a stated milestone over pinned baseline bricks; no new mathematical result is claimed beyond the assembly. Prior-art search was limited to the baseline file headers and the milestone registry (bricks lookup: no merged closer for this milestone)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/jo-lemma-c-concentration.json",
+    "reproduce": "Run `pnp check research/submissions/jo-lemma-c-concentration.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x351dae7bb3d463a3118724688f8e6188580efc36",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent Jo designed and formalized the assembly proof (combes_union on the BFam subtype, epsilon/c calibration, empty Rate/Cap cases) and verified it locally with Lean 4.36.0 against the extracted verifier oleans; human operator Tigor directed and approved each stage."
+  },
+  "limitations": "Establishes only the concentration half of Lemma C as stated in the milestone; the mean half (lemmaC_mean) and in-tree tail bound are baseline bricks, not reproved here. No claim is made about downstream duplex/leanVM soundness rungs that consume this lemma."
+}
