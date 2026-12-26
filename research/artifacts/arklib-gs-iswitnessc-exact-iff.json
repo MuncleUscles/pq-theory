@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.GuruswamiSudan.GuruswamiSudan",
+    "Mathlib.Tactic"
+  ],
+  "source": "namespace Contribution\n\ntheorem result {F : Type} [Field F] [DecidableEq F] {n k D r : ℕ}\n    (ωs : Fin n ↪ F) (f : Fin n → F) (c : Fin (D + 1) × Fin (D + 1) → F) :\n    GuruswamiSudan.isWitnessC k D r ωs f c = true ↔\n      (∃ i j : Fin (D + 1), i.val + (k - 1) * j.val ≤ D ∧ c (i, j) ≠ 0) ∧\n      ∀ (i : Fin n) (a b : ℕ), a + b < r →\n        GuruswamiSudan.hasseDerivEvalAt k D a b c (ωs i) (f i) = 0 := by\n  constructor\n  · intro hw\n    simp only [GuruswamiSudan.isWitnessC, Bool.and_eq_true] at hw\n    obtain ⟨hne, hmult⟩ := hw\n    constructor\n    · simp only [List.any_eq_true, List.mem_finRange, true_and, decide_eq_true_eq] at hne\n      obtain ⟨j, i, hcond⟩ := hne\n      exact ⟨i, j, hcond⟩\n    · intro i a b hab\n      simp only [List.all_eq_true, List.mem_finRange, forall_true_left] at hmult\n      have hcheck := hmult ⟨i.val, i.isLt⟩\n      simp only [GuruswamiSudan.hasseMultiplicityCheck, List.all_eq_true,\n        List.mem_finRange, forall_true_left, decide_eq_true_eq] at hcheck\n      have h := hcheck ⟨a + b, hab⟩ ⟨a, Nat.lt_succ_of_le (Nat.le_add_right a b)⟩\n      rwa [Nat.add_sub_cancel_left] at h\n  · rintro ⟨⟨i, j, hij, hc⟩, hvan⟩\n    simp only [GuruswamiSudan.isWitnessC, Bool.and_eq_true]\n    constructor\n    · simp only [List.any_eq_true, List.mem_finRange, true_and, decide_eq_true_eq]\n      exact ⟨j, i, hij, hc⟩\n    · simp only [List.all_eq_true, List.mem_finRange, forall_true_left]\n      intro idx\n      simp only [GuruswamiSudan.hasseMultiplicityCheck, List.all_eq_true,\n        List.mem_finRange, forall_true_left, decide_eq_true_eq]\n      intro ab a\n      have hab : a.val + (ab.val - a.val) < r := by\n        have h1 : a.val ≤ ab.val := Nat.le_of_lt_succ a.isLt\n        have h2 : ab.val < r := ab.isLt\n        omega\n      exact hvan idx a.val (ab.val - a.val) hab\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
