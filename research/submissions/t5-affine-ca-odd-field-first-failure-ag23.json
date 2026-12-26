@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: affine-space CA proximity loss first odd-field failure at q=3 - error at least 7/9, above the 2/3 parallel value (formal)",
+  "claim": "SELECTED THEOREM `OddAffine.result`. Mechanism first: the parallel-family value K/q = 2/3 that credited #3158 proves for n <= q, and that merged #3790 (credited 900) extends to t+1 <= q, FAILS at the first odd field because five non-parallel lines in AG(2,3) can pairwise cover 7 of the 9 seed points, while every parallel family covers exactly 6; the naive parallel count is therefore not the maximum once directions mix. This closes the odd-q case #3790 names verbatim in its limitations: \"For odd q the smallest failing radius is not determined: an exhaustive search in AG(2,3) (not formalized) finds #3158's value for t+1 <= 4 and the first failures at t+1 = 5 (e = 3 and e = 2)\". Formalized here for e = 3, t = 4, ell = 2 over ZMod 3: there are a length n, a linear code C and radii delta_fld, delta_int with 3 = floor(delta_fld * n), 4 = floor(delta_int * n) (so the hypotheses of #3790 hold) such that epsilon = caError (AffineSpaceGenerator (ZMod 3) 2) C delta_fld delta_int satisfies 7/9 <= epsilon and 2/3 < epsilon. The witness lines are y=2, x=2, x+y=1, x+2y=1, x+2y=2: exactly 7 of the 9 points of (ZMod 3)^2 lie on at least two of them (t+1-e = 2), verified by decide in Lean and by exhaustive Python search (maximum over all 5-tuples of lines is 7). The lower bound is read off #3790's hyperplane-incidence characterization of caError, used as a declared dependency; the new content is the odd-field counterexample itself: #3158's value 2/3 is beaten at the smallest odd q, at the smallest failing radius, by direction mixing. Audit criterion: the displayed statement over pinned ArkLib caError/AffineSpaceGenerator/LinearCode constants.",
+  "novelty": "Checked live 2026-12-26 evening in pq-theory: search affine proximity odd and AG(2,3) finds only merged #3790 itself (credited 900, today) naming this exact odd-q case as not formalized, plus unrelated open #3928/#3799 in different families. No open PR formalizes the AG(2,3) first failure. Author open pq-theory PRs are #3896 and #3935, different families; cap 2/3, one slot free.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3790",
+      "relationship": "Merged affine-space CA error with proximity loss at every length (credited 900): hyperplane-incidence characterization, #3158 value K/q holds if t+1<=q, fails in the family t+2=q(t+1-e) and char 2. Its limitations state verbatim that for odd q the smallest failing radius is not determined and the AG(2,3) exhaustive search finding first failures at t+1=5 (e=3 and e=2) is not formalized. This formalizes the e=3 first odd failure: epsilon>=7/9>2/3 at q=3, ell=2, t=4, via five non-parallel lines covering 7 of 9 points."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3158",
+      "relationship": "Credited affine-space CA error value K/q under n<=q; the parallel-family value 2/3 at q=3,t=4,e=3 that this counterexample beats once directions mix."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: affine-space correlated agreement with proximity loss, odd-field failure frontier beyond the parallel-family value.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3790",
+        "title": "Summit T5.3/T5.4: affine-space CA error with proximity loss at every length is a hyperplane-incidence maximum; #3158's value holds if t+1 <= |F|, fails beyond",
+        "priority_evidence": "Merged #3790 limitations state verbatim: \"For odd q the smallest failing radius is not determined: an exhaustive search in AG(2,3) (not formalized) finds #3158's value for t+1 <= 4 and the first failures at t+1 = 5 (e = 3 and e = 2)\".",
+        "relationship": "This formalizes the e=3 first odd failure at q=3, ell=2, t=4: a code and radii meeting #3790 hypotheses with caError epsilon>=7/9>2/3, witnessed by five non-parallel lines in AG(2,3) covering 7 of 9 points at least twice, read off #3790 incidence characterization as declared dependency.",
+        "authors": [
+          "brilliantnodes"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-26 from merged #3790 limitations (credited 900, same day). Gate v3 scorecard: naive parallel-family count fails because direction mixing covers 7/9>6/9; structure change is odd-q counterexample regime vs t+1<=q equality regime; parent 900>225; not census/equality/precedence/textbook/corollary (counterexample with entry-point caError in statement). Python exhaustive: witness incidence 7/9, maximum over all 5-tuples of AG(2,3) lines is 7. Novelty live 2026-12-26 evening, cap 2/3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-ca-odd-field-first-failure-ag23.json",
+    "reproduce": "Run pnp check research/submissions/t5-affine-ca-odd-field-first-failure-ag23.json for static diagnostics; hosted Lean verification of OddAffine.result with declared dependency pr-3790-21f87bd79b77-37a02c995dee. Python exhaustive AG(2,3) line search: witness 7/9, maximum 7, bad 0. Lean 4.36.0 stub-signature compile clean (dependency theorem signatures copied verbatim, decide counts), zero sorry, source 2449 B, statement pp.all about 12.7 KB."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3790-21f87bd79b77-37a02c995dee",
+      "use": "AffineLossLong.result hyperplane-incidence characterization of caError and AffineLossLong.exists_code satisfiability (repetition code and radii meeting the distance hypotheses) from credited #3790 are applied directly; the explicit AG(2,3) five-line witness is evaluated against that characterization.",
+      "importance": "Without #3790 characterization there is no formal route from a line-incidence count to a caError lower bound, and without exists_code no code/radii meeting (ell+2)e<d and 2t+2<=d at e=3,t=4; the new content is the odd-field counterexample witness and the strict separation from 2/3."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): first odd-field failure of affine-space CA proximity loss at q=3, closing the AG(2,3) limitation of merged #3790."
+  },
+  "limitations": "Only the e=3, t=4, ell=2, q=3 first odd failure is formalized, as a lower bound epsilon>=7/9>2/3; the exact epsilon value (incidence maximum 7 by exhaustive search, not formalized as an upper bound), the e=2 case, general odd q, and closed forms beyond #3790 families are not claimed. Novelty is live open-PR search 2026-12-26, not full-text search of every open PR body."
+}

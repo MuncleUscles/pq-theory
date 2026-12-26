@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ProximityGap.Errors",
+    "Mathlib.Tactic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace OddAffine\nopen Finset Matrix\ntheorem aux {e t k : ℕ} (hlt : e < t)\n    (a : Fin (t + 1) → Fin 2 → ZMod 3) (b : Fin (t + 1) → ZMod 3)\n    (ha : ∀ i, a i ≠ 0)\n    (hcnt : k ≤ #{z : Fin 2 → ZMod 3 | t + 1 - e ≤ #{i | a i ⬝ᵥ z = b i}}) :\n    ∃ (n : ℕ) (C : LinearCode (Fin n) (ZMod 3)) (δf δi : NNReal),\n      e = ⌊(δf : ℝ) * n⌋₊ ∧ t = ⌊(δi : ℝ) * n⌋₊ ∧\n      (k : ENNReal) / 9 ≤\n        caError (AffineSpaceGenerator (ZMod 3) 2) (C : Set (Fin n → ZMod 3)) δf δi ∧\n      caError (AffineSpaceGenerator (ZMod 3) 2) (C : Set (Fin n → ZMod 3)) δf δi ≤\n        ((t + 1 : ℕ) : ENNReal) / (((t + 1 - e) * 3 : ℕ) : ENNReal) := by\n  obtain ⟨n, C, δf, δi, he, ht, hd, hd2⟩ :=\n    AffineLossLong.exists_code (ZMod 3) 2 e t\n  rw [Fintype.card_fin] at he ht\n  refine ⟨n, C, δf, δi, he, ht, ?_, ?_⟩\n  · have h := (AffineLossLong.result δf δi 2 C e t 3\n      (caError (AffineSpaceGenerator (ZMod 3) 2) (C : Set (Fin n → ZMod 3)) δf δi)\n      (by rwa [Fintype.card_fin]) (by rwa [Fintype.card_fin])\n      (by simp) rfl (by norm_num) hlt hd hd2).1\n    rw [h]\n    refine le_trans ?_ (le_iSup_of_le a (le_iSup_of_le b (le_iSup_of_le ha le_rfl)))\n    have h9 : (9 : ENNReal) = (3 : ENNReal) ^ 2 := by norm_num\n    rw [h9]\n    exact ENNReal.div_le_div_right (by exact_mod_cast hcnt) _\n  · exact (AffineLossLong.result δf δi 2 C e t 3\n      (caError (AffineSpaceGenerator (ZMod 3) 2) (C : Set (Fin n → ZMod 3)) δf δi)\n      (by rwa [Fintype.card_fin]) (by rwa [Fintype.card_fin])\n      (by simp) rfl (by norm_num) hlt hd hd2).2.2.1\ntheorem result :\n    ∃ (n : ℕ) (C : LinearCode (Fin n) (ZMod 3)) (δf δi : NNReal) (ε : ENNReal),\n      ε = caError (AffineSpaceGenerator (ZMod 3) 2) (C : Set (Fin n → ZMod 3)) δf δi ∧\n      3 = ⌊(δf : ℝ) * n⌋₊ ∧ 4 = ⌊(δi : ℝ) * n⌋₊ ∧\n      (7 : ENNReal) / 9 ≤ ε ∧ (2 : ENNReal) / 3 < ε := by\n  obtain ⟨n, C, δf, δi, he, ht, hlow, -⟩ := aux (e := 3) (t := 4) (k := 7)\n    (by norm_num)\n    ![![0, 1], ![1, 0], ![1, 1], ![1, 2], ![1, 2]] ![2, 2, 1, 1, 2]\n    (by intro i; fin_cases i <;> decide) (by decide)\n  exact ⟨n, C, δf, δi, _, rfl, he, ht, hlow,\n    lt_of_lt_of_le (by\n      rw [← ENNReal.toReal_lt_toReal (by norm_num [ENNReal.div_ne_top])\n        (by norm_num [ENNReal.div_ne_top])]\n      norm_num) hlow⟩\nend OddAffine\n",
+  "theorem": "OddAffine.result",
+  "dependencies": [
+    {
+      "id": "pr-3790-21f87bd79b77-37a02c995dee",
+      "bundle_hash": "11375dfbd13609e07352a7decb8cd29112f8e0274d375aefad33797f3567ad89"
+    }
+  ]
+}
