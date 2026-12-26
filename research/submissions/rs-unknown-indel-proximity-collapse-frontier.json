@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: RS indel proximity collapses: known erasures iff s<=n-k, one unknown indel gives d+1 disjoint codewords (formal)",
+  "claim": "Exact deletion/insertion proximity frontier for Reed-Solomon codes of length n and dimension k >= 2 on any injective evaluation domain over any field, redundancy r = n - k. With s erasures at known positions plus d deletions at unknown positions (received word is an order-preserving subsequence avoiding the erasure set), unique decoding for every field and domain holds if and only if d = 0 and s <= r. With d insertions at unknown positions (codeword is an order-preserving subsequence of the received word), unique decoding holds if and only if d = 0. So position labels are the whole budget: one unknown indel destroys uniqueness at every length and redundancy, while known erasures price exactly at r. Sharpness is quantitative: on the arithmetic-progression domain over Q, for every c <= d the translate X + c explains the same deletion word and the same insertion word, giving at least d + 1 distinct codewords in the list, pairwise agreeing at no domain point at all. Past the erasure budget a locator polynomial of degree n - s < k gives the ambiguity.",
+  "novelty": "Deletion/insertion (indel) proximity is absent from this track: title sweep of 890 research PRs on 14 Dec 2026 and body search for subsequence, indel, unlabeled, position labels, shuffled and deletion channel all returned 0; unknown positions returned only our burst #903. Nearest are the RS erasure threshold #536 (known positions only, no order-only subsequence channel), burst proximity #903 (errors confined to intervals, positions of surviving symbols still labelled; here labels are lost and the budget collapses to zero instead of doubling), and corrupted query answers #713 (labelled queries with wrong values). None states the iff collapse d = 0, the joint s/d frontier, or the d + 1 pairwise-disjoint translate list.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/536",
+      "relationship": "Exact RS erasure threshold, fibre size and perfect privacy at known positions. No unknown-position deletions or insertions, no subsequence channel, no collapse or translate list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/903",
+      "relationship": "RS burst-proximity frontier: unknown burst locations double the budget s + 2bL vs s + bL. Surviving symbols keep their position labels there; here order-only indel reception loses labels and one unknown indel already destroys uniqueness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/713",
+      "relationship": "RS line recovery from e-corrupted query answers, exact frontier. Queries are labelled and values corrupted; no deletions, insertions or lost position labels."
+    }
+  ],
+  "research_direction": "Summit T5 RS proximity: exact unknown-indel collapse vs known-erasure budget, d+1 disjoint translate list.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1137/0108018",
+        "title": "Polynomial Codes Over Certain Finite Fields",
+        "authors": [
+          "Irving S. Reed",
+          "Gustave Solomon"
+        ],
+        "relationship": "Defines the Reed-Solomon evaluation codes whose indel proximity frontier is proved here.",
+        "priority_evidence": "Journal of the Society for Industrial and Applied Mathematics, 1960; RS codes long predate this formalization."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over pq-theory (890 research PR titles swept; body search subsequence, indel, unlabeled, position labels, shuffled, deletion channel returned 0; unknown positions only #903). Nearest #536 erasure threshold, #903 burst proximity, #713 corrupted query answers. The exact frontier (unique decoding iff d = 0 and s <= n - k with known erasures plus unknown deletions, iff d = 0 with unknown insertions, at least d + 1 pairwise-disjoint translates explaining one word), formalized in Lean, is the contribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-unknown-indel-proximity-collapse-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/rs-unknown-indel-proximity-collapse-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact) in about 4 seconds, sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the RS indel proximity frontier in Lean: unique decoding with s known erasures and d unknown deletions iff d = 0 and s <= n - k over every field and injective domain, iff d = 0 for unknown insertions, with d + 1 pairwise-disjoint translates explaining one received word on the AP domain. No credited dependency is reused. Prepared with AI assistance."
+  },
+  "limitations": "Worst-case guarantee over fields and domains: a fixed non-AP domain may still decode past one indel, and list size above d + 1 is not censused; substitutions combined with indels are not priced."
+}
