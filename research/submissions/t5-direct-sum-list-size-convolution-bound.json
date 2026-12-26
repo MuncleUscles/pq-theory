@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: direct-sum list-size convolution bound, Lambda(C1 x C2, e) <= sum_i a_i b_(e-i)",
+  "claim": "Over the pinned Wave 2 ArkLib baseline (Verified-zkEVM/ArkLib@08dd9464aa25b80202f3877103676d59f24aa013, Code.Lambda maximised point-list size): for arbitrary codes C1, C2 over a common alphabet on disjoint coordinate blocks of lengths n1, n2, any absolute radius e, and any factor list-size bounds a, b with Lambda(C1, i/n1) <= a_i and Lambda(C2, j/n2) <= b_j for all i, j, the direct-sum code C1 x C2 (words whose two restrictions lie in C1, C2) satisfies Lambda(C1 x C2, e/(n1+n2)) <= sum_{i=0}^{e} a_i * b_{e-i}. In particular uniform factor bounds Lambda(C1, .) <= l and Lambda(C2, .) <= m at all radii give Lambda(C1 x C2, e/(n1+n2)) <= (e+1) * l * m: list-decodability of a direct sum is controlled by the convolution of the factor list-size profiles, with no linearity, alphabet-size or rate assumption.",
+  "novelty": "First formalization in this track of a direct-sum (product-of-blocks) list-size bound in terms of the pinned Code.Lambda: the exact convolution form sum_i a_i b_{e-i} over the split of the absolute radius between blocks, for arbitrary codes and alphabets. Pinned ArkLib ListDecodability.lean defines Lambda/closeCodewordsRel and Bounds/Linear.lean gives single-code cardinality bounds, but neither composes list sizes across a direct sum; the research-branch slug sweep (1,322 paths, 2026-12-20) contains no direct-sum submission and PR search for convolution/direct-sum list bounds found no same-family result.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ListDecodability.lean: Code.Lambda, closeCodewordsRel, Lambda_le_of_forall_finset_card_le; Bounds/Linear.lean: lambda_ge_elias_volume, linear_card_le_generalized_singleton",
+      "relationship": "Upstream defines the maximised list size and bounds single-code cardinality from list-decodability. It has no composition rule across coordinate blocks; this submission adds the direct-sum convolution bound in the same Lambda language."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged #2630 t5-generalized-singleton-arbitrary-code-list-bound (this pipeline)",
+      "relationship": "Bounds |C| from one code's list-decodability via puncturing/pigeonhole. Different mechanism and conclusion: here two codes' list-size profiles compose under direct sum; no cardinality bound is claimed."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged interleaved-code list results (12 interleav* slugs) and #2643 interleaving affine-plane criterion",
+      "relationship": "Interleaving shares one coordinate set across rows and bounds joint list size by agreement structure. Direct sum splits coordinates into disjoint blocks; the radius-split convolution has no interleaving analogue in the track."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open #2812 count lists under shortening for each fixed syndrome; merged shortening/puncturing list results",
+      "relationship": "Shortening/puncturing delete coordinates of one code. This result instead builds a code from two factor codes and bounds its list size by theirs; neither direction implies the other."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: list-decodability composition bounds (direct-sum convolution, arbitrary codes)",
+  "provenance": {
+    "discovery_basis": "Derived from pinned ArkLib ListDecodability.lean (Code.Lambda, closeCodewordsRel, Lambda_le_of_forall_finset_card_le) at ArkLib@08dd9464aa25b80202f3877103676d59f24aa013; pq-theory Wave 2 policy noSelfDefsInStatement/baselineOnlyStatement; duplicate sweep 2026-12-20 recorded in report-v7.md; no external proof text reused.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability.lean",
+        "title": "ListDecodability.lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned source defining Code.Lambda and Code.closeCodewordsRel used in the statement.",
+        "priority_evidence": "Pinned commit URL; duplicate sweep 2026-12-20 found no same-family submission."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Basic/RelativeDistance.lean",
+        "title": "RelativeDistance.lean",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned source defining relHammingDist used via closeCodewordsRel.",
+        "priority_evidence": "Pinned commit URL read at the pin 2026-12-20."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-direct-sum-list-size-convolution-bound.json",
+    "reproduce": "Bundle imports [ArkLib.Data.CodingTheory.ListDecodability]; source carries no import lines. With ArkLib@08dd9464aa25b80202f3877103676d59f24aa013 built, prepend imports and a namespace wrapper and run Lean 4.36.0 lean --trust=0; exit 0, axioms [propext, Classical.choice, Quot.sound] (verified 2026-12-20 in the pinned ArkLib checkout)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xf629cb7926Bd50B4cfbb4CAF24171B39B65f45E9",
+    "contributions": "Statement design, formalization and proof are original to this submission; cited prior work is distinguished in prior_art."
+  },
+  "limitations": "Integer-radius form: the direct-sum radius is e/(n1+n2) for an integer e and factor bounds are required at every integer radius i, j (a_i, b_j arbitrary). The bound is the universal convolution upper bound; no achievability/sharpness example and no Reed-Solomon-specific refinement is claimed. Blocks must be nonempty and share one alphabet."
+}
