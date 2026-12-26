@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib checkIntegerAffineParams exact iff: Boolean admissibility test is complete (formal)",
+  "claim": "For all natural parameters n d A m D B, the pinned ArkLib Boolean test ReedSolomon.checkIntegerAffineParams n d A m D B at ArkLib@08dd9464 equals true if and only if ReedSolomon.IntegerAffineParams n d A m D B holds, with no extra hypotheses. Upstream proves only soundness (integerAffineParams_of_check: a passing test gives admissible parameters); this adds completeness: every admissible parameter tuple passes the closed-form test, so the test rejects exactly the inadmissible tuples and never falsely rejects a valid WHIR/affine-combiner parameter set. The nontrivial step is the interpolation inequality: equations < unknowns for the summed form is transported through the six-times closed form sixTimesBilinearSum in both directions.",
+  "novelty": "checkIntegerAffineParams is the executable admissibility gate for the CWYZ26 affine-combiner round check (checkAffineFoldRound) on the T5 ladder. Pinned ArkLib proves soundness only; completeness is unstated upstream and no credited or open result characterizes the test exactly. Without completeness a parameter search driven by the Boolean test could silently discard admissible parameters, so the exact iff is the boundary that makes the test a decision procedure for IntegerAffineParams rather than a one-way filter. The proof is not a restatement of the structure fields: the interpolation inequality must be moved between the Finset-sum form in IntegerAffineParams and the integer closed form in the test, with the root-budget bounds d*M <= m*A-D and min (m-1) M <= m.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/RoundCheck.lean (checkIntegerAffineParams, integerAffineParams_of_check, six_mul_bilinearSum_eq)",
+      "relationship": "Pinned test and its upstream soundness direction. This result adds the completeness direction and packages the exact iff; the closed-form sum identity is reused, the transport of the interpolation inequality from admissible parameters to the test is new."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 AffineCombiner/IntegerParams.lean (IntegerAffineParams, interpolationEquations, interpolationUnknowns)",
+      "relationship": "Pinned admissibility structure whose equations_lt_unknowns field is the summed interpolation inequality. No upstream theorem relates it back to the Boolean closed-form test."
+    },
+    {
+      "reference": "CWYZ26 affine combiners for Reed-Solomon proximity gaps, Theorem 4.10 parameters as formalized in ArkLib AffineCombiner",
+      "relationship": "Source of the parameter regime. Exactness of the formalized Boolean admissibility test is not stated there."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon affine-combiner parameter admissibility exact decision test at the Wave 2 ArkLib pin",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib pinned library at 08dd9464, AffineCombiner.RoundCheck module",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned checkIntegerAffineParams definition and soundness theorem audited; completeness statement and proof original to this submission.",
+        "priority_evidence": "GitHub PR search in MuncleUscles/pq-theory for checkIntegerAffineParams returned 0 PRs on 2026-12-26 (all states)."
+      }
+    ],
+    "discovery_basis": "Deep-mine of recently credited T5 shapes 2026-12-26: exact iff on a central pinned predicate. checkIntegerAffineParams had soundness only upstream and zero PR occupancy. Proof written from scratch against ArkLib@08dd9464, Lean 4.36.0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-check-integer-affine-params-exact-iff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-check-integer-affine-params-exact-iff.json --lean. Locally verified assembled against ArkLib@08dd9464 with Lean 4.36.0 (exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91aBd301C0d420B55e9AC4F41F6F66657625C8fD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original gap analysis, statement design and Lean proof by the submitting agent.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "This is exactness of the admissibility test itself; it does not prove the CWYZ26 MCA bound, any round-error estimate, or that admissible parameters exist for a given domain, and it does not characterize checkAffineFoldRound's additional Johnson/budget conjuncts."
+}
