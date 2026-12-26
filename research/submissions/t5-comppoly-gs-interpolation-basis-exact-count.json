@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The Guruswami-Sudan interpolation basis of CompPoly, counted exactly, with the completeness its own note claims and the zero-weight failure it warns of",
+  "claim": "Contribution.result proves five statements about pinned CompPoly@ab99722d objects (CBivariate.Monomial, CBivariate.monomialsWeightedDegreeLE, GuruswamiSudan.GSInterpParams and GuruswamiSudan.interpolationMonomials). (1) Completeness: when both weights are positive, a monomial lies in monomialsWeightedDegreeLE wx wy D if and only if wx times its x-degree plus wy times its y-degree is at most D, so the enumeration is exactly the weighted-degree set and not merely a subset of it. (2) The exact count for every positive x-weight: the size of that enumeration is the sum over y from 0 to D of (D - wy * y) / wx + 1 for those y with wy * y at most D, and 0 for the rest. (3) The same count at x-weight one, where the quotient disappears and each term is D - wy * y + 1. (4) The interpolation instance: the size of interpolationMonomials params is the sum over y from 0 to the weighted degree bound of the bound minus (messageDegree - 1) * y plus one, over those y for which that product stays within the bound. The number of unknowns the interpolation step solves for is therefore an arithmetic expression in the parameters alone. (5) Zero weights break completeness in both directions: the monomial with x-degree 2 and y-degree 0 satisfies the weighted bound of monomialsWeightedDegreeLE 0 1 1 and is absent from it, and the monomial with x-degree 0 and y-degree 2 is the mirror case for monomialsWeightedDegreeLE 1 0 1, so the equivalence in (1) cannot be extended to a vanishing weight.",
+  "novelty": "The pinned library proves monomialsWeightedDegreeLE_nodup and monomialsWeightedDegreeLE_sound, so the enumeration is known to be duplicate-free and inside the bound, and its own note asserts in prose that for positive weights this is the complete set and warns that a zero weight turns the bound into an exponent cap. Neither the assertion nor the warning is proved anywhere in the library, and nothing counts the enumeration, although CompPoly's dense interpolation compares that count against its constraint count: denseInterpolate_exists_of_dimension_slack takes the slack as a hypothesis rather than deriving it, so the basis size has stayed an opaque quantity. No credited record names monomialsWeightedDegreeLE, interpolationMonomials or monomialGrid, and the credited CompPoly work on Guruswami-Sudan concerns the root-finding backends, Roth-Ruckenstein list sizes and Alekhnovich root lists, which are a later step of the same decoder.",
+  "limitations": "The count is left as a sum over the y-degree rather than reduced to a closed form in the parameters; for x-weight one a Gauss sum would close it, and that is not done here. Only the unknown side of the interpolation dimension count is settled: the number of Hasse constraints, which the slack hypothesis compares it against, is built by an imperative loop and is not counted in this record. Clause (5) gives one counterexample for each vanishing weight at bound 1 rather than a classification of what the enumeration returns when a weight is zero.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d/CompPoly/Bivariate/GuruswamiSudan/Polynomial.lean",
+      "relationship": "The pinned module defining monomialGrid and monomialsWeightedDegreeLE, whose note claims the completeness proved in clause (1) and warns of the zero-weight failure made precise in clause (5)."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d/CompPoly/Bivariate/GuruswamiSudan/Interpolation/Dense/Correctness.lean",
+      "relationship": "The pinned correctness file for dense interpolation. Its existence theorem denseInterpolate_exists_of_dimension_slack assumes that the basis is larger than the constraint count; clause (4) supplies the exact value of the basis side of that comparison."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/roth-ruckenstein-exact-list-size-frontier.json",
+      "relationship": "Credited exact census of the Roth-Ruckenstein root-finding backend, the only credited record touching these Guruswami-Sudan parameters. It counts the output of the root-finding step; this record counts the basis of the interpolation step that precedes it."
+    }
+  ],
+  "research_direction": "Summit T5 Guruswami-Sudan: exact counts for the interpolation step, so its dimension condition becomes arithmetic in the parameters",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A scan of CompPoly for modules whose definitions have no accompanying theorems found the Guruswami-Sudan enumeration, and reading its note showed the library asserting completeness and a zero-weight caveat in prose while proving only soundness and no duplicates. Checking the dense interpolation file showed its existence theorem taking the dimension slack as a hypothesis, which is what makes the basis count worth having."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-comppoly-gs-interpolation-basis-exact-count.json",
+    "reproduce": "Lean 4.36.0 against the pinned Policy v7 stack, Mathlib@fc4f59e5 and CompPoly@ab99722d: lake env lean --trust=0 exits 0 on the bundle, whose imports are CompPoly.Bivariate.GuruswamiSudan.Interpolation.Basic and Mathlib.Algebra.BigOperators.Intervals. #print axioms Contribution.result reports propext, Classical.choice and Quot.sound only, with no sorry, decide, native_decide or bv_decide, and the file elaborates in a few seconds. Equivalently run pnp check research/submissions/t5-comppoly-gs-interpolation-basis-exact-count.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the unproved claim in the library's own note, proved the membership equivalence for positive weights, derived the exact size of the enumeration and of the Guruswami-Sudan interpolation basis, and gave the counterexamples showing a vanishing weight breaks completeness."
+  }
+}
