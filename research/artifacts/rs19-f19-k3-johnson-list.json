@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Data.ZMod.Basic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-\n  Reed-Solomon finite list certificate over F_19 (pq-theory, T5 genre).\n  Code: evaluations of a + b*x + c*x^2 (a,b,c in ZMod 19) on F_19^*\n  (n = 18, k = 3). Received word: r(x) = x^6.\n  Exact agreement spectrum over all 19^3 = 6859 codewords:\n    0:2599, 1:2556, 2:1296, 3:288, 4:117, 5:0, 6:3, >=7:0.\n  List size at agreement 6 (Johnson boundary sqrt(18*2) = 6) is\n  exactly 3 -- constants 1, 7, 11 -- level 5 is empty.\n-/\nnamespace RsF19K3\n\ndef domain : List (ZMod 19) :=\n  [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]\n\ndef received (x : ZMod 19) : ZMod 19 := x ^ 6\n\ndef agreement (a b c : ZMod 19) : Nat :=\n  (domain.filter (fun x => a + b * x + c * x ^ 2 = received x)).length\n\ndef triples : List (ZMod 19 × ZMod 19 × ZMod 19) :=\n  (List.range 19).flatMap fun a =>\n    (List.range 19).flatMap fun b =>\n      (List.range 19).map fun c =>\n        ((a : ZMod 19), (b : ZMod 19), (c : ZMod 19))\n\ndef countAt (t : Nat) : Nat :=\n  (triples.filter (fun t3 => agreement t3.1 t3.2.1 t3.2.2 = t)).length\n\ntheorem result :\n    countAt 0 = 2599 ∧ countAt 1 = 2556 ∧ countAt 2 = 1296 ∧\n    countAt 3 = 288 ∧ countAt 4 = 117 ∧ countAt 5 = 0 ∧\n    countAt 6 = 3 ∧\n    (triples.filter (fun t3 => 7 ≤ agreement t3.1 t3.2.1 t3.2.2)).length = 0 ∧\n    agreement 1 0 0 = 6 ∧ agreement 7 0 0 = 6 ∧ agreement 11 0 0 = 6 := by\n  decide\n\nend RsF19K3\n",
+  "theorem": "RsF19K3.result",
+  "dependencies": []
+}
