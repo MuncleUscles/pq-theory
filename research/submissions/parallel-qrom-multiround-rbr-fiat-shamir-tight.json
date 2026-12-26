@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Adaptive-Statement Multi-Round Round-by-Round Fiat-Shamir Soundness in Parallel-QROM (MAXDEPTH) with Matching Parallel-Grover Tightness",
+  "claim": "Proves sharp adaptive-statement multi-round Round-by-Round (RBR) Fiat-Shamir soundness in adaptive variable-width Parallel-QROM (`MAXDEPTH`) together with matching constructive lower bounds across all three query regimes in VCVio@27feb655 / QuantumFoundations@5ecbeec2 (theorem `ParallelQromMultiRoundFiatShamirTight.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Adaptive-statement `n`-round explicit-transcript RBR Fiat-Shamir soundness: for any `n : ℕ`, finite `[Nonempty X]`, `[AddCommGroup Y]`, arbitrary `Inst St Msg : Type`, false-statement predicate `FalseInst`, initial states `s₀ : Inst -> St`, transition `upd`, `Doomed`, injective domain-separated hash encoding `enc`, uniform per-round RBR bad-challenge bound `<= m`, and any adaptive variable-width `d`-round `Q`-point `QuantumComp L (qromBatchSpec X Y) W A`, the uniform-oracle soundness error is at most `min 1 ((sqrt m + 2 * sqrt (d * Q * m))^2 / |Y|)` — completely independent of BOTH the round count `n` and the statement space `Inst`, eliminating the exponential `(2Q + 1)^(2n)` loss of multi-input measure-and-reprogram; (2) Adaptive-statement `n`-round implicit-transcript RBR Fiat-Shamir soundness: when the prover outputs only `(x, a) : Inst x (Fin n -> Msg)` and the verifier recomputes all `n` challenges via `H`, the soundness error is at most `min 1 ((sqrt m + 2 * sqrt ((d + n) * (Q + n) * m))^2 / |Y|)` (still independent of `|Inst|`); (3) Matching constructive tightness for every finite `[AddCommGroup Y]`, `n >= 1`, `w >= 1`, `d : ℕ`, and `T : Finset Y` (with `8 * (2d + 1)^2 * |T| <= |Y|` and `8 * n * w * (2d + 1)^2 <= |X|`): (a) 0-query exact floor `= |T| / |Y|`; (b) 1-round width-`w` parallel classical exact formula `= 1 - (1 - |T| / |Y|)^w >= min (1/2, w * |T| / (2 |Y|))`; (c) `(2d + 1)`-round, `((2d + 1) * w)`-point quantum parallel-Grover witness (using compute-phase-uncompute over arbitrary `[AddCommGroup Y]` with `w` independent parallel Grover slots) achieving `>= min (1/2, (2d + 1) * ((2d + 1) * w) * |T| / (16 * |Y|))`, matching the `Theta(D * Q * m / |Y|)` upper bound up to an explicit universal constant factor across all `(n, d, w, |T|, |Y|)`.",
+  "novelty": "First machine-checked adaptive-statement multi-round Round-by-Round (RBR) Fiat-Shamir soundness theorem in adaptive variable-width Parallel-QROM (`MAXDEPTH`) — proving complete `n`-independence and `|Inst|`-independence for explicit transcripts and `(d + n)(Q + n)` soundness for implicit transcripts — paired with a matching `(2d + 1)`-round `((2d + 1) * w)`-point quantum parallel-Grover lower bound over arbitrary finite `[AddCommGroup Y]`. Prior `pq-theory` PR `#3103` covered only single-round (`n = 1`) Sigma-protocol DFMS19 Fiat-Shamir and `#2488` proved round-by-round search/preimage without multi-round RBR Fiat-Shamir or parallel-Grover tightness. New proof steps: (i) adaptive-statement escape-round telescoping (`rbr_exists_escape_round`) combined with injective domain-separated per-input bad-set patching (`patchAvoid`, `avg_patchAvoid_eq`) reducing `n`-round adaptive RBR Fiat-Shamir to a single `ParallelFinding` call with zero loss in `n` or `|Inst|`; (ii) quantum runtime lifting and sequential classical challenge-recomputation appending (`evalFSSeq`, `appendFS`, `run_appendFS_eq`) proving implicit-transcript `(d + n)(Q + n)` soundness; (iii) product-vector multi-slot quantum Grover dynamics (`prodMat`, `slotPhaseNeg`, `slotDiff`, `groverSlotFun_eq_gy`, `groverGY`) implementing compute-phase-uncompute Grover search over arbitrary `[AddCommGroup Y]` in `w` parallel slots, plus the exact `card_exactly_one_hit` binomial analysis yielding `min (1/2, D * Q * |T| / (16 * |Y|))`.",
+  "prior_art": [
+    {
+      "reference": "R. Canetti, Y. Chen, J. Holmgren, A. Lombardi, G. N. Rothblum, R. D. Rothblum, D. Wichs (STOC 2019, 'Fiat-Shamir: From Practice to Theory' / CCHLRRW19)",
+      "relationship": "Introduces round-by-round (RBR) soundness for multi-round interactive protocols and proves classical/ROM Fiat-Shamir soundness. This PR formalizes adaptive-statement multi-round RBR Fiat-Shamir soundness in adaptive variable-width Parallel-QROM (`MAXDEPTH`) with matching quantum parallel-Grover tightness."
+    },
+    {
+      "reference": "A. Chiesa, P. Manohar, N. Spooner (TCC 2019, 'Succinct Arguments in the Quantum Random Oracle Model' / CMS19); J. Don, S. Fehr, C. Majenz, C. Schaffner (CRYPTO 2022 / DFMS22)",
+      "relationship": "Establishes sequential-QROM RBR Fiat-Shamir soundness on paper. This PR lifts adaptive-statement multi-round explicit and implicit RBR Fiat-Shamir to full adaptive variable-width Parallel-QROM (`MAXDEPTH`) over VCVio with zero self-definitions and constructive matching 0-query, 1-round classical, and `(2d+1)`-round parallel-Grover lower bounds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3103 (single-round DFMS19 Fiat-Shamir + Unruh p^3) and MuncleUscles/pq-theory#2488 (parallel-QROM search/relational preimage)",
+      "relationship": "Complementary prior `pq-theory` results: `#3103` covers 1-round Sigma-protocol measure-and-reprogram, whereas this PR eliminates exponential round loss via multi-round adaptive-statement RBR Fiat-Shamir and proves matching `Theta(D * Q * m / |Y|)` quantum parallel-Grover tightness."
+    }
+  ],
+  "research_direction": "Summit T2 adaptive-statement multi-round RBR Fiat-Shamir soundness in Parallel-QROM (MAXDEPTH) with matching parallel-Grover tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized directly in VCVio@27feb655 / QuantumFoundations@5ecbeec2 to establish the sharp adaptive-statement multi-round RBR Fiat-Shamir soundness frontier and matching parallel-Grover lower bounds in Parallel-QROM (`MAXDEPTH`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-multiround-rbr-fiat-shamir-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-multiround-rbr-fiat-shamir-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromMultiRoundFiatShamirTight.result has statement_hash a32ba003d1767c8271119b9d74e72be17391a4739ff2df02285434ae85db600f, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of adaptive-statement multi-round RBR Fiat-Shamir soundness in Parallel-QROM (MAXDEPTH), constructive 0-query, parallel classical, and quantum parallel-Grover tightness witnesses, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The RBR soundness bounds assume injective domain-separated hash encoding `enc` across `(x, i, s, a)` and a uniform upper bound `m` on per-round escaping challenges. The quantum parallel-Grover lower bound assumes `8 * (2d + 1)^2 * |T| <= |Y|` and `8 * n * w * (2d + 1)^2 <= |X|` so the `w` disjoint search blocks fit inside `X` in the non-saturated regime."
+}
