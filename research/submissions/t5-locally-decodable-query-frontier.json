@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: locally decodable code exact query frontier: q queries tolerate t errors iff q >= 2t+1, repetition majority sharp (formal)",
+  "claim": "Exact locally decodable query frontier (theorem LocalDecode.result), dichotomy with 0 hypotheses on the code: a non-adaptive decoder that reads q = Finset.card Q coordinates of an arbitrary binary code C and must recover a message bit i despite any t corrupted coordinates exists only if q >= 2t+1, and q >= 2t+1 always suffices. Lower bound, every code and every decoder: if two messages m, m' differ at i, the decoder output f depends only on the coordinates in Q, and f w = u i for every message u and every word w within Hamming distance t of C u (corruption count measured by Finset.card of the Finset.filter of disagreeing coordinates), then 2t+1 <= Finset.card Q. Proof: if |Q| <= 2t, split Q into A and Q\\A with both parts at most t; the word equal to C m' on A and C m elsewhere is within t of C m, the word equal to C m on Q\\A and C m' elsewhere is within t of C m', and the two words agree on all of Q, so one decoder output would have to equal both m i and m' i. Sharpness: for every q >= 2t+1 the repetition code with majority decoder (output true iff q < 2 * #{j : w j = true}) recovers the bit from any word within t corruptions, so the threshold q = 2t+1 is exact and no smaller query budget tolerates t errors for any code, linear or not. Verbatim Lean statement (inside namespace LocalDecode, open Finset):\ntheorem result :\n    (∀ (t : ℕ) {ι κ : Type*} [Fintype κ] [DecidableEq κ]\n        (C : (ι → Bool) → (κ → Bool)) (i : ι) (m m' : ι → Bool),\n        m i ≠ m' i →\n        ∀ (Q : Finset κ) (f : (κ → Bool) → Bool),\n        (∀ w w' : κ → Bool, (∀ j ∈ Q, w j = w' j) → f w = f w') →\n        (∀ (u : ι → Bool) (w : κ → Bool),\n          (Finset.univ.filter (fun j => w j ≠ C u j)).card ≤ t → f w = u i) →\n        2 * t + 1 ≤ Q.card)\n    ∧ (∀ t q : ℕ, 2 * t + 1 ≤ q →\n        ∃ (Q : Finset (Fin q)) (f : (Fin q → Bool) → Bool),\n          Q.card = q ∧\n          (∀ w w' : Fin q → Bool, (∀ j ∈ Q, w j = w' j) → f w = f w') ∧\n          ∀ (b : Bool) (w : Fin q → Bool),\n            (Finset.univ.filter (fun j => w j ≠ b)).card ≤ t → f w = b) := by := by",
+  "novelty": "We determine the exact query budget for deterministic locally decodable codes: tolerating t adversarial corruptions with a non-adaptive decoder reading q coordinates is possible iff q >= 2t+1, for arbitrary binary codes with no linearity, distance, rate, or randomness hypothesis. The lower bound is a split-view argument: when q <= 2t the query set splits into two parts of size at most t, and two words at distance at most t from codewords of messages differing at the target bit can be made to agree on every queried coordinate, so no decoder can separate them; the repetition code with majority vote shows 2t+1 queries always suffice, making the frontier sharp with equality classified by the majority threshold. This is a different frontier from Reed-Solomon local correction on this track (#708: 1 query impossible at agreement q-1 for RS(F,2); #1050/#758: adaptive RS recovery needs k+2f queries), which are dimension-dependent statements about one algebraic code family, whereas here the code is arbitrary and the exact threshold depends only on the corruption budget t. It is also distinct from the BLR linearity test (#936), a locally testable acceptance identity, and from multi-decoder query budgets (#395). No credited slug and no open or merged PR on this track states a locally decodable query frontier (checked 2026-12-15: 'locally decodable' and 'majority repetition code' searches return no such result).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/708",
+      "relationship": "Closed RS(F,2) local correction exact query frontier: 1 query impossible at agreement q-1, 2-query pairs sharp. One algebraic code family at dimension 2; it does not give a code-independent q >= 2t+1 frontier for arbitrary binary codes or the repetition-majority sharpness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1050",
+      "relationship": "Closed adaptive RS local correction: f corrupted answers need at least k+2f queries. Dimension-dependent Reed-Solomon recovery; our bound is for arbitrary codes, depends only on t, and is matched by repetition majority at exactly 2t+1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/936",
+      "relationship": "Open exact BLR linearity test on the binary cube: locally testable acceptance identity and soundness. Testing linearity is not locally decoding a message bit under t corruptions; no query-versus-corruption frontier is stated."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Locally_decodable_code",
+      "relationship": "Locally decodable codes background (query-efficient recovery of message bits from corrupted codewords, usually randomized). The deterministic exact threshold q >= 2t+1 with split-view lower bound and majority sharpness, formalized here, is not stated there."
+    }
+  ],
+  "research_direction": "T5 codes/proximity: exact locally decodable query frontier q >= 2t+1 for arbitrary binary codes.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/708",
+        "title": "Summit T5: RS(F,2) local correction exact query frontier: 1 query impossible at agreement q-1, 2-query pairs sharp (formal)",
+        "authors": [
+          "younggalxe-dot"
+        ],
+        "relationship": "Nearest closed local-correction result on this track (RS-specific); code-independent locally decodable frontier is different.",
+        "priority_evidence": "Closed pull request #708 in MuncleUscles/pq-theory (checked 2026-12-15)."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Locally_decodable_code",
+        "title": "Locally decodable code",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Background for locally decodable codes; no formalized deterministic exact query frontier.",
+        "priority_evidence": "Public reference page (checked 2026-12-15)."
+      }
+    ],
+    "discovery_basis": "Re-checked 2026-12-15: credited submissions on pq-theory research branch (418 slugs) contain no locally-decodable/repetition/majority slug; GitHub search in repo:MuncleUscles/pq-theory for 'locally decodable' returns only an unrelated random-linear-code list result (#1383), 'majority repetition code' and 'repetition code majority' 0 hits, 'local correction query' only RS-specific #708/#902/#985/#1050. Nearest neighbours distinguished above. Exhaustive enumeration over all binary codes and all query-set decoders with at most 4 coordinates and t <= 2 confirms q <= 2t impossibility and majority sharpness before formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-locally-decodable-query-frontier.json",
+    "reproduce": "Run the pinned verifier on LocalDecode.result. Local Lean 4.36.0 compile with --trust=0 exits 0; #print axioms LocalDecode.result lists only propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide. Canonical statement size measured locally at 4,051 bytes (limit 32,768). Independent exhaustive enumeration over all binary codes and query-set decoders with <=4 coordinates, t<=2, agrees."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xABE9cf52AC05a873d06f27D75519F7376339274a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and local compile check, with AI assistance."
+  },
+  "limitations": "Deterministic non-adaptive decoders only: randomized locally decodable codes (Hadamard-style) can use far fewer queries with success probability below 1, and adaptive deterministic decoders are not classified here; the sharpness construction is the repetition code, so no rate or length optimality is claimed."
+}
