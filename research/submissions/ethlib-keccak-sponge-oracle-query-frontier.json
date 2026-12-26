@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: EthLib Keccak sponge oracle-query frontier - exact query count, off-trace locality, single-block query and pad-bit merge (formal)",
+  "claim": "For EthLib's monadic Keccak-256 sponge keccak256With run over a recording permutation oracle g, the query trace tr g msg (every state at which the sponge queries the permutation, in order) and digest out g msg satisfy: (1) (tr g msg).length = blockCount RATE_256 msg.size exactly, one query per padded block and none for squeezing; (2) query locality: if h agrees with g on every state of tr g msg then tr h msg = tr g msg and out h msg = out g msg, so the sponge reads the oracle only at queried states and never inverts it; (3) out keccakF msg = keccak256 msg; (4) for msg.size < RATE_256 the sole query is the padded last block xorBlockByte RATE_256 (xorBlockByte RATE_256 (absorbBlock RATE_256 State.zero (laneAt msg) 0) (msg.size % RATE_256) 0x01) (RATE_256 - 1) 0x80; (5) at msg.size = RATE_256 - 1 the two pad10*1 bits merge and the sole query is that block with the single byte 0x81 at position 135.",
+  "novelty": "First exact classification of the permutation-query structure of the pinned EthLib monadic sponge itself: query count, off-trace locality of trace and digest, keccakF agreement, and the single-block query with its pad-bit merge at length RATE_256 - 1. Credited and open sponge work on this track bounds distinguishing advantage, squeeze/capacity fibers and quantum simulation error for abstract sponges; none formalizes the query trace of keccak256With or proves that off-trace oracle values are irrelevant. Unlike the feed-forward and position-tagged absorb frontiers (abstract integer-state absorb maps), this is the oracle interface of the actual pinned Keccak-256 sponge that random-permutation and compressed-oracle models query.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1533",
+      "relationship": "Open EthLib keccakF derangement proportion. Fixed-point statistics of the permutation, not the sponge query trace, count or locality of keccak256With."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/459",
+      "relationship": "Open pad10*1 suffix domain-separation dichotomy for abstract suffixes. This work classifies the sole queried state of the pinned sponge and the 0x81 merge at length 135."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/499",
+      "relationship": "Open sponge capacity/absorb fiber budget. Fiber sizes of abstract absorb/squeeze maps, not the deterministic query structure of EthLib's monadic sponge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1178",
+      "relationship": "Feed-forward absorb frontier over an abstract integer state: no pinned declaration, no oracle, no query trace. This candidate binds keccak256With/blockCount/absorbBlock."
+    }
+  ],
+  "research_direction": "T2.5 sponge distinguisher query model: exact permutation-query structure of the pinned EthLib Keccak-256 sponge.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Cryptography.Hash.Keccak at pinned commit",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned keccak256With/keccak256/keccakF/blockCount/RATE_256 and Internal absorbBlock/xorBlockByte/laneAt definitions; the query-trace frontier is this work.",
+        "priority_evidence": "Pinned EthLib commit precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Swept 402 credited research slugs, the bricks index cache (2391 bricks, generated 2026-12-14T11:04Z; live endpoint 404 on 2026-12-15) and 1537 open+merged PR titles on 2026-12-15; keccak256With/spongeAbsorb/absorbBlocks/xorBlockByte/blockCount/locality had no pq-theory record. The oracle-query frontier formalization is this work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-sponge-oracle-query-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing EthLib.Cryptography.Hash.Keccak from pinned EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c and audit Contribution.result (axioms: propext, Quot.sound; no sorry/native_decide/bv_decide)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for pangjia351 over the pinned EthLib Keccak sponge declarations; no theorem of another record is used."
+  },
+  "limitations": "Deterministic query-structure classification only: no distinguishing-advantage, collision or preimage bound is claimed. The trace is over a classical recording oracle; quantum simulation error is out of scope. Internal absorbBlock/xorBlockByte/laneAt are pinned declarations naming the single-block query exactly."
+}
