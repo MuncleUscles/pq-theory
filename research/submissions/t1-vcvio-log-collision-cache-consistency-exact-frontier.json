@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact log-collision frontier for pinned VCVio query logs - member iff, append splitting, cache bridge, consistency independence",
+  "claim": "For the pinned VCVio collision predicates of a single function oracle (OracleComp.LogHasCollision and OracleComp.CacheHasCollision in VCVio.OracleComp.QueryTracking.Collision, and OracleSpec.QueryLog.Consistent in VCVio.OracleComp.QueryTracking.QueryLogCheck, at VCVio@27feb655, the predicates behind the T1 QROM birthday bounds): (1) a query log has a collision iff two of its members answer distinct inputs with the same answer; (2) a log is collision-free iff answers determine inputs on the log, i.e. equal answers force equal inputs for all member pairs; (3) a collision in an appended log l1 ++ l2 splits exactly into a collision in l1, a collision in l2, or a cross pair with distinct inputs and equal answers; (4) a query cache has a collision iff some consistent log with a collision is contained in the cache entrywise; (5) consistency and collision are independent predicates, witnessed by Nat logs realizing all four combinations (consistent/collision-free, consistent/colliding, inconsistent/collision-free, inconsistent/colliding).",
+  "novelty": "Upstream VCVio defines LogHasCollision by positions with heterogeneous answer equality and proves only that two distinct members with equal answers form a collision (LogHasCollision.of_mem), monotonicity under log inclusion, and a cache uniqueness consequence of no collision. It never characterizes log collisions by members in both directions, never classifies collision-free logs as answer-determines-input, never splits collisions over appended logs, and never relates CacheHasCollision to consistent colliding sublogs or separates collision from QueryLog.Consistent. This submission proves that exact frontier: the member iff, the collision-free classification, the append splitting with cross pairs, the cache bridge through consistent sublogs, and four-quadrant independence of consistency and collision. It is not a birthday probability bound, a counting result, or an encoding/readout classification: the objects classified are the pinned collision predicates themselves.",
+  "prior_art": [
+    {
+      "reference": "VCVio.OracleComp.QueryTracking.Collision (pinned upstream, VCVio@27feb655)",
+      "relationship": "defines LogHasCollision/CacheHasCollision and proves LogHasCollision.of_mem (distinct members with HEq answers collide), LogHasCollision.mono, and cache_lookup_eq_of_noCollision; no member iff, no collision-free classification, no append splitting, no cache-to-consistent-log bridge, no consistency independence."
+    },
+    {
+      "reference": "VCVio.OracleComp.QueryTracking.QueryLogCheck (pinned upstream)",
+      "relationship": "defines QueryLog.Consistent (same query forces equal entries) and the agreesWith/recheck checks; it does not mention LogHasCollision or CacheHasCollision and does not separate consistency from collision."
+    },
+    {
+      "reference": "pq-theory PR #3660 (merged, credited)",
+      "relationship": "exact CheckIO consistency frontier for pinned VCVio query logs: consistent iff accepted by some table iff realized by some answer function. That classifies consistency (same input, two answers); this submission classifies the dual collision predicate (distinct inputs, same answer) and proves the two predicates independent, which #3660 does not address."
+    },
+    {
+      "reference": "pq-theory PR #3494 (open)",
+      "relationship": "compressed-oracle database/query-cache bridge: extension order, left-biased QueryCache.union, consistentAnswers, answer-map cardinality. It does not use LogHasCollision/CacheHasCollision and proves no log-collision member iff, append splitting, or cache-collision bridge."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4719 (bricks index, credited there)",
+      "relationship": "PrefilledBirthday extends the VCVio birthday bound from the empty cache to a prefilled cache, using CacheHasCollision as the bad event in probability statements. A probabilistic bound on another track; no exact member/append/cache-bridge classification of the collision predicates."
+    },
+    {
+      "reference": "pq-theory PR #3373 (open)",
+      "relationship": "position binding of the unsalted Merkle vector commitment; it is the only pq-theory PR returned by a CacheHasCollision search and its subject is a Merkle advantage bound, not the exact frontier of the pinned log/cache collision predicates proved here."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM: exact frontier of the pinned VCVio log/cache collision predicates behind the birthday bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way search 2026-12-26: live research-branch tree of MuncleUscles/pq-theory (929 submissions, not truncated) has no log-collision/collision-cache slug and no LogHasCollision/CacheHasCollision slug (collision slugs are QROM/multicollision bounds, disclosed neighbours in prior_art); live bricks index https://ethpq.org/bricks.json (generated 2026-12-26T01:51Z, 5772 bricks): LogHasCollision 0 hits, CacheHasCollision only in post-quantum-signatures #4719 PrefilledBirthday disclosed in prior_art; live GitHub PR search in pq-theory: 'LogHasCollision' 0, 'QueryLog collision' 0, 'log collision oracle' 0, 'consistent collision log oracle' 0, 'cache collision consistent' 0, 'CacheHasCollision' 1 open neighbour #3373 disclosed in prior_art, 'QueryCache' 3 including open #3494 disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-log-collision-cache-consistency-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.OracleComp.QueryTracking.Collision, VCVio.OracleComp.QueryTracking.QueryLogCheck] (pinned VCVio.lean root import list lines 496 and 536 at VCVio@27feb655), no import lines in source. Theorem Contribution.log_collision_cache_consistency_frontier in namespace Contribution; statement references only pinned LogHasCollision/CacheHasCollision/QueryLog/QueryCache/Consistent and core types, no self definitions or match. Local replica with pinned OracleSpec/QueryCache/QueryLog/Consistent/LogHasCollision/of_mem/CacheHasCollision definitions verbatim compiles lean --trust=0 exit 0; axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x69d3f440CA63A7fbf33dE925b9eF38C442329F12",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the proof, exact log-collision frontier statement, and submission record with AI assistance."
+  },
+  "limitations": "The frontier classifies the pinned collision predicates for a single function oracle; it does not by itself bound any birthday/collision probability, compressed-oracle extraction error, or leanXMSS unforgeability, and the independence witnesses are concrete Nat logs. The cache bridge characterizes CacheHasCollision by consistent colliding sublogs contained in the cache; it does not characterize which caches arise from a particular oracle run. Hosted verification remains to be run by the main pipeline before submit."
+}
