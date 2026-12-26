@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: AffineForm extraction exact frontier - eval fiber, two-point determination, verification trichotomy",
+  "claim": "For the pinned VCVio declarations GroupModel.LinearFunctional.AffineForm, AffineForm.eval and AffineForm.extract_secret (VCVio@27feb655b193341c6405d05ec4b0028284b44779, Policy v7 library), over an arbitrary field F, affine forms f g : AffineForm F (a known constant plus a coefficient times one hidden scalar) and a verification coefficient c : F, the extraction interface is classified exactly: (1) eval fiber: f.eval alpha = f.eval beta if and only if f.lin = 0 or alpha = beta, so a nonconstant affine representation separates hidden scalars and a constant one separates none; (2) two-point determination: f = g if and only if f.eval 0 = g.eval 0 and f.eval 1 = g.eval 1; (3) verification trichotomy for the scalar equation f.eval alpha = c * alpha that pinned downstream extraction reduces forgery verification to: there is a unique solution alpha if and only if f.lin != c (the extracted scalar const / (c - lin) of extract_secret), every alpha is a solution if and only if f.lin = c and f.const = 0, and no alpha is a solution if and only if f.lin = c and f.const != 0. On Summit T1 this pins exactly when an affine representation of a hidden scalar admits extraction, is vacuous, or is unsatisfiable, with no hypotheses beyond F being a field.",
+  "novelty": "Upstream Affine.lean (41 lines) defines AffineForm and eval and proves only extract_secret: a solution of eval alpha = c * alpha with lin != c equals const / (c - lin). It states no converse (that value always solves), no uniqueness or existence iff, no degenerate-case classification (lin = c with const = 0 versus const != 0), no eval fiber dichotomy and no two-point determination. Downstream LinearFunctional/Extraction.lean reduces pairing verification to exactly this scalar equation, so the trichotomy is the complete hypothesis frontier of that reduction. Searches 2026-12-27: credited research-branch submissions 974 contain no affineform or groupmodel slug; live bricks.json (2026-12-26T17:49Z) pq-theory 967 bricks contain no AffineForm theorem and none imports GroupModel.LinearFunctional.Affine (nearest credited GroupModel work is #3761 GroupModel.Cost query-cost converse, a different module and statement); GitHub pq-theory open+closed searches: AffineForm 0 hits, extract_secret 0, gapCoeff 0. Families avoided this round after dedup: complementary-checksum spectrum/width/append (closed #2225/#2490/#3100/#3198), radix encoding fiber (closed #2400), Keccak theta kernel (credited), oracleUnitary exact fiber (closed #2289), IncomparableEncoding Code (2 credited + 1 merit rejection, downgraded).",
+  "prior_art": [
+    {
+      "reference": "VCVio CryptoFoundations/GroupModel/LinearFunctional/Affine.lean: AffineForm, AffineForm.eval, AffineForm.extract_secret (pinned 27feb655)",
+      "relationship": "Upstream defines the affine representation and proves one direction: a verifying scalar with lin != c equals const / (c - lin). This work adds the converses and the full classification: eval fiber iff, two-point determination iff, and unique/all/no solution trichotomy for the verification equation; upstream states none of these."
+    },
+    {
+      "reference": "VCVio CryptoFoundations/GroupModel/LinearFunctional/Extraction.lean: eval_eq_of_pairing_eq (pinned 27feb655)",
+      "relationship": "Downstream reduction turning pairing verification of an affine signature representation into the scalar equation eval alpha = c * alpha. Ours classifies exactly when that equation extracts a unique hidden scalar, is vacuous, or is unsatisfiable; no pairing or group statement is claimed."
+    },
+    {
+      "reference": "pq-theory #3761 GroupModel.Cost query-cost converse frontier (merged, credited, imports VCVio.CryptoFoundations.GroupModel.Cost)",
+      "relationship": "Nearest credited group-model library theorem: worst-case cost bounds versus query boundedness. Ours is the scalar AffineForm extraction interface (fiber, determination, verification trichotomy) in a different pinned module with no cost, query or probability statement."
+    },
+    {
+      "reference": "pq-theory closed #2225/#2490/#3100 complementary-checksum spectrum/width/append rigidity; closed #2400 radix encoding fiber; closed #2289 oracleUnitary exact fiber; closed #3888 ancilla amplification exact fiber (merit rejected)",
+      "relationship": "Nearest exact-fiber neighbours, all avoided: checksum and radix encoders, oracle unitary and ancilla amplification fibers. Ours is the affine hidden-scalar representation and its verification-equation trichotomy, a different pinned declaration family."
+    }
+  ],
+  "research_direction": "Summit T1 reusable extraction library: AffineForm eval fiber, two-point determination and verification trichotomy exactly.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/GroupModel/LinearFunctional/Affine.lean",
+        "title": "VCVio GroupModel LinearFunctional Affine",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations AffineForm/AffineForm.eval/AffineForm.extract_secret, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json; module is in the VCVio root aggregate import list."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-27: credited research-branch submissions 974 fresh, no affineform/groupmodel slug; live bricks.json (2026-12-26T17:49Z) pq-theory 967 bricks, no AffineForm theorem and no import of GroupModel.LinearFunctional.Affine; GitHub pq-theory open+closed searches AffineForm 0, extract_secret 0, gapCoeff 0. Dedup this round also rejected complementary-checksum spectrum/width/append (closed #2225/#2490/#3100/#3198), radix fiber (closed #2400), natToBytesBE frontier (closed #2328), theta kernel (credited), oracleUnitary fiber (closed #2289), sibling involution (closed #2342)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/groupmodel-affineform-extraction-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio Affine.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice and Quot.sound); assembled import+source form recompiles exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio AffineForm/AffineForm.eval/AffineForm.extract_secret, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only the pinned AffineForm scalar interface over a field: eval fiber dichotomy, two-point determination, and the unique/all/no solution trichotomy for eval alpha = c * alpha. It does not prove any pairing, group-model hardness, query bound, probability or signature security statement; downstream Extraction.lean supplies the reduction to this equation. Merit rests on the exact extraction frontier over the Policy v7 pinned declarations."
+}
