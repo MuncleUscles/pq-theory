@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: QuantumFoundations ancilla amplification exact fiber - amplify/amplifyLeft injective, CP/TP/TNI iff, trace recovery",
+  "claim": "For the pinned QuantumFoundations declarations MatrixMap.amplify, MatrixMap.amplifyLeft, MatrixMap.IsCP, MatrixMap.IsTP, MatrixMap.IsTNI and MatrixMap.traceRight (QuantumFoundations@5ecbeec205ce3e9e4a5b7cb900c181884856ba19, Policy v7 library), for finite basis types A B R with A and R nonempty, matrix maps Phi Psi : MatrixMap A B and V W : MatrixMap R R, ancilla amplification is classified exactly: (1) Phi.amplify R = Psi.amplify R if and only if Phi = Psi, and V.amplifyLeft A = W.amplifyLeft A if and only if V = W, so tensoring with an ancilla register on either side loses no information about the map; (2) (Phi.amplify R).IsCP iff Phi.IsCP, (Phi.amplify R).IsTP iff Phi.IsTP and (Phi.amplify R).IsTNI iff Phi.IsTNI, so complete positivity, trace preservation and trace nonincrease are each detected exactly after one ancilla amplification; (3) Phi.amplify R = 0 iff Phi = 0; (4) for every ancilla index r and operator rho, traceRight B R (Phi.amplify R (rho kronecker single r r 1)) = Phi rho, an explicit partial-trace recovery of the original map from its amplification. On Summit T1 this pins the ancilla-extension frontier used throughout the QROM library: a channel, its physicality class and its action are all recovered exactly from any single nonempty ancilla extension.",
+  "novelty": "Upstream MatrixMap.lean proves amplification is additive, commutes with composition, amplifies identity and zero, acts on product operators factorwise, and that IsCP/IsTP/IsTNI are preserved under amplification, but no converse: no injectivity of amplify or amplifyLeft, no CP/TP/TNI detection iff, and no partial-trace recovery formula. Credited #3631 (same pinned MatrixMap import) classifies when an ancilla-only map is erased by partial trace (iff trace preserving or system empty); credited #2597 is runtime-simulation intertwining via amplifyLeft. Neither states the exact fiber of amplification or the physicality iff proved here. Searches 2026-12-26: credited research-branch submissions 932 contain no amplify slug; live bricks.json (2026-12-26T04:10Z) pq-theory 928 bricks contain no amplify-exact or ancilla-amplification theorem (MatrixMap.amplify hits only #2597, amplifyLeft only #2597/#3631); GitHub pq-theory searches: MatrixMap.amplify 0 hits, amplifyLeft 0, MatrixMap amplify fiber 0, ancilla amplification exact 0, slug 0 relevant. Occupied families avoided this round after dedup: subset compression symmetric-difference group (open #2039), oracleUnitary exact fiber (closed #2289), Matrix.pinch dephasing frontier (open #3854), controlled-oracle algebra (credited #2579), piKron scalar redistribution (credited #2792).",
+  "prior_art": [
+    {
+      "reference": "QuantumFoundations MatrixMap.lean: MatrixMap.amplify, amplifyLeft, IsCP, IsTP, IsTNI, traceRight, amplify_kronecker, amplifyLeft_kronecker, traceRight_kronecker, IsCP.amplify_posSemidef, IsTP.amplify, IsTNI.amplify (pinned 5ecbeec2)",
+      "relationship": "Upstream: amplification algebra (additive, composition, identity/zero, product operators) and preservation of CP/TP/TNI under amplification. This work adds the converses: exact fiber of amplify and amplifyLeft, CP/TP/TNI detection iff after one amplification, zero iff, and explicit partial-trace recovery; upstream states none of these."
+    },
+    {
+      "reference": "pq-theory #3631 partial-trace ancilla erasure frontier (merged, credited, imports QuantumFoundations.MatrixMap)",
+      "relationship": "#3631 classifies when partial trace erases an ancilla-only map (iff trace preserving or system empty). Ours classifies the amplification map itself: its exact fiber on both tensor sides, CP/TP/TNI iff, and recovery of Phi from Phi.amplify R; no erasure criterion is claimed."
+    },
+    {
+      "reference": "pq-theory #2597 runtime-simulation exact frontier (merged, credited)",
+      "relationship": "Step intertwining of quantum runtimes iff all programs intertwine, using amplifyLeft in the runtime setting. Ours is about the pinned MatrixMap amplification operators themselves (fiber, physicality iff, trace recovery) with no runtime, program or intertwining statement."
+    },
+    {
+      "reference": "pq-theory open #2039 subset-compression symmetric-difference group; open #3854 Matrix.pinch dephasing frontier; closed #2289 oracleUnitary exact fiber; credited #2579 controlled-oracle algebra; credited #2792 piKron scalar redistribution",
+      "relationship": "Nearest exact-fiber/algebra neighbours, all avoided: subset compressions, pinching channel, oracle unitary fiber, controlled operators, pi-tensor scalar ambiguity. Ours is the ancilla amplification of matrix maps and its CP/TP/TNI detection, a different pinned declaration family."
+    }
+  ],
+  "research_direction": "Summit T1 QROM ancilla extension: amplification of matrix maps has exact fiber and detects CP/TP/TNI exactly.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap.lean",
+        "title": "QuantumFoundations MatrixMap",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Pinned upstream declarations MatrixMap.amplify/amplifyLeft/IsCP/IsTP/IsTNI/traceRight, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-26: credited research-branch submissions 932 fresh, no amplify slug; live bricks.json (2026-12-26T04:10Z) pq-theory 928 bricks, no amplify-exact/ancilla-amplification theorem, MatrixMap.amplify only #2597 and amplifyLeft only #2597/#3631; GitHub pq-theory open+closed searches MatrixMap.amplify 0, amplifyLeft 0, MatrixMap amplify fiber 0, ancilla amplification exact 0. Dedup this round also rejected subset-compression group (open #2039), oracleUnitary fiber (closed #2289), pinch dephasing (open #3854), controlled algebra (credited #2579), piKron scalar (credited #2792), eqTilde (credited #2532), tensorVec separability (closed #2906)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-amplify-exact-fiber-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned QuantumFoundations MatrixMap.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice and Quot.sound); assembled import+source form recompiles exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned QuantumFoundations MatrixMap.amplify/amplifyLeft/IsCP/IsTP/IsTNI/traceRight, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only ancilla amplification of pinned QuantumFoundations matrix maps: exact fiber of amplify and amplifyLeft for nonempty ancilla/system, CP/TP/TNI detection iff after one amplification, zero iff, and partial-trace recovery on product operators. It does not prove any runtime intertwining, partial-trace erasure criterion, Kraus/Stinespring uniqueness, channel capacity or QROM security bound. Merit rests on the exact ancilla-extension frontier over the Policy v7 pinned declarations."
+}
