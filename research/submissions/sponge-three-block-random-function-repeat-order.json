@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: three squeezed blocks over a random function - exact mass of every repeat event, and the repeat probability rises at each step",
+  "claim": "One Lean theorem, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher, rung B3: a sponge whose permutation is idealised as a uniform FUNCTION f on N=r*c states (rate alphabet r>=2, capacity alphabet c>=1, rate of z is z/c, 3<=N) is squeezed three times from a start x: a=f x, d=f a, e=f d. A function repeats a value whenever its argument repeats one already asked, so three branches are forced: a=x collapses the run to x, and d=x or d=a forces e=a. The weights are that law scaled by N^3, given in the statement by hypothesis and with no enumeration hypothesis assumed. Proved exactly: the whole space weighs N^3; the first adjacent repeat rate d=rate a weighs c*N^2+c*N*(r-1); the second adjacent repeat rate e=rate d weighs that plus (N-2)*(N-c); the distance-two repeat rate e=rate a weighs that plus a further N*(N-c); their conjunction weighs N^2+N*c^2+2*N*c-2*c^2-2*N+2*c; and the first three are strictly ordered, first adjacent < second adjacent < distance two. The ideal mass of the best of these tests is proved alongside them, in the same theorem: against ideal output, where every triple is equally likely, the distance-two test has mass exactly c*N^2, probability 1/r. So its distinguishing advantage against ideal output is the gap between two proved masses, exactly (r-1)/(r^2*c) + 2*(N-1)*(N-c)/N^3, and the other two tests, whose ideal mass is the same count, come in below it: (r-1)/(r^2*c) for the first adjacent test and that plus (N-2)*(N-c)/N^3 for the second. Hence the repeat probability of this chain is not stationary - it rises at each step - and the best single-repeat test is the distance-two one, which beats the first adjacent test by exactly 2*(N-1)*(N-c)/N^3. Every gap is a multiple of N-c=c*(r-1) and so vanishes only in the degenerate r=1 sponge. Locally verified in the pinned environment: Lean 4.36.0 exit 0, axioms propext/Classical.choice/Quot.sound, no sorry, no native_decide, no bv_decide. The weight function was also checked against brute-force enumeration of all N^N functions at four (r,c,x) settings and the closed forms against the enumerated masses at eighteen (r,c) settings.",
+  "novelty": "The three-block squeeze is credited only for a permutation (PR #896: exact optimal advantage and the r=2 sign dichotomy), where the three states are distinct and no repeat is forced; the random-function idealisation is credited only for single-instance aligned probes (PR #513) and for two interleaved instances squeezed once each (PR #3431, this account, awaiting review). Neither of the credited lanes states the mass of a repeat event along a three-step function chain, where the forced branches a=x, d=x and d=a are what make the law interesting. The new content is that all four masses are exact rather than bounded, that the gaps between the three repeat tests are exact multiples of N-c, and that they are strictly increasing: the chain's repeat probability is non-stationary in a model where the permutation picture gives no such ordering. The second gap reproduces the (r-1)/(r^2*c) advantage of #3431 from a different experiment, which the two results together pin as the characteristic separation of the function model. Search 2026-12-23: GitHub PR search over this repository, open plus merged plus closed, for three block squeeze, three steps sponge repeat, second squeeze repeat exact, distance two repeat, repeat probability not stationary, function chain three states and iterated random function sponge returns only the neighbours distinguished above; the slug is absent.",
+  "prior_art": [
+    {
+      "reference": "PR #896, Summit T2.5, exact optimal advantage of a three-block sponge squeeze for every rate and capacity with the r=2 sign dichotomy (merged, credited)",
+      "relationship": "The same three-block experiment under a uniform permutation, where the content is which transcript test is optimal. Here the idealisation is a uniform function, which forces three branches that a permutation forbids, and the content is the exact mass of each rate-repeat event and the strict ordering of the three tests. Its result is neither used nor reproved."
+    },
+    {
+      "reference": "PR #3431, Summit T2.5, interleaved two-instance sponge over a random function, same exact blindness and self-repeat above the permutation model by (r-1)/(r^2*c) (this account, open)",
+      "relationship": "The same idealisation, with two instances squeezed once each rather than one instance squeezed three times. The distance-two gap proved here equals that result's advantage, from a different experiment; nothing is imported from it and the two statements share no theorem."
+    },
+    {
+      "reference": "PR #513, Summit T2.5, exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes (merged, credited)",
+      "relationship": "Same random-function idealisation, but probes aligned at one stage and a statement about test optimality rather than the mass of a repeat along a chain of squeezes."
+    }
+  ],
+  "research_direction": "Summit T2.5 (rung B3, sponge distinguishers): which repeat test is best against a three-block squeeze over a random function, and by how much.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Drafted 2026-12-23. GitHub PR search over this repository, open plus merged plus closed, for three block squeeze, three steps sponge repeat, second squeeze repeat exact, distance two repeat, repeat probability not stationary, function chain three states and iterated random function sponge; nearest neighbours #896, #3431 and #513 distinguished in prior_art; slug absent. The branch law was derived directly and cross-checked against brute-force enumeration of all N^N functions, and the four closed forms against the enumerated masses, before the Lean proof was written. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-three-block-random-function-repeat-order.json",
+    "reproduce": "pnp check research/submissions/sponge-three-block-random-function-repeat-order.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, chose the experiment, derived the four exact masses and the gaps, checked them against brute force and wrote and verified the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Classical ideal-function model: one uniform function on N=r*c>=3 states, one start x, the first three squeezed blocks, observed only through their rates, with r>=2. The statement is about the exact mass of four events and the ordering of three of them; it does not claim optimality of any test over all transcript tests, and it does not compare against the permutation model's three-block optimum (PR #896), which is cited and not reproved. It does not cover adaptive inputs, keyed or multi-user instances, longer chains, or a concrete Keccak-f[1600] instantiation. The ideal-output mass is proved in the theorem for the distance-two test only; for the other two single-repeat tests it is the same elementary count, stated in the claim rather than proved. Normalising counts to probabilities is arithmetic outside Lean."
+}
