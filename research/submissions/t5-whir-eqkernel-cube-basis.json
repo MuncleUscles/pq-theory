@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR eqKernel is the Lagrange basis of the Boolean cube, delta and partition of unity (formal)",
+  "claim": "Contribution.whir_eqkernel_cube_basis proves the two basis laws of the pinned ArkLib@08dd9464 WHIR equality kernel (imports [ArkLib.ProofSystem.Whir.Weight]), with no self-defined declaration in the root statement. For every commutative ring F and dimension n: (i) Whir.eqKernel (Whir.bitsOf i) (Whir.bitsOf j) equals if i = j then 1 else 0 for cube points i, j : Fin (2^n), because a coordinate where the bits differ contributes a zero factor and agreeing bits contribute 1; and (ii) for every point r : Fin n -> F, the sum over all cube points j of Whir.eqKernel (Whir.bitsOf j) r equals 1, by factorising the cube sum into the product over coordinates of (1 - r i) + r i. Upstream Whir.tableEval sums eqKernel (bitsOf j) r * T j to read a linear claim through the multilinear extension of a table, and proves the extension reads the table on cube points, but never states that the kernel itself is the Kronecker delta on the cube and a partition of unity everywhere: the eq-weight selects exactly one table entry on the cube and is normalised at every point, so no mass is created or lost when a WHIR claim is read through the extension. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only.",
+  "novelty": "Search 2026-12-26: 939 credited submission slugs on the pq-theory research branch contain no eqkernel, bitsof, partition-of-unity or lagrange-basis slug; the bricks index (ethpq.org/bricks.json, generated 2026-12-26T04:10:32Z, 5813 bricks) contains no bitsOf mention and its 28 eqKernel bricks are all verified-ethereum leanVM bricks about a same-named kernel, none on pq-theory; GitHub PR search in MuncleUscles/pq-theory returned zero PRs for eqKernel and zero for bitsOf by declaration name, and zero for the title keywords eq kernel partition unity and multilinear extension basis cube. Upstream ArkLib proves tableEval reads the table on cube points and commutes with fixing the lowest variable, but not the kernel delta law or the partition of unity; both are proved here at ArkLib@08dd9464.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.eqKernel and Whir.bitsOf (ArkLib/ProofSystem/Whir/Weight.lean)",
+      "relationship": "Pinned definitions used as root anchors: the equality kernel prod i, (x i * y i + (1 - x i) * (1 - y i)) and cube points given by the bits of an index, lowest first. Upstream uses them inside tableEval; the basis laws of the kernel itself are proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.tableEval and Whir.tableEval_bitsOf (ArkLib/ProofSystem/Whir/Weight.lean)",
+      "relationship": "Nearest upstream law: the multilinear extension sum_j eqKernel (bitsOf j) r * T j reads the table entry T j at the cube point bitsOf j. Here the kernel-level reason: delta on cube points plus partition of unity at every r, which also normalises constant tables."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.EvaluableWeight.inner_eq (ArkLib/ProofSystem/Whir/Weight.lean)",
+      "relationship": "The equality weight at z reads the multilinear value at z through the inner product. Here the underlying kernel basis laws that make that reading a normalised interpolation, stated for eqKernel and bitsOf directly."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-affine-fold-transcript-binding and t5-whir-sampler-miss-floor-exact-frontier",
+      "relationship": "Nearest credited WHIR results: affine folding transcript binding and the position-sampler miss floor. Neither mentions eqKernel or bitsOf; this is the weight-kernel basis law, a different WHIR component."
+    }
+  ],
+  "research_direction": "T5: WHIR evaluable weights, eqKernel Lagrange basis on the Boolean cube",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-26: 939 credited submission slugs on the pq-theory research branch (GitHub tree API, untruncated) contain no eqkernel/bitsof/partition-of-unity/lagrange-basis slug; bricks index ethpq.org/bricks.json (generated 2026-12-26T04:10:32Z, 5813 bricks) contains no bitsOf mention and 28 eqKernel bricks all on verified-ethereum about the leanVM same-named kernel, none on pq-theory; GitHub PR search in MuncleUscles/pq-theory by declaration name returned 0 PRs for eqKernel and 0 for bitsOf, and by title keywords 0 for eq kernel partition unity and multilinear extension basis cube. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with lean --trust=0 against same-name, same-body upstream stubs, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-eqkernel-cube-basis.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-eqkernel-cube-basis.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the Lagrange-basis laws for the WHIR equality kernel and proved in Lean 4.36.0 that Whir.eqKernel (Whir.bitsOf i) (Whir.bitsOf j) is the Kronecker delta on Boolean cube points and that the sum over cube points of Whir.eqKernel (Whir.bitsOf j) r equals 1 for every r and that every evaluable weight reads its table entry at cube points, over every commutative ring and dimension, identifying the eq-weight as a normalised interpolation basis for WHIR linear claims."
+  },
+  "limitations": "The two laws hold over every commutative ring and every dimension n, with no field, characteristic or size hypothesis; they are kernel identities, not a soundness bound. They do not bound the cost of evaluating a weight or the error of a WHIR round, which is where the proximity analysis spends its budget; they show the eq-weight interpolation itself is exact on the cube and normalised everywhere."
+}
