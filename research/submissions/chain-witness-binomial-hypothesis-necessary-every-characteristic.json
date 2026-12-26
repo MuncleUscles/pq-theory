@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The binomial hypothesis of jet-determined chain witnesses is necessary in every positive characteristic",
+  "claim": "Over the pinned ArkLib@08dd9464 differential-polynomial development. For every prime p there is a differential polynomial over ZMod p, a point, a degree bound and two distinct polynomials of that degree that are both chain witnesses at the point and have the same Hasse jet there, for which the binomial hypothesis of ChainWitness.eq_of_polynomialJet_eq fails and its conclusion is false. The witness is the equation y' = 0 with the pair 1 and 1 + X^p at D = p, both reached through the regular constructor: Y_1 is the highest active jet of the equation, and its separant in Y_1 is the constant one, which evaluates to a nonzero scalar at every jet and every point. Both polynomials solve the equation because the first Hasse derivative of X^p is p times X^(p-1), which vanishes in characteristic p. They share their jet at zero because at that point the Hasse coefficients are the polynomial's coefficients, and those of X^p at indices zero and one vanish since p is at least two. They are distinct at coefficient p. The binomial coefficient that fails is (p choose 1) = p, taken at k = p - 1 and s = 1.",
+  "novelty": "The library asserts the necessity in one characteristic and this record proves it in all of them. The docstring of ChainWitness.eq_of_polynomialJet_eq says the binomial hypothesis \"cannot be dropped\" and gives a single witness: \"over ZMod 2, 1 and 1 + X ^ 2 solve y' = 0, have the same jet at 0 through order 1, and have every point as a chain witness\". That leaves open whether characteristic two is special, which matters because the sufficient condition the library offers, natCast_choose_ne_zero_of_ringChar, is a bound on the characteristic rather than a statement about two. The uniform family answers it: the obstruction is the vanishing of (p choose 1) at the characteristic, so no bound on the characteristic alone removes the hypothesis, and the degree bound at which the failure occurs grows with p rather than being fixed. The construction is uniform in p and is not the docstring's witness instantiated: the pair is 1 and 1 + X^p, whose jet agreement at zero rests on p being at least two, and the statement is existential over every one of the theorem's arguments, so it names no definition of this submission's own.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/Polynomial/Differential/ChainWitness.lean, the docstring of ChainWitness.eq_of_polynomialJet_eq",
+      "relationship": "The assertion this record generalizes: it claims the binomial hypothesis cannot be dropped and names a single characteristic-two witness, proving nothing."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/Polynomial/Differential/WitnessCount.lean, natCast_choose_ne_zero_of_ringChar",
+      "relationship": "The library's sufficient condition for the binomial hypothesis, a bound on the characteristic; this record shows no such bound can remove the hypothesis, since the obstruction occurs at every characteristic."
+    },
+    {
+      "reference": "This author's submission differential-witness-count-binomial-hypothesis-necessary, pq-theory PR 3907",
+      "relationship": "A sibling record on the companion assertion in WitnessCount.lean: a single characteristic-two witness for the counted bound's binomial hypothesis. It is neither imported nor reused here, the subject is a different theorem in a different module, and this record is a family uniform in the prime rather than one case."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ToMathlib/Polynomial/HasseTaylor/FiniteJet.lean, hasseCoeffAt_zero_eq_coeff",
+      "relationship": "The identification of Hasse coefficients at zero with ordinary coefficients, which is what makes the two polynomials share their jet at that point."
+    }
+  ],
+  "research_direction": "Whether the same family exists over every domain of positive characteristic, not prime fields only.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screening docstrings for assertions that a hypothesis cannot be dropped, then asking whether the named witness is one case of a family. Here the obstruction is the vanishing of a binomial coefficient at the characteristic, which is not special to two."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chain-witness-binomial-hypothesis-necessary-every-characteristic.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in the ArkLib checkout and run lake env lean on it after a build of ArkLib.Data.Polynomial.Differential.ChainWitness. The submitted artifact is 5234 bytes, sha256 c20fc6d7d8274ec56c556d10ecc8434e940a81211732291a1b0be8a2bc39b738; its embedded Lean source is 4920 bytes, sha256 16529b0a9376c6bad4c4ce5eb2cca935aac33aedeb0071564725dc0164703aa6."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "A family of counterexamples uniform in the prime: for every p, two distinct degree-p solutions of y' = 0 over ZMod p that are chain witnesses at zero with the same Hasse jet there, with the highest-active-jet and separant facts for the witness equation, the vanishing of the first Hasse derivative of X^p, and the failure of the binomial hypothesis at (p choose 1)."
+  },
+  "limitations": "The family is over prime fields only: it says nothing about a domain of characteristic p that is not ZMod p, although the obstruction is a property of the characteristic. It shows the hypothesis cannot be dropped and that no bound on the characteristic alone replaces it; it does not identify the weakest replacement, and the sufficient condition the library already proves is not improved. Only the first-order case d = 1 is treated, at the specific equation y' = 0 and the specific point zero, with the degree bound D = p. Characteristic zero is excluded, where the hypothesis holds. The counted bound of WitnessCount and the singular recursion are untouched, and the theorem whose hypothesis is shown necessary is used as given and never reproved."
+}
