@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Data.Fintype.Card",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "source": "namespace Contribution\n\ntheorem centralizer_aux {p : Nat} [Fact p.Prime] (hp : 2 < p)\n    (a b c u v : ZMod p) (ha : a ≠ 0) :\n    (∀ x, a * (u * x + v) * (u * x + v) + b * (u * x + v) + c =\n        u * (a * x * x + b * x + c) + v) ↔\n      (u = 1 ∧ v = 0) ∨ (u = 0 ∧ a * v * v + b * v + c = v) := by\n  have h2 : (2 : ZMod p) ≠ 0 := by\n    have h : ((2 : Nat) : ZMod p) ≠ 0 := by\n      rw [Ne, ZMod.natCast_eq_zero_iff]\n      intro hdvd\n      have hle := Nat.le_of_dvd (by norm_num) hdvd\n      omega\n    exact_mod_cast h\n  have h2a : a + a ≠ 0 := by\n    intro h\n    have hfact : (2 : ZMod p) * a = 0 := by linear_combination h\n    rcases mul_eq_zero.mp hfact with h1 | h1\n    · exact h2 h1\n    · exact ha h1\n  constructor\n  · intro h\n    have h0 := h 0\n    have h1 := h 1\n    have hm1 := h (-1)\n    have e2 : (a + a) * (u * u) = (a + a) * u := by\n      linear_combination h1 + hm1 - h0 - h0\n    have huu : u * u = u := mul_left_cancel₀ h2a e2\n    have hu : u = 0 ∨ u = 1 := by\n      have hfact : u * (u - 1) = 0 := by linear_combination huu\n      rcases mul_eq_zero.mp hfact with h3 | h3\n      · exact Or.inl h3\n      · exact Or.inr (sub_eq_zero.mp h3)\n    have e4 : ((1 + 1 + 1 + 1) * a) * (u * v) = 0 := by\n      linear_combination h1 - hm1\n    have huv : u * v = 0 := by\n      rcases mul_eq_zero.mp e4 with h3 | h3\n      · rcases mul_eq_zero.mp h3 with h4 | h4\n        · have hfact : (2 : ZMod p) * 2 = 0 := by linear_combination h4\n          rcases mul_eq_zero.mp hfact with h5 | h5\n          · exact absurd h5 h2\n          · exact absurd h5 h2\n        · exact absurd h4 ha\n      · exact h3\n    rcases hu with hu0 | hu1\n    · refine Or.inr ⟨hu0, ?_⟩\n      rw [hu0] at h0\n      linear_combination h0\n    · refine Or.inl ⟨hu1, ?_⟩\n      rw [hu1, one_mul] at huv\n      exact huv\n  · intro h x\n    rcases h with ⟨hu, hv⟩ | ⟨hu, hfix⟩\n    · rw [hu, hv]\n      ring\n    · rw [hu]\n      linear_combination hfix\n\ntheorem t5_affine_centralizer_rs_quadratic_frontier {p : Nat} [Fact p.Prime]\n    (hp : 2 < p) (a b c u v : ZMod p) (ha : a ≠ 0) :\n    let fF := fun (a₁ b₁ c₁ x : ZMod p) => a₁ * x * x + b₁ * x + c₁\n    (∀ x, fF a b c (u * x + v) = u * fF a b c x + v) ↔\n      (u = 1 ∧ v = 0) ∨ (u = 0 ∧ fF a b c v = v) := by\n  exact centralizer_aux hp a b c u v ha\n\nend Contribution\n",
+  "theorem": "Contribution.t5_affine_centralizer_rs_quadratic_frontier",
+  "dependencies": []
+}
