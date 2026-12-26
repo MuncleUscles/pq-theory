@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "GPV hash-and-sign: the EUF-CMA salt-collision term at the rate the telescope proves, not its closed form",
+  "research_direction": "EUF-CMA of the GPV hash-and-sign transform (Falcon/GPV family): the salt-collision term of the headline split bound, VCVio GPVHashAndSign.",
+  "claim": "GPVCollisionSharp.euf_cma_split_bound_sharp proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, the headline GPV hash-and-sign EUF-CMA split bound with its last summand replaced by (qSign * (qSign - 1) / 2 + qSign * qHash) / |Salt| -- the union sum the library's own salt-collision telescope establishes -- in place of collisionBound Salt qSign qHash = (qSign + qHash) ^ 2 / (2 * |Salt|). The companion GPVCollisionSharp.collisionBound_eq_sharp_add prices the difference exactly: collisionBound equals the sharp term plus (qHash ^ 2 + qSign) / (2 * |Salt|). The sharp bound is therefore never weaker and is quadratically tighter in the random-oracle budget: at qSign = 2^20 signing queries and qHash = 2^40 hash queries the pinned term is about 2^79 / (2|Salt|) while the sharp term is about 2^60 / |Salt|, a factor near 2^18. The chain is carried end to end: the inline-salt collision-flag probability (gpv_orig_flag_le_sharp), the verify-extended fresh-vehicle coupling, the per-key real-to-programmed hop, Step 1 of the game hopping, the keygen-averaged game identification, and the split bound itself.",
+  "novelty": "The telescope proves the sharp sum and then discards it. CollisionTelescope.lean sums the per-step charges to exactly sum_{j < qSign} (j + qHash) / |Salt| and then relaxes that to the closed form (qSign + qHash)^2 / (2 |Salt|) through sum_range_div_card_le_collisionBound; the file's own docstring records the gap -- that the closed form is looser by the qHash^2 / 2 term, which dominates when qHash is much larger than qSign -- and leaves it there. Every downstream statement, up to and including euf_cma_split_bound, carries the relaxed constant, so the published GPV security bound is quadratically loose in the parameter an attacker is cheapest to grow. This claim keeps the exact sum through all seven steps and exhibits the overcharge as an equation rather than an estimate.",
+  "limitations": "This sharpens the salt-collision summand only; the collision-finding and programmed-preimage summands of the split bound are untouched, as are the hypotheses (ForgesQueriedPoint, the regularity and correctness assumptions, and the query bound hQ), which are carried over verbatim. The sharp term is the telescope's own union bound and is not claimed to be attained: the inclusion-exclusion correction below it is not computed here. The statement is pinned to the same games, handlers and reductions as the library's euf_cma_split_bound.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/GPVHashAndSign/CollisionTelescope.lean (collisionBound, sum_range_div_card_le_collisionBound)",
+      "relationship": "The pinned closed form and the relaxation step this claim replaces; the file's docstring states the qHash^2 / 2 gap."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/GPVHashAndSign/Security.lean (euf_cma_split_bound)",
+      "relationship": "The pinned headline bound, identical to this claim's statement except for the salt-collision summand."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned VCVio tree for proofs whose own source admits a loose step, found the salt-collision closed form in the GPV hash-and-sign telescope, computed the overcharge by hand, then proved the exact sum and carried it up the seven-step chain to the headline bound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, located the loose step and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gpv-hash-and-sign-salt-collision-sharp.json",
+    "reproduce": "pnp check research/submissions/gpv-hash-and-sign-salt-collision-sharp.json --lean"
+  }
+}
