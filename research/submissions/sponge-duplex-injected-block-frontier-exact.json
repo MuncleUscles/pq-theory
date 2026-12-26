@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: a duplex call leaks nothing for every injected block but one, where the optimal advantage is exactly (r-1)/(r*c)",
+  "claim": "One Lean theorem, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher, rung B3, on the duplex. A duplex call on N = r*c states, the rate of a state z being z/c and its capacity z%c, with the primitive idealised as a uniform function f. From a public start x the call gives s1 = f x and releases its rate; a block b is injected by overwriting the rate, and the rate of s2 = f (b*c + s1%c) is released. The observable is the pair of released rates, and the reference is ideal output, where that pair is uniform and independent. A function repeats a value only when its argument repeats one already asked, and the second argument equals x exactly when b is the start's own rate x/c and s1 shares the start's capacity, which happens with probability 1/c. So the law splits sharply by block, and the theorem proves both halves of that split, with the advantage inside the statement as the gap between two proved masses: (1) for every injected block the masses are normalised, c*r^2 in total; (2) for every block other than x/c, EVERY test whatsoever collects exactly the same mass as it does against ideal output, so that call leaks nothing at all - advantage exactly 0, not merely bounded; (3) for the block x/c, every test gains at most r*(r-1); and (4) the equality test on the two released rates collects r*(c-1) + r^2 against (5) its ideal mass c*r, a gain of exactly r*(r-1). So the optimal advantage is exactly (r-1)/(r*c) for one injected block out of r, attained by the equality test, and exactly 0 for the other r-1 blocks; the integer masses are those probabilities multiplied by c*r^2, so the statement stays in Nat. Locally verified in the pinned environment: Lean 4.36.0 exit 0, axioms propext and Quot.sound only, no sorry, no native_decide, no bv_decide, 1.2 s. Both halves were also confirmed by direct simulation of the model: the weight law and the optimum over every test, for every block, at (r,c,x) = (3,2,1), (2,3,4), (3,3,0), (4,2,7) and (2,2,2).",
+  "novelty": "The duplex results on this track compare one idealisation of the primitive with another. The credited PR #592 prices a two-call duplex distinguisher with a targeted inverse query, and the open PR #3321 computes, for a fixed-input duplex, the exact signed difference between the permutation and the function worlds and the test that maximises it. Neither asks what the duplex leaks against ideal output, and neither indexes the answer by the injected block. That index is the result here: the same call is exactly indistinguishable from ideal output for r-1 of the r blocks and leaks exactly (r-1)/(r*c) for the remaining one, the block equal to the start's own rate. The zero half is the part that has no counterpart in the lane, and it is proved as an identity for every test rather than as a bound. The mechanism is also specific to the function idealisation: the leak exists only because the overwritten rate can send the second query back to the start, which a permutation would answer with a fresh value and which cannot happen for any other block. Note also which test is optimal: here it is equality of the two released rates, where a permutation-world comparison makes inequality optimal, so the sign of the effect is reversed. Search 2026-12-24: GitHub PR search over this repository, open plus merged plus closed, for duplex random function, duplex distinguisher exact, overwrite duplex, duplex injected block, duplex leaks nothing, duplex rate overwrite distinguisher and duplex blind returns only the neighbours distinguished above; the slug is absent.",
+  "prior_art": [
+    {
+      "reference": "PR #3321, T2.5, fixed-input duplex over two calls: the best of all transcript tests and its exact advantage (open)",
+      "relationship": "The nearest neighbour: a two-call duplex with the optimum taken over all transcript tests. It measures the signed difference between the permutation world and the function world for a fixed absorbed block, and its optimal test accepts when the two rates differ. This result measures the function-world duplex against ideal output, indexes the answer by the injected block, and its optimal test accepts when the two rates agree. No value from it is used or reproved."
+    },
+    {
+      "reference": "PR #592, T2.5, exact optimal advantage of a two-call duplex distinguisher with one targeted inverse query (merged, credited)",
+      "relationship": "Also an exact duplex optimum, but with inverse access to the primitive and in the permutation setting. Here access is forward only, the primitive is a uniform function, and the reference is ideal output rather than another idealisation of the primitive."
+    },
+    {
+      "reference": "PR #513, Summit T2.5, exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes (merged, credited)",
+      "relationship": "The nearest credited optimality statement in the same idealisation, for aligned single-instance probes with one named test. The duplex with an injected block is a different construction, and the answer here is a dichotomy over blocks rather than a threshold."
+    }
+  ],
+  "research_direction": "Summit T2.5 (rung B3, sponge distinguishers): what a duplex call leaks against ideal output, block by injected block.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Drafted 2026-12-24 by asking which injected blocks a duplex call can leak through at all, rather than how much a fixed one leaks. The dichotomy was found by writing out when the overwritten rate sends the second query back to the start, then confirmed by direct simulation for every block at five settings before the Lean proof was written. GitHub PR search over this repository, open plus merged plus closed, for duplex random function, duplex distinguisher exact, overwrite duplex, duplex injected block, duplex leaks nothing, duplex rate overwrite distinguisher and duplex blind; nearest neighbours #3321, #592 and #513 read in full and distinguished in prior_art; the uncredited #1145 and #2108 on overwriting-duplex erasure and width are different objects; slug absent. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-duplex-injected-block-frontier-exact.json",
+    "reproduce": "pnp check research/submissions/sponge-duplex-injected-block-frontier-exact.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, posed the block-by-block question, found and derived the dichotomy, confirmed both halves numerically, and wrote and verified the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Classical ideal-function model: one uniform function on N = r*c states, one public start, one duplex call with one injected block, rate overwriting rather than XOR absorption, and a single-shot test on the pair of released rates. The reference is ideal output, a uniform independent pair. The bound at the leaking block is one-sided, real mass minus ideal mass, which is the usual advantage for a test that accepts; the zero-leak half is a two-sided identity. It does not cover adaptive block choice across several calls, longer duplex chains, XOR absorption, keyed or multi-user instances, quantum access, or a concrete Keccak-f[1600] instantiation, and it does not compare the optimum against the permutation-world figures of PR #592 or PR #3321, which are cited and not reproved. The law of the released pair is a hypothesis of the theorem, justified by the model in the docstring and confirmed by simulation, not derived inside Lean from a formalised probability space."
+}
