@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: coherent oracle index-mass preservation exact frontier - index projector commutes, no cross-index leakage (formal)",
+  "claim": "Stated over the pinned VCVio declarations Quantum.EmulatedOracle.coherent and Quantum.EmulatedOracle.indexProj (the coherent oracle of ePrint 2025/2166 section 4.1, U = sum_i |i><i| tensor U_i, and the index projector P_mass^(i)), for an emulated oracle E over finitely many ports and every port i. Contribution.t1_coherent_index_mass_preservation_exact_frontier proves exact index-mass preservation of a coherent call: E.indexProj i commutes with the coherent unitary E.coherent.U (), and E.indexProj i * E.coherent.U () * E.indexProj j = 0 for every j != i. Hence the index-i weight of every joint operator (the compressed trace of Quantum.EmulatedOracle.trace_conj_indexProj, the per-call quantity summed by Quantum.EmulatedOracle.totalMass) is preserved exactly by the call itself, and no amplitude leaks between distinct port indices: total-mass accounting per index is exact, with no cross-index error term to pay in the square-root hybrid bounds.",
+  "novelty": "New axis: commutation of the coherent step with the index projectors themselves. Upstream defines coherent/indexProj, proves the index projectors form a coherent index, their trace weights sum to the trace, and totalMass equals indexMass, but does not prove the coherent unitary commutes with indexProj or that off-diagonal index blocks vanish. The obstruction is exact: a single off-diagonal entry would move index mass between ports and break per-index total-mass accounting. Searches found no indexProj/totalMass slug, brick or PR; the merged transcript-commutation card concerns a classical transcript projector, and the index-mass budget card bounds aggregate masses, different axes.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio Quantum.EmulatedOracle.coherent, Quantum.EmulatedOracle.indexProj, Quantum.EmulatedOracle.trace_conj_indexProj, Quantum.EmulatedOracle.totalMass, Quantum.EmulatedOracle.isCoherentIndex_cohIndexProj (Quantum/Oracle/Emulated module, via VCVio.Quantum.VC.Unitaries).",
+      "relationship": "Upstream defines the coherent oracle and index projectors and proves trace-weight completeness and totalMass=indexMass; it does not prove commutation with the coherent unitary or off-diagonal vanishing proved here."
+    },
+    {
+      "reference": "ePrint 2025/2166 section 4.1 (emulated oracles, coherent index, Definitions 4.1/4.3 total query mass).",
+      "relationship": "Source of the coherent oracle and P_mass^(i); the exact per-call mass preservation here is formalised over the pinned VCVio declarations, not a restatement of the paper."
+    },
+    {
+      "reference": "Merged vcvio-coherent-classical-transcript-commutation-frontier and t1-qrom-index-mass-budget-frontier-exact cards on the research branch.",
+      "relationship": "Different axes: commutation with a classical transcript projector, and aggregate index-mass budget bounds; neither states indexProj commutation or cross-index vanishing for the coherent step."
+    }
+  ],
+  "research_direction": "Summit T1 multi-extractable vector commitments: coherent-index total-mass accounting for emulated oracles (ePrint 2025/2166 section 4.1).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on MuncleUscles/pq-theory: research-branch tree 1922 entries (indexproj/index-proj/mass-preservation/totalmass/total-mass slug hits 0; coherent hits only disagreement/transcript-commutation/graded-runtime cards, distinguished in prior_art), GitHub PR search indexProj (0), cohIndexProj (0), totalMass (0), blockDiagonal indexProj (0), mass preservation coherent (0)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-coherent-index-mass-preservation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.VC.Unitaries]: timeout 180 lake env lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]; pp.all of the root theorem 15,692B; pnp check syntax-pass, estimatedStatementBytes 1,590, rawSpecBytes 230, sourceBytes 2,492, diagnostics warnings []."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved exact index-mass preservation of the coherent oracle over the pinned Quantum.EmulatedOracle.coherent/indexProj declarations (commutation plus off-diagonal vanishing), and verified it locally."
+  },
+  "limitations": "Ports form a finite type with decidable equality, as in the coherent-index applications. The result is the per-call invariance of index mass; it does not by itself prove a total-mass bound or multi-extractability."
+}
