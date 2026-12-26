@@ -1,0 +1,35 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: the absorption threshold in the ArkLib large-alphabet barrier is logarithmic, not linear, and the implication is an equivalence",
+  "research_direction": "Large-alphabet list-decoding barrier: what threshold makes a fixed factor absorb into an exponential, and whether the pinned bound names it",
+  "claim": "FixedFactorAbsorbFrontier.fixed_factor_rpow_absorb_frontier states four laws in pinned constants only about fixed_factor_rpow_absorb (ArkLib@08dd9464, ListDecodability/Bounds/LargeAlphabet/Basic.lean:587), which concludes only that some m0 exists with K * 2^((g/2)*m) <= 2^(g*m) for every m >= m0, and whose proof takes m0 above 2*K/g. First, for 0 < K and 0 < g the inequality holds at a given m if and only if ceil(2 * (log K / log 2) / g) <= m, so the threshold is not merely sufficient: it is exactly the set of m where the inequality holds. Second, the same equivalence at the level of thresholds: the inequality holds for every m >= m0 if and only if ceil(2 * (log K / log 2) / g) <= m0, which makes that ceiling the least admissible threshold rather than one choice among many. Third, 2 * (log K / log 2) / g < 2 * K / g whenever 0 < K and 0 < g, so the threshold the proof uses is strictly larger than the true one, and the gap is exponential: the pinned threshold grows linearly in K where the true one grows with log K. Fourth, the pinned existential itself, derived from the second law, with m0 = 0 covering K = 0.",
+  "novelty": "The pinned statement and its proof lose two different things at once. The proof writes down a threshold by exists_nat_gt (2 * K / g) and the statement then hides even that behind an existential, so a consumer learns neither where the absorption starts nor that it ever stops failing below it; and the threshold written down is linear in K when the inequality is between two exponentials in m, where the honest answer is logarithmic. Making it an equivalence is what turns an improvement into a characterisation: the second law says the ceiling is the least threshold, so no sharper constant exists, which a one-directional bound can never establish. The gap is not a constant factor but a change of growth, and it is reached by the same elementary route the pinned proof already takes, splitting 2^(g*m) into two halves and comparing logarithms. The theorem has three named callers in LargeAlphabet/Barrier.lean, including robust_minimum_distance_barrier, so the threshold it fixes is the one those arguments start from. No merged or open pq-theory submission mentions fixed_factor_rpow_absorb, and the module itself has no hits.",
+  "limitations": "The laws are conditional on 0 < K, and the K = 0 case is handled only by the trivial threshold m0 = 0 in the fourth law, which is all the pinned statement needs there. The ceiling is least among natural-number thresholds; nothing is claimed about a real-valued threshold below it, and ceil of a real is the right notion only because the pinned statement quantifies m over the naturals. The improvement is in the threshold at which the absorption begins, not in the absorption inequality itself, which is the pinned one unchanged. The three callers in Barrier.lean are identified and the sharper threshold is available to them, but they are not restated here, because each reaches its own conclusion through further steps whose slack is a separate question, and one of them, robust_minimum_distance_barrier, is the subject of a different result of ours.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Source of fixed_factor_rpow_absorb and of the large-alphabet barrier arguments that consume it; the statement uses only Mathlib and the pinned hypotheses of that theorem."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept the pinned ArkLib tree for public theorems whose statement is an existential while their proof writes the witness down, found the fixed-factor absorption threshold, computed the exact threshold by comparing logarithms, and proved the implication reversible in both the pointwise and the threshold form."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the hidden witness, computed the exact logarithmic threshold and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-fixed-factor-absorb-log-threshold.json",
+    "reproduce": "pnp check research/submissions/arklib-fixed-factor-absorb-log-threshold.json --lean"
+  }
+}
