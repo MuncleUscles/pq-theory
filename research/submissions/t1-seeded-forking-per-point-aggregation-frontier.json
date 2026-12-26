@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: seeded-forking per-point aggregation frontier - fork success at least sum over fork points of p_s^2 - p_s/h, canonical acc^2/q - acc/h recovered by…",
+  "claim": "T1SeededFork.frontier over VCVio OracleComp.seededFork: for a QROM adversary main, query budget qb, fork oracle i and fork-index selector cf, writing p s = Pr[cf main = some s], h = |spec.Range i|, q = qb i + 1: (1) sum_s (p s^2 - p s / h) <= Pr[seededFork main qb js i cf isSome]; (2) (sum_s p s) * ((sum_s p s)/q - h^-1) <= sum_s (p s^2 - p s / h); (3) (sum_s p s)^2/q - (sum_s p s)/h <= sum_s (p s^2 - p s / h); (4) sum_s p s <= 1; (5) per fork point s, p s^2 - p s / h <= Pr[seededFork returns a pair whose first component has cf = some s]. Hence the exact aggregation frontier for the Bellare-Neven seeded fork is the per-point sum, strictly stronger than the canonical acc^2/q - acc/h whenever the fork-index distribution is skewed.",
+  "novelty": "Baseline VCVio SeededFork records the per-point bound (le_prEvent_seededFork) and the aggregated canonical bound acc^2/q - acc/h (le_prEvent_isSome_seededFork_sq), but never states the intermediate per-point sum bound on fork success, nor the chain canonical = product form <= per-point sum <= fork success. This candidate proves that chain: summing the per-point bounds over selector fibers (sum_prEvent_option_map_eq_some_le_isSome) gives (1), and divided Cauchy-Schwarz (ENNReal.mul_tsub_inv_le_sum_sq_sub_div) gives (2)-(3), so the canonical bound is exactly the flat-distribution relaxation of the per-point frontier. GitHub API 2026-12-25 in MuncleUscles/pq-theory: seededFork=0 PRs; forking lemma=4 (closed #1984 accepting-row frontier, #1097 Fiat-Shamir forking - different statements, no seededFork). Local merged submissions/artifacts grep seededFork=0.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp.le_prEvent_seededFork / le_prEvent_isSome_seededFork_sq (CryptoFoundations/SeededFork.lean)",
+      "relationship": "Baseline per-point bound and canonical aggregated acc^2/q - acc/h bound. This candidate proves the stronger per-point sum bound on fork success and the exact chain from canonical form through product form to per-point sum, neither stated in baseline."
+    },
+    {
+      "reference": "Closed pq-theory #1984 forking-lemma accepting-row exact frontier; #1097 exact finite Fiat-Shamir forking frontier",
+      "relationship": "Forking bounds for other formalizations (accepting rows / Fiat-Shamir). Neither mentions seededFork or the per-point aggregation sum for the Bellare-Neven seeded construction."
+    }
+  ],
+  "research_direction": "Summit T1 QROM forking/extraction: exact aggregation frontier of the Bellare-Neven seeded fork",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Local pq-theory-research submissions+artifacts grep seededFork = 0. GitHub API 2026-12-25 repo MuncleUscles/pq-theory is:pr: 'seededFork'=0, 'forking lemma'=4 (closed #1984 accepting-row, #1097 Fiat-Shamir forking; different statements). Avoided families checked same day: collision flip-set closed #1648, uniqueDecodingRadius closed #2427/#2475, reciprocalWord closed #2238, checkedReadProjector closed #2066/#2255, oracle disagreement open #3501 + closed #2345/#2777, partition-connected open #3551 + closed #2875, sequentialize closed #2806/#2809, classical projective reads closed #2725."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-seeded-forking-per-point-aggregation-frontier.json",
+    "reproduce": "Assembled Lean 4.36.0: import VCVio.CryptoFoundations.SeededFork (real olean built in state/work/pq-verify/ArkLib lake env, VCVio checkout from ArkLib@08dd9464 manifest) prepended to source plus #print axioms; lake env lean --trust=0 exits 0, axioms propext/Classical.choice/Quot.sound. Re-verify with pnp check --lean at sign time under current pin; sign-time dedup re-scan required (checklist 16)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7EB480005AeA8015fFA3C425Ceb0a3713cB38d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-ledger and open/merged PR deduplication (seededFork rescan 2026-12-26: 0 open); wrote and locally verified the Lean 4.36 proof with real VCVio olean (assembled lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound), and prepared this submission with AI assistance."
+  },
+  "limitations": "Same hypotheses as baseline forking bound: uniform answer measure, unifSpec sub-spec inclusions, finite challenge range at the fork oracle. The per-point sum is a lower bound on fork success, not an equality; strictness over the canonical form is via the Cauchy step and is not quantified as an equality case here."
+}
