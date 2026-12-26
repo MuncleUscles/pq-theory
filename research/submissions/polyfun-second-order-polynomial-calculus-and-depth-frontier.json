@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "PolyFun's second-order polynomials: the substitution laws, the oracle-depth growth frontier, and which monotonicity hypothesis is real",
+  "claim": "Contribution.result proves nine statements about pinned PolyFun@ecbda703 objects (Complexity.SecondOrderPolynomial with its eval, comp, reindex, subst and MonotoneLengths), the Kapron-Cook syntax of resource bounds for adaptive oracle computations. (1) to (4) are the substitution calculus: comp is associative with input as a two-sided unit, substitution distributes over comp, substitution is associative, the family of symbols sent to oracle i input is its unit, and relabelling is the substitution that sends each symbol to the image symbol applied to the input. Composing two resource contracts is therefore associative and unital, which is what the pinned docstring asks of subst and does not prove. (5) is a growth bound: for every polynomial there is a number k, depending on the syntax alone and not on the environment, such that for every length environment dominated by a monotone g with m at most g m, evaluation at input length n is at most the k-fold iterate of m -> (g m + 1) * (g m + 1) at n. (6) and (7) are the frontier of that count: the tower of k oracle symbols over the input evaluates to exactly the k-fold iterate of the interface's length function, and for every k the monotone environment m -> m + 1 makes every iterate of index below k strictly smaller than the tower's value at every input length, so no smaller iteration count can bound depth k. (8) the pinned monotonicity hypothesis may be moved: if the smaller environment is monotone and is dominated pointwise by the larger one, evaluation is still monotone, which the pinned library states only for a monotone larger environment. (9) some monotonicity is necessary: two environments over one interface, ordered pointwise and neither monotone, for which the nested polynomial oracle (oracle input) evaluates to 7 under the smaller environment and 0 under the larger one.",
+  "novelty": "No credited record names Complexity.SecondOrderPolynomial, and none imports PolyFun at all, though the library is pinned in the baseline and VCVio's own query-cost tracking depends on it. The pinned module proves eval_comp, eval_reindex, eval_subst, eval_monotone and eval_mono_lengths, so the evaluation homomorphisms are in place, but it proves no equation between the operations themselves: comp associativity, subst associativity and the units are all absent, which leaves contract composition without the law it needs. Nothing in the module bounds growth, so nothing connects a bound's oracle nesting to the number of times the length function has to be applied, and nothing says whether the monotonicity hypothesis of eval_mono_lengths is needed on the larger environment, the smaller one, or at all. The credited parallel-QROM records on this track bound query depth inside VCVio's cost accounting; this record works one level lower, on the syntax of the bounds those accounts are stated in.",
+  "limitations": "The growth bound is a domination result, not an exact count: the step function m -> (g m + 1) * (g m + 1) is generous, so clause (5) says only that some fixed number of iterations suffices, and the sharpness in clauses (6) and (7) is sharpness of the iteration count for the oracle tower under the length function itself, not of that step function's constant. The bundled statement fixes its types at Type, although the lemmas behind it are universe-polymorphic, and clause (9) is a single counterexample over one interface rather than a classification of the environments where monotonicity fails.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/PolyFun/blob/ecbda703308f84f08f5c3532abe8d136f025a652/PolyFun/Complexity/SecondOrderPolynomial.lean",
+      "relationship": "The pinned module this record builds on. It defines the syntax, evaluation, comp, reindex, subst and MonotoneLengths and proves the evaluation homomorphisms and the two monotonicity statements, and it states in its own docstring that subst is the operation needed when an open interface is implemented by a resource contract, without proving the laws that make such composition well behaved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/parallel-qrom-maxdepth-adaptive-reprogramming-mtcr.json",
+      "relationship": "Credited Summit T1 work bounding adaptive query depth in the parallel QROM, stated inside VCVio's cost accounting. It bounds the number of queries a reduction makes; this record bounds how far the resource expressions those accounts are written in can grow, so the two sit at different levels of the same cost model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t5-determined-by-agreement-threshold-interleaving-frontier.json",
+      "relationship": "Credited example of the hypothesis-frontier form used in clauses (8) and (9): a pinned hypothesis is classified rather than assumed. The subject matter is unrelated, being Reed-Solomon agreement, and it is cited only for the form of the question."
+    }
+  ],
+  "research_direction": "Summit T1 cost model: the substitution calculus of second-order resource bounds and the oracle-depth frontier of their growth",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A survey of which pinned libraries the credited corpus uses showed PolyFun at zero records against 132 for ArkLib and 257 for VCVio, although PolyFun is pinned and VCVio's query-cost tracking imports it. Reading its complexity module showed the operations had evaluation lemmas but no equations between themselves, no growth bound, and an unexamined monotonicity hypothesis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/polyfun-second-order-polynomial-calculus-and-depth-frontier.json",
+    "reproduce": "Lean 4.36.0 against the pinned Policy v7 stack, Mathlib@fc4f59e5 and PolyFun@ecbda703: lake env lean --trust=0 exits 0 on the bundle, whose only import is PolyFun.Complexity.SecondOrderPolynomial. #print axioms Contribution.result reports propext, Classical.choice and Quot.sound only, with no sorry, decide, native_decide or bv_decide, and the file elaborates in under a second. Equivalently run pnp check research/submissions/polyfun-second-order-polynomial-calculus-and-depth-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the unused pinned library, read its complexity module, proved the five substitution laws it lacks, worked out and proved the iterate domination bound with the iteration count depending on the syntax alone, proved the oracle tower evaluates to the exact iterate and that no shorter iterate bounds it, and settled the monotonicity hypothesis by moving it to the smaller environment and giving the counterexample for dropping it."
+  }
+}
