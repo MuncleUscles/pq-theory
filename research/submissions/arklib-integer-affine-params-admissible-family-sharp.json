@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib IntegerAffineParams is inhabited: the family (n, 1, n, m, 1, n-1) is admissible iff n >= 5, interpolation counts equal at n = 4 (formal)",
+  "research_direction": "T5 affine combiner: whether ArkLib's IntegerAffineParams, the hypothesis of the integer affine MCA count, is satisfiable at all",
+  "claim": "AffineAdmissible.integerAffineParams_family proves, over ArkLib@08dd9464 and with no candidate-defined declarations in its statement, that for every n >= 5 and every m >= 1 the tuple (n, 1, n, m, 1, n-1) satisfies ReedSolomon.IntegerAffineParams. Two companion theorems give both interpolation counts in closed form on the family: interpolationUnknowns 1 n m 1 = 3*(m*n) - 4 and interpolationEquations n 1 n m 1 = 3*(m*n) - n, so the interpolation surplus is exactly n - 4 and equations_lt_unknowns holds iff n >= 5 (equations_lt_unknowns_iff). The threshold is sharp in the strongest sense: equations_eq_unknowns_at_four proves the two counts are equal at n = 4 for every multiplicity, so admissibility fails there by exactly nothing rather than by a margin. Axiom-clean (propext, Classical.choice, Quot.sound).",
+  "novelty": "ArkLib states every bound of the affine combiner layer under the hypothesis IntegerAffineParams: card_interleavedAffineExceptional_le_integerAffineCount, interleavedAffineMcaError_le_integerAffineCount, IntegerAffineParams.surplus and IntegerAffineParams.toFreeThresholdParams all consume one. No theorem, example or instance in the library ever constructs one. The field equations_lt_unknowns occurs exactly twice in the whole tree, at its declaration and at a single consumer, and the only other mention of the structure is a DecidablePred instance. Until the class is shown to be inhabited, those bounds are conditional on a hypothesis of unknown satisfiability. This record settles it with an explicit two-parameter family rather than a single tuple, and locates the exact boundary. Lean 4.36.0 against ArkLib@08dd9464. Adm.lean elaborates with exit 0 and no warnings. #print axioms reports [propext, Classical.choice, Quot.sound] for integerAffineParams_family, equations_lt_unknowns_iff and equations_eq_unknowns_at_four, with no sorryAx. A control file that instantiates the family at n = 4 fails to elaborate (exit 1) because 5 <= 4 is unprovable, confirming the threshold hypothesis is load-bearing and the statement is not vacuous. The family was found by exhaustive numerical search over the parameter box, which returned 9578322 admissible tuples with smallest domain size n = 5. That no declaration constructs an IntegerAffineParams was checked with the elaborator rather than by text search: a run_cmd probe over the environment of AffineCombiner.IntegerParams, listing every declaration in the ReedSolomon namespace whose conclusion is headed by the structure, reports exactly one, the structure constructor IntegerAffineParams.mk. The same probe reports exactly ReedSolomon.AffineParams.mk for the real-valued sibling.",
+  "limitations": "The family fixes degree bound d = 1, agreement threshold A = n, budget D = 1 and persistence threshold B = n-1; the multiplicity m and the domain size n are free. It does not characterize admissibility for general (d, A, D, B), and it makes no claim about the value of the integer affine count, the nonpersistent term, or any MCA error bound built on these parameters. Sharpness is sharpness in n along this family: n = 4 gives equality of the two counts, and the record does not determine the frontier in the other four parameters. A single admissible tuple is decidable by the library's own DecidablePred instance; the content here is the infinite family and the exact threshold, not the existence of one witness. It is also not the surplus criterion of our PR 3774: that record bounds the raw supports in the untruncated regime and reaches no admissibility statement, while this one works through the floor-divided budget and discharges the structure. Neither subsumes the other, and this record reuses no statement of it.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/IntegerParams.lean",
+      "relationship": "Defines integerRootBudget, interpolationUnknowns, interpolationEquations and the structure IntegerAffineParams whose field equations_lt_unknowns this record discharges, together with integerAffineParams_iff and the DecidablePred instance used to reduce the structure to its eight conjuncts. Nothing in this file or anywhere else in the library constructs an IntegerAffineParams; this record supplies the first family of instances."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/AffineCombiner/IntegerCount.lean",
+      "relationship": "Proves card_interleavedAffineExceptional_le_integerAffineCount and interleavedAffineMcaError_le_integerAffineCount, both stated under IntegerAffineParams. These are the results whose non-vacuity follows from this record: before it, no parameter tuple was known to satisfy their hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3774 (same account; t5-symbolic-interpolation-integer-surplus-criterion)",
+      "relationship": "Our own neighbouring record, PR 3774, and the closest work to this one. It compares the raw supports, card (range n product constraintSupport m dz) against card (monomialSupport k dx dy dz), giving a sufficient polynomial criterion under hypotheses that make every row budget untruncated, and states that it uses no division and no truncated subtraction. This record works on the derived counts interpolationEquations and interpolationUnknowns, whose budget integerRootBudget d A m D = min D ((m*A - D - 1) / d) carries exactly the floor division and truncated subtraction that one excludes, and concludes in IntegerAffineParams, the admissibility structure that record does not mention. The regimes are complementary: 3774 records that its criterion says nothing once its hypotheses fail, which is the small-budget regime, and the family proved here sits at D = 1, the smallest budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3682 (arklib-integer-root-budget-exact-frontier, in research/submissions at the live tip)",
+      "relationship": "That record characterizes ReedSolomon.integerRootBudget alone, and its limitations state that no claim is made about interpolationUnknowns, interpolationEquations or IntegerAffineParams admissibility beyond the 1 <= M threshold. This record takes up exactly the territory that one disclaims, and reuses none of its statements: the only overlap is the value of the root budget on the family, which is computed here directly."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-integer-affine-params-admissible-family-sharp.json",
+    "reproduce": "Place Adm.lean in a checkout of ArkLib at commit 08dd9464aa25b80202f3877103676d59f24aa013, set LEAN_PATH to the package's build directory and those of its dependencies, and run lean Adm.lean; it exits 0. Append the three #print axioms lines to see the axiom set. For the control, re-elaborate the same file with the hypothesis 5 <= n instantiated at n = 4: it fails."
+  },
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screen of 2026-12-26 against a freshly cloned research branch (943ef79, 935 submissions) and live GitHub search. IntegerAffineParams returns one record, arklib-integer-root-budget-exact-frontier, whose Lean source contains the identifier nowhere and whose limitations state that no claim is made about IntegerAffineParams admissibility beyond the 1 <= M threshold. A widened run_cmd probe, which catches theorems concluding in an existential, confirms no declaration inhabits the structure."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof by AI agent operated by the account holder."
+  }
+}
