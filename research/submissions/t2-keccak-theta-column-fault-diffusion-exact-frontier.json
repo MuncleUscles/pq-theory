@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak theta column-fault diffusion exact frontier - column flip hits three columns, adjacent pair cancels inside (formal)",
+  "claim": "Exact theta fault-diffusion frontier for Keccak-f on the T2 differential ladder, stated only with pinned-baseline constants (Fin 5 lanes, ZMod 2, Finset sums) for any theta layer f satisfying the Keccak theta equation f x i t = x i t plus the column parities of columns i-1 and i+1. (1) Column fault: flipping every lane of column j changes the theta output exactly in columns j-1, j and j+1, at every row, and nowhere else, so a column fault is never hidden and never spreads beyond the three neighbouring columns. (2) Single-lane fault: flipping one lane (j,u) changes the output exactly in all rows of columns j-1 and j+1 together with the flipped lane itself, the exact one-lane differential support through theta. (3) Adjacent-pair cancellation: flipping both columns j and j+1 changes the output exactly in the two outer columns j-1 and j+2; inside both flipped columns the direct flip and the parity flip cancel, so the fault pair hides from its own columns and leaks only outward. (4) No hiding: it is false that a column flip can leave every theta output lane unchanged. Together these give the exact support frontier that differential trail weight bounds through the Keccak theta step must respect.",
+  "novelty": "Theta column-fault, single-lane fault and adjacent column-pair cancellation supports as one exact classification have no matching credited brick found in the three-way search recorded in provenance. The nearest Keccak results classify chi-layer fault masking, chi differential and arrival-delay behaviour, and theta-inverse single-bit weight; none states the theta support frontier: three-column spread for a column flip, neighbouring-columns-plus-lane support for a single-lane flip, and exact inner cancellation with outer-only leakage for an adjacent column pair. The new step is that support classification, which bounds how any differential trail can propagate through the theta step of Keccak-f.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#3612 T2 Keccak chi single-bit fault masking exact frontier (entry-rejected, statement over 32KB)",
+      "relationship": "That classified fault masking through the nonlinear chi layer. Here the layer is theta, the fault models are column, single-lane and adjacent column-pair flips, and the statement carries no Function.update re-inlining."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory bricks theta-inverse single-bit weight (nearest brick in gate search)",
+      "relationship": "Theta-inverse weight bounds concern preimages under the inverse theta map. Here forward theta fault propagation supports are classified exactly, including adjacent-pair inner cancellation."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving chi arrival-delay and chi differential frontier results (credited family)",
+      "relationship": "Those are circuit AND-gate and chi differential results on the keccak-proving track. Here the object is the theta parity-diffusion step on the pq-theory T2 differential-trail ladder, with exact output supports rather than gate counts."
+    },
+    {
+      "reference": "FIPS 202 SHA-3 Standard: Keccak theta step definition",
+      "relationship": "FIPS 202 defines theta as XOR with neighbouring column parities. The fault-support classification of that definition is the new formal content."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trails: exact theta fault-diffusion support, column and single-lane spread, adjacent-pair cancellation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only Fin, ZMod 2 and Finset sums. No self-defined constants and no Function.update appear in the statement; a fault is quantified by its lane-wise flip equation.",
+        "priority_evidence": "pq-theory Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202 SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines the Keccak-f theta step as XOR of each lane with the parities of the two neighbouring columns, the equation quantified in the statement.",
+        "priority_evidence": "FIPS 202 Keccak-p round function, theta step definition."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-26 via gate.py full-network three-way check (credited ledger verbatim, bricks index, open+merged PR titles/theorem names) with keywords keccak theta fault diffusion, theta column fault, theta differential support, adjacent column cancellation keccak; see gate-theory17-20261226.json for nearest neighbours. Avoided chi fault masking (#3612 entry-rejected), sponge capacity (#3616 merit-rejected), walsh/hypercontractivity/integral-cube/poseidon2 families already decided."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-column-fault-diffusion-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Data.ZMod.Basic, Mathlib.Algebra.BigOperators.Group.Finset.Basic and Mathlib.Tactic.Ring (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms ThetaFault.result lists only propext, Classical.choice and Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is one Keccak theta step over Fin 5 columns and rows with ZMod 2 lanes, quantified by its defining equation; it does not claim a multi-round differential trail weight bound, a chi-layer analysis, or security of a specific Keccak parameter set. Faults are exact lane flips of a whole column, one lane, or an adjacent column pair, and the supports are exact for those three fault shapes."
+}
