@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ProximityGap.GrandChallenges",
+    "Mathlib.Tactic"
+  ],
+  "source": "namespace Contribution\n\nopen ProximityGap\n\ntheorem result {ι : Type} [Fintype ι] :\n    (∀ j : Fin 4, ProximityGap.prizeDimension (ι := ι) j *\n        ProximityGap.prizeDenominator j = Fintype.card ι) ↔\n      16 ∣ Fintype.card ι := by\n  constructor\n  · intro h\n    have h3 := h ⟨3, by norm_num⟩\n    unfold prizeDimension prizeDenominator at h3\n    simp only [] at h3\n    norm_num at h3\n    exact ⟨Fintype.card ι / 16, by rw [mul_comm]; exact h3.symm⟩\n  · intro h j\n    unfold prizeDimension prizeDenominator\n    have hdvd : 2 ^ (j.val + 1) ∣ Fintype.card ι := by\n      apply dvd_trans _ h\n      show 2 ^ (j.val + 1) ∣ 2 ^ 4\n      exact Nat.pow_dvd_pow 2 (by have := j.isLt; omega)\n    exact Nat.div_mul_cancel hdvd\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
