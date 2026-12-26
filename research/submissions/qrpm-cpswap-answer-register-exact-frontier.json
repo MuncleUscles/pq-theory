@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrpm-cpswap-answer-register-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent Lean checker on the artifact bundle; proof body locally verified with Lean 4.36.0 lean --trust=0 exit 0 against VCVio at the pinned Wave 2 stack (27feb655 plus VCVio#1547, which supplies VCVio.Quantum.Oracle.Permutation.Commutator and the cpSwapForward/cpSwapInverse swap-register oracle), axioms exactly propext, Classical.choice, Quot.sound, no sorry/native_decide/bv_decide, stderr 0 bytes. Anchor import VCVio.Quantum.Oracle.Permutation.Commutator is the exact import of merged qrpm-perm-commutator-bound and t1-perm-oracle-pinch-commutator-constant-frontier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: exact answer-register distribution of one complete swap-register compressed-permutation query (cpSwapForward and cpSwapInverse) on an arbitrary basis PermDatabase D. With h=D.erase x, u=|h.UnusedOut|>=1 and q(z)=1/u (empty cell) or (delta_{D x,z}-1/u)^2 (occupied cell) for unused z and 0 for used z: from input register none the output is some z with mass q(z) and none with mass 0 (empty) or 1/u (occupied); from input some z0 the output is none with mass q(z0), some z0 with mass 1-q(z0), and every other some z with mass 0; inverse port identical via D.symm. Proof: entry formula, unitarity of compressPermAt collapsing the coherent intermediate sum to fibre terms, fibre parametrization by unused outputs."
+  },
+  "title": "Summit T1 QRPM cpSwap answer register: exact mass q(z)=1/u vs (delta-1/u)^2, retention 1-q(z0) (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library theorems, including Wave 2 VCVio#1547 QROM/QRPM permutation commutator and extractable-binding territory (objective enumeration). Let S be a finite type and D an arbitrary basis partial-permutation database (Quantum.PermDatabase S). For one complete forward swap-register query Quantum.cpSwapForward at input x with input answer register a in Option S, write h=D.erase x and u=|h.UnusedOut| (u>=1), and define q(z)=0 if z is already in the image of h, q(z)=1/u if z is unused and the cell D.1 x is empty, and q(z)=(delta_{D.1 x,z}-1/u)^2 if z is unused and the cell is occupied. Then the exact output answer-register distribution is: from a=none, output some z has mass q(z) for every z and output none has mass 0 for an empty cell and 1/u for an occupied cell; from a=some z0, output none has mass q(z0), output some z0 has mass 1-q(z0), and output some z for z!=z0 has mass 0. The same law holds for one complete inverse query Quantum.cpSwapInverse at y, with h, u, q and the cell read off D.symm. This is the exact one-query answer kernel of the Carolan-Majenz swap-register compressed permutation oracle on arbitrary databases, the quantity governing answer leakage and extraction mass in QRPM commutator/extractable-binding arguments.",
+  "novelty": "First exact answer-register kernel for a complete swap-register compressed-permutation query on an arbitrary basis database: the mass of an unused output z is 1/u from an empty cell versus (delta-1/u)^2 from an occupied cell, used outputs carry exactly 0, and a populated input register some z0 is retained with the complementary mass 1-q(z0) while every other populated output is impossible. The coherent intermediate-database sum collapses by unitarity of compressPermAt to fibre terms over h=D.erase x, so this is not a one-cell compression identity, not the database-size transition kernel (which sums the answer register out), and not a commutator-norm bound.",
+  "prior_art": [
+    {
+      "reference": "qrpm-cpperm-database-size-transition-exact-frontier (pq-theory, in judging)",
+      "relationship": "Complete additive cpPermForward/cpPermInverse query on arbitrary D: exact database-size masses 1/u vs (u-1)/u^2, support {d,d+1}, saturation iff u=1, answer register summed out. Here the swap-register oracle cpSwapForward/cpSwapInverse (different operator, Option S register) and the exact answer-register distribution q(z) / 1-q(z0) with used outputs exactly 0. Different operator, register type, metric and values; no shared cell."
+    },
+    {
+      "reference": "cm26 two-query laws of the CM26 compressed permutation oracle (merged pq-theory #2167)",
+      "relationship": "Two-query forward-inverse round-trip and distinct-input collision probabilities from the empty database for the additive oracle. Here one complete swap query, arbitrary D and arbitrary input register, exact full answer distribution in each direction separately."
+    },
+    {
+      "reference": "t1-perm-oracle-pinch-commutator-constant-frontier / qrpm-perm-commutator-bound (merged pq-theory)",
+      "relationship": "Commutator/pinching norm constants for the permutation oracle. Here the exact answer kernel that extraction and commutator arguments consume; different metric (answer mass vs operator norm)."
+    },
+    {
+      "reference": "basis-read-kraus-gram-frontier (merged pq-theory)",
+      "relationship": "Gram entries and diagonal answer probabilities of function-oracle compressedBasisReadBlock Kraus blocks. Here permutation database, swap-register complete query, exact distribution over Option S outputs including retention mass 1-q(z0); different oracle and object."
+    }
+  ],
+  "research_direction": "Summit T1 QRPM compressed-permutation oracle library: exact one-query answer kernels for extraction, commutator and extractable-binding bounds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Ladder mapping vs live fresh13 objective verbatim: Summit T1 includes reusable compressed-oracle library theorems and Wave 2 VCVio#1547 QROM/QRPM permutation commutator, extractable-binding bounds. Anchor: merged qrpm-perm-commutator-bound imports exactly [VCVio.Quantum.Oracle.Permutation.Commutator]; merged t1-perm-oracle-pinch-commutator-constant-frontier imports the same module first and uses cpPermForward/cpPermInverse/compressPermAt/UnusedOut; the swap-register cpSwapForward/cpSwapInverse live in the same pinned Compressed module re-exported by Commutator. Derivation checked independently before formalizing: compressPermAt is block-diagonal over h=D.erase x with cell amplitudes 0, 1/sqrt(u), delta-1/u on Option h.UnusedOut; the swap table oracle selects exactly the intermediate fibre element whose cell content swaps the input register to the output value, and unitarity of compressPermAt collapses the output-database sum to the squared fibre amplitudes q(z), with retention 1-q(z0) by total mass 1; inverse reduces via D.symm. Dedup 2026-12-26: local novelty index tokens cpswap/swap/register/answer/distribution top hits are unrelated merged cards; GitHub pq-theory PR searches cpSwapOracle=0, qrpm-cpswap-answer-register-exact-frontier=0, swap register compressed permutation answer=0."
+  },
+  "limitations": "Exact one-query answer kernel for basis databases and a single complete forward or inverse swap query; it does not by itself bound multi-query answer leakage, commutator norms, or extraction error, and the output database distribution is summed out. The q(z) dichotomy is a statement about this kernel, not about oracle indistinguishability."
+}
