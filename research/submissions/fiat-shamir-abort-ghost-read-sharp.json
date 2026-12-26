@@ -1,0 +1,39 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Fiat-Shamir with aborts: the ghost-read charge at the read budget its own atom proves, not one more",
+  "research_direction": "EUF-CMA of the Fiat-Shamir-with-aborts transform: the read/reject coincidence charge of the CMA-to-NMA reduction, VCVio CryptoFoundations/FiatShamir/WithAbort",
+  "claim": "GhostReadSharp.prEvent_ghostRead_bad_le_sharp proves, over the pinned VCVio@27feb655 definitions and with no candidate-defined declarations in its statement, that the probability that the adversary ever reads a point programmed by a rejected signing attempt in the ghost-hybrid run is at most ENNReal.ofReal (qS * qH * eps / (1 - p_abort)), under exactly the hypotheses of the pinned prEvent_ghostRead_bad_le, which states the same bound with (qH + 1) in place of qH. The artifact carries the whole chain at the sharp constant: readRecord_expected_coincidences_le_bounded_sharp and readRecord_expected_coincidences_le_sharp for the expected coincidence count, prEvent_ghostBlindImpl_bad_le_bounded_sharp and prEvent_ghostBlindImpl_bad_le_sharp for the ghost-blind run, and the two ghost-read forms. It also prices the consequence for the headline loss: cmaToNmaLoss_overcharge proves that the pinned cmaToNmaLoss qS qH eps p zeta_zk delta equals the same expression with its first term at 2 * qS * qH * eps / (1 - p) plus exactly 2 * qS * eps / (1 - p), the two ghost-read hops being where the extra unit of read budget is charged.",
+  "novelty": "The pinned atom proves the sharp constant and then adds one. readRecord_expected_pairs_le_of_guess bounds the expected pair count by ENNReal.ofReal eps * qH * (the expected attempt count), the deterministic read-length bound of the carrier, and readRecord_expected_coincidences_le_bounded (ReadRecordBound.lean:227) then opens its chain with a gcongr step whose only content is le_self_add, replacing qH by qH + 1; its own source comment calls this the loose weakening of the deterministic read-length bound qH. Every statement above it carries the weakened constant: readRecord_expected_coincidences_le, prEvent_ghostBlindImpl_bad_le_bounded, prEvent_ghostBlindImpl_bad_le, prEvent_ghostRead_bad_le_bounded, prEvent_ghostRead_bad_le, and through HopLemmas the first term of cmaToNmaLoss and cmaToNmaLossBounded. The loss docstring explains the qH + 1 as accounting for a final verification query, but that is not where this chain gets it: the hop is applied at the adversary-supplied budget of FiatShamir.signHashQueryBound for adv.main, and the extra unit enters only at the le_self_add step. Nothing pinned states the hop at the rate its own atom proves.",
+  "limitations": "This sharpens one of the four terms of the CMA-to-NMA loss and does not touch the signing-commitment collision term, the simulator-gluing term or the bad-key term, nor the 1/(1 - p_abort) factor that the geometric sum is relaxed to. The headline theorem itself is not restated: cmaToNmaLoss and cmaToNmaLossBounded are pinned definitions that fix the first term at 2 * qS * (qH + 1) * eps, so carrying the sharp hop into the headline bound would require re-running the hop lemmas of HopLemmas.lean, which this artifact does not do; cmaToNmaLoss_overcharge prices that gap rather than closing it. The improvement is the factor qH / (qH + 1) on one term, so it matters most at small read budgets, and at qH = 0 it removes the term entirely where the pinned bound still charges qS * eps / (1 - p_abort). Nothing is claimed about the optimality of the pair-counting argument that supplies the atom.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/FiatShamir/WithAbort/Security/ReadRecordBound.lean (readRecord_expected_pairs_le_of_guess, readRecord_expected_coincidences_le_bounded, readRecord_expected_coincidences_le, prEvent_ghostBlindImpl_bad_le, prEvent_ghostRead_bad_le) and Security/Loss.lean (cmaToNmaLoss, cmaToNmaLossBounded)",
+      "relationship": "Pinned source of every definition in the statement, of the atom that proves the sharp constant and of the le_self_add step this result removes; each sharp theorem follows the pinned proof of its counterpart with that step dropped."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean and Sigma/Fork.lean",
+      "relationship": "The qH + 1 appearing there is genuine, being the forkable-slot count Fin (qH + 1) of the replay-forking argument for the wrapped adversary; it is a different constant from the read-budget bump sharpened here, and is untouched."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened the pinned VCVio tree for proofs whose own source admits a loose step, found the read-length bump in the Fiat-Shamir-with-aborts coincidence atom, traced the weakened constant up through the ghost-blind and ghost-read hops into the CMA-to-NMA loss, re-proved the chain in Lean without the bump and computed the resulting overcharge exactly."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, located the loose step and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fiat-shamir-abort-ghost-read-sharp.json",
+    "reproduce": "pnp check research/submissions/fiat-shamir-abort-ghost-read-sharp.json --lean"
+  }
+}
