@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact closed form of the cached multi-checkpoint error numerator for every initial cache size (formal)",
+  "claim": "What is proved: for all natural nodeBudget, checkpointCount, verifierOverhead, remaining, cached, the pinned VCVio multiCheckpointErrorNumerator equals remaining*cached + remaining.choose 2 + min nodeBudget (2*(cached+remaining)+checkpointCount) * (remaining+verifierOverhead). Why it matters: downstream multi-checkpoint extractability bounds (InitializedBound at positive terminal cache; SequentialBound/PhaseBound phase pricing) currently carry this numerator as an unexpanded finite supremum; the closed form prices it exactly, and the auxiliary identity shows separately maximizing the target term at full node budget overcharges by exactly (nodeBudget - min nodeBudget (2*(cached+remaining)+checkpointCount)) * (remaining+verifierOverhead), strictly iff remaining+verifierOverhead > 0 and 2*(cached+remaining)+checkpointCount < nodeBudget. Hypotheses are vacuous (all parameters, e.g. all zero). Not covered: the probability bound itself, adaptive checkpoint schedules, or any improvement of the upstream error model.",
+  "novelty": "First closed form of the general cached multi-checkpoint error numerator: for all nodeBudget, checkpointCount, verifierOverhead, remaining and cached, multiCheckpointErrorNumerator equals remaining*cached + C(remaining,2) + min nodeBudget (2*(cached+remaining)+checkpointCount) * (remaining+verifierOverhead), i.e. the finite supremum over prefixMisses <= remaining is attained at the full remaining budget. Merged #3269 computes only the empty-cache ROM specialization (cached = 0) and its limitations explicitly leave the numerator's internal slack untouched; it does not imply the cached formula, since the cache-collision term m*cached and the support cap both shift with cached. Upstream Potential.lean defines the numerator as a supremum with no closed form, while InitializedBound charges it at positive terminalCached and SequentialBound/PhaseBound price phases by it. Auxiliary: exact overcharge identity for separately-maximized coarse pricing and an iff strictness criterion. Live search 2026-12-26: multiCheckpointErrorNumerator zero hits in pq-theory; multiCheckpoint only #3269 closed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Merged empty-cache ROM specialization (cached = 0) of the multi-checkpoint error numerator; limitations leave the numerator internal slack untouched. This record proves the general cached closed form plus coarse-pricing overcharge identity and strictness iff."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Potential.lean",
+      "relationship": "Pinned upstream definition of multiCheckpointErrorNumerator as a finite supremum over prefixMisses, with sharedExtractedLabelCountBound monotonicity; no closed form upstream."
+    }
+  ],
+  "research_direction": "Exact pricing of multi-checkpoint Merkle extractability error numerators in pinned VCVio",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining over merged pq-theory #3269 (empty-cache ROM case; numerator slack untouched) and upstream consumers InitializedBound/SequentialBound/PhaseBound charging the general cached numerator with no closed form. Monotonicity of every summand in prefixMisses (cache-collision, birthday, shared-target cap via sharedExtractedLabelCountBound_mono_keyCount) puts the supremum at m = remaining for all cached.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+        "title": "Multi-checkpoint Merkle extractability: the shared-ROM error numerator computed",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Merged empty-cache specialization whose limitations gap this submission closes for arbitrary cache.",
+        "priority_evidence": "Merged and credited; live gh search 2026-12-26: multiCheckpointErrorNumerator zero hits, multiCheckpoint only #3269 closed."
+      }
+    ]
+  },
+  "limitations": "Arithmetic identity for the upstream numerator only: does not improve the upstream probability/error model, does not cover adaptive checkpoint schedules or a different shared-target cap, and the coarse-pricing comparison is against separately maximizing the target term at full node budget.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multi-checkpoint-error-numerator-exact-closed-form-cached.json",
+    "reproduce": "pnp check on this submission (Theory pin stack, VCVio@27feb655; import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Potential; no dependencies). Source compiled locally 2026-12-26 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the general cached closed form of the multi-checkpoint error numerator, the coarse-pricing overcharge identity, and the strictness iff."
+  }
+}
