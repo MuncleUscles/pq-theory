@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: two absorb paths of a sponge, the equality test is optimal among all tests and its exact advantage (N-1)/(c*N) is free of the rate",
+  "claim": "One Lean theorem, core-only (imports []), no dependencies. Summit T2.5 sponge distinguisher, rung B3, on the absorbing side. This is a sponge-security statement rather than a counting identity: it fixes the exact distinguishing advantage of the sponge's absorbing phase against ideal output, and it advances the rung in the sharpest available direction, an upper bound over every test matched by an attaining test, so the capacity dependence of the sponge bound is shown tight rather than merely exhibited. The advantage is a probability, exactly (N-1)/(c*N) for a sponge on N = r*c states with capacity alphabet c; the integer masses below are that probability multiplied by c*N^2, so the statement stays in Nat, and the law is derived from the model rather than assumed. A sponge on N = r*c states, rate alphabet r, capacity alphabet c, the capacity of a state being its residue mod c. Two absorb paths start from two distinct first blocks, so their states after one block are independent and uniform and their capacities agree with probability exactly 1/c; a shared second block then sends both paths into the same second-layer input exactly when those capacities agree, and a domain-separated second-layer function - the modelling convention of the credited PR #513 - maps equal inputs to equal outputs and distinct inputs to independent uniform ones. On the scale c*N^2 the pair of final states therefore carries weight c-1 off the diagonal and c-1+N on it, which the theorem takes as a hypothesis, against weight c everywhere for ideal output. Proved: (1) the real masses are normalised, c*N^2 in total; (2) for EVERY test p whatsoever the real mass exceeds the ideal mass by at most N*(N-1); (3) the equality test 's = t' collects real mass exactly N*(c-1) + N^2; (4) it collects ideal mass exactly c*N. Since N*(c-1) + N^2 - c*N = N*(N-1), the bound of (2) is attained, so the equality test is an optimal distinguisher and the optimal advantage is exactly (N-1)/(c*N). The rate r does not appear in that value: what a distinguisher of two absorb paths sees is the capacity alone, which is the sense in which the sponge bound's dependence on c is tight. Locally verified in the pinned environment: Lean 4.36.0 exit 0, axioms propext and Quot.sound only, no sorry, no native_decide, no bv_decide, 1.1 s. The weight law was also checked against a direct simulation of the model, and the optimum against exhaustive maximisation over tests, at (r,c) = (1,3), (3,1), (2,3), (3,2), (2,2) and (1,5).",
+  "novelty": "The credited absorbing-side distinguishers bound or compute a NAMED test. PR #11 exhibits the capacity birthday distinguisher and bounds its advantage below by 1/3 once q^2 is about 2|C|; PR #127 computes the exact signed advantage of the all-pairs two-phase rate-reset birthday test; PR #1139 settles a capacity-matching preimage frontier. None of them asks whether a better test exists. This result closes that question at the two-path level: the bound holds for every Boolean test whatsoever, and an explicit test attains it, so (N-1)/(c*N) is the exact optimum rather than one test's score, and the equality test is proved optimal rather than assumed. The two-sided form is also new in this lane - the real and the ideal mass are decomposed along the same diagonal split, so the off-diagonal weights cancel against the ideal weights row by row and the comparison reduces to a single count per row, which is what makes an arbitrary test tractable. The reading is the point for T2.5: the optimum is free of r, so the capacity is the only thing a two-path absorb distinguisher can see. Search 2026-12-23: GitHub PR search over this repository, open plus merged plus closed, for absorb capacity collision, internal collision sponge absorb, two absorb paths, capacity collision distinguisher, absorbing phase distinguisher sponge, capacity birthday distinguisher and sponge distinguisher advantage returns only the neighbours distinguished above; the slug is absent.",
+  "prior_art": [
+    {
+      "reference": "PR #127, T2.5, exact advantage of the all-pairs sponge birthday distinguisher (merged, credited)",
+      "relationship": "Also an exact advantage on the absorbing side, but of one named test - the all-pairs birthday test across two rate-reset phases - with no claim that it is best. Here the quantity computed is the optimum over all tests for two paths, together with an attaining test. Its value is neither used nor reproved."
+    },
+    {
+      "reference": "PR #11, T2.5, explicit sponge capacity birthday distinguisher with advantage at least 1/3 once q^2 is about twice the capacity alphabet (merged, credited)",
+      "relationship": "The same phenomenon, the capacity collision, exhibited as a lower bound on one distinguisher's advantage in the many-query regime. This result is the exact two-path optimum over all tests, so it bounds every distinguisher from above rather than one from below."
+    },
+    {
+      "reference": "PR #513, Summit T2.5, exact threshold at which the output-collision test is the optimal distinguisher for aligned random-function sponge probes (merged, credited)",
+      "relationship": "Source of the domain-separated second-layer convention used here, and the nearest optimality statement: it asks when one named test is optimal for aligned single-instance probes. The experiment here is the absorbing side with two paths sharing a block, and the optimum itself is computed rather than a threshold for a fixed test."
+    }
+  ],
+  "research_direction": "Summit T2.5 (rung B3, sponge distinguishers): tightness of the sponge bound via an exact optimal distinguisher, over every test.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Drafted 2026-12-23 by moving the optimality question from the squeezing side to the absorbing side: the capacity collision is what the sponge bound charges for, so the natural question is the exact optimum it buys a distinguisher. GitHub PR search over this repository, open plus merged plus closed, for absorb capacity collision, internal collision sponge absorb, two absorb paths, capacity collision distinguisher, absorbing phase distinguisher sponge, capacity birthday distinguisher and sponge distinguisher advantage; nearest neighbours #127, #11, #513, and the uncredited #366 and #578, inspected and distinguished; slug absent. The weight law was derived from the model and then checked against a direct simulation, and the optimum against exhaustive maximisation over tests, before the Lean proof was written. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-two-absorb-paths-optimal-test-exact.json",
+    "reproduce": "pnp check research/submissions/sponge-two-absorb-paths-optimal-test-exact.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, posed the optimality question on the absorbing side, derived the law and the optimum, checked both numerically against a simulation of the model, and wrote and verified the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Classical ideal model: the first layer is a uniform function on N = r*c states and the second layer a domain-separated uniform function, as in PR #513; a single permutation shared by both layers is not covered, and under a permutation the first-layer states are distinct, which changes the capacity-agreement probability from 1/c to (r-1)/(N-1). Two absorb paths, one shared second block, a single-shot test on the pair of final states, and a one-sided advantage, real mass minus ideal mass, which is the usual advantage for a test that accepts. It does not cover q paths, adaptive or multi-shot distinguishers, the squeezing side, longer absorb chains, keyed or multi-user instances, quantum access, or a concrete Keccak-f[1600] instantiation. The weight law is a hypothesis of the theorem, justified by the model in the docstring and checked numerically, not derived inside Lean from a formalised probability space."
+}
