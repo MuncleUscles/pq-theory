@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact small-characteristic multiplicity-code MCA via Frobenius decomposition and heterogeneous Reed-Solomon projection",
+  "claim": "Let F be a finite field of prime characteristic p, D an embedding of Fin n into F, and k, s, d natural numbers with s >= p and d*p < k <= (d+1)*p. Write K = d+1 = ceil(k/p) and U = umCode D k s for the ordinary-derivative multiplicity code. There is an embedding E with E(i) = D(i)^p such that for C = ReedSolomon.code E K and every finite coefficient index I, sampleable S with ENat.card S <= ENat.card F, generator G from S to I-indexed coefficients over F, and real delta with K < n*(1-delta), the mutual correlated agreement errors mcaError G U delta and mcaError G C delta are equal.\n\nFor sampleable F, k > p, K < n and eta > 0, put a = sqrt(d/n) + eta and A = ceil(a*n). If A > K, the AffineLineGenerator error for U at radius 1-a is at most min(1, ENNReal.ofReal(johnsonExceptionCount(n,d,A,eta)/|F|)). For every embedding of 64 points into a sampleable field of characteristic two and size 2^24, the affine-line error for k = 33 and s = 5 at radius 7/16 is at most ENNReal.ofReal(81991/41943040). For these n, k and s over any finite field of characteristic two with decidable equality and any such embedding, the unique decoding radius, expressed as floor((minWtCodewords(U)-1)/2) with natural subtraction, is at most 23 positions.",
+  "novelty": "The reduction handles arbitrary received words, even when k is not divisible by p. Split P as the sum of X^j Q_j(X^p) for j < p. Coefficient extraction gives degree limits K or K-1. Ordinary differentiation leaves each Q_j(X^p) fixed as a factor, so the first p slots at a point are an invertible linear transform of the Q_j values at its p-th power. Higher slots vanish on codewords. For each short row z, test both z and E*z at dimension K. More than K matches force the interpolants to differ by multiplication by X. A separate spike at each tail location detects invalid received slots on the chosen set. The fixed linear map into interleaved rows preserves and reflects projected membership on every set of size > K. In reverse, residue zero always has the full dimension K and gives a linear map from scalar words preserving and reflecting projected membership on every set. These tests preserve the same seed, support and failing input before taking the worst case. The pinned interleaving equality then gives the scalar error without changing G. The line estimate uses the pinned Johnson theorem at degree K-1 rather than a good-characteristic multiplicity bound. At eta = 1/16 the example has d = 16 and A = 36. Extending a weight-48 witness from two slots to five certifies that 28 errors exceed the unique decoding radius.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Defines ordinary jets and proves encoder injectivity under a characteristic restriction. We use it only locally at dimension p and use the weight witness in the example. A characteristic cap on kernel, dimension or distance alone does not test arbitrary received tails on each agreement set."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "Gives the homogeneous interleaving equality for seed spaces no larger than the field. We construct the projection tests that reduce unequal row dimensions and invalid slots to that setting."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/Johnson/Probability.lean",
+      "relationship": "Supplies the scalar affine-line bound and all its constants. Our equality transports this estimate to ordinary derivatives even when k exceeds the characteristic."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/22f923448f47595d5e3ef73850bf0e9774eb29c3/research/submissions/rs-interleaved-competitor-shell.json",
+      "relationship": "Identifies matching polynomials for chains of monomial shifts above the dimension threshold. The degree drop for a single shift is not new. We need it as a local membership test inside a two-way MCA reduction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e81ba91ce73c498396bbcd3f067172bff3ef4b68/research/submissions/rs-multiplier-system-exact-joint-list-mass.json",
+      "relationship": "Treats joint lists and incidence masses for general polynomial multipliers and triangular systems. We use only elementary polynomial uniqueness for the degree-one test, not a list bijection or mass identity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/dce0a0da8bce5b522d5d11ded8afed6904cc7517/research/submissions/lxyyz26-um-curve-mca.json",
+      "relationship": "The curve bound assumes characteristic zero or k <= p. Approaches to that same target via strong curve decodability, pinning and boosting retain this restriction. Here the equality works for arbitrary generators and the explicit line bound addresses k > p."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/42b4d73f9773edeabced3f70224dec68427fad45/research/submissions/um-small-char-mca-list-collapse.json",
+      "relationship": "Uses Frobenius powers for a lower obstruction on a specific line when p divides k. Our projection equivalence gives both directions for every allowed generator, including nondivisible k. It does not extend the nominal-rate curve formula."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "Defines IsMCA and the supremum over input families. In contrast to support-overlap arguments for curve generators in a restricted radius range, our comparison preserves the projection witness without requiring overlap between different seeds."
+    }
+  ],
+  "research_direction": "T5.1: Johnson-regime mutual correlated agreement for ordinary multiplicity codes in small characteristic",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed an independent Lean proof from the residue decomposition, local ordinary-jet inversion and tests for the projected images. Compared the pinned ArkLib definitions, related research submissions and public descriptions of competing approaches. This search is repository-focused, not a literature priority claim. No proof was ported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-frobenius-ragged-mca-equivalence.json",
+    "reproduce": "Run pnp check research/submissions/t5-um-frobenius-ragged-mca-equivalence.json --lean with the pinned pq-theory Policy v7 image to check theorem result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the projection maps, error comparison, line application and numerical example with AI assistance. Formalized them in Lean using pinned ArkLib and Mathlib results."
+  },
+  "limitations": "The forward projection test needs more than K positions and uses s >= p. Equality compares worst-case probabilities, not a fixed scalar word for every multiplicity word. It requires the seed cardinality bound. The explicit estimate is for affine lines and can be trivial when the field is small. This is not a general curve estimate or a decoding algorithm."
+}
