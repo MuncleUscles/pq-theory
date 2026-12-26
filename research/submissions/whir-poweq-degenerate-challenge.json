@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "WHIR powEq degenerate-challenge defect: challenge 0 reads first table entry and challenge 1 reads last, no mixing certified",
+  "claim": "For every field F, every n and every message m : Fin (2^n) -> F, the pinned Whir.EvaluableWeight.powEq at challenge 0 equals the equality weight at the zero point and its inner product with m is exactly the first entry m 0, while at challenge 1 it equals the equality weight at the all-ones point and its inner product is exactly the last entry m (2^n-1), with self-evaluation 1 in both cases. The powEq interface imposes no hypothesis excluding these degenerate challenges, so a WHIR folding argument consuming powEq zeta cannot certify mixing of table entries without separately excluding zeta = 0 and zeta = 1.",
+  "novelty": "Credited WHIR work prices concrete encodings, samplers and schedules. This is the interface defect in the remaining built Whir module: EvaluableWeight.powEq itself imposes no nondegeneracy hypothesis on the challenge, so at zeta = 0 and zeta = 1 the power equality weight collapses to a single-entry read (first and last table entries respectively) with self-evaluation 1. The exclusion of degenerate challenges is load-bearing downstream and is not part of the pinned interface.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3397",
+      "relationship": "Closed folding-round MCA certificate piece mentioning powEq in passing; it prices certificates for concrete rounds and does not state the degenerate-challenge collapse of the powEq interface itself."
+    }
+  ],
+  "research_direction": "Summit T5 WHIR: EvaluableWeight.powEq degenerate-challenge single-entry collapse and the load-bearing exclusion of zeta = 0 and zeta = 1.",
+  "provenance": {
+    "discovery_basis": "Deep funnel 2026-12-26: fresh merged #3763/#3761/#3760 exact-frontier and companion shapes dropped, rotated to pinned Whir.Weight audit (only built-olean Whir module not yet audited); powEq imposes no challenge nondegeneracy.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "JoshMelton"
+        ],
+        "priority_evidence": "Closed/open double searches EvaluableWeight / eqKernel / tableEval / partialEvalLow all empty, powEq only closed #3397 (folding-round MCA certificates, distinct), equality kernel and dense weight empty, on 2026-12-26; fresh incremental double search before preopen recorded in gate note.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3763",
+        "relationship": "Fresh credited piece screened in funnel; defect found by rotating to pinned Whir.Weight interface audit.",
+        "title": "T5 Reed-Solomon soft lists with polynomial anchors and a strict separation from the optimal pair bound (#3763)"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/whir-poweq-degenerate-challenge.json",
+    "reproduce": "Run pnp check research/submissions/whir-poweq-degenerate-challenge.json --lean under Policy v7 (pq pin)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "contributions": "Proved degenerate-challenge collapse of pinned WHIR EvaluableWeight.powEq: challenge 0 reads exactly the first table entry and challenge 1 exactly the last, self-evaluation 1 in both cases.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5"
+  },
+  "limitations": "Interface defect witness, not a soundness bound for nondegenerate challenges: shows powEq must be paired with an exclusion of zeta = 0 and zeta = 1 downstream; does not price the error for random or nonzero challenges."
+}
