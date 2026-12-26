@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Guruswami-Sudan GSParamCert exact feasibility frontier - exists iff (k-1)n < (n-e)^2, Johnson (k+1) condition not necessary",
+  "claim": "For message degree k >= 2, block length n and radius e in the pinned ArkLib@08dd9464 executable Guruswami-Sudan layer, a parameter certificate GSParamCert k n e params exists if and only if (k-1)*n < (n-e)^2, where n-e is truncated subtraction. Sufficiency takes multiplicity m = (k-1)n+2 and weighted-degree bound D = m(n-e)-1 and uses the pinned tight lower bound 2(k-1)*numVars k D >= D(D+2). Necessity is exact at and below the threshold: for every multiplicity m >= 1 and every D < m(n-e), numVars k D <= numConstraints n m whenever (n-e)^2 <= (k-1)n, by monotonicity in D, the pinned closed form for numVars at D = m(n-e)-1, and an exact slack identity whose two cases (k-1 <= n-e and n-e < k-1) use the congruence of the remainder u = m(n-e) mod (k-1) in [1, k-1]. Consequently the pinned JohnsonSpecCondition k n e (the (k+1)n Johnson radius used for selector completeness) implies feasibility but is not necessary: it fails at (k,n,e) = (2,4,1) while a GSParamCert exists there.",
+  "novelty": "Upstream ArkLib@08dd9464 proves only sufficient directions for this certificate: paramsCert_of_johnson / johnsonParamSelector_complete_at give a GSParamCert under JohnsonSpecCondition (e < n - sqrt((k+1)n)), and numVars_gt_numConstraints_of_mul_lt gives the counting core under a degree inequality. It does not state any necessity direction, the exact (k-1)n < (n-e)^2 feasibility threshold for GSParamCert, or that the (k+1) Johnson condition is not necessary. The necessity proof here is the new step: an exact upper bound for numVars at the maximal degree D = m(n-e)-1 via its closed form, with the remainder congruence u <= m|a-(k-1)|-type estimates in both regimes, showing no multiplicity and no degree bound certifies at or below (n-e)^2 = (k-1)n. Nearest records are different: rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius is a list-decoding theorem at the same Johnson radius (sufficiency for decoding, not necessity for the pinned executable certificate), the GS bounded-selector record concerns completeness of a bounded search box at one concrete input, and the numVars shell-increment record concerns a one-step difference of numVars. Dedup 2026-12-26: research tree (1878 paths, not truncated) has no gs-param-cert feasibility slug; GitHub PR search in MuncleUscles/pq-theory for GSParamCert and JohnsonSpecCondition returned only the bounded-selector record, and for the slug/theorem name 0 hits.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/GuruswamiSudan/Executable.lean: GSParamCert, JohnsonSpecCondition, execParamsOfMultiplicityAndDegree; Correctness.lean: paramsCert_of_johnson, johnsonParamSelector_complete_at",
+      "relationship": "Pinned certificate and sufficient Johnson-radius completeness whose exact feasibility frontier and non-necessity are proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/GuruswamiSudan/Basic.lean: numVars, numConstraints, numVars_eq_of_gt_one, numVars_lower_bound_tight, card_constraintIndices",
+      "relationship": "Pinned variable/constraint counts; the closed form gives necessity and the tight lower bound gives sufficiency."
+    },
+    {
+      "reference": "research record rs-guruswami-sudan-every-multiplicity-up-to-johnson-radius (GS list decoding up to a^2 > n(k-1))",
+      "relationship": "Nearest credited record: decoding sufficiency at the Johnson radius, not the exact feasibility iff for the pinned GSParamCert or the failure of JohnsonSpecCondition necessity."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon list decoding beyond the unique-decoding radius: exact Guruswami-Sudan interpolation parameter feasibility at the Johnson threshold.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib executable Guruswami-Sudan decoder parameters",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (GuruswamiSudan/Executable.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the merit-rejected full-rate RS and agreement-CS families and the blacklisted list after #3713/#3716 verdicts: the GSParamCert surface had only a bounded-selector neighbour, its upstream completeness used the loose (k+1)n Johnson condition, and the exact (k-1)n threshold was provable from the pinned numVars closed form with a small statement (pp.all about 5.3KB)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-param-cert-exact-feasibility-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-param-cert-exact-feasibility-frontier.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact feasibility frontier for the pinned ArkLib Guruswami-Sudan parameter certificate: existence iff (k-1)n < (n-e)^2 for k >= 2, with necessity at and below the threshold for every multiplicity, and showed the pinned (k+1) JohnsonSpecCondition is sufficient but not necessary via (2,4,1)."
+  },
+  "limitations": "The iff is for k >= 2 (the (1,k-1)-weighted interpolation system is degenerate at k <= 1, where numVars has a different closed form); it characterizes existence of the pinned GSParamCert, not list-decodability itself."
+}
