@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: printed subspace-design profile list size 2 forces s | dim C and n - dim C / s even, closing the even-length gap of #3610",
+  "claim": "Summit T5 (Reed-Solomon proximity gaps / subspace-design capacity list decoding), stated directly over the pinned ArkLib declarations CodingTheory.IsSubspaceDesign, Code.Lambda and LinearCode.alphabetRate. For every field F, every s >= 1, every n and every code C <= (F^s)^n which is a subspace design for the printed profile tau r = s*R/(s-r+1) on 1 <= r <= s (and 1 outside), where R = alphabetRate C, if Lambda(C, (1-R)/2) >= 2 then dim C = s*v for some v with n - v = a + a for some a (equivalently s divides dim C and n - dim C/s is even). Proof is an equality chain: the printed r = 1 bound on the line spanned by the difference of two close codewords gives vanishing count v <= dim C/s, the triangle inequality through the list centre gives weight w <= n - dim C/s, and v + w = n forces s*v = dim C and w = 2*dist(centre, c1). Immediate corollary: at rate R = 1/n one has dim C = s, so for even n the parity conclusion Even (n - 1) is false and Lambda(C, (1-R)/2) <= 1. Downstream, any consumer of the printed profile at radius (1-R)/2 can read off exactly which (s, dim C, n) parameters can support a list of size 2, and the parity obstruction at rate 1/n is complete: odd n admits the #3610 family, even n admits no list of size 2 at that rate.",
+  "novelty": "Credited #3610 proves the printed profile cannot force list size 1 at rate 1/n for odd n >= 3 and states in its limitations: 'Even lengths are excluded: the parity of odd n is exactly what puts two codewords in the printed-conclusion ball.' This record closes that even-length gap and generalizes it: a classification for every s, n, rate and code (Lambda >= 2 under the printed profile forces s | dim C and n - dim C/s even), the resulting even-n rate-1/n dichotomy Lambda <= 1, Upstream ArkLib records the printed profile's failure only in prose for s = 1 (an n = 3 example over F_2 and a finite sweep) with no s | dim C classification, no parity condition and no even-length statement; #3610 formalizes the odd family only. The mechanism is new relative to #3610 (equality chain from the r = 1 line bound plus triangle inequality, versus an explicit constant-block witness), and the conclusion is a necessary condition on all printed-profile codes, not another witness. Live gh searches 2026-12-26 (printed profile parity, subspace design parity, IsSubspaceDesign Lambda even, printed subspace-design; open and closed) return only #3610.",
+  "limitations": "The classification is at radius exactly (1-R)/2 and list size 2 (Lambda >= 2); larger lists L and the L-radius printed conclusion are not classified. It is a necessary condition, not a construction: sufficiency (which parameters realize Lambda >= 2, e.g. s = 1 even n at rate (n-2)/n) is not formalized here. The rate-1/n dichotomy is an immediate corollary stated in the claim, not a separate root conjunct. Nothing here repairs the printed profile as a capacity premise: by #3610 it still cannot replace the sharp (k-1)-level profile.",
+  "research_direction": "Summit T5: subspace-design printed-profile parity classification for capacity list decoding over pinned ArkLib.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3610 (credited)",
+      "relationship": "Printed k-level profile cannot force list size 1 at rate 1/n, odd n >= 3, every s; limitations exclude even lengths. This record classifies when Lambda >= 2 can occur under the printed profile (s | dim C, n - dim C/s even), with Lambda <= 1 at rate 1/n for even n as an immediate corollary."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/SubspaceDesign.lean",
+      "relationship": "Pinned upstream subspaceDesign_lambda_le: the sharp (k-1)-level premise implies the capacity list bound, with prose recording the printed profile makes it false (s = 1 example). No parity classification or s | dim C condition upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/SubspaceDesign.lean",
+      "relationship": "Pinned upstream IsSubspaceDesign definition and the folded Reed-Solomon / univariate-multiplicity printed and sharp profiles."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Limitations mining 2026-12-26 over credited #3610 (merged 2026-12-25): printed-profile list-size-2 family at rate 1/n, odd n only, limitations state even lengths are excluded and parity is exactly what puts two codewords in the ball. Equality-chain analysis: printed r = 1 bound on the difference line gives vanishing v <= dim C/s; triangle inequality through the centre gives weight w <= n - dim C/s; v + w = n forces s*v = dim C and w even, hence the classification, the even-n rate-1/n dichotomy (dim C = s, n - 1 odd), Live gh searches 2026-12-26 (printed profile parity / subspace design parity / IsSubspaceDesign Lambda even / printed subspace-design, open+closed) return only #3610.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3610",
+        "title": "T5: printed subspace-design profile cannot force list size 1: sharp (k-1) level is necessary at every s",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Credited result whose stated limitations gap (even lengths excluded) this submission closes and generalizes to a parity classification.",
+        "priority_evidence": "Merged 2026-12-25 and credited; limitations text read from the merged submission; live gh search 2026-12-26 (printed profile parity / subspace design parity / IsSubspaceDesign Lambda even / printed subspace-design, open+closed) returns only #3610."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-printed-subspace-design-parity-classification.json",
+    "reproduce": "pnp check research/submissions/t5-printed-subspace-design-parity-classification.json --lean (Policy v7, Lean 4.36.0; import ArkLib.Data.CodingTheory.ListDecodability.Bounds.SubspaceDesign; no dependencies). Axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: limitations mining over credited #3610, equality-chain parity classification design, Lean formalization, submission record drafting."
+  }
+}
