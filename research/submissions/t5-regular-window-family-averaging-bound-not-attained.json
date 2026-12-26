@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Regular cyclic window families: the averaging bound stops being exact once the budgets differ, a six-arc family at radius three where the bound gives four",
+  "claim": "Over Mathlib's hammingDist and the pinned ArkLib@08dd9464 ReedSolomon.code. Six conjuncts. (1) Averaging bound for every regular family: if every site of Fin n lies in exactly r of the windows W : Fin m -> Finset (Fin n), and a word w differs from c in at most b j sites of window j, then r * hammingDist w c <= sum over j of b j. (2) The six cyclic arcs of length two on six sites, W j = {j, j + 1} in Fin 6, form such a family with r = 2. (3) Their budgets 3, 1, 1, 1, 1, 1 total 8, so (1) gives hammingDist w c <= 8 / 2 = 4. (4) Yet over every alphabet, every word respecting those budgets is within 3 of c. (5) Three is attained: some six-site error set meets every budget and has exactly three sites. (6) The same bound 3 holds for every field F, every evaluation embedding x : Fin 6 -> F, every k and every codeword c of ArkLib's ReedSolomon.code x k. So the exact certified radius of this regular family is 3 while its averaging bound is 4, and 8 / 2 is an exact quotient, so the loss is structural and not a rounding effect.",
+  "novelty": "The credited record rs-cyclic-window-tests proves that the uniform cyclic family, all n arcs of one length L with one budget b, certifies Reed-Solomon proximity at exactly floor(n * b / L), and its own limitations say verbatim: \"strided or mixed-length cyclic families are not treated (the averaging bound extends to any family where each site lies in the same number of windows, but exactness then needs a matching extremizer, not proved here)\". That sentence names two things and concedes the first. This record supplies the conceded half in the stated generality, for arbitrary window sets rather than arcs, and then settles the second half in the negative: a matching extremizer does not exist in general. The obstruction is not integrality. With budgets 3, 1, 1, 1, 1, 1 on the six arcs of length two the total is 8 and the regularity is r = 2, so the averaging bound 8 / 2 = 4 is an exact quotient with nothing to round away, yet the five unit budgets forbid both endpoints of their arc, so an admissible error set is an independent set of the six-cycle except on the one arc of budget 3, and the largest such set has three sites. Equal budgets cannot show this: there the uniform extremizer exists, which is the credited result. Checked at the pq-theory research tip e57937ba, 917 records: 0 contain winErr or \"regular family\", the phrase \"same number of windows\" occurs once and only inside the predecessor's own limitations, and the three window slugs are the predecessor, rs-polynomial-multiplier-window and rs-square-tensor-shared-factor-window, both about polynomial multiplier windows rather than local tests. Of the 339 open PRs none has a window, arc or averaging title; #847 carries unequal budgets but for Reed-Solomon list recovery, where the budgets are per-coordinate list sizes and no window family appears. Dated checks are evidence, not a claim that all related work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited record rs-cyclic-window-tests, exact certified radius floor(n b / L) of the uniform cyclic sliding-window family",
+      "relationship": "The predecessor. It proves the uniform case exactly and its limitations concede the averaging bound for regular families while leaving exactness open. This record proves that bound for arbitrary regular window sets and shows exactness fails as soon as the budgets differ, so the two together settle the sentence. No declaration of the predecessor is imported or used; the averaging bound is reproved here by double counting."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory open PR #847, exact Reed-Solomon list-recovery boundary with unequal budgets",
+      "relationship": "The only neighbour with unequal budgets. Its budgets are per-coordinate list sizes in list recovery, not error budgets of local window tests, and no window family or regularity hypothesis appears, so neither statement bears on the other."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon.lean, ReedSolomon.code",
+      "relationship": "The pinned code the sixth conjunct instantiates. The library proves no statement about local window tests, so the anchor is an instantiation and not a restatement."
+    }
+  ],
+  "research_direction": "The exact certified radius of a regular window family as a covering optimum, and a condition on the budgets under which the averaging bound is attained.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reading a credited record's limitations field as a specification: it named the averaging bound as routine and the matching extremizer as open, so the only content left was to decide whether the extremizer exists, and searching small regular families with unequal budgets for one where it does not."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-regular-window-family-averaging-bound-not-attained.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean on the artifact source as its only file against a built ArkLib at that commit, importing only Mathlib.Algebra.BigOperators.Intervals, Mathlib.Data.Fintype.BigOperators, Mathlib.InformationTheory.Hamming, Mathlib.Tactic.Linarith and ArkLib.Data.CodingTheory.ReedSolomon; the build returns exit 0 with an empty log. The selected statement is 1245 bytes and contains no assignment. Conjuncts (2), (3) and (5) are closed by decide over Fin 6 and conjunct (4) by decide over the 64 subsets of Fin 6. The submitted artifact is 6971 bytes, sha256 f2fc07283aabba5d151dde7b2f7744834c70553ea4daf3c340cae0d14a20acbe; its embedded Lean source is 6492 bytes, sha256 7797b6ab38687802936848b9d34c6f01d5f7dbc8480c440f9016d470065288a5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The averaging bound for arbitrary regular window families, and a six-arc family with unequal budgets whose exact certified radius is three while the bound is four, settling in the negative the matching extremizer the uniform result left open."
+  },
+  "limitations": "One counterexample family, not a characterisation: the exact certified radius of a general regular family is a covering optimum and is not determined here, and no necessary and sufficient condition on the budgets for the averaging bound to be attained is given. Conjunct (1) assumes exact regularity, every site in exactly r windows, and says nothing when the multiplicities differ. No gluing statement is proved for mixed families: conjuncts (4) and (6) bound the distance to a given codeword that already meets every budget, and do not assert that local decoders agree, which in the uniform case needed consecutive arcs to overlap in at least k + 2b sites. The windows of (1) are arbitrary finite sets, so the cyclic order plays no role there; it enters only through the particular six-arc family. Nothing is claimed about strided families, where the windows are a subfamily of the uniform one and the uniform extremizer still passes."
+}
