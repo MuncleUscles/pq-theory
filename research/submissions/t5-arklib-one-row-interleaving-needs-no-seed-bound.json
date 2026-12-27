@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib's seed-count hypothesis is unnecessary for one row: interleaving preserves MCA error over a finite field with no bound on the seed space",
+  "claim": "Contribution.result removes a hypothesis from two ArkLib theorems. mcaError_moduleInterleavedCode_le_of_card_le and mcaError_moduleInterleavedCode_eq_of_card_le assume that the seed space has at most as many elements as the field, which the module's own docstring says is used only to bound how many submodules one row functional must avoid. Over a finite field and for a single row, the conclusion holds with no hypothesis on the seed space at all: the mutual-correlated-agreement error of the row-wise interleaving of a module code equals the error of the code itself, for every generator, every module code and every real radius. The proof reads the library's own field-weighted bound, which assumes nothing about the seed space, and shows that its factor is exactly one at one row, which a supporting lemma proves; the other direction is the library's own, which needs only a nonempty row index. The statement names only the pinned objects: mcaError, the interleaved code and Generator. Lean 4.36.0 over the pinned ArkLib; axioms propext, Classical.choice and Quot.sound; no sorry, no decide, no native_decide.",
+  "novelty": "The library proves the preservation of the error only under the seed-count hypothesis, and proves the field-weighted bound separately without it, but never connects the two: it never says that at one row the factor is one, so it never notices that the hypothesis can go. A generator whose seed space is larger than the field, which is the case the hypothesis excludes, now keeps the preservation result for a single row. The supporting lemma also pins the factor the module's docstring states in prose.",
+  "limitations": "The hypothesis is removed for one row only; for two rows or more the factor is strictly above one, so this argument gives nothing there and the seed-count hypothesis is still what the library needs. The field must be finite, which the field-weighted bound already requires, so the trade is a bound on the seed space for finiteness of the field. Nothing here improves the field-weighted bound itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/Interleaving.lean",
+      "relationship": "The pinned theorems whose seed-count hypothesis this record removes for one row, the field-weighted bound it reads instead, and the docstring that calls the hypothesis a device for counting submodules."
+    }
+  ],
+  "research_direction": "Proximity generators: which hypotheses of the interleaving transfer are needed",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the interleaving module for hypotheses the docstrings describe as devices rather than as needed, then checked whether the field-weighted bound, which assumes nothing about the seed space, already gives the conclusion once its factor is computed at one row."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-one-row-interleaving-needs-no-seed-bound.json",
+    "reproduce": "Lean 4.36.0 against the pinned ArkLib: lake env lean --trust=0 exits 0 on the bundle, whose only import is ArkLib.Data.CodingTheory.ProximityGenerator.Interleaving. #print axioms Contribution.result reports propext, Classical.choice and Quot.sound only. Equivalently run pnp check research/submissions/t5-arklib-one-row-interleaving-needs-no-seed-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found that the module's seed-count hypothesis is a counting device, computed the factor of the field-weighted bound at one row, and used it to prove the preservation of the error with that hypothesis removed."
+  }
+}
