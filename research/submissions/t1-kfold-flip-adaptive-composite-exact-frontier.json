@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "k-fold collision flip population: exact adaptive q-step composite frontier",
+  "claim": "For the k-fold collision event of a compressed-oracle database (some answer stored at least k times, k >= 2), consider q adaptive recording steps starting from a database of size c0: each step records one answer at a previously empty cell, with the cell and answer allowed to depend on the whole history. Let flip_s be the binary flip set of the k-fold event at step s and d = k - 1. Then the total charged flip population satisfies sum_{s<q} |flip_s| <= sum_{s<q} floor((c0 + s)/d), because at step s the database has size c0 + s and |flip_s| <= floor((c0 + s)/d). From the empty database this composite bound is exact: recording answers in blocks of d equal answers, never completing a k-fold collision, attains |flip_s| = floor(s/d) at every step, so sum_{s<q} floor(s/d) is the exact worst-case charged population over adaptive recording strategies, with closed form 2B = d*R*(R - 1) + 2*R*t for R = q/d, t = q mod d. Equality in the composite bound holds if and only if every step attains its per-step cap; a single strict step makes the composite strict. At k = 2 the bound is c0*q + q(q - 1)/2, recovering the collision population composite; from empty it vanishes if and only if q <= d and is positive once q > d; it is antitone in k, monotone in q, and grows by floor((c0 + q)/d) per extra step. The same statement carries the unified one-step caps for the overwrite collision event and the family collision event, whose flip populations are at most the database size, against the k-fold cap floor(size/d).",
+  "novelty": "Credited #2477 computes the exact one-step k-fold flip population and the cap (k - 1)|flip| <= size, stating in its limitations that it does not itself bound a quantum adversary's success probability and supplies the charged population beta = |flip|/|Y| that compressed-oracle potential arguments consume. Credited #2682 and #3537 do the same for the overwrite and family collision events, one step at a time. This result is the adaptive composite layer those limitations point to: over q recording steps with history-dependent cell and answer choices, the total charged k-fold flip population is at most sum_{s<q} floor((c0 + s)/(k - 1)), and this is the exact optimum, attained by block recording, with equality characterised step by step, a closed form, the k = 2 recovery, and the vanishing threshold q <= k - 1. The exact optimum is strictly below what iterating the one-step cap (k - 1)|flip| <= size naively at the final size would give, and the attaining strategy (blocks of k - 1 equal answers, never completing the fold) is the matching lower-bound adversary at the population level. Scope is stated honestly: this prices the total instability charge a potential argument must pay over an adaptive run; the operator-level conversion to an advantage bound is the potential certificate machinery, whose k = 2 calibration is upstream and whose shifted initial-database form is open #3515.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #2477 (credited): exact k-fold collision flip population, (k-1)|flip| <= database size, equality at k=2 iff collision-free",
+      "relationship": "One step at one empty cell; limitations state it does not bound adversary success and supplies beta for potential arguments. The present result composes the population over q adaptive steps with exact worst-case total, attainment, equality criterion and closed form, none of which the one-step statement gives."
+    },
+    {
+      "reference": "pq-theory #2682 (credited): exact overwrite collision flip population, flip+1 <= size",
+      "relationship": "One-step overwrite event. The present statement includes the overwrite flip cap in the same unified interface and contrasts it with the k-fold cap floor(size/(k-1)) and its adaptive composite."
+    },
+    {
+      "reference": "pq-theory #3537 (credited): exact family collision flip population, card <= size",
+      "relationship": "One-step family event across databases. Included here as the family arm of the unified interface; the new content is the k-fold adaptive composite optimum."
+    },
+    {
+      "reference": "pq-theory #2023 (open): exact multi-target preimage flip population, flip set is the target set iff unrecorded",
+      "relationship": "Preimage event, not k-fold collision; one-step population only. No overlap with the adaptive composite of the collision fold event proved here."
+    },
+    {
+      "reference": "pq-theory #3515 (open): shifted compressed-oracle collision potential and BHT-tight bounds for nonempty initial databases",
+      "relationship": "Operator-level k = 2 collision weight bound with shifted horizon from an initial database. The present result is the population-level composite for general k with exact optimum and attainment; it neither reproves nor claims the operator bound, and at k = 2 recovers the population composite c0*q + q(q-1)/2 that such potentials charge."
+    },
+    {
+      "reference": "VCVio VCVio.Quantum.Oracle.Compressed.Collision and LocalPotential (pinned stack)",
+      "relationship": "Defines Database, size, values, collisionLabel, allCollisionLabel and binaryFlipSet, and proves the one-step collision and family flip caps used in the unified interface leaves. No k-fold event, adaptive composite, or attainment is stated there."
+    }
+  ],
+  "research_direction": "T1 QROM: k-fold collision flip population, exact adaptive composite",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formulated by mining limitations: credited #2477 supplies the one-step charged population beta = |flip|/|Y| for potential arguments but does not compose it over an adaptive run. Dynamic programming over multiplicity profiles at small parameters (k = 2, 3, 4, q <= 12) showed the exact worst-case total flip population is sum_{s<q} floor(s/(k-1)), attained by recording answers in blocks of k - 1 equal answers and never completing the fold. The upper bound follows from the per-step cap |flip_s| <= floor((c0+s)/(k-1)) at the exact step size c0+s; attainment is the explicit block-recording sequence on Fin q. Screened live pq-theory search including closed PRs for k-fold collision potential, flip population sum adaptive, k-fold flip bound q steps and collision potential k-fold: nearest work is #2477, #2682, #3537, open #2023 and #3515, named and distinguished in prior_art. No external proof was used."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-kfold-flip-adaptive-composite-exact-frontier.json",
+    "reproduce": "Check KfoldComposite.kfold_flip_adaptive_composite_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream VCVio and Mathlib names. Local check used Lean 4.36.0 against the pinned stack."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original theorem statement and proof: exact adaptive composite of the k-fold collision flip population over q recording steps, per-step cap at exact step size, block-recording attainment from empty, equality characterisation, closed form, k = 2 recovery, vanishing threshold, and unified overwrite/family flip caps."
+  },
+  "limitations": "This is the population-level composite: it prices the total charged flip population over adaptive recording steps, which is the input potential arguments consume, but it does not by itself bound a quantum adversary's success probability or give an operator-level advantage bound for general k. Attainment is from the empty database (with q cells and q answers available in the Fin q model); from a nonempty initial database the bound sum floor((c0+s)/(k-1)) is proved but attainment depends on the initial multiplicity profile and is not claimed."
+}
