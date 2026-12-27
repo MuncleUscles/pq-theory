@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon"
+  ],
+  "source": "namespace NewtonLocatorRS\nopen Polynomial\n/-- Newton iteration exact frontier for a quadratic error locator. -/\ntheorem result : ∀ {F : Type} [Field F] (d t : F),\n      (2 * t - d ≠ 0 → ∃ z : F,\n        z * (2 * t - d) = t * t ∧\n        (z - d) * (2 * t - d) = (t - d) * (t - d) ∧\n        ∀ {ι : Type} {domain : ι ↪ F},\n          ReedSolomon.evalOnPoints domain (X * X) =\n            ReedSolomon.evalOnPoints domain X *\n              ReedSolomon.evalOnPoints domain X) ∧\n      (d ≠ 0 → 2 * t - d = 0 → ¬ ∃ z : F, z * (2 * t - d) = t * t) ∧\n      (d = 0 → ((∀ u : F, 2 * u - d = 0) ↔ (2 : F) = 0)) := by\n  intro F _ d t\n  refine ⟨?_, ?_, ?_⟩\n  · intro hd\n    refine ⟨t * t / (2 * t - d), div_mul_cancel₀ _ hd, ?_,\n      fun {_ _} => ReedSolomon.evalOnPoints_mul⟩\n    have h : (t * t / (2 * t - d) - d) * (2 * t - d) =\n        t * t - d * (2 * t - d) := by\n      rw [sub_mul, div_mul_cancel₀ _ hd]\n    rw [h]; ring\n  · intro hd hmid ⟨z, hz⟩\n    have ht : t ≠ 0 := by\n      intro h\n      apply hd\n      rw [h] at hmid\n      linear_combination -hmid\n    rw [hmid] at hz\n    simp only [mul_zero] at hz\n    exact mul_ne_zero ht ht hz.symm\n  · intro hd\n    constructor\n    · intro hall\n      have h := hall 1\n      rw [hd] at h\n      linear_combination h\n    · intro h2 u\n      rw [hd, h2]\n      ring\nend NewtonLocatorRS\n",
+  "theorem": "NewtonLocatorRS.result",
+  "dependencies": []
+}
