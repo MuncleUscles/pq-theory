@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1/T5: exact minimal width of pinned CompPoly bytesFor - bound <= 256^w iff bytesFor bound <= w or bound <= 1",
+  "claim": "Exact minimal-width frontier of the pinned CompPoly canonical byte codec width: for every bound and width w with no hypotheses, bound <= 256^w iff CompPoly.Bytes.bytesFor bound <= w or bound <= 1; bytesFor is the least width holding every natural below bound, with the single sharp exception bound <= 1 where it still spends one byte.",
+  "novelty": "Fresh dedupe 2026-12-27: research head has 1039 submission slugs, none containing compoly, bytesfor, canonicalnat or codec-width; GitHub search in MuncleUscles/pq-theory for 'bytesFor', 'CompPoly.Bytes', 'bytesFor minimal width', 'canonical byte codec width' and 'le_pow_bytesFor' returns 0 PRs in any state; live evidence index (5.9MB) contains 0 occurrences of bytesFor/compoly. Pinned CompPoly LittleEndian proves only le_pow_bytesFor (width suffices), bytesFor_pos and bytesFor_two_pow, stating minimality only in prose; the exact iff with the bound <= 1 exception is not stated upstream or in the track. Open #3667 is the ofBytesModOrder decoder bias floor, a different object (sampling bias, not codec width).",
+  "prior_art": [
+    {
+      "reference": "CompPoly@ab99722d CompPoly.Data.Bytes.LittleEndian theorem le_pow_bytesFor / bytesFor_pos / bytesFor_two_pow",
+      "relationship": "Upstream proves the width suffices (bound <= 256 ^ bytesFor bound) and the power-of-two width formula. This result adds the missing minimality direction as an exact iff for arbitrary bound and width, including the sharp bound <= 1 exception upstream only mentions in prose."
+    },
+    {
+      "reference": "open pq-theory PR #3667 t1-sponge-challenge-decoder-bias-floor-exact-frontier (ofBytesModOrder bias floor 2r(m-r)/(m*256^n))",
+      "relationship": "Exact sampling bias of the reduce-modulo-order challenge decoder. Different object from the canonical codec width bytesFor characterized here; no width minimality is claimed there."
+    },
+    {
+      "reference": "research slugs merkle-joint-decoder-sharp / rs-*-decoder-* (1039-slug ledger 2026-12-27)",
+      "relationship": "Merkle and Reed-Solomon decoder frontiers; different objects from the CompPoly little-endian codec width bytesFor."
+    }
+  ],
+  "research_direction": "Summit T1/T5 CompPoly canonical byte codec: exact minimal width bytesFor",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned CompPoly@ab99722d CompPoly.Data.Bytes.LittleEndian (bytesFor, le_pow_bytesFor) after fresh dedupe 2026-12-27 (1039 research slugs with 0 compoly/bytesfor/canonicalnat/codec-width, GitHub PR search 0 for bytesFor/CompPoly.Bytes/le_pow_bytesFor, live evidence index 0 bytesFor/compoly). Minimality: w < bytesFor bound gives 8*w <= Nat.log2 (bound-1) by omega on the defining division, hence 256^w = 2^(8*w) <= 2^log2(bound-1) <= bound-1 < bound for bound >= 2; sufficiency is upstream le_pow_bytesFor plus power monotonicity; bound <= 1 is the exact exception."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/compoly-bytesfor-exact-minimal-width.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['CompPoly.Data.Bytes.LittleEndian']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from CompPoly@ab99722d (bytesFor verbatim, le_pow_bytesFor reproved in core Lean), axioms propext/Classical.choice/Quot.sound; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream CompPoly@ab99722d definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Width characterization only: no claim about decoder bias, challenge uniformity, or signature/Reed-Solomon security bounds. The bound <= 1 exception is real: bytesFor spends one byte there although width 0 holds the bound, so bytesFor is least exactly for bound >= 2."
+}
