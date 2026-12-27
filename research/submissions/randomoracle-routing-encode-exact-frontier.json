@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: random-oracle routing encoding exact frontier - fiber, collision, composition, answer pullback",
+  "claim": "For the pinned VCVio declarations OracleComp.RandomOracleRouting.lens and OracleComp.RandomOracleRouting.route (VCVio@27feb655, Policy v7 library), which transport an adaptive client of a random oracle A -> R along an input encoding e : A -> B by sending each query a to encode a and returning the response unchanged (the domain-separation routing used to embed one hash domain into another), the encoding is classified exactly with no hypotheses, for e e' : A -> B and f : B -> C: (1) encoding fiber: route e and route e' agree on every client at every response and output type iff e = e', so routed behaviour over all clients determines the encoding pointwise; (2) collision dichotomy: e is injective iff at every response type R the routed single-query programs a |-> route e (query a) are pairwise distinct, so a non-injective encoding is exactly one that identifies two distinct oracle inputs after routing; (3) composition: route f after route e equals route (f o e) on every client; (4) answer-table pullback: evaluating route e p against a deterministic answer table g : B -> R equals evaluating p against g o e. On Summit T1 this pins exactly when domain-separated random-oracle routing is faithful: the encoding is recoverable from routed behaviour, collisions after routing are exactly encoding collisions, and deterministic semantics is preserved on the nose.",
+  "novelty": "Upstream RoutingLens.lean defines lens/route and proves no theorem about them; the generic MapLens API it imports gives transport laws for arbitrary polynomial lenses but states no encoding fiber, no collision/injectivity dichotomy for routed queries, and no exact answer-table classification specialized to random-oracle input routing. Searches 2026-12-28: credited pq-theory research submissions 1062 contain no routing slug; live bricks.json (2026-12-27T16:58Z) pq-theory 1051 bricks contain none mentioning routing and none importing OracleComp.QueryTracking.RandomOracle.RoutingLens; GitHub pq-theory open+closed searches RandomOracleRouting and RoutingLens both 0 hits. Families avoided after merit rejections: ResourceProfile instantiate/zero (#4151), AffineForm extraction (#4030), ancilla amplification (#3888), IncomparableEncoding Code, QuantumFoundations Pure.State, Sha2 byte laws. Nearest credited neighbours are generic query-tracking bounds (WeightedCap/QueryLogCheck bricks), which bound query counts but do not classify routing encodings, their collisions, or their exact answer semantics.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/RoutingLens.lean: OracleComp.RandomOracleRouting.lens, OracleComp.RandomOracleRouting.route (pinned 27feb655)",
+      "relationship": "Upstream defines input routing along an encoding and proves nothing about it. This work adds the exact classification: encoding fiber over all clients, injectivity iff routed single queries are distinct, composition, and answer-table pullback."
+    },
+    {
+      "reference": "VCVio OracleComp/MapLens.lean: OracleComp.mapLens, mapLens_mapLens, isTotalQueryBound_mapLens_iff, simulateQ_mapLens (pinned 27feb655)",
+      "relationship": "Generic lens transport laws used as ingredients. They are stated for arbitrary polynomial lenses and do not mention random-oracle routing encodings, encoding recovery, or query collisions; the fiber and collision dichotomy are new here."
+    },
+    {
+      "reference": "pq-theory closed #4151 ResourceProfile instantiate/zero and closed #4030 AffineForm extraction (both merit rejected)",
+      "relationship": "Nearest rejected exact-frontier neighbours on this track, avoided: symbolic cost-profile substitution and affine hidden-scalar extraction. Ours is domain-separation routing of random-oracle queries over a different pinned module, with collision and query-budget content."
+    }
+  ],
+  "research_direction": "Summit T1 reusable random-oracle library: routing encoding fiber, collision dichotomy, answer pullback.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/RandomOracle/RoutingLens.lean",
+        "title": "VCVio OracleComp QueryTracking RandomOracle RoutingLens",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations RandomOracleRouting.lens/route, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json; module is in the VCVio root aggregate import list (VCVio.lean public import)."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-28: credited pq-theory research submissions 1062, no routing slug; live bricks.json (2026-12-27T16:58Z) pq-theory 1051 bricks, none mentioning routing or importing RoutingLens; GitHub pq-theory open+closed RandomOracleRouting 0 hits, RoutingLens 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/randomoracle-routing-encode-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache, compile pinned VCVio RoutingLens.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms propext and Quot.sound); assembled and verifier-wrapped import+source forms recompile exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio RandomOracleRouting.lens/route, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only deterministic input routing of a single random oracle along an encoding: encoding fiber over all clients, injectivity versus routed-query collisions, composition of routings, and deterministic answer-table semantics. It does not prove any probabilistic, QROM, compressed-oracle or signature security statement, and does not treat stateful caching or eager-table sampling. Merit rests on the exact faithfulness frontier for domain-separated routing over the Policy v7 pinned declarations."
+}
