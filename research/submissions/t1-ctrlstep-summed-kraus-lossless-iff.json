@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: the controlled step's summed Kraus family is lossless exactly when both branch families are",
+  "claim": "One Lean theorem, Contribution.ctrl_sum_lossless_iff (0 self-definitions in the statement, pinned VCVio Quantum.Hybrid.ctrl). For finite types D, O, J, any finite outcome set s and branch Kraus families K0, K1, the summed Gram operator of the controlled step, sum over r in s of (ctrl (K0 r) (K1 r))^H * ctrl (K0 r) (K1 r), equals the identity if and only if each branch family is separately lossless: sum over r in s of (K0 r)^H * K0 r = 1 and sum over r in s of (K1 r)^H * K1 r = 1. No outcome and no branch can compensate for another, so the controlled runtime of the square-root hybrid argument is trace-preserving exactly when both branch instruments are.",
+  "novelty": "Credited #4111 (merged 2026-12-27) proves the single-operator branch algebra of Hybrid.ctrl and its limitations state verbatim: 'the classification is for a single controlled operator ctrl K0 K1, not for the summed Kraus family of ctrlStep.' This submission closes exactly that gap: the outcome-summed Gram operator of ctrlStep is the identity iff both branch families are separately lossless. Applying #4111 outcome by outcome would demand every single outcome be lossless, which is strictly stronger than necessary; the summed statement excludes compensation across outcomes and across branches simultaneously, which is the trace-preservation criterion the controlled runtime consumes. Pinned upstream posSemidef_one_sub_sum_ctrl gives only the trace-nonincreasing direction, not the equality characterization.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4111",
+      "relationship": "Closest credited precedent: single controlled operator branch algebra (composition, faithfulness, isometry and co-isometry iff branchwise); its limitations explicitly leave the summed Kraus family of ctrlStep unclassified, which this submission proves."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned upstream VCVio@27feb655 supplying Quantum.Hybrid.ctrl, ctrlStep, sel and conjTranspose_ctrl_mul_ctrl, anchored literally in the statement; upstream proves only the PosSemidef trace-nonincreasing sum bound, not the lossless equality iff."
+    }
+  ],
+  "research_direction": "Summit T1: quantum strong unforgeability of leanXMSS in QROM/QRPM, square-root hybrid controlled runtime",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4111",
+        "title": "Summit T1: hybrid ctrl branch algebra exact frontier",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Closest credited precedent whose limitations name the summed Kraus family of ctrlStep as unclassified; this submission proves that summed lossless characterization.",
+        "priority_evidence": "Merged 2026-12-27T14:31:34Z; limitations verbatim: the classification is for a single controlled operator ctrl K0 K1, not for the summed Kraus family of ctrlStep."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio: verified cryptography in Lean",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream library supplying Quantum.Hybrid.ctrl and ctrlStep of the square-root hybrid argument, anchored literally in the statement.",
+        "priority_evidence": "Pinned VCVio revision 27feb655 in the pq-theory policy v7 stack; Quantum.Comp.Hybrid defines ctrl, ctrlStep and the Gram expansion."
+      }
+    ],
+    "discovery_basis": "Source: new credited limitations increment merged after 2026-12-27 21:00 CST (#4111). Anonymous double collision (operation names + title concepts, open/closed/merged): ctrlStep 0, summed Kraus only #3331 unrelated, Hybrid.ctrl lossless 0, ctrlRuntime trace preserving 0. Closest #4111 read in full (claim, novelty, limitations). Satisfiable example: single outcome, K0 = K1 = 1. Proof from scratch: Gram sum identity via conjTranspose_ctrl_mul_ctrl, then compression by both branch selectors."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-ctrlstep-summed-kraus-lossless-iff.json",
+    "reproduce": "Local Lean 4.36.0 compile against pinned VCVio@27feb655 (Quantum.Comp.Hybrid olean) via serial throttle; zero sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "Finite outcome set s and finite types D, O, J, matching the pinned Hybrid.ctrl signature; the characterization is the lossless (trace-preserving) equality only, not a quantitative defect bound for near-lossless families, and not the co-isometry summed analogue. Nothing is claimed about the full ctrlRuntime program semantics beyond the per-step Kraus family criterion."
+}
