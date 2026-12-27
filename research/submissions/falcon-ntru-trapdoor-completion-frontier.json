@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Falcon NTRU trapdoor completion exact frontier: determinant-q completion iff gcd divides q, shift coset, full-lattice iff q=+-1 (formal)",
+  "claim": "Summit T1 (Falcon / NTRU trapdoor basis completion, exact determinant frontier). Falcon key generation completes a short pair (f,g) to a basis [[g,-f],[G,-F]] with f*G-g*F=q (q=12289) over the NTRU ring; this root formalises the exact scalar determinant frontier governing that completion for arbitrary integers f, g, q. It proves exactly three things: (1) a completion F, G with f*G-g*F=q exists if and only if gcd(f,g) divides q; (2) when gcd(f,g)=1, any two completions of the same q differ by a unique shift along (f,g): F'=F+k*f and G'=G+k*g for some integer k, so the completion is a single coset, never isolated alternatives; (3) for any completion, the two basis columns (g,-f) and (G,-F) generate all of Z^2 if and only if q=1 or q=-1, so for Falcon's q=12289 the completed basis is always a proper sublattice of index |q|, never the full lattice. No claim is made about shortness, Gaussian sampling, or the polynomial ring quotient.",
+  "novelty": "Falcon/NTRU trapdoor completion is new for pq-theory as far as checked 2026-12-27 (read-only GitHub connector, owner MuncleUscles/pq-theory): issue/PR search 'falcon' returns 0, 'isogeny' 0, 'csidh' 0; the single 'ntru' hit is #3559, an SIS binary-collision frontier, not NTRU trapdoor completion; code search 'gcdA' returns 0; slug research/submissions/falcon-ntru-trapdoor-completion-frontier.json is 404 on the research branch. No competing open PR. Neighbouring items concern Winternitz/WOTS+C chains, Montgomery reduction budgets and ML-KEM NTT base multiplication, not determinant-q basis completion, its shift coset, or the full-lattice criterion.",
+  "prior_art": [
+    {
+      "reference": "pq-theory SIS frontier #3559 (only 'ntru' search hit) and Winternitz/WOTS+C chain items",
+      "relationship": "Different object and frontier: those count kernel vectors / chain positions. Here the object is the Falcon NTRU completion equation f*G-g*F=q; the frontier is exactly when a completion exists (gcd(f,g)|q), how completions are related (single (f,g)-shift coset at gcd 1), and when the completed basis spans Z^2 (iff q=+-1)."
+    },
+    {
+      "reference": "Falcon specification NTRU equation f*G-g*F=q over Z[x]/(x^n+1), q=12289",
+      "relationship": "The completion equation is the standard Falcon trapdoor condition, used here as the object of study. The formalised content is its exact scalar determinant frontier for general integers f, g, q: existence iff gcd(f,g)|q, coset classification of completions at gcd 1, and full-lattice generation iff q=+-1. The polynomial-ring and shortness aspects are explicitly not claimed."
+    }
+  ],
+  "research_direction": "Summit T1 Falcon/NTRU: exact trapdoor-completion frontier, gcd criterion, shift coset and full-lattice iff q=+-1.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Original exact frontier verified by exact Python enumeration before formalising: for all f,g in [-6,6] and q in [-12,12], a completion f*G-g*F=q with F,G in [-60,60] exists iff gcd(f,g)|q (with gcd(0,0)=0 read as q=0), and at gcd(f,g)=1 every pair of completions differs by a shift k*(f,g); for all f,g,F,G in [-4,4] with q=f*G-g*F in {1,-1}, the explicit inverse formula m=q*(-F*x-G*y), n=q*(f*x+g*y) hits every (x,y) in [-3,3]^2. Proof mechanism: Bezout coefficients Int.gcdA/gcdB give existence and the shift parameter k=gcdA*(F'-F)+gcdB*(G'-G); the full-lattice direction reads q|f, q|g, q|F, q|G off the two unit targets, forcing q|1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/falcon-ntru-trapdoor-completion-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [Mathlib.Data.Finset.Card, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Data.ZMod.Basic, Mathlib.Algebra.Field.ZMod, Mathlib.Tactic.Ring] (same Mathlib submodule set as the pq-theory Elligator2 bundle, policy v7): root Contribution.result is baseline-only (Int, Int.gcd, Dvd, Exists; no self-defined constants and no match/if-let in the root; helper facts are have-bound inside the proof). Full assembled source (declared imports + source + #print axioms) compiled locally with lake env lean --trust=0 in the Mathlib 4.36 environment, exit 0, no warnings; axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide/bv_decide/decide. Canonical pp.all of the root measured locally at about 3.3KB, far below the 32768 limit. Python enumeration over f,g in [-6,6], q in [-12,12] checked existence, coset and inverse formula before formalising."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x064155D1fAAb3c353B975bAFB5CC8a6012F2ce23",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Discovered and formalised the exact Falcon NTRU trapdoor-completion frontier for general integers f, g, q: completion f*G-g*F=q exists iff gcd(f,g)|q; at gcd 1 all completions form one (f,g)-shift coset; the completed basis columns generate Z^2 iff q=+-1."
+  },
+  "limitations": "Scalar determinant frontier over Int for arbitrary f, g, q. The root does not formalise the Falcon polynomial ring Z[x]/(x^n+1), shortness of (f,g,F,G), the Gram matrix / Gaussian sampler, FFT splitting, or signature norm bounds; the gcd criterion and coset classification are the exact algebraic frontier that the ring completion restricts, stated and proved at the determinant level."
+}
