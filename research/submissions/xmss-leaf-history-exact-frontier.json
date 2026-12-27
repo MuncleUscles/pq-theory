@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Contribution.xmss_leaf_history_exact_frontier proves the exact frontier for the pinned EthLib leanXMSS counter history (EthLib.Cryptography.Xmss.XmssLeafHistory over XMSSLeafCounter / getNextXmssLeafIndex): the leaves an honest signer draws from a counter, skipping forward between draws and never back, which is what keeps every leaf of the height-32 WOTS+C tree signed at most once. Four exact parts: (1) A history from counter to last releasing leaves exists iff leaves is strictly increasing, counter does not pass last, and every leaf lies in [counter, last). (2) Two histories from counters a and b are leaf-disjoint for every choice of histories iff one counter is exhausted at the last 64-bit leaf (toNat = 2^64 - 1); below exhaustion both instances can always be made to repeat the leaf max a b, so disjointness of two instances of one key is never automatic. (3) A history releases at most last - counter leaves, with equality iff it releases every leaf of [counter, last). (4) A history releasing a concatenation splits at some middle counter iff it is a concatenation of two histories. Leaf reuse is exactly what breaks the one-time WOTS+C layer under the T1 leanXMSS QROM strong-unforgeability ladder, so this is the exact counter-history frontier that ladder's signer must respect.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/xmss-leaf-history-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/xmss-leaf-history-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Counter-history layer only, over the pinned EthLib XmssLeafHistory/XMSSLeafCounter model: no QROM unforgeability, WOTS+C chain or Merkle-tree soundness claim. It proves the exact attainability, two-instance disjointness, capacity/full-coverage and concatenation frontier that keeps drawn leaves reuse-free, which the T1 leanXMSS security ladder presupposes.",
+  "novelty": "Checked 2026-12-27: local contrib-pq-theory/research/submissions (309 records) has no XmssLeafHistory, getNextXmssLeafIndex or XMSSLeafCounter record and the slug is absent. GitHub search (open+closed) in MuncleUscles/pq-theory: XmssLeafHistory 0, slug 0; XMSSLeafCounter only in closed puncturable-cover (#1207/#1482/#1665) and signer-state (#1784) submissions, getNextXmssLeafIndex only in #1784. Those bound abstract signer state or puncturable covers; none classifies the pinned XmssLeafHistory relation itself: here attainability iff strictly increasing inside [counter, last), universal two-history disjointness iff a counter is exhausted at the last 64-bit leaf, length at most last - counter with equality iff full interval coverage, and concatenation splitting at a middle counter.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "Upstream leanXMSS QROM strong unforgeability. Cryptographic security; here the counter leaf-history frontier it presupposes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-xmss-qrom-strong-unforgeability.json",
+      "relationship": "Height-h XMSS QROM strong unforgeability. Signature security; here exact attainability and two-history disjointness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a4-wots-c-qrom-unforgeability.json",
+      "relationship": "WOTS+C one-time QROM unforgeability bound, broken by leaf reuse; here the exact history frontier preventing reuse."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/adaptive-multi-user-xmss-qrom.json",
+      "relationship": "Multi-user XMSS QROM unforgeability under one query budget. Security bound; here one-key counter histories and instance disjointness."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "A draw releases the counter leaf and moves past it and a skip only moves forward, so released leaves strictly increase inside [counter, last); conversely skip to each leaf in turn and draw it. Below exhaustion both counters can skip to max a b and draw it, while an exhausted counter releases nothing. Released leaves are distinct elements of the interval [counter, last), so their count is at most its size, with equality only when none is missing, by a finite-set cardinality argument. A concatenation splits one past the largest leaf of its first part, which lies below every leaf of the second part by strict increase.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+        "relationship": "Upstream leanXMSS security background; here its counter leaf-history frontier.",
+        "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss"
+      },
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-xmss-qrom-strong-unforgeability.json",
+        "relationship": "XMSS security background; here exact leaf-history attainability and disjointness.",
+        "title": "Summit T1 QROM strong unforgeability of height-h Merkle-tree WOTS+C (XMSS): xmss_qrom_strong_unforgeability"
+      }
+    ]
+  },
+  "research_direction": "T1 leanXMSS counter: exact leaf-history attainability, disjointness and capacity frontier",
+  "schema_version": 3,
+  "title": "Summit T1: exact leanXMSS leaf-history frontier - attainable iff increasing in interval, two histories disjoint iff a counter exhausted (formal)"
+}
