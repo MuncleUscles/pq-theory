@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "source": "namespace Contribution\n\ntheorem zmod_two_cases_aux : ∀ a : ZMod 2, a = 0 ∨ a = 1 := by decide\n\ntheorem oval_arc_aux {p : Nat} [Fact p.Prime] (a b c : ZMod p) :\n    (∀ x y z : ZMod p, x ≠ y → y ≠ z → x ≠ z →\n      (a * y * y + b * y + c - (a * x * x + b * x + c)) * (z - x) ≠\n        (a * z * z + b * z + c - (a * x * x + b * x + c)) * (y - x)) ↔\n      (a ≠ 0 ∨ p = 2) := by\n  constructor\n  · intro hh\n    by_cases ha : a = 0\n    · right\n      by_contra hp2\n      have hprime := (inferInstance : Fact p.Prime).out\n      have h02 : (0 : ZMod p) ≠ 2 := by\n        intro h2\n        have hdvd : p ∣ 2 := (ZMod.natCast_eq_zero_iff 2 p).mp h2.symm\n        have hple : p ≤ 2 := Nat.le_of_dvd (by decide) hdvd\n        exact hp2 (by have := hprime.two_le; omega)\n      have h12 : (1 : ZMod p) ≠ 2 := by\n        intro h12\n        have h10 : (1 : ZMod p) = 0 := by linear_combination -h12\n        exact one_ne_zero h10\n      exact hh 0 1 2 (by exact zero_ne_one) h12 h02 (by rw [ha]; ring)\n    · left\n      exact ha\n  · rintro (ha | hp2)\n    · intro x y z hxy hyz hxz heq\n      have key : a * (y - x) * (z - x) * (z - y) = 0 := by\n        linear_combination -heq\n      have h1 : y - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hxy)\n      have h2 : z - x ≠ 0 := sub_ne_zero.mpr (Ne.symm hxz)\n      have h3 : z - y ≠ 0 := sub_ne_zero.mpr (Ne.symm hyz)\n      exact mul_ne_zero (mul_ne_zero (mul_ne_zero ha h1) h2) h3 key\n    · subst hp2\n      intro x y z hxy hyz hxz\n      rcases zmod_two_cases_aux x with rfl | rfl <;>\n        rcases zmod_two_cases_aux y with rfl | rfl <;>\n        rcases zmod_two_cases_aux z with rfl | rfl <;>\n        first\n          | exact absurd rfl hxy\n          | exact absurd rfl hyz\n          | exact absurd rfl hxz\n\ntheorem t5_oval_arc_rs_quadratic_graph_frontier {p : Nat}\n    [Fact p.Prime] (a b c : ZMod p) :\n    let fF := fun x₁ : ZMod p => a * x₁ * x₁ + b * x₁ + c\n    (∀ x y z : ZMod p, x ≠ y → y ≠ z → x ≠ z →\n      (fF y - fF x) * (z - x) ≠ (fF z - fF x) * (y - x)) ↔\n      (a ≠ 0 ∨ p = 2) := by\n  exact oval_arc_aux a b c\n\nend Contribution\n",
+  "theorem": "Contribution.t5_oval_arc_rs_quadratic_graph_frontier",
+  "dependencies": []
+}
