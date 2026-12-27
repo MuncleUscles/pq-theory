@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact two-rate MCA degree-window frontier: seed extraction with cross-rate degree bookkeeping for soundness at m<=k, batch construction for completeness at k'<=m, root-count sharpness witnesses x^k (seed-independent tail) and x^(k'-1) (honest top coefficient) on agreement sets of size at least k', and the single-bound impossibility across a rate change.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsTwoRateMca.two_rate_mca_frontier. Let F be any field, k<k' rates, m a candidate batch degree bound, a b distinct seeds with a nonzero, S a common agreement set with k'<=|S|. Words u at rate k and v at rate k' are batched as u+gamma*v and checked against Reed-Solomon codewords of natDegree<m at both seeds. Soundness for all words (both-seed batch agreement on S implies joint correlated agreement p deg<k, q deg<k' on S) holds iff m<=k. Completeness for all words (joint agreement implies batch agreement at seed a) holds iff k'<=m. Hence no single degree bound m makes two-seed batch agreement equivalent to joint agreement across a rate change: every m in the open window (k,k') is simultaneously unsound and incomplete. Sharpness is seed-independent: u=x^k, v=0 passes every seed at any m>k with no joint pair, so adding seeds cannot repair unsoundness; u=0, v=x^(k'-1) is an honest joint pair rejected at every m<k'. A rate-changing verifier must keep separate degree bounds per rate or add an explicit tail check; the exact thresholds are m=k and m=k'.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-two-rate-mca-degree-window-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-two-rate-mca-degree-window-frontier.json --lean under Policy v7. Select RsTwoRateMca.two_rate_mca_frontier: for two-rate Reed-Solomon batching with a single batch degree bound m, soundness for joint correlated agreement at rates (k,k') holds iff m<=k, completeness iff k'<=m, and no single m gives equivalence when k<k', with seed-independent sharpness witnesses x^k and x^(k'-1). Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "Two words at two rates k<k' with a common agreement set of size at least k' (needed for both root-count sharpness witnesses); seeds distinct with a nonzero. The frontier classifies the single batch degree bound m; per-rate bounds or an added tail check are outside the statement and are exactly the consumer decision the impossibility forces.",
+  "novelty": "Credited MCA seed frontiers on this track batch words at one rate k and classify exceptional seeds; heterogeneous tensor/interleaved thresholds batch many words at one degree. None classifies the batch degree bound itself when the two words live at different rates. Here soundness and completeness thresholds for a single bound m are exactly m<=k and m>=k', pulling in opposite directions across the nonempty window (k,k'), so single-bound two-rate batching is impossible to make equivalent to joint agreement. The unsoundness witness u=x^k, v=0 is seed-independent, so the exceptional budget is the whole degree window and no seed count shrinks it; the incompleteness witness is the honest top-coefficient word x^(k'-1).",
+  "prior_art": [
+    {
+      "reference": "Summit T5: Frobenius-orbit / quadratic-curve / extension-seed MCA seed frontiers (pq-theory, credited)",
+      "relationship": "Words batched at one rate k; exceptional seed sets classified. Here the words are at two rates k<k' and the classified quantity is the single batch degree bound m, with soundness/completeness thresholds m<=k and m>=k' and a single-bound impossibility."
+    },
+    {
+      "reference": "Summit T5: exact correlated-agreement threshold for heterogeneous Reed-Solomon tensor batching and interleaved lines (pq-theory PR 377, closed)",
+      "relationship": "Many words at one degree k over product grids with error-set radii. Here two words at two different rates on a common agreement set; the frontier is the degree-bound window (k,k'), not an error radius."
+    },
+    {
+      "reference": "Summit T5: exact correlated-agreement frontier for multiplicity-2 Reed-Solomon codes (pq-theory PR 1275/1742, closed)",
+      "relationship": "Multiplicity-2 code at one rate in the Johnson regime. Here plain two-rate batching and the exact degree bound at which soundness and completeness each hold."
+    },
+    {
+      "reference": "Reed-Solomon error correction (background)",
+      "relationship": "Background on Reed-Solomon codes and correlated agreement; the two-rate degree-window frontier is proved here from first principles by seed extraction and root-count sharpness."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2026-12-27: \"two-rate correlated agreement Reed Solomon\" 0, \"nested rate batching correlated agreement\" 0, \"different rates batching MCA Reed Solomon\" 0, \"rate cliff batching proximity Reed Solomon\" 0, \"nested-rate MCA impossibility degree bound\" 0, \"two_rate_mca_frontier\" 0, \"batching two dimensions Reed Solomon proximity\" 0, \"rate changing batching correlated agreement\" 0, \"soundness completeness degree bound batching\" 0. Credited pq-theory slugs in local state: cubic/inverse centre spectra, quadratic-curve MCA seed, extension-seed MCA, Frobenius-orbit MCA. Neighbours PR 377 heterogeneous tensor/interleaved one-rate thresholds and PR 1275/1742 multiplicity-2 MCA distinguished in prior_art. None states the two-rate single-bound degree window.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for Reed-Solomon codes or correlated agreement.",
+        "reference": "https://en.wikipedia.org/wiki/Reed%E2%80%93Solomon_error_correction",
+        "relationship": "Background on Reed-Solomon codes and list decoding; the two-rate MCA degree-window frontier is proved here from first principles.",
+        "title": "Reed-Solomon error correction"
+      }
+    ]
+  },
+  "research_direction": "T5 Reed-Solomon proximity / MCA: exact two-rate batching degree window, sound iff m<=k, complete iff m>=k', single-bound impossibility",
+  "schema_version": 3,
+  "title": "Summit T5: two-rate MCA degree window exact - sound iff m<=k, complete iff m>=k', no single bound across a rate change (formal)"
+}
