@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib's exceptional-set bridge for mutual correlated agreement is an equivalence: the error bound forces the set, and vanishes iff no seed is bad",
+  "claim": "Contribution.result proves the converse of ArkLib's mcaError_le_of_exists_exceptional_set, in the same real-valued form. For a generator G over a seed space S, a module code MC, a radius and a nonnegative budget B: the mutual-correlated-agreement error of G for MC at that radius is at most B divided by the size of S if and only if every family of input words has a finite set of at most B seeds outside which no seed gives mutual correlated agreement. The forward direction takes the bad seeds themselves as that set, which meets the quantifier order the library's hypothesis asks for, one set covering every agreement set of that family. A second clause gives the extreme case: the error is zero exactly when no seed is ever bad. The counting form with a natural-number budget is proved as a lemma and used for it. The statement names only ArkLib's own objects: mcaError, IsMCA, Generator and ModuleCode. Lean 4.36.0 over the pinned ArkLib; axioms propext, Classical.choice and Quot.sound; no sorry, no decide, no native_decide.",
+  "novelty": "The module proves only the direction that consumes an exceptional set, and says in its own header that the bridges do not assert the Reed-Solomon bound itself; nothing there or elsewhere in the library says the bound forces a set back. With the converse the two statements are interchangeable, so a record that bounds the error of some generator can be read as a count of its bad seeds and the other way round, and the zero case becomes a plain statement about seeds rather than about a supremum of probabilities. No credited record on this track proves either the converse or the zero case.",
+  "limitations": "This is about the bridge, not about any particular generator: it asserts no exceptional-set bound for Reed-Solomon codes or for any other code, exactly as the library's own header says of its direction. The budget must be nonnegative, since a negative budget makes the right side false while the left side reads as an error of zero. The set the converse produces is the bad set itself, so it gives no structure beyond its size, and the equivalence says nothing about how that size depends on the radius.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/ExceptionalSet.lean",
+      "relationship": "The pinned bridges this record completes; they prove that an exceptional set gives the error bound, and state that they assert no bound of their own."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "The pinned mcaError as a supremum of uniform-seed probabilities and the IsMCA event it is taken over."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2024/1399",
+      "relationship": "Ligero-style logarithmic randomness, where bounds of this shape are argued by counting bad challenges, which is the method this record shows loses nothing."
+    }
+  ],
+  "research_direction": "Proximity generators: counting bad seeds and bounding the MCA error are one statement",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the proximity-generator modules for bridges proved in one direction only, then checked whether the supremum definition of mcaError lets the converse go through: it does, because the error at one family is a uniform probability whose count is the bad set, so the bound and the count are the same inequality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-exceptional-set-method-is-complete.json",
+    "reproduce": "Lean 4.36.0 against the pinned ArkLib: lake env lean --trust=0 exits 0 on the bundle, whose only import is ArkLib.Data.CodingTheory.ProximityGenerator.ExceptionalSet. #print axioms Contribution.result reports propext, Classical.choice and Quot.sound only, with no sorry, decide, native_decide or bv_decide. Equivalently run pnp check research/submissions/t5-arklib-exceptional-set-method-is-complete.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found that the library's exceptional-set bridge runs one way only, proved the converse in the same real-valued form by taking the bad seeds as the exceptional set, proved the counting form with a natural-number budget, and derived that the error vanishes exactly when no seed is bad."
+  }
+}
