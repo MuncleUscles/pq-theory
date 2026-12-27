@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic"
+  ],
+  "theorem": "InterSupp.result",
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! Summit T5: binary intersecting-support RS list frontier. -/\nnamespace InterSupp\nvariable {n k e t : ℕ} {u : Finset (Fin n)}\n  {B : Finset (Finset (Fin n))}\n/-- Listed supports at centre distance `e`, pairwise\n`t`-intersecting, in RS(n,k) distance form: distinct pairs\nforce `n+1+2t ≤ k+2|u|+2e`. -/\ntheorem result\n    (hB : ∀ c ∈ B, (c \\ u).card + (u \\ c).card = e ∧\n      ∀ d ∈ B, t ≤ (c ∩ d).card ∧ (c ≠ d →\n        n + 1 ≤ k + ((c \\ d).card + (d \\ c).card))) :\n    ∀ c ∈ B, ∀ d ∈ B, c ≠ d →\n      n + 1 + 2 * t ≤ k + 2 * (u.card + e) := by\n  intro c hc d hd hne\n  have key : ∀ x y : Finset (Fin n),\n      (x \\ y).card + (x ∩ y).card = x.card := by\n    intro x y\n    rw [← Finset.card_union_of_disjoint\n      (Finset.disjoint_sdiff_inter x y), Finset.sdiff_union_inter]\n  have hcu := key c u\n  have hdu := key d u\n  have hcd := key c d\n  have hdc : (d \\ c).card + (c ∩ d).card = d.card := by\n    have h := key d c\n    rwa [Finset.inter_comm] at h\n  have h1 : (c ∩ u).card ≤ u.card :=\n    Finset.card_le_card Finset.inter_subset_right\n  have h2 : (d ∩ u).card ≤ u.card :=\n    Finset.card_le_card Finset.inter_subset_right\n  obtain ⟨hec, hcd'⟩ := hB c hc\n  obtain ⟨hed, -⟩ := hB d hd\n  obtain ⟨ht, hr'⟩ := hcd' d hd\n  have hr := hr' hne\n  omega\n/-- Sharp: `u={0}, c={0,1}, d={0,2}` in `Fin 3` attains\ndistance `2 = 2|u|+2e-2t` at `e=t=1`. -/\ntheorem sharp :\n    (({0, 1} : Finset (Fin 3)) \\ {0, 2}).card +\n      (({0, 2} : Finset (Fin 3)) \\ {0, 1}).card = 2 ∧\n    (({0, 1} : Finset (Fin 3)) ∩ {0, 2}).card = 1 ∧\n    (({0, 1} : Finset (Fin 3)) \\ {0}).card +\n      (({0} : Finset (Fin 3)) \\ {0, 1}).card = 1 := by\n  decide\n#print axioms result\n#print axioms sharp\nend InterSupp\n",
+  "dependencies": []
+}
