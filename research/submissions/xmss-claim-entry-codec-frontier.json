@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Contribution.xmss_claim_entry_codec_frontier proves the exact codec frontier for the pinned EthLib leanXMSS aggregate-proof claim entries (EthLib.Cryptography.Xmss.encodeClaimEntry / decodeClaimEntries): an entry is a claim (key, message) with its XMSS signature. Six exact parts: (1) claimEntrySize = 1620, every encoded entry has length exactly 1620, and decodeClaimEntry inverts encodeClaimEntry. (2) encodeClaimEntry is injective: distinct claim/signature entries never share proof bytes. (3) Any list of entries encodes (flatMap) to bytes that decodeClaimEntries parses back to exactly that list. (4) Conversely, every byte string decoding to some entries is exactly the flatMap encoding of those entries, of length exactly entries.length * 1620, so the aggregate proof determines its claim set uniquely with no truncation, padding or aliasing. (5) decodeClaimEntries bytes = none iff 1620 does not divide bytes.length: rejection happens exactly off the multiples of the entry size. (6) Under a 2^20-byte proof budget, the encoded entries fit iff there are at most 647 of them, since 647 * 1620 <= 2^20 < 648 * 1620. This is the exact unique-decodability and capacity accounting the leanXMSS claim-set aggregate proof format relies on.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/xmss-claim-entry-codec-frontier.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/xmss-claim-entry-codec-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Codec layer only, over the pinned EthLib claim-entry encoding: no QROM unforgeability, Merkle-tree or STARK soundness claim. It proves exact unique decodability, the rejection frontier and the 2^20-byte entry capacity that the leanXMSS aggregate claim-set proof format needs before any cryptographic check runs.",
+  "novelty": "Checked 2026-12-27: local contrib-pq-theory/research/submissions (309 records) has no claim-entry codec record and the slug is absent. GitHub search (open+closed) in MuncleUscles/pq-theory: decodeClaimEntries 0, encodeClaimEntry 0, claimSetEntries 0 issues. Nearest mechanisms checked and avoided: leanXMSS aggregate-check independence (PR #2192/#1931) classifies verify/verifyAggregates fibres, not the entry byte codec; aggregate merge frontier (PR #2067) is merge completeness, not unique decodability or rejection; signer-state frontier (PR #1784) bounds leaf reuse. Here the exact 1620-byte entry size, injectivity, both decoding directions, none iff length not a multiple of 1620, and the sharp 647-entry 2^20-byte budget frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "Upstream leanXMSS QROM strong unforgeability. Cryptographic security; here the aggregate claim-entry byte codec and its capacity frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/adaptive-multi-user-xmss-qrom.json",
+      "relationship": "Multi-user XMSS QROM unforgeability under one query budget. Security bound; here exact unique decodability of claim entries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a4-wots-c-qrom-unforgeability.json",
+      "relationship": "WOTS+C one-time QROM unforgeability bound. Chain security; here entry encoding injectivity and rejection frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-xmss-qrom-strong-unforgeability.json",
+      "relationship": "Height-h XMSS QROM strong unforgeability. Signature security; here the 1620-byte claim-entry format accounting."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "One entry is 32 + 32 + 1556 = 1620 bytes and its three fields are read back by position, giving decode-after-encode and injectivity. The parser consumes one 1620-byte block at a time: a decodable prefix followed by more bytes decodes prefix-first, so entry lists round-trip; conversely a decoding byte string splits into a first block that re-encodes to itself plus a shorter decoding tail, so by strong induction it is exactly the flatMap encoding of its entries with length entries.length * 1620. Hence non-multiples of 1620 reject, and multiples always decode block by block. The budget frontier is 647 * 1620 <= 2^20 < 648 * 1620.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+        "relationship": "Upstream leanXMSS security background; here its aggregate claim-entry codec.",
+        "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss"
+      },
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-xmss-qrom-strong-unforgeability.json",
+        "relationship": "XMSS security background; here exact entry encoding and capacity.",
+        "title": "Summit T1 QROM strong unforgeability of height-h Merkle-tree WOTS+C (XMSS): xmss_qrom_strong_unforgeability"
+      }
+    ]
+  },
+  "research_direction": "T1 leanXMSS aggregate proof: exact claim-entry codec, rejection and capacity frontier",
+  "schema_version": 3,
+  "title": "Summit T1: exact leanXMSS claim-entry codec frontier - 1620-byte entries, unique decoding, none iff non-multiple, 647-entry budget (formal)"
+}
