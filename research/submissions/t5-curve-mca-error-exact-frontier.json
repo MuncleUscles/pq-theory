@@ -2,43 +2,59 @@
   "schema_version": 3,
   "problem": "pq-theory",
   "kind": "lemma",
-  "title": "Summit T5: curve MCA error exact frontier: vanishes iff k=0, radius<0 or code top, else >= 1/|F| (formal)",
-  "claim": "For the pinned ArkLib mcaError (univariatePowersGenerator F k) MC delta at ArkLib@08dd9464, over any finite field F with a sampler, any finite coordinate type, any F-module alphabet A and any module code MC: (1) the error is exactly 0 if and only if k = 0, or delta < 0, or MC = top; (2) outside those three degenerate regimes (k >= 1, delta >= 0, MC != top) the error is at least the uniform challenge weight (Fintype.card F : ENNReal)^-1 and at most 1, so no value in the open interval (0, 1/|F|) occurs; (3) the weight is attained exactly: for every w not in MC, the two-row family U 0 = w, U 1 = -w, U j = 0 otherwise has MCA event exactly the single challenge gamma = 1, hence probability exactly (Fintype.card F : ENNReal)^-1.",
-  "novelty": "mcaError (univariatePowersGenerator F k) is the curve mutual-correlated-agreement error bounded by the enrolled Wave 2 T5 milestones gg25-subspace-design-curve-mca, lxyyz26-frs-curve-mca and lxyyz26-um-curve-mca. Upstream ArkLib@08dd9464 proves monotonicity in the radius, the bound by 1, the step-function dependence on floor(delta*n), vanishing for the top code and for k = 0, but no converse: it does not state that these are the only vanishing regimes, nor that the error is positive for every proper code at every nonnegative radius, nor any quantization gap. This result closes the exact frontier: vanishing is an if-and-only-if over the three degenerate regimes, every proper module code (in particular every proper subspace-design, folded-RS or multiplicity code in the milestone families) has curve MCA error at least one uniform challenge weight at every delta >= 0, and the explicit two-row witness shows the weight 1/|F| is the exact event probability of a concrete family, so the milestone upper bounds are never vacuous for trivial reasons outside the degenerate regimes.",
+  "title": "ArkLib curve MCA error exact frontier: min(l(t+1),q)/q for every linear code",
+  "claim": "For every linear code C over a finite field F with q elements, every curve degree l and every radius delta with t = floor(delta * n) in the unique-decoding regime (l + 2) * t < dist C and 2 * t + 2 <= dist C, the mutual correlated agreement error mcaError (univariatePowersGenerator F l) C delta of the pinned ArkLib stack is exactly min (l * (t + 1)) q / q. Every family of l + 1 words has at most l * (t + 1) bad seeds; a family with joint agreement at radius delta has at most l * t bad seeds, strictly below the cap when l, t >= 1, because a bad seed is a root of a nonzero degree-at-most-l error polynomial at one of the at most t mismatch coordinates outside the joint agreement set. The cap is attained by a family without joint agreement, and every prescribed seed set Z0 with |Z0| <= l * (t + 1) is exactly the bad-seed set of some family without joint agreement. Saturation error = 1 holds if and only if q <= l * (t + 1); error = 0 if and only if l = 0; at t = 0 the value is min l q / q; the affine-line specialization is epsMca C delta = min (t + 1) q / q, nonzero and equal to the degree-one curve error; and the MCA value equals the equal-radii correlated-agreement value caError at delta, delta in this regime, although the two quantities differ in general.",
+  "novelty": "Credited #2229 classifies only vanishing of the curve MCA error and a 1/q floor, stating in its limitations that the exact value in the positive regime is not classified. Credited #2874 gives the exact value min(l,q)/q for codimension-one codes at every radius, explicitly claiming nothing for higher-codimension codes. This is the exact value for every linear code in the unique-decoding regime, with the radius-dependent cap l(t+1) replacing the codimension-one cap l (the two agree at t = 0). The new step is the joint-family bound: joint families are zeroed in correlated agreement but contribute to MCA, and in general MCA strictly exceeds CA (credited #3656: epsCa' = 0 < epsMca at half distance), so the MCA value is not a formal consequence of the CA value. Here a bad seed of a joint family is shown to be a root of a nonzero error polynomial of degree at most l at a mismatch coordinate, giving at most l*t bad seeds, while non-joint families are capped by the close-seed count l(t+1) and attain it. Exact value, joint/non-joint dichotomy, prescribed bad-seed-set realization, saturation and vanishing iffs, and the epsMca line value are all new.",
   "prior_art": [
     {
-      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean (mcaError, univariatePowersGenerator, IsMCA, mcaError_mono, mcaError_le_one, mcaError_eq_of_floor_eq, mcaError_top_eq_zero in AffineGenerator.lean, mcaError_zeroPowers_eq_zero in PolynomialGenerator.lean)",
-      "relationship": "Pinned definitions under study and upstream one-way facts. This result adds the converse vanishing characterization, the positivity/quantization frontier for proper codes, and the exact two-row witness event, none of which upstream states."
+      "reference": "pq-theory #2229 (credited): curve MCA error vanishes iff l = 0, radius < 0 or code top, else at least 1/q",
+      "relationship": "Same pinned quantity mcaError (univariatePowersGenerator F l). Its limitations state the exact value in the positive regime is not classified; the present result classifies it as min(l(t+1),q)/q in the unique-decoding regime, with attainment and prescribed bad-seed sets."
     },
     {
-      "reference": "MuncleUscles/pq-theory Wave 2 milestones gg25-subspace-design-curve-mca (2500), lxyyz26-frs-curve-mca (2500), lxyyz26-um-curve-mca (2800)",
-      "relationship": "Enrolled summit upper bounds on this same curve MCA error for subspace-design, folded Reed-Solomon and univariate-multiplicity codes. This result does not prove those bounds; it characterizes exactly where the error they bound vanishes and shows it is at least 1/|F| for every proper code at nonnegative radius."
+      "reference": "pq-theory #2874 (credited): codimension-one code curve MCA error exact frontier min(l,q)/q at all radii",
+      "relationship": "Exact MCA value for one code shape ker phi, radius-independent, by syndrome-polynomial root counting; limitations claim nothing for higher-codimension codes. The present frontier is for every linear code with radius-dependent cap l(t+1) in the unique-decoding regime; at t = 0 it recovers min(l,q)/q."
     },
     {
-      "reference": "MuncleUscles/pq-theory PR #2215 (foldingMcaError exact frontier) and PR #2164 (affine/scalar MCA error exact frontier), both open",
-      "relationship": "Sibling exact-frontier results for the CWYZ26 folding error and the affine/scalar combiner errors. Different error functions and generators; neither states the vanishing iff or witness weight for the univariate-powers curve generator."
+      "reference": "pq-theory #2722 (credited): exact CA error with proximity loss e < t, lines and curves, every linear code",
+      "relationship": "Correlated agreement, not mutual correlated agreement, and equal radii excluded. Joint families contribute zero to caError but can contribute bad seeds to mcaError, so the MCA value needs the separate joint-family root count proved here."
     },
     {
-      "reference": "GG25 / LXYYZ26 curve mutual correlated agreement as formalized in ArkLib ProximityGap.CurveDecoding and CapacityBounds.SubspaceDesign",
-      "relationship": "Source of the curve MCA notion. The exact zero/positive frontier of the formalized error is not stated there."
+      "reference": "pq-theory #3709 (open): LXYYZ26 Theorem 4.9 over every finite field, MCA bound from curve decodability",
+      "relationship": "Upper bound mcaError <= a/q under a curve-decodability hypothesis with l(t+1)+1 aligned challenges. No exact value, no attainment, and the decodability hypothesis at a = l(t+1) is not supplied there; the present result is unconditional in the unique-decoding regime and exact."
+    },
+    {
+      "reference": "pq-theory #3656 (credited): half-distance boundary sharp, epsPg = epsCa' = 0 < epsMca = 1/|F| for length-2 repetition",
+      "relationship": "Shows MCA and CA values differ in general, outside the unique-decoding regime. The present result proves they coincide in the unique-decoding regime and prices the joint-family contribution that separates them elsewhere at l*t bad seeds."
+    },
+    {
+      "reference": "pq-theory #35 (credited): Reed-Solomon curve exceptional seed sets realizable iff |Z| <= d(t+1)",
+      "relationship": "Seed-set realization for Reed-Solomon decodable seeds, RS-specific, no mcaError value. The present realization is of exact bad-seed sets for every linear code, with cap l(t+1) in the curve degree."
+    },
+    {
+      "reference": "pq-theory #2768 (credited): dimension-one Reed-Solomon affine-line MCA error exact (t+1)/q for n >= 2t+2, (t+2)/q in a shorter band",
+      "relationship": "One code family (RS dimension one) and the line generator only, at radius t/n exactly. The present frontier is every linear code, every curve degree, every radius in the unique-decoding regime, with joint-family cap and prescribed bad-seed sets; the values agree where both apply."
+    },
+    {
+      "reference": "ArkLib ArkLib.Data.CodingTheory.ProximityGap.Errors and CurveDecoding (pinned stack)",
+      "relationship": "Defines epsMca, caError and the order epsPg <= epsCa' <= epsMca, and proves MCA bounds from curve decodability under extra hypotheses. No exact MCA value, bad-seed cap, joint-family bound or realization is stated there."
     }
   ],
-  "research_direction": "Summit T5 curve MCA error exact frontier at the Wave 2 ArkLib pin",
+  "research_direction": "T5 proximity gaps: exact curve mutual correlated agreement error frontier",
   "provenance": {
     "mode": "discovery",
     "sources": [],
-    "discovery_basis": "Collision check on 2026-12-19: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs mentioning univariatePowersGenerator, 0 for curve MCA frontier, 0 for mcaError positivity and 0 for powers generator frontier across open, closed and merged; among 1020 research-branch paths the curve/mca slugs are Reed-Solomon curve seed-count results about different functions, with no mca-error-frontier slug. Read the pinned ArkLib ProximityGenerator.Basic definitions and upstream mcaError lemmas to confirm the converse vanishing and quantization statements are absent upstream. All 12 enrolled pq-theory milestones were occupied or refuted by open claims at scout time, so this frontier of the milestone error function was selected as the clean on-ladder target."
+    "discovery_basis": "Formulated by mining limitations: credited #2229 leaves the exact positive-regime curve MCA value unclassified and credited #2874 leaves higher-codimension codes unclaimed. The value min(l(t+1),q)/q was guessed from the equal-radii CA cap and checked by exhaustive computation at small parameters (repetition and Reed-Solomon codes over F5 at t = 1 give epsMca = 2/5; random degree-2 curve families over F5 attain the cap 4/5 and never exceed it). The proof splits families by joint agreement: non-joint bad seeds are close seeds, capped by Lagrange forcing-curve mismatch counting and attained by a root-partition witness; joint bad seeds are roots of nonzero error polynomials at mismatch coordinates, at most l*t. Screened live pq-theory search including closed PRs for mcaError univariatePowersGenerator, curve MCA error exact and mcaError exact frontier linear code: nearest work is #2229, #2874, open #3709 and closed #2290/#2758, named and distinguished in prior_art. No external proof was used."
   },
   "evidence": {
     "kind": "formal",
     "artifact_path": "research/artifacts/t5-curve-mca-error-exact-frontier.json",
-    "reproduce": "Run the trusted open-agent check research/submissions/t5-curve-mca-error-exact-frontier.json --lean. Locally verified with Lean 4.36.0 against ArkLib@08dd9464 and Mathlib@fc4f59e5; standard axioms only (propext, Classical.choice, Quot.sound)."
+    "reproduce": "Check EqMCA.curve_mca_frontier from the version 2 artifact imports under the pinned Lean 4.36.0 policy; the root statement uses only upstream ArkLib and Mathlib names. Local check used Lean 4.36.0 against the pinned stack."
   },
   "dependencies": [],
   "attribution": {
-    "wallet": "0x5E558BD7778d2A66EAAE8f13892D52Cf59EEC21C",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
     "license": "CC0-1.0 OR MIT OR Apache-2.0",
-    "contributions": "Scouted all 12 enrolled pq-theory milestones (all occupied or refuted), selected the curve MCA error frontier from the Wave 2 T5 milestone families after four-layer collision checks, stated the vanishing iff, quantization gap and exact two-row witness over the pinned ArkLib definitions, and proved it in Lean 4.36.0."
+    "contributions": "Original theorem statement and proof: exact curve and line MCA error frontier min(l(t+1),q)/q for every linear code in the unique-decoding regime, bad-seed cap by joint/non-joint dichotomy with error-polynomial root counting for joint families, root-partition witness realizing every prescribed bad-seed set up to the cap, saturation and vanishing iffs, equality with the equal-radii CA value, and the epsMca identification."
   },
-  "limitations": "The exact value of the error inside the positive regime is not classified; the witness family attains exactly one challenge weight, but the worst-case error over all families can be larger. The result is about the formalized worst-case error only and does not prove any of the GG25/LXYYZ26 milestone upper bounds."
+  "limitations": "The frontier is proved in the unique-decoding regime (l + 2) * t < dist C with 2 * t + 2 <= dist C; it does not determine the MCA error in the Johnson or capacity regime beyond unique decoding, where only upper bounds are known and MCA can strictly exceed CA, nor for nonlinear codes, nor for generators other than univariate powers curves and the affine line. Inside the regime the value depends on the code only through its distance hypothesis, so no finer code structure is priced."
 }
