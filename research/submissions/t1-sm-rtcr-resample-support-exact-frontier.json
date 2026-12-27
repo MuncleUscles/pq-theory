@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 SM-rTCR resample support exact frontier: exhaustion iff zero budget or a failing randomness",
+  "claim": "SmRtcrResampleSupportFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.HardnessAssumptions.TweakableHash.SMDTRTCR (VCVio@27feb655). For every pinned SM_DT_RTCR_Problem prob, seed pk, tweak t, message m, retry budget attempts and output z, z is in the support of SM_DT_RTCR_resample prob pk t m attempts iff either z = none and (attempts = 0 or some randomness rho makes prob.prop (prob.th.eval pk t (m, rho)) = false), or attempts is nonzero and z = some (prob.th.eval pk t (m, rho), rho) for some rho whose digest satisfies prop. Hence support is budget-independent beyond zero versus positive: at positive budget exhaustion is reachable exactly when a failing randomness exists, and success is reachable exactly when a succeeding randomness exists.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-26, all states) returns 0 PRs for SM_DT_RTCR, SM_DT_RTCR_resample, SM-rTCR and randomized encoding exhaustion, and the local novelty index returns 0 for SM_DT_RTCR, resample, RTCR and FirstSuccess. Pinned upstream defines the SM-rTCR resampling loop and proves only the zero-budget equation, the one-step unfolding, all-accept first-draw and all-reject exhaustion facts; it does not classify the support at an arbitrary budget or predicate. Present result gives the exact two-sided support classification, showing the same failing randomness witnesses exhaustion at every positive budget and no budget size creates or removes reachable outputs beyond the zero/positive dichotomy.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTRTCR.lean",
+      "relationship": "Pinned upstream: defines SM_DT_RTCR_Problem, SM_DT_RTCR_resample via FirstSuccess.runWith, and proves resample_zero, resample_succ, all-accept and all-reject special cases. Present result adds the exact support iff at arbitrary budget and predicate."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/FirstSuccess/Basic.lean",
+      "relationship": "Pinned upstream: the bounded first-success kernel runWith underlying the resampling loop. Present result classifies the SM-rTCR instantiation's reachable outputs in terms of prop on digests, not the generic kernel."
+    }
+  ],
+  "research_direction": "Summit T1 hash-based signatures: SM-rTCR randomized-encoding resampling failure boundary for Winternitz target-sum signing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-27 before submission: GitHub all-state search SM_DT_RTCR/RTCR in pq-theory 0 hits, resample hits are closed T5/T1 RS/QROM families distinguished in prior_art; local novelty index 0. Replaces merit-rejected #3930. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTRTCR.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sm-rtcr-resample-support-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-sm-rtcr-resample-support-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.HardnessAssumptions.TweakableHash.SMDTRTCR']) compiles with lean --trust=0 and #print axioms SmRtcrResampleSupportFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact support classification of the pinned SM_DT_RTCR_resample loop: exhaustion reachable iff zero budget or a prop-failing randomness exists, success reachable iff positive budget and a prop-succeeding randomness exists, with the returned digest and randomness pinned; swept pq-theory PRs in all states and the local novelty index for SM_DT_RTCR/resample prior art."
+  },
+  "limitations": "This is a support (reachability) classification, not a probability bound: it does not estimate exhaustion probability as a function of budget, does not bound SM-rTCR advantage, and assumes the pinned uniform sampler on R has full support via SampleableType R."
+}
