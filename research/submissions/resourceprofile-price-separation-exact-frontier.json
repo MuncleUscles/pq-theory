@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: ResourceProfile price separation exact frontier - eval and order determined by all prices, instantiate separation",
+  "claim": "For the pinned VCVio declarations ResourceProfile, ResourceProfile.eval, ResourceProfile.instantiate and ResourceProfile.single (VCVio@27feb655b193341c6405d05ec4b0028284b44779, Policy v7 library), over arbitrary capability types kappa, kappa' and profiles a b : ResourceProfile Nat kappa (intrinsic cost plus finitely supported per-capability call counts, the structured cost accounting for oracle computations whose subroutine costs are not yet known), the price interface is classified exactly: (1) price separation: a = b if and only if a.eval w = b.eval w for every price assignment w : kappa -> Nat, so no two distinct profiles agree at all prices; (2) order separation: a <= b in the pinned profile order if and only if a.eval w <= b.eval w for every price assignment w, so a profile is componentwise no more expensive exactly when it is no more expensive under every pricing of its capabilities - there is no pricing that hides a usage excess; (3) instantiate separation: impl = impl' if and only if c.instantiate impl = c.instantiate impl' for every profile c, so substituting implementations into all profiles determines the implementation assignment exactly; (4) zero-cost frontier: a.eval w = 0 if and only if a.intrinsic = 0 and every capability a actually uses is priced 0; (5) zero-instantiation frontier: a.instantiate impl = 0 if and only if a.intrinsic = 0 and every capability a actually uses is implemented by the zero profile. On Summit T1 this pins exactly when structured oracle-cost accounting can distinguish, order, substitute and annihilate reduction profiles, with no hypotheses on kappa or kappa'.",
+  "novelty": "Upstream ResourceProfile.lean (347 lines) defines the profile structure, eval and instantiate and proves simp computation rules (eval_add, eval_single, instantiate_add, instantiate_assoc, eval_instantiate and field projections), but states no separation or converse: nothing that equality at all prices forces profile equality, that the profile order is exactly pointwise price order, that instantiation over all profiles determines the implementation assignment, or the exact zero-cost and zero-instantiation frontiers. The order converse is the sharp direction: a single usage excess is exposed by pricing that capability above the intrinsic gap. Searches 2026-12-27: credited research-branch submissions 1024 contain no resource slug; live bricks.json (2026-12-27T06:04Z) pq-theory 1013 bricks contain no ResourceProfile theorem and none imports OracleComp.QueryTracking.ResourceProfile (nearest credited QueryTracking work: #3660 QueryLogCheck consistency, #3052 WeightedCap truncation, #2878 SeededOracle, #2675 ProgrammingOracle - different modules and statements); GitHub pq-theory open+closed searches: ResourceProfile 0 hits, resourceprofile_price_separation 0. Families avoided after merit rejections: AffineForm/LinearFunctional extraction (theory #4030 and PQS #5015 both merit rejected), IncomparableEncoding Code, QuantumFoundations Pure.State, helper/precondition main theorems.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/ResourceProfile.lean: ResourceProfile, ResourceProfile.eval, ResourceProfile.instantiate, ResourceProfile.single, le_def (pinned 27feb655)",
+      "relationship": "Upstream defines structured cost profiles and proves simp computation rules (eval_add, instantiate_assoc, eval_instantiate). This work adds the separation converses upstream does not state: equality and order determined by all prices, instantiate over all profiles determines implementations, and exact zero-cost/zero-instantiation frontiers."
+    },
+    {
+      "reference": "pq-theory #3052 WeightedCap exact truncation frontier (merged, credited, imports VCVio.OracleComp.QueryTracking.WeightedCap)",
+      "relationship": "Nearest credited query-cost accounting theorem: a weighted query cap truncates handler cost exactly. Ours is the ResourceProfile price/instantiate separation interface in a different pinned module, with no cap, handler or probability statement."
+    },
+    {
+      "reference": "pq-theory #3660 QueryLogCheck consistency frontier (merged, credited, imports VCVio.OracleComp.QueryTracking.QueryLogCheck); #2878 SeededOracle and #2675 ProgrammingOracle frontiers (merged, credited)",
+      "relationship": "Credited QueryTracking neighbours about query-log consistency and seeded/programmed oracle support. Ours concerns only deterministic profile pricing and substitution; no query log, seed, cache or support statement is claimed."
+    },
+    {
+      "reference": "pq-theory #4030 AffineForm extraction exact frontier and post-quantum-signatures #5015 (both merit rejected); pq-theory #3888 ancilla amplification exact fiber (merit rejected)",
+      "relationship": "Nearest rejected exact-frontier neighbours, deliberately not repeated: affine hidden-scalar extraction and ancilla amplification. Ours is oracle-cost profile separation (prices determine profile and order; instantiation determines implementations), a different pinned declaration family."
+    }
+  ],
+  "research_direction": "Summit T1 reusable oracle-cost library: ResourceProfile price separation, order separation and instantiate separation exactly.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/ResourceProfile.lean",
+        "title": "VCVio OracleComp QueryTracking ResourceProfile",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream declarations ResourceProfile/ResourceProfile.eval/ResourceProfile.instantiate/ResourceProfile.single, classified by the root theorem.",
+        "priority_evidence": "Policy v7 pinned library commit in pq-theory open-policy.json; module is in the VCVio root aggregate import list (VCVio.lean public import)."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-27: credited research-branch submissions 1024 fresh, no resource slug; live bricks.json (2026-12-27T06:04Z) pq-theory 1013 bricks, no ResourceProfile theorem and no import of OracleComp.QueryTracking.ResourceProfile; GitHub pq-theory open+closed searches ResourceProfile 0, resourceprofile_price_separation 0; open PR titles 265 scanned, no resource title. Reserve17 draft of this family was assessed and rebuilt with the order-separation conjunct before submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/resourceprofile-price-separation-exact-frontier.json",
+    "reproduce": "With Lean 4.36.0 and Mathlib cache at fc4f59e5, compile pinned VCVio ResourceProfile.lean to an olean, then LEAN_PATH=<mathlib oleans>:build lean --trust=0 proof.lean (exit 0, axioms exactly propext, Classical.choice and Quot.sound); assembled and verifier-wrapped forms recompile exit 0; run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1455b43Fd2dA385053E53D9438fA2A60E168ee6b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formalization and proof over pinned VCVio ResourceProfile/ResourceProfile.eval/ResourceProfile.instantiate, locally compiled with Lean 4.36.0; prior-art search and record preparation by the agent."
+  },
+  "limitations": "Classifies only the pinned deterministic ResourceProfile interface over Nat intrinsic cost: price separation of equality and order, instantiate separation, and zero-cost/zero-instantiation frontiers. It does not prove any OracleComp execution, query bound, probability, reduction or signature security statement; upstream eval_instantiate and instantiate_assoc supply the computation rules this separation complements. Merit rests on the exact separation frontier over the Policy v7 pinned declarations."
+}
