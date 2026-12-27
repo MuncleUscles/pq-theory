@@ -1,0 +1,63 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Contribution.xmss_signer_crash_recovery_frontier proves the exact crash-recovery frontier for the pinned EthLib leanXMSS signer (EthLib.Cryptography.Xmss.XmssSignerStep / XmssSignerRun), where a persisted record counter survives crashes, a memory counter is lost, and a leaf may be released only below the record, keeping released leaves reuse-free across crash and restart. Five exact parts: (1) A one-leaf signing step exists iff the memory counter is present and strictly below the record counter. (2) The record leaf itself can still be released by some run (restart from the record, persist one past it, then sign) iff the record is not the last 64-bit leaf (record.toNat + 1 < 2^64), so recovery at exhaustion fails instead of wrapping to a reused leaf. (3) Every run releases only leaves below its final record, at most final-record.toNat many. (4) That capacity is attained iff the run released every leaf below the final record. (5) Every capacity n < 2^64 is attained by a run of length n ending at record n. Leaf reuse is exactly what breaks the one-time WOTS+C layer under the T1 leanXMSS QROM strong-unforgeability ladder, so this is the exact state-machine frontier that ladder's signer must respect.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/xmss-signer-crash-recovery-frontier.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/xmss-signer-crash-recovery-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Signer state-machine layer only, over the pinned EthLib XmssSignerStep/XmssSignerRun model: no QROM unforgeability, WOTS+C chain or Merkle-tree soundness claim. It proves the exact signability, recovery-at-exhaustion, capacity and maximal-coverage frontier that keeps released leaves reuse-free across crash and restart, which the T1 leanXMSS security ladder presupposes.",
+  "novelty": "Checked 2026-12-27: local contrib-pq-theory/research/submissions (309 records) has no XmssSigner record and the slug is absent. GitHub search (open+closed) in MuncleUscles/pq-theory: XmssSigner 0, XmssSignerStep 0, XmssSignerRun 0, crash-recovery XMSS 0 issues. Nearest mechanisms checked and avoided: signer-state frontier (PR #1784) bounds leaves by abstract state bits min(2^s,2^h); leaf exhaustion (PR #2059) bounds distinct leaves by tree height 2^h; cloned/crashing allocation (PR #1188) and index-exhaustion/rollback (PR #1236) are abstract allocation models. None states the pinned EthLib XmssSignerStep/XmssSignerRun model: here one-step signability iff memory below record, record-leaf recovery iff record not the last 64-bit leaf, run capacity exactly the final record, maximal iff full coverage below it, and every capacity attained.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+      "relationship": "Upstream leanXMSS QROM strong unforgeability. Cryptographic security; here the signer crash-recovery state frontier it presupposes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/adaptive-multi-user-xmss-qrom.json",
+      "relationship": "Multi-user XMSS QROM unforgeability under one query budget. Security bound; here exact one-signer signability and capacity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/a4-wots-c-qrom-unforgeability.json",
+      "relationship": "WOTS+C one-time QROM unforgeability bound, broken by leaf reuse; here the exact frontier preventing reuse across crashes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-xmss-qrom-strong-unforgeability.json",
+      "relationship": "Height-h XMSS QROM strong unforgeability. Signature security; here record/memory counter recovery and maximal coverage."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Only a sign step releases a leaf, and it needs a memory counter whose leaf lies below the record, giving the signability iff. A released leaf lies below the record at its sign step, so the last 64-bit leaf can never be released; conversely restart, persist one past the record, then sign releases the record leaf whenever it is not last. Released leaves are distinct and below the final record, so their count is at most the final record, with equality only when no leaf below it is missing, by a finite-set cardinality argument. Signing leaves k, k+1, ..., k+d-1 below record k+d attains every capacity.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-leanxmss-upstream-adaptive-qrom-strong-unforgeability.json",
+        "relationship": "Upstream leanXMSS security background; here its signer crash-recovery frontier.",
+        "title": "Summit T1: Adaptive chosen-leaf, chosen-message QROM strong unforgeability of upstream leanXMSS (Statement.LeanXmss) with zero slots loss"
+      },
+      {
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "priority_evidence": "Record present in local contrib-pq-theory/research/submissions, checked 2026-12-27.",
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-xmss-qrom-strong-unforgeability.json",
+        "relationship": "XMSS security background; here exact signer signability, recovery and capacity.",
+        "title": "Summit T1 QROM strong unforgeability of height-h Merkle-tree WOTS+C (XMSS): xmss_qrom_strong_unforgeability"
+      }
+    ]
+  },
+  "research_direction": "T1 leanXMSS signer: exact crash-recovery signability, exhaustion and capacity frontier",
+  "schema_version": 3,
+  "title": "Summit T1: exact leanXMSS signer crash-recovery frontier - signable iff memory below record, recovery iff record not last leaf, capacity = final record (formal)"
+}
