@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.Data.CodingTheory.ReedSolomon"
+  ],
+  "source": "namespace MobiusInvolutionRS\nopen Polynomial\ntheorem result : ∀ {F : Type} [Field F] (a b c d : F),\n      (∃ t : F,\n        ((a = t ∧ d = -t) ∨ (a = t ∧ d = t ∧ b = 0 ∧ c = 0)) ∧\n        ∀ {ι : Type} {domain : ι ↪ F},\n          ReedSolomon.evalOnPoints domain (X * X) =\n            ReedSolomon.evalOnPoints domain X *\n              ReedSolomon.evalOnPoints domain X) ↔\n      (b * (a + d) = 0 ∧ c * (a + d) = 0 ∧ a * a = d * d) := by\n  intro F _ a b c d\n  constructor\n  · rintro ⟨t, hform, _⟩\n    rcases hform with ⟨rfl, rfl⟩ | ⟨rfl, rfl, rfl, rfl⟩ <;>\n      exact ⟨by ring, by ring, by ring⟩\n  · rintro ⟨hb, hc, hsq⟩\n    by_cases htr : a + d = 0\n    · exact ⟨a, Or.inl ⟨rfl, by linear_combination htr⟩, fun {ι} {domain} => ReedSolomon.evalOnPoints_mul⟩\n    · have hb0 : b = 0 := (mul_eq_zero.mp hb).resolve_right htr\n      have hc0 : c = 0 := (mul_eq_zero.mp hc).resolve_right htr\n      have h : a ^ 2 = d ^ 2 := by rw [sq, sq]; exact hsq\n      rcases sq_eq_sq_iff_eq_or_eq_neg.mp h with rfl | hneg\n      · exact ⟨a, Or.inr ⟨rfl, rfl, hb0, hc0⟩, fun {ι} {domain} => ReedSolomon.evalOnPoints_mul⟩\n      · exact (htr (by rw [hneg]; ring)).elim\nend MobiusInvolutionRS\n",
+  "theorem": "MobiusInvolutionRS.result",
+  "dependencies": []
+}
