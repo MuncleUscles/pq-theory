@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 WHIR multi-constrained RS rate exact: t independent linear claims leave q^(2^c-t) codewords, dependent weights leave a target empty",
+  "claim": "Imposing t linear claims on a WHIR committed message costs exactly a factor q^t in codeword count when the claim weights are independent: the multi-constrained Reed-Solomon code ReedSolomon.multiConstrainedCode at the linear weights Whir.linearWeightPoly (W i) has exactly q^(2^c - t) codewords for every target vector, each appended independent claim divides the surviving count by exactly q, dependent weights leave some target vector unattainable, and at most 2^c independent claims fit; this is the rate and list-size budget a WHIR stage consumes when it imposes linear claims on the constrained code. Contribution.result proves this rate law in Lean 4.36.0 against the pinned ArkLib@08dd9464 declarations ReedSolomon.multiConstrainedCode, Whir.linearWeightPoly, Whir.EvaluableWeight and Whir.ProductEncoding.powMultilinear: (1) for 0 < t, a word is in the multi-constrained code iff it is the powMultilinear encoding of a message m with (W i).inner m = sigma i for every i; (2) if the weight tables are linearly independent, the codeword count is exactly q^(2^c - t) for every target sigma, including the empty family; (3) if the tables are dependent, some target sigma' makes the multi-constrained code empty; (4) every target is attainable iff the tables are independent; (5) independent tables force t <= 2^c; (6) appending an independent claim multiplies the surviving codeword count by exactly 1/q. The proof splits the multi-constraint into the pinned single-constraint reading Whir.mem_constrainedCode_iff, identifies codewords with the fibre of the constraint matrix, and counts that fibre by rank-nullity over the finite field. Zero custom definitions occur in the root statement.",
+  "novelty": "New exact rate law for the pinned WHIR multi-constrained code, connecting the two upstream interfaces that are never connected: ArkLib@08dd9464 proves Whir.mem_constrainedCode_iff for a single linear constraint and ReedSolomon.rs_code_is_multi_constrained for the empty family, but states no reading of ReedSolomon.multiConstrainedCode at linear weights for t >= 1, no codeword count, no attainability criterion and no claim budget. Ours proves all four: the multi-constraint is exactly the powMultilinear encodings of messages satisfying every claim; independent weights leave exactly q^(2^c - t) codewords for every target, so each independent claim costs a factor of exactly q in rate and list size and appending one more independent claim divides the count by q on the nose; dependent weights make some target unattainable, so attainability of every target is equivalent to independence; and independence forces t <= 2^c, the necessary and sufficient claim budget for a message of length 2^c. Nearest prior work differs in object: closed #3015 proves only the composition law of multiConstrainedCode and stopped at triviality before merit, with no count or attainability; closed #2602/#2416 classify the single weight constraint with no cardinality; credited constrained-code MCA results bound mcaError of a toy constrained code, not this count. Collision check 2026-12-27: 996 credited research-branch submission slugs scanned (no multi-constrained count or rate slug; nearest constrained-mca and parity-constrained-code slugs read in the original); GitHub search over open and closed PRs for multiConstrainedCode (1 closed, #3015, read in the original), constrainedCode (3 closed, read) and linearWeightPoly (0) returned no competing count, attainability or budget statement, and the nearest neighbours are disclosed in prior_art. The root statement contains zero custom definitions and is anchored directly to ReedSolomon.multiConstrainedCode and Whir.linearWeightPoly.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/Constrained.lean (Whir.linearWeightPoly, Whir.mem_constrainedCode_iff)",
+      "relationship": "Pinned single-constraint reading: a word is in the constrained code of a linear weight iff it encodes a message with the prescribed inner product. It never treats t >= 2 constraints, counts codewords, or states attainability. Ours lifts it to the multi-constrained code and proves the exact count q^(2^c - t), the dependence obstruction and the claim budget."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/ReedSolomon/Constrained.lean (ReedSolomon.constrainedCode, ReedSolomon.multiConstrainedCode, rs_code_is_multi_constrained)",
+      "relationship": "Pinned Definitions 4.5/4.6 and the empty-family collapse to the plain Reed-Solomon code. No linear-weight reading, cardinality, or budget. Ours is stated on multiConstrainedCode itself and determines its size for linear weights exactly."
+    },
+    {
+      "reference": "pq-theory closed #3015 WHIR multi-constrained code composes exactly",
+      "relationship": "Composition law only: one constraint equals the Def 4.5 code and Fin.append concatenation equals intersection; verification stopped at triviality 1/2 before merit review. It states no codeword count, no attainability criterion and no independence budget. Ours proves the count, attainability iff independence, and the per-claim factor q."
+    },
+    {
+      "reference": "pq-theory closed #2602 and #2416 exact frontier of the WHIR weight constraint",
+      "relationship": "Single-constraint classification: zero weight vacuous exactly at zero target, constant weight pins the target, rescaling equivariance, disjoint targets. No cardinality of any constrained code and no multi-constraint statement. Ours counts the multi-constrained codewords and characterizes attainable targets."
+    },
+    {
+      "reference": "pq-theory credited constrained-mca-dominated-by-split-bound-matching-budgets",
+      "relationship": "Bounds mcaError of a toy constrained code by the ABF26 split bound when agreement budgets match. An MCA error inequality over a different constrained-code definition; it does not count WHIR multi-constrained codewords or price linear claims. Ours is the exact rate cost on the pinned multiConstrainedCode."
+    },
+    {
+      "reference": "pq-theory credited parity-constrained-code-mca-exceeds-split-bound",
+      "relationship": "Parity-code toy reduction where the constrained-code MCA bound reaches n/|F| while the split bound stays at most 2/|F|. A separation of MCA bounds, not a codeword count or attainability law for linear claims. Ours determines exactly how many codewords survive t claims and when a target is empty."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-quotient-constraint-folding-multiround-soundness",
+      "relationship": "Multi-point quotienting and shift-query constraint-folding correlated agreement composing credited rungs. It folds constraints for soundness and never counts the multi-constrained code or budgets independent claims against message length. Ours prices each independent claim at exactly a factor q of codewords."
+    },
+    {
+      "reference": "ACFY24 WHIR Definitions 4.5/4.6 (cited in pinned ArkLib Constrained.lean)",
+      "relationship": "Paper-level constrained and multi-constrained Reed-Solomon codes used for linear claims. The paper does not formalize the exact finite-field codeword count, the dependence obstruction, or the t <= 2^c budget proved here against the pinned Lean declarations."
+    }
+  ],
+  "research_direction": "Summit T5: WHIR multi-constrained Reed-Solomon code rate cost of linear claims over pinned ArkLib Constrained",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-27 over 996 credited research-branch slugs, open and closed PR search (multiConstrainedCode 1 closed #3015 read in the original, constrainedCode 3 closed read, linearWeightPoly 0), nearest neighbours read in the original. Gap source: pinned Whir/Constrained.lean proves the single-constraint reading and ReedSolomon/Constrained.lean the empty-family collapse, with no multi-constraint reading, count, attainability or budget. Milestone routes assessed first: the 11 Wave 2 T1/T5 milestones are research-grade (foldingMcaError heavily contested), so a non-milestone exact consequence quantity with a named downstream consumer was chosen."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-multi-constrained-code-rate-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-multi-constrained-code-rate-exact.json with the pinned pq-theory config and protocol tools; the bundle imports ArkLib.ProofSystem.Whir.Constrained and ArkLib.Data.CodingTheory.ReedSolomon.Constrained plus narrow Mathlib modules, theorem Contribution.result, Lean 4.36.0, axioms propext/Classical.choice/Quot.sound. Local verification used a verbatim-shaped stub of the pinned declarations with the pinned Mathlib; the real pinned imports are checked by hosted Lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing rate law of the pinned WHIR multi-constrained Reed-Solomon code, proved its message characterization for t >= 1, the exact codeword count q^(2^c - t) for independent claim weights, emptiness of some target for dependent weights, attainability of every target iff independence, the t <= 2^c claim budget, and the exact factor-q cost of appending an independent claim, with zero custom definitions in the root statement, collision-checked against credited, open and closed work."
+  },
+  "limitations": "Linear weights only (Whir.linearWeightPoly of evaluable weights) on a smooth domain with c <= n, over a finite field; it does not bound the MCA error or list-decoding radius of the constrained code, does not treat general weight polynomials, and the count is for the full multi-constrained code, not a punctured or interleaved variant."
+}
