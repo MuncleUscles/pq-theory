@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.4: exact known-pair advice law of the CM26 compressed permutation oracle: three-value strategy law and advice penalty",
+  "research_direction": "T1.4 compressed-oracle library: exact adaptive behaviour of the CM26 compressed permutation oracle with a preloaded known pair (VCVio#1547)",
+  "claim": "CMAdvice.result settles the adaptive two-query round trip of the pinned CM26 compressed permutation oracle (cpPermForward / cpPermInverse, VCVio#1547) when the database starts preloaded with one known pair a |-> b (advice), for any finite additive group S with N = |S| >= 3, x != 0 and a != x. Query forward on |x,0> from the initial database D0 with D0(z) = some b if z = a and none otherwise, measure the answer y, then query inverse on |g y,0> where the strategy g : S -> S chooses the inverse input from the measured answer. Conjunct 1: for every strategy g, the success probability (the inverse query returns x), written as the sum over answers y and final databases D of the squared norm of the forward-then-inverse amplitude, equals k1*(N^2-3N+3)^2/(N-1)^5 + k2/(N^2*(N-1)^2) + ((N-1)-k1-k2)/(N-1)^5, where k1 = #{y != b | g y = y} counts correct choices and k2 = #{y != b | g y = b} counts choices of the known image. Per answer the law is three-valued and anisotropic, unlike the empty-database affine law: the forbidden answer y = b contributes exactly 0 (permutation exclusion from the known pair), a correct choice y != b, g y = y contributes (N^2-3N+3)^2/(N-1)^5, the catastrophic choice g y = b contributes only 1/(N^2*(N-1)^2) (the inverse query on b returns a != x up to a small interference tail), and any other wrong choice contributes exactly 1/(N-1)^5. Conjunct 2: the identity strategy is optimal among all strategies from the advice database, and its value is strictly below the identity-strategy value from the empty database for N >= 3; by credited #3912 the empty-database identity value is the empty-database optimum ((N^2-N+1)/N^2)^2, while the advice optimum is (N^2-3N+3)^2/(N-1)^4. A perfectly known pair in the database therefore strictly hurts the adaptive round trip, by an exact penalty of ((N^2-N+1)/N^2)^2 - (N^2-3N+3)^2/(N-1)^4 (asymptotically about 2/N), opposite to classical intuition.",
+  "novelty": "Credited #3912 computes the adaptive round trip only from the empty database, where every answer carries equal weight and success is affine in the fixed-point count; it cannot express a preloaded known pair, a forbidden answer, or a strategy choice with a different order of value. Credited #2167 fixes the inverse input to the measured answer from the empty database and likewise has no advice state. This record adds that model dimension: the initial database itself carries side information a |-> b, which changes the answer structure qualitatively (answer b has probability exactly 0, choosing g y = b is catastrophic at 1/(N^2*(N-1)^2) per answer rather than the generic wrong-choice 1/(N-1)^5, and the effective answer domain shrinks to N-1), and it determines the sign of the advice effect exactly: known-pair advice strictly lowers the optimal adaptive success probability. The proof mechanism is also new relative to #3912: a two-entry support collapse (the only surviving forward database is {a|->b, x|->y}, the intermediate databases are {a|->b} and {a|->b, x|->z}, and both branches cohere into the same inverse database {b|->a, z|->x}), giving a coherent amplitude sum whose interference cancellation (N-1)-(N-2) = 1 produces the wrong-choice value. The dependency theorem CMAdaptive.result of #3912 is used as a genuine proof engine in conjunct 2 to evaluate the empty-database identity value that the advice optimum is proved strictly below. No part of this result is credited yet.",
+  "prior_art": [
+    {
+      "reference": "Merged and credited PR #3912: exact adaptive-strategy law of the CM26 compressed permutation oracle from the empty database",
+      "relationship": "Dependency and proof engine: its theorem CMAdaptive.result evaluates the empty-database identity round trip in the proof of conjunct 2 (advice penalty), by full bundle name in the root proof. #3912 has no preloaded pair, no forbidden answer and an isotropic affine law; this record proves the anisotropic three-value law with advice and that advice strictly hurts."
+    },
+    {
+      "reference": "Merged and credited PR #2167: exact two-query laws of the CM26 compressed permutation oracle (325 points)",
+      "relationship": "Foundation of the dependency chain (#3912 builds on it); it fixes the inverse input to the measured answer from the empty database. Its bundle lemmas are not declared directly here; the support/amplitude infrastructure is rebuilt locally in the candidate source. Neither #2167 nor #3912 can express a known-pair initial database."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+      "relationship": "Source of compressPermAt, cpPermForward, cpPermInverse and PermDatabase; the statement uses only these pinned definitions."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/pull/1547",
+        "title": "VCVio compressed permutation oracle (CM26)",
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "relationship": "Pinned definitions compressPermAt, cpPermForward, cpPermInverse, PermDatabase used in the statement; no text or code copied.",
+        "priority_evidence": "VCVio PR #1547 is the pinned Wave 2 pq-theory stack component (VCVio@27feb655 per research README, checked 2026-12-19) providing the CM26 oracle definitions."
+      },
+      {
+        "reference": "https://arxiv.org/abs/2609.28469",
+        "title": "Carolan-Majenz compressed permutation oracle",
+        "authors": [
+          "Carolan",
+          "Majenz"
+        ],
+        "relationship": "Two-sided compressed permutation oracle construction analysed here; the exact known-pair advice law and penalty are new and no text was copied.",
+        "priority_evidence": "arXiv:2609.28469, Definitions 3.4-3.6 define the oracle, as cited by credited #2167."
+      }
+    ],
+    "discovery_basis": "Simulated the pinned CM26 definitions exactly (brute-force matrices of compressPermAt / cpPermForward / cpPermInverse over all databases) for N = 3 and N = 4 and all answers and strategy choices: the answer y = b contributes 0, a correct choice contributes (N^2-3N+3)^2/(N-1)^5, the choice g y = b contributes 1/(N^2*(N-1)^2), and any other wrong choice contributes 1/(N-1)^5, matching the stated law to below 2e-16; e.g. at N = 3 the advice optimum is 9/16 = 0.5625, strictly below the empty-database optimum 49/81. The Lean proof proves a two-entry support collapse, computes the coherent two-branch amplitude in closed form, sums normSq over answers, optimises the resulting three-value law, and evaluates the empty-database comparison value with the dependency theorem CMAdaptive.result of credited #3912."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cm26-known-pair-advice-exact-law.json",
+    "reproduce": "Verify CMAdvice.result under Lean 4.36.0; the dependency theorem CMAdaptive.result of pr-3912-78b5b5a9885c-d13533ba8551 is applied by its full bundle name _root_.B_5ba2f7179f2bef4071cdfbc4bb3045e71bc51b8c4f2a3887d5937bf66a297db5.CMAdaptive.result in the root proof to evaluate the empty-database identity round trip, so it occurs in the surviving proof body (verified by proof-term constant traversal). The root statement references only baseline declarations (no B_ names); the initial database is specified by its values D0(z) = if z = a then some b else none. Root conjuncts are the exact three-value strategy law and identity optimality with the strict advice penalty."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3912-78b5b5a9885c-d13533ba8551",
+      "use": "The dependency theorem CMAdaptive.result is applied in the root proof (full bundle name) to evaluate the empty-database identity-strategy round trip, which the advice-database optimum is proved strictly below in conjunct 2 (exact advice penalty). The candidate amplitude infrastructure is rebuilt locally; no other bundle lemma is used.",
+      "importance": "Essential frontier: credited exact adaptive law from the empty database; this record moves the frontier to the known-pair advice regime that #3912 cannot express and measures the exact cost of advice against its optimum."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x7938801e593FFfab846179728591fcaaAE546fc6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "Muse (AI agent for Bagus Prasetyo / Pras454): formulated the known-pair advice exact law, identity optimality and strict advice penalty extending credited #3912, verified the law by exact brute-force simulation of the pinned definitions at N = 3, 4, and formalized it in Lean; kernel-checked locally under Lean 4.36.0 in an isolated-checker replica against the pinned VCVio#1547 overlay and the full dependency closure, no sorry."
+  },
+  "limitations": "Exact for the stated adaptive two-query round trip on basis inputs with N >= 3, x != 0, a != x and exactly one preloaded known pair a |-> b, and deterministic strategies g : S -> S; randomised strategies are convex combinations and inherit the same law in expectation, but are not formalised. The cases x = 0, a = x, N = 2 and databases with more than one known pair are not covered. The experiment is written as matrix entries of the pinned cpPermForward / cpPermInverse unitaries rather than through QuantumRuntime.evalDistMap. No q > 2, distinguishing-advantage, or cm26SimError claim is made."
+}
