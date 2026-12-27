@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: pinned Chernoff upper tail sharpens to Bernoulli exponent - prodLaw count tail at most exp(-|T|(chernoffExp t a + chernoffExp (1-t) (1-a))) (formal)",
+  "claim": "For a product weight prodLaw b, a coordinate set T and events E i each of weight a with 0<a<1, and t<1, the upper count tail of #{i in T : omega i in E i} at threshold t with a<t is at most exp(-|T|*(chernoffExp t a + chernoffExp (1-t) (1-a))). The pinned prodLaw_count_ge_le has only the Poisson exponent chernoffExp t a; the exact moment generating function (1-a)+a*exp(lam), optimized at exp(lam)=t(1-a)/(a(1-t)), recovers the discarded Bernoulli term chernoffExp (1-t) (1-a), which is positive off the diagonal by chernoffExp_pos.",
+  "novelty": "Pinned ArkLib FiniteChernoff bounds the product-weight count tails by exp(-|T|*chernoffExp t a), where chernoffExp t a = t*log(t/a)-t+a is the Poisson KL divergence; its proof bounds the per-coordinate factor 1+a*(exp(lam)-1) by exp(a*(exp(lam)-1)). Keeping the exact factor (1-a)+a*exp(lam) and optimizing lam gives the Bernoulli KL exponent chernoffExp t a + chernoffExp (1-t) (1-a) for the upper tail, a strict improvement whenever t differs from a and T is nonempty; the lower tail is the same statement applied to complement events. This raises the upper-tail term in the error exponent kappa of the pinned random-linear list-decoding plurality decoder, a minimum of two chernoffExp terms fed by the pinned tail bounds.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/Probability/FiniteChernoff.lean (chernoffExp, prodLaw_count_ge_le, prodLaw_count_le_le)",
+      "relationship": "Pinned tail bounds with the Poisson exponent chernoffExp t a. This submission proves the upper tail with the strictly larger Bernoulli exponent chernoffExp t a + chernoffExp (1-t) (1-a) by exact mgf optimization."
+    },
+    {
+      "reference": "Verified-zkEVM/ArkLib@08dd9464 ArkLib/Data/CodingTheory/ListDecodability/Bounds/RandomLinear/Chernoff.lean (kappa, prodLaw_plurality_err_le)",
+      "relationship": "Pinned consumer: plurality decoder error exponent kappa is a minimum of two chernoffExp terms obtained from the two pinned tails. The sharper upper tail raises its term by the discarded Bernoulli summand; the lower term follows by complementation."
+    }
+  ],
+  "research_direction": "Summit T5 random-linear list decoding: exact Chernoff exponent for product-weight count tails",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "title": "ArkLib pinned library at 08dd9464, Data.Probability.FiniteChernoff module",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned chernoffExp and prodLaw tail bounds sharpened; statement and proof original to this submission.",
+        "priority_evidence": "GitHub PR search in MuncleUscles/pq-theory for Bernoulli Chernoff, klFun, binary KL and prodLaw_count returned 0 PRs each on 2026-12-28 (all states); chernoffExp hits are the property-census PRs #4011/#4126, a different result; recent merged/closed title census corroborates."
+      }
+    ],
+    "discovery_basis": "Deep-mine of today's merged shapes 2026-12-28 (sharp bound beating pinned bound, discarded-term budget): pinned FiniteChernoff proof discards the Bernoulli term via 1+x<=exp(x). Proof written from scratch against ArkLib@08dd9464, Lean 4.36.0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-chernoff-bernoulli-exponent-sharp-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/arklib-chernoff-bernoulli-exponent-sharp-bound.json --lean. Locally verified assembled against ArkLib@08dd9464 with Lean 4.36.0 (exit 0, axioms propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91aBd301C0d420B55e9AC4F41F6F66657625C8fD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original gap analysis, statement design and Lean proof by the submitting agent.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Requires 0<a<1 and 0<t<1 (the Bernoulli exponent degenerates at the endpoints, where the pinned Poisson form still applies for a<t or t<a with a or t at a boundary). The exponent is the exact large-deviation rate; no finite-|T| attainment or lower bound is claimed."
+}
