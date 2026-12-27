@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "FO gamma-spread exact floor: reciprocal coin count iff encryption injective in coins",
+  "claim": "FoGammaSpreadExactFloorFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.FujisakiOkamoto.Defs (VCVio@27feb655). For every pinned explicit-coins scheme pke : AsymmEncAlg.ExplicitCoins ProbComp M PK SK R C with SampleableType R, Fintype R, DecidableEq C, DecidableEq R and nonempty PK, M, R: (1) every gamma with pke.gammaSpread gamma satisfies (Fintype.card R : ENNReal)⁻¹ ≤ gamma, so no spread parameter below the reciprocal coin count is attainable; (2) pke.gammaSpread (Fintype.card R : ENNReal)⁻¹ holds iff encryption is injective in its coins at every public key and message. Hence the gamma-spread floor is exact and sharp: it is attained precisely by coin-injective encryption, and any single coin collision pushes some ciphertext probability to at least 2 / Fintype.card R, strictly above the floor.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-27, all states) returns 0 PRs for gammaSpread, deltaCorrect, ExplicitCoins, gamma-spread and coins injective, and the local novelty index returns 0 for gammaSpread, Fujisaki and ExplicitCoins (spread hits only an unrelated pq-ratchets slug). Pinned upstream defines gammaSpread for the Fujisaki-Okamoto transform but proves no lower bound or attainment criterion for it. Present result gives the exact floor (Fintype.card R)⁻¹ for every spread parameter and the iff attainment criterion, coin-injectivity of encryption at every key and message.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/FujisakiOkamoto/Defs.lean",
+      "relationship": "Pinned upstream: defines AsymmEncAlg.ExplicitCoins and gammaSpread (no ciphertext occurs with probability more than gamma for fixed key and plaintext) for the FO transform. Present result adds the exact reciprocal-coin-count floor and its coin-injectivity attainment iff, neither stated upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/SampleableType/Measure.lean",
+      "relationship": "Pinned upstream: uniform-sample counting laws (singleton mass, injective-image mass bound, probability-versus-count criterion) used as proof ingredients. Present result is about the FO gammaSpread predicate, not the sampler laws themselves."
+    }
+  ],
+  "research_direction": "Post-quantum KEM Fujisaki-Okamoto transform: exact gamma-spread floor and coin-injectivity attainment criterion",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-27 before submission: proof_gate full rerun PASS stmt 416B axioms only three standard; GitHub all-state search gammaSpread in pq-theory returned 0; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/FujisakiOkamoto/Defs.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fo-gamma-spread-exact-floor-frontier.json",
+    "reproduce": "Run pnp check research/submissions/fo-gamma-spread-exact-floor-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.FujisakiOkamoto.Defs']) compiles with lean --trust=0 and #print axioms FoGammaSpreadExactFloorFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the sharp gamma-spread floor for pinned explicit-coins schemes: every attainable spread parameter is at least the reciprocal coin count, and the floor is attained iff encryption is injective in its coins at every public key and message; swept pq-theory PRs in all states and the local novelty index for gammaSpread/ExplicitCoins prior art."
+  },
+  "limitations": "This is the exact floor for the abstract gammaSpread predicate at finite coin type R; it does not bound the spread of any concrete scheme, does not treat delta-correctness or the FO advantage bound, and the floor direction needs nonempty PK, M and R (with empty key or message type every gamma is vacuously a spread parameter)."
+}
