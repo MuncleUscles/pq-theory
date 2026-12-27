@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Ring"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nnamespace T5SecondDividedDifference\n\n/-- **Exact second divided difference frontier for RS dimension three\n(Summit T5).**  Read `f : F → F` as a received word on the full\nevaluation domain and\n`((f y - f z) * (x - y) - (f x - f y) * (y - z)) /\n  ((x - y) * (y - z) * (z - x))`\nas its second divided difference at `x, y, z`, the Newton\ninterpolation coefficient that Guruswami--Sudan multiplicity\ninterpolation budgets against.  In denominator-cleared form, so that\nrepeated points are included with no distinctness hypothesis: the\nsecond divided difference is one constant `c` at every triple\n`x, y, z` if and only if `f` is a Reed--Solomon dimension-three\ncodeword `a * x ^ 2 + b * x + d`, and then `c = a` is the leading\ncoefficient.  No hypothesis on the field, the characteristic or the\ntriple is needed; in particular a word whose second divided\ndifferences take two values is not within exact agreement of any\nquadratic, in every characteristic. -/\ntheorem t5_rs3_second_divided_difference_frontier :\n    ∀ {F : Type*} [Field F] (f : F → F),\n      (∃ c : F, ∀ x y z : F,\n        (f y - f z) * (x - y) - (f x - f y) * (y - z) =\n          c * (x - y) * (y - z) * (z - x)) ↔\n        ∃ a b d : F, ∀ x : F, f x = a * x ^ 2 + b * x + d := by\n  intro F _ f\n  constructor\n  · rintro ⟨c, h⟩\n    refine ⟨c, f 1 - f 0 - c, f 0, fun x => ?_⟩\n    have hx := h x 0 1\n    linear_combination hx\n  · rintro ⟨a, b, d, hf⟩\n    refine ⟨a, fun x y z => ?_⟩\n    rw [hf x, hf y, hf z]\n    ring\n\nend T5SecondDividedDifference\n\n",
+  "theorem": "T5SecondDividedDifference.t5_rs3_second_divided_difference_frontier",
+  "dependencies": []
+}
