@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "VCVio tweakable-hash final-validity monitor exact frontier: recording-step validity iff (formal)",
+  "claim": "Contribution.result proves, over the pinned TweakableHash.SourceFinalValidity.State.recordTarget and State.recordCollection declarations (VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean) and TweakableHash.TweakFresh and TweakReserved (Collection.lean) at VCVio@27feb655, the exact frontier of the sticky validity bit of the multi-target tweakable-hash final-validity monitor. For every Q, Tweak with DecidableEq Tweak, target cap n, tweak reader f, state st, challenge query q and collection tweak t: (st.recordTarget n f q).valid = true iff st.valid = true, st.challenges.length < n and TweakFresh f st.challenges st.collectionTweaks (f q); (st.recordCollection f t).valid = true iff st.valid = true and not TweakReserved f st.challenges t; recording the target then the collection tweak keeps the bit true iff st.valid = true, st.challenges.length < n, TweakFresh f st.challenges st.collectionTweaks (f q) and not TweakReserved f (st.challenges ++ [q]) t; recording the collection tweak then the target keeps the bit true iff st.valid = true, st.challenges.length < n, not TweakReserved f st.challenges t and TweakFresh f st.challenges (st.collectionTweaks ++ [t]) (f q); TweakReserved f (st.challenges ++ [q]) t iff TweakReserved f st.challenges t or f q = t; TweakFresh f (st.challenges ++ [q]) st.collectionTweaks (f q) never holds; and the two recording steps append exactly q to the challenge history and t to the collection tweaks respectively, leaving the other history unchanged.",
+  "novelty": "New exact frontier for the pinned VCVio multi-target tweakable-hash final-validity monitor at VCVio@27feb655: FinalValidity.lean defines the shared State with its sticky validity bit and the recordTarget/recordCollection steps, and proves validBool_eq_true_iff and that the Invariant (bit equals validBool) is preserved by each step, but it never characterises when the bit itself stays true, neither for a single recording step nor for the two order-sensitive compositions, and Collection.lean proves only not_tweakReserved_iff for TweakReserved. The exact cap-and-freshness frontier of recordTarget, the unreserved frontier of recordCollection, their two-step forms, the reserved-append classification and the self-freshness impossibility are not stated upstream. Dedup 2026-12-27 over title and body, all history: TweakFresh, TweakReserved, recordTarget, recordCollection and the exact slug all return 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean",
+      "relationship": "Upstream defines State, recordTarget, recordCollection, Valid, validBool and Invariant and proves validBool_eq_true_iff plus Invariant preservation, but no characterisation of when the validity bit stays true under one or two recording steps."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/Collection.lean",
+      "relationship": "Upstream defines TweakReserved and TweakFresh and proves not_tweakReserved_iff; no reserved-append classification or self-freshness impossibility is stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3193",
+      "relationship": "Closed PR mentioning SourceFinalValidity in a game-level result; not the monitor recording-step validity frontier proved here."
+    }
+  ],
+  "research_direction": "Summit T1 tweakable hash: pinned VCVio final-validity monitor exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean",
+        "title": "Pinned VCVio tweakable-hash final-validity monitor source at VCVio@27feb655",
+        "relationship": "Pinned declarations State.recordTarget, State.recordCollection, TweakFresh and TweakReserved proved about in the root statement.",
+        "priority_evidence": "Upstream proves validBool_eq_true_iff and Invariant preservation but no validity-bit frontier for single or composed recording steps, no reserved-append classification and no self-freshness impossibility; see prior_art.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/Collection.lean",
+        "title": "Pinned VCVio tweakable-hash final-validity monitor source at VCVio@27feb655",
+        "relationship": "Pinned declarations State.recordTarget, State.recordCollection, TweakFresh and TweakReserved proved about in the root statement.",
+        "priority_evidence": "Upstream proves validBool_eq_true_iff and Invariant preservation but no validity-bit frontier for single or composed recording steps, no reserved-append classification and no self-freshness impossibility; see prior_art.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2026-12-27, title and body (no in:title restriction), over a locally indexed 4127-PR corpus and live search: TweakFresh total 0; TweakReserved total 0; recordTarget total 0; recordCollection total 0; exact slug vcvio-tweakable-hash-final-validity-monitor-exact-frontier total 0. Nearest neighbours distinguished in prior_art: closed tweakable-hash game PRs and closed #3193 mentioning SourceFinalValidity. Live policy rechecked 2026-12-27: pq-theory main 9d0ba3b6e424, policy sha256 35337bf53ade, VCVio@27feb655 unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-tweakable-hash-final-validity-monitor-exact-frontier.json",
+    "reproduce": "Fetch VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/FinalValidity.lean and Collection.lean at VCVio@27feb655b193341c6405d05ec4b0028284b44779, take TweakReserved, TweakFresh, State, State.recordTarget and State.recordCollection verbatim as stub-vcvio-tweakable-hash-final-validity.lean (Nat notation), concatenate the proof source, and run Lean 4.36.0 lean --trust=0; it exits 0 with axiom propext only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Seven quantified exact clauses over the pinned VCVio tweakable-hash final-validity monitor with no self-made definitions in the root: the exact validity-bit frontier of each recording step, the two order-sensitive two-step frontiers, the reserved-tweak append classification, the self-freshness impossibility after recording, and the exact history updates."
+  },
+  "limitations": "Scope is exactly State.recordTarget, State.recordCollection, TweakFresh and TweakReserved at VCVio@27feb655: the validity-bit, two-step, reserved-append and history characterisations stated in the claim. No claim is made about Valid, validBool, the Invariant, the collection oracle, or the security of any tweakable-hash game."
+}
