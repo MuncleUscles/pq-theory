@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: MDS generator matrix iff every k coordinates form an information set (formal)",
+  "claim": "Contribution.mds_matrix_information_set_iff proves the exact information-set characterization of the pinned ArkLib@08dd9464 MDS matrix predicate (import [ArkLib.Data.CodingTheory.Basic.MDSCode]), with no self-defined declaration in the root statement. For a field F and a generator matrix G : Matrix (Fin k) (Fin n) F, CoreResults.Matrix.IsMDS G holds if and only if for every embedding sigma of k coordinates into the n positions, restricting codewords of LinearCode.fromRowGenMat G to the selected coordinates is a bijection onto all k-tuples over F. Thus every pattern on any k coordinates extends to a unique codeword: any k coordinates are an information set and any n-k erasures are uniquely correctable, which is the determination-by-agreement input mutual correlated agreement arguments consume for MDS codes such as Reed-Solomon codes. Upstream relates Matrix.IsMDS to the code-level MDS predicate only under rank and positivity hypotheses and never states this restriction bijection; here both directions are proved with no side conditions at all (no k <= n, no 0 < k), the reverse direction reading a left inverse of each selected submatrix off the preimages of the standard basis patterns. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only, verified locally with lean --trust=0 against the real pinned ArkLib imports.",
+  "novelty": "Search 2026-12-27 in MuncleUscles/pq-theory: open PRs mentioning Matrix.IsMDS, MDS generator matrix, MDS restriction bijective, or MDS erasure reconstruction: zero. The only Matrix.IsMDS PR is closed #2847 (dimension frontier of the MDS generator equivalence, positivity of dim), and the only fromRowGenMat PR is closed #3681 (column generator rank). Information-set neighbours are Reed-Solomon-specific: closed #2308/#1530 (RS information sets are exactly k-subsets, Lagrange repair) and closed #2550 (linear-code MCA information-set bound); none characterizes the pinned CoreResults.Matrix.IsMDS predicate by restriction bijectivity for an arbitrary generator matrix, and none has the reverse direction from basis-pattern preimages to nonzero submatrix determinants. The bricks index (generated 2026-12-27T06:04:59Z, 6299 bricks) contains no fromRowGenMat, information-set, or mds-matrix mention; its IsMDS hits are the IsMDSGenerator zero-evading threshold (#2714) and a DeterminedByAgreement cover (#2834), neither stating this iff.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, CoreResults.Matrix.IsMDS and LinearCode.fromRowGenMat (ArkLib/Data/CodingTheory/Basic/MDSCode.lean, LinearCode.lean)",
+      "relationship": "Pinned predicate (every k x k column submatrix has nonzero determinant) and generated code used as root anchors. Upstream proves IsMDS_of_matrix_IsMDS and matrix_IsMDS_of_IsMDS relating the matrix and code predicates under rank/positivity hypotheses, but no restriction-to-coordinates bijection; that characterization is proved here."
+    },
+    {
+      "reference": "pq-theory PR #2847 (closed), exact dimension frontier of ArkLib MDS generator equivalence",
+      "relationship": "Nearest Matrix.IsMDS result: the generator equivalence holds iff dim is positive. It concerns the code-level MDS predicate and dimension, not bijectivity of restriction to every k coordinates or erasure reconstruction, and it does not give the no-side-conditions iff proved here."
+    },
+    {
+      "reference": "pq-theory PR #2308 and PR #1530 (closed), Reed-Solomon information sets and local recovery",
+      "relationship": "Nearest information-set results: for Reed-Solomon codes specifically, information sets are exactly the k-subsets with Lagrange repair coefficients. This is the matrix-level characterization for an arbitrary generator matrix over any field, in both directions, with the generated code LinearCode.fromRowGenMat G as the object restricted."
+    },
+    {
+      "reference": "pq-theory PR #2550 (closed), linear-code MCA information-set bound exact frontier",
+      "relationship": "Nearest MCA neighbour: an information-set bound on affine-line MCA error. It consumes determination by agreements as a hypothesis-side bound and does not characterize when a generator matrix has every k coordinates as an information set."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Code.DeterminedByAgreement (ArkLib/Data/CodingTheory/InterleavedCode/ExactAgreement.lean)",
+      "relationship": "Downstream consumer notion: a code determined by any a agreements, used by exact-agreement MCA arguments. The bijection proved here supplies exactly this determination (plus existence of extensions) at a = k for MDS generator matrices, which upstream does not derive from Matrix.IsMDS."
+    }
+  ],
+  "research_direction": "T5: MDS generator matrices, exact information-set characterization",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-27: GitHub PR search in MuncleUscles/pq-theory returned 0 open PRs for Matrix.IsMDS, MDS generator matrix, MDS restriction bijective and MDS erasure reconstruction; closed neighbours #2847, #3681, #2308, #1530 and #2550 distinguished in prior_art; bricks index (ethpq.org/bricks.json, generated 2026-12-27T06:04:59Z, 6299 bricks) contains no fromRowGenMat, information-set or mds-matrix mention. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with Lean 4.36.0 lean --trust=0 against the real pinned ArkLib imports (transitive ArkLib modules compiled from the pinned sources), axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering about 6,478 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-mds-matrix-information-set-iff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-mds-matrix-information-set-iff.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact information-set characterization of the pinned ArkLib MDS matrix predicate and proved in Lean 4.36.0 that CoreResults.Matrix.IsMDS G holds iff restriction of LinearCode.fromRowGenMat G codewords to any k coordinates is a bijection, with no side conditions, giving erasure decoding and mutual correlated agreement arguments the determination-by-agreement property of MDS generator matrices directly."
+  },
+  "limitations": "The characterization is for generator matrices over a field with the row convention of LinearCode.fromRowGenMat; it does not give a decoding algorithm or its cost, and it does not address parity-check presentations or module alphabets beyond the field case. What it fixes exactly is the operational boundary every erasure decoder and every exact-agreement argument for MDS codes must respect: unique extension from any k coordinates holds precisely when every k x k column submatrix is nonsingular, including the degenerate ranges k = 0 and k > n where both sides are vacuous or trivial."
+}
