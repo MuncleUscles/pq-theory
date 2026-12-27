@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 duplex-sponge capacity exact product frontier: monitored hit <= 1-prod_{j<n}(1-min 1 ((2(K-n+j)+1)/|Capacity|)) (formal)",
+  "claim": "Summit T1 (duplex-sponge Fiat-Shamir completeness, reusable ArkLib capacity bound): for the pinned ArkLib@08dd9464 passive capacity monitor DuplexSpongeFS.CapacityBounds.monitoredWithAux, an adaptive computation oa with at most n monitored permutation-programming calls and initial combined table length plus n at most K hits a forbidden capacity with probability at most 1 - prod_{j<n} (1 - min 1 ((2(K-n+j)+1)/|Capacity|)), under exactly the hypotheses of the pinned probEvent_monitoredWithAux_le. That pinned bound is the additive union bound n(2K-n)/|Capacity| - the sum of the odd per-call hazards (2(K-n)+1), ..., (2K-1) over |Capacity| - and it is the ingredient that becomes the duplex-sponge completeness loss spongeLoss = min 1 (L^2/|U|^C) at K = n = L (source_bad_le). The product form charges each monitored call multiplicatively: conditional on no earlier hit, the j-th call still pays only its own forbidden-capacity hazard (two endpoint capacities per recorded edge plus the query capacity), so survival factors multiply instead of hazards adding. It is strictly below the pinned additive bound whenever at least two hazards are positive and below one, and stays at most 1 where the additive bound exceeds 1 and is vacuous; at K = n = L it improves the completeness capacity loss L^2/|U|^C to 1 - prod_{j<L} (1 - min 1 ((2j+1)/|U|^C)). Root statement is a single inequality over pinned declarations (monitoredWithAux, isSampleQuery, Tables), no custom definitions, no candidate-defined instances, no match or if-let.",
+  "novelty": "First exact product form of the pinned duplex-sponge capacity-monitor bound: upstream probEvent_monitoredWithAux_le sums the odd per-call hazards (2(K-n)+1)/|Capacity|, ..., (2K-1)/|Capacity| into n(2K-n)/|Capacity| by an additive induction (prEvent_bind_le_prEvent_add_of_support), which is exactly how spongeLoss acquires its L^2/|U|^C shape. Conditioning each step on survival (prEvent_bind_le_prEvent_add_mul_prEvent_not_of_support) and tracking the remaining budget K-n+j through the induction over the adaptive computation - auxiliary queries uncharged, table length growing by one edge per monitored call - multiplies the survival factors (1 - min 1 ((2(K-n+j)+1)/|Capacity|)) instead. The resulting bound is strictly smaller than the pinned one in the informative regime and remains nontrivial past it, so the duplex-sponge completeness capacity loss improves from L^2/|U|^C to 1 - prod_{j<L} (1 - min 1 ((2j+1)/|U|^C)) at K = n = L.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 DuplexSpongeFS.CapacityBounds.probEvent_monitoredWithAux_le: Pr[monitored flag] <= n(2K-n)/|Capacity| for at most n monitored calls, initial table length + n <= K",
+      "relationship": "Pinned bound improved here under identical hypotheses. It adds the odd per-call hazards (2(K-n)+1)..(2K-1) over |Capacity|; the product form 1-prod_{j<n}(1-min 1 ((2(K-n+j)+1)/|Capacity|)) is strictly smaller when at least two hazards lie in (0,1) and stays <= 1 where the additive bound exceeds 1."
+    },
+    {
+      "reference": "ArkLib@08dd9464 DuplexSpongeFS.CompletenessError.spongeLoss = min 1 (L^2/|U|^C) and source_bad_le: honest hybrid bad-table probability <= spongeLoss",
+      "relationship": "Completeness consumer of the pinned monitor bound at K=n=L, where n(2K-n)=L^2. This result sharpens that ingredient to 1-prod_{j<L}(1-min 1 ((2j+1)/|U|^C)); it does not reprove the completeness assembly, it improves the capacity-loss term it feeds."
+    },
+    {
+      "reference": "ArkLib@08dd9464 DuplexSpongeFS.CapacityBounds.probEvent_hybridImpl_badStep_le: one monitored step hits a forbidden capacity with probability <= (2K-1)/|Capacity|",
+      "relationship": "Per-step hazard ingredient, used here at budget K-n+1 for the first of n remaining calls. Upstream only adds these hazards; the new step is the survival conditioning that multiplies the complementary factors across the adaptive execution."
+    },
+    {
+      "reference": "pq-theory merged PR #4036: fresh-hit exact product frontier - cachingOracle fresh hit <= 1-(1-1/|Range default|)^n",
+      "relationship": "Same survival-conditioning technique, different experiment and anchor: #4036 bounds a fresh random-oracle query hitting one fixed cached value (constant hazard). Here hazards are odd and growing (2(K-n+j)+1)/|Capacity| from forbidden endpoint capacities in permutation programming, the execution is the duplex-sponge capacity monitor with uncharged auxiliary queries, and neither statement implies the other."
+    },
+    {
+      "reference": "pq-theory PR #4165 (in judging): ROM collision-resistance exact product frontier - romCRAdvantage <= 1-(1-1/|Y|)*prod_{j<t}(1-j/|Y|)",
+      "relationship": "Neighbouring product bound for the caching-oracle collision experiment with hazard j/|Y| plus a verification stage. This result concerns capacity hits of the ArkLib duplex-sponge monitor (odd hazards from two endpoints per edge plus query capacity, adaptive monitored/auxiliary query split); different pinned declarations, quantity and induction."
+    }
+  ],
+  "research_direction": "Summit T1 duplex-sponge FS completeness capacity-loss exact product frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned ArkLib@08dd9464 CapacityBounds.lean (contents API at the pin, size/sha match local checkout): probEvent_monitoredWithAux_le proves n(2K-n)/|Capacity| by adding odd per-call hazards, and Completeness/Capacity.lean source_bad_le instantiates K=n=L to get spongeLoss L^2/|U|^C. Conditioning on survival multiplies the factors. Prior-art check 2026-12-27: GitHub pq-theory search spongeLoss 0, monitoredWithAux 0, blockBudget 0, duplexSpongeFS 0, BadStep 0; bricks spongeLoss/monitoredWithAux 0 of 1020 indexed; scoreboard/playbooks no duplex-capacity entry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/duplex-capacity-product-frontier.json",
+    "reproduce": "Check Contribution.probEvent_monitoredWithAux_le_exact_product in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally in the ArkLib@08dd9464 project environment (lake env lean --trust=0 exit 0), mechanically assembled form included; anchor file CapacityBounds.lean verified present at ArkLib pin 08dd9464 via contents API (size 31439, matching local). #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that the pinned duplex-sponge capacity-monitor bound adds odd per-call forbidden-capacity hazards into n(2K-n)/|Capacity| (hence spongeLoss L^2/|U|^C), derived the exact survival-product frontier 1-prod_{j<n}(1-min 1 ((2(K-n+j)+1)/|Capacity|)) via budget-tracking induction over the adaptive monitored execution, and formalised it in Lean."
+  },
+  "limitations": "Improves the capacity-monitor ingredient bound only; the full duplex-sponge completeness theorems (source_bad_le, finalState_distance_le) are not restated in the bundle, and no matching lower bound / attainability for the product value is claimed. Hazards are capped at 1 via min, so factors vanish once (2(K-n+j)+1) >= |Capacity|."
+}
