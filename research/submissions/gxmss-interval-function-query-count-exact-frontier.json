@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "GXMSS interval functionQueryCount exact frontier: request step, saturation and monotonicity iff (formal)",
+  "claim": "Contribution.result proves, over the pinned GXMSS.Interval.PRFDerived.Unforgeability.functionQueryCount and keyMaterialQueryCount declarations (HashSig/GXMSS/Interval/PRFDerived/OracleQueries.lean) and GXMSS.IntervalMerkle.Interval.length at VCVio@27feb655, the exact frontier of the PRF function-oracle query budget of the interval generalized XMSS scheme. For every height h, active interval I, chain count v, signing-request count qs and retry budget K: functionQueryCount I v (qs+1) K = functionQueryCount I v qs K + (if qs < I.length then K else 0); functionQueryCount I v qs K = functionQueryCount I v I.length K iff I.length <= qs or K = 0; functionQueryCount I v qs (K+1) = functionQueryCount I v qs K + min qs I.length; functionQueryCount I (v+1) qs K = functionQueryCount I v qs K + I.length; keyMaterialQueryCount I v = functionQueryCount I v qs K iff qs = 0 or K = 0; for every qs' > qs, functionQueryCount I v qs K < functionQueryCount I v qs' K iff K != 0 and qs < I.length; and 1 <= I.length <= 2^h with I.length = 2^h iff I.first.val = 0 and I.last.val = 2^h - 1.",
+  "novelty": "New exact budget frontier for the pinned VCVio interval generalized XMSS PRF-derived query counts at VCVio@27feb655: OracleQueries.lean defines keyMaterialQueryCount (one seed query, one per active chain start, one per inactive frontier root) and functionQueryCount (setup plus the eager retry budget K for at most min qs I.length charged signing requests), and proves only the full-interval value functionQueryCount_full and per-program IsTotalQueryBound bounds. It states no per-request step law, no saturation threshold or iff at qs = I.length, no retry-budget or chain-count step, no setup-only equality iff, and no strict-monotonicity characterisation in qs. Dedup 2026-12-27 over title and body, all history: functionQueryCount, keyMaterialQueryCount, activeChainPositionCount and the exact slug all return 0. The nearest neighbours are closed #2893 on GXMSS retry-transcript compatibility and open #2247 on the exact interval-Merkle frontier-node count, neither of which characterises this query budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/PRFDerived/OracleQueries.lean",
+      "relationship": "Upstream defines keyMaterialQueryCount and functionQueryCount and proves functionQueryCount_full plus IsTotalQueryBound bounds for the setup and retry programs, but no step, saturation, equality or monotonicity characterisation of the counts."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/Merkle/Basic.lean",
+      "relationship": "Upstream defines Interval, Interval.length and Subtree.FrontierNode; the length range and full-interval characterisation used here are not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2893",
+      "relationship": "Closed GXMSS retry-transcript compatibility and completion counts; transcript/table structure, not the PRF-derived interval query-budget frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2247",
+      "relationship": "Open exact interval-Merkle frontier-node count (gap popcounts); counts frontier nodes, not the function-oracle query budget as a function of v, qs and K."
+    }
+  ],
+  "research_direction": "Summit T1 interval GXMSS: pinned VCVio functionQueryCount exact query-budget frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/PRFDerived/OracleQueries.lean",
+        "title": "Pinned VCVio GXMSS interval PRF-derived query-count source at VCVio@27feb655",
+        "relationship": "Pinned declarations functionQueryCount, keyMaterialQueryCount and Interval.length proved about in the root statement.",
+        "priority_evidence": "Upstream proves functionQueryCount_full and per-program query bounds but no per-request step, saturation iff, budget/chain steps, setup-only equality iff or strict monotonicity; see prior_art.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/HashSig/GXMSS/Interval/Merkle/Basic.lean",
+        "title": "Pinned VCVio GXMSS interval PRF-derived query-count source at VCVio@27feb655",
+        "relationship": "Pinned declarations functionQueryCount, keyMaterialQueryCount and Interval.length proved about in the root statement.",
+        "priority_evidence": "Upstream proves functionQueryCount_full and per-program query bounds but no per-request step, saturation iff, budget/chain steps, setup-only equality iff or strict monotonicity; see prior_art.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2026-12-27, title and body (no in:title restriction), over a locally indexed 4127-PR corpus and live search: functionQueryCount total 0; keyMaterialQueryCount total 0; activeChainPositionCount total 0; exact slug gxmss-interval-function-query-count-exact-frontier total 0. Nearest neighbours distinguished in prior_art: closed #2893 GXMSS retry transcripts and open #2247 interval-Merkle frontier count. Live policy rechecked 2026-12-27: pq-theory main 9d0ba3b6e424, policy sha256 35337bf53ade, VCVio@27feb655 unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gxmss-interval-function-query-count-exact-frontier.json",
+    "reproduce": "Fetch HashSig/GXMSS/Interval/PRFDerived/OracleQueries.lean and HashSig/GXMSS/Interval/Merkle/Basic.lean at VCVio@27feb655b193341c6405d05ec4b0028284b44779, take Interval, Interval.length, Subtree.DisjointFromInterval, Subtree.IsInactiveFrontier, Subtree.FrontierNode, keyMaterialQueryCount and functionQueryCount verbatim as stub-gxmss-interval-function-query-count.lean (Nat notation; Fintype.card stubbed as an opaque Nat-valued function, every clause independent of its value), concatenate the proof source, and run Lean 4.36.0 lean --trust=0; it exits 0 with axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Seven quantified exact clauses over the pinned GXMSS interval PRF-derived query counts with no self-made definitions in the root: the exact per-request step with its saturation threshold at the interval length, the saturation iff, the exact retry-budget and chain-count steps, the setup-only equality iff, the strict-monotonicity iff in the request count, and the exact length range with full-interval characterisation."
+  },
+  "limitations": "Scope is exactly functionQueryCount and keyMaterialQueryCount at VCVio@27feb655 as functions of the interval I and the parameters v, qs, K: their steps, saturation, equality and monotonicity characterisations, and the interval length range. No claim is made about the sampling laws, the security of the interval GXMSS scheme, the exact frontier-node count, or query counts of other schemes."
+}
