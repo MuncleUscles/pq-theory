@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: ROM collision-resistance exact product frontier - romCRAdvantage <= 1-(1-1/|Y|)*prod_{j<t}(1-j/|Y|), beating pinned birthday bound (formal)",
+  "claim": "Summit T1 (random-oracle collision resistance, reusable VCVio library bound): for every t-query adversary A : BoundedROMCRAdversary X Y t over a finite nonempty hash range Y, the pinned VCVio@27feb655 advantage satisfies romCRAdvantage A <= 1 - (1 - 1/|Y|) * prod_{j<t} (1 - j/|Y|), under exactly the hypotheses of the pinned CollisionResistance.romCRAdvantage_le_birthday. That pinned bound is (t+2)(t+1)/(2|Y|): it charges the experiment's two verification queries as extra birthday draws and bounds the cache-collision probability by a union bound. The product form charges each fresh answer multiplicatively - the j-th fresh answer creates a cache collision with hazard j/|Y| - and prices the verification stage separately at exactly 1/|Y| from a collision-free cache (both candidates cached: answers differ; one fresh: it must hit the cached answer; both fresh and distinct: the second must hit the first). It is strictly below the pinned bound for t >= 1, stays at most 1 where the pinned bound exceeds 1 and is vacuous, and when at least t+1 distinct inputs exist it is attained by querying t distinct inputs and outputting a collision if one appears, else a queried input with a fresh one. Root statement is a single inequality over pinned declarations (romCRAdvantage, BoundedROMCRAdversary), no custom definitions, no candidate-defined instances, no match or if-let.",
+  "novelty": "First exact product form of the pinned ROM collision-resistance bound: upstream romCRAdvantage_le_birthday proves only (t+2)(t+1)/(2|Y|) by reducing the whole experiment, verification queries included, to a cache collision and applying the union-bound birthday estimate prEvent_cacheCollision_le_birthday_total_tight. Splitting the experiment at the end of the adversary run - survival-product bound 1 - prod_{j<t}(1-j/|Y|) for a cache collision during the t queries, times the exact 1/|Y| verification-stage win probability from a collision-free cache - yields 1 - (1-1/|Y|) * prod_{j<t}(1-j/|Y|), strictly improving the pinned bound and remaining informative past the birthday threshold where it exceeds 1. The verification-stage analysis (cached/fresh case split on both candidates) has no counterpart upstream.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 CollisionResistance.romCRAdvantage_le_birthday: romCRAdvantage A <= ((t+2)(t+1) : ENNReal) / (2|Y|) for A : BoundedROMCRAdversary X Y t",
+      "relationship": "Pinned bound improved here under identical hypotheses. It folds the two verification queries into the birthday count and uses a union bound; the product form 1-(1-1/|Y|)*prod_{j<t}(1-j/|Y|) is strictly smaller for t >= 1 and stays <= 1 where the pinned bound exceeds 1."
+    },
+    {
+      "reference": "VCVio@27feb655 prEvent_cacheCollision_le_birthday_total_tight: cache-collision probability over m queries bounded by the additive birthday sum",
+      "relationship": "Union-bound ingredient of the pinned proof. This result replaces the additive charging by a survival product over the adversary's t queries (hazard j/|Y| at the j-th fresh answer, cache-size tracking through the induction), which the additive estimate cannot express."
+    },
+    {
+      "reference": "pq-theory merged PR #4036: fresh-hit exact product frontier - cachingOracle fresh hit <= 1-(1-1/|Range default|)^n",
+      "relationship": "Same survival-induction technique, different quantity and anchor: #4036 bounds a fresh query hitting one fixed cached value (constant hazard 1/|Range default|). Here the hazard grows with the cache (j/|Y|), the event is a cache collision, and the bound is assembled with a separate exact 1/|Y| verification stage to bound romCRAdvantage itself; neither statement implies the other."
+    },
+    {
+      "reference": "pq-theory PR #3455 (closed, unmerged): unkeyed collision-resistance exact frontier - crAdvantage zero for all adversaries iff f injective",
+      "relationship": "Deterministic unkeyed experiment crAdvantage for a fixed hash f : X -> Y, no oracle queries and no query bound. This result is the random-oracle experiment romCRAdvantage for a t-query bounded adversary; different experiment, quantity and mechanism."
+    },
+    {
+      "reference": "pq-theory PR #563 (closed, unmerged): classical adaptive collision search exact count, adaptivity useless",
+      "relationship": "Counts oracles with pairwise distinct answers for a decision-tree strategy (falling-factorial count over the oracle space). This result bounds the pinned romCRAdvantage of an arbitrary BoundedROMCRAdversary in the caching-oracle experiment, including the verification stage; it is a statement over pinned VCVio declarations, not an oracle count."
+    }
+  ],
+  "research_direction": "Summit T1 ROM collision-resistance exact product frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned VCVio@27feb655 CollisionResistance.lean (contents API at the pin): romCRAdvantage_le_birthday is proved by reducing the experiment plus its two verification queries to a cache collision and applying the union-bound prEvent_cacheCollision_le_birthday_total_tight. Splitting at the end of the adversary run gives a survival product over the t queries and an exact 1/|Y| verification stage. Prior-art check 2026-12-27: GitHub pq-theory search romCR 0, BoundedROMCRAdversary 0, romCRAdvantage 1 (#3455 unkeyed deterministic, closed unmerged); bricks romCR/romCRAdvantage 0 of 1020 indexed; scoreboard/playbooks grep romcr 0 beyond the dispatch note."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/romcr-exact-frontier.json",
+    "reproduce": "Check Contribution.romCRAdvantage_le_exact_frontier in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally in the ArkLib@08dd9464 project environment (lake env lean --trust=0 exit 0), assembled form included; anchor file CollisionResistance.lean verified present at VCVio pin 27feb655 via contents API with identical romCRAdvantage_le_birthday statement. #print axioms gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide, bv_decide or decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified that the pinned romCRAdvantage_le_birthday loses both the survival-product structure and the verification-stage factor, derived the exact product frontier 1-(1-1/|Y|)*prod_{j<t}(1-j/|Y|) via cache-size-tracking survival induction plus a cached/fresh verification-stage analysis, and formalised it in Lean."
+  },
+  "limitations": "Upper bound for the classical random-oracle experiment only (no quantum adversary); attainability of the product value is claimed only when at least t+1 distinct inputs exist, and no matching lower-bound adversary is formalised in the bundle."
+}
