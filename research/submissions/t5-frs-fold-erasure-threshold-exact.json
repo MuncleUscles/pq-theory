@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: folded Reed-Solomon fold-erasure uniqueness holds iff erased folds are below n - floor((k-1)/s) (formal)",
+  "claim": "Contribution.frs_fold_erasure_uniqueness_iff proves the exact fold-erasure threshold of the pinned ArkLib@08dd9464 folded Reed-Solomon code (imports [ArkLib.Data.CodingTheory.ReedSolomon.Folded, ArkLib.Data.CodingTheory.Erasure]), with no self-defined declaration in the root statement. For a finite fold index type with n folds, a field F, message degree bound k >= 1 with k <= s*n, an evaluation domain, and an admissible folding parameter omega != 0 in the sense of ReedSolomon.Folded.Admissible, a set E of erased folds determines every codeword of ReedSolomon.Folded.frsCode domain k s omega uniquely from its unerased folds if and only if |E| < n - (k-1)/s (natural division). Upstream proves the exact minimum block distance of this code and erasure uniqueness below the minimum distance for a general code, but never states the folded code's erasure threshold or its sharpness. Here both directions are proved: below the threshold uniqueness follows at the exact distance, and at or above it the locator polynomial vanishing on the complementary (k-1)/s folds is a nonzero codeword supported inside E, so no erasure decoder for folded Reed-Solomon words, the object consumed by folded Reed-Solomon proximity and mutual correlated agreement arguments, can correct that many erased folds. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only, verified locally with lean --trust=0 against the real pinned ArkLib imports.",
+  "novelty": "Search 2026-12-27 in MuncleUscles/pq-theory: open PRs mentioning frsCode, folded erasure, or minDist_frsCode: zero; eq_of_consistent_with_erased: zero PRs in any state. Closed frsCode neighbours are the whole-space characterization (#2575), the subspace-design profile value (#2450), capacity-radius lists and curve MCA bounds, none stating a fold-erasure threshold; the scalar errors-and-erasures frontier (#1496) is for plain Reed-Solomon words, not folded block symbols. The bricks index contains no minDist_frsCode, eq_of_consistent_with_erased, or fold-erasure mention. The exact iff threshold with locator sharpness is proved here at ArkLib@08dd9464.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.Folded.frsCode, ReedSolomon.Folded.Admissible and ReedSolomon.Folded.minDist_frsCode (ArkLib/Data/CodingTheory/ReedSolomon/Folded.lean)",
+      "relationship": "Pinned code, admissibility predicate and exact minimum block distance n - (k-1)/s used as root anchors. Upstream states the distance but no erasure threshold for the folded code; the iff characterization is proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, CodingTheory.eq_of_consistent_with_erased (ArkLib/Data/CodingTheory/Erasure.lean)",
+      "relationship": "General-code erasure uniqueness below the minimum distance, consumed in the below-threshold direction at the folded code's exact distance. It gives no sharpness and no folded threshold by itself."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.Folded.admissible_foldedPoints_injective and frsEvalOnPoints",
+      "relationship": "Folded evaluation points are pairwise distinct under admissibility; this makes the locator polynomial nonzero at a retained fold in the sharpness direction, where upstream has no corresponding construction."
+    },
+    {
+      "reference": "pq-theory PR #1496 (closed), exact Reed-Solomon errors-and-erasures unique-decoding frontier",
+      "relationship": "Nearest erasure result: scalar Reed-Solomon words with errors and erasures. This is the folded block alphabet Fin s -> F, erasures of whole folds, with threshold n - (k-1)/s rather than the scalar n-k+1, and an iff for a given erased set."
+    },
+    {
+      "reference": "pq-theory PR #2575 (closed) and PR #2450 (closed), folded Reed-Solomon whole-space and subspace-design profile results",
+      "relationship": "Nearest frsCode results: saturation of the folded code and its first subspace-design profile value. Neither states when erased folds determine a codeword; the exact erasure threshold and its locator sharpness are new here."
+    },
+    {
+      "reference": "pq-theory PR #2999 (open) and PR #4071 (open), arity-d folding decomposition and MDS Johnson list-size budget",
+      "relationship": "Open folded Reed-Solomon neighbours found by title-keyword search: message folding decomposition and Johnson list-size tightness. Neither states an erasure threshold for frsCode; this iff characterization is distinct."
+    }
+  ],
+  "research_direction": "T5: folded Reed-Solomon codes, exact fold-erasure uniqueness threshold",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-27: GitHub PR search in MuncleUscles/pq-theory returned 0 open PRs for frsCode, folded erasure and minDist_frsCode, and 0 PRs in any state for eq_of_consistent_with_erased; closed neighbours #1496, #2450 and #2575 distinguished in prior_art; bricks index (ethpq.org/bricks.json) contains no minDist_frsCode, eq_of_consistent_with_erased or fold-erasure mention. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with Lean 4.36.0 lean --trust=0 against the real pinned ArkLib imports (transitive ArkLib modules compiled from the pinned sources), axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering about 12,700 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-frs-fold-erasure-threshold-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-frs-fold-erasure-threshold-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact fold-erasure threshold for the pinned ArkLib folded Reed-Solomon code and proved in Lean 4.36.0 that an erased fold set determines every codeword uniquely iff its size is below n - (k-1)/s, with sharpness witnessed by the locator polynomial vanishing on the complementary folds, giving folded Reed-Solomon proximity and MCA consumers the exact erasure boundary."
+  },
+  "limitations": "The threshold is for erasures of whole folds with no additional errors, in the admissible regime omega != 0 and k <= s*n; it does not give a decoding algorithm or its cost, and it does not address symbol-level erasures inside a fold or list decoding beyond the threshold. What it fixes exactly is the boundary every folded Reed-Solomon erasure decoder and every proximity argument consuming folded words must respect: uniqueness holds precisely below n - (k-1)/s erased folds, with an explicit nonzero codeword witnessing failure at and above it."
+}
