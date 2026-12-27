@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 PRG image distinguisher exact advantage: 1-|image gen|/|R|, seed floor iff gen injective",
+  "claim": "T1PrgImageAdvantageExactFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.PRG (VCVio@27feb655). For every pinned PRGScheme prg : PRGScheme S R with SampleableType S, SampleableType R, Fintype S, Fintype R, DecidableEq R, Nonempty R and Fintype.card S ≤ Fintype.card R, there exists a PRGAdversary whose prgAdvantage is exactly 1 - (Finset.image prg.gen Finset.univ).card / Fintype.card R (ENNReal), namely the image-membership distinguisher accepting exactly the outputs in the image of prg.gen; and this advantage equals the seed-count floor 1 - Fintype.card S / Fintype.card R iff prg.gen is injective. Hence every deterministic generator stretching a seed space no larger than its output space admits a distinguisher with advantage at least 1 - |S|/|R| (since |image gen| ≤ |S|), the floor is exact, and it is attained by this distinguisher precisely for injective generators; any seed collision strictly raises the advantage above the floor.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-27, all states) returns 0 PRs for PRGScheme and prgAdvantage, and the local novelty index returns 0 for PRGScheme, prgAdvantage and PRG. Pinned upstream defines PRGScheme, prgRealExperiment, prgIdealExperiment and prgAdvantage but proves no lower bound, exact value or attainment criterion for the advantage. Present result gives the exact advantage 1-|image gen|/|R| of the image-membership distinguisher and the iff criterion (gen injective) for attaining the seed-count floor 1-|S|/|R|, an information-theoretic security boundary for deterministic seed expansion along the T1 hash-based-signature randomness surface.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/PRG.lean",
+      "relationship": "Pinned upstream: defines PRGScheme, PRGAdversary, prgRealExperiment, prgIdealExperiment and prgAdvantage (boolDist of the two experiments) with no advantage bound. Present result adds the exact image-distinguisher advantage and the injective-attainment iff for the seed-count floor, neither stated upstream."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/SampleableType/Measure.lean",
+      "relationship": "Pinned upstream: uniform-sample counting law prEvent_uniformSample used as a proof ingredient for the ideal-experiment acceptance probability. Present result is about the PRG advantage floor, not the sampler law itself."
+    }
+  ],
+  "research_direction": "Summit T1 hash-based signatures: exact information-theoretic PRG distinguishing floor for deterministic seed expansion",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-28 before submission: local novelty index PRGScheme/prgAdvantage 0 plus GitHub all-state issue search on pq-theory PRGScheme/prgAdvantage/slug 0; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/PRG.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-prg-image-advantage-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-prg-image-advantage-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.PRG']) compiles with lean --trust=0 and #print axioms T1PrgImageAdvantageExactFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact PRG advantage floor for pinned PRGScheme: exhibited the image-membership distinguisher, computed its real-experiment acceptance probability 1 and ideal-experiment acceptance probability |image gen|/|R| exactly, and proved the seed-count floor 1-|S|/|R| is attained iff gen is injective; swept pq-theory PRs in all states and the local novelty index for PRGScheme/prgAdvantage prior art."
+  },
+  "limitations": "This is the exact advantage of the image-membership distinguisher and the resulting universal floor 1-|S|/|R| in the regime |S| ≤ |R|; it does not claim this distinguisher is optimal for non-injective generators (a nonuniform output distribution can admit larger advantage), and it is an information-theoretic bound, not a computational security statement for any concrete generator."
+}
