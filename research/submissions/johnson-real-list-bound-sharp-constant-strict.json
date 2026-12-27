@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The pinned Johnson list bound is never tight: the sharp constant it discards, at the finite-family and code levels, and a size it wrongly admits",
+  "claim": "Over pinned ArkLib@08dd9464. The Johnson bound in real form is exported twice, as Finset.card_le_johnson_of_inter_card_le and as Code.finset_card_le_johnson, both printing |L| <= 1 / (2 * eta * sqrt r). This record proves four things jointly. First, under the same hypotheses with r <= 1 the sharp bound |L| <= (1 - r) / (2 * eta * sqrt r + eta ^ 2) holds for every finite family, including the empty one. Second, for every r > 0 and eta > 0 the sharp bound is strictly below the pinned one, so the pinned bound is attained at no admissible parameter pair. Third, the same sharp bound holds at the code level, for a family of codewords whose distinct members agree in at most D <= r n coordinates and which each agree with the received word in at least A >= (sqrt r + eta) n coordinates, the exact hypotheses of the pinned code-side export. Fourth, the improvement is not an artefact of real division: at r = 1 / 4 and eta = 1 / 2 the pinned bound permits a family of two codewords while the sharp bound forbids it, so the two bounds differ by a whole integer of list size at a concrete parameter shape.",
+  "novelty": "The sharp inequality |L| * (2 * eta * sqrt r + eta ^ 2) <= 1 - r is already proved upstream, as card_mul_johnson_le_of_inter_card_le, and the two exported bounds are derived from it by discarding both the quadratic term and the factor 1 - r: the derivation applies le_add_of_nonneg_right (sq_nonneg eta) and then sub_le_self. Nothing in the module records that the exported constant is lossy, and the loss is invisible to a consumer, who sees only 1 / (2 * eta * sqrt r). What is new here is not the sharp inequality but the consequence the module does not draw: the strict separation at every admissible parameter pair, so that the printed bound is tight nowhere rather than merely sometimes loose; the same sharp constant transported through the code-side glue to the form consumers actually call, which upstream states only in the lossy form; and an explicit parameter shape at which the gap crosses an integer, which is the only kind of gap that changes a list-size conclusion. A bound that is never attained and a bound that loses a codeword are different defects, and the second is what a parameter shape has to witness.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/JohnsonBound/Real.lean, card_mul_johnson_le_of_inter_card_le",
+      "relationship": "The sharp inequality, used as given for the first and third parts; this record does not reprove it and claims no credit for it."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/Data/CodingTheory/JohnsonBound/Real.lean, Finset.card_le_johnson_of_inter_card_le and Code.finset_card_le_johnson",
+      "relationship": "The two pinned exports this record improves; their proofs are where the quadratic term and the factor 1 - r are discarded."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited record johnson15-mca-exact-frontier (merged PR 3740)",
+      "relationship": "The same instrument applied to a different bound: it sharpens the 1.5-Johnson MCA error of a linear code. That record concerns mcaError below a Johnson-type radius; this one concerns the Johnson list bound itself, at the finite-family and code levels, and shares no statement with it."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited record arklib-jet-root-count-optimal-factor, same account",
+      "relationship": "A sibling record by this author on a discarded factor in a different ArkLib counting chain, the jet total-degree root count. Neither is imported or reused here and the subjects are disjoint."
+    }
+  ],
+  "research_direction": "Whether the sharp constant improves the MDS Johnson list-size budget 1 / (2 * eta * rho) that the interleaved and folded Reed-Solomon corollaries export.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanning the proofs of exported proximity-gap and list-size bounds for steps that weaken a max to a sum or drop a nonnegative factor, then checking whether the sharp form the proof passes through is itself exported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/johnson-real-list-bound-sharp-constant-strict.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in the ArkLib checkout and run lake env lean on it after a build of ArkLib.Data.CodingTheory.JohnsonBound.Real. The submitted artifact is 5840 bytes, sha256 37a64ff5b3724e36057bea4e12843ab256c6e9196032ea1d2d20e188735d3cdf; its embedded Lean source is 5539 bytes, sha256 e1d7846b16af96348afbf9afa64684696bf1cc85f1181e87f88c03ba45e91fa4."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The sharp Johnson list bound at the finite-family and code levels, the proof that the pinned constant is attained at no admissible parameter pair, and a parameter shape at which the pinned bound admits a family size the sharp bound forbids."
+  },
+  "limitations": "The sharp bound is derived from the upstream sharp inequality and adds no new counting argument to it; the contribution is the strictness, the code-level transport and the integer witness. The finite-family statement assumes r <= 1, which the pinned export does not, although for r > 1 the sharp numerator is negative and the hypotheses are unsatisfiable for a nonempty family. The witness is one parameter pair, not a characterization of where the gap crosses an integer. Nothing here improves the downstream Lambda bounds that instantiate the Johnson radius, whose budgets are chosen through a separate domination argument."
+}
