@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: WHIR powMultilinear and monomial product encodings differ by the exact Möbius message transform (formal)",
+  "claim": "Contribution.whir_product_encoding_mobius_transition proves the exact transition between the two prime-field WHIR product encodings of the pinned ArkLib@08dd9464 (imports [ArkLib.ProofSystem.Whir.ProductEncoding]), with no self-defined declaration in the root statement. For every field F with decidable equality, message length parameter c, domain dom, message m : Fin (2^c) -> F and point zeta : F, the powMultilinear value (Whir.ProductEncoding.powMultilinear dom c).evalAt m zeta equals the monomial value (Whir.ProductEncoding.monomial dom c).evalAt (T m) zeta, where the transformed message T m at u sums m w over all w with the product over bit positions l of the local factor: 1 if both bits are 1, 0 if the w bit is 1 and the u bit is 0, -1 if the w bit is 0 and the u bit is 1, and 1 if both bits are 0, with bits read by Whir.bitsOf. Thus T m at u is the signed sum of m w over words w whose bits are contained in those of u, with sign (-1) to the number of bits of u outside w. Upstream proves the two encoders in closed form and that every product encoding has the Reed-Solomon code of degree 2^c as range, but never relates the messages: here every codeword symbol and every out-of-domain answer of the multilinear encoding is reproduced exactly by the monomial encoding of the transformed message, so a WHIR implementation can pass between the reference monomial encoding and the multilinear encoding of ACFY24 by transforming the message once. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only.",
+  "novelty": "Search 2026-12-27: 983 credited submission slugs on the pq-theory research branch contain no productencoding, powmultilinear or novel-basis slug (the monomial neighbours are monomial-centre and monomial-curve agreement spectra, distinguished in prior_art); the bricks index (ethpq.org/bricks.json, generated 2026-12-26T20:42:19Z, 6121 bricks) contains no ProductEncoding, powMultilinear, evalAt or pointWeight mention; GitHub PR search in MuncleUscles/pq-theory returned zero PRs for ProductEncoding, one closed PR #3388 mentioning powMultilinear for WHIR opening soundness with an out-of-domain sampler charge, and one closed PR #3397 for the title keywords monomial encoding WHIR and product encoding WHIR, on affine Reed-Solomon MCA certificates. Neither states a message transition between the encodings. The exact Möbius transition is proved here at ArkLib@08dd9464.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.ProductEncoding.monomial and Whir.ProductEncoding.powMultilinear (ArkLib/ProofSystem/Whir/ProductEncoding.lean)",
+      "relationship": "Pinned instances used as root anchors: monomial has identity coefficient matrices over the power factors, powMultilinear has coefficient matrix [[1,-1],[0,1]] over the same factors. The exact message transform between them is proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.ProductEncoding.evalAt, pointWeight and bitFactor",
+      "relationship": "Pinned evaluation interface: evalAt is the inner product of the point weight with the message, and the point weight table is the product of bit factors. Expanding both sides through this interface gives the transition; upstream states no relation between the two instances' messages."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.ProductEncoding.range_enc, monomial_enc_apply and powMultilinear_enc_apply",
+      "relationship": "Nearest upstream laws: every product encoding has the Reed-Solomon code of degree 2^c as range, and each encoder in closed form. Same range does not identify which monomial message reproduces a given multilinear codeword and out-of-domain answers; the Möbius transform here does, at every point zeta."
+    },
+    {
+      "reference": "pq-theory credited monomial-centre and monomial-curve agreement submissions",
+      "relationship": "Nearest credited monomial results: agreement spectra of monomial curves and centres for Reed-Solomon codes. None mentions ProductEncoding or an encoder transition; this is an exact identity between the two pinned WHIR encoders."
+    },
+    {
+      "reference": "pq-theory PR #3388 (closed) and PR #3397 (closed)",
+      "relationship": "WHIR opening soundness with one sampler charge per out-of-domain reply, and scalar/monomial affine Reed-Solomon MCA certificates. Neither states the powMultilinear-to-monomial message transform proved here."
+    }
+  ],
+  "research_direction": "T5: WHIR product encodings, exact powMultilinear-to-monomial Möbius message transition",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-27: 983 credited submission slugs on the pq-theory research branch (GitHub tree API, untruncated) contain no productencoding/powmultilinear/novel slug; bricks index ethpq.org/bricks.json (generated 2026-12-26T20:42:19Z, 6121 bricks) contains no ProductEncoding, powMultilinear, evalAt or pointWeight mention; GitHub PR search in MuncleUscles/pq-theory returned 0 PRs for ProductEncoding, 1 closed PR #3388 for powMultilinear and 1 closed PR #3397 for the title keywords monomial encoding WHIR and product encoding WHIR, both distinguished in prior_art. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with lean --trust=0 against same-name, same-body upstream stubs, axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering about 7,900 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-product-encoding-mobius-transition.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-product-encoding-mobius-transition.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the exact Möbius message transition between the pinned ArkLib WHIR powMultilinear and monomial product encodings and proved in Lean 4.36.0 that for every domain, message m and point zeta, the powMultilinear evaluation of m at zeta equals the monomial evaluation at zeta of the signed subset-sum transform of m over the Boolean cube, so codeword symbols and out-of-domain answers are preserved exactly when passing between the two encodings."
+  },
+  "limitations": "The identity holds for every domain, message and point zeta, with no domain-size, injectivity or field-size hypothesis; it is an exact equality of evaluations, not a proximity or soundness bound by itself. It does not bound the cost of computing the transform, which is a subset-sum over the Boolean cube, and it does not identify the novelBasis instance, whose factors are subspace polynomials rather than powers. What it gives is the exact message-level dictionary between the two power-factor encodings that WHIR soundness and out-of-domain sampling consume."
+}
