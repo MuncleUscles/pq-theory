@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2.5: sponge rate-only zero-sum projection frontier - test passes iff rate projection affine, capacity blindness counterexample (formal)",
+  "claim": "SELECTED THEOREM `RZ.result`. Differentiator first: this closes the rate-only acceptance limitation of merged #2704 (credited 475 points), which states verbatim: \"The exact count is for the full-state 4-query zero-sum test at a fixed input quadruple. The affine characterization requires the test to pass for every pairwise distinct input triple. No claim is made about zero-sum sets of other sizes, rate-only acceptance formulas, concrete Keccak round structure, or query complexity of finding zero-sum sets for a specific permutation.\" The naive extension of #2704 - rate-only test passes iff the full sponge permutation is affine - is FALSE, and this proves the correct frontier. For a sponge state split as rate x capacity A x B, both elementary abelian 2-groups, and any map P : A x B -> A x B, the rate-only 4-query zero-sum test (for all pairwise distinct a,b,c, the rate parts of P a, P b, P c, P (a+b+c) xor to zero) passes if and only if the rate projection is affine: there are an additive map L : A x B -> A (L (x+y) = L x + L y) and t : A with (P x).1 = L x + t. capacity blindness: given nonzero a0 x0 in A with x0 != a0 and nonzero b0 in B, there is a BIJECTIVE P passing the rate-only test everywhere that is not affine as a full-state map (no additive L : A x B -> A x B and t with P x = L x + t): perturb only capacity by the indicator of a0 in the rate, P s = (s.1, s.2 + psi s.1), an involution whose rate projection is the identity but whose capacity perturbation psi is not additive (psi (x0+a0) = 0 while psi x0 + psi a0 = b0 != 0). So the observable interface determines exactly the rate projection's affinity and nothing about capacity: the characterization drops from full-state affinity in #2704 to projection affinity, with an explicit invisible non-affine capacity family. Audit criterion: the displayed statement as stated, over Mathlib baseline constants (Function.Bijective, Prod) with the rate x capacity sponge split explicit in the statement.",
+  "novelty": "Checked live 2026-12-27 in pq-theory: search 'projection affine sponge' = 0 PRs; '\"rate-only\" zero-sum' = 3 closed additive-sum PRs (#1581/#1781/#1897, different test); slug absent from research tree (2010 paths, zero-sum only sponge-zero-sum-affine-frontier = parent #2704). Author open pq-theory PRs are #3896 and #3935 (both T5), different families; cap 2/3, one slot free.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2704",
+      "relationship": "Merged full-state sponge zero-sum distinguisher frontier (credited 475): 4-query test passes for all distinct triples iff P affine, random pass probability 1/(N-3). Its limitations state verbatim: \"The exact count is for the full-state 4-query zero-sum test at a fixed input quadruple. The affine characterization requires the test to pass for every pairwise distinct input triple. No claim is made about zero-sum sets of other sizes, rate-only acceptance formulas, concrete Keccak round structure, or query complexity of finding zero-sum sets for a specific permutation.\" This closes the rate-only part: rate-only test passes iff the rate projection is affine, and a bijective non-affine capacity perturbation passes everywhere, so full-state affinity is not determined."
+    }
+  ],
+  "research_direction": "Summit T2 sponge distinguishers (B3): rate-only zero-sum acceptance frontier, projection-affinity characterization and capacity blindness.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/2704",
+        "title": "Summit T2.5: sponge zero-sum distinguisher exact frontier - 4-query test passes for all inputs iff affine, random success exactly 1/(N-3)",
+        "priority_evidence": "Merged #2704 limitations state verbatim: \"The exact count is for the full-state 4-query zero-sum test at a fixed input quadruple. The affine characterization requires the test to pass for every pairwise distinct input triple. No claim is made about zero-sum sets of other sizes, rate-only acceptance formulas, concrete Keccak round structure, or query complexity of finding zero-sum sets for a specific permutation.\"",
+        "relationship": "This proves the rate-only frontier: test passes for all distinct triples iff rate projection affine, plus a bijective capacity-perturbation counterexample showing full-state affinity is invisible to the rate-only test.",
+        "authors": [
+          "linlin2026ALL"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-27 from merged #2704 limitations (credited 475), outside T1/T5. Naive full-state-affine extension fails: capacity is unobserved. Forward direction defines L x = (P x).1 + (P 0).1 and proves additivity from the test at (0,x,y) with zero/equal cases; blindness via psi = indicator of a0, P s = (s.1, s.2 + psi s.1), involutive, psi non-additive at (x0,a0). Python brute force (A,B) in ((Z/2)^2,Z/2),((Z/2)^2,(Z/2)^2),((Z/2)^3,Z/2),((Z/2)^3,(Z/2)^2): 73648 checks bad 0. Novelty live 2026-12-27: projection affine sponge 0, slug absent, cap 2/3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-rate-only-zero-sum-projection-frontier.json",
+    "reproduce": "Run pnp check research/submissions/sponge-rate-only-zero-sum-projection-frontier.json for static diagnostics; hosted Lean verification of RZ.result. Python check: 73648 checks bad 0. Lean 4.36.0 clean with -DwarningAsError=true in the isolated bundle (imports Mathlib.Tactic, Mathlib.Algebra.Group.Prod), zero sorry, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): rate-only zero-sum projection frontier closing the rate-only limitation of merged #2704."
+  },
+  "limitations": "Abstract rate x capacity split over elementary abelian 2-groups; no concrete Keccak round structure, no exact random-permutation acceptance count for the rate-only test, and no query-complexity claim. Blindness example needs nonzero a0 x0 in A with x0 != a0 and nonzero b0 in B. Novelty is live PR/tree search 2026-12-27, not a full-text search of every open PR body."
+}
