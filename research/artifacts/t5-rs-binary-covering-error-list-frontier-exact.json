@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic",
+    "Mathlib.InformationTheory.Hamming"
+  ],
+  "theorem": "CoverErr.result",
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! Summit T5: binary covering-error RS list frontier. -/\nnamespace CoverErr\nvariable {n k e : ℕ} {c d u : Fin n → Bool}\n/-- Two binary listed words at distance `e` from a centre `u`,\nin RS(n,k) distance form, whose error sets cover every\ncoordinate: exact distance law and radius window. -/\ntheorem result (hRS : c ≠ d → n + 1 ≤ k + hammingDist c d)\n    (hc : hammingDist c u = e) (hd : hammingDist d u = e)\n    (hcov : ∀ i, c i ≠ u i ∨ d i ≠ u i) :\n    hammingDist c d + 2 * e = 2 * n ∧\n    (c ≠ d → 2 * e + 1 ≤ k + n) := by\n  have key : hammingDist c d + hammingDist c u +\n      hammingDist d u = 2 * n := by\n    simp only [hammingDist, Finset.card_filter]\n    rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]\n    rw [show (2 * n) = ∑ _i : Fin n, 2 by simp [mul_comm]]\n    apply Finset.sum_congr rfl\n    intro i _\n    have hi := hcov i\n    cases h1 : c i <;> cases h2 : d i <;> cases h3 : u i <;>\n      simp_all\n  constructor\n  · omega\n  · intro hne; have h := hRS hne; omega\n/-- Sharp at `n = 5`, `e = 3`: centre `00000`, listed words\n`11100` and `00111` cover all coordinates, distance `4`. -/\ntheorem sharp :\n    hammingDist ![true, true, true, false, false]\n      ![false, false, false, false, false] = 3 ∧\n    hammingDist ![false, false, true, true, true]\n      ![false, false, false, false, false] = 3 ∧\n    hammingDist ![true, true, true, false, false]\n      ![false, false, true, true, true] = 4 := by decide\n#print axioms result\n#print axioms sharp\nend CoverErr\n",
+  "dependencies": []
+}
