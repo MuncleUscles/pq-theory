@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic.FieldSimp",
+    "Mathlib.Tactic.LinearCombination",
+    "Mathlib.Tactic.Ring"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nnamespace T5SchurProduct\n\n/-- **Exact Schur-product frontier for Reed--Solomon dimension two\n(Summit T5).**  For arbitrary evaluation points `α` (not assumed\ninjective) and an arbitrary word `y`, over every field and in every\ncharacteristic, `y` is the coordinatewise product of two dimension-two\nReed--Solomon codewords `a * x + b` and `c * x + d` if and only if `y`\nis a dimension-three codeword `e * x ^ 2 + f * x + g` whose quadratic\neither has a root in the field or is constant.  The root criterion,\nrather than a discriminant-square criterion, is the one that stays\nexact in characteristic two.  No hypothesis on the characteristic,\nthe length, or the evaluation points. -/\ntheorem t5_schur_product_rs2_root_frontier :\n    ∀ {F : Type*} [Field F] {n : ℕ} (α : Fin n → F) (y : Fin n → F),\n      (∃ a b c d : F, ∀ i, y i = (a * α i + b) * (c * α i + d)) ↔\n        ∃ e f g : F, (∀ i, y i = e * α i ^ 2 + f * α i + g) ∧\n          ((∃ ρ : F, e * ρ ^ 2 + f * ρ + g = 0) ∨ (e = 0 ∧ f = 0)) := by\n  intro F _ n α y\n  constructor\n  · rintro ⟨a, b, c, d, hy⟩\n    refine ⟨a * c, a * d + b * c, b * d, ⟨(fun i => by rw [hy i]; ring), ?_⟩⟩\n    by_cases ha : a = 0\n    · by_cases hc : c = 0\n      · exact Or.inr ⟨by rw [ha, hc]; ring, by rw [ha, hc]; ring⟩\n      · refine Or.inl ⟨-d / c, ?_⟩\n        field_simp\n        ring\n    · refine Or.inl ⟨-b / a, ?_⟩\n      field_simp\n      ring\n  · rintro ⟨e, f, g, hy, hroot | ⟨rfl, rfl⟩⟩\n    · obtain ⟨ρ, hρ⟩ := hroot\n      refine ⟨1, -ρ, e, f + e * ρ, fun i => ?_⟩\n      rw [hy i]\n      linear_combination hρ\n    · refine ⟨0, 1, 0, g, fun i => ?_⟩\n      rw [hy i]\n      ring\n\nend T5SchurProduct\n\n",
+  "theorem": "T5SchurProduct.t5_schur_product_rs2_root_frontier",
+  "dependencies": []
+}
