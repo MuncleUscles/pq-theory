@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Weighted Reed-Solomon Johnson list-decoding bound, unique-decoding threshold, and exact attainment",
+  "claim": "Over pinned ArkLib@08dd9464 (ProximityGap.WeightedAgreement.agree, ProximityGap.WeightedAgreement.mu_set, and ReedSolomon.code), for every finite nonempty index type ι, field F, evaluation embedding domain : ι ↪ F, degree bound deg >= 1, coordinate weight function μ : ι → [0, 1], and upper bound M >= 0 with ∀ i, μ(i) <= M, write W = mu_set μ univ and r = (deg - 1) * M / |ι|. (1) Weighted Johnson list-decoding bound: for every received word u, nonempty finite list L of Reed-Solomon codewords, and α >= 0 with ∀ c ∈ L, α <= agree μ u c and W * r <= α^2, we have |L| * (α^2 - W * r) <= W * (α - r) (without requiring r <= W or r <= α as hypotheses, since L.Nonempty forces α <= W and hence r <= W and r <= α). Whenever W < 1 or M < 1, the weighted Johnson radius sqrt(W * r) is strictly sharper than the unweighted radius sqrt((deg - 1) / |ι|). (2) Weighted unique-decoding threshold: if c1, c2 ∈ ReedSolomon.code domain deg satisfy W + r < agree μ u c1 + agree μ u c2, then c1 = c2 (at most one codeword has weighted agreement strictly above (W + r) / 2). (3) Exact attainment of the weighted unique-decoding threshold: for every deg >= 1, m >= 1 with deg - 1 + 2m <= |ι|, and rational weight q ∈ (0, 1], there exist μ <= q, u, and distinct RS codewords c1 != c2 both attaining agree μ u c = (W + r) / 2. (4) Exact attainment of the weighted Johnson bound: for every k >= 1, m >= 1 with k * m <= |ι|, injection a : Fin k ↪ F, and q ∈ (0, 1], there exist μ <= q, u, and k constant RS codewords each attaining agree μ u c = W / k with W = (k * m * q) / |ι|, achieving exact equality |L| * α^2 = W * α.",
+  "novelty": "Pinned ArkLib@08dd9464 defines coordinate-weighted agreement (ProximityGap.WeightedAgreement.agree and mu_set) for BCIKS20 Section 7 weighted correlated agreement, but contains no weighted Johnson list-decoding bound, no weighted unique-decoding threshold, and no sharpness constructions for either bound. Existing pq-theory formal submissions (1,063 credited on research; GitHub PR search 2026-12-28) contain zero submissions importing or using mu_set or WeightedAgreement for Reed-Solomon list or unique decoding. The proof combines a coordinate-weighted Cauchy-Schwarz inequality over the codeword-coordinate incidence counts k_i with an algebraic monotonicity identity (αbar^2 - W r)(α - r) - (α^2 - W r)(αbar - r) = (αbar - α)((α - r)(αbar - r) + r(W - r)) >= 0 that eliminates any extra r <= W hypothesis, together with explicit polynomial vanishing witnesses ∏_{i ∈ S0} (X - domain i) attaining (W + r) / 2 for all deg >= 1 and q ∈ (0, 1], and partitioned constant-codeword families attaining exact weighted Johnson equality for all k >= 1 and q ∈ (0, 1].",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Basic.lean",
+      "relationship": "Defines ProximityGap.WeightedAgreement.agree and mu_set used directly in the statement; does not prove weighted Johnson list-decoding or weighted unique-decoding bounds."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+      "relationship": "Defines ReedSolomon.code and mem_code_iff_eval_of_ne_zero used to bound pairwise root counts of distinct RS codewords by deg - 1 and to construct vanishing polynomial witnesses."
+    },
+    {
+      "reference": "Ben-Sasson, Carmon, Ishai, Kopparty, Saraf (BCIKS20, ePrint 2020/654, Section 7)",
+      "relationship": "Introduces coordinate-weighted agreement for Reed-Solomon proximity gaps; here we formalize the sharp coordinate-weighted Johnson list-size bound, weighted unique-decoding threshold, and exact attainment witnesses over pinned ArkLib."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps and list decoding: weighted Johnson list bound and exact unique-decoding frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art and dedup audit on 2026-12-28 across all 1,063 credited research-branch submissions and GitHub PR search on MuncleUscles/pq-theory: zero hits for mu_set or WeightedAgreement list/unique decoding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-weighted-rs-johnson-and-unique-decoding-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t5-weighted-rs-johnson-and-unique-decoding-frontier.json (static) or pnp check research/submissions/t5-weighted-rs-johnson-and-unique-decoding-frontier.json --lean with pinned open-math-pq-theory-v7 image; locally verified in Lean 4.36.0 against pinned ArkLib@08dd9464 + Mathlib@fc4f59e5 via lake env lean --trust=0 (exit 0, axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x471c63860a2071328056035e1a810ef6ea82bd56",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the four-part weighted Reed-Solomon Johnson list-decoding, weighted unique-decoding, and exact attainment frontier over pinned ArkLib@08dd9464 with zero self-defined constants in the statement, verified in Lean 4.36.0 --trust=0."
+  },
+  "limitations": "The weighted pairwise agreement cap uses the uniform coordinate bound M >= max_i μ(i) rather than the sum of the deg - 1 largest weights; the exact Johnson equality family (Part 4) is instantiated at deg = 1 (r = 0), while Part 3 gives exact attainment of the weighted unique-decoding threshold (W + r) / 2 for every deg >= 1."
+}
