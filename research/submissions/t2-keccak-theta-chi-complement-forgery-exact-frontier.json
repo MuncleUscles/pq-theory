@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak theta-chi complement-forgery exact frontier - theta preserves complement, chi defect is neighbour sum (formal)",
+  "claim": "Exact complement-forgery frontier for the Keccak theta-chi steps on the T2 ladder, for states x : Fin 5 -> Fin 5 -> ZMod 2, theta f given by column-parity diffusion and chi g given by the row nonlinearity, complementing a state by adding 1 to every lane. (1) Theta preserves complement exactly: f of the complemented state is the complement of f x at every lane, so a complement transcript forgery passes theta undetected. (2) Chi breaks complement with an exact defect: g of the complemented state equals the complement of g y plus y(i+1,t) + y(i+2,t) at lane (i,t). (3) Combined theta-chi forgery dichotomy: complementing the input yields the complemented output at lane (i,t) if and only if f x (i+1,t) + f x (i+2,t) = 0, so the forgery passes exactly on lanes whose two neighbouring theta lanes agree. (4) Both outcomes occur: some state and lane pass the complement forgery and some state and lane reject it. Together these pin exactly where a complement transcript forgery survives the Keccak theta-chi boundary and where chi rejects it.",
+  "novelty": "The exact lane-wise defect y(i+1,t) + y(i+2,t) by which Keccak chi breaks complement symmetry, composed with theta preserving complement, giving the pass-if-and-only-if neighbour-agreement dichotomy for a complement transcript forgery through theta-chi, has no matching credited brick found in the three-way search recorded in provenance. Nearest Keccak results classify chi-row affine automorphisms with no complement symmetry, round symmetry breaking for slice rotation, chi derivative forced coordinates, and chi invariant states; none states the theta-preserves / chi-defect composition or the exact lanes where complement forgery passes. The new step is that complement-forgery boundary classification.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#1231 Keccak chi row affine automorphism group is exactly C5: no translation, reflection or complement symmetry",
+      "relationship": "That classifies affine automorphisms of the chi row and excludes complement as a symmetry. Here the complement defect is computed exactly lane by lane and composed with theta, yielding where a complement forgery passes or is rejected."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#394 exact Keccak round symmetry-breaking classification: iota alone breaks slice rotation",
+      "relationship": "That treats slice-rotation symmetry of the full round and its iota defect. Here the symmetry is bitwise complement through theta and chi only, with theta preserving it and chi defect equal to the neighbouring-lane sum."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2055 EthLib Keccak chi derivative exact dichotomy: forced coordinates iff neighbour differences vanish",
+      "relationship": "That classifies forced output differences for arbitrary input differences through chi. Here the input difference is the all-ones complement through theta-chi, and the exact pass condition is neighbour agreement after theta."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2282 Keccak chi invariant states exact frontier, rho/pi/chi fixed iff zero or all-ones",
+      "relationship": "That classifies fixed states. Here no state is fixed; a complemented input transcript is compared with the complemented output, lane by lane, with both pass and reject outcomes attained."
+    },
+    {
+      "reference": "NIST FIPS 202, SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "relationship": "Defines Keccak-f theta and chi. The complement-preservation of theta, the exact chi complement defect, and the combined forgery dichotomy are the new formal content."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential/sponge: theta-chi complement forgery, transcript boundary, exact defect",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses only baseline Polynomial/Finset or ZMod/Finset constants, with no self-defined constants in the statement.",
+        "priority_evidence": "pq-theory Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak-f theta column-parity step and chi row nonlinearity modelled here lane by lane over ZMod 2.",
+        "priority_evidence": "NIST FIPS 202 (2015), Keccak-f[1600] step mappings theta and chi."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-27 via gate.py full-network three-way check (credited ledger verbatim, bricks index, open+merged PR titles/theorem names) plus GitHub title search for keccak complementation, complement symmetry, iota complement and all-ones differential; nearest items distinguished in prior_art. Avoided theta column-fault diffusion, chi differential census, generic sponge and readout families already decided."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-theta-chi-complement-forgery-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Data.ZMod.Basic, Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring and Mathlib.Tactic.LinearCombination (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms ComplementForge.result lists only propext, Classical.choice and Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is the Keccak theta and chi step mappings on a 5x5 lane state over ZMod 2, with complement adding 1 to every lane; rho, pi and iota are not included and no full Keccak-f[1600] round, sponge, or hash security claim is made. The classification is exact for theta-chi: theta preserves complement, chi defect at lane (i,t) is the neighbouring-lane sum, and complement forgery passes exactly where that sum vanishes after theta."
+}
