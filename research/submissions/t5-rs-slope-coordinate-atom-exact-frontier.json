@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 RS slope-coordinate atom: slope-only MCA error exactly 1/q, intercept 0, line tight at 0",
+  "claim": "Coordinate-role frontier for affine-line MCA of Reed-Solomon codes on the T5 ladder, anchored to pinned CoreDefinitions.mcaError, CoreDefinitions.IsMCA, AffineLineGenerator, ReedSolomon.code and ProximityGap.epsCa (ArkLib@08dd9464). For domain size n, dimension 0<k, radius delta<=1, q=|F|: (1) if k<n the slope-only generator x|->![x] has MCA error exactly 1/q at every radius; (2) if n<=k its error is 0, a dimension cliff; (3) the intercept-only generator x|->![1] has error 0 always; (4) every bad slope seed is x=0, since a nonzero scalar multiple projects into the code iff the word itself does; (5) slope error <= affine-line error, embedding V as the second row; (6) if k<n the affine-line error at radius 0 is exactly 1/q, at most one bad seed by the quotient argument; (7) if k<n epsCa at radius 0 is exactly 1/q by unique-decoding transfer. Source 8611 bytes, estimate 885 bytes, evidence estimate 12404/65536, canonical pp.all 13391 bytes.",
+  "novelty": "Pinned ArkLib never evaluates the MCA error of either coordinate of the affine line separately, and no credited result states the slope-only exact value 1/q, the intercept-only value 0, the k<n versus n<=k cliff for the slope generator, or the exact affine-line and epsCa values 1/q at radius 0 for arbitrary proper RS dimension. The mechanism is scaling invertibility: a nonzero slope seed can never be bad because projected submodules are closed under inverse scalars, so the entire slope error is the zero-seed atom 1/q, attained by any non-codeword; the intercept coordinate alone is seed-independent and carries no error. Deleting the credited tensor-of-lines sandwich and the credited information-set lower bound leaves this coordinate classification untouched: it is not a tensor, row-scaling or seed-planting statement, and the radius-0 exactness is an upper bound (at most one bad seed) matching the atom.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream CoreDefinitions.mcaError/IsMCA/AffineLineGenerator and ProximityGap.mcaError_eq_epsCa_of_two_mul_lt_dist (ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure: the MCA event/error definitions and the unique-decoding equality used in part (7). Upstream states no coordinate-wise exact values, no dimension cliff and no radius-0 exact value."
+    },
+    {
+      "reference": "pq-theory #2550 linear-code MCA information-set bound exact frontier (merged/credited)",
+      "relationship": "Closest credited lower bound: affine-line error at least min(min(floor(delta n)+1,dist-1),q)/q below the distance, by planting bad seeds. This bundle does not plant seeds or bound the line error from below in general; it evaluates the slope-only and intercept-only generators exactly and proves the matching radius-0 upper bound, so the atom 1/q is shown tight at delta=0 rather than improved."
+    },
+    {
+      "reference": "pq-theory #4271 t5-rs-tensor-line-mca-sandwich-exact-frontier (credited)",
+      "relationship": "Tensor of two affine lines sandwich relative to the line error. Different generator and mechanism (tensor embedding versus scalar invertibility); neither statement implies the other, and this bundle is not a parameter variant or row rescaling of it."
+    },
+    {
+      "reference": "pq-theory #2290 exact degree and radius frontier of pinned ArkLib mcaError (closed, unmerged)",
+      "relationship": "Degree monotonicity for univariate powers generators and the exact line value 1/q only for the zero code at delta*n<1. This bundle covers arbitrary proper RS dimension k<n at radius exactly 0, plus the slope/intercept coordinate classification and epsCa value, which #2290 does not state."
+    },
+    {
+      "reference": "pq-theory #3380 interleaved MCA weighted score gap after linear batching and projection (closed, unmerged)",
+      "relationship": "Only prior hit for projectedGenerator; interleaving score-gap statement, not a coordinate exact value. This bundle uses explicit slope/intercept generators from the credited Errors/ReedSolomon closure and no interleaving."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: affine-line coordinate roles and zero-seed MCA atom frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin ArkLib@08dd9464 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations CoreDefinitions.mcaError, CoreDefinitions.IsMCA, AffineLineGenerator, ReedSolomon.code and ProximityGap.epsCa are the anchors; the coordinate exact values, cliff and radius-0 tightness are new.",
+        "title": "ArkLib ProximityGenerator Basic and ProximityGap Errors at 08dd9464"
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-28: credited pq-theory slug list (405 entries) grep slope/intercept/projected/atom/scaling/coordinate-proj: only rs-binary-pencil-fixed-slope-incidence and adaptive-chain-atom, different mechanisms; no pq-theory bricks index locally (only bricks-blueprints.txt), bricks gate is slug+GitHub. GitHub live search repo:MuncleUscles/pq-theory: projectedGenerator 1 hit (#3380 closed interleaving score gap), mcaError_projectedGenerator 0, slope coordinate MCA 4 hits (none coordinate exact value), intercept coordinate 3 hits (none), AffineLineGenerator coordinate 5 hits incl #2550 credited information-set bound and #4207 closed tensor exact value, zero-seed atom 2 hits (monomial isometries). No open or merged slope-only/intercept-only exact frontier, dimension cliff, or radius-0 line/epsCa exact value for general RS dimension. Built only in lane B, not claimed; source 8611B and evidence estimate 12404B keep large margin under the serialized-node failures of #4041/#4155."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-slope-coordinate-atom-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-slope-coordinate-atom-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the RS affine-line coordinate-role frontier (slope-only error exactly 1/q with k<n versus n<=k cliff, intercept-only error 0, zero-seed classification, slope<=line, line and epsCa exactly 1/q at radius 0) for pinned ArkLib. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Exact values are for the slope-only and intercept-only generators and for the line/epsCa errors at radius 0 only; the affine-line error at positive radius is not determined, only bounded below by the slope atom via part (5) combined with part (1). Requires 0<k and delta<=1 as stated; the k<n exact values need a non-codeword, which fails at n<=k where the cliff part (2) applies."
+}
