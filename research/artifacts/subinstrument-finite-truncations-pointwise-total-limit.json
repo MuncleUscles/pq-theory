@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.SubInstrument",
+    "Mathlib.Tactic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\nnamespace Sub46\nopen Quantum Filter Topology\nvariable {A B α : Type*} [Fintype A] [Fintype B]\n\ntheorem result (p : DSubInstrument A α (fun _ => B)) :\n    (∀ s : Finset α, ∃ q : DSubInstrument A α (fun _ => B),\n      (∀ a ∈ s, q.branch a = p.branch a) ∧\n      (∀ a ∉ s, q.branch a = 0) ∧\n      q.total = ∑ a ∈ s, p.branch a) ∧\n    (∀ ρ : Matrix A A ℂ,\n      Tendsto (fun s : Finset α => ∑ a ∈ s, p.branch a ρ) atTop\n        (𝓝 (p.total ρ))) := by\n  constructor\n  · intro s\n    classical\n    refine ⟨⟨fun a => if a ∈ s then p.branch a else 0, ?_, ?_⟩,\n      fun a ha => ite_eq_left ha, fun a ha => ite_eq_right ha, ?_⟩\n    · intro a\n      by_cases ha : a ∈ s\n      · rw [ite_eq_left ha]; exact p.isCP_branch a\n      · rw [ite_eq_right ha]; exact MatrixMap.IsCP.zero\n    · intro t ρ hρ\n      refine le_trans (Finset.sum_le_sum fun a _ => ?_) (p.trace_le t ρ hρ)\n      by_cases ha : a ∈ s\n      · rw [ite_eq_left ha]\n      · rw [ite_eq_right ha]\n        simp only [LinearMap.zero_apply, Matrix.trace_zero, Complex.zero_re]\n        exact p.trace_re_branch_apply_nonneg a hρ\n    · rw [DSubInstrument.total_eq_sum _ (s := s)]\n      · exact Finset.sum_congr rfl fun a ha => ite_eq_left ha\n      · intro a ha\n        exact ite_eq_right ha\n  · intro ρ\n    rw [p.total_apply ρ]\n    exact (p.summable_branch_apply ρ).hasSum\nend Sub46\n",
+  "theorem": "Sub46.result",
+  "dependencies": []
+}
