@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: query-mass-at call-index profile exact frontier - total mass per call index is antitone (formal)",
+  "claim": "Over pinned Quantum.QuantumRuntime.queryMassAt (VCVio.Quantum.Comp.QueryMass, ePrint 2025/2166 section 4.2): for any program x, runtime R, interpretation I and positive semidefinite input rho, the total mass reaching the j-th call summed over ports is antitone in the call index j, and at every index it is at most the input trace. No later call carries more total mass than an earlier call.",
+  "novelty": "Call-index monotonicity of the pinned query-mass profile. Upstream proves the per-index trace bound tsum_queryMassAt_le, the budget vanishing beyond the total query bound, and the summed query-mass bounds, but no comparison between consecutive call indices. The proof identifies the port-summed mass with the trace query weight and inducts on the program tree: local operations and call steps do not increase trace (CPTNI branch trace bound), and a program starting with a call puts its full input trace on that first call (trace_callInput), so the mass profile can only decay as paths terminate. This is the profile constraint behind charging square-root hybrid losses per call index in section 4.2.",
+  "prior_art": [
+    {
+      "reference": "Pinned Quantum.QuantumRuntime.queryMassAt, tsum_queryMassAt_le, queryWeight_le_ofReal_trace, trace_callInput (VCVio.Quantum.Comp.QueryMass).",
+      "relationship": "Defines per-call port masses and bounds each index by the input trace; no monotonicity in the call index."
+    },
+    {
+      "reference": "Merged t1-query-mass-exact-frontier (#2604 credited) and in-flight t1-index-mass-sequential-composition-exact-frontier (#4295).",
+      "relationship": "Port partition of call mass, budget vanishing, and index-mass bind composition; neither compares total mass at consecutive call indices."
+    }
+  ],
+  "research_direction": "Summit T1 query mass (section 4.2): exact call-index mass profile.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "GitHub PR search on MuncleUscles/pq-theory: queryMassAt 0 hits; research tree 2194 paths, no query-mass-at slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-query-mass-at-call-index-monotone-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports ['VCVio.Quantum.Comp.QueryMass']: lean --trust=0 exits 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected target after duplicate search, proved exact frontier, verified locally."
+  },
+  "limitations": "Input operator positive semidefinite; mass summed over all ports (per-port mass need not be monotone)."
+}
