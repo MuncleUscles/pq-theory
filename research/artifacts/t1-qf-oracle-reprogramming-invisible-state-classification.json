@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Oracle.Unitary",
+    "Mathlib.Tactic"
+  ],
+  "source": "open Quantum\n\nnamespace Contribution\n\ntheorem entry_mulVec {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] (H : X → Y) (v : X × Y → ℂ) (x : X) (y : Y) :\n    Matrix.mulVec (oracleUnitary H) v (x, y) = v (x, y - H x) := by\n  rw [Matrix.mulVec_apply_eq_sum]\n  rw [Finset.sum_eq_single (x, y - H x)]\n  · rw [oracleUnitary_apply]\n    simp\n  · rintro ⟨x', y'⟩ _ hne\n    rw [oracleUnitary_apply]\n    split_ifs with h\n    · exfalso\n      apply hne\n      obtain ⟨h1, h2⟩ := Prod.mk.injEq .. |>.mp h\n      simp only [Prod.mk.injEq]\n      refine ⟨h1.symm, ?_⟩\n      have : y' = y - H x := by\n        simp only [] at h1 h2\n        rw [h2, h1]\n        simp\n      exact this\n    · simp\n  · simp\n\ntheorem result {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] (S : Set X) (v : X × Y → ℂ) :\n    (∀ (H H' : X → Y), Set.EqOn H H' S →\n      Matrix.mulVec (oracleUnitary H) v = Matrix.mulVec (oracleUnitary H') v) ↔\n      ∀ x : X, x ∉ S → ∀ y y' : Y, v (x, y) = v (x, y') := by\n  constructor\n  · intro h x hx y y'\n    have heq : Set.EqOn (0 : X → Y) (fun z => if z = x then y' - y else 0) S := by\n      intro z hz\n      have hzx : z ≠ x := fun hzx => hx (hzx ▸ hz)\n      simp [hzx]\n    have hentry := congrFun (h 0 (fun z => if z = x then y' - y else 0) heq) (x, y')\n    rw [entry_mulVec, entry_mulVec] at hentry\n    simp only [Pi.zero_apply, sub_zero, ↓reduceIte] at hentry\n    have hshift : y' - (y' - y) = y := by abel\n    rw [hshift] at hentry\n    exact hentry.symm\n  · intro h H H' hHH\n    ext ⟨x, y⟩\n    rw [entry_mulVec, entry_mulVec]\n    by_cases hx : x ∈ S\n    · rw [hHH hx]\n    · exact h x hx (y - H x) (y - H' x)\n\n#print axioms result\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
