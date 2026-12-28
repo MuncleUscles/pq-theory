@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Tactic"
+  ],
+  "theorem": "BloomFrontier.result",
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! Summit T5: Bloom-filter false-positive pattern frontier. -/\nnamespace BloomFrontier\n/-- A Bloom filter over `Fin m` bit positions holding the\ninserted hash sets `B`, each of size `k`, has set-bit support\n`B.biUnion id`. The `k`-hash query patterns that pass the\nfilter are exactly the `k`-subsets of the support, so their\ncount is `Nat.choose u k` for `u` set bits, and saturation\nobeys `u ≤ B.card * k`. -/\ntheorem result {m k : ℕ} (B : Finset (Finset (Fin m)))\n    (hB : ∀ h ∈ B, h.card = k) :\n    ((Finset.powersetCard k Finset.univ).filter\n        (fun q => q ⊆ B.biUnion id)).card\n      = Nat.choose (B.biUnion id).card k ∧\n    (B.biUnion id).card ≤ B.card * k := by\n  constructor\n  · have h : (Finset.powersetCard k Finset.univ).filter\n        (fun q => q ⊆ B.biUnion id)\n        = Finset.powersetCard k (B.biUnion id) := by\n      ext q\n      simp only [Finset.mem_filter, Finset.mem_powersetCard,\n        Finset.subset_univ, true_and]\n      exact and_comm\n    rw [h, Finset.card_powersetCard]\n  · calc (B.biUnion id).card\n        ≤ ∑ h ∈ B, (id h).card := Finset.card_biUnion_le\n      _ = ∑ _h ∈ B, k := Finset.sum_congr rfl\n          (fun h hh => hB h hh)\n      _ = B.card * k := by\n          rw [Finset.sum_const, smul_eq_mul]\n/-- Sharp: `B = {{0,1},{2,3}}`, `k = 2` in `Fin 4` saturates\n`u = 4 = B.card * k` and all `Nat.choose 4 2 = 6` query\npatterns pass. -/\ntheorem sharp :\n    (({ {0, 1}, {2, 3} } : Finset (Finset (Fin 4))).biUnion id).card\n        = 4 ∧\n    ((Finset.powersetCard 2 Finset.univ).filter\n        (fun q => q ⊆\n          (({ {0, 1}, {2, 3} } : Finset (Finset (Fin 4))).biUnion\n            id))).card = 6 := by\n  decide\n#print axioms result\n#print axioms sharp\nend BloomFrontier\n",
+  "dependencies": []
+}
