@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: multi-cell basis-read resolution exact frontier - joint recorded-answer projector, exact rank, identity resolution, uniformity |Y|^(-k) (formal)",
+  "claim": "Summit T1 reusable compressed-oracle library: joint recorded-answer reads at several addresses. In pinned VCVio terms (Quantum.compressedBasisReadBlock, Quantum.Database), for every finite address type X, finite additive answer type Y (nonempty), list l of distinct addresses and prescribed answers y, the product of the basis-read Kraus blocks compressedBasisReadBlock x (y x) over x in l is the joint recorded-answer projector for reading exactly the cells of l: (1) blocks at distinct addresses commute, so joint read order does not matter; (2) the joint block is idempotent; (3) it is Hermitian; (4) its trace (rank) is exactly (prod over x in l.toFinset of (2 if y x = 0 else 1)) * (|Y|+1)^(|X|-l.length), so the zero answer carries double multiplicity at every read cell because the empty cell and the stored zero are indistinguishable; (5) summing the joint blocks over all answer assignments z : X -> Y gives exactly |Y|^(|X|-l.length) times the identity, the exact resolution multiplicity of the unread cells; (6) on the empty database every joint outcome has exact probability |Y|^(-l.length), uniformly in the prescribed answers. This is the multi-cell recorded-answer object consumed by extractable-binding and multi-extractable Merkle arguments, where answers at several addresses are read jointly and the joint rank, resolution multiplicity and empty-database uniformity price the extraction.",
+  "novelty": "First joint multi-cell resolution for compressed basis reads: the credited single-cell cards price one block (Gram entries/support and projector rank with zero double rank), and no research slug or open PR states the joint projector over a list of distinct addresses (2026-12-28 dedup below). The new content is the joint entry law over an arbitrary distinct-address list, order independence, the exact joint rank with per-cell zero multiplicity, the identity resolution with exact unread-cell multiplicity, and joint uniformity on the empty database; none of these is stated by the single-cell cards, whose proofs do not compose blocks at distinct addresses.",
+  "prior_art": [
+    {
+      "reference": "basis-read-kraus-gram-frontier (research slug, PR #2805 merged)",
+      "relationship": "Single-address Gram entries, support law and diagonal probabilities of one basis-read block. Different object: the joint product over a list of distinct addresses, its rank, resolution and joint empty-database law are not stated."
+    },
+    {
+      "reference": "t1-basis-read-block-projector-rank-exact-frontier (research slug, PR #2658 merged)",
+      "relationship": "Single-address orthogonal projector resolution over answers at one cell, trace (2 if y=0 else 1)*(|Y|+1)^(|X|-1). Different object: several distinct cells read jointly, with per-cell zero multiplicity in the joint rank and resolution multiplicity |Y|^(|X|-k); the one-cell resolution does not state the joint law."
+    },
+    {
+      "reference": "classical basis-read joint repeatability frontier (PR #2932, closed unmerged)",
+      "relationship": "Sequential classical reads of the additive (uncompressed) oracle: joint branch deterministic given the table H. Different model: compressed-oracle database blocks, no table, joint projector rank/resolution/uniformity on the empty database."
+    },
+    {
+      "reference": "t1-cell-read-fallback-dependence-exact-frontier (research slug)",
+      "relationship": "One-cell classical read mass fallback dependence. Different quantity: no joint blocks, rank or resolution."
+    }
+  ],
+  "research_direction": "Summit T1 reusable compressed-oracle library: joint recorded-answer reads for extractable binding / multi-extractable Merkle",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "2026-12-28 dedup: live research tree 1098 submission slugs, no multi-cell or joint basis-read resolution slug (nearest: basis-read-kraus-gram-frontier, t1-basis-read-block-projector-rank-exact-frontier, t1-cell-read-fallback-dependence-exact-frontier); 243 open PR titles scanned; GitHub search compressedBasisReadBlock returned only the two single-cell cards #2805/#2658, joint basis read returned additive-oracle #2932 closed unmerged; own open theory PRs 0. Cap: theory creditedOnTrack=5 (#1628/#3062/#3460/#3988/#4131), cap>=2 by min(50,2+round(credited14d^2/decided14d)), headroom>=2, claiming 1; penalty streak 1 after #4258 merit rejection, credited-track lockout threshold 8, no pause."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-multi-cell-basis-read-resolution-exact-frontier.json",
+    "reproduce": "Lean 4.36.0 imports [VCVio.Quantum.Oracle.Compressed.BasisRead, VCVio.Quantum.Oracle.Compressed.CellRead, Mathlib.Tactic] (same imports as merged basis-read Gram card): Contribution.result, root is a 6-component conjunction (triviality 0/6) over pinned names only (Quantum.compressedBasisReadBlock, Quantum.Database, Quantum.Database.empty); hypotheses satisfiable (any distinct-address list, e.g. empty or singleton, any nonempty finite additive Y); source contains no import lines, no sorry, no subscript notation. Local stub compile 2026-12-28 against pinned Mathlib oleans, stub mirrors pinned definitions/theorems at exact signatures (compressedOracle_readBranch, cellCompress entry laws, cellCompress_mul_self, conjTranspose_cellCompress), lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound plus pinned stub theorems, pp.all root rendering 20156B. Hosted compile to be verified by worker."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xE53B6A9E9e37AcF32Fe49De1a9bed1A4cc9Da973",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formalization and proof of the joint multi-cell basis-read resolution for the compressed random oracle: entry law for the product of pinned basis-read blocks over a list of distinct addresses from compressedOracle_readBranch, order independence at distinct addresses, idempotence and Hermiticity of the joint recorded-answer projector, exact joint rank with per-cell zero-answer double multiplicity, resolution of the identity over all answer assignments with exact multiplicity, and exact joint uniformity |Y|^(-l.length) on the empty database, differentiated against the single-cell Gram and rank cards and the additive-oracle joint repeatability card."
+  },
+  "limitations": "Addresses must be distinct (list Nodup); repeated reads at one address are the single-cell resolution, not claimed here. The resolution sum is over all assignments z : X -> Y, hence the exact unread-cell multiplicity |Y|^(|X|-l.length) rather than a bare identity."
+}
