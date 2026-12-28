@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: a QComp branch need not be completely positive, so the local-operation hypothesis is not derivable from the structure",
+  "claim": "Over pinned QuantumFoundations@5ecbeec2, Lean v4.36.0. The selected statement is a single existential over the library's own types that names no definition of this record: there is a one-outcome Quantum.QComp on a two-dimensional system one of whose branches is not an IsCPMap. Quantum.QComp requires of every branch only that it send positive semidefinite matrices to positive semidefinite ones, through its branch_psd field; IsCPMap requires that the blockwise ampliation id_k tensor Phi be positive for every k. The witness is the map the library names in prose and never builds: transposition on two-by-two complex matrices. Three facts carry it. It is a QComp at all, which needs branch_psd from Matrix.PosSemidef.transpose, summability over a one-element outcome type, and trace preservation from Matrix.trace_transpose. It is not an IsCPMap, witnessed at k = 2 by the unnormalised maximally entangled matrix, presented as A-conjugate-transpose times A so that positive semidefiniteness holds by construction rather than by computation. And the ampliation of transposition at that matrix is the swap operator, whose quadratic form on the antisymmetric vector is minus two, so the required inequality fails in the complex order. Together these separate branch_psd from IsCPMap inside the library's own vocabulary.",
+  "novelty": "The docstring of the Quantum.QComp structure asserts the statement and proves nothing. It says that 'the branches need not be completely positive (the transpose map is a one-outcome QComp), so a QComp is a quantum instrument in the physical sense only when every branch satisfies IsCPMap; results that need this take it as a hypothesis'. The assertion is load-bearing: it is the stated justification for the hcp hypothesis that Quantum.localOp1 and Quantum.localOp2 carry, and that hypothesis is what discharges their own branch_psd fields, so without the separation those definitions would be carrying a redundant argument. The library proves the one direction, as IsCPMap.isPositiveMap, and nowhere proves the separation or exhibits a positive branch that is not completely positive. Transposition is not defined anywhere in the tree as a map between matrix algebras; a library-wide search for it finds only conjTranspose algebra. Every QComp the library constructs is built from Kraus conjugation or from unitary channels, each of which is completely positive, so every construction it offers falls on the wrong side of the claim.",
+  "prior_art": [
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/Instrument.lean, the docstring of the QComp structure",
+      "relationship": "The gap this record closes. It asserts that the branches need not be completely positive, names the transpose map as the witness, uses the assertion to justify taking complete positivity as a hypothesis, and proves neither the witness nor the claim."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/CPMap.lean, IsCPMap and IsCPMap.isPositiveMap",
+      "relationship": "The definition separated here and the one implication the library proves. isCPMap.isPositiveMap gives complete positivity implies positivity; this record shows the converse fails, which the library leaves open."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/TensorProduct.lean, localOp1 and localOp2",
+      "relationship": "The consumers of the hypothesis. Each takes complete positivity of every branch as an argument and uses it to discharge its own branch_psd field; this record shows that argument is not redundant, since the QComp structure does not supply it."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/CPMap.lean, tensorIdMap and tensorIdMap_apply",
+      "relationship": "The ampliation interface used to refute complete positivity. tensorIdMap_apply reduces the ampliated matrix entrywise to a block of the input, which is what turns the failure into a finite computation."
+    }
+  ],
+  "research_direction": "Whether the separation is strict at every dimension above one, or whether a bound on the Choi rank of a positive branch forces complete positivity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screening structure and module docstrings for a sharpness or necessity claim that the prose asserts, uses to justify a design decision, and never constructs, then checking that no theorem in the library concludes it and that every construction the library offers falls on the other side."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qcomp-branch-not-completely-positive.json",
+    "reproduce": "Formal Lean over QuantumFoundations at the pinned commit 5ecbeec2, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in the QuantumFoundations checkout and run lake env lean on it after lake build QuantumFoundations.Instrument QuantumFoundations.CPMap."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Transposition as a linear endomorphism of two-by-two complex matrices; the proof that it is a one-outcome QComp, including its positivity, summability and trace-nonincreasing fields; the maximally entangled witness presented as a conjugate-transpose product so that positive semidefiniteness is structural; the identification of the ampliated transpose with the swap operator; the quadratic form on the antisymmetric vector; and the selected existential, which states the structure docstring's claim in the library's own vocabulary."
+  },
+  "limitations": "The separation is exhibited at dimension two and at ampliation parameter two, the smallest case in which it can occur, and no statement is made about which dimensions or which ampliation parameters witness it in general. The witness is transposition, the map the library's own prose names; no claim is made that it is the only positive branch that is not completely positive, nor that the family of such branches is characterised. The record separates the QComp structure's positivity field from IsCPMap; it does not say that the hypothesis carried by localOp1 and localOp2 is the weakest one that would serve, only that it is not derivable from the structure."
+}
