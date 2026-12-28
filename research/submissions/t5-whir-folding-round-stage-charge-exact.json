@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 WHIR folding-round stage charge exact: exceptional-or-claim-surviving challenges at most epsilon+claimDegree/|F| with 2/|F| floor attained",
+  "claim": "A WHIR folding round satisfying the pinned Whir.FoldingRound.SecurityProperties bundle is bad for a received word and a false or dishonestly messaged linear claim on at most an epsilon + claimDegree/|F| fraction of its challenge pairs, so the per-round soundness charge a WHIR stage lemma consumes is the mutual-correlated-agreement error plus claimDegree/|F| (exactly epsilon + 2/|F| for the scalar, deployed affine and equal-degree affine rounds), and the claim term is necessary: a dishonest scalar round message survives on exactly two challenges. Contribution.result proves this stage charge in Lean 4.36.0 against the pinned ArkLib@08dd9464 declarations Whir.FoldingRound, Whir.FoldingRound.SecurityProperties, Whir.FoldingRound.scalar, Whir.ProductEncoding and Whir.LinearClaim: (1) for every folding round R, encoding E and error certificate epsilon with R.SecurityProperties E epsilon, every round j, degree d, threshold A, received word f, claim cl, message m and round message msg that is not the honest message for a holding claim at any pre-challenge, the exceptional-or-claim-surviving challenge pairs number at most an epsilon j d A + claimDegree/|F| fraction of all pairs; (2) for the scalar round there are a claim, message and dishonest round message surviving on exactly two challenges, so no smaller claim term bounds every round. The proof sums the per-pre-challenge claim-root bound over pre-challenges and adds the exceptional fraction. Zero custom definitions occur in the root statement.",
+  "novelty": "New stage-charge composition for WHIR folding rounds connecting the two error bounds that pinned ArkLib@08dd9464 leaves separate. ArkLib/ProofSystem/Whir/FoldingRound.lean defines ClaimSoundness (a false or dishonest claim survives at most a claimDegree/|F| fraction of challenges per pre-challenge), McaBound (exceptional challenge pairs are at most an epsilon fraction) and bundles them with completeness and the witness lift in SecurityProperties, which the scalar, deployed affine and equal-degree affine rounds instantiate with claimDegree = 2; but no upstream or credited statement combines them into the bad-challenge fraction a WHIR stage lemma charges when it budgets a folding round, nor shows the claim term is attained. Ours proves that fraction is at most epsilon + claimDegree/|F| for every round satisfying SecurityProperties, hence epsilon + 2/|F| per deployed round, and that the 2/|F| claim floor is exact for the scalar round. Nearest credited work bounds the MCA error or binds transcripts; none charges exceptional-or-surviving challenges. Collision check 2026-12-28: 1076 credited research-branch submission slugs scanned (no folding-round stage-charge slug; nearest arklib-bad-folding-round-error-exact-frontier, cwyz26-folding-mca-bound and t5-whir-affine-fold-transcript-binding read in the original); GitHub search over open and closed PRs for ClaimSoundness returned 0, SecurityProperties 1 (closed unmerged #3397, exact MCA certificates, read in the original and disclosed in prior_art), McaBound 1. Milestones assessed first: the pq-theory T1/T5 milestones are research-grade and contested (foldingMcaError 20 PRs), so a non-milestone exact consequence quantity with a named downstream consumer (the WHIR stage lemma per-round soundness budget) was chosen. The root statement has zero custom definitions, anchored to Whir.FoldingRound, Whir.FoldingRound.SecurityProperties and Whir.FoldingRound.scalar.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/FoldingRound.lean (Whir.FoldingRound, ClaimSoundness, McaBound, SecurityProperties)",
+      "relationship": "Pinned folding-round interface: claim-root bound per pre-challenge, exceptional-pair MCA bound, bundled as SecurityProperties. It never combines the two into a bad-challenge fraction for a stage lemma. Ours proves that combined stage charge epsilon + claimDegree/|F|."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/FoldingRound/Scalar.lean (FoldingRound.scalar, scalar_securityProperties, interleavedScalarMcaError)",
+      "relationship": "Scalar round with claimDegree 2 satisfying SecurityProperties at the interleaved scalar MCA error. No stage charge or attainment of the claim term is stated. Ours instantiates the charge to epsilon + 2/|F| and exhibits a dishonest message surviving on exactly two challenges."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ArkLib/ProofSystem/Whir/FoldingRound/Affine.lean (FoldingRound.affine, equalDegreeAffine, affine/equalDegreeAffine_securityProperties)",
+      "relationship": "Deployed and equal-degree affine rounds, both claimDegree 2, satisfying SecurityProperties at their interleaved MCA errors. Ours gives both the same per-round stage charge epsilon + 2/|F| through the generic bound."
+    },
+    {
+      "reference": "pq-theory closed unmerged #3397 (exact scalar and monomial affine MCA certificates for ArkLib folding rounds)",
+      "relationship": "Least MCA budgets and SecurityProperties characterizations for scalar/affine rounds, exact claim residuals; closed without a merit verdict. It characterizes the MCA error epsilon itself, not the exceptional-or-claim-surviving stage charge or its 2/|F| floor proved here."
+    },
+    {
+      "reference": "pq-theory credited cwyz26-folding-mca-bound",
+      "relationship": "Enrolled milestone bound on foldingMcaError over r rounds in the Johnson regime. It bounds the MCA error term only; the claim-survival term and the per-round stage charge against SecurityProperties are not stated. Ours charges both error sources for one round of any SecurityProperties round."
+    },
+    {
+      "reference": "pq-theory credited arklib-bad-folding-round-error-exact-frontier",
+      "relationship": "Characterizes badFoldingRoundError: quantization, saturation, antitone in threshold. It does not bound bad challenges for a concrete received word and false/dishonest claim through ClaimSoundness plus McaBound, which is the stage charge proved here."
+    },
+    {
+      "reference": "pq-theory credited t5-whir-affine-fold-transcript-binding",
+      "relationship": "Determination law: updated affine claim values at all challenges recover the transcript. Qualitative binding with no surviving-challenge count and no exceptional term; its limitations note the quantitative count is separate. Ours is the quantitative stage charge."
+    },
+    {
+      "reference": "ACFY24 WHIR and CWYZ26 affine combiners (cited in pinned ArkLib FoldingRound)",
+      "relationship": "Paper-level folding-round soundness with MCA and claim errors. The papers do not formalize the exact bad-challenge fraction epsilon + claimDegree/|F| against the pinned Lean SecurityProperties bundle, nor the scalar 2/|F| attainment proved here."
+    }
+  ],
+  "research_direction": "Summit T5: WHIR folding-round stage charge over pinned ArkLib FoldingRound SecurityProperties (MCA exceptional bound plus claim-root bound)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Collision check 2026-12-28 over 1076 credited research-branch slugs, open and closed PR search (ClaimSoundness 0, SecurityProperties 1 closed unmerged #3397 read in the original, McaBound 1), nearest credited neighbours read in the original. Gap source: pinned Whir/FoldingRound.lean bundles ClaimSoundness and McaBound in SecurityProperties but no upstream or credited statement combines them into the bad-challenge fraction a WHIR stage lemma charges. Milestones assessed first: T1/T5 research-grade and contested (foldingMcaError 20 PRs), so a non-milestone exact consequence quantity with a named downstream consumer (WHIR stage per-round soundness budget) was chosen. Previous pq-theory claim t5-whir-multi-constrained-code-rate-exact was merit-rejected as textbook rank-nullity counting; this is a different family on the pinned folding-round operation itself. Resubmission of #4305 after a verification stop with no merit judgement; statement unchanged, proof decidability-instance mismatch fixed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-folding-round-stage-charge-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-folding-round-stage-charge-exact.json with the pinned pq-theory config and protocol tools; the bundle imports ArkLib.ProofSystem.Whir.FoldingRound.Scalar plus narrow Mathlib modules, theorem Contribution.result, Lean 4.36.0, axioms propext/Classical.choice/Quot.sound. Resubmission of #4305, verification-stopped 2026-12-28 with no merit judgement (Candidate.lean:103:75 type mismatch: pinned ClaimSoundness filter uses Classical decidability while the proof filter used the pinned LinearClaim.Holds Decidable instance, omitted from the local stub); statement unchanged, the step now rewrites with Finset.filter_congr_decidable, reproduced and verified locally with the Holds instance restored to the stub (lake env lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD6783d378d60228Bc3f7BcBAa0F52E1867754eC2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the missing stage charge between pinned Whir.FoldingRound.ClaimSoundness and McaBound inside SecurityProperties, proved the exceptional-or-claim-surviving challenge fraction is at most epsilon + claimDegree/|F| for every such round, and exhibited a dishonest scalar round message surviving on exactly two challenges so the 2/|F| claim floor is attained, with zero custom definitions in the root statement, collision-checked against credited, open and closed work."
+  },
+  "limitations": "One folding round against the SecurityProperties bundle: it charges the exceptional and claim-survival errors of that round but does not reprove the MCA error epsilon itself, the witness lift, OOD disambiguation, query-phase sampling, or multi-round WHIR soundness composition. The dishonest-message hypothesis must hold at every pre-challenge, since the honest message depends on it. Attainment is for the scalar round; affine rounds share the epsilon + 2/|F| charge through the generic bound."
+}
