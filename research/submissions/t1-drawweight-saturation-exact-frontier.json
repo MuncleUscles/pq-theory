@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: weighted draw-until saturation exact frontier - whole-pool weight iff classified (formal)",
+  "claim": "One theorem, Contribution.drawWeight_saturation_exact_frontier, over the pinned VCVio weighted sampling-without-replacement recursion ProbComp.drawWeight accept w r l (Wave 2 VCVio@27feb655): the expected total weight of drawing positions uniformly without replacement until r accepted positions have been drawn or the pool l is exhausted, where G = l.countP accept is the number of accepting positions. Two exact statements. (1) Saturation: once r > G the whole pool is drawn with certainty, so drawWeight equals the total pool weight listWeight w l exactly, for every weight function and every pool. (2) Equality classification: drawWeight equals the total pool weight if and only if r > G, or r = G and the rejecting weight is zero, or the total pool weight is zero; off these cases the expected drawn weight is strictly below the pool weight. Upstream proves the closed form only below the cap r <= G and the one-directional bound drawWeight <= listWeight, with no equality case; the saturation equality past the cap and the exact equality classification are proved here, pinning exactly when the expected drawn weight exhausts the pool.",
+  "novelty": "GitHub search on pq-theory for drawWeight, listWeight, WithoutReplacement and drawUntil-weighted each return zero PRs; the drawUntil search shows only the adjacent support-frontier result, which classifies output lists and states no expected-weight saturation or equality classification. Upstream Weighted.lean defines drawWeight and proves the closed form only for r <= countP accept (drawWeight_eq) plus the upper bound drawWeight_le; it states no value past the cap, no equality case for the bound and no strictness criterion. This result adds the exact saturation frontier: past the accepting count the expected drawn weight is the whole pool weight, and equality with the pool weight holds exactly in the three classified cases. It avoids the saturated binary-Merkle, ITSR, opening-queries, addressed-extractor, merkle-instability, two-opening-collision, OpenPRE-coefficient, SM-DT-UD, weighted-cover, multifiber and final-validity families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/WithoutReplacement/Weighted.lean",
+      "relationship": "Pinned Wave 2 VCVio weighted sampling-without-replacement file: defines listWeight and drawWeight, proves the expected-weight identity, the closed form for r <= countP accept and drawWeight <= listWeight. It gives no saturation value for r > countP accept, no equality classification and no strictness frontier; those are proved here."
+    }
+  ],
+  "research_direction": "Summit T1 QROM sampling-without-replacement budget: exact saturation frontier of the expected drawn weight past the accepting count.",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Read pq-theory Wave 2 policy (T1 leanXMSS QROM ladder; noSelfDefsInStatement, baselineOnlyStatement; VCVio import prefix whitelisted). Searched pq-theory PRs for drawWeight (0), listWeight (0), WithoutReplacement (0), drawUntil weighted (0); drawUntil alone shows only the adjacent support frontier. Observed upstream proves the drawWeight closed form only below the accepting cap and a one-directional pool-weight bound. Proof: saturation by induction on pool length, every first draw leaving a pool whose accepting count is still below the remaining budget, so each branch contributes its drawn weight plus the whole remaining pool; equality classification and strictness from the below-cap closed form, whose accepting and rejecting coefficients are both below one off the classified boundary. Local reserve only: not submitted, no PR opened, no claim signed.",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; ProbComp.drawWeight, ProbComp.listWeight, drawWeight_eq and drawWeight_le are the pinned upstream declarations used in the root statement and proof.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/WithoutReplacement/Weighted.lean",
+        "relationship": "Weighted draw-until recursion, its below-cap closed form and pool-weight upper bound; the saturation equality, equality classification and strictness frontier are proved here.",
+        "title": "VCVio weighted sampling without replacement at the pinned Wave 2 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-drawweight-saturation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with import VCVio.OracleComp.Constructions.WithoutReplacement.Weighted, lean --trust=0 exits 0 and #print axioms Contribution.drawWeight_saturation_exact_frontier reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I checked the Wave 2 pq-theory policy and open/merged work, found the pinned weighted draw-until surface untouched and upstream stating only the below-cap closed form and an upper bound, and proved its exact saturation frontier: whole-pool expected weight once the budget passes the accepting count, with equality to the pool weight exactly in the three classified cases."
+  },
+  "limitations": "This is the exact saturation classification of the expected drawn weight for the pinned draw-until recursion, not a new sampling bound: below the cap it restates the upstream closed form, it does not bound any adversary advantage by itself, and the zero-total-weight equality case is a formal degenerate endpoint. It shows precisely where the expected drawn weight stops growing and exhausts the pool."
+}
