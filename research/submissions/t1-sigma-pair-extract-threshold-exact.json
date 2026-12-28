@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Sigma pair extraction is k-specially sound exactly at k = 2 - exact threshold, fallback collapse otherwise",
+  "claim": "Exact threshold frontier for the pinned Wave 2 Sigma-protocol special-soundness layer (VCVio@27feb655, module VCVio.CryptoFoundations.SigmaProtocol, SigmaProtocol.SpeciallySoundAt, SigmaProtocol.TranscriptsSpeciallySoundAt and SigmaProtocol.pairExtract: the list extractor that runs the bundled two-transcript extractor on a list of two accepting transcripts and a fallback computation fb on every other list, the extraction interface the Fischlin and Fiat-Shamir transforms consume on the road to hash-based signature unforgeability in Summit T1). Selected theorem Contribution.t1_sigma_pair_extract_threshold_exact proves, for every protocol, statement, arity k and fallback fb, the exact dichotomy: TranscriptsSpeciallySoundAt k (pairExtract fb) holds iff (k = 2 implies SpeciallySoundAt) and (k != 2 implies every fallback output is a valid witness on every verifying nodup-challenge transcript list of length k). So two is the unique arity at which the pair extractor extracts: at k = 2 its list soundness is exactly special soundness, with no fallback hypothesis, and at every other arity it collapses exactly to fallback validity, with no extraction content. The pinned module proves only the forward implication at k = 2; the converse and the off-threshold collapse are new here.",
+  "novelty": "Searched fresh on 2026-12-28: GitHub search over pq-theory PR titles and bodies for SpeciallySoundAt, TranscriptsSpeciallySoundAt, pairExtract and sigmaProtocol all return zero hits, and the local ledger slugs, bricks index and open/closed/merged PR lists likewise have zero hits for speciallysound, pairextract and sigmaprotocol. The single neighbouring result touching special soundness, closed #4033, reflects completeness, unique responses and special soundness under challenge restriction; it does not classify list-extractor arity. The pinned module defines pairExtract and proves special soundness implies its 2-special soundness, but states no converse and nothing about other arities. New here is the exact threshold: k-special soundness of pairExtract is equivalent to special soundness at k = 2 and to pure fallback validity at every k != 2.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SigmaProtocol.lean",
+      "relationship": "Pinned SigmaProtocol.SpeciallySoundAt, TranscriptsSpeciallySoundAt, pairExtract and transcriptsSpeciallySoundAt_two_of_speciallySoundAt (special soundness implies 2-special soundness of pairExtract). That is one implication at one arity; here the full arity classification is exact in both directions, including the converse at k = 2 and the fallback collapse at every k != 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4033",
+      "relationship": "Closed neighbour on special soundness: completeness, unique responses and special soundness reflect under restrictChallenges. That changes the challenge space; here the challenge space and protocol are fixed and the list-extractor arity k is classified exactly, with threshold k = 2. No challenge restriction is claimed."
+    }
+  ],
+  "research_direction": "Summit T1 extraction soundness: exact two-transcript threshold for Sigma pair extraction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SigmaProtocol.lean",
+        "title": "VCVio VCVio.CryptoFoundations.SigmaProtocol pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned SigmaProtocol structure with bundled extractor, SpeciallySoundAt, TranscriptsSpeciallySoundAt and pairExtract; the root theorem imports this module and classifies exactly at which arities pairExtract is specially sound.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-28."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2026-12-28: GitHub search over pq-theory PR titles and bodies (SpeciallySoundAt, TranscriptsSpeciallySoundAt, pairExtract, sigmaProtocol all 0 hits; SpeciallySound 1 hit, the distinct closed #4033 restrictChallenges reflection; generic special-soundness-pair hits are unrelated shared-nonce/coset/Schwartz-Zippel results), local ledger slugs, bricks index and open/closed/merged PR lists (speciallysound/pairextract/sigmaprotocol 0 hits). Rejected directions this round: ResetPolicy frozen-world replay determinism (exact iff as first stated is false, strict world growth is a counterexample), MonotoneStructure tValue/usefulElements (zero dedup hits but no VCVio re-export and the ToMathlib. prefix is outside the pnp import whitelist), coordinate-fork acceptRatio (open #4314 occupies the loss-optimality frontier), tweakable-hash frontiers (#3451/#4138 closed)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sigma-pair-extract-threshold-exact.json",
+    "reproduce": "pnp check research/submissions/t1-sigma-pair-extract-threshold-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 6e34c177). Selected theorem Contribution.t1_sigma_pair_extract_threshold_exact, imports [VCVio.CryptoFoundations.SigmaProtocol]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned SigmaProtocol module and its 138-module pinned import closure (VCVio@27feb655, PolyFun@ecbda703, cslib@22b39634) built from pinned source over Mathlib fc4f59e5 oleans, with only meta lint imports stripped locally; axioms propext and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: the extensional special-soundness property of the pinned pairExtract list extractor only; exact arity threshold k = 2 and fallback collapse at other arities. No completeness, HVZK, extractor running time, Fiat-Shamir/Fischlin transform security, or asymptotic negligibility is claimed."
+}
