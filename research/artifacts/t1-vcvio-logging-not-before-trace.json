@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.OracleComp.QueryTracking.LoggingOracle.Core",
+    "VCVio.OracleComp.QueryTracking.Tracing.Core"
+  ],
+  "theorem": "Contribution.logging_not_before_trace",
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nopen OracleSpec OracleComp\n\nnamespace Contribution\n\n/-- Query-answer logging cannot be reproduced by any query-only\nbefore-handler trace: if one query has two possible answers, a single\n`traceFn` value at that query would have to equal both one-entry logs. -/\ntheorem logging_not_before_trace {ι : Type} {spec : OracleSpec ι}\n    (t : spec.Domain) {u v : spec.Range t} (h : u ≠ v)\n    (traceFn : spec.Domain → QueryLog spec)\n    (so₁ so₂ : QueryImpl spec Id)\n    (h₁ : so₁ t = pure u) (h₂ : so₂ t = pure v) :\n    ¬ ((simulateQ (so₁.withTraceAppendBefore traceFn) (liftM (spec.query t))).run =\n        (simulateQ so₁.withLogging (liftM (spec.query t))).run ∧\n      (simulateQ (so₂.withTraceAppendBefore traceFn) (liftM (spec.query t))).run =\n        (simulateQ so₂.withLogging (liftM (spec.query t))).run) := by\n  rintro ⟨e₁, e₂⟩\n  simp [h₁] at e₁\n  simp [h₂] at e₂\n  have g₁ : traceFn t = [⟨t, u⟩] := congrArg Prod.snd e₁\n  have g₂ : traceFn t = [⟨t, v⟩] := congrArg Prod.snd e₂\n  rw [g₁] at g₂\n  simp at g₂\n  exact h g₂\n\nend Contribution\n",
+  "dependencies": []
+}

@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: query-answer logging cannot be reproduced by any query-only before-handler trace",
+  "claim": "One Lean theorem, Contribution.logging_not_before_trace (0 self-definitions in the statement, pinned VCVio QueryImpl.withLogging and QueryImpl.withTraceAppendBefore). For any oracle spec, a query t with two distinct possible answers u and v, and any query-only trace function traceFn into QueryLog spec, the before-handler trace run cannot agree with the logging run on both of two handlers answering t by u and by v respectively: the single value traceFn t would have to equal both one-entry logs [(t,u)] and [(t,v)]. Hence answer-recording logging is not a before-handler (response-independent) trace, and any proof needing the recorded answers must keep the after-handler form.",
+  "novelty": "Credited #4235 (merged 2026-12-28) proves the four pinned trace transformers coincide for response-independent traces; its limitations state verbatim that 'response-dependent traces genuinely differ between the before and after forms and are not identified here'. This is the necessity side for the concrete downstream consumer withLogging: not another equality bridge, but an impossibility showing no query-only traceFn reproduces answer logging across handlers, so the response-independence hypothesis cannot be dropped for logging. Live search in MuncleUscles/pq-theory returns withTrace 1 (#4235 only), withLogging 1 (#4235 only), response-dependent trace 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4235",
+      "relationship": "Closest credited precedent: four trace transformers coincide for response-independent traces (before/after and monoid/append bridge). Different direction: this proves the hypothesis is necessary for withLogging, an impossibility across two handlers, not an equality of transformers."
+    }
+  ],
+  "research_direction": "Summit T1: quantum strong unforgeability of leanXMSS in QROM/QRPM, VCVio oracle trace instrumentation layer",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4235",
+        "title": "Summit T1: four trace transformers coincide for response-independent traces",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Limitations-stated necessity gap: response-dependent traces genuinely differ and are not identified; this formalizes that gap for withLogging.",
+        "priority_evidence": "Credited #4235 merged 2026-12-28T03:25:58Z; limitations verbatim: response-dependent traces genuinely differ between the before and after forms and are not identified here."
+      }
+    ],
+    "discovery_basis": "Limitations of credited #4235 read verbatim on 2026-12-28; pinned VCVio Tracing/LoggingOracle definitions inspected at 27feb655."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-logging-not-before-trace.json",
+    "reproduce": "Local Lean compile against pinned VCVio@27feb655 via serial throttle (lake env lean LoggingNotBefore.lean, PASS, zero sorry); claim-gate full suite with --track pq-theory --triviality-percent 25."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement design, Lean proof and compile check, with AI assistance."
+  },
+  "limitations": "One query with two distinct answers and handlers in Id; the statement is the impossibility for withLogging versus query-only before-handler traces into QueryLog, not a classification of all response-dependent traces and not a query bound or security statement. Multi-query computations inherit the obstruction by restriction to the first such query, not formalized here."
+}
