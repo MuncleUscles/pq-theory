@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the quantum query-event bound is an equality exactly when every single query is tight, so no slack is tradable between queries",
+  "claim": "Over pinned QuantumFoundations@5ecbeec2, Lean v4.36.0. The library's query-event bound telescopes the norm of the projected state after q oracle queries against the sum of per-query commutator budgets. This record characterizes when that bound is an equality: it holds with equality exactly when every single query is individually tight. The two quantities are bound variables pinned by hypotheses to the library's own expressions, so the statement quotes only QuantumFoundations and Mathlib vocabulary and names no definition introduced by this record. The consequence is that slack cannot be traded between queries: a computation attaining the bound overall must attain it at every step, and one slack query makes the global inequality strict.",
+  "novelty": "The pinned proof is a chain of inequalities and the library exports only its endpoint, so nothing in it records when the bound is tight. Credited submission 3941 settles the constant in front of the sum, proving the bound holds for all query computations if and only if the constant is at least one, and its limitations field states that no equality-case classification is claimed. This record answers that. The form of the answer changes rather than its generality: 3941 gives a threshold on a constant, this gives the set of computations that meet the bound, and the two are proved by different means, 3941 by exhibiting one extremal sequence and this by splitting the telescope. The step characterization localizes tightness, so that a q-query bound is tight only if each query is, which does not follow from any single extremal example. Reaching it needs two things the pinned library does not have: the segment bound between arbitrary times, since the exported induction starts at time zero and cannot bound the tail after a chosen query, and an attainment statement for the l2 operator norm, since every norm estimate in the pinned OpNorm module is an upper bound and the commutator branch condition is an equality. The witness is built from a commutator whose norm is proved exactly one, not bounded by one.",
+  "prior_art": [
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/MatrixMap/ProjectorEvent.lean, Matrix.sqrt_sum_norm_blockDiagonal_mulVec_le_sum_sqrt and Matrix.sum_norm_blockDiagonal_mulVec_sq_le_sq_sum_sqrt",
+      "relationship": "The bound whose equality case is classified here. Its statement and hypotheses are reused verbatim; the inequality itself is not reproved, and no credit is claimed for it."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited record t1-query-event-commutator-bound-constant-one-exact-frontier (merged PR 3941), another account",
+      "relationship": "Settles the constant of the same bound and explicitly leaves the equality case unclaimed in its limitations field. This record answers that stated gap. Nothing from it is imported or reused: the constant frontier is not used here and the characterization does not use their extremal sequence."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/MatrixMap/OpNorm.lean, Matrix.sum_norm_mulVec_sq_le and Matrix.l2_opNorm_le_of_sum_norm_mulVec_sq_le",
+      "relationship": "The two coordinate characterizations of the operator norm, used as given for both directions of the witness commutator norm. They are not restated."
+    },
+    {
+      "reference": "QuantumFoundations@5ecbeec2 QuantumFoundations/MatrixMap/ProjectorEvent.lean, Matrix.sqrt_sum_norm_add_sq_le and Matrix.sum_norm_blockDiagonal_mulVec_sq_le",
+      "relationship": "The triangle inequality and the block-diagonal mass bound that are the two lossy steps being characterized. Used as given."
+    }
+  ],
+  "research_direction": "Whether a tight computation with two or more queries must have all but one commutator branch vanish.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Mining the limitations field of a credited record for a declared-open case, then keeping only the case where closing it changes the form of the answer rather than its generality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/query-event-bound-equality-iff-stepwise-tight.json",
+    "reproduce": "Formal Lean over QuantumFoundations at the pinned commit 5ecbeec2, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry, no admit, no native_decide, build exit 0 with an empty log including warnings. Place the artifact source in a QuantumFoundations checkout at the pin and run lake env lean on it after lake build QuantumFoundations.MatrixMap.ProjectorEvent. The submitted artifact is 17681 bytes, sha256 cad5a5808356be884cec780ccc230784f59858e4ce286dab0fadb669b898e7b5; its embedded Lean source is 17178 bytes, sha256 ef9d58689e3bcdcf3df3605da29d018496c9ef6d461ab619a56c5ede19ac551d."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The global tightness equivalence and its proof: the telescoping argument, the per-step decomposition of the projected state into a transported part and a commutator part, the norm bounds that make each step an equality exactly when both parts are extremal, and the reformulation that keeps the statement in the library’s own vocabulary. The per-step three-condition characterization and the two-dimensional attainment witness are included as supporting lemmas."
+  },
+  "limitations": "Oracle sequences only, exactly the hypotheses of the pinned statement: finite register and selector types, contractive adversary and oracle blocks, the adversary blocks commuting with the block-diagonal event operator, and the event operator annihilating the initial state. Non-identity adversary steps between queries, non-contractive blocks and infinite registers are not treated. The step characterization is in terms of the three losses of the step, each stated as an equality of masses; it is not a closed-form description of which event operators, oracle blocks and states are extremal, and the alignment condition is left as equality in the triangle inequality rather than converted into a ray condition. The witness is a single query on a two-dimensional register with one selector, so attainment at larger query counts and selector counts is not exhibited, and that witness is a separate theorem of the artifact rather than a conjunct of the selected statement. The canonical statement claims only the global equivalence; the per-step three-condition characterization and the attainment witness ship as supporting lemmas in the same artifact and are not asserted by it. The equivalence is stated for the oracle-sequence form of the bound, so it says nothing about formulations that do not telescope step by step."
+}
