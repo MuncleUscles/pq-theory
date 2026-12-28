@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the Attema-Fehr-Klooss extraction tree has an exact size, attained exactly when the alphabet admits the branching",
+  "claim": "Proves TreeSize.exists_accepting_entries_length_iff over the pinned VCVio@27feb655 (Rewinding.TableTree, its entry list and the accepting-tree predicate Rewinding.TableTree.Accepting of the Attema-Fehr-Klooss subextractor; the statement names no definition introduced by this record). Fix a challenge alphabet C, a table index type R, a round count n and a branching profile k. Then: every tree accepted for n rounds with k i children at round i has exactly the sum over d at most n of the product over i below d of k i entries, for every acceptance test and every index function (TreeSize.entries_length_of_accepting); a tree accepted for n rounds has at most card C children at round i whenever every earlier round has at least one child (TreeSize.card_le_of_accepting); and over a constant index with an acceptance test that accepts every table, a tree of exactly that size exists if and only if every round the tree descends into asks for at most card C children, the headline equivalence. The descent hypothesis is necessary and not an artefact: with no children at the first round, a tree accepted for two rounds exists however many children the second round asks for (TreeSize.exists_accepting_of_zero_first).",
+  "novelty": "VCVio/CryptoFoundations/Rewinding/Subextractor.lean formalizes the subextractor of Attema-Fehr-Klooss (TCC 2022, Fig. 4) together with its success and cost bounds, and defines the accepting tree of their Proposition 1 as Rewinding.TableTree.Accepting. What it never states is how big such a tree is, or when one exists at all: the file proves that a success produces a tree (subextractor_sound) and that the tree's indices form a trunk under a prefix hypothesis, and stops there. Both quantities are the ones the extraction argument turns on. The size is the count of accepted tables an extractor walks away with, which is what makes the k-special-soundness threshold meaningful; the existence condition is the point at which a branching profile becomes unrealizable against a finite challenge set, which is the combinatorial content of the (k_1, ..., k_n)-tree being well posed. This record supplies both exactly, not as bounds: an equality for the size, and an equivalence rather than a sufficient condition for existence. It also shows the descent hypothesis in that equivalence cannot be removed, by exhibiting an accepted tree whose unreached round asks for more children than the alphabet has.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/Rewinding/Subextractor.lean, TableTree.Accepting, subextractor_sound and TableTree.Accepting.trunk",
+      "relationship": "The definition and the only results about it in the pin. They show a success yields an accepting tree and that its indices form a trunk under a prefix hypothesis; neither counts the tree's entries nor decides when a tree exists, which is what this record adds."
+    },
+    {
+      "reference": "T. Attema, S. Fehr, M. Klooss, Fiat-Shamir Transformation of Multi-Round Interactive Proofs, TCC 2022, ePrint 2021/1377, Section 6.1, Proposition 1",
+      "relationship": "The source of the accepting tree. The paper works with (k_1, ..., k_n)-trees of a fixed shape and does not isolate the realizability condition against a finite challenge set, which here is proved to be exactly the per-round bound on the rounds the tree reaches."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/Rewinding/Subextractor.lean, subextractorStep_success and subextractor_expectedCalls_le",
+      "relationship": "The quantitative results of the file. They bound the probability of success and the expected number of calls; neither is about the structure of the tree produced, so this record does not restate or strengthen them."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited corpus at research head 4724959",
+      "relationship": "Screened: no submission mentions TableTree, the subextractor, Attema, acceptRun or the sampling game, and five open-PR searches on the same terms return nothing. The one credited record naming rewinding is about Unruh quantum rewinding in the parallel-QROM batch model, a different object."
+    }
+  ],
+  "research_direction": "Whether the trunk of Proposition 1 also fixes the earlier challenges, the part the file states and does not formalize.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A formalized extraction-tree predicate whose size and realizability the library never states, although the extraction argument it was built for turns on both."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/afk-extraction-tree-exact-size-and-alphabet-frontier.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean on the artifact source as its only file against a built VCVio at that commit, importing only the module named in the imports array; the build returns exit 0 with an empty log, warnings included. The imports are supplied in the artifact's imports array and do not appear in the source. The selected statement contains no assignment. The submitted artifact is 8037 bytes, sha256 0a889396ae3c1200aca9e11460995e06d707d7982a0807c1a748b2ceabedd6c6; its embedded Lean source is 7685 bytes, sha256 48475c358f582bb502a1d0c2850362c379e25d06adcb93bb97874e093cae8b81."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The exact entry count of an accepting tree, the necessity of the per-round alphabet bound, the construction attaining it, and the witness showing the descent hypothesis cannot be dropped."
+  },
+  "limitations": "The equivalence is stated for a constant index function and an acceptance test that accepts every table, which is what makes the backward direction a construction; for a general index function the forward direction still holds, but existence depends on the test and on whether the index survives an update at its own position, and this record does not characterise that case. The size equality is unconditional in the test and the index, but counts entries of the tree, not distinct tables: the record does not claim the tables at distinct nodes differ, which holds only between siblings. Nothing here is about the probability of obtaining a tree or the cost of doing so, both of which the pin already bounds; and the trunk of Proposition 1, which the file says also fixes the earlier challenges, is untouched."
+}
