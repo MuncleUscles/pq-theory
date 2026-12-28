@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: sequential Merkle commitment resume is exactly the uninterrupted run - split frontier",
+  "claim": "Over the pinned VCVio sequential multi-extractability layer (VCVio@27feb655), upstream SequentialCommitter.runCommitments executes an adaptive sequence of Merkle commitment phases, threading the committer's private state and recording one extractor checkpoint after every emitted root, with an explicit firstRound parameter documented as letting a surrounding game resume a sequence without renumbering the adversary's phase input. The pinned module proves checkpoint counting, cumulative-log prefix and checkpoint-prefix preservation for a run, but no composition law. This submission proves the exact resume boundary: for every sequential committer, configuration, split of the rounds into a first and a second block, starting round, private state and extractor state, the uninterrupted run of the combined rounds is exactly the first block followed by resuming the second block at the shifted round number from the private and extractor state the first block produced. Resuming therefore neither renumbers a phase nor drops, duplicates or reorders a checkpoint. Stated directly over the pinned SequentialCommitter.runCommitments declaration with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio MultiExtractability.Sequential module defines SequentialCommitter and runCommitments and proves runCommitments_zero, checkpoint-prefix preservation, checkpoint counting and cumulative-log prefix, but states no split, composition or resume law for the runner. This submission proves that exact equality for every split point. No merged or open pq-theory PR mentions SequentialCommitter, runCommitments, sequential commitment or ExtractorState.record (live GitHub search 2026-12-28, zero hits), no research-branch slug mentions sequential commitment or resume, and the bricks index has zero runCommitments hits; its SequentialCommitter hits are a per-phase query-bound exact frontier for runFromEmpty, a query-count statement rather than the execution composition law proved here. Distinct from the multi-checkpoint Merkle ROM numerator computation (#3269, merged), which evaluates an error numerator, from the Merkle batch verifier cache-replay iff (#4254, merged), which characterizes single batch-opening acceptance by cache replay rather than the sequential commitment runner, and from the adaptive-prefix potential endpoint frontier (#4128, merged), which concerns a stopping potential rather than checkpointed commitment phases.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Sequential.lean",
+      "relationship": "Pinned upstream defines SequentialCommitter and runCommitments, documents firstRound as the resume-without-renumbering parameter, and proves zero-round, checkpoint-prefix preservation, checkpoint counting and cumulative-log prefix results. It states no split or resume composition law; this submission proves it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Multi-checkpoint Merkle extractability shared-ROM error numerator computed exactly, merged. Different family: an error-term numerator, not the execution composition law of the sequential commitment runner."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Merkle batch verifier acceptance is exactly its cache execution tree, with deterministic cache replay, merged. Different family: single batch-opening acceptance versus cache contents, not adaptive sequential commitment phases with extractor checkpoints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4128",
+      "relationship": "Adaptive-prefix stopping potential endpoint exact frontier, merged. Different family: endpoint maxima of a stopping potential, not the resume law of the checkpointed sequential Merkle commitment process."
+    }
+  ],
+  "research_direction": "Summit T1 Merkle multi-extractability: exact resume composition law for the sequential checkpointed commitment runner",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Sequential.lean",
+        "title": "VCVio CryptoFoundations MerkleTree MultiExtractability Sequential (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the sequential commitment runner and its checkpoint accounting; the split/resume composition equality is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its Sequential module states no composition or resume law for runCommitments."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-28 live: research-branch slugs 1096 with no sequential-commitment or resume slug; bricks index zero runCommitments hits (SequentialCommitter hits are a runFromEmpty query-bound frontier, distinguished in novelty); GitHub searches SequentialCommitter, runCommitments, sequential commitment and ExtractorState.record zero hits in pq-theory; near prior #3269, #4254 and #4128 merged and distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sequential-merkle-commitment-resume-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Sequential at VCVio@27feb655) and audit Contribution.t1_sequential_merkle_commitment_resume_exact_frontier; local assembled lean --trust=0 exit 0 with only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact resume composition law for the pinned sequential Merkle commitment runner: runCommitments over a combined block of rounds equals the first block followed by resuming the second block at the shifted round from the produced private and extractor state, proved by induction on the first block unfolding one checkpointed commitment phase at a time; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equality characterizes the sequential commitment runner itself for every split point; it does not bound the probability of extraction disagreement in the terminal opening phase, does not treat the opening verifier, and makes no concrete signature unforgeability claim."
+}
