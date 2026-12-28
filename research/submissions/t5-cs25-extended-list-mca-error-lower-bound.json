@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: a large extended RS list forces affine-line MCA error at least T/|F| (formal)",
+  "claim": "Contribution.extended_rs_list_forces_mca_error_lower composes two pinned ArkLib@08dd9464 interfaces that upstream never composes (import ArkLib.Data.CodingTheory.Connections.ListDecodingAndCA.CS25), with no self-defined declaration in the root statement. For every finite field F, block-length type, domain embedding, dimensions k and f, real T and natural L, if 0 < k, f + k + 1 < n, n + 2kT <= |F|, 2T + 1 <= L and L <= Code.Lambda (ReedSolomon.code domain (k + 1)) (f / n), then ENNReal.ofReal (T / |F|) <= CoreDefinitions.mcaError (CoreDefinitions.AffineLineGenerator F) (ReedSolomon.code domain k) (f / n), the radius read in NNReal then coerced to Real. The first step is the CS25 contrapositive CodingTheory.le_rs_epsCa_of_le_Lambda, giving the same lower bound for the equal-radius correlated-agreement error of RS(k); the second is ProximityGap.epsCa_le_mcaError_affineLine, ordering equal-radius CA error below affine-line MCA error. Hence every affine-line MCA upper bound for RS(k) caps the extended-code list size of RS(k + 1) at radius f / n through this interface, and extended-code list lower-bound constructions are base-code MCA lower bounds with no loss in T. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only, verified locally with lean --trust=0 against same-name, same-signature upstream stubs.",
+  "novelty": "Search 2026-12-28 in MuncleUscles/pq-theory: zero PRs in any state mention le_rs_epsCa_of_le_Lambda, epsCa_le_mcaError_affineLine, caError_powers_le or GeneratorBounds by declaration name, and zero mention CS25 MCA or Crites-Stewart MCA by title keywords; the nearest title hits are curve/tensor MCA exact frontiers and a subfield-domain CS25-threshold defect (#3318), none of which relates an extended-code Lambda lower bound to base-code mcaError. The bricks index (ethpq.org/bricks.json, generated 2026-12-28T06:45:56Z, 6706 bricks) contains no le_rs_epsCa_of_le_Lambda, epsCa_le_mcaError or CS25 mention, and the 1110 credited research-branch submission slugs contain no cs25, lambda-mca, mca-lower, extended-list or list-mca slug. Upstream proves the CS25 list-to-CA contrapositive and the CA-to-MCA ordering separately but never composes them into an MCA lower bound.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, CodingTheory.le_rs_epsCa_of_le_Lambda (ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA/CS25.lean)",
+      "relationship": "Pinned CS25 contrapositive used as first step: an extended RS(k+1) list of size at least 2T+1 at radius f/n forces equal-radius epsCa of RS(k) at least T/|F|. Upstream states it only for CA error, not MCA."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ProximityGap.epsCa_le_mcaError_affineLine (ArkLib/Data/CodingTheory/ProximityGap/Errors.lean)",
+      "relationship": "Pinned error ordering used as second step: equal-radius epsCa is at most affine-line mcaError. Composing it with the CS25 contrapositive is the new interface proved here."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Code.Lambda and ReedSolomon.code (ListDecodability.lean, ReedSolomon.lean)",
+      "relationship": "Root anchors: Lambda is the maximised point-list size every Johnson, subspace-design and capacity list bound controls, here for the extended code RS(k+1); the conclusion is about the base code RS(k)."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, CoreDefinitions.mcaError and CoreDefinitions.AffineLineGenerator (ProximityGenerator/Basic.lean)",
+      "relationship": "Downstream consumer interface: affine-line MCA error is the quantity Johnson-regime, capacity and subspace-design MCA upper bounds control for RS(k); by this theorem each such upper bound caps the RS(k+1) list size at radius f/n."
+    }
+  ],
+  "research_direction": "T5: CS25 extended list forces MCA error lower bound, Connections bridge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-28: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs for le_rs_epsCa_of_le_Lambda, epsCa_le_mcaError_affineLine and CS25 MCA by declaration name and title keywords; bricks index ethpq.org/bricks.json (generated 2026-12-28T06:45:56Z, 6706 bricks) contains no le_rs_epsCa_of_le_Lambda, epsCa_le_mcaError or CS25 mention; 1110 credited research-branch submission slugs contain no cs25 or lambda-mca slug. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API. Verified locally with Lean 4.36.0 lean --trust=0 against same-name, same-signature upstream stubs, axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering 6088 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-cs25-extended-list-mca-error-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-cs25-extended-list-mca-error-lower-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the composition of the pinned ArkLib CS25 extended-list-to-CA contrapositive with the CA-to-MCA error ordering and proved in Lean 4.36.0 that an RS(k+1) list of size at least 2T+1 at radius f/n forces affine-line MCA error of RS(k) at least T/|F|, so MCA upper bounds cap extended list sizes and extended list lower bounds are MCA lower bounds."
+  },
+  "limitations": "The bound inherits the CS25 hypotheses exactly: integer-grid radius f/n, f + k + 1 < n and n + 2kT <= |F|, so off-grid radii and T large against the field need the upstream CS25 statement in its own form, and the exact MCA value remains a separate computation. The interface fixed here is the transport itself: extended-code list size and base-code MCA error now cross it in the lower-bound direction with the parameter T unchanged, ready for every affine-line MCA upper bound for RS(k) to cap the RS(k + 1) list."
+}
