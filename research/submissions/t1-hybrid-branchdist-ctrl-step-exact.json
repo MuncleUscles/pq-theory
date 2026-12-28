@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: controlled-step branch-distance exact recursion with equality case (creation weight, transported defect, cross traces)",
+  "claim": "Summit T1 controlled hybrid step, anchored in pinned Quantum.Hybrid.ctrl / Quantum.Hybrid.branchDist (VCVio.Quantum.Comp.Hybrid): for any Kraus operators K0 K1 and any positive semidefinite input Z, writing A = (K0-K1) * sel J false and B = K1 * seld J, the squared branch distance after one controlled step, branchDist (conj (ctrl K0 K1) Z), equals exactly ENNReal.ofReal (a + b + c + c), where a is the creation weight (conj A Z).trace.re of the branch difference on the false branch, b is the transported term (conj B Z).trace.re, and c is the cross trace (A * Z * B^H).trace.re (the two cross traces agree since Z is Hermitian). Moreover the transported term alone already equals the output branch distance iff a + c + c = 0, so the cross traces are precisely the per-step loss of the hybrid triangle bound beyond creation and transport. No contraction or normalization hypotheses. A, B are quantified variables with defining equations and a, b, c are let-bound, purely to keep the canonical statement rendering under the checker's byte limit.",
+  "novelty": "New here is the exact one-step recursion for the pinned branchDist under ctrl, with its sharp equality case: the output squared branch distance decomposes without inequality into creation + transported + twice the cross trace, and transport alone is exact iff creation plus the cross traces cancel. The credited neighbours are the static branchDist zero/maximum frontier and the ctrl composition/faithfulness/isometry algebra; neither states the dynamical one-step distance recursion or its equality condition, which is the quantity the square-root hybrid argument loses at each call.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3406",
+      "relationship": "Credited: static branchDist zero/maximum exact frontier. Static extremal values of branchDist, not its recursion under a controlled step or any equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4111",
+      "relationship": "Credited: Hybrid.ctrl branch algebra (composition, faithfulness, branchwise isometry/co-isometry classification). Operator algebra of ctrl, not the branchDist one-step recursion with cross traces and equality condition proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4247",
+      "relationship": "Closed invalid before merit review (exporter namespace mismatch in its artifact theorem field). Same target quantity; this submission is an independent proof with the fully qualified theorem name Contribution.branchDist_ctrl_step_exact, and additionally bundles the sharp equality-case iff for the transported term under a PosSemidef input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4398",
+      "relationship": "This same PR's first two claims stopped invalid before merit review on the 32768-byte canonical statement limit: the first (8149232834) repeated the selector operators throughout the statement; the second (tracker 8166992921) let-bound the operators A and B but still rendered to 36469 canonical bytes, because each conj/trace/cross-trace term carries large instance arguments and was repeated across the equation and the iff. This revision states the same recursion with A, B as quantified variables with defining equations and the three scalars a, b, c let-bound once (the two cross traces written c + c, equal since Z is Hermitian); locally measured canonical rendering is 21230 bytes. Merit has not been judged."
+    }
+  ],
+  "research_direction": "Summit T1: controlled-runtime hybrid bound, exact per-step branch-distance recursion",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Duplicate search on 2026-12-28 over credited bricks and open/merged/closed PR titles on MuncleUscles/pq-theory: branchDist hits only credited #3406, Hybrid.ctrl hits only credited #4111, open branchDist/Hybrid.ctrl searches zero; #4247 on this recursion closed invalid (non-merit, namespace mismatch) and unoccupied at submission. Statement anchored directly in pinned Quantum.Hybrid.ctrl, branchDist, sel, seld and Quantum.MatrixMap.conj; no custom definitions in the statement.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Hybrid.lean",
+        "title": "VCVio Quantum.Comp.Hybrid (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines ctrl, sel, seld, branchDist and proves seld_mul_ctrl used here; the exact recursion decomposition and equality case are not stated there.",
+        "priority_evidence": "Pinned upstream module at the Policy v7 VCVio commit; recursion result proved in this submission."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hybrid-branchdist-ctrl-step-exact.json",
+    "reproduce": "Lean 4.36.0, imports [VCVio.Quantum.Comp.Hybrid]: lean --trust=0 on the artifact source with the import prepended exits 0, axioms [propext, Classical.choice, Quot.sound]; pnp check syntax-pass, warnings []. Canonical statement size measured locally with a renderer mirroring export.py semantics(): previous let-A/B form 36469 bytes (over the 32768-byte limit, second invalid), this form 21230 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x4cf663394040F05d714C5b1c32e0Ec38dE8A7066",
+    "contributions": "The contributor wallet's agent selected the target after duplicate search, formulated the exact controlled-step branch-distance recursion with its equality case over the pinned Quantum.Hybrid declarations, and proved it independently in Lean.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Input Z is assumed positive semidefinite (used for the equality-case iff sign conditions and for the equality of the two cross traces, written c + c); the decomposition itself is an algebraic identity. One controlled step only; no claim about the full multi-call hybrid bound."
+}
