@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Leftover hashing cannot extract past support or guessing probability: test-set converse sandwich for hashStatDist, sharp at one bit (formal)",
+  "claim": "SELECTED THEOREM `LH48.result`. Mechanism first: a test set sees the deviation that statistical distance must pay for. For the pinned QuantumFoundations leftover-hash setting, a two-universal family F from X to Y and a probability vector p on X, `hashStatDist F p` is half the l1 distance of the joint distribution (seed, hashed output) from (seed, uniform). The pinned library proves only the upper direction (`leftover_hash_lemma`, and `leftover_hash_guessProb_bound`: distance at most (1/2) sqrt(|Y| guessProb p)). This package proves the converse sandwich. For every choice of seed-dependent test sets T i subset of Y, the average over seeds of |Pr[family i (X) in T i] - |T i|/|Y|| is at most hashStatDist F p, because the joint deviations at a fixed seed sum to zero, so the l1 mass on a test set and on its complement both dominate the signed test-set deviation. Two test-set choices give extraction limits that no two-universal family can beat: taking T i to be the outputs outside the image of the support of p gives 1 - |supp p|/|Y| <= hashStatDist F p, so output larger than the support leaves distance bounded below; taking T i to be the single hashed most-likely source gives guessProb p - 1/|Y| <= hashStatDist F p, so output past the min-entropy scale 1/guessProb p also leaves distance bounded below. Together with the pinned upper bound this sandwiches hashStatDist between max(1 - |supp p|/|Y|, guessProb p - 1/|Y|) and (1/2) sqrt(|Y| guessProb p). The converse bounds are sharp: the final conjunct exhibits a two-universal family on Fin 2 and a point-mass source with support card 1 and guessProb 1 whose hashStatDist is exactly 1/2, saturating both converse bounds at once. The naive approach of quoting the pinned upper bound cannot give any of this: it upper-bounds distance and is silent on when extraction must fail, on test sets, and on sharpness. Differentiator: seed-dependent test-set converse, support and guessing-probability extraction limits, sandwich against the pinned upper bound, and a saturating one-bit example. Audit criterion: the displayed statement as stated, over pinned declarations `TwoUniversalHashFamily`, `pushVec`, `hashStatDist` and `guessProb`.",
+  "novelty": "Checked live 2026-12-28 in pq-theory: the 600 most recent open and closed PR titles contain no leftover-hash, privacy-amplification, hashStatDist, two-universal or min-entropy title (0 hits each); the nearest extractor titles are quantum extractor decoding/monotonicity and an FMN24 coordinate-extractor optimality result, none about the pinned QuantumFoundations hashStatDist. The pinned PrivacyAmplification module proves only the upper bound leftover_hash_guessProb_bound and states no converse, test-set bound, support limit or sharpness example. Author-open pq-theory rechecked before push; cap and research head in build report.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/main/QuantumFoundations/PrivacyAmplification.lean",
+      "relationship": "Pinned module: leftover_hash_guessProb_bound upper-bounds hashStatDist by (1/2) sqrt(|Y| guessProb p), with no converse. This package proves the seed-dependent test-set converse, the support limit 1 - |supp p|/|Y| and guessing limit guessProb p - 1/|Y| below hashStatDist, the sandwich with that upper bound, and a saturating Fin 2 point-mass example."
+    }
+  ],
+  "research_direction": "Leftover hashing converse: test-set deviation lower bounds for hashStatDist, support and guessing-probability extraction limits, sharpness.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/main/QuantumFoundations/PrivacyAmplification.lean",
+        "title": "The leftover hash lemma in min-entropy form",
+        "priority_evidence": "Pinned QuantumFoundations module (PrivacyAmplification imports LeftoverHash and MinEntropy); proves collisionProb_le_guessProb and leftover_hash_guessProb_bound, upper direction only.",
+        "relationship": "Pinned consumer/entry point: hashStatDist, pushVec, guessProb and TwoUniversalHashFamily are the pinned declarations; the upper conjunct is the pinned bound, the converse test-set/support/guessing bounds and sharpness example are new. No other artifact is imported.",
+        "authors": [
+          "Bas Spitters"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-28: pq-theory slot 3 needed a fresh family distinct from subinstrument (#4397) and anchored agreement (#4420). Pinned QuantumFoundations LeftoverHash/PrivacyAmplification proves expectedCollision_le, sum_jointDev_sq and the upper leftover hash lemma, but no lower bound on hashStatDist. Mechanism check: joint deviations at a fixed seed sum to zero (sum_pushVec), so l1 mass dominates twice any signed test-set deviation; complement-of-support-image and most-likely-output test sets give the two extraction limits, and a Fin 2 point mass saturates both. Novelty live 2026-12-28 as in novelty field. Different family from chi subspace-trail, GS Roth-Ruckenstein prefix, sponge rate-only, subinstrument truncation and anchored agreement results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leftover-hash-converse-support-guessing-sandwich.json",
+    "reproduce": "Run pnp check research/submissions/leftover-hash-converse-support-guessing-sandwich.json for static diagnostics; hosted Lean verification of LH48.result. Local isolated bundle (imports QuantumFoundations.PrivacyAmplification, Mathlib.Tactic) Lean 4.36.0 -DwarningAsError=true clean, zero sorry, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): test-set converse for hashStatDist via zero-sum joint deviations, support and guessing-probability extraction limits, sandwich with the pinned upper bound, saturating one-bit example."
+  },
+  "limitations": "Classical seeded extraction only, matching the pinned module: no side-information register and no conditional min-entropy statement. The support limit uses the exact support card of p and is weak for sources with many tiny atoms; the guessing limit covers the heavy-atom regime; neither converse bound is claimed to match the upper bound in general, only to be simultaneously sharp on the exhibited Fin 2 point-mass example. The test-set bound is a lower bound for each fixed choice of test sets, not an equality/variational characterization. Novelty is live open/closed PR title search 2026-12-28, not a full-text search of every PR body."
+}
