@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib's mutual correlated agreement for MDS generators needs no second column, and the full-dimension hypothesis it keeps is necessary",
+  "claim": "ArkLib's Theorem 6.1 gives an MDS generator mutual correlated agreement for every module code with error mdsMCAError, assuming the generated code has full dimension and at least two columns, and its module docstring carries the width bound as a standing assumption of the whole development. This record settles both hypotheses at the boundary the library never treats. At one column the conclusion holds with no width assumption at all, and in a stronger form: the error is not merely at most mdsMCAError, it is zero, because the library's own count of annihilating coefficient vectors leaves no seed with a vanishing coefficient and a unit multiple cannot leave the projected code. The full-dimension hypothesis, by contrast, cannot go the same way: the one-seed generator whose column vector is (1, 0) over any field is MDS, its code has dimension one inside width two, and for every module code missing a word the family (0, w) makes its single seed bad at every radius, so the error is one and no bound of the theorem's shape can hold. On the Summit T5 ladder these errors are the soundness terms the proximity and folding bounds consume, and the consumers inside the library are the MDS-generator route to Reed-Solomon agreement and the tensor and polynomial routes that instantiate it at each factor.",
+  "novelty": "The ledger holds one credited record on this predicate, the exact MDS threshold, and nothing on the widths the agreement theorem allows. The one-column conclusion proved here is stronger than the bound the theorem asserts, zero rather than at most mdsMCAError, so it is not a restatement of the library's inequality; and the sharpness half needs a construction the library has no counterpart for, a generator with one seed and a zero column whose error is exactly one. Together they place the two hypotheses: the width bound is an artefact of the proof, while full dimension is load-bearing.",
+  "limitations": "The error bound for two or more columns is the library's own; nothing about that regime is sharpened. The zero-error statement is specific to one column, where the generated word is a unit multiple of the input. The sharpness witness has one seed, so it shows that full dimension cannot be dropped outright, not that every weakening of it fails. The MDS property itself is still assumed throughout.",
+  "research_direction": "Proximity generators: the widths the MDS agreement theorem allows",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/MDSGenerator.lean",
+      "relationship": "The pinned Theorem 6.1 whose two-column hypothesis this record removes, together with the seed count for annihilating coefficient vectors that the one-column argument reuses."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean",
+      "relationship": "The definitions of the agreement event and its error, where the projected code is a submodule; that is what makes the unit-multiple argument work."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the width bound in the module docstring as a standing assumption rather than a necessity, then asked what the agreement event can be at one column: the library's own annihilation count leaves no seed with a zero coefficient, and a unit multiple cannot leave the projected code, so the event is empty. Then asked the same question of the other hypothesis and found the opposite answer: a zero column makes every seed bad, which a one-seed generator shows while staying MDS."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-mds-generator-mca-needs-no-second-column.json",
+    "reproduce": "Lean 4.36.0 against the pinned ArkLib: lake env lean --trust=0 exits 0 on the bundle, whose only import is ArkLib.Data.CodingTheory.ProximityGenerator.MDSGenerator. #print axioms reports propext, Classical.choice and Quot.sound only for Contribution.result, Contribution.isMDSGenerator_zeroColumnGenerator and Contribution.mcaError_zeroColumnGenerator_eq_one. Equivalently run pnp check research/submissions/t5-arklib-mds-generator-mca-needs-no-second-column.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved that a one-column MDS generator has no bad seed, by its nonvanishing coefficient and the submodule closure of the projected code, used it to drop the two-column hypothesis from the agreement theorem, and built the one-seed MDS generator with a zero column whose error is one at every radius, which shows the remaining full-dimension hypothesis is necessary."
+  }
+}
