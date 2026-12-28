@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 event-weight complementarity exact frontier: projector event and complement conserve total leaf weight, extremes characterized leafwise",
+  "claim": "T1EventWeightComplementarityFrontier.main, Lean 4.36, imports VCVio.Quantum.Comp.Potential (VCVio@27feb655). For every QuantumRuntime R, interpretation I, projector Q on the runtime register (Qᴴ = Q, Q * Q = Q), program x and positive semidefinite input ρ: (1) R.eventWeight I Q x ρ + R.eventWeight I (1 - Q) x ρ equals the total leaf weight ∑' p, ENNReal.ofReal ((R.run I x).branch p ρ).trace.re exactly; (2) R.eventWeight I Q x ρ = 0 iff every leaf branch p ρ is annihilated by conjugation with 1 ⊗ₖ Q; (3) R.eventWeight I Q x ρ equals the total leaf weight iff every leaf is annihilated by conjugation with 1 ⊗ₖ (1 - Q), i.e. supported on the event; (4) the total leaf weight is at most ENNReal.ofReal ρ.trace.re. This is the exact probability-conservation dichotomy for projector events on the runtime register, the bookkeeping layer under the compressed-oracle collision-event and potential-certificate bounds of the T1 QROM ladder: event mass is neither created nor lost between an event and its complement, and both extreme values have exact leafwise characterizations.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-28, all states) returns no PR about eventWeight complementarity (the 5 eventWeight hits are the T1.1/T1.2 milestone PRs and one leanXMSS PR mentioning it in passing), and the local novelty index returns 0 for eventWeight, complementarity and pinchStep. Pinned upstream defines QuantumRuntime.eventWeight and proves the pinched-runtime vanishing, the commutator and potential-certificate upper bounds and eventWeight_le_trace, but no complementarity identity, no zero characterization and no full-weight characterization. Present result adds the exact conservation law eventWeight Q + eventWeight (1 - Q) = total leaf weight with both extreme-value iff characterizations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Potential.lean",
+      "relationship": "Pinned upstream: defines QuantumRuntime.eventWeight and pinchStep, proves eventWeight_pinch_eq_zero, the commutator bound, the potential-certificate bounds and eventWeight_le_trace. No complementarity identity or extreme-value characterization. Present result adds eventWeight Q + eventWeight (1 - Q) = total leaf weight and the zero/full iff leafwise characterizations."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/QueryMass.lean",
+      "relationship": "Pinned upstream: queryWeight/queryMass/indexMass bookkeeping for call inputs. Present result is about final-leaf projector event weight, not per-call query mass."
+    }
+  ],
+  "research_direction": "Summit T1 QROM: exact event-weight complementarity and extreme-value dichotomy for projector events on the runtime register",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-29 before submission: local novelty index eventWeight/complementarity 0 plus GitHub all-state issue search in MuncleUscles/pq-theory (eventWeight hits are T1 milestone PRs only, complementarity 0); nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Comp/Potential.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-event-weight-complementarity-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-event-weight-complementarity-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.Quantum.Comp.Potential']) compiles with lean --trust=0 and #print axioms T1EventWeightComplementarityFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the per-leaf projector identity: for a positive semidefinite leaf, the ofReal traces of its conjugations by 1 ⊗ₖ Q and by 1 ⊗ₖ (1 - Q) add to the leaf trace, using hermiticity and idempotence of the lifted projector and of its complement. Summed over leaves via ENNReal.tsum_add to get exact complementarity of eventWeight. Characterized vanishing leafwise through positive semidefinite trace_eq_zero_iff, and full weight through complementarity plus finiteness of the total leaf weight from the CPTNI family trace bound."
+  },
+  "limitations": "This is exact conservation bookkeeping for a projector event on the runtime register, not a bound on any concrete collision or forgery event: it does not estimate eventWeight for a specific runtime or program, and the extreme-value characterizations are leafwise annihilation conditions rather than conditions on the input state alone. The input is assumed positive semidefinite and Q a genuine projector."
+}
