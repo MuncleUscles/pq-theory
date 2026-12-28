@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak chi inverse S-box transpose exact frontier - DDT, BCT and correlation tables transpose, uniformities preserved (formal)",
+  "claim": "Contribution.keccak_chi_inverse_transpose_exact_frontier proves the exact inverse-transpose frontier in abstract form: for a bijection f of a finite additive commutative group A with x+x=0 for all x, and any pairing B : A -> A -> beta, with D_h(a,b)=#{x: h(x+a)+h x=b}, B_h(a,b)=#{x: h^-1(h x+b)+h^-1(h(x+a)+b)=a} and correlation count C_h(u,v)=#{x: B u x = B v (h x)}, the inverse tables are exact transposes: D_{f^-1}(b,a)=D_f(a,b), B_{f^-1}(b,a)=B_f(a,b) and C_{f^-1}(v,u)=C_f(u,v) for all a,b,u,v. The Keccak chi row is the instance A = Fin 5 -> ZMod 2 with B u x = sum_i u_i x_i (dot product over ZMod 2), so every bound K on differential uniformity (a nonzero), boomerang uniformity (a,b nonzero) and correlation counts (u,v nonzero) holds for inverse chi iff it holds for chi: inversion preserves all three uniformities exactly. Lean 4.36.0, axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-27 against open and closed pq-theory PRs by keyword (transpose, DDT transpose, inverse uniformity, boomerang uniformity inverse, boomerang symmetry, correlation inverse S-box, Walsh spectrum inverse, DDT spectrum inverse): no competing PR states the inverse-transpose identities for the DDT/BCT/correlation tables or the resulting exact preservation of the three uniformities. Nearest prior work is inverse-chi differential-linear spectra (#2545/#2365/#2231 closed), chi BCT uniformity censuses (#3287 open) and the credited DDT square-sum identity (#3182); none transposes the tables under inversion, and no square-sum/APN statement is re-claimed here. The substitution y=f x, with the boomerang step f(g(f x+b)+a)=b+f(x+a) iff g(f(x+a)+b)=g(f x+b)+a, is the mechanism.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3182",
+      "relationship": "Credited: DDT square-sum equals quadruple count, APN iff minimum. Here no square-sum or APN claim; the DDT itself transposes under inversion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3287",
+      "relationship": "Open: exact Keccak chi-row boomerang frontier, uniformity 16 extremal census. Here the whole BCT transposes under inversion, so that bound transfers to inverse chi exactly; no census re-derived."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2545",
+      "relationship": "Closed: Keccak inverse-chi differential-linear exact frontier, DL spectrum. Differential-linear table of inverse chi specifically; here DDT, BCT and correlation tables of an arbitrary permutation transpose under inversion."
+    },
+    {
+      "reference": "https://en.wikipedia.org/wiki/Boomerang_attack",
+      "relationship": "Background: boomerang attack and connectivity table definitions."
+    }
+  ],
+  "research_direction": "T2 Keccak differential/boomerang/linear trails: inverse chi table transpose and uniformity preservation exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step, whose row and inverse row govern differential, boomerang and linear trail weights on the T2 ladder.",
+        "priority_evidence": "Published as FIPS 202 in 2015."
+      },
+      {
+        "reference": "https://en.wikipedia.org/wiki/Boomerang_attack",
+        "title": "Boomerang attack",
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "relationship": "Boomerang connectivity table background.",
+        "priority_evidence": "Standard reference summary of Wagner's boomerang attack."
+      }
+    ],
+    "discovery_basis": "Substitute y=f x. DDT: g(y+b)+g y=a with x=g y becomes g(f x+b)=a+x, i.e. f(x+a)=f x+b. BCT: with u=g(f x+b), f(u+a)=b+f(x+a) iff g(f(x+a)+b)=u+a, which is exactly the B_f(a,b) condition u+g(f(x+a)+b)=a. Correlation: B v y = B u (g y) at y=f x is B v (f x) = B u x. Each table of f^-1 is thus the transpose of the corresponding table of f, and the nonzero-index bound characterizations swap indices, giving exact preservation of differential, boomerang and correlation uniformities under inversion."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-inverse-transpose-exact-frontier.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/keccak-chi-inverse-transpose-exact-frontier.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDB976461A6464401a2a5a520E812cD27BC432e2B",
+    "contributions": "yundoufu001 with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The theorem is stated for an arbitrary bijection f of a finite 2-torsion additive commutative group A and arbitrary pairing B; the Keccak chi row enters as A = Fin 5 -> ZMod 2, B the dot product, and its concrete uniformity values are not re-derived here - the frontier is that every differential, boomerang and correlation bound transfers exactly between f and f^-1. Correlation is an exact count C_h(u,v)=#{x: B u x = B v (h x)}, for the chi instance equivalent to the Walsh sign sum 2*C_h(u,v)-2^5. Transpose identities alone do not bound any single multi-round trail weight; combining with theta branch-number and wide-trail arguments is left to the T2 ladder."
+}
