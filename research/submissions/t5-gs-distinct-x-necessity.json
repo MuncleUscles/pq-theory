@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 GS interpolation witness: repeated x-coordinates make the divisibility recognizer disagree with the pointwise one, so DistinctXCoordinates is necessary",
+  "claim": "Over pinned CompPoly@ab99722d, Lean v4.36.0. The selected statement is a single existential over the library's own types and functions that names no definition introduced by this record: it exhibits a point set with a repeated x-coordinate, together with a polynomial that interpolates all of its points, on which GuruswamiSudan.satisfiesMultiplicityConstraintsViaDivisibilityBool over the vanishing polynomial of those x-coordinates disagrees with CBivariate.satisfiesMultiplicityConstraintsBool. Every hypothesis of the library's own equivalence theorem satisfiesMultiplicityConstraintsViaDivisibilityBool_eq is met except DistinctXCoordinates, so that hypothesis cannot be dropped. This pins the exact validity frontier of the interpolation multiplicity characterization that the Lee-O'Sullivan and approximant-basis interpolation correctness chains consume.",
+  "novelty": "CompPoly proves satisfiesMultiplicityConstraintsViaDivisibilityBool_eq and interpolationWitnessIsValidViaDivisibilityBool_eq only under DistinctXCoordinates, and the WitnessDivisibility module header states the characterization explicitly 'for point sets with distinct x-coordinates'. That hypothesis is assumed in eleven places across six modules (WitnessDivisibilityCorrectness, Dense/Correctness, LeeOSullivan/Correctness/Common, LeeOSullivan/Correctness/Completeness, LeeOSullivan/Correctness/Divisibility, LeeOSullivan/Correctness/Soundness and ApproximantBasis/Correctness), and its only non-hypothesis occurrence in the pinned library is the decidability bridge relating distinctXCoordinatesBool to the predicate. Nothing in the pinned library states that the hypothesis is necessary, exhibits a point set on which the two recognizers differ, or bounds the direction of the failure: there is no counterexample, no one-sided containment and no necessity lemma. The mechanism is that a repeated x-coordinate squares a factor in the vanishing polynomial the divisibility route divides by, while the pointwise route merely tests the same point twice. Key-function searches across the org return zero records for DistinctXCoordinates, satisfiesMultiplicityConstraints, ViaDivisibility and 'divisibility-based' (2026-12-28).",
+  "prior_art": [
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Bivariate/GuruswamiSudan/Interpolation/WitnessDivisibilityCorrectness.lean, satisfiesMultiplicityConstraintsViaDivisibilityBool_eq",
+      "relationship": "The theorem whose DistinctXCoordinates hypothesis this record shows to be necessary. It proves the divisibility recognizer agrees with the pointwise Hasse recognizer on point sets with distinct x-coordinates; this record shows the restriction is not an artefact of the proof."
+    },
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Bivariate/GuruswamiSudan/Interpolation/WitnessDivisibility.lean, the module header",
+      "relationship": "States the module-theoretic characterization and scopes it to distinct x-coordinates, and motivates the fast route by its cost advantage, without addressing whether the scope restriction is required."
+    },
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Bivariate/Factor.lean, divByLinearY_const",
+      "relationship": "Reused here: it computes the synthetic-division step for a Y-constant, which is what makes the witness tractable without kernel evaluation."
+    },
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Bivariate/GuruswamiSudan/Interpolation/LeeOSullivan/Correctness/Basis.lean, hasMultiplicityAtLeast_ofYConstant_mul_eval_zero and hasMultiplicityAtLeast_one_zero",
+      "relationship": "Reused here to establish the pointwise side semantically rather than by computation, giving multiplicity one at the repeated point."
+    },
+    {
+      "reference": "CompPoly@ab99722d CompPoly/Bivariate/GuruswamiSudan/PolynomialCorrectness.lean, satisfiesMultiplicityConstraintsBool_iff_hasMultiplicity and hasMultiplicity_iff_hasMultiplicityAtLeast",
+      "relationship": "The bridges between the Bool recognizer and the semantic multiplicity predicate used to discharge the pointwise side."
+    }
+  ],
+  "research_direction": "Whether the divisibility recognizer is always at least as strict as the pointwise one, making it a sound one-sided filter on sets not known distinct.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Ranking hypotheses of the pinned library by how many theorems assume them one-sidedly, then keeping those with no necessity statement anywhere in the tree, and screening the resulting vocabulary against the credited corpus before reading the module."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-distinct-x-necessity.json",
+    "reproduce": "Formal Lean over CompPoly at the pinned commit ab99722d732540d50314d07589c202266ed0b845, Lean v4.36.0, axioms exactly [propext, Classical.choice, Quot.sound], no sorry. Verified to build both bare and wrapped inside a generated namespace."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The witness point set, interpolant and polynomial; the proof that the pointwise recognizer accepts it, obtained semantically from the library's multiplicity lemmas rather than by evaluation; the monicity and degree argument showing the divisibility recognizer rejects it; and the existential packaging that names no definition introduced by this record."
+  },
+  "limitations": "Necessity is settled by a single witness at multiplicity one over BN254's scalar field with the naive multiplication and monic-remainder backends. The record does not determine the direction of the failure in general, that is whether the divisibility recognizer is always at least as strict as the pointwise one; it does not quantify how large the family of failing point sets is; and it says nothing about the additional hypotheses of interpolationWitnessIsValidViaDivisibilityBool_eq, nor about the Lee-O'Sullivan and approximant-basis completeness chains that assume the same hypothesis for their own reasons. No claim is made about the cost comparison the module header draws between the two routes."
+}
