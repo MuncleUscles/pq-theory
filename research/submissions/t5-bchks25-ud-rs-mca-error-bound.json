@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: BCHKS25 unique-decoding bound caps RS affine-line MCA error",
+  "claim": "Contribution.bchks25_unique_decoding_rs_mca_error_le composes three pinned ArkLib@08dd9464 results that upstream never composes (imports ArkLib.Data.CodingTheory.ProximityGap.CapacityBounds.UniqueDecoding and ArkLib.Data.CodingTheory.ReedSolomon), with no self-defined declaration in the root statement. For a finite nonempty block-length type, a finite field F, an evaluation domain and 0 < k at most the block length, if the fold radius delta_fld lies between one third of the relative Code.minDist of ReedSolomon.code domain k and the finite-length unique-decoding boundary (1 - k/n)/2 - 1/n, and delta_fld < delta_int, then the affine-line mutual correlated agreement error CoreDefinitions.mcaError for CoreDefinitions.AffineLineGenerator F of ReedSolomon.code domain k at radius delta_fld is at most ENNReal.ofReal of the explicit BCHKS25 maximum: max ((1 - k/n - delta_fld) / (delta_fld * (1 - k/n - 2*delta_fld) * |F|)) (delta_int / ((delta_int - delta_fld) * |F|)). The bound itself is CodingTheory.rs_epsCa_le_in_unique_decoding_range (BCHKS25 Theorem 1.3), stated upstream only for the two-radius correlated-agreement error ProximityGap.epsCa. The transport uses ReedSolomon.dist_eq_of_le, computing Code.dist of the code as n - k + 1, so the unique-decoding hypothesis gives 2*delta_fld*n at most n - k - 2, strictly below half the distance in the form ProximityGap.mcaError_eq_epsCa_of_two_mul_lt_dist requires, identifying the MCA error with the equal-radius epsCa. Hence affine-line MCA consumers in the unique-decoding range (Johnson-regime, capacity and subspace-design interfaces that consume CoreDefinitions.mcaError) can cite the BCHKS25 bound directly with no loss in rate, radii or field size, without re-deriving the identification of the two error quantities. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only, verified locally with lean --trust=0 against same-name, same-signature upstream stubs.",
+  "novelty": "Search 2026-12-29 in MuncleUscles/pq-theory: zero PRs in any state mention rs_epsCa_le_in_unique_decoding_range by declaration name, and zero mention mcaError_eq_epsCa; the full name mcaError_eq_epsCa_of_two_mul_lt_dist occurs in three closed PRs (#3656 and #3552, half-distance boundary sharpness for epsPg/epsCa'/epsMca, and #3911, row-span joint proximity below half the distance), none bounding the Reed-Solomon affine-line MCA error by the BCHKS25 unique-decoding maximum. Seven PRs mention BCHKS25 (#3512, #2722, #3508, #3990, #3774, #2465, #3549: lower bounds, CA-to-list-size bounds, root descent, beyond-Johnson breakdown and multiplicity deep holes), none transporting the BCHKS25 Theorem 1.3 epsCa bound to CoreDefinitions.mcaError. Title searches for mcaError with unique decoding (10 PRs, including the open curve-MCA #3281 and closed #3307 below-half-distance MCA equals CA) and epsCa with mcaError (14 PRs, including open #4040 BCIKS20 errorBound two-regime frontier) contain no BCHKS25 unique-decoding MCA bound. The bricks index (ethpq.org/bricks.json, generated 2026-12-28T15:03:42Z, 6808 bricks) contains no rs_epsCa_le_in_unique_decoding_range, mcaError_eq_epsCa or epsCa_le_mcaError mention, and the 1129 credited research-branch submission slugs contain a single bchks25 slug (t5-bchks25-sharp-ca-list-frs-um-general, a CA-to-list-size statement for folded codes, not an MCA error bound). Upstream proves the BCHKS25 bound for epsCa, the MCA/CA identification below half the distance, and the Reed-Solomon distance formula separately but never composes them into an MCA error bound.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, CodingTheory.rs_epsCa_le_in_unique_decoding_range (ArkLib/Data/CodingTheory/ProximityGap/CapacityBounds/UniqueDecoding.lean, BCHKS25 Theorem 1.3)",
+      "relationship": "Pinned bound transported here: the two-radius epsCa of ReedSolomon.code domain k between one third of the relative minimum distance and the unique-decoding boundary is at most the explicit maximum. Upstream states it only for epsCa, not for CoreDefinitions.mcaError."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ProximityGap.mcaError_eq_epsCa_of_two_mul_lt_dist (ArkLib/Data/CodingTheory/ProximityGap/Errors.lean)",
+      "relationship": "Pinned identification: below half the minimum distance, in the form 2*delta*n < Code.dist, affine-line mcaError equals equal-radius epsCa. The unique-decoding hypothesis plus the distance formula are shown here to meet its hypothesis."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.dist_eq_of_le and ReedSolomon.code (ArkLib/Data/CodingTheory/ReedSolomon.lean)",
+      "relationship": "Pinned distance computation Code.dist (ReedSolomon.code domain k) = n - k + 1 for 0 < k at most n, converting the analytic unique-decoding boundary into the strict half-distance inequality; ReedSolomon.code is the root anchor code."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, CoreDefinitions.mcaError, CoreDefinitions.AffineLineGenerator and Code.minDist (ProximityGenerator/Basic.lean, Basic/Distance.lean)",
+      "relationship": "Root anchors: the affine-line MCA error bounded in the conclusion, its generator, and the minimum distance whose third bounds delta_fld below. Downstream MCA consumers consume the conclusion directly."
+    },
+    {
+      "reference": "pq-theory PRs #3656/#3552 (half-distance boundary sharpness) and #3307 (below half distance MCA equals CA), closed",
+      "relationship": "Nearest prior interface work: they use the MCA/CA identification for sharpness and equality statements, not to transport the BCHKS25 Theorem 1.3 explicit maximum to the Reed-Solomon MCA error; disclosed to distinguish."
+    }
+  ],
+  "research_direction": "T5: BCHKS25 unique-decoding CA bound transported to RS affine-line MCA error",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-29: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs for rs_epsCa_le_in_unique_decoding_range and mcaError_eq_epsCa by declaration name, 3 closed for mcaError_eq_epsCa_of_two_mul_lt_dist (#3656/#3552/#3911, distinguished), 7 for BCHKS25 (distinguished), and title searches mcaError unique decoding / epsCa mcaError returned no BCHKS25 unique-decoding MCA bound; bricks index ethpq.org/bricks.json (generated 2026-12-28T15:03:42Z, 6808 bricks) contains no rs_epsCa_le_in_unique_decoding_range, mcaError_eq_epsCa or epsCa_le_mcaError mention; 1129 credited research-branch submission slugs contain one bchks25 slug (t5-bchks25-sharp-ca-list-frs-um-general, distinguished). Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API, all references fully qualified. Verified locally with Lean 4.36.0 lean --trust=0 against same-name, same-signature upstream stubs, axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering 7975 bytes in the stub."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bchks25-ud-rs-mca-error-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-bchks25-ud-rs-mca-error-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the transport of the pinned ArkLib BCHKS25 unique-decoding epsCa bound (Theorem 1.3) to the affine-line MCA error: proved in Lean 4.36.0 that the unique-decoding boundary hypothesis plus ReedSolomon.dist_eq_of_le gives the strict half-distance inequality, identified CoreDefinitions.mcaError with equal-radius epsCa via ProximityGap.mcaError_eq_epsCa_of_two_mul_lt_dist, and concluded the explicit BCHKS25 maximum bounds the MCA error with no parameter loss."
+  },
+  "limitations": "The bound inherits the BCHKS25 hypotheses exactly: delta_fld between one third of the relative minimum distance and the finite-length unique-decoding boundary, delta_fld < delta_int, and 0 < k at most the block length, so beyond-unique-decoding radii and the delta_int = delta_fld endpoint need the upstream statements in their own forms, and the exact MCA error inside the range remains a separate computation. The interface fixed here is the transport itself: the explicit BCHKS25 maximum now bounds CoreDefinitions.mcaError directly, ready for affine-line MCA consumers in the unique-decoding range to cite without re-deriving the error identification."
+}
