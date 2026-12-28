@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Algebra.Field.ZMod",
+    "Mathlib.Tactic.Ring",
+    "Mathlib.Tactic.LinearCombination"
+  ],
+  "source": "namespace Contribution\n\ntheorem wronskian_casorati_aux {p : Nat} [Fact p.Prime] (a b c a2 b2 c2 : ZMod p) :\n    ((∀ x : ZMod p,\n        (a * x * x + b * x + c) * (2 * a2 * x + b2) -\n          (2 * a * x + b) * (a2 * x * x + b2 * x + c2) = 0) ∧\n      (∀ x : ZMod p,\n        (a * x * x + b * x + c) * (a2 * (x + 1) * (x + 1) + b2 * (x + 1) + c2) -\n          (a * (x + 1) * (x + 1) + b * (x + 1) + c) * (a2 * x * x + b2 * x + c2) = 0)) ↔\n      (a * b2 - b * a2 = 0 ∧ a * c2 - c * a2 = 0 ∧ b * c2 - c * b2 = 0) := by\n  constructor\n  · rintro ⟨hW, hC⟩\n    have hW0 := hW 0\n    have hW1 := hW 1\n    have hC0 := hC 0\n    have hγ : b * c2 - c * b2 = 0 := by linear_combination -hW0\n    have hβ : a * c2 - c * a2 = 0 := by linear_combination -hC0 - hγ\n    have hα : a * b2 - b * a2 = 0 := by linear_combination -hW1 - 2 * hβ - hγ\n    exact ⟨hα, hβ, hγ⟩\n  · rintro ⟨hα, hβ, hγ⟩\n    constructor\n    · intro x\n      linear_combination (-(x * x)) * hα + (-(2 * x)) * hβ - hγ\n    · intro x\n      linear_combination (-(x * x + x)) * hα + (-(2 * x + 1)) * hβ - hγ\n\ntheorem t5_wronskian_casorati_rs_quadratic_dependence_frontier {p : Nat}\n    [Fact p.Prime] (a b c a2 b2 c2 : ZMod p) :\n    let fF := fun x₁ : ZMod p => a * x₁ * x₁ + b * x₁ + c\n    let gF := fun x₁ : ZMod p => a2 * x₁ * x₁ + b2 * x₁ + c2\n    ((∀ x : ZMod p, fF x * (2 * a2 * x + b2) - (2 * a * x + b) * gF x = 0) ∧\n      (∀ x : ZMod p, fF x * gF (x + 1) - fF (x + 1) * gF x = 0)) ↔\n      (a * b2 - b * a2 = 0 ∧ a * c2 - c * a2 = 0 ∧ b * c2 - c * b2 = 0) := by\n  exact wronskian_casorati_aux a b c a2 b2 c2\n\nend Contribution\n",
+  "theorem": "Contribution.t5_wronskian_casorati_rs_quadratic_dependence_frontier",
+  "dependencies": []
+}
