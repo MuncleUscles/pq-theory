@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "Mathlib.Data.Finset.Card"
+  ],
+  "theorem": "VisualShare.result",
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! Summit T5: binary visual-cryptography contrast frontier. -/\nnamespace VisualShare\nvariable {n w t : ℕ} {B : Finset (Finset (Fin n))}\n/-- Visual shares of size `w` whose pairwise new-subpixel\ncount is either `0` or at least `t` stack with exact\ncontrast dichotomy: darkness `w` or at least `w+t`. -/\ntheorem result\n    (hB : ∀ c ∈ B, c.card = w ∧\n      ∀ d ∈ B, (d \\ c).card = 0 ∨ t ≤ (d \\ c).card) :\n    ∀ c ∈ B, ∀ d ∈ B,\n      (c ∪ d).card = w ∨ w + t ≤ (c ∪ d).card := by\n  intro c hc d hd\n  have key : ∀ x y : Finset (Fin n),\n      (x \\ y).card + (x ∩ y).card = x.card := by\n    intro x y\n    rw [← Finset.card_union_of_disjoint\n      (Finset.disjoint_sdiff_inter x y),\n      Finset.sdiff_union_inter]\n  have hwc := (hB c hc).1\n  have hwd := (hB d hd).1\n  have hcase := (hB c hc).2 d hd\n  have h1 := key d c\n  have h2 : (c ∪ d).card + (c ∩ d).card =\n      c.card + d.card := Finset.card_union_add_card_inter c d\n  have h3 : (c ∩ d).card = (d ∩ c).card := by\n    rw [Finset.inter_comm]\n  cases hcase with\n  | inl h => exact Or.inl (by omega)\n  | inr h => exact Or.inr (by omega)\n/-- Sharp: `w=t=2`, identical shares stack to darkness\n`2=w`, disjoint shares to `4=w+t`; both cases occur. -/\ntheorem sharp :\n    (({0, 1} : Finset (Fin 4)) ∪ {0, 1}).card = 2 ∧\n    (({2, 3} : Finset (Fin 4)) \\ {0, 1}).card = 2 ∧\n    (({0, 1} : Finset (Fin 4)) ∪ {2, 3}).card = 4 := by\n  decide\n#print axioms result\n#print axioms sharp\nend VisualShare\n",
+  "dependencies": []
+}
