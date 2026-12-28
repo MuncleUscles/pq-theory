@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: target-collision resistance with random sampling is strictly stronger than SM-DT-TCR, by a hash that ignores its randomness",
+  "claim": "Proves RTCRSeparation.smdtrtcr_strictly_stronger_than_smdttcr over the pinned VCVio@27feb655 (TweakableHash, SM_DT_TCR_Advantage, SM_DT_RTCR_Advantage and the two adversary types; the statement names no definition introduced by this record, both problems being written out in it). Take the tweakable hash whose digest is its message, with seed generation returning a fixed seed: on the split message space M x R it ignores the randomness coordinate, and on M it is the identity. Then every SM-DT-TCR adversary against it has advantage exactly 0, for every seed type, tweak type and message type, with no computational assumption; and against the same hash on M x R, with the digest predicate accepting everything, one target and one retry, there is an SM-rTCR adversary of advantage exactly 1 whenever the randomness type has two elements. The two halves are RTCRSeparation.idProblem_advantage_eq_zero and RTCRSeparation.rtcrAdversary_advantage_eq_one. The attack makes one challenge query and resubmits the recorded message with different randomness; the security half holds because the SM-DT-TCR winning condition demands a message distinct from the recorded one with the same digest, which the identity hash makes unsatisfiable.",
+  "novelty": "The module header of VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTRTCR.lean asserts the separation and proves nothing: \"The winning condition asks (M*, rho*) != (Mj, rho_j), not M* != Mj. Reusing the recorded message with fresh randomness is a legitimate win. This separates the notion from SM-TCR, where the challenge oracle draws nothing and the recorded message is the whole recorded input.\" The pin proves only that such a win is accepted (SM_DT_RTCR_isCollision_of_same_message, a statement about the predicate on a hypothetical history) and never exhibits a hash that distinguishes the two notions, so the separation has no witness in the pin. This record supplies one, and in the strongest form available: the SM-DT-TCR side is not a hardness assumption but an identity, advantage 0 for every adversary and every parameter, while the SM-rTCR side is not an asymptotic break but probability 1 after a single query. It also shows the separating feature is exactly the one the header names, since the two games are instantiated at the same hash and differ only in whether the randomness coordinate is part of the submitted input.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTRTCR.lean, the module header and SM_DT_RTCR_isCollision_of_same_message",
+      "relationship": "The file whose header asserts this separation without proving it. Its lemma that a randomness-only resubmission wins is about the predicate on a given history; it exhibits no hash and compares no advantage, so it does not separate the notions."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTTCR.lean, SM_DT_TCR_Advantage and SM_DT_TCR_IsCollision",
+      "relationship": "The neighbouring notion against which the separation is proved. It is used as stated; the security half is a proof that its winning condition is unsatisfiable at the identity hash."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTRTCR.lean, SM_DT_RTCR_challengeOracle_run_of_fresh and SM_DT_RTCR_resample_of_prop_true",
+      "relationship": "Reused for the attack half: they compute the challenge oracle's answer and recorded slot on a fresh tweak under an accepting predicate, which is what lets the adversary's single query be evaluated exactly."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited corpus at research head 4724959",
+      "relationship": "Screened: no submission mentions SM_DT_RTCR, SMDTRTCR, its problem, adversary, oracle or resampling loop, and five open-PR searches on the same terms return nothing. This game has not been submitted against before."
+    }
+  ],
+  "research_direction": "Whether the collection oracle the file omits provably has no effect on this notion, as its implementation notes assert.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A module header that asserts a separation from a neighbouring notion and proves no separation, while both notions are formalized in the same pinned library."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/smdtrtcr-separates-from-smdttcr-randomness-only-win.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide. Build: lake env lean on the artifact source as its only file against a built VCVio at that commit, importing only the two game modules named in the imports array; the build returns exit 0 with an empty log, warnings included. The imports are supplied in the artifact's imports array and do not appear in the source. The selected statement contains no assignment. The submitted artifact is 7608 bytes, sha256 b8630ac15627e8075661bf91046c3e481142b28ecdbce902d42300b8a44179b5; its embedded Lean source is 7157 bytes, sha256 9e3b27fc034eb485c8fec9df000ddb8fde5e030ab5a0392d6cd8f650d99e1ea1."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The separating hash, the unconditional SM-DT-TCR security proof, the probability-one SM-rTCR attack, and the exact evaluation of the challenge oracle on the attack's single query."
+  },
+  "limitations": "The separation is one-directional and that is all it claims: it shows SM-rTCR does not follow from SM-DT-TCR. It does not address whether SM-DT-TCR follows from SM-rTCR, which the differing message spaces make a question about a translation rather than an implication. The witness is degenerate by design, the identity hash, which is why the SM-DT-TCR side needs no assumption; the record does not exhibit a separation between the notions at a hash that is collision resistant in a non-trivial sense. The attack needs the digest predicate to accept and one retry, so it says nothing about the rejection-sampling regime where the predicate is restrictive, and it uses one target. The randomness type must have at least two elements, without which the notions coincide at this hash."
+}
