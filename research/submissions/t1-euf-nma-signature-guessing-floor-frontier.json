@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 EUF-NMA signature-guessing floor: perfectly complete schemes admit a no-message forger with success at least 1/|S|",
+  "claim": "T1EufNmaGuessingFloorFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.SignatureAlg, VCVio.EvalDist.ProbabilityBounds, VCVio.OracleComp.Constructions.SampleableType.Measure (VCVio@27feb655). For every pinned sigAlg : SignatureAlg (OracleComp unifSpec) M PK SK S with SampleableType S, Fintype S, DecidableEq S, every message msg, and pointwise perfect completeness at msg (for every key pair ks in support sigAlg.keygen and every signature in support (sigAlg.sign ks.1 ks.2 msg), evalDist (sigAlg.verify ks.1 msg σ) {true} = 1), there exists an EUF-NMA adversary adv : sigAlg.EufNmaAdversary, namely uniform signature guessing with no signing oracle, such that (Fintype.card S : ENNReal)⁻¹ ≤ evalDist (SignatureAlg.eufNmaExperiment adv) {true}. Hence EUF-NMA security of any perfectly complete scheme is capped by the reciprocal signature-space size: shrinking the signature space below the security target makes unforgeability impossible regardless of scheme design, a hard parameter boundary for hash-based signature sizing on the T1 ladder.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-28, all states) returns 0 PRs for EufNmaAdversary, eufNmaExperiment and SignatureAlg, and the local novelty index returns 0 for EufNma, SignatureAlg and guessing in pq-theory slugs. Pinned upstream defines SignatureAlg, EufNmaAdversary and eufNmaExperiment and proves EUF/SUF comparison lemmas, but no lower bound on EUF-NMA success and no guessing adversary. Present result adds the universal guessing floor 1/|S| under perfect completeness, converting signature-space size into an explicit unforgeability cap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg.lean",
+      "relationship": "Pinned upstream: defines SignatureAlg, EufNmaAdversary, eufNmaExperiment and eufNmaAdvantage, with EUF/SUF comparison lemmas but no EUF-NMA lower bound or guessing adversary. Present result adds the 1/|S| guessing floor under perfect completeness."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/EvalDist/ProbabilityBounds.lean",
+      "relationship": "Pinned upstream: support bind lower-bound and conditioning lemmas (le_prEvent_bind_of_forall_le_of_support, mul_le_prEvent_bind_of_forall) used as proof ingredients. Present result is about the signature guessing floor, not the probability lemmas themselves."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/Constructions/SampleableType/Measure.lean",
+      "relationship": "Pinned upstream: uniform-sample counting law prEvent_uniformSample used to compute the exact guess-hit probability. Present result is the EUF-NMA security cap, not the sampler law."
+    }
+  ],
+  "research_direction": "Summit T1 hash-based signatures: exact EUF-NMA guessing floor capping unforgeability by signature-space size",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-28 before submission: local novelty index EufNma/eufNmaExperiment/SignatureAlg 0, GitHub all-state search repo:MuncleUscles/pq-theory EufNma 0 and eufNmaExperiment 0; nearest neighbours distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-euf-nma-signature-guessing-floor-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-euf-nma-signature-guessing-floor-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.SignatureAlg', 'VCVio.EvalDist.ProbabilityBounds', 'VCVio.OracleComp.Constructions.SampleableType.Measure']) compiles with lean --trust=0 and #print axioms T1EufNmaGuessingFloorFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the EUF-NMA guessing floor for pinned SignatureAlg: exhibited the uniform-guessing no-message adversary, used support-nonemptiness of honest signing plus pointwise perfect completeness to get a probability-1 valid signature at every reachable key, computed the exact hit probability 1/|S| of a uniform guess, and lifted the per-key bound through key generation with the support bind lower-bound lemma."
+  },
+  "limitations": "This is a universal lower bound (security cap) under pointwise perfect completeness at one message, in the uniform-oracle instantiation OracleComp unifSpec; it does not characterize when equality holds (that requires uniqueness of valid signatures almost everywhere), and it is not an upper bound on any concrete scheme's EUF-NMA advantage."
+}
