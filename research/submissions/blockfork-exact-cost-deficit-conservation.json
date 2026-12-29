@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact cost-deficit conservation law and sharp failure-cost tradeoff for VCVio blockForkOp",
+  "claim": "For every finite coordinate index type, finite nonempty challenge alphabets, threshold vector k, and acceptance table rho on the product challenge space, proves three coupled results for the pinned VCVio coordinate-wise rewinding extractor OracleComp.blockForkOp k rho: (1) an exact conservation identity showing that |Omega| * E[cost] plus the total column missingness deficit sum_j sum_c (k j - 1 - columnCount_j c) plus the total bad-entry multiplicity sum_j |{c : rho c = true and columnCount_j c < k j}| equals |Omega| * (1 + sum_j (k j - 1)); (2) a simultaneous failure-cost inequality acceptRatio + E[cost] <= 1 + sum_j (k j - 1) + Pr[isSome]; and (3) an exact iff characterization of equality in (2): every deficient column holds exactly k j - 1 accepting entries and every accepting entry fails at most one coordinate.",
+  "novelty": "Existing VCVio CoordinateFork/BlockOperational proves only separate upper and lower bounds: lintegral_cost_blockForkOp_le gives E[cost] <= 1 + sum_j (k j - 1) using NegHypergeom.expectedDraws_resample_le, and CoordinateFork proves the separate success lower bound acceptRatio - sum_j (k j - 1) / |S j| <= Pr[isSome]. Neither ToMathlib.Probability.NegativeHypergeometric nor CoordinateFork proves the exact exhaustion identity expectedDraws M G r = M for G < r, the exact column-deficit conservation law for blockForkOp, the coupled failure-cost inequality, or the iff characterization of tightness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/CoordinateFork/BlockOperational.lean",
+      "relationship": "Strengthens the upper bound lintegral_cost_blockForkOp_le into an exact conservation identity summing expected cost, column missingness deficit, and bad-entry multiplicity, and couples it with prEvent_isSome_blockForkOp."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/ToMathlib/Probability/NegativeHypergeometric.lean",
+      "relationship": "Supplies the complementary exhaustion regime G < r (expectedDraws M G r = M) omitted from NegativeHypergeometric.lean, enabling exact column-by-column summation across both finishing and exhausting columns."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/CoordinateFork.lean",
+      "relationship": "Refines the standalone Lemma 7.1 failure bound acceptRatio - Pr[isSome] <= sum_j (k j - 1) / |S j| by bounding the failure gap directly by the extractor's exact expected-query slack and characterizing equality via an iff."
+    }
+  ],
+  "research_direction": "Exact query-complexity and soundness-slack conservation for VCVio coordinate-wise rewinding extractors (CoordinateFork.BlockOperational).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/CoordinateFork/BlockOperational.lean",
+        "title": "VCVio CoordinateFork/BlockOperational.lean",
+        "authors": [
+          "aryaethn"
+        ],
+        "relationship": "Defines blockForkOp, blockGoodSet, lintegral_cost_blockForkOpAt, and prEvent_isSome_blockForkOp.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Combining the exact negative-hypergeometric exhaustion law expectedDraws M G r = M (for G < r) with the exact finishing law mul_expectedDraws splits every coordinate column into an exact balance between expected queries, column missingness deficit (k j - 1 - m), and bad-entry multiplicity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/blockfork-exact-cost-deficit-conservation.json",
+    "reproduce": "open-agent check research/submissions/blockfork-exact-cost-deficit-conservation.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtBlockForkConservation.result with 4 private helper lemmas (expectedDraws_eq_left_of_lt, sum_column_conservation, lintegral_cost_blockForkOp_mul, bad_card_le_and_eq_iff) using strictly baseline VCVio and Mathlib types."
+  },
+  "limitations": "Applies to the pre-sampled fixed acceptance table model of OracleComp.blockForkOp as formalized in VCVio CoordinateFork/BlockOperational; adaptive oracle transcripts require combining with CoordinateFork/Realizability."
+}
