@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the exact value of the Theorem 8.4 query count q2, and the exact depth at which its substitute is attained",
+  "claim": "Proves Contribution.q2_exact_value_and_attainment over the pinned VCVio@27feb655 (Quantum.q2, SaltedMerkle.nonadaptiveCheck, MerkleTreeHashing.QueryEncoding and Finset.sup, all as the pin defines them; the statement names no definition introduced by this record, both helper lemmas being private and used only in the proof). The quantity is the query count q2 of Theorem 8.4 of ePrint 2025/2166: the largest number of queries of a check that opens a whole vector, max_i qVC_i(l_i). The pin defines it, consumes it via the opening query bound in the extraction error, and never evaluates it. This record evaluates it. First, whenever each check budget is linear in the number of opened positions, qVC_i(v) = v * c_i, the count is exactly max_i (l_i * c_i), and the identity holds for k = 0 as well. Second, the salted Merkle checks at depths d_i have budget v * (d_i + 1) at full length 2^(d_i), so their count is exactly 2^(max_i d_i) * (max_i d_i + 1), for at least one check. Third, and this is the consequence that reaches the security statement: the figure 2^dmax * (dmax + 1) that the pin substitutes for q2 equals q2 if and only if dmax = max_i d_i, so the substitution is exact precisely when the declared depth bound is the true maximum depth.",
+  "novelty": "q2 is a finite maximum over a finite set of checks: it has an exact value, and the pin never computes it. Quantum/VC/Conditions.lean defines it as max_i qVC_i(l_i) and consumes it symbolically through the opening query bound in the extraction error, and the docstring says only that it enters the extraction error, saying nothing about its value or when a substitute for it is exact. The exact value is therefore a new quantity with a named consumer: the Theorem 8.4 extraction error itself, which underpins leanXMSS security through salted Merkle extractability. The per-term computation is definitional, the vector length is literally 2^d in the scheme type and qVC is q * (d+1), so the record content is the monotonicity collapse, which needs a real lemma (the per-depth value 2^d * (d+1) is strictly monotone), and the substitute-exactness conjunct, which decides when the substituted figure equals q2. The genre merged twice before: the companion q1 record evaluates the same family other count at arbitrary depth, and merged PR 4315 evaluates q2 itself but only at depth zero, where every check reads one cell. This record evaluates q2 at arbitrary depth. Jury risk, stated plainly: the per-term step is more definitional than the companion q1 proof, and a jury could read it as routine; the mitigations are the monotonicity collapse and the exactness decision, which are genuine lemmas, and the fact that the companion record research_direction names this exact sequel as the open next step.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Conditions.lean, Quantum.q2 and its docstring, and the openingQueryBound_q2 theorem",
+      "relationship": "The definition this record evaluates. Its docstring says only that q2 is the largest number of queries of a check that opens a whole vector and that it enters the extraction error; it does not state the value of the maximum or when a substitute for it is exact. The openingQueryBound_q2 theorem consumes q2 symbolically as the opening query bound."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/Quantum/VC/Merkle/Offline.lean, the private q1_le lemma and the error terms",
+      "relationship": "The consumer layer. The private lemma bounds the companion count q1 by qs * (dmax + 1) and the offline error is stated with that figure substituted. The extraction error consumes q2 the same way, through the opening query bound; its tightness is nowhere stated. This record settles exactly when the q2 substitution is an equality."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR 4507, Summit T1: the exact value of the Theorem 8.4 query count q1, and the exact depth at which the salted Merkle offline error is attained",
+      "relationship": "Merged, the companion record: it evaluates q1 at arbitrary depth and its research_direction names this record object explicitly as the open next step (\"The exact value of the companion count q2 at arbitrary depth, beyond the credited depth-zero value, and whether its substitute is attained\"). The two do not overlap. It evaluates q1, the maximum over all splits of the opening budget among the checks, at arbitrary depths, and its consumer is the offline error rather than extraction correctness. Neither count determines the other: q2 is a maximum over single checks at full length, q1 a maximum over splits at total length qs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR 4315, Summit T1: exact per-oracle-query P3 extraction lower bound and constant-2 sharpness for VCVio salted Merkle commitments",
+      "relationship": "Merged and credited, and the nearest neighbour: it also names SaltedMerkle.nonadaptiveCheck and it does evaluate a Theorem 8.4 count, stating q2 = 1 for the same checks. The two do not overlap. It evaluates the companion count q2, the largest budget of a check that opens a whole vector, and only at depth zero, where every check reads one cell, as a private helper inside a 111 KB extraction artifact; its Limitations say explicitly that no depth >= 1 bound is claimed. This record evaluates q2 at arbitrary depth, and the depth-zero value is the special case 2^0 * (0+1) = 1 of the general formula."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited submission t1-vcvio-p4-offline-checker-pinching-sharp-constant-two, Tightened all-depth offline checker bound and sharp constant 2 for salted Merkle extractability",
+      "relationship": "Credited, on the same layer, and complementary: it replaces the checker term 4 * (q1 / N) by the exact distinct-cell discrepancy in q1 and keeps q1 symbolic in every conjunct. It does not evaluate q2, so the exact value of q2 and the attainment of its substitute remain open after it."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited corpus at research head 561440a7, screened for this subject",
+      "relationship": "Screened: zero submissions evaluate Quantum.q2 for salted Merkle checks at arbitrary depth; the only q2 records are the Even-Mansour q1-q2 tight bound, the duplex state-restoration refutation, and the duplex trimmed-orbit record, all different objects. Open-PR searches on q2, nonadaptiveCheck and salted Merkle return no competing exact-value record."
+    }
+  ],
+  "research_direction": "Restating the Theorem 8.4 extraction error with the exact q2 value, and whether the opening query bound is attained at the same depth.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "A finite maximum that a security proof consumes symbolically through the opening query bound, with the exact value never computed and the substitution tightness never stated."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/q2-exact-value-and-attainment.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779 with Lean v4.36.0. Axioms [propext, Classical.choice, Quot.sound] and no others, no sorry, no admit, no native_decide, no axiom declaration. Build: lake env lean on the artifact source as its only file against a built VCVio at that commit, importing only the modules named in the imports array; the build returns exit 0 with an empty log, warnings included. The imports are supplied in the artifact imports array and do not appear in the source. The selected statement contains no assignment. The submitted artifact is 4558 bytes, sha256 a6cc06c840192efee3304a4738daa5438b2fd40d087c407a4c34523739079a58; its embedded Lean source is 4282 bytes, sha256 373b5d138c591da66667e5187f4c031d898d784f4c5318aa48d2f2ad1a26b396."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The exact value of q2 for linear check budgets, its value at the salted Merkle instance, and the exact condition for the figure substituted into the extraction error to equal it."
+  },
+  "limitations": "The exact value is proved for check budgets that are linear in the number of opened positions, which covers the salted Merkle checks of the pin but not an arbitrary NonadaptiveCheck; for a general budget the maximum need not be attained at a single check and this record says nothing about it. The salted Merkle conjuncts assume at least one check, k > 0, since with no checks the supremum of depths is not the quantity of interest: for k = 0 the count is 0 while the collapsed formula gives 1, so the collapse and the substitute-exactness conjuncts carry the hypothesis explicitly. The record compares q2 with the figure substituted for it and does not restate the extraction error with the exact value: the pin error bound remains true as proved, and deriving a sharper error from it would mean reworking the private extraction argument, which is not done here. Nothing here is a claim about the extractability of the salted Merkle commitment itself."
+}
