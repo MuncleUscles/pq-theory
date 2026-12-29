@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The PreservesInv hypothesis of VCVio's identical-until-bad bounds is necessary, and the witness isolates the left-handed ones",
+  "claim": "Proves QueryImpl.UntilBadPreservesInvNecessary.exists_agreeUntilBad_not_preservesInv_breaks_bounds over the pinned VCVio@27feb655 (QueryImpl.AgreeUntilBad, QueryImpl.PreservesInv, simulateQ and Pr as the pin defines them; the statement names no declaration this record introduces). It exhibits two handlers on StateT Bool ProbComp and a two-query adaptive computation such that the handlers AGREE UNTIL BAD, impl2 PRESERVES the bad flag, impl1 does NOT, and the four run probabilities from the initial state false are exactly Pr1[not bad] = 1, Pr2[not bad] = 0, Pr1[bad] = 0, Pr2[bad] = 1. Those values break two pinned lemmas once the hypothesis PreservesInv impl1 bad is dropped from them. QueryImpl.AgreeUntilBad.prEvent_simulateQ_run_le_add_bad_left (UntilBad.lean line 330) assumes exactly that one preservation hypothesis besides agreement; at the event P z = (z.2 is not bad) it asserts Pr1[P] <= Pr2[P] + Pr1[bad], which here reads 1 <= 0 + 0. QueryImpl.AgreeUntilBad.prEvent_simulateQ_run_bad_eq (line 312) asserts Pr1[bad] = Pr2[bad], which here reads 0 = 1. The witness isolates that hypothesis rather than merely contradicting the family: the same four values leave prEvent_simulateQ_run_le_add_bad_right, whose hypothesis is PreservesInv impl2 and which impl2 satisfies, true as 1 <= 0 + 1. So stickiness of bad is needed for the left-handed bounds specifically, and not as a blanket requirement on both handlers.",
+  "novelty": "VCVio states the identical-until-bad bounds with PreservesInv as a standing hypothesis and never asks whether it is removable; no file in the pin exhibits handlers that agree until bad with only one of them preserving it. The credited corpus at research head d2fabc28 has zero hits on PreservesInv, AgreeUntilBad or UntilBad, and zero submissions in any state name those identifiers. The witness is constructed, not instantiated: it needs a handler that can LEAVE the bad state while still agreeing with a sticky one until bad is first set, which forces a two-query adaptive computation, and it needs the two runs to separate maximally rather than slightly, so the failure is 1 against 0 and not a near miss. What is new is the formal sharpness of VCVio's own statement: which of the pinned lemmas survive the hypothesis being dropped and which do not, decided rather than assumed.",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/SimSemantics/StateT/UntilBad.lean, prEvent_simulateQ_run_le_add_bad_left (line 330) and prEvent_simulateQ_run_bad_eq (line 312)",
+      "relationship": "The two lemmas whose hypothesis this record shows necessary. Both are used exactly as the pin states them; neither is reproved or modified, and no claim is made that either is wrong."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2462 (closed, rejected on merit and novelty)",
+      "relationship": "Screened and distinguished. It classified the abstract counting core of game hopping for events A, B and a bad event D in a finite sample space, with no hypotheses beyond finiteness, and was rejected. This record proves nothing about abstract events: it is about whether a named hypothesis of two pinned VCVio lemmas can be dropped, answered with handlers on StateT Bool ProbComp."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2675 (merged, credited)",
+      "relationship": "The only credited record discussing an identical-until-bad invariant. It characterises the pinned withProgramming oracle's bad flag and cache, a simulation law about one handler; it neither states nor implies anything about two handlers agreeing until bad, and does not mention PreservesInv or AgreeUntilBad."
+    },
+    {
+      "reference": "Bellare and Rogaway, The Security of Triple Encryption, 2006, the fundamental lemma of game playing",
+      "relationship": "The source of the identical-until-bad bound and of the convention that bad is sticky. The requirement is folklore on paper; what is settled here is its exact role in the pinned formal statements, which the paper does not address."
+    }
+  ],
+  "research_direction": "Whether the relational SimulateQ/UntilBad lemmas need the same hypothesis or a weaker one.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the hypothesis lists of the pinned UntilBad lemmas and looked for a pair of handlers satisfying every hypothesis but one, then separated the two runs maximally."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/untilbad-preservesinv-hypothesis-is-necessary.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779. Build: lake env lean -M 12000 on the artifact source as its only file against a built VCVio at that commit, importing only VCVio.OracleComp.SimSemantics.StateT.UntilBad; exit 0 with an empty log, warnings included, both plainly and wrapped in a fresh namespace. #print axioms on the theorem gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide. The statement holds a single := , the final one before by; the let z in each Pr is a bind. The submitted artifact is 3767 bytes, sha256 5aaa6394d61c9e65ffcbc587bd24d4f6de21317ea269e5d14c8f2001e87ef913; its embedded Lean source is 3458 bytes, sha256 7641522aab5d5243deaa7f5a40ca633e54e494c8f919cb68bca8a262ebd8ae5d."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The pair of handlers agreeing until bad with only one of them sticky, the two-query computation separating the runs maximally, and the four exact run probabilities."
+  },
+  "limitations": "The result is the formal sharpness of VCVio's statements, not a new mathematical fact: that bad must be sticky for the left-handed identical-until-bad bounds is folklore for the fundamental lemma of game playing, and the contribution is deciding its exact role in the pinned lemmas rather than assuming it. Only two lemmas are shown to fail, prEvent_simulateQ_run_le_add_bad_left at UntilBad.lean line 330 and prEvent_simulateQ_run_bad_eq at line 312; the right-handed bound is noted to survive as arithmetic on the four proved probabilities and is not separately formalised, and the relational lemmas in SimulateQ/UntilBad.lean are not examined, which is the stated research direction. The state is Bool and the computation has two queries, so the witness is minimal rather than general, and nothing here shows that a weaker hypothesis than PreservesInv would not also suffice."
+}
