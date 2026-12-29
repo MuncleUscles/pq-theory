@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Oracle.Unitary",
+    "Mathlib.Tactic"
+  ],
+  "source": "open Quantum\n\nnamespace Contribution\n\ntheorem entry_eq {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] (c : (X → Y) → ℂ) (m m' : X × Y) :\n    (∑ H : X → Y, c H • oracleUnitary H) m m' =\n      if m.1 = m'.1 then\n        ∑ H ∈ Finset.univ.filter (fun H : X → Y => H m.1 = m.2 - m'.2), c H\n      else 0 := by\n  rw [Matrix.sum_apply]\n  split_ifs with hxx\n  · rw [Finset.sum_filter]\n    apply Finset.sum_congr rfl\n    intro H _\n    rw [Matrix.smul_apply, smul_eq_mul, oracleUnitary_apply]\n    split_ifs\n    · exact mul_one _\n    · rename_i hm hH\n      exfalso\n      apply hH\n      have h2 : m.2 = m'.2 + H m'.1 := congrArg (Prod.snd : X × Y → Y) hm\n      rw [← hxx] at h2\n      rw [h2]\n      exact (add_sub_cancel_left m'.2 (H m.1)).symm\n    · rename_i hm hH\n      exfalso\n      apply hm\n      refine Prod.ext hxx ?_\n      show m.2 = m'.2 + H m'.1\n      rw [← hxx, hH]\n      abel\n    · exact mul_zero _\n  · apply Finset.sum_eq_zero\n    intro H _\n    rw [Matrix.smul_apply, smul_eq_mul, oracleUnitary_apply]\n    split_ifs with hm\n    · exfalso\n      exact hxx (by rw [hm])\n    · exact mul_zero _\n\ntheorem result {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] [Nonempty X] (c : (X → Y) → ℂ) :\n    (∑ H : X → Y, c H • oracleUnitary H) = 0 ↔\n      ∀ (x : X) (s : Y),\n        ∑ H ∈ Finset.univ.filter (fun H : X → Y => H x = s), c H = 0 := by\n  constructor\n  · intro hzero x s\n    have hentry := congrArg (fun M : Matrix (X × Y) (X × Y) ℂ => M (x, s) (x, 0)) hzero\n    rw [entry_eq] at hentry\n    simp only [sub_zero, ↓reduceIte, Matrix.zero_apply] at hentry\n    exact hentry\n  · intro hmarg\n    ext m m'\n    rw [entry_eq, Matrix.zero_apply]\n    split_ifs with hxx\n    · exact hmarg m.1 (m.2 - m'.2)\n    · rfl\n\n#print axioms result\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
