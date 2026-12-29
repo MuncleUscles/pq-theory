@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: strong-payload decode-injectivity necessity exact frontier - extraction iff decoder injective where it succeeds",
+  "claim": "Directly over the pinned VCVio@27feb655 declarations HashChain.FirstMerge and HashChain.same_strong_payload_or_first_merge_or_earlier_or_collision (VCVio/CryptoFoundations/HashChain/Antichain/StrongPayload.lean), Contribution.result proves the exact necessity frontier for strong-payload hash-chain extraction on Summit T1. Fix the chain count n, a digest type and a decoder decode from digests to optional digit functions. Then decode is injective wherever it succeeds (two digests decoding to the same digits are equal) if and only if the strong payload classification holds in every settled antichain model: for all chain heights, addresses, steps and honest values with the settled step law, every bounded antichain accepted digit set, every injective message/nonce encoding and message hash, and every signed/candidate pair whose digests decode to accepted digits with candidate values reaching the honest terminals, the candidate is exact, first-merging, canonical at a strictly earlier coordinate, or a message-hash collision. Sufficiency is the pinned extraction theorem. Necessity is sharp: if distinct digests decode to the same digits, a fresh pair hashing to the second digest reaches every honest terminal at the signed digits while escaping all four alternatives, with no hash collision. Decoder success-injectivity is exactly the hypothesis that buys the collision alternative in strong unforgeability.",
+  "novelty": "Upstream VCVio@27feb655 proves only sufficiency: the strong payload theorem assumes decodeSuccessInjective as a hypothesis and never states it is necessary. No pq-theory submission states the necessity direction or the exact iff. Dedup 2026-12-29: GitHub search (open+closed, repo:MuncleUscles/pq-theory) in:title strong payload 0, in:title digest decode 0, same_strong_payload 0, decode injective hashchain 0, payload extraction decode 0; in:title decode injective only #1933 (Keccak pad10*1), #3139 (wire message-encoding injectivity, disclosed), #1118/#2947 (Reed-Solomon). Near neighbours: #3270 credited antichain necessity for the plain payload extraction (different hypothesis, no decoder, no collision alternative) and #3139 closed wire SUF-CMA transport iff message encoding injective (the input-encoding direction, not digest decoding); both disclosed in prior_art. This result characterizes the decoder hypothesis itself: without success-injectivity a fresh signature on the same digits escapes extraction with distinct digests, so the collision alternative is exactly what the hypothesis purchases.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HashChain/Antichain/StrongPayload.lean (HashChain.same_strong_payload_or_first_merge_or_earlier_or_collision) and Antichain.lean (HashChain.FirstMerge)",
+      "relationship": "Pinned declarations the root statement names and constrains; upstream assumes decodeSuccessInjective and proves sufficiency of the classification, not its necessity or the exact iff proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2206 (merged) wotsc-antichain-extraction-frontier",
+      "relationship": "Imports HashChain.Antichain.StrongPayload (verifier-image olean evidence for this import) and proves antichain extraction sufficiency; no decoder-injectivity necessity, no strong-payload collision alternative characterization."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3270 (merged, credited 475) t1-hashchain-antichain-necessity-escape-frontier",
+      "relationship": "Necessity of the antichain hypothesis for plain payload extraction (exact / first-merge / earlier), with a comparable-pair escape. Different hypothesis and different classification: no message/nonce pair, no decoder, no collision alternative. The present result is the necessity of decoder success-injectivity for the strong classification, with a distinct-digest escape."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3139 (closed, unmerged) wire SUF-CMA transport iff message encoding injective",
+      "relationship": "Characterizes injectivity of the message encoding (input direction) for wire transport. The present result characterizes injectivity of the digest decoder where it succeeds, for the pinned strong payload classification; the escape uses distinct digests decoding to identical digits, which #3139 does not state."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS strong unforgeability: exact necessity of decoder success-injectivity for strong-payload extraction.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/HashChain/Antichain/StrongPayload.lean",
+        "title": "VCVio.CryptoFoundations.HashChain.Antichain.StrongPayload at 27feb655 (same_strong_payload_or_first_merge_or_earlier_or_collision, FirstMerge)",
+        "relationship": "Pinned declarations the root statement names and constrains; local StrongPayload.lean and Antichain.lean verified byte-identical to 27feb655 via GitHub contents API (sha256 ca33a9fe / 7f97ba08), and the assembled proof compiles against them.",
+        "priority_evidence": "pq-theory Policy v7 pins VCVio@27feb655; Summit T1 is leanXMSS strong unforgeability against quantum adversaries in the QROM, whose hash-chain extraction layer is this module.",
+        "authors": [
+          "Alexander Hicks"
+        ]
+      }
+    ],
+    "discovery_basis": "Collision check 2026-12-29: GitHub issue search (open+closed) in:title strong payload 0, in:title digest decode 0, same_strong_payload 0, decode injective hashchain 0, payload extraction decode 0; in:title decode injective hits #1933/#3139/#1118/#2947 only, all disclosed or unrelated. Research slug payload 0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-strong-payload-decode-injectivity-necessity-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-strong-payload-decode-injectivity-necessity-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact iff characterizing strong-payload hash-chain extraction in every settled antichain model by decoder success-injectivity, including the sharp distinct-digest escape witness when injectivity fails."
+  },
+  "limitations": "Extraction layer only: no QROM bound, no concrete XMSS parameter claim, and the classification is quantified over all settled antichain models (necessity needs the freedom to realize the escape model). Abstract chains and decoder; no statement about any concrete hash function."
+}
