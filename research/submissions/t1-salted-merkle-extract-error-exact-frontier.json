@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 salted Merkle P3 extraction error exact frontier: zero, cap, interior, increment, linearisation equality",
+  "claim": "T1SaltedMerkleExtractErrorFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.MerkleTree.Salted.Extraction (VCVio@27feb655). For every finite answer type Y and naturals L n, the pinned SaltedMerkle.extractErrorBound (Y := Y) L n = ENNReal.ofReal (1 - (1 - (Fintype.card Y : ℝ)⁻¹) ^ (2 * n * (2 * L - 1))), the P3 extraction error certified for n trapdoor openings of salted Merkle trees with at most L leaves, satisfies: (1) it is 0 iff n = 0 or L = 0 or |Y| = 0; (2) it is 1 iff |Y| = 1 and 0 < n and 0 < L; (3) it lies strictly between 0 and 1 iff 2 ≤ |Y| and 0 < n and 0 < L; (4) it is monotone in n and in L; (5) one more opening adds exactly ENNReal.ofReal ((1 - |Y|⁻¹) ^ (2 * n * (2 * L - 1)) * (1 - (1 - |Y|⁻¹) ^ (2 * (2 * L - 1)))), the surviving mass times the one-opening error; (6) it is at most (2 * n * (2 * L - 1) : ℝ≥0∞) / |Y|, with equality iff n = 0 or L = 0, so every genuine opening makes the exact error strictly smaller than its linearisation.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2026-12-29, all states) returns 0 PRs for extractErrorBound, and the local novelty index returns 0 for extractErrorBound. Pinned upstream defines SaltedMerkle.extractErrorBound and proves extractionCorrect / extractionCorrect_uniformDepth with it, but no zero/cap/interior classification, no monotonicity in the opening count or leaf bound, no one-opening increment law, and no linearised bound with its equality case. The merged #3991 prices a different prefix-population error E(t) = 1 - (1 - 1/N) ^ (2 * t); the present result is the exact boundary theory of the pinned P3 error itself, with scalar arguments only.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean",
+      "relationship": "Pinned upstream: defines SaltedMerkle.extractErrorBound and proves extractionCorrect and extractionCorrect_uniformDepth. No zero/cap/interior classification, monotonicity, increment law or linearisation equality case. Present result adds those exact boundary laws."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3991",
+      "relationship": "Merged prior work pricing a different prefix-population extraction error E(t) = 1 - (1 - 1/N) ^ (2 * t) and noting the pinned merkleErrors P3 field. Present result classifies the pinned extractErrorBound L n itself (zero/cap/interior, increment, linearisation equality), a different statement about the certified term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2242",
+      "relationship": "Merged prior work pricing the salted Merkle multi-extractable error bundle merkleErrors (offline branch switch, online and extraction budgets). Present result does not reprice the bundle; it gives the exact boundary classification of the single P3 scalar extractErrorBound, which that bundle pricing does not state."
+    }
+  ],
+  "research_direction": "Summit T1 multi-extractable Merkle: exact boundary laws of the pinned P3 extraction error extractErrorBound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2026-12-30 before resubmission after intake pause expiry: GitHub all-state issue search extractErrorBound returned 0 in pq-theory; local proof_gate full rerun PASS 2026-12-30 (stmt 91B, axioms propext/Classical.choice/Quot.sound, _private 0); nearest neighbours distinguished in prior_art. Previous PR #4602 was cap-closed unsigned during intake pause, never claimed. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Salted/Extraction.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-salted-merkle-extract-error-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-salted-merkle-extract-error-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.MerkleTree.Salted.Extraction']) compiles with lean --trust=0 and #print axioms T1SaltedMerkleExtractErrorFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Classified the zero, cap and interior regimes of the P3 error by the base 1 - |Y|⁻¹ in [0,1] and the exponent 2 * n * (2 * L - 1); proved monotonicity in both parameters from antitonicity of powers of a base in [0,1]; derived the exact one-opening increment by splitting the exponent; and proved the Bernoulli linearisation with strictness for exponent at least 2 by induction, giving equality exactly in the degenerate cases n = 0 or L = 0, including the singleton and empty answer-space boundaries."
+  },
+  "limitations": "Exact boundary laws for the scalar P3 error term extractErrorBound only; it does not reprove extraction correctness, does not bound any concrete adversary, and the linearised bound is the Bernoulli linearisation in the opening-cell count 2 * n * (2 * L - 1), not a new security estimate."
+}
