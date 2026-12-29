@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: recording a Merkle checkpoint creates equal-root disagreement iff it conflicts with a recorded same-root checkpoint",
+  "claim": "Over the pinned VCVio stateful layer for Merkle multi-extractability (VCVio@27feb655), upstream defines the equal-root extraction disagreement event for recorded commitment checkpoints: two checkpoints under one configuration tag with the same root whose frozen cumulative logs extract different partial trees. It proves this event is impossible at a common stable log, but it does not classify when the recording transition itself creates the event. This submission proves that exact boundary: after ExtractorState.record appends a phase log and records the new root, equal-root disagreement holds if and only if it already held before recording, or some previously recorded checkpoint under the same tag has the same root and extracts a different partial tree than the newly recorded checkpoint at the extended cumulative log. Recording a commitment therefore introduces this failure branch exactly through a conflict with an earlier same-tag, same-root checkpoint; a fresh root, a different tag, or an agreeing same-root history creates no new equal-root disagreement. Stated directly over the pinned ExtractorState.record, HasEqualRootExtractionDisagreement and Checkpoint.extractedTree declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio MultiExtractability.Stateful module defines ExtractorState.record, Checkpoint.extractedTree and HasEqualRootExtractionDisagreement, and the online-invariant layer proves equal-root disagreement is impossible at a common stable log; neither states when one recording step creates the event. This submission proves the exact creation iff, with the only possible new witness a previously recorded same-tag checkpoint sharing the new root whose extracted tree differs from the new checkpoint's tree at the extended cumulative log. No merged or open pq-theory PR mentions HasEqualRootExtractionDisagreement, EqualRootExtractionDisagreement or AcceptedOpeningDisagreement (live GitHub search 2026-12-29, zero hits), no research-branch slug mentions equal-root, disagreement creation or stateful recording (1159 slugs; the two disagreement slugs are compressed-oracle constants), and the bricks index has zero HasEqualRootExtractionDisagreement and EqualRootExtractionDisagreement hits. Distinct from the checkpoint destabilization iff (#4437, merged), which classifies when appending one entry breaks stability of already recorded checkpoints rather than when recording a new checkpoint creates the equal-root failure branch, from the Merkle batch verifier cache-replay iff (#4254, merged), which characterizes single batch-opening acceptance by cache contents, and from the adaptive-prefix potential endpoint frontier (#4128, merged). The sequential Merkle commitment resume composition family (#4342, merit rejected) is not retried: this is a failure-event creation classification for one recording transition, not a run composition law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Stateful.lean",
+      "relationship": "Pinned upstream defines ExtractorState.record, Checkpoint.extractedTree and HasEqualRootExtractionDisagreement and proves the empty history has no disagreement. It states no creation classification for one recording step; this submission proves it."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/OnlineInvariant.lean",
+      "relationship": "Pinned upstream proves stability at a common log rules out equal-root disagreement. It does not characterize which recording transitions create the event from an arbitrary prior history; this submission proves that exact iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4437",
+      "relationship": "One appended entry destabilizes recorded Merkle checkpoints iff it resolves a reached unresolved node, merged. Different family: stability loss of existing checkpoints under log growth, not creation of the equal-root disagreement branch by recording a new checkpoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Merkle batch verifier acceptance is exactly its cache execution tree, with deterministic cache replay, merged. Different family: single batch-opening acceptance versus cache contents, not the recording transition of the stateful extractor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4128",
+      "relationship": "Adaptive-prefix stopping potential endpoint exact frontier, merged. Different family: endpoint maxima of a stopping potential, not equal-root disagreement creation."
+    }
+  ],
+  "research_direction": "Summit T1 stateful Merkle multi-extractability: exact equal-root disagreement creation frontier for one checkpoint recording transition",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Stateful.lean",
+        "title": "VCVio CryptoFoundations MerkleTree MultiExtractability Stateful (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the recording transition and the equal-root disagreement event; the exact creation iff is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its Stateful module states no recording-creation classification."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-29 live: research-branch slugs 1159 with no equal-root, stateful or disagreement-creation slug; bricks index zero HasEqualRootExtractionDisagreement and EqualRootExtractionDisagreement hits; GitHub searches HasEqualRootExtractionDisagreement, EqualRootExtractionDisagreement, AcceptedOpeningDisagreement and record checkpoint disagreement zero hits in pq-theory; near prior #4437, #4254 and #4128 merged and distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-equal-root-disagreement-record-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Stateful at VCVio@27feb655) and audit Contribution.t1_merkle_equal_root_disagreement_record_exact_frontier; local assembled lean --trust=0 exit 0 with only propext."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact equal-root disagreement creation frontier for one Merkle checkpoint recording transition: recording creates the equal-root failure branch iff it already held or a previously recorded same-tag, same-root checkpoint extracts a different tree than the new checkpoint, proved by classifying the possible old/new witness pairs in the appended checkpoint history; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The iff classifies creation of the equal-root disagreement branch by a single recording transition from an arbitrary prior history; it does not bound the probability that a same-root conflict occurs, does not treat the accepted-opening or terminal-evolution branches, and makes no concrete signature unforgeability claim."
+}
