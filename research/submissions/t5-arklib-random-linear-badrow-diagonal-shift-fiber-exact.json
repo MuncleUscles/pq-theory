@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact diagonal-shift fiber of pinned ArkLib random-linear badRow - same row iff samples differ by one diagonal shift",
+  "claim": "Exact fiber of the pinned ArkLib random-linear bad-row map: for every length L, additive commutative group F and samples w, w' : Option (Fin L) -> F with no hypotheses, CodingTheory.RandomLinearInternal.badRow w = badRow w' iff there is a single shift c : F with w' none + c = w none and w' (some i) = w (some i) + c for every coordinate i. The bad row u + alpha * 1_L therefore determines the sample exactly up to the one-parameter diagonal shift redundancy.",
+  "novelty": "Fresh dedupe 2026-12-29: GitHub PR search in MuncleUscles/pq-theory for badRow returns 0 PRs in any state, RandomLinearInternal returns only closed #2933 on the pstar saturation frontier (a different object, the Bernoulli parameter, not the row map), and the research slug tree (1181 slugs) has no badrow or random-linear entry. Pinned ArkLib@08dd9464 RandomLinear/Defs defines badRow as fun i => w (some i) + w none and the surrounding files use it in the GLMRSW22 bad-distribution analysis, but no upstream lemma characterizes its fibers. This result adds the exact converse frontier: equality of rows is equivalent to a single diagonal shift of the whole sample, for arbitrary L including L = 0.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ArkLib.Data.CodingTheory.ListDecodability.Bounds.RandomLinear.Defs: ber, pstar, badLaw, badRow, rowOrbit",
+      "relationship": "Upstream defines the bad distribution and its row map u + alpha * 1_L for the random-linear list-decoding lower bound, with no fiber or injectivity-up-to-shift statement for badRow. This result characterizes exactly when two samples yield the same row."
+    },
+    {
+      "reference": "closed pq-theory PR #2933 (random-linear pstar saturation frontier)",
+      "relationship": "Same upstream module but a different object: the Bernoulli parameter pstar and when it is uniform. It does not state anything about badRow or its fibers."
+    },
+    {
+      "reference": "closed pq-theory PRs #1383/#3351 (random-linear list first-moment / optimal-order list decoding)",
+      "relationship": "List-size and first-moment bounds for random linear codes. Different objects from the exact sample-level fiber of the bad-row map characterized here."
+    }
+  ],
+  "research_direction": "Summit T5 ArkLib random-linear list decodability: exact badRow diagonal-shift fiber",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned ArkLib@08dd9464 RandomLinear/Defs (badRow) after fresh dedupe 2026-12-29. Forward: take c = -w' none + w none; coordinatewise row equality then gives w' (some i) = w (some i) + c by right cancellation in the additive group, and w' none + c = w none by associativity, commutativity and neg_add_cancel. Backward: substituting the shifted coordinates and the scalar relation makes both rows equal coordinatewise. No hypotheses on L or the samples; the shift is forced by the scalar coordinate, so the fiber is exactly the diagonal-shift orbit."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-random-linear-badrow-diagonal-shift-fiber-exact.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['ArkLib.Data.CodingTheory.ListDecodability.Bounds.RandomLinear.Defs']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from ArkLib@08dd9464 (badRow verbatim; a minimal AddCommGroup class carrying exactly the additive-group axioms used, since the local toolchain is core Lean only), axioms Quot.sound only; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream ArkLib@08dd9464 definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Sample-level fiber characterization only: no list-size, entropy, or probability bound for random linear codes is claimed. It identifies exactly the redundancy of the bad-row map used in the upstream GLMRSW22 analysis; the list-decoding bounds still rest on the upstream theorems."
+}
