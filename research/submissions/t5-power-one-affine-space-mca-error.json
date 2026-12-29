@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: degree-one power guarantee bounds affine-space MCA error",
+  "claim": "Contribution.power_one_guarantee_affine_space_mca_error_le composes pinned ArkLib@08dd9464 results that upstream never composes (import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.PowerToLine), with no self-defined declaration in the root statement. For a finite field F, an evaluation domain domain : Fin n -> F and parameters k, A and a real budget B, assume the uniform exact degree-one power guarantee: for every pair of received words w : Fin 2 -> Fin n -> F there is an exceptional set of at most B challenges outside which every candidate polynomial Q of degree below k with at least A agreements with the power-batched word ReedSolomon.powerBatchedWord w z (agreement set ReedSolomon.polynomialAgreementSet) has an exact power witness ReedSolomon.HasExactPowerAgreement domain w (RingHom.id F) k z Q. Then in every dimension s and at every radius whose integer agreement threshold ceil(n * (1 - radius)) is at least A, the affine-space mutual correlated agreement error CoreDefinitions.mcaError (CoreDefinitions.AffineSpaceGenerator F s) (ReedSolomon.code domain k) radius is at most min 1 (ENNReal.ofReal (B / (|F| - 1))). The passage from the power guarantee to the line exact-agreement interface is ReedSolomon.lineExactAgreementBound_of_powerAgreement_one, and from that interface to the affine-space error is ReedSolomon.mcaError_affineSpace_le_of_exactAgreement; upstream proves both steps separately but never composes them, and states the probability cap min 1 only for the affine-line error, not the affine-space error, so the cap here is supplied by CoreDefinitions.mcaError_le_one. Hence affine-space MCA consumers that start from a power-batching exact-agreement theorem can cite the bound directly in every dimension, with no loss in budget, threshold or dimension, without re-deriving the line interface or the cap. No sorry/native_decide/bv_decide; axioms propext, Classical.choice, Quot.sound only, verified locally with lean --trust=0 against same-name, same-signature upstream stubs whose declaration names and signatures were read from the pinned upstream sources.",
+  "novelty": "Search 2026-12-29 in MuncleUscles/pq-theory: zero PRs in any state mention lineExactAgreementBound_of_powerAgreement_one, mcaError_affineSpace_le_of_exactAgreement, powerAgreement_one or HasExactPowerAgreement by declaration name; LineExactAgreementBound occurs in one closed PR (#3977, capacity line agreement at gap one collapsing to a base case), which does not transport a power guarantee to the affine-space MCA error. Title searches for power batching with affine space (3 closed PRs: curve extraction, Boolean subset-sum batching, spanning padding) and degree-one power MCA (2 closed PRs: consecutive-monomial line seeds, Frobenius UM line lower bound) contain no such bound; the 24 affine-space MCA title hits are exact-frontier, line-to-flat transfer and zero-evading spectrum statements, none starting from a uniform degree-one exact power guarantee. The bricks index (ethpq.org/bricks.json, generated 2026-12-28T17:49:00Z, 6842 bricks) contains no lineExactAgreementBound_of_powerAgreement_one, mcaError_affineSpace_le_of_exactAgreement, LineExactAgreementBound or powerAgreement_one mention (HasExactPowerAgreement occurs once, AffineSpaceGenerator 24 times, in other statements), and the 1134 credited research-branch submission slugs contain no power-one or line-exact slug; nearest credited slugs affine-space-mca-error-equals-line-exact, t5-rs-power-agreement-higher-dim-frontier and rs-power-batch-sharpness are equality, higher-dimension frontier and sharpness statements, not this bound. Upstream proves the power-to-line and line-to-affine-space steps separately but never composes them into an affine-space MCA error bound.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.lineExactAgreementBound_of_powerAgreement_one (ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/PowerToLine.lean)",
+      "relationship": "Pinned first step: a uniform exact degree-one power guarantee with exceptional budget B yields the line exact-agreement interface LineExactAgreementBound domain k A B. Upstream stops at the line interface."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.mcaError_affineSpace_le_of_exactAgreement (ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/LineToAffine.lean)",
+      "relationship": "Pinned second step: the line exact-agreement interface bounds the affine-space MCA error in every dimension s by B / (|F| - 1) at radii with threshold at least A, without the min 1 cap."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, CoreDefinitions.mcaError_le_one, CoreDefinitions.mcaError and CoreDefinitions.AffineSpaceGenerator (ArkLib/Data/CodingTheory/ProximityGenerator/Basic.lean)",
+      "relationship": "Root anchors and cap: the affine-space MCA error bounded in the conclusion, its generator, and the trivial probability bound 1 supplying the min 1 cap that upstream states only for the affine line."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.HasExactPowerAgreement, ReedSolomon.powerBatchedWord, ReedSolomon.polynomialAgreementSet and ReedSolomon.code (PowerAgreement.lean, Agreement.lean, ReedSolomon.lean)",
+      "relationship": "Root anchors: the exact power witness and power-batched agreement hypothesis, and the Reed-Solomon code whose affine-space MCA error is bounded."
+    },
+    {
+      "reference": "pq-theory PR #3977 (capacity line agreement gap-one frontier), closed; credited slugs affine-space-mca-error-equals-line-exact and t5-rs-power-agreement-higher-dim-frontier",
+      "relationship": "Nearest prior interface work: gap-one line agreement, affine-space/line error equality and higher-dimension power frontier statements, none composing a uniform degree-one power guarantee into the capped affine-space MCA bound; disclosed to distinguish."
+    }
+  ],
+  "research_direction": "T5: degree-one power guarantee composed to capped affine-space MCA error",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-29: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs for lineExactAgreementBound_of_powerAgreement_one, mcaError_affineSpace_le_of_exactAgreement, powerAgreement_one and HasExactPowerAgreement by declaration name, 1 closed for LineExactAgreementBound (#3977, distinguished), and title searches power batching affine space / degree-one power MCA / affine space MCA returned no degree-one power guarantee affine-space bound; bricks index ethpq.org/bricks.json (generated 2026-12-28T17:49:00Z, 6842 bricks) contains no lineExactAgreementBound_of_powerAgreement_one, mcaError_affineSpace_le_of_exactAgreement, LineExactAgreementBound or powerAgreement_one mention; 1134 credited research-branch submission slugs contain no power-one or line-exact slug. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API (PowerToLine.lean, LineToAffine.lean, PowerAgreement.lean, Agreement.lean, ProximityGenerator/Basic.lean), all references fully qualified. Verified locally with Lean 4.36.0 lean --trust=0 against same-name, same-signature upstream stubs, axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering 3926 bytes in the stub."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-power-one-affine-space-mca-error.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-power-one-affine-space-mca-error.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the composition of the pinned ArkLib degree-one power-to-line exact-agreement interface with the line-to-affine-space MCA error bound: proved in Lean 4.36.0 that a uniform exact degree-one power guarantee with exceptional budget B bounds the affine-space MCA error of ReedSolomon.code domain k in every dimension s by min 1 (B / (|F| - 1)) at every radius with agreement threshold at least A, adding the probability cap upstream states only for the affine line."
+  },
+  "limitations": "The bound inherits the upstream hypotheses exactly: the uniform exact degree-one power guarantee for every pair of received words with one exceptional set of at most B challenges, and radii whose integer agreement threshold ceil(n * (1 - radius)) is at least A, so higher batching degrees and radii below the threshold need the upstream statements in their own forms, and the exact affine-space error remains a separate computation. The interface fixed here is the composition itself: a power-batching exact-agreement theorem now bounds CoreDefinitions.mcaError for the affine-space generator directly, ready for affine-space MCA consumers to cite without re-deriving the line interface or the probability cap."
+}
