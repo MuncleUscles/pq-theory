@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The ArkLib NARG adaptive extraction game passes the extractor only in-budget logs: the bound its own module says it does not prove",
+  "claim": "Proves Contribution.adaptiveExtractionGame_congr_of_budget and two companions over the pinned ArkLib@08dd9464. ArkLib/Interactive/NonInteractive/MeasuredSecurity.lean says of itself, at line 37: THIS FILE DOES NOT PROVE THAT THE LOG THE ADAPTIVE GAME PASSES TO THE EXTRACTOR HAS AT MOST Q COUNTED ENTRIES FOR A PROVER WITHIN QUERY BUDGET Q, and names the state-restoration game as the side that does have the bound (srGame_countedQueries_le). The NARG side has it nowhere in the pinned tree. This record supplies it in three parts. (1) narg_countedQueries_le: a one-message adaptive prover with IsQueryBoundP adv.nargProgram counts Q leaves at most Q counted entries in the public log of every run of its flattened program. (2) The selected theorem, the docstring's claim in its faithful game-level form: two straight-line extractors that agree on every log with at most Q counted entries give THE SAME adaptive extraction game, as an equality of OracleComp programs. The game therefore never calls the extractor on an over-budget log, which is the operative content of the missing fact and cannot be read off part (1) alone; the bridge is the library's own adaptiveExtractionGame_eq, which identifies the log passed as log.publicQueries of adv.nargProgram.withQueryLog. (3) knowledgeSoundnessWithResources_charge_le, the one-message counterpart of Verifier.srKnowledgeSoundnessWithResources.charge_le: for a budget monotone in the counted-query count, every completed path of the extractor's program on every log the game passes costs at most budget Q. That turns the cost stated in n, the counted log entries, into a cost in Q, the adversary's query budget, which is what the resource-bounded knowledge-soundness definition was for. The statement names no declaration this record introduces.",
+  "novelty": "The library states the gap against itself and points at the proved sibling, so the fact is wanted and absent rather than merely unformalized. The state-restoration side carries both srGame_countedQueries_le and the charge_le it feeds; the non-interactive side carries neither, and no consumer of countQ_le_of_mem_support_withQueryLog on the NARG path exists at the pin. The congruence form is the part no prose and no sibling gives: a budget bound on a log is an inequality, while the claim that the game never sees an out-of-budget log is an equality between two games, and it is that form a caller needs in order to replace an extractor by a cheaper one that is only defined, or only correct, within budget. No submission in any state on pq-theory, post-quantum-signatures or pq-evm-blueprints names countedQueries, knowledgeSoundnessWithResources, adaptiveExtractionGame, MeasuredSecurity or srGame_countedQueries_le, and the credited corpus mentions none of them.",
+  "prior_art": [
+    {
+      "reference": "ArkLib Interactive/NonInteractive/MeasuredSecurity.lean, the module docstring at line 37",
+      "relationship": "States in terms that the file does not prove the log the adaptive game passes to the extractor has at most Q counted entries for a prover within query budget Q, and names srGame_countedQueries_le as the state-restoration bound that exists. This record proves the missing NARG statement, in the inequality form and in the game-equality form."
+    },
+    {
+      "reference": "ArkLib Interactive/Security/StateRestoration/Measured.lean, srGame_countedQueries_le and Verifier.srKnowledgeSoundnessWithResources.charge_le",
+      "relationship": "The state-restoration counterparts of parts (1) and (3), which the library proves. They are stated for the state-restoration game and its own log, so they do not give the non-interactive statements; they are the evidence that the library formalises this pair where it chooses to, and the shape the one-message versions are built to match."
+    },
+    {
+      "reference": "ArkLib Interactive/NonInteractive/Logged.lean, NARG.adaptiveExtractionGame_eq",
+      "relationship": "Identifies the log the adaptive game passes to the extractor as log.publicQueries of the flattened prover's withQueryLog run. It is the bridge used here and is the reason the public-log bound is the right one; it says nothing about budgets."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4012 and #3867 (both closed)",
+      "relationship": "Query-bound transfer results about the VCVio counting oracle and its predicate bridge, on a different library and the interactive T1 setting. They do not touch ArkLib NARG extraction, its logs or its cost contract."
+    }
+  ],
+  "research_direction": "Whether the same congruence holds for the oracle-verifier compiled game, whose reader carries oracleRoles.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Grepped the pinned ArkLib tree for module docstrings that state a fact the file does not prove, then checked for each whether the named sibling bound exists on the other side and whether any consumer supplies the missing one."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/narg-extractor-log-within-query-budget.json",
+    "reproduce": "Formal Lean over ArkLib at the pinned commit 08dd9464aa25b80202f3877103676d59f24aa013. Build: lake env lean -M 14000 on the artifact source as its only file against a built ArkLib at that commit, importing only Interactive.NonInteractive.Logged, Interactive.NonInteractive.MeasuredSecurity and Interactive.Security.StateRestoration.Measured; exit 0 with an empty log, warnings included, both plainly and wrapped in a fresh namespace. #print axioms on each of the three theorems gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide, no maxHeartbeats; scopes balanced one to one. The selected theorem's statement is 779 characters and holds a single := , the final one before by, with no tactic block and no named argument inside it. The submitted artifact is 4923 bytes, sha256 80bda997b1d47f96535b78bc7d659c3391e0e7f2d91b7c57ca7827a0e1981744."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proof of the query-budget bound on the log the ArkLib NARG adaptive extraction game passes to the extractor, which the module containing that game states it does not prove: the counted-entry inequality, its game-level congruence form, and the resulting cost bound in the query budget rather than in the log length."
+  },
+  "limitations": "Only the one-message, plain-roles setting is treated: the prover is an AdaptiveProver over ProtocolSpec.narg and the reader carries plainRoles, so nothing here covers the oracle-verifier compiled game or any multi-round protocol, and that is the stated research direction. The budget bound is on counted entries of the PUBLIC log, which adaptiveExtractionGame_eq identifies as the log the game passes; the verifier's own decision log is bounded by nothing here. Part (3) assumes the budget is monotone in the counted-query count, an assumption the library's resource definition does not impose, and it is not shown necessary. The congruence is an equality of game programs, not of their output distributions after simulation, and no soundness or knowledge-soundness error bound is improved: the record makes the existing definition's cost statement usable at a query budget, it does not change what that definition proves."
+}
