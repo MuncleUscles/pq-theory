@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Exact falling-factorial avoidance probability for uniform permutations on distinct inputs in VCVio",
+  "claim": "Sharpens VCVio's inequality RandomPermutation.Avoidance.prEvent_misses_le from the independent-draw upper bound ((|alpha| - |C|)/|alpha|)^k to the exact falling-factorial identity Pr[forall a in xs, not C (p a)] = prod_{i < |xs|} (|{y // not C y}| - i) / (|alpha| - i) for every finite type alpha, predicate C, and duplicate-free list xs.",
+  "novelty": "Upgrades upstream Avoidance.prEvent_misses_le to an exact equality capturing the full sampling-without-replacement depletion across all steps i < |xs|, using only baseline VCVio and Mathlib types.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/OracleComp/Constructions/RandomPermutation/Avoidance.lean",
+      "relationship": "Proves only the loose independent-draw inequality ((|alpha| - |C|)/|alpha|)^k; this theorem establishes the exact falling-factorial equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "No credited PR establishes the exact falling-factorial avoidance equality for Equiv.Perm in RandomPermutation.Avoidance."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/OracleComp/Constructions/RandomPermutation/Conditioning.lean",
+      "relationship": "Provides the uniformExtensions_eq_bind_fibers and answerFiberEquivExtended decompositions used in the induction."
+    }
+  ],
+  "research_direction": "Exact finite-population sampling laws for random permutation oracles in VCVio.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/OracleComp/Constructions/RandomPermutation/Avoidance.lean",
+        "title": "VCVio Avoidance.lean",
+        "authors": [
+          "Alexander Hicks"
+        ],
+        "relationship": "Defines the uniform permutation avoidance bound upgraded to an exact falling-factorial equality.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "At each step after conditioning on a consistent miss trace of k distinct outputs, exactly |{y | not C y}| - k of the |alpha| - k remaining outputs still miss C. Expanding prEvent_bind exactly (instead of bounding the fraction from above by |{y | not C y}| / |alpha|) yields the exact hypergeometric falling-factorial product."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/random-permutation-exact-falling-factorial-avoidance.json",
+    "reproduce": "open-agent check research/submissions/random-permutation-exact-falling-factorial-avoidance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x795756554a2D15a8FF4D414160b192462C4453a0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtPermAvoidanceExact.result with 4 private helper lemmas (card_unusedOutputs_eq, prEvent_miss_unused_eq, prEvent_uniformAnswerFiber_eq', prEvent_extensions_misses_eq) and strictly baseline public statement."
+  },
+  "limitations": "Covers non-adaptive distinct input lists xs; adaptive query strategies against uniform permutations with arbitrary target predicates are left for follow-up work."
+}
