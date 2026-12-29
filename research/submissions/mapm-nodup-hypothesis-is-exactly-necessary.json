@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The Nodup hypothesis of VCVio's mapM product law is exactly necessary: a repeated index splits the per-entry draw from the full table",
+  "claim": "Proves EvalDist.MapMNodupNecessary.mapM_uniformBool_evalDistEq_map_mPi_iff_nodup over the pinned VCVio@27feb655. The library's List.mapM_evalDistEq_map_mPi, at IndepProductMeasure.lean line 330, equates running a family along a list with running the full table and reading it off along that list, under two hypotheses: hnd : l.Nodup and hmem : forall i, i in l. This record proves hnd is EXACTLY NECESSARY, and not merely sufficient. For a finite index type and any covering list l, sampling an independent uniform Boolean per entry of l has the same distribution as sampling one uniform table and reading it along l IF AND ONLY IF l.Nodup. The forward direction is the content: if l repeats an index at two positions, the per-entry draw puts positive support on lists that DISAGREE at those positions, whereas reading one table along l can only produce lists that AGREE there, so the two distributions differ. The witness is in-domain and structural, a repeated index rather than a degenerate family, and the covering hypothesis hmem is kept throughout, so necessity is established inside the library's own regime and not by leaving it. The statement names no declaration this record introduces.",
+  "novelty": "The pin states Nodup as a hypothesis and never asks whether it can be dropped; nothing in VCVio proves it necessary for this law or any other enumeration law of the file. No credited pq-theory artifact mentions IndepProductMeasure at all, and no submission in any state on either track names Fintype.mPi together with a Nodup condition. The one adjacent submission, post-quantum-signatures#4953, is an independent-product frontier about support and marginal recovery, a different pair of questions, and it stopped at verification without a merit verdict. The separation proved here is distributional rather than about support: both sides have the same support in the degenerate directions, and it is the agreement constraint along the repeated index that splits them. That is why the counterexample needs a two-position disagreement and not a cardinality argument.",
+  "prior_art": [
+    {
+      "reference": "VCVio EvalDist/IndepProductMeasure.lean, List.mapM_evalDistEq_map_mPi (line 330 at the pin)",
+      "relationship": "The law whose hypothesis is at issue. It assumes both l.Nodup and the covering condition and proves the equality in one direction only. Nothing in the file or its documentation addresses whether Nodup is needed; this record settles that it is, keeping the covering condition."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4953 (closed; Verification stopped, so never judged on merit)",
+      "relationship": "The only neighbouring submission on independent products. It is about the support of the product and recovery of marginals, not about whether the enumeration law's Nodup hypothesis can be dropped, and it carries no merit verdict either way."
+    },
+    {
+      "reference": "VCVio Fin.mOfFn_evalDistEq_map_mPi, the companion enumeration law of the same file",
+      "relationship": "Indexes by Fin n rather than a list, so it has no repetition to rule out and needs no Nodup. It is therefore not an instance of this necessity statement and is untouched by it."
+    }
+  ],
+  "research_direction": "Whether the covering hypothesis is likewise necessary, and whether Boolean draws can be weakened to any non-singleton family.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the enumeration laws of IndepProductMeasure for hypotheses stated without justification, then asked which of them a repeated index would break."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/mapm-nodup-hypothesis-is-exactly-necessary.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779. Build: lake env lean -M 12000 on the artifact source as its only file against a built VCVio at that commit, with the three listed imports restored; exit 0 with an empty log, warnings included, both plainly and wrapped in a fresh namespace. #print axioms on the theorem gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide, no maxHeartbeats, and scopes balanced one to one. The two helper lemmas are private and the checker reports reachableDefinitions []. The submitted artifact is 3789 bytes, sha256 eac93d7c2cb833ffc86dc4f7f161e3e418ce335987eb3dcc9e5d2922d3524fdc."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The necessity direction of the library's Nodup hypothesis for its mapM product law, with the explicit two-position disagreement witness and the proof that reading a single table along a list can never produce it."
+  },
+  "limitations": "The necessity is proved for the uniform Boolean family. Any family with two distinguishable outcomes would do, and nothing here states that generality, so the record does not characterise which families witness the failure. The covering hypothesis is assumed throughout and is not shown necessary; whether it can be dropped is left open. Only the list-indexed law is treated: the companion law over Fin n admits no repetition and so has nothing to prove. The result is about equality of distributions, not about support, which coincides on both sides in the degenerate directions, and it says nothing about the measurability laws of the same file."
+}
