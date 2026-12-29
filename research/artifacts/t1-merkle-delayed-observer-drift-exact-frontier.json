@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.MerkleTree.MultiExtractability.DelayedObservation"
+  ],
+  "source": "namespace Contribution\n\nopen MerkleTreeMultiExtractability\n\ntheorem t1_merkle_delayed_observer_drift_exact_frontier\n    {Cfg Query Address Y : Type} [DecidableEq Address] [DecidableEq Y]\n    {config : Configuration Cfg Address}\n    (view : MerkleTreeExtractor.QueryView Query Address Y)\n    (tr : Transcript Cfg Query Address Y config) :\n    (OpeningOrEqualRootDisagreement view tr.extractorState tr.attempts ∨\n        DelayedObservation.Drift view tr) ↔\n      (DelayedObservation.LateOpeningFailure view tr ∨\n        DelayedObservation.Drift view tr) := by\n  by_cases hdrift : DelayedObservation.Drift view tr\n  · exact iff_of_true (Or.inr hdrift) (Or.inr hdrift)\n  · rw [or_iff_left hdrift, or_iff_left hdrift]\n    exact DelayedObservation.publicFailure_iff_late_of_noDrift view tr hdrift\n\nend Contribution\n",
+  "theorem": "Contribution.t1_merkle_delayed_observer_drift_exact_frontier",
+  "dependencies": []
+}

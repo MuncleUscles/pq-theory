@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: delayed Merkle observer failure equals public failure exactly modulo extraction drift",
+  "claim": "Over the pinned VCVio delayed-observation layer for stateful Merkle multi-extractability (VCVio@27feb655), upstream defines a delayed observer that re-extracts recorded commitment checkpoints from the terminal adversarial log instead of their frozen cumulative logs, together with the extraction-drift event that some recorded checkpoint extracts a different tree at the terminal log. Upstream proves the public opening-or-equal-root failure event agrees with the delayed opening failure event when there is no drift, and bounds the public event by the union of the delayed event and drift, but it does not state the exact boundary between the two observers. This submission proves that exact dichotomy: for every transcript, public failure or drift holds if and only if delayed-observer failure or drift holds. Extraction drift is therefore precisely the obstruction to replacing the frozen-checkpoint failure event by its delayed terminal-log reconstruction: with drift charged on both sides the two security events coincide exactly, and any discrepancy between them is charged to drift and to nothing else. Stated directly over the pinned OpeningOrEqualRootDisagreement, DelayedObservation.LateOpeningFailure and DelayedObservation.Drift declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio MultiExtractability.DelayedObservation module defines atTerminal, LateOpeningFailure and Drift, proves public and delayed failure agree under no drift, and proves the one-sided inclusion of the public event in the delayed event union drift with the resulting probability bound; it states no exact equivalence between the two observers. This submission proves the exact drift dichotomy: public failure or drift iff delayed failure or drift, for every transcript with no stability hypothesis. No merged or open pq-theory PR mentions DelayedObservation, LateOpeningFailure or atTerminal (live GitHub search 2026-12-29, zero hits), no research-branch slug mentions delayed observation or extraction drift (1183 slugs; the only drift slug is a weighted-read constant frontier), and the bricks index has zero DelayedObservation, LateOpeningFailure and atTerminal hits. Distinct from the checkpoint destabilization iff (#4437, merged), which classifies when appending one entry breaks stability of recorded checkpoints rather than when terminal-log reconstruction changes the failure event, from the Merkle batch verifier cache-replay iff (#4254, merged), which characterizes single batch-opening acceptance by cache contents, and from the adaptive-prefix potential endpoint frontier (#4128, merged). The equal-root disagreement recording family (#4518, merit rejected) is not retried: this is a terminal-observation exact boundary for the whole transcript failure event, not a checkpoint recording transition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/DelayedObservation.lean",
+      "relationship": "Pinned upstream defines atTerminal, LateOpeningFailure and Drift, proves agreement under no drift and the one-sided public subset of delayed union drift. It states no exact equivalence; this submission proves public or drift iff delayed or drift."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Game.lean",
+      "relationship": "Pinned upstream defines the transcript, recorded checkpoints, evaluated attempts and the public opening-or-equal-root failure event that the delayed observer reconstructs from the terminal log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4437",
+      "relationship": "One appended entry destabilizes recorded Merkle checkpoints iff it resolves a reached unresolved node, merged. Different family: stability loss under log growth, not the exact boundary between frozen and delayed terminal-log failure observation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Merkle batch verifier acceptance is exactly its cache execution tree, with deterministic cache replay, merged. Different family: single batch-opening acceptance versus cache contents, not delayed observation of the transcript failure event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4518",
+      "relationship": "Recording a checkpoint creates equal-root disagreement iff it conflicts with a recorded same-root checkpoint, merit rejected and not retried. Different family: one recording transition, not terminal-log reconstruction of the whole failure event."
+    }
+  ],
+  "research_direction": "Summit T1 stateful Merkle multi-extractability: exact extraction-drift dichotomy between public failure and delayed terminal-log observation",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/DelayedObservation.lean",
+        "title": "VCVio CryptoFoundations MerkleTree MultiExtractability DelayedObservation (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the delayed observer, late opening failure and extraction drift; the exact drift dichotomy is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its DelayedObservation module states only no-drift agreement and a one-sided union bound, no exact equivalence."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-29 live: research-branch slugs 1183 with no delayed-observation or extraction-drift slug; bricks index zero DelayedObservation, LateOpeningFailure and atTerminal hits; GitHub searches DelayedObservation, LateOpeningFailure, atTerminal checkpoint, delayed observer drift and extraction drift Merkle zero hits in pq-theory; near prior #4437 and #4254 merged and #4518 merit rejected, all distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-delayed-observer-drift-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.DelayedObservation at VCVio@27feb655) and audit Contribution.t1_merkle_delayed_observer_drift_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact extraction-drift dichotomy for delayed observation of stateful Merkle multi-extractability: public opening-or-equal-root failure or drift iff delayed terminal-log opening failure or drift, for every transcript, proved by splitting on the drift event and applying the pinned no-drift agreement in the stable branch; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The iff classifies exactly when delayed terminal-log observation can replace the frozen-checkpoint public failure event, charging extraction drift on both sides; it does not bound the probability of drift or of either failure event, and makes no concrete signature unforgeability claim."
+}
