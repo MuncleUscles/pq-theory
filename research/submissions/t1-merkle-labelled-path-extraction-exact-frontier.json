@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: labelled Merkle path extraction succeeds iff every prescribed check is in the table",
+  "claim": "Over the pinned VCVio labelled-path layer for Merkle extraction (VCVio@27feb655), a labelled opening prescribes, before any query is made, the exact node check at every edge from the root to the leaf plus the leaf check itself: pathLog lists those checks, readPath reads the labelled path back from the partial tree a resolver reconstructs, and upstream proves one direction - if every prescribed check holds in the answer table D and the resolver recovers every table-supported node pair, extraction recovers the exact labelled path and leaf label. Upstream does not state the converse, so the exact boundary of labelled extraction was open. This submission proves the full dichotomy: for a resolver that is sound (every pair it returns is supported by D) and complete (it returns every pair D supports), extraction recovers the prescribed labelled path p together with a leaf label supported by D if and only if every prescribed check in pathLog holds in D. Labelled extraction therefore succeeds exactly on the transcripts whose prescribed checks are all present in the table, and fails as soon as one prescribed check is absent: the prescribed-check set is precisely the obstruction, with no hidden extra condition. Stated directly over the pinned MerkleTreeHashing.readPath, MerkleTreeHashing.pathLog and MerkleTreeExtractor.treeWith declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio MerkleTree.LabelledPath module defines readPath, pathLog, treeLog and PartialTreeConsistent, proves that a present leaf in a consistent tree yields a labelled path whose checks hold, and proves readPath_treeWith_of_checks: if every prescribed check holds in the table and the resolver recovers supported pairs, extraction recovers the path. It states no converse and no exact equivalence. This submission proves the exact frontier in both directions by induction on the leaf index: extraction success (readPath returns p and the extracted leaf label is table-supported) iff every pathLog check holds in D, under a sound and complete resolver. No merged or open pq-theory PR mentions readPath_treeWith_of_checks, PartialTreeConsistent or treeWith_eq_of_eqOn (live GitHub search 2026-12-30, zero hits), no research-branch slug mentions labelled path, readPath or pathLog (1211 slugs), and the bricks index has zero readPath_treeWith hits; its PartialTreeConsistent entry is a root-presence frontier for consistent partial trees, a different family. Distinct from the labelled pathLog injectivity frontier (pq-theory #3418 closed unmerged; post-quantum-signatures #2873 credited), which classifies when pathLog determines root, leaf and path as a function of node-encoding injectivity, not when extraction from a table succeeds; from the Merkle batch verifier cache-replay iff (#4254, merged), which characterizes batch-opening acceptance by cache contents; and from checkpoint destabilization (#4437, merged) and the delayed-observer drift family (#4591, merit rejected, not retried), which concern recorded checkpoints and terminal-log observation rather than prescribed-check extraction. The equal-root disagreement recording family (#4518, merit rejected) is not retried.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/LabelledPath.lean",
+      "relationship": "Pinned upstream defines readPath, pathLog, treeLog and PartialTreeConsistent and proves readPath_treeWith_of_checks, the checks-to-extraction direction under a complete resolver. It states no converse; this submission proves the exact iff under a sound and complete resolver."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Extractor.lean",
+      "relationship": "Pinned upstream defines the generic transcript extractor treeWith, targets and presentLabels that reconstruct the partial tree from which the labelled path is read."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3418",
+      "relationship": "Labelled pathLog determines leaf, root and path iff the node encoding is fiber-injective, closed unmerged. Different family: injectivity of the prescribed-check encoding, not the exact success boundary of extraction from an answer table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Merkle batch verifier acceptance is exactly its cache execution tree, with deterministic cache replay, merged. Different family: batch-opening acceptance versus cache contents, not labelled single-path extraction versus prescribed table checks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4437",
+      "relationship": "One appended entry destabilizes recorded Merkle checkpoints iff it resolves a reached unresolved node, merged. Different family: stability of recorded checkpoints under log growth, not prescribed-check extraction."
+    }
+  ],
+  "research_direction": "Summit T1 Merkle extraction: exact prescribed-check frontier for labelled-path recovery from an answer table",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/LabelledPath.lean",
+        "title": "VCVio CryptoFoundations MerkleTree LabelledPath (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the labelled opening, its prescribed checks and the one-directional extraction theorem; the exact iff is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its LabelledPath module states only the checks-to-extraction direction, no converse or exact equivalence."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-30 live: research-branch slugs 1211 with no labelled-path, readPath or pathLog slug; bricks index zero readPath_treeWith hits and its PartialTreeConsistent entry is a root-presence frontier, distinguished above; GitHub searches readPath_treeWith_of_checks, PartialTreeConsistent, treeWith_eq_of_eqOn and batchOpeningHashQueries zero hits in pq-theory, labelled path Merkle hits only #3418 closed unmerged and salted checkOn titles, all distinguished in prior_art; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-labelled-path-extraction-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.MerkleTree.LabelledPath at VCVio@27feb655) and audit Contribution.t1_merkle_labelled_path_extraction_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact prescribed-check dichotomy for labelled Merkle path extraction: under a sound and complete resolver, readPath recovers the prescribed labelled path with a table-supported leaf label iff every pathLog check holds in the answer table, proved by induction on the leaf index for the extraction-to-checks direction and the pinned upstream theorem for the converse; self-contained Lean proof over the pinned VCVio declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The iff is stated for a resolver that is sound and complete with respect to the answer table D; it does not bound the probability that prescribed checks are present, does not treat unsound or incomplete resolvers, and makes no concrete signature unforgeability claim."
+}
