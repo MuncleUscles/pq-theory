@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact FFT degree-test frontier on a primitive-root domain: for a primitive n-th root of unity omega in a field F (the finite-field FRI/FFT situation F_q with n dividing q-1, n nonzero in F) and 0<k<=n, the high discrete Fourier coefficients sum_i omega^(i*(n-j)) u(omega^i), k<=j<n, of a received word u all vanish iff u agrees on the whole domain {omega^i : i<n} with a Reed-Solomon codeword of degree <k; and when k<n the monomial word x^k passes every high-coefficient test except j=k, where its coefficient is n, and is not a codeword, so no proper subset of the high coefficients decides membership. Proof via exact coefficient extraction (the j-th Fourier coefficient of a degree-<n evaluation word is n times its j-th coefficient) against the degree-<n interpolant.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsFftDegreeTest.fft_degree_test_frontier. Summit T5, degree-test rung on a primitive-root domain. Let omega be a primitive n-th root of unity in a field F (finite-field instantiation F_q with n | q-1, n != 0 in F) and 0 < k <= n. For a received word u, its high discrete Fourier coefficients D_j(u) = sum_{i<n} omega^(i*(n-j)) u(omega^i), k <= j < n, all vanish if and only if u agrees on the whole domain {omega^i : i < n} with a Reed-Solomon codeword p of degree < k. So the FFT degree test decides RS(k) membership on the primitive-root domain exactly, with the degree bound k as the precise threshold: the proof extracts coefficients exactly, D_j of a degree-<n evaluation word being n times its j-th coefficient, applied to the degree-<n interpolant of u. Sharpness: if k < n, the monomial word x^k passes every high-coefficient test except the single coefficient j = k, where D_k = n != 0, and x^k is not a degree-<k codeword on the domain. Hence no proper subset of the high coefficients decides membership: a verifier omitting even one high coefficient accepts a non-codeword passing every coefficient it checks, and the full high-coefficient set is the exact decision frontier.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-fft-degree-test-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-fft-degree-test-frontier.json --lean under Policy v7. Select RsFftDegreeTest.fft_degree_test_frontier: high DFT coefficients vanish iff RS(k) codeword on the primitive-root domain, plus monomial x^k sharpness (passes all high tests except j=k, D_k=n, not a codeword). Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "Stated for a primitive n-th root of unity in a field with n nonzero in the field (finite-field case n | q-1) and 0<k<=n; the domain is the full cyclic domain {omega^i}. Coset domains, additive (characteristic-two) FFT domains, list-decoding radii beyond exact membership, and proximity (rather than exact membership) soundness are not stated here.",
+  "novelty": "FRI folding correlated-agreement results classify bad folding challenges and joint agreement on lifted domains; additive folding results classify the folded pair algebraically; centre-spectrum results classify agreement counts of specific words. None classifies the FFT degree test itself. Here the classified object is the verifier decision: the full set of high DFT coefficients vanishing is equivalent to RS(k) membership on the primitive-root domain, the degree threshold k is exact via coefficient extraction D_j = n * coeff_j against the degree-<n interpolant, and the monomial x^k shows every single high coefficient is necessary (it passes all but j=k and is not a codeword). The consumer is the FFT/FRI degree-test verifier: checking a proper subset of high coefficients is unsound, checking all of them is exact.",
+  "prior_art": [
+    {
+      "reference": "Summit T5.1: Sharp FRI m-to-1 coset-folding correlated agreement and exact (m-1) bad-challenge sets (pq-theory PR 444, credited)",
+      "relationship": "Classifies bad random folding challenges and joint correlated agreement. Here no folding challenge: the deterministic FFT degree-test decision and necessity of every high coefficient are classified."
+    },
+    {
+      "reference": "Summit T5: additive char-2 folding exact - folded pair, degree halving iff, translation defect, coset query recovery (pq-theory PR 4333)",
+      "relationship": "Algebraic decomposition over a linearized folding polynomial in characteristic two. Here multiplicative primitive-root domain in any characteristic not dividing n, and the quantity is the high-DFT-coefficient decision frontier, not a folded pair."
+    },
+    {
+      "reference": "Summit T5: extension-seed MCA frontier (pq-theory PR 3148, credited) and quadratic-curve MCA seed frontier (PR 2951, credited)",
+      "relationship": "Seed/batching forcing for correlated agreement of received words. Here a single word, no seed: exact membership decision by high Fourier coefficients with monomial sharpness."
+    },
+    {
+      "reference": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity (background)",
+      "relationship": "Background on FRI/FFT domains; the exact degree-test decision frontier and per-coefficient necessity are proved here from first principles."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2026-12-29: DFT Reed Solomon codeword coefficients exact 0, discrete Fourier transform Reed Solomon degree test 0, FFT degree test polynomial vanishing coefficients 0, geometric sum evaluation Reed Solomon dual 0, roots of unity evaluation code Fourier spectrum 0, Fourier Reed Solomon 2 (scaling orbit and Boolean batching, distinguished), slug rs-fft-degree-test-frontier 0, theorem fft_degree_test_frontier 0, primitive root domain DFT coefficient vanish codeword 0, high DFT coefficients Reed Solomon 0. Credited pq-theory slugs in local state: cubic/inverse centre spectra, quadratic-curve MCA, extension-seed MCA, Frobenius-orbit MCA. None states the FFT degree-test decision frontier. Frontier.json grep fft/fourier/degree-test: no entry.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Ben-Sasson, Bentov, Horesh, Riabzev"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for FRI/FFT domains.",
+        "reference": "https://eccc.weizmann.ac.il/report/2017/134/",
+        "relationship": "Background on FRI folding over primitive-root domains; the degree-test frontier is proved here from first principles.",
+        "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity"
+      }
+    ]
+  },
+  "research_direction": "T5 FFT degree test: high DFT coefficients vanish iff RS(k) codeword, every coefficient necessary",
+  "schema_version": 3,
+  "title": "Summit T5: FFT degree-test exact frontier - high DFT coefficients vanish iff RS(k) codeword, each necessary (formal)"
+}
