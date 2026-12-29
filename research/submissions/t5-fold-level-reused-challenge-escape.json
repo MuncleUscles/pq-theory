@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: reused challenge escapes a passing affine fold level on at most budget*q challenges, escape sets nested",
+  "claim": "Over pinned ArkLib@08dd9464 (checkAffineFoldLevel, badRelativeAffineFoldChallenges, roundAgreementThreshold), for a level passing checkAffineFoldLevel with the near-pair violation hypothesis of credited #4440, writing E i for round i's escape set: rounds.length=k; the escape sets are nested decreasing (i<=j implies E j subset E i) because thresholds increase and escapes are antitone in the threshold; a challenge escapes at least one round iff it escapes round 0; the union of all rounds' escape sets has cardinality at most budget*q; and for a nonempty level a challenge escapes every round iff it escapes the last round, with that shared-escape set also of cardinality at most budget*q. So one challenge reused across the whole level escapes with budget budget*q, a factor k below the summed fresh-challenge budget k*budget*q of #4440.",
+  "novelty": "Extension/composition of credited #4440, disclosed as a declared dependency (upstream reuse split applies), not an enlargement: #4440 proves per-round budget and the sum k*budget*q and its limitations state no union or shared-challenge result. The new step is threshold monotonicity plus antitonicity of badRelativeAffineFoldChallenges, giving nesting and the exact union/shared characterizations with the k-fold improvement for reused randomness. #4452 treats shared challenges for CWYZ26 folding MCA error, a different error notion; no pq-theory PR states a union/shared law for badRelativeAffineFoldChallenges (scout 2026-12-29: anchor phrase hits only #4440 and its closed predecessor #3898; union/reused/shared/nested phrases 0).",
+  "prior_art": [
+    {
+      "reference": "pq-theory #4440 arklib-affine-fold-level-escape-budget-sum (credited, declared dependency)",
+      "relationship": "Foundation: per-round escape budget budget*q and summed level budget k*budget*q for a passing checkAffineFoldLevel. This record composes it with threshold monotonicity to get nesting and the reused-challenge union/shared law it does not state."
+    },
+    {
+      "reference": "pq-theory #4452 t5-cwyz26-shared-folding-survival (credited)",
+      "relationship": "Shared-challenge multi-round folding MCA error 1-(1-1/q)^(2r) in the CWYZ26 model; different anchor (foldingMcaError) and error notion, cited to distinguish the shared-challenge theme, not used in proof."
+    },
+    {
+      "reference": "ArkLib@08dd9464 RoundCheck.lean and RelativeFold.lean",
+      "relationship": "Pinned definitions checkAffineFoldLevel, roundAgreementThreshold, badRelativeAffineFoldChallenges used unchanged in the statement; antitonicity in the threshold is proved here from the definition."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/MCA: affine fold round-check soundness accounting, fresh vs reused challenge randomness.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Built by composing credited pq-theory #4440 (declared dependency, proof-body use) with monotonicity of the pinned roundAgreementThreshold and antitonicity of badRelativeAffineFoldChallenges read from ArkLib@08dd9464. Collision scout 2026-12-29 over merged+open+closed pq-theory PRs: badRelativeAffineFoldChallenges union/reused challenge fold escape/shared challenge escape level/escape set nested fold/checkAffineFoldLevel union all 0; anchor badRelativeAffineFoldChallenges only #4440 merged and #3898 closed predecessor."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-fold-level-reused-challenge-escape.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-fold-level-reused-challenge-escape.json --lean; local stub gate Lean 4.36 --trust=0 exit 0 (dependency stubbed), hosted verifier checks the real bundle."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4440-955b0032f76b-93239b80c6c5",
+      "use": "Level escape budget: per-round escape card at most budget*q and rounds.length=k for a passing checkAffineFoldLevel, used as the quantitative input to the reused-challenge union law.",
+      "importance": "Credited pq-theory #4440 supplies the per-round budget bound; the new work is threshold monotonicity, nesting, and the union/shared-challenge collapse."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Composed credited #4440 with threshold monotonicity/antitonicity to prove nesting and the union/shared reused-challenge escape law; upstream dependency declared for the reuse split. AI-assisted formalization, scouted and gated before posting."
+  },
+  "limitations": "Same fixed instance across rounds as #4440 (same words, functionals, claim, predicate); a real execution refolds words and changes the claim each round, so this is the reused-challenge law for the level-check model, not a full multi-round protocol soundness theorem. The budget bound is inherited from #4440 and is not shown tight; no MCA error bound is claimed."
+}
