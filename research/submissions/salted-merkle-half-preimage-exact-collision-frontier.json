@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "A fresh salted-Merkle node entry adds exactly 0, 1 or 2 half-preimages, decided by component collisions, for every database (formal)",
+  "claim": "SELECTED THEOREM `PqtSaltedHalfPreimageExact.result`. #4587 (merged 2026-12-29) bounded a fresh insertion into VCVio's SaltedMerkle.halfPreimages by +2, non-node insertions by 0, and a k-database union by twice the total support, and its limitations state verbatim that it bounds cardinality dynamically without tracking answer collisions across distinct node queries, leaving collision-sensitive refinements for follow-up. This package is that refinement, exact on every database and every encoding. (1) Membership is exactly the supported node inputs: u is a half-preimage iff u is a component of some pair c whose node query is answered. (2) Answers never matter: two databases with the same support have identical half-preimage sets, so answer collisions across distinct node queries, and the inserted answer itself, cannot change the set. (3) The static bound is sharpened to twice the number of answered node inputs only; answered non-node queries contribute exactly nothing. (4) A fresh node entry c0 adds exactly the set {c0.1, c0.2}: the new set is insert c0.1 (insert c0.2 (old set)), its size grows by (1 if c0.1 is new) + (1 if c0.2 is new after c0.1), the growth is exactly 2 iff c0.1 != c0.2 and both components are new, and exactly 0 iff both components were already half-preimages; in particular a diagonal pair c0.1 = c0.2 grows the set by at most 1. (5) Over any k databases the union is exactly the components of answered node inputs across all k. Mechanism: the decoder is injective, so membership, support-only dependence and the exact insert identity are read off the supported pairs directly, and exact growth is insert-cardinality accounting against the collision cases. Differentiator: #4587 proves inequalities (at most +2, at most twice the whole support); here every quantity is an equality decided by which components already occur, which is exactly the collision tracking its limitations left open.",
+  "novelty": "Checked live 2026-12-30 in MuncleUscles/pq-theory: the last 400 PR titles contain exactly one halfPreimages record, #4587 (merged 2026-12-29T19:42Z), whose limitations explicitly leave collision-sensitive refinements for follow-up; open salted-Merkle neighbours #4662 (P3 extraction error), #4656 (classical-port separation), #4655 (position binding) and #4639 (extraction flip) target extraction error and binding, not the half-preimage set itself. The pinned VCVio module proves only the static bound by twice the whole support and extraction stability. New here: the exact membership characterisation by supported node pairs, support-only dependence (answers and their collisions are irrelevant), the node-input-only static bound, the exact insert identity with growth exactly 0, 1 or 2 decided by component collisions including the diagonal case, and the exact k-database union characterisation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4587",
+      "relationship": "Merged 2026-12-29: single-insertion increment at most +2, non-node invariance, k-database union bound twice total support. Its limitations state it does not track answer collisions across distinct node queries and leaves collision-sensitive refinements for follow-up; this package proves the exact equalities."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/Salted/HalfPreimage.lean",
+      "relationship": "Pinned definition of SaltedMerkle.halfPreimages, static bound twice the whole support, and extraction stability; no exact growth or support-only characterisation."
+    }
+  ],
+  "research_direction": "T1 salted Merkle extraction (CDHZ ePrint 2025/2166): exact collision-sensitive dynamics of SaltedMerkle.halfPreimages.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4587",
+        "title": "Single-insertion increment (+2 / 0) and multi-database union bound for SaltedMerkle.halfPreimages",
+        "authors": [
+          "an8442780-debug"
+        ],
+        "relationship": "Source of the verbatim collision-tracking limitation this package closes.",
+        "priority_evidence": "Merged 2026-12-29T19:42:44Z; submission salted-merkle-half-preimage-update-step-and-family-bound, limitations leave collision-sensitive refinements for follow-up."
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-30 on fresh merge #4587: its limitation names collision tracking. Reading the pinned definition shows halfPreimages depends only on which node queries are answered, never on answers, so the exact refinement is: membership iff component of an answered node pair, support-only equality, bound twice the answered node inputs alone, exact insert identity for a fresh node entry, growth exactly 0/1/2 iff decided by component collisions (diagonal at most 1), exact k-database union. Not a restatement of #4587's inequalities: every bound becomes an equality with its attainment cases."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-half-preimage-exact-collision-frontier.json",
+    "reproduce": "Run pnp check research/submissions/salted-merkle-half-preimage-exact-collision-frontier.json for static diagnostics; hosted Lean verification of PqtSaltedHalfPreimageExact.result. Local isolated bundle (import of merged #4587) Lean 4.36.0 -DwarningAsError=true clean, zero sorry."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact collision-sensitive frontier for SaltedMerkle.halfPreimages closing #4587's stated limitation."
+  },
+  "limitations": "Exact for the half-preimage set itself; it does not by itself sharpen extraction error probabilities, which also depend on root reachability and answer distributions. The node-input bound 2 per answered pair is still attained only when all components are distinct and new, as component (4) makes precise."
+}
