@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 RS sketch-assisted unique decoding: s-symbol linear sketch iff 2e<=n-k+s, exact",
+  "claim": "Sketch-assisted unique-decoding frontier for Reed-Solomon codes on the T5 ladder, anchored to pinned ReedSolomon.code, ReedSolomon.evalOnPoints and ReedSolomon.interpolate (ArkLib@08dd9464). For length n, dimension 0<k<=n, sketch size s<k and error radius e, call a linear sketch phi:(iota->F)->(Fin s->F) successful if two codewords with equal sketch within e of one received word are equal: (1) if n-k+s<2e, no linear sketch is successful; (2) if 2e<=n-k+s, equality of the top s message coefficients forces uniqueness within radius e; (3) hence an s-symbol linear sketch making radius-e decoding unique exists iff 2e<=n-k+s, so each sketch symbol buys exactly half an error of radius and s=0 recovers the pinned unique-decoding radius; (4) equal top s coefficients cut the difference degree below k-s. Canonical statement 23623 bytes by exact replica of the verifier semantics() render (credited laneA calibration 20589 bytes, both no candidate-defined constants in statement), source 7375 bytes, 5 parts, triviality probe 0/5.",
+  "novelty": "No pinned or credited result states a sketch-versus-radius tradeoff for Reed-Solomon unique decoding. The obstacle is independent of every MCA/epsCa formula: deleting the credited pr-3579 single-output MCA formula and the #4271 tensor-of-lines sandwich leaves it untouched, since no mcaError or epsCa term occurs. Below threshold the obstruction is Singleton-type dimension counting: a sketch plus vanishing on k-s-1 coordinates is k-1 linear conditions on a k-dimensional message space, so a nonzero kernel message of weight at most n-k+s+1 exists and splits into two e-error patterns around one received word. Above threshold the top s coefficients cut the difference of two candidates to degree <k-s, raising its weight above 2e. The iff is new as one frontier.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ReedSolomon.code/evalOnPoints/interpolate, ReedSolomon.uniqueDecodingRadius_RS_eq and agree_lt_of_mem_code (ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure: the code, evaluation and interpolation maps, the s=0 unique-decoding radius (n-k)/2 and the agreement bound. Upstream states no sketch, side-information or coefficient-hint tradeoff."
+    },
+    {
+      "reference": "pq-theory #1496 and #3188 Reed-Solomon errors-and-erasures unique-decoding frontier (merged/credited)",
+      "relationship": "Closest credited unique-decoding boundary: 2e+t<=n-k with t erasures and no sketch. This bundle trades sketch symbols instead of erasures, 2e<=n-k+s for arbitrary linear sketches, which neither states; the erasure-only boundary is the s=0 analogue already credited."
+    },
+    {
+      "reference": "pq-theory #4271 tensor-of-lines MCA sandwich (credited) and pr-3579 single-output MCA formula (credited)",
+      "relationship": "Nearest credited proximity formulas. This bundle contains no mcaError/epsCa term and is not a specialization of either: the mechanism is kernel dimension counting versus top-coefficient degree cutting, and the deletion test leaves the full statement intact."
+    },
+    {
+      "reference": "pq-theory #3449/#3635 coset-sum aggregate sketch, #1849 two-anchor sketch, #1256/#1556 pairwise-difference sketch of RS messages (all closed, unmerged) and #486 Newton divided-difference X^k coefficient (closed, unmerged)",
+      "relationship": "Disclosed sketch/coefficient neighbours: sketch fibre defects and reading one divided-difference coefficient. None bounds a decoding radius or proves the 2e<=n-k+s iff."
+    },
+    {
+      "reference": "pq-theory t5-rs-ood-disambiguation-end-to-end-iopp-soundness (credited) and #1836 wiretap coset pad dimension (closed, unmerged)",
+      "relationship": "Out-of-domain evaluation disambiguation and wiretap pad-dimension leakage are different side-information channels; neither is an arbitrary linear sketch of the received word with an exact radius threshold."
+    }
+  ],
+  "research_direction": "T5 Reed-Solomon proximity: linear sketch versus unique-decoding radius frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin ArkLib@08dd9464 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ReedSolomon.code, ReedSolomon.evalOnPoints, ReedSolomon.interpolate and agree_lt_of_mem_code are the anchors; the sketch tradeoff and fibre count are new.",
+        "title": "ArkLib ReedSolomon code, evaluation and interpolation at 08dd9464"
+      }
+    ],
+    "discovery_basis": "Researched 2026-12-29: credited pq-theory slug list (405 lines) grep sketch/hint/side-information 0 hits; no pq-theory bricks index locally (only bricks-blueprints.txt), bricks gate covered by credited slugs plus GitHub merged search as in credited #4271. GitHub live search repo:MuncleUscles/pq-theory type:pr: 'sketch unique decoding' 0, 'sketch-assisted' 0, 'linear sketch' 1 closed unrelated (#3970), 'side information decoding' 4 closed (incl #2041 erasure tensor, disclosed), 'sketch' 14 closed (coset-sum #3449/#3635, two-anchor #1849, pairwise-difference #1256/#1556, disclosed; none bounds a decoding radius). No open or merged linear-sketch unique-decoding threshold. Slimmed reserve, not claimed. Canonical measured 2026-12-29 by Lean meta replicating pnp-tools-6e34c17 export.py semantics() render exactly (theorem prefix, S-expr app/lambda/forall/let/Sort/max/imax/succ, const full name+universe, bvar, proj, mdata dropped): original let E:=evalOnPoints D form 30483 bytes (part2 alone 11184 from two DFunLike.coe applications carrying the LinearMap type+instFunLike), slimmed by let E:F[X]->(iota->F):=fun p=>evalOnPoints D p to 23623 bytes (<=26000 target, hard limit 32768); same replica on credited laneA tensor-line sandwich gives 20589 bytes. Statement references no candidate-defined declaration (71 distinct constants, all upstream), so no semantic_defs type/value appendices. 5 parts (4 conjuncts, iff counted twice), strong triviality probe (omega/simp/simp_all/decide/rfl/trivial/aesop/tauto/grind plus intros variants) closes 0/5. lean --trust=0 assembled form (Init+spec imports+B_namespace+source+end) verified, axioms propext/Classical.choice/Quot.sound only, source 7375 bytes zero import, no match in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-sketch-unique-decoding-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-sketch-unique-decoding-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the RS linear-sketch unique-decoding exact frontier (impossibility below 2e=n-k+s by kernel dimension counting, top-coefficient sketch above threshold, existence iff, top-coefficient degree cut) for pinned ArkLib. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Sketch is linear with s<k symbols over the same field; no claim for nonlinear sketches, s>=k (where the whole message can be sketched), list size beyond the unique radius, or a classification of all extremal sketches."
+}
