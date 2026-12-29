@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Position binding of the salted Merkle vector commitment: every q-query adversary wins the pinned binding experiment with probability at most q squared over |Y|",
+  "research_direction": "Summit T1 Wave 2: VCVio VectorCommitment/PositionBinding, a security notion the pinned tree defines but bounds for no scheme",
+  "claim": "SaltedBinding.positionBindingAdvantage_le bounds VectorCommitment.positionBindingAdvantage for the library's salted Merkle commitment SaltedMerkle.scheme, at every query encoding and depth d. For every position-binding adversary A, if the whole binding experiment of the scheme against A makes at most q hash-oracle queries (IsQueryBoundP over the right summand), then the probability that A outputs one root with two conflicting partial openings that both pass Check is at most q * (q / |Y|). The statement uses only pinned constants. The proof has three steps, and the artifact ships each as a lemma. First, a deterministic step: on a collision-free table two accepted openings of one root cannot conflict, because SaltedMerkle.extract_binding makes both agree with the single extracted vector. Second, a bridge: a run of Check under the lazily sampled random oracle that accepts leaves every entry of its prescribed log in the oracle's final cache, by induction over the log, and acceptance survives every later extension of the cache. Third, a probability step: a birthday bound for the shared random-oracle runtime, obtained from the fresh-answer master theorem by pairing the collision event with a cache-size conjunct so that a constant per-answer bound applies.",
+  "novelty": "At VCVio@27feb655 the names PositionBindingAdversary, positionBindingExperiment and positionBindingAdvantage occur in VectorCommitment/PositionBinding.lean and, outside the library, only in VCVioTest, where two toy schemes on Unit are checked (a constant scheme has advantage 1, a transparent one 0). No scheme of the library is shown position binding and no advantage is bounded by a collision term. SaltedMerkle ships the deterministic ingredients: extract_binding assumes a collision-free table, and mem_collisionFree_iff ties that table to CacheHasCollision. Nothing connects them to the probability that the experiment's own oracle cache collides. The library's Merkle extractability bounds (MerkleTree/Extractability.lean, MultiExtractability/*) are about a different experiment, the query-parametric NodeQueryModel extractor game, and they say nothing about positionBindingExperiment or SaltedMerkle.scheme. The shipped birthday bounds are for cachingOracle over one specification with a total query budget. The binding experiment instead runs over unifSpec plus the hash oracle under ProbCompRuntime.rom, which counts hash queries only. This is a port of our PR #3373, which was never judged on merit: it stopped at stage 1 because it imported MerkleTree/Unsalted/Defs, a module that is not present at the pin. This record is built against the salted scheme that the pin does ship.",
+  "limitations": "The query budget is a hypothesis on the whole experiment, not on the adversary alone, because the pin has no additive bind rule for IsQueryBoundP. With one, the budget would be the adversary's queries plus the two checks' prescribed logs. The constant is q * q / |Y|, not the tight q * (q - 1) / (2 * |Y|). That is the cost of charging the collision event to a constant per-answer bound. The salts play no role in the bound. Binding comes from collision-freeness of the hash table alone, so the theorem does not use the uniformity of the salts that hiding needs.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/VectorCommitment/PositionBinding.lean (PositionBindingAdversary, positionBindingExperiment, positionBindingAdvantage, positionBindingAdvantage_def)",
+      "relationship": "Pinned definition of the notion bounded here. It cites Chiesa-Yogev Lemma 18.4.1 and bounds the advantage of no scheme."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Salted/Defs.lean and Salted/Extract.lean (scheme, pairs, checkOn, collisionFree, mem_collisionFree_iff, extract, extract_binding)",
+      "relationship": "Pinned scheme and deterministic binding step. extract_binding assumes a collision-free table; this record supplies the probability that the experiment's table has one."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/MerkleTree/Extractability.lean and MerkleTree/MultiExtractability/StrongBound.lean (extractability_rom_bound, anyCheckpointDisagreement_rom_bound_*)",
+      "relationship": "Pinned probabilistic Merkle extractability bounds, for the query-parametric NodeQueryModel extractor experiment. They are adjacent, but they are a different experiment and do not bound positionBindingAdvantage of any VectorCommitment."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/OracleComp/QueryTracking/RandomOracle/FreshAnswer.lean and QueryTracking/Birthday.lean (prEvent_run_le_of_fresh_bound_of_isQueryBoundP, enncard_le_of_mem_support_run_unifFwdImpl_add_randomOracle, card_responses_creating_cacheCollision_le)",
+      "relationship": "Pinned probabilistic machinery. The cache-size conjunct proved here supplies the uniform per-answer bound that the master theorem needs."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #3373 (PowerVANO), position binding of the unsalted Merkle vector commitment",
+      "relationship": "Our own earlier attempt. It stopped at stage 1 because its import MerkleTree/Unsalted/Defs is absent at the pin, so it was never judged on merit. This record ports that proof to the salted scheme the pin ships."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Found that no VCVio scheme has a bounded positionBindingAdvantage. Diagnosed the stage-1 stop of our PR #3373 as an import missing at the pin, and ported the proof onto SaltedMerkle.extract_binding."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found the unbounded position-binding notion, diagnosed why the earlier filing stopped, and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-position-binding.json",
+    "reproduce": "Formal Lean over VCVio@27feb655 with Lean v4.36.0 and Mathlib@fc4f59e5. The artifact is 14877 bytes, sha256 33380c7c0ebcd3507b34a18c1269504d9cfe49caa48e6d3221066c2114346af8. Its Lean source, with the 5 import lines restored, has sha256 83c496c64e5c8186f467b2a72f3dc274348fc1eb85e86d406e4a8989a3fe135b. Build exit 0 with an empty log, including warnings. Axioms are exactly [propext, Classical.choice, Quot.sound]. No sorry, admit or native_decide. Check: pnp check research/submissions/salted-merkle-position-binding.json"
+  }
+}
