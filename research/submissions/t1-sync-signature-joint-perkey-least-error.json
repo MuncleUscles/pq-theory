@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: joint least feasible error of synchronized signatures never exceeds the per-key optimum (formal)",
+  "claim": "Over pinned VCVio@27feb655 SyncSignatureAlg in the canonical ProbComp runtime, composing credited #4459's exact feasible-error frontiers with upstream CompletePerKey.complete: the supremum of joint failure masses (1 - jointSuccessMass over epochs and messages) is at most the supremum of per-generated-key failure masses (1 - successMass over generated key pairs, epochs and messages); the per-key supremum is itself a feasible joint error budget (Complete at that budget); and every per-key feasible budget dominates the joint supremum. Hence the least feasible joint correctness error never exceeds the least feasible per-key error, even though the joint experiment counts key-generation failure that CompletePerKey ignores.",
+  "novelty": "Extension/composition of credited #4459 (325 points, declared dependency, upstream reuse split 80/20 applies), not an enlargement or clone: #4459 classifies the two feasible-error sets separately and its limitations explicitly state it does not relate the per-key and joint suprema. The new step is exactly that comparison, via upstream per-key-to-joint transport in the canonical runtime. Collision scout 2026-12-29 over merged+open+closed pq-theory PRs, plain phrases: 'synchronized signature joint per-key', 'CompletePerKey supremum', 'jointSuccessMass supremum', 'sync signature least feasible error', 'CompletePerKey Complete error budget' all 0 hits; anchor SyncSignatureAlg only credited #4459 merged; jointSuccessMass/successMass phrase searches 0. Nearest open neighbour at posting: own #4625 epoch-restricted completeness frontier (active-epoch restriction, different statement); this record compares joint versus per-key suprema over all epochs, no shared conjunct.",
+  "prior_art": [
+    {
+      "reference": "pq-theory #4459 t1-sync-signature-complete-error-exact-frontier (credited 325, declared dependency)",
+      "relationship": "Foundation: exact feasible-error frontier for both CompletePerKey and Complete, least error attained at each failure-mass supremum. This record composes it with upstream transport to compare the two suprema, the comparison its limitations leave open."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SyncSignatureAlg/Correctness.lean",
+      "relationship": "Pinned upstream: CompletePerKey.complete transports per-key correctness to joint correctness in the canonical ProbComp runtime at the same budget; jointSuccessMass_probComp_eq_lintegral shows the joint experiment averages fixed-key success over key generation."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS synchronized signatures: comparison of joint and per-key least feasible correctness errors.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Composed credited pq-theory #4459 (declared dependency, proof-body use) with pinned VCVio@27feb655 SyncSignatureAlg.CompletePerKey.complete read at the pin. Scout 2026-12-29 as in novelty; pin main 9d0ba3b6 and policy v7 sha256 35337bf5 unchanged, no rotation. Note: three own theory PRs #4541/#4543/#4547 closed proof-invalid 2026-12-29 because dependency references used a wrong theorem name; this record uses the exact reference returned for the credited dependency and a different topic, not a retry of those forms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sync-signature-joint-perkey-least-error.json",
+    "reproduce": "Local hard-stub Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0 (dependency and upstream transport stubbed by exact signature, sorryAx only from stubs); triviality simp/decide/omega/rfl all exit 1; pp.all canonical about 8.1KB non-whitespace; bundler namespace simulation exit 0; hosted verifier checks the real bundle after submit."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4459-f07223720a10-594ba2971e77",
+      "use": "Exact feasible-error frontiers for CompletePerKey and Complete: feasibility iff budget dominates the failure-mass supremum, used to attain the per-key optimum and to read off the joint supremum bound.",
+      "importance": "Credited #4459 supplies both least-feasible-error characterizations; without it the comparison of suprema has no frontier to compose with upstream transport."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Composed credited #4459 frontiers with upstream CompletePerKey.complete to prove the joint-versus-per-key least-error comparison; upstream dependency declared for the reuse split. AI-assisted formalization, scouted and gated before posting."
+  },
+  "limitations": "Canonical ProbComp runtime only: for an arbitrary ProbCompRuntime the per-key-to-joint transport needs separate sampling/generated-key laws upstream, so no comparison is claimed there. The comparison is between the two suprema of the abstract SyncSignatureAlg interface; it does not instantiate leanXMSS, bound adversary advantage, or show the inequality is strict or attained as equality for a concrete scheme. The gap between the suprema (key-generation averaging effect) is not quantified."
+}
