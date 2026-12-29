@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: nodal divisor reconstruction exact frontier - degree budget iff unique quotient-correction pair",
+  "claim": "For the pinned ArkLib@08dd9464 nodal divisor reconstruction, let F be a field, s a finset of anchors v, k a natural, and P a polynomial over F. Then P.degree < k + s.card if and only if there exists a unique pair (q, I) with q.degree < k, I.degree < s.card, P = Lagrange.nodal s v * q + I, and I agreeing with P at every anchor v i for i in s. So the upstream reconstruction degree budget is an exact frontier: every polynomial below the budget has exactly one quotient-correction decomposition at the nodal divisor, the correction is forced to be the anchor interpolant of P, and no decomposition with those budgets exists at or above the budget.",
+  "novelty": "Upstream ArkLib@08dd9464 DivisorReconstruction.lean proves only the one-way facts: degree_nodal_mul_add_lt (a quotient of degree below k and correction below s.card reconstruct below k + s.card) and eval_nodal_mul_add_at_node (the reconstruction takes the correction's values at anchors). It never proves the converse, existence of a decomposition for every polynomial below the budget, uniqueness of the pair, or that the correction must agree with P at the anchors. The new step is this exact frontier as an iff with a unique pair, for arbitrary anchor finsets (anchors need not be distinct) and every k including zero, via division by the monic nodal polynomial. Nearest records are different: cubic-anchor reconstruction (#2941) is the fixed three-anchor fiber law, finite-domain quotient (#4366, credited) is the challenge budget for false vanishing claims, and Lagrange partial-fraction (#4125) is a partial-fraction identity; none gives the nodal quotient-correction bijection. Dedup 2026-12-29: GitHub PR search in MuncleUscles/pq-theory for DivisorReconstruction, degree_mul_add_lt, degree_nodal_mul_add, eval_nodal_mul_add_at_node, divisor reconstruction nodal and nodal divisor returned no relevant hits (cubic anchor #2941 only); slug t5-nodal-divisor-reconstruction-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/Polynomial/DivisorReconstruction.lean: degree_nodal_mul_add_lt, eval_nodal_mul_add_at_node, degree_mul_add_lt",
+      "relationship": "Pinned one-way reconstruction degree bound and anchor values; the iff, existence and uniqueness are proved here."
+    },
+    {
+      "reference": "Mathlib Lagrange.nodal, nodal_monic, degree_nodal, eval_nodal_at_node (pinned Mathlib fc4f59e5)",
+      "relationship": "Nodal divisor is monic of degree s.card and vanishes at anchors; division by it gives the unique pair."
+    },
+    {
+      "reference": "research records #2941 (cubic-anchor reconstruction), #4366 (finite-domain quotient, credited), #4125 (Lagrange partial-fraction)",
+      "relationship": "Nearest reconstruction/quotient records: fixed cubic anchors, vanishing-claim challenge budget, partial fractions; not the general nodal quotient-correction bijection."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: nodal divisor reconstruction, interpolation correction terms and exact degree budgets.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib divisor reconstruction",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (DivisorReconstruction.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list (partition-connected, bivariate factor, geometric affine rank, regular-jet, full-dimension-plus-one, GS HasOrderAt, capacity, certificate-bank, IsRigid, generator, tiny-code, symbol-map, affine Johnson, RS full-rate, CS-deficit, curve-generator) and from live-occupied surfaces found by full PR search including closed (cyclic accumulator existence #3489, polyFold block coefficients #3466, permutation fingerprint #4475, fraction-field roots #3990): DivisorReconstruction and its nodal declarations had zero PR hits and upstream gives only one-way bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-nodal-divisor-reconstruction-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-nodal-divisor-reconstruction-exact-frontier.json; locally the B_test-wrapped assembly (import Init + ArkLib.Data.Polynomial.DivisorReconstruction + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact frontier of pinned nodal divisor reconstruction: the degree budget k + s.card characterizes exactly those polynomials with a unique quotient-correction pair at the nodal divisor, correction agreeing with the polynomial at all anchors."
+  },
+  "limitations": "The decomposition is at the nodal divisor of the given anchors over a field; anchors may repeat, in which case the correction is still unique but anchor values do not determine it by interpolation alone. No claim is made about list-decoding radii or proximity-gap error terms that consume reconstructions."
+}
