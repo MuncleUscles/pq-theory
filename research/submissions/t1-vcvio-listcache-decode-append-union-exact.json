@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact append law of pinned VCVio ListCache.decode - concatenation decodes to left-biased QueryCache union",
+  "claim": "Exact append law of the pinned VCVio association-list oracle cache: for every domain D, answer type R with decidable equality on D, and lists cache1 cache2 of query-answer pairs with no further hypotheses, QueryImpl.ListCache.decode (cache1 ++ cache2) = (decode cache1).union (decode cache2), the left-biased OracleSpec.QueryCache.union. The first binding of each key in the concatenated list is therefore exactly the first list's binding when present and the second list's otherwise.",
+  "novelty": "Fresh dedupe 2026-12-29: GitHub PR search in MuncleUscles/pq-theory for ListCache and ListCache.decode returns 0 PRs in any state, and the research slug tree (1183 slugs) has no listcache, list-cache, decode-append or append-union entry; the evidence index has 0 occurrences of ListCache. Pinned VCVio@27feb655 ListCache defines decode as the first-binding query cache and proves only the nil and cons cases plus the handler projection, with no concatenation law. This result adds the exact composition frontier: decode turns list append into the left-biased cache union, with no hypotheses on either list, repeated keys included.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio.OracleComp.QueryTracking.ListCache: QueryImpl.ListCache.decode, decode_nil, decode_cons, handler, local_projection, adaptive_projection",
+      "relationship": "Upstream defines the association-list cache representation of the lazy random oracle and its one-step and whole-run projections to withCaching, but states no append or union law for decode. This result characterizes exactly how two list caches compose."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio.OracleComp.QueryTracking.Structures: OracleSpec.QueryCache.union, QueryCache.ext, QueryCache.ofFn",
+      "relationship": "Upstream defines the left-biased union of partial answer tables; this result shows decode is a homomorphism from list concatenation onto that union, which upstream does not state."
+    }
+  ],
+  "research_direction": "Summit T1 VCVio lazy random-oracle query cache: exact ListCache.decode append-union composition law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned VCVio@27feb655 ListCache (decode) and Structures (QueryCache.union/ext) after fresh dedupe 2026-12-29. By cache extensionality it suffices to check each query q, where both sides reduce definitionally to the first-binding lookup: the left side is (cache1 ++ cache2).lookup q and the right side is (cache1.lookup q).or (cache2.lookup q), which is exactly the core List.lookup_append law. No hypotheses on the lists; repeated keys are shadowed by the first binding, matching the handler semantics."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-listcache-decode-append-union-exact.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['VCVio.OracleComp.QueryTracking.ListCache', 'VCVio.OracleComp.QueryTracking.Structures']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from VCVio@27feb655 (decode, QueryCache.ofFn/union/ext specialized to a single function oracle, since the local toolchain is core Lean only), axioms propext and Quot.sound; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream VCVio@27feb655 definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Representation-level composition law only: no query bound, collision, preimage or unforgeability bound is claimed. It identifies exactly how association-list caches compose under the first-binding semantics used by the upstream caching handler; the security bounds still rest on the upstream projection and caching theorems."
+}

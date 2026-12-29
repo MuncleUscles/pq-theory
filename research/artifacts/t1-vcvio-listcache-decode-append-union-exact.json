@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.OracleComp.QueryTracking.ListCache",
+    "VCVio.OracleComp.QueryTracking.Structures"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact append law of the association-list oracle cache (T1)\n\nIn pinned VCVio, `QueryImpl.ListCache.decode` reads an association\nlist as the query cache of a single function oracle: the cached\nanswer at a query is its first binding in the list, and later\nbindings of the same key are ignored.  Upstream proves the nil and\ncons cases and that decoding a `handler` run gives the caching\ntransformer run, but states no law for concatenating two caches.\nThis theorem is that exact composition law with no hypotheses:\ndecoding a concatenation is the left-biased union\n`OracleSpec.QueryCache.union` of the decodings, so every binding of\nthe first list shadows bindings of the second list at the same key,\nand keys absent from the first list fall through to the second.\nHence list caches compose exactly as partial answer tables of the\nlazy random oracle, with first-binding priority. -/\nnamespace Contribution\n\ntheorem result : ∀ {D R : Type} [DecidableEq D]\n    (cache₁ cache₂ : List (D × R)),\n    QueryImpl.ListCache.decode (cache₁ ++ cache₂) =\n      (QueryImpl.ListCache.decode cache₁).union\n        (QueryImpl.ListCache.decode cache₂) := by\n  intro D R inst cache₁ cache₂\n  apply OracleSpec.QueryCache.ext\n  intro q\n  change (cache₁ ++ cache₂).lookup q =\n    (cache₁.lookup q).or (cache₂.lookup q)\n  exact List.lookup_append\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
