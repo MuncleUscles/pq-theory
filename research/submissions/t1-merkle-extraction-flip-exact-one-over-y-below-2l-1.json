@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Merkle extraction flip is exactly 1/|Y| for distinct addresses and at most depth/|Y| for any, not the pinned (2L-1)/|Y| (formal)",
+  "claim": "Theorem MerkleFlip.result (imports VCVio.CryptoFoundations.MerkleTree.Instability at the pinned VCVio 27feb655, unchanged; no dependencies) computes the flip probability that upstream's flip_nonExtractingCaches_acceptingCaches_le (Instability.lean lines 293-306) bounds by (2L-1)/|Y|, L the number of leaves. F = QueryCache.flip (nonExtractingCaches ...) (acceptingCaches ...) t is the worst case, over finite collision-free databases with fewer than t entries whose extracted tree does not open the fixed opening (leaf, proof) at position idx under root, and over fresh queries, of the probability that one uniform answer in Y completes the opening's authentication chain in the database (ChainInCache). For every node query model, skeleton, address map, leaf, root, idx, proof and t, with d the depth of idx: (1) F <= d/|Y|, and d < 2L-1, so this is below upstream's bound; (2) if the address map is injective, F = 1/|Y| when 1 <= d <= t and d <= |Y|+1, and F = 0 otherwise.\n\nMeaning: upstream counts every label that extraction reaches from the root. In a collision-free database the cached chain from the root down is unique, so a fresh answer completes the opening only by equalling that chain's label at a level whose address is the fresh query's: one value when addresses are distinct, at most d values in general. 1/|Y| is attained by a database holding the chain's lower d-1 levels, the top query fresh.\n\nSummit T1: the sharp constant of a classical flip probability of Merkle extraction (Chiesa-Manohar-Spooner 2019, Definition 5.4), the quantity from which compressed-oracle instability bounds are built.",
+  "novelty": "New in this bundle:\n1. The exact flip probability for injective address maps: 1/|Y| or 0, with the exact conditions on the depth, the cutoff t and |Y|. Upstream gives only the upper bound (2L-1)/|Y| and no lower bound for general depth.\n2. The bound d/|Y| for every address map, from the uniqueness of the cached top-down chain in a collision-free database; upstream's argument ends in the list of all extracted labels.\n3. The attaining database, and the vanishing cases: a completing answer needs d-1 old entries with distinct answers.\nReused by name: upstream not_openingDisagrees_of_chainInCache (no source database holds a complete chain), updateProb_eq_card_div, flip_le_iff, updateProb_le_flip, chainInCache_mono and le_cacheQuery. Upstream's test file checks one depth-1 database with probability 1/4. Credited #3872 (another account) proves that a closed collision-free cache lies in exactly one of the two sets and says it \"proves no flip-probability bound\"; credited #2955 (another account) proves that a cache chain determines its root, bottom-up. Neither is used. Our credited #4373 bounds a different quantity in another module (the salted Merkle online error); nothing is shared.",
+  "limitations": "As in upstream's theorem, the opening, position and root are fixed before the supremum; this is not a bound for a change of the extracted tree. The exact value is proved for injective address maps only; for other maps only the bound d/|Y| is proved, and the exact value can exceed 1/|Y| (a brute force with one address for all nodes reaches d/|Y| at depths 2 and 3 with |Y| = 3; not in Lean). Answers are uniform on a finite Y, as upstream assumes. No quantum statement, extraction game or scheme appears.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Instability.lean#L293-L306",
+      "relationship": "Upstream flip_nonExtractingCaches_acceptingCaches_le, the bound (2L-1)/|Y| on the flip probability computed here; its two sets are used unchanged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/Instability.lean#L194-L206",
+      "relationship": "Upstream acceptingCaches and nonExtractingCaches, the target and source sets of the flip; stated over the pinned definitions unchanged."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/ExtractionKernel.lean#L74-L88",
+      "relationship": "Upstream ChainInCache, the cached authentication chain whose completion by one fresh answer is counted here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/Instability/Basic.lean#L195-L197",
+      "relationship": "Upstream QueryCache.flip (Chiesa-Manohar-Spooner Definition 5.4): the supremum over databases with fewer than t entries and fresh queries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3872",
+      "relationship": "Credited PR #3872 (another account): the two cache sets partition closed collision-free caches; it proves no flip-probability bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2955",
+      "relationship": "Credited PR #2955 (another account): a cache chain determines its root and distinct leaves give a collision; bottom-up, not used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4373",
+      "relationship": "Our credited PR #4373: the salted Merkle P2 online error in Salted modules, a different module and quantity; nothing shared."
+    }
+  ],
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa61c1b753b6Fd9542790f8991fF8f8a93d56173b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "pyggie, with Claude Opus agents: the statement, the proof and the Lean formalization."
+  },
+  "research_direction": "Summit T1 (QROM): exact constants of the pinned Merkle extraction instability bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "On 2026-12-29 searched the 1,191 credited pq-theory records and their sources, and PRs of every state up to #4635, for acceptingCaches, nonExtractingCaches, flip_nonExtractingCaches, ChainInCache and Merkle instability: no flip bound below (2L-1)/|Y|. The exact value was found with a plain-Python model of ChainInCache, exhaustive for depth <= 4 and |Y| <= 3."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-extraction-flip-exact-one-over-y-below-2l-1.json",
+    "reproduce": "pnp check research/submissions/t1-merkle-extraction-flip-exact-one-over-y-below-2l-1.json --lean"
+  }
+}
