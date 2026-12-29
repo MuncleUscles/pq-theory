@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: large prime-field Reed-Solomon lists rule out list decodability",
+  "claim": "Contribution.rs_large_prime_not_list_decodable composes pinned ArkLib@08dd9464 results that upstream never composes (import ArkLib.Data.CodingTheory.ListDecodability.Bounds.ReedSolomon), with no self-defined declaration in the root statement. For 0 < alpha < 1 and 0 < beta < 1, upstream CodingTheory.rs_lambda_large_prime gives a constant c > 0 and a threshold p0 such that for every prime p >= p0 and every index type iota and field F with |F| = |iota| = p, some evaluation domain domain : iota -> F and some word w have more than c * p ^ (p ^ alpha * beta / 2) codewords of ReedSolomon.code domain (floor (p ^ alpha)) within relative radius 1 - ((1 - beta) / alpha) * p ^ (alpha - 1) of w, counted by Code.closeCodewordsRel. This theorem states the consequence list-decoding consumers cite: for that same domain, at every radius delta' at least 1 - ((1 - beta) / alpha) * p ^ (alpha - 1), the code is not Code.IsListDecodable with any natural list bound L at most c * p ^ (p ^ alpha * beta / 2). The passage from the point list to the maximised list size is Code.encard_closeCodewordsRel_le_Lambda, the passage to larger radii is Code.Lambda_mono, list decodability at a natural bound is identified with a Code.Lambda bound by Code.isListDecodable_natCast_iff, and Set.ncard_le_encard converts the upstream real cardinality bound, so there is no loss in the constant, the threshold or the radius. Here alpha enters the dimension floor (p ^ alpha), the radius through p ^ (alpha - 1) and the separation exponent through p ^ alpha * beta / 2, while beta enters only the radius coefficient (1 - beta) / alpha and that exponent, exactly as upstream.",
+  "novelty": "Search 2026-12-29 in MuncleUscles/pq-theory: zero PRs in any state mention rs_lambda_large_prime or GHSZ02 by name; title searches for large prime Reed-Solomon list (17 closed PRs) and prime field list size separation (6 closed PRs) return exact-list and separation statements for specific constructions, none stating non-list-decodability at every larger radius from the prime-field separation bound. The bricks index (ethpq.org/bricks.json, generated 2026-12-29T02:06:52Z, 6958 bricks) contains no rs_lambda_large_prime, large-prime or IsListDecodable mention (closeCodewordsRel occurs 13 times in other statements), and the 1171 credited research-branch submission slugs contain no large-prime or list-decodable slug. Upstream states the separation only as a point-list cardinality at one word and one radius and never converts it to Code.IsListDecodable or transports it to larger radii.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, CodingTheory.rs_lambda_large_prime (ArkLib/Data/CodingTheory/ListDecodability/Bounds/ReedSolomon.lean)",
+      "relationship": "Pinned input: the prime-field separation point-list lower bound c * p ^ (p ^ alpha * beta / 2) at radius 1 - ((1 - beta) / alpha) * p ^ (alpha - 1) for ReedSolomon.code domain (floor (p ^ alpha)). This submission converts it to non-list-decodability at every larger radius, which upstream does not state."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, Code.encard_closeCodewordsRel_le_Lambda, Code.Lambda_mono and Code.isListDecodable_natCast_iff (ArkLib/Data/CodingTheory/ListDecodability.lean)",
+      "relationship": "Pinned interface lemmas: a point list is bounded by Code.Lambda, Lambda is monotone in the radius, and list decodability at a natural bound is a Lambda bound. Upstream never applies them to the prime-field separation."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.code and Code.IsListDecodable (ReedSolomon.lean, ListDecodability.lean)",
+      "relationship": "Root anchors: the Reed-Solomon code whose list decodability is ruled out, and the list-decodability predicate in the conclusion."
+    }
+  ],
+  "research_direction": "T5: prime-field Reed-Solomon separation as non-list-decodability at all larger radii",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-29: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs for rs_lambda_large_prime and GHSZ02, and title searches large prime Reed-Solomon list / prime field list size separation returned only closed exact-list and separation statements for specific constructions; bricks index ethpq.org/bricks.json (generated 2026-12-29T02:06:52Z, 6958 bricks) contains no rs_lambda_large_prime, large-prime or IsListDecodable mention; 1171 credited research-branch submission slugs contain no large-prime or list-decodable slug. Anchor declarations read at ArkLib@08dd9464 via the GitHub contents API (ListDecodability/Bounds/ReedSolomon.lean, ListDecodability.lean, ReedSolomon.lean), all references fully qualified, alpha and beta checked in their upstream parameter positions. Verified locally with Lean 4.36.0 lean --trust=0 against same-name, same-signature upstream stubs, axioms propext, Classical.choice, Quot.sound only, pp.all statement rendering 8266 bytes in the stub."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-large-prime-not-list-decodable.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-large-prime-not-list-decodable.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the conversion of the pinned ArkLib prime-field Reed-Solomon separation into non-list-decodability: proved in Lean 4.36.0 that for 0 < alpha < 1 and 0 < beta < 1 there are c > 0 and p0 such that for every prime p >= p0 and |F| = |iota| = p, some evaluation domain has ReedSolomon.code domain (floor (p ^ alpha)) not Code.IsListDecodable at any radius at least 1 - ((1 - beta) / alpha) * p ^ (alpha - 1) with any natural list bound L at most c * p ^ (p ^ alpha * beta / 2), via Code.encard_closeCodewordsRel_le_Lambda, Code.Lambda_mono, Code.isListDecodable_natCast_iff and Set.ncard_le_encard."
+  },
+  "limitations": "The statement inherits the upstream regime exactly: 0 < alpha < 1, 0 < beta < 1, primes p at least the upstream threshold p0, |F| = |iota| = p, dimension floor (p ^ alpha), and radii at least 1 - ((1 - beta) / alpha) * p ^ (alpha - 1); the domain is the one supplied by the separation bound, and no list bound larger than c * p ^ (p ^ alpha * beta / 2) is ruled out. The interface fixed here is the conversion itself: a prime-field point-list separation now bounds Code.IsListDecodable directly, ready for list-decoding consumers to cite without re-deriving the Lambda, radius-monotonicity or cardinality steps."
+}
