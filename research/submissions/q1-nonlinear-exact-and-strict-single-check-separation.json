@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the linearity hypothesis behind the exact q1 is necessary, with the exact q1 of a threshold budget and the strict single-check gap",
+  "claim": "Proves NonlinearQ1Separation.exists_nonlinear_q1_exact_and_strict_separation over the pinned VCVio@27feb655 (VectorCommitment, NonadaptiveCheck, qVC and Quantum.q1 as the pin defines them; the statement names no declaration this record introduces). The subject is the LINEARITY hypothesis under which the exact value of the Theorem 8.4 query count q1 is known. For all k, qs and c it exhibits k vector commitments with nonadaptive checks whose budget is the threshold qVC v = if 0 < v then c else 0, which is monotone and log-bounding as the pin requires and is NOT linear in the number of opened positions, and proves q1 chk qs = min k qs * c exactly. On that budget, for 2 <= k, 2 <= qs and 1 <= c, the budget is demonstrably nonlinear, qVC 2 is not 2 * qVC 1, and EVERY split that concentrates on a single check contributes STRICTLY less than q1 chk qs, so the maximum is not spent at one check. When in addition k < qs it prices the two one-sided estimates exactly: the per-check supremum is strictly below q1, q1 is strictly below qs times the single-position supremum, and the second gap is exactly (qs - k) * c. The linearity hypothesis is therefore not a convenience of the proof: dropped, the single-check conclusion fails for every admissible k, qs and c at once, with the witness supplied rather than asserted to exist.",
+  "novelty": "The pin requires qVC only to be monotone and log-bounding, and proves no value of q1 for any budget. The exact value is known in the credited corpus only for budgets LINEAR in the number of opened positions, where the maximum is spent at a single check; that record states as its own limitation that for a general budget the maximum need not be spent at a single check and that it says nothing about it. This record is the complementary necessity statement, not a further case of the same computation: it fixes a nonlinear budget, computes q1 there, and proves the single-check conclusion fails STRICTLY, for every admissible parameter rather than at one instance. The threshold budget also makes both one-sided estimates computable and prices the slack as (qs - k) * c, which no submission in any state does. Zero submissions name a nonlinear or threshold check budget; the two that name qVC are the linear exact value and a closed criticism of the q1 definition itself, neither of which evaluates q1 on a nonlinear budget.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#4507 (merged, credited; submitted from this same wallet)",
+      "relationship": "Proves the exact value of q1 for budgets linear in the number of opened positions and states as its limitation that for a general budget the maximum need not be spent at a single check and that it says nothing about it. This record is a new necessity theorem about that hypothesis, not a further instalment of that computation: it exhibits a nonlinear budget, computes q1 on it, and proves the single-check conclusion fails strictly. #4507 is used only as the statement whose hypothesis is at issue; nothing in it is reproved."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3066 (closed, no verdict comment on the pull request)",
+      "relationship": "The only other submission naming qVC and NonadaptiveCheck. It argues that q1 is inflated without bound by splits exceeding the vector lengths, a criticism of the definition, and computes no value of q1 for any budget. Screened and distinguished; because it carries no verdict, it settles nothing about this subject either way."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4315 (merged, credited)",
+      "relationship": "Names NonadaptiveCheck while proving an exact per-oracle-query P3 extraction lower bound. It does not evaluate q1 and places no condition on the shape of the check budget."
+    },
+    {
+      "reference": "VCVio Quantum/VC/Conditions.lean, Quantum.q1 and NonadaptiveCheck.qVC",
+      "relationship": "Defines the query count and the budget interface. qVC is required monotone and log-bounding only, so a threshold budget is admissible; the pin evaluates q1 for no budget at all, which is why both the value and the separation here are new against the library."
+    }
+  ],
+  "research_direction": "Whether q2 is likewise insensitive to the shape of the budget, or has its own linearity threshold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the hypothesis under which the exact q1 is known, then looked for an admissible budget violating it as sharply as the interface allows, which is a threshold paying a constant on any query."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/q1-nonlinear-exact-and-strict-single-check-separation.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779. Build: lake env lean -M 12000 on the artifact source as its only file against a built VCVio at that commit, importing only VCVio.Quantum.VC.Conditions; exit 0 with an empty log, warnings included, both plainly and wrapped in a fresh namespace. #print axioms on the theorem gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide. The statement holds a single := , the final one before by, and contains no tactic block, so it elaborates to no auxiliary proof definition; the checker reports reachableDefinitions []. The submitted artifact is 8991 bytes, sha256 ea22db8dbb60d5e0b9fc7db564f5796ccd79a4b208522dda946831d127f15475; its embedded Lean source is 8619 bytes, sha256 c889917060072c9931a07d329a6b98e706a4afc29be2f381f145a013ef1ba2a5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The threshold check budget admissible under the pin's interface, the exact value min k qs times c of q1 on it, the strict failure of every single-check split, and the exact slack (qs - k) times c between q1 and the per-position estimate."
+  },
+  "limitations": "The nonlinear budget is one family, a threshold paying a constant on any query, so the record shows that linearity cannot be dropped and does not characterise which budgets keep the single-check conclusion. The exact value min k qs * c is particular to that family; no formula is given for an arbitrary monotone log-bounding qVC. The strict separations need 2 <= k, 2 <= qs and 1 <= c, and the two-sided pricing additionally needs k < qs; outside those ranges nothing is claimed. The record compares q1 with the figures substituted for it and does not restate any security theorem with the exact value, so the pin's error bounds remain as proved. Nothing here is a claim about the extractability of any commitment, and the companion count q2 is untouched."
+}
