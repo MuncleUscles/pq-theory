@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: tuple-list nonempty threshold exact frontier - every received word has a degree-d tuple agreeing in a places iff a <= d+1 and a <= n",
+  "claim": "For the pinned ArkLib@08dd9464 ReedSolomon.tupleList over a finite field F, with domain embedding coordinates iota into F, a nonempty finite row type kappa, agreement threshold a and degree bound d: every received interleaved word w has a nonempty tuple list (tuples of polynomials of degree at most d agreeing with w in at least a coordinates) if and only if a <= d + 1 and a <= |iota|. Attainment at the boundary is row-wise Lagrange interpolation on any a coordinates; past it the word whose distinguished row is x^(d+1) on the domain has an empty list, since a degree-at-most-d polynomial agreeing with X^(d+1) in more than d+1 domain points would equal it.",
+  "novelty": "Upstream ArkLib@08dd9464 TupleList.lean defines tupleList/pairList and proves only membership and the pairwise-Johnson bound for pairList; it never states when the tuple list is guaranteed nonempty. The new step is this exact threshold: the universal-nonemptiness frontier is exactly a <= d+1 together with a <= n, with interpolation attaining the boundary and the X^(d+1) word witnessing emptiness one step past it. Nearest records disclosed: closePolynomialSet boundary/finiteness thresholds (closed PRs #2381/#3135, single polynomial degree<k, not tuples degree<=d), sample-incidence exactness at minAgreement=k (#2965), interleaved agreement-list sample-incidence bound (#2411), evalTuple separation/collision (#2785/#2703). Dedup 2026-12-29: GitHub PR search in MuncleUscles/pq-theory for tupleList pairList returned 0 hits; slug t5-tuple-list-nonempty-threshold-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 Data/CodingTheory/ReedSolomon/ListDecodability/TupleList.lean: tupleList, mem_tupleList, card_pairList_le_pairwiseJohnson",
+      "relationship": "Pinned tuple-list definition and membership; the exact nonempty threshold is proved here."
+    },
+    {
+      "reference": "ArkLib@08dd9464 Data/Polynomial/PointCollision.lean: Polynomial.evalTuple, evalTuple_apply",
+      "relationship": "Pinned tuple evaluation used in the agreement count."
+    },
+    {
+      "reference": "Mathlib Lagrange.interpolate, eval_interpolate_at_node, degree_interpolate_le",
+      "relationship": "Interpolation attaining the boundary a = d+1."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: interleaved/tuple list decoding and exact agreement thresholds.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib tuple lists of polynomial tuples",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (TupleList.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 6e34c17741299fb0226976b187af38eb8cc6bcf1."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted list (partition-connected, bivariate factor, geometric affine rank, regular-jet, full-dimension-plus-one, GS HasOrderAt, capacity, certificate-bank, IsRigid, generator/tiny-code/symbol-map/affine Johnson/RS full-rate/CS-deficit/curve-generator) and from live-occupied surfaces found by full PR search including closed (closePolynomialSet thresholds #2381/#3135, Berlekamp-Welch specification #2285/#2584, sample-incidence sharpness #2887/#2965, pairwise Johnson #2439, Lambda radius quantization #2280): tupleList/pairList had zero PR hits and upstream gives no nonempty threshold."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-tuple-list-nonempty-threshold-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-tuple-list-nonempty-threshold-exact-frontier.json; locally the B_test-wrapped assembly (import Init + TupleList + Mathlib.LinearAlgebra.Lagrange + namespace B_test + source) compiles under Lean 4.36.0 against ArkLib@08dd9464 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact nonempty threshold for the pinned Reed-Solomon tuple list: universal nonemptiness over all received words holds iff a <= d+1 and a <= n, by Lagrange interpolation at the boundary and the X^(d+1) extremal word past it."
+  },
+  "limitations": "The row type is nonempty (with no rows the unique empty tuple agrees everywhere, so only a <= n matters) and the field is finite as tupleList requires; for a specific received word the list can be nonempty well past a = d+1, the threshold is for the guarantee over all received words."
+}
