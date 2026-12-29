@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: both Cauchy-Schwarz history-event hybrid bounds of #4540 are attained exactly, closing its stated tightness limitation",
+  "claim": "Credited pq-theory#4540 proves two upper bounds for VCVio's weighted quantum history-event hybrid (VCVio.Quantum.Comp.HistoryEventHybrid): the per-rank root bound sqrt(mass s1) <= sqrt(mass s0) + sum_{n < q} sqrt(delta n), and the Cauchy-Schwarz total sqrt(mass s1) <= sqrt(mass s0) + sqrt(q * Delta). It states as its limitation that it does not \"prove matching tightness of the Cauchy-Schwarz step\". This record proves that tightness. For every q and every eps with 0 <= eps and q * eps <= 1, it exhibits a spec, local signature, interpretation, substate, two instruments s0 and s1 with Kraus matrices U and W agreeing off the selected port, an accept predicate, a computation with IsQueryBoundAt port q, and a density matrix rho, for which the per-rank weights are exactly delta n = ofReal (eps ^ 2), the budget is exactly Delta = sum_{n < q} delta n, the two history-event masses are bound as m1 and m0, pinned by hypotheses to the library's historyEventMass for s1 and s0, with m1 = 1 and m0 = ofReal ((1 - q * eps) ^ 2), and BOTH of #4540's bounds hold with EQUALITY, together with the Cauchy-Schwarz step itself: sum_{n < q} (delta n) ^ (1/2) = (q * Delta) ^ (1/2). So neither bound can be improved as stated, and the Cauchy-Schwarz relaxation from the per-rank sum to sqrt(q * Delta) loses nothing on this family. The witness is non-degenerate for eps > 0: U and W differ on the selected port and the two masses differ.",
+  "novelty": "VCVio proves no equality case for this hybrid, and the only credited submission touching historyEventMass, rankKrausWeight or HistoryEventHybrid is #4540 itself, which is the record whose stated limitation this closes; its two conclusions are inequalities and the module contains no attainment result. Tightness here is not a corollary of the bound: the per-rank sum and sqrt(q * Delta) coincide only when the per-rank weights are equal, and attaining the root bound additionally forces the instrument difference to be rank-one and aligned at every rank, so the witness has to be built rather than instantiated. It is constructed explicitly: a one-dimensional register where the selected port applies the scalar 1 - k * eps at rank k, which makes every rank weight exactly eps ^ 2 and the surviving mass exactly (1 - q * eps) ^ 2. Closing the stated limitation of a credited record is the register #4516 was credited in against #4358. It is not the register of closed #3716, a Cauchy-Schwarz deficit frontier rejected on merit, which is about agreement subfamilies in ArkLib and not about this hybrid.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#4540 (merged, credited)",
+      "relationship": "Proves the per-rank root bound and the Cauchy-Schwarz total as upper bounds and states as its limitation that it does not prove matching tightness of the Cauchy-Schwarz step. This record proves exactly that, for both of its bounds and for the Cauchy-Schwarz step itself. Its theorem is used as stated and is neither reproved nor modified."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4516 (merged, credited)",
+      "relationship": "Credited for closing the stated limitation of credited #4358. Cited as the precedent for the genre, not for any mathematical content."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3716 (closed, rejected on merit)",
+      "relationship": "A Cauchy-Schwarz deficit exact frontier, rejected on merit. Screened and distinguished: it concerns agreement subfamilies and codeword distance in ArkLib, not the quantum history-event hybrid, and it sharpens no named limitation."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3398 and #3358 (closed)",
+      "relationship": "The other submissions naming history hybrids or HistoryEventHybrid. #3398 was closed by the open-submission cap and not judged on merit; neither states an attainment or equality result for this hybrid."
+    },
+    {
+      "reference": "VCVio Quantum/Comp/HistoryEventHybrid.lean",
+      "relationship": "Defines historyEventMass, rankKrausWeight and the hybrid machinery. The pin contains no equality case for the hybrid bound, so the attainment is new against the library as well as against the corpus."
+    }
+  ],
+  "research_direction": "Whether tightness survives a non-uniform per-rank budget, where the Cauchy-Schwarz step is strict.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the limitations field of credited #4540 against the pinned module, then built a one-dimensional witness making every rank weight equal so that the Cauchy-Schwarz step is an identity."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/history-event-cauchy-schwarz-step-attained-exactly.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779. Build: lake env lean -M 12000 on the artifact source as its only file against a built VCVio at that commit, importing only VCVio.Quantum.Comp.HistoryEventHybrid; exit 0 with an empty log, warnings included, in about 8 seconds, both plainly and wrapped in a fresh namespace. #print axioms on the theorem gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide. The statement contains no assignment before its final := by. The submitted artifact is 22128 bytes, sha256 cbe165c1b485e529e4f9b471bd439b2bbfae4191bbc2b37acce19ec2542c21fc; its embedded Lean source is 21486 bytes, sha256 24ea276c4ed024837b4132a71b3647a685eff8d464860640db7251eab22dd6cd."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The one-dimensional witness making every per-rank Kraus weight equal, the exact values of both history-event masses, equality in the per-rank root bound and in the Cauchy-Schwarz total, and the identity of the Cauchy-Schwarz step itself."
+  },
+  "limitations": "The witness is a single-key instance: #4540's bounds are stated for a weighted family over a key type K, and this record attains them at one key, which is the case K a singleton with unit weight. Attainment at one key does show the general bound cannot be improved, but the record does not exhibit a weighted family with several keys at equality. The per-rank budget is uniform, delta n = eps ^ 2 for every n, which is precisely the case where the Cauchy-Schwarz step is an identity; for a non-uniform budget the step is strict and tightness is not claimed. The witness is non-degenerate only for eps > 0: at eps = 0 both masses are 1 and every conjunct is trivial. The construction uses a one-dimensional register, so it shows the bound is tight as an inequality between the stated quantities and says nothing about how much the hybrid loses on a cryptographically interesting instrument."
+}
