@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: extension codes inherit the base code erasure and unique-decoding budgets",
+  "claim": "Contribution.extension_code_erasure_unique_decoding composes pinned ArkLib@08dd9464 results that upstream never composes (imports ArkLib.Data.CodingTheory.ExtensionCodes, ArkLib.Data.CodingTheory.Erasure, ArkLib.Data.CodingTheory.Basic.DecodingRadius), with no self-defined declaration in the root statement. For every presentation P of a field extension B to F and every B-linear base code C_B, two extension codewords consistent with the same partially erased word over F are equal whenever the number of erasures is below Code.minDist C_B, and two extension codewords within Code.uniqueDecodingRadius C_B of a received word over F coincide. Upstream CodingTheory.minDist_extensionCode gives only equality of minimum distances; the erasure and unique-decoding budgets of the extension code stated in base-code parameters, which is what an extension-field decoder cites, are not stated upstream.",
+  "novelty": "Search 2026-12-30 in MuncleUscles/pq-theory: zero PRs in any state mention minDist_extensionCode or eq_of_consistent_with_erased; extensionCode appears in 6 closed PRs (dual and dimension #2588, list size #3486, epsCa sandwich #4119, scalar extension of RS #2841, extensionEncode #2720, presentation-free frontier #3725) and ExtensionFieldPresentation in 3 closed PRs, none stating erasure or unique-decoding budget inheritance. The live bricks index (ethpq.org/bricks.json, generated 2026-12-29T22:07:28Z, 7183 bricks, 1188 on pq-theory) contains no minDist_extensionCode or eq_of_consistent_with_erased entry and one extensionCode entry (#4119, epsCa). Closest prior work is therefore the epsCa and list-size extension results, which bound correlated-agreement error and list size, not decoding budgets.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, CodingTheory.minDist_extensionCode (ArkLib/Data/CodingTheory/ExtensionCodes.lean)",
+      "relationship": "Pinned input: scalar extension preserves minimum distance for a B-linear base code, for every presentation. This submission converts that equality into erasure and unique-decoding budgets of the extension code in base-code parameters, which upstream does not state."
+    },
+    {
+      "reference": "Upstream ArkLib@08dd9464, CodingTheory.eq_of_consistent_with_erased (ArkLib/Data/CodingTheory/Erasure.lean) and Code.eq_of_le_uniqueDecodingRadius (ArkLib/Data/CodingTheory/Basic/DecodingRadius.lean)",
+      "relationship": "Pinned interface: generic erasure uniqueness below minimum distance and unique decoding within the unique decoding radius, applied to the extension code with budgets transported from the base code via Code.dist_eq_minDist."
+    },
+    {
+      "reference": "Closed pq-theory #4119, extension-code epsCa sandwich",
+      "relationship": "Closest credited-family work by anchor: correlated-agreement error of an extension code sandwiched by the interleaved code. Different conclusion type; no erasure or unique-decoding statement."
+    },
+    {
+      "reference": "Closed pq-theory #3486, extension-code list size between base Lambda and its e-th power",
+      "relationship": "List-size bounds for extension codes. Complementary decoding regime (list decoding beyond the unique radius); it does not give the erasure budget or unique-decoding radius inheritance proved here."
+    }
+  ],
+  "research_direction": "T5: extension codes, erasure and unique-decoding budget inheritance from the base code",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-30: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs for minDist_extensionCode and eq_of_consistent_with_erased, 6 closed for extensionCode (#2588 dual/dimension, #3486 list size, #4119 epsCa, #2841 RS scalar extension, #2720 extensionEncode, #3725 presentation-free), 3 closed for ExtensionFieldPresentation. Live bricks ethpq.org/bricks.json generated 2026-12-29T22:07:28.942Z, 7183 bricks (1188 pq-theory): no minDist_extensionCode/eq_of_consistent_with_erased entry, one extensionCode entry (#4119). Anchor signatures read from pinned ArkLib@08dd9464 sources via GitHub contents API and checked position by position (presentation P and base submodule C_B in minDist_extensionCode; erasure count against Code.minDist of the same code in eq_of_consistent_with_erased; radius Code.uniqueDecodingRadius built from Code.dist, identified with Code.minDist by Code.dist_eq_minDist). Local anchor-stub check: lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only, pp.all statement rendering 18738 bytes in the stub."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-extension-code-erasure-unique-decoding.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-extension-code-erasure-unique-decoding.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the budget-inheritance form of the pinned ArkLib extension-code distance theorem: proved in Lean 4.36.0 that for every presentation P of B to F and every B-linear base code C_B, extension codewords consistent with a partially erased word over F coincide below Code.minDist C_B erasures, and extension codewords within Code.uniqueDecodingRadius C_B of a received word coincide, via CodingTheory.minDist_extensionCode, CodingTheory.eq_of_consistent_with_erased, Code.eq_of_le_uniqueDecodingRadius and Code.dist_eq_minDist."
+  },
+  "limitations": "The statement inherits the upstream regime exactly: B-linear base code (presentation independence and distance preservation fail for bare sets), erasure count strictly below Code.minDist C_B, unique-decoding radius Code.uniqueDecodingRadius C_B; no list-decoding radius, no improvement of either budget and no decoder algorithm is claimed. The interface fixed here is the inheritance itself: an extension-field decoder can budget erasures and errors from the base code alone, without recomputing the extension code distance for the chosen presentation."
+}
