@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact first nonmaximum coordinate of pinned VCVio findNonMaximum - returns i iff digit i is first below the greatest digit",
+  "claim": "Exact frontier of the pinned VCVio first-nonmaximum-coordinate search IncomparableEncoding.findNonMaximum (VCVio@27feb655), the coordinate witness for NoMaximumOutput in the WOTS+C incomparable-encoding layer, at every length n, radix and codeword with no hypotheses: findNonMaximum word = some i iff (word i).val < radix - 1 and every earlier coordinate j (j.val < i.val) satisfies radix - 1 <= (word j).val. The returned coordinate is therefore exactly the first digit strictly below the greatest digit, and no earlier digit is nonmaximum.",
+  "novelty": "Fresh dedupe 2026-12-30: GitHub PR search in MuncleUscles/pq-theory for findNonMaximum and NoMaximumOutput returns 0 PRs; the research slug tree and evidence index have no findnonmaximum entry (see dedup.log). Pinned VCVio@27feb655 IncomparableEncoding/NonMaximum defines findNonMaximum as Fin.find? of the nonmaximum-digit predicate and proves only findNonMaximum_sound (the returned digit is below the greatest), isSome_findNonMaximum_iff (success iff some digit is nonmaximum) and findNonMaximum_isSome under NoMaximumOutput. No upstream lemma characterizes which coordinate is returned. This result adds the exact converse frontier: return of i is equivalent to digit i being nonmaximum with all earlier digits at least the greatest digit, for arbitrary n and radix including degenerate cases.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio.CryptoFoundations.IncomparableEncoding.NonMaximum: NoMaximumOutput, findNonMaximum, findNonMaximum_sound, isSome_findNonMaximum_iff, findNonMaximum_isSome",
+      "relationship": "Upstream defines the first-nonmaximum search and proves soundness and success-existence, but no minimality or exact return characterization. This result characterizes exactly when a given coordinate i is the returned one."
+    },
+    {
+      "reference": "closed pq-theory PR #3743 (VCVio findLt first-strict-coordinate exact frontier)",
+      "relationship": "Different search object: findLt compares two codewords and returns the first coordinate where one is strictly below the other. findNonMaximum is a unary search against the greatest digit, tied to NoMaximumOutput for emitted words; no statement about it appears in #3743."
+    },
+    {
+      "reference": "closed pq-theory PRs #2863/#2715/#3565 (incomparable codeword digit-sum frontiers)",
+      "relationship": "Digit-sum level-code maximality and variation bounds for incomparable codewords. Different objects from the exact first-nonmaximum coordinate returned by the pinned search."
+    }
+  ],
+  "research_direction": "Summit T1 VCVio WOTS+C incomparable encoding: exact findNonMaximum first-nonmaximum coordinate",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned VCVio@27feb655 IncomparableEncoding/NonMaximum (findNonMaximum) after fresh dedupe 2026-12-30. findNonMaximum word is Fin.find? of the decidable nonmaximum-digit predicate, so Mathlib Fin.mem_find?_iff (pinned Mathlib fc4f59e5, Mathlib.Data.Fin.Tuple.Basic) gives: i is the returned coordinate iff the predicate holds at i and at no earlier coordinate. Converting the decide predicate to the digit inequality (of_decide_eq_true / decide_eq_true) and the negated earlier predicate to radix - 1 <= (word j).val by omega yields the stated exact frontier. No hypotheses on n, radix or the word; the earlier-digit clause is vacuous at i = 0 and the statement covers radix <= 1, where no digit is nonmaximum and the search never returns."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-findnonmaximum-first-nonmax-coordinate-exact.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['VCVio.CryptoFoundations.IncomparableEncoding.NonMaximum', 'Mathlib.Data.Fin.Tuple.Basic']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from VCVio@27feb655 (Codeword and findNonMaximum verbatim; Fin.find? given the equivalent finRange list-search definition and Fin.mem_find?_iff proved in the stub with its exact pinned-Mathlib statement, since the local toolchain is core Lean only), axioms propext/Quot.sound only; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream VCVio@27feb655 definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Coordinate-level exact specification of the pinned search only: no probability, retry-budget, or unforgeability bound is claimed. It identifies exactly which coordinate findNonMaximum returns, complementing the upstream soundness and existence lemmas used under NoMaximumOutput."
+}

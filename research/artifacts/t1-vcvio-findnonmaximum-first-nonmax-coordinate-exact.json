@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.IncomparableEncoding.NonMaximum",
+    "Mathlib.Data.Fin.Tuple.Basic"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact first nonmaximum coordinate of an incomparable codeword (T1)\n\nIn the pinned VCVio incomparable-encoding library (the WOTS+C\nencoding layer of Summit T1), `IncomparableEncoding.findNonMaximum`\nreturns the first coordinate of a codeword strictly below the\ngreatest digit `radix - 1`; under `NoMaximumOutput` every emitted\nword has such a coordinate.  Upstream proves soundness of the\nreturned coordinate and that the search succeeds exactly when some\ndigit is nonmaximum, but states no characterization of which\ncoordinate is returned.  This is the exact frontier with no\nhypotheses on the length, radix, or word: the search returns `i`\niff digit `i` is strictly below the greatest digit and every\nearlier digit is at least the greatest digit, i.e. `i` is\nprecisely the first nonmaximum coordinate. -/\nnamespace Contribution\n\ntheorem result : ∀ {n radix : Nat}\n    (word : IncomparableEncoding.Codeword n radix) (i : Fin n),\n    IncomparableEncoding.findNonMaximum word = some i ↔\n      (word i).val < radix - 1 ∧\n        ∀ j : Fin n, j.val < i.val → radix - 1 ≤ (word j).val := by\n  intro n radix word i\n  have hmem : i ∈ IncomparableEncoding.findNonMaximum word ↔\n      decide ((word i).val < radix - 1) = true ∧\n        ∀ j : Fin n, j < i →\n          ¬ decide ((word j).val < radix - 1) = true :=\n    Fin.mem_find?_iff\n  rw [← Option.mem_def, hmem]\n  constructor\n  · rintro ⟨hi, hmin⟩\n    refine ⟨of_decide_eq_true hi, fun j hj => ?_⟩\n    have hnot : ¬ (word j).val < radix - 1 :=\n      fun hlt => hmin j hj (decide_eq_true hlt)\n    omega\n  · rintro ⟨hi, hmin⟩\n    refine ⟨decide_eq_true hi, fun j hj hdec => ?_⟩\n    have hlt := of_decide_eq_true hdec\n    have hge := hmin j hj\n    omega\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
