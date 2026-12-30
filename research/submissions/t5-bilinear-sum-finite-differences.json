@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact finite differences and sign phases of the ArkLib interpolation sum sixTimesBilinearSum",
+  "claim": "Over pinned ArkLib@08dd9464 RoundCheck (ReedSolomon.sixTimesBilinearSum, the closed form used by checkIntegerAffineParams): unconditionally over the integers, extending the sum by one term adds exactly 6*(c-d*(N+1))*(e-(N+1)); raising c by one adds 3*(N+1)*(2e-N); raising e by one adds 3*(N+1)*(2c-d*N); raising d by one adds N*(N+1)*(2N+1-3e). Hence raising c helps exactly while N<=2e and strictly hurts once N>2e, raising e helps while d*N<=2c, raising d strictly hurts when 0<N and 2N+1<3e, and the sum is monotone in N in the regime d*(N+1)<=c and N+1<=e. The thresholds N=2e, d*N=2c and 3e=2N+1 are the exact phase boundaries for repricing the interpolation parameters, with no hypothesis that summands stay nonnegative.",
+  "novelty": "New exact finite-difference classification, not a restatement: the pinned RoundCheck file only identifies sixTimesBilinearSum with six times the interpolation sum in the nonnegative regime (six_mul_bilinearSum_eq) and merged #3894 proves completeness of the Boolean admissibility test; neither records one-step changes or their sign phases. Scout 2026-12-30 over merged+open+closed pq-theory PRs (plain phrases, >=8s apart): 'sixTimesBilinearSum' only #3894, 'bilinear sum increment' only unrelated closed #878, 'interpolation sum monotone' only unrelated closed #3472.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 RoundCheck.lean (pinned)",
+      "relationship": "Foundation: sixTimesBilinearSum and its use inside checkIntegerAffineParams; pinned file proves only the sum identification in the nonnegative regime, no finite differences or sign phases."
+    },
+    {
+      "reference": "pq-theory PR #3894 (merged)",
+      "relationship": "Nearest neighbour: completeness of checkIntegerAffineParams; it does not give one-step repricing laws for the closed-form sum inside the test."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity/MCA: CWYZ26 affine combiner interpolation parameters and admissibility repricing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read pinned RoundCheck.lean: checkIntegerAffineParams compares two sixTimesBilinearSum values, so the sign of each one-step change in c, d, e, N decides which repricing direction makes admissibility easier; expanding the closed form gives exact differences with phase thresholds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-bilinear-sum-finite-differences.json",
+    "reproduce": "Run pnp check research/submissions/t5-bilinear-sum-finite-differences.json --lean; local hard-stub gate Lean 4.36 --trust=0 -DwarningAsError=true exit 0 with verbatim pinned sixTimesBilinearSum definition, axioms propext/Classical.choice/Quot.sound only, triviality simp/decide/omega/rfl all fail, pp.all 6168B, bundler namespace sim exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved exact one-step finite differences of sixTimesBilinearSum in every argument and the resulting sign-phase classification for repricing interpolation parameters."
+  },
+  "limitations": "One-step differences only: no closed form for multi-step repricing beyond iterating these, and no claim about which tuples pass checkIntegerAffineParams; the sign phases describe the sum itself, and admissibility also depends on the other tests in the check."
+}
