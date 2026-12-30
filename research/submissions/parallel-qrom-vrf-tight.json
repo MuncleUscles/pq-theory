@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Live 3-Port Adaptive Multi-User PQ-VRF Pseudorandomness, Unpredictability, and Two-Sided Ethereum SSLE Bias",
+  "claim": "Proves live 3-port adaptive multi-user post-quantum VRF pseudorandomness (zero validator-count U and zero challenge-count m loss under validator-ID domain separation, plus the exact sqrt(U) + U(U-1)/|SK| unindexed separation), adaptive target-set unpredictability, exact two-sided Ethereum SSLE / proposer-election leader bias bounds, deterministic output consistency, and concrete post-quantum Ethereum 2^-167 (SHA3-512) and 2^-39 (Keccak-256) margins in the Parallel-QROM (`MAXDEPTH`, depth d, query points Q) on pinned `VCVio@27feb655` (`ParallelQromVrfTight.result`, 0 self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Given finite oracle domain X, finite abelian group Y, finite spaces (SK, Inp, Salt, Aσ, Chal, Zσ, Ω), validator count U, repetitions t, injective domain-separated encoding `encHG` for challenge/commitment hashes, decoder `decH : Y -> Fin t -> Chal`, and Sigma prover `(aP, zP)` with simulator `simP` having unopened-response predictability `<= p_unopen` and L1 HVZK distance `<= ε_hvzk`, let `εBase := qE * (4*sqrt(d*Q/|Salt|) + 4*sqrt(d*Q*p_unopen) + ε_hvzk) + qE*(qE-1)/|Salt|`. Then: (1) Exact Completeness & Consistency: honest proofs verify under every H, and independent honest evaluations on `(u, sk, inp)` with arbitrary `(r1, r2, ω1, ω2)` produce identical outputs `o1.1 = o2.1 = evalOf u sk inp`; (2A) Validator-ID Live 3-Port Adaptive Multi-User VRF-PR (Zero U, Zero m Loss): for any depth-d, Q-point Parallel-QROM distinguisher `prog` with live classical ports `GetPK(u)`, `Eval(u, inp)` (up to `qE` adaptive proof-returning evaluations disjoint from challenged pairs), and `Chal(u, inp)` (arbitrary m adaptive challenges disjoint from evaluated pairs) and any substate `ρ`, under injective `enc1 : (Fin U × SK) ⊕ (Fin U × SK × Inp) -> X` disjoint from `encHG`, the real-vs-ideal gap is `<= 2 * εSim * tr ρ` where `εSim := εBase + 4*sqrt(d*Q/|SK|)` (independent of U and m); (2B) Unindexed Multi-User Separation: under `enc0 : SK ⊕ (SK × Inp) -> X` disjoint from `encHG`, the gap is `<= 2 * (εBase + 4*sqrt(d*Q*U/|SK|) + U*(U-1)/|SK|) * tr ρ`; (3A) Adaptive Target-Set Unpredictability: for any distinguisher-chosen fresh `(u*, inp*)` and target family `T` of density `<= δ`, `Pr[Fresh ∧ T o (ev (outUX o))] <= (δ + εSim) * tr ρ`; (3B) Exact Two-Sided Ethereum SSLE Bias: for any `isLead : Y -> Bool` of exact density `pLead`, `|Pr[Fresh ∧ isLead(vrf)] - pLead * Pr[Fresh]| <= (1 + pLead) * εSim * tr ρ` (zero losslessness hypothesis); (4) Concrete Margins: for `d <= 2^40, Q <= 2^64, qE <= 2^32`, Keccak-256 (`>= 2^256`) gives `2*εSim <= 2^-39`, SHA3-512 (`>= 2^512`) gives `<= 2^-167 < 2^-128`, and NIST MAXDEPTH SHA3-512 (`d <= 2^64, Q <= 2^120, qE <= 2^40`) gives `<= 2^-119`.",
+  "novelty": "Establishes the first machine-checked Lean 4 live 3-port (`GetPK` + `Eval` + `Chal`) adaptive multi-user post-quantum VRF pseudorandomness, target-set unpredictability, and two-sided Ethereum SSLE / proposer-election leader bias theorem in the Parallel-QROM (`MAXDEPTH`), closing the adaptive zero-knowledge and pseudorandomness gap left explicitly open by PR #4683 (`parallel-qrom-unruh-online-extraction-tight`, which proved straight-line Unruh knowledge extraction and soundness without zero-knowledge simulation or VRF pseudorandomness). Specifically, this PR proves: (i) a reusable stateful quantum-runtime hybrid engine (`stateful_weighted_o2h_diff_phase_pure`, `stateful_o2h_diff_pure`, `winMat_congr_log`) supporting parallel-batch oracle reprogramming under classical adaptive oracle logs; (ii) a `qE`-step adaptive hybrid sequence (`vrf_adaptive_sim_diff`) replacing every live `Eval` query's salted Unruh VRF proof with a simulated proof via salt-collision avoidance (`qE*(qE-1)/|Salt|`), fresh-salt hiding (`4*qE*sqrt(d*Q/|Salt|)`), unopened-response O2H hiding (`4*qE*sqrt(d*Q*p_unopen)`), and L1 HVZK trace substitution (`qE*ε_hvzk`), all with zero `U` or `m` loss; (iii) exact multi-user key-domain hiding (`vrf_adaptive_pr_parallel_qrom_tight` vs `vrf_adaptive_pr_unindexed_tight`) proving that validator-ID domain separation eliminates both the `sqrt(U)` quantum search factor and the `U*(U-1)/|SK|` classical key-collision term; (iv) a fresh-output conditional independence decomposition (`vrf_ideal_fresh_bounds`) over arbitrary non-trace-preserving programs and substates yielding adaptive target unpredictability `(δ + εSim) * tr ρ` and two-sided SSLE leader bias `(1 + pLead) * εSim * tr ρ`; and (v) symbolic concrete margins for Ethereum L1 Keccak-256 (`2^-39`), Ethereum L1 SHA3-512 (`2^-167 < 2^-128`), and NIST MAXDEPTH SHA3-512 (`2^-119`).",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4683 (`parallel-qrom-unruh-online-extraction-tight`: Parallel-QROM Straight-Line Online Knowledge Extraction and Multi-Instance Soundness for the Generalized k-Special-Sound Unruh Transform)",
+      "relationship": "PR #4683 formalized straight-line online knowledge extraction and multi-instance soundness for the Unruh transform in Parallel-QROM (`qromBatchSpec`) and explicitly noted in its limitations that zero-knowledge simulation and adaptive pseudorandomness were not formalized. This PR closes that complementary half: adaptive `qE`-query Unruh simulation, live 3-port multi-user VRF pseudorandomness (zero U and m loss), adaptive unpredictability, and exact two-sided Ethereum SSLE leader bias."
+    },
+    {
+      "reference": "pq-theory PR #3103 (`Parallel-QROM Measure-and-Reprogram, Fiat-Shamir Soundness, Unruh Quantum Rewinding`) & PR #3255 (`Parallel-QROM Collapsing & Height-h Merkle-Chain Collapsing Bounds, Unruh Reduction, and Tightness`)",
+      "relationship": "Formalized Unruh rewinding, Fiat-Shamir measure-and-reprogram, and collapsing reductions without live adaptive multi-user VRF oracles, multi-query Unruh zero-knowledge simulation, or Ethereum SSLE bias bounds."
+    },
+    {
+      "reference": "pq-theory PR #4760 (`parallel-qrom-keyed-duplex-prf-aead-tight`) & PR #4795 (`parallel-qrom-grinding-fs-bcs-tight`)",
+      "relationship": "PR #4760 proved Parallel-QROM keyed duplex PRF/AEAD multi-user security and PR #4795 proved Parallel-QROM PoW grinding and Merkle-BCS soundness. Neither formalizes post-quantum VRF pseudorandomness with live proof-returning `Eval` oracles or two-sided Ethereum SSLE proposer-election bias bounds."
+    },
+    {
+      "reference": "D. Unruh (EUROCRYPT 2015, ePrint 2014/587), A. Ambainis, M. Hamburg, D. Unruh (CRYPTO 2019, ePrint 2018/904), and Ethereum Whisk / SSLE & PQ-VRF proposals (e.g. M. Esgin et al., CRYPTO 2021 / ePrint 2021/1003)",
+      "relationship": "Unruh15 introduced the Unruh NIZK transform, AHU19 introduced semi-classical O2H bounds, and PQ-VRF / Ethereum SSLE designs require adaptive multi-user VRF pseudorandomness and unbiased leader election under quantum random oracle queries. This PR machine-checks the full live 3-port Parallel-QROM (`MAXDEPTH`) reduction and concrete Ethereum L1 margins in Lean 4 on pinned `VCVio@27feb655`."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM (MAXDEPTH) adaptive multi-user post-quantum VRF pseudorandomness, unpredictability, and Ethereum SSLE leader bias bounds",
+  "limitations": "Bounds hold in the Parallel-QROM (`MAXDEPTH`, depth d and total query points Q) over a uniform random function `H : X -> Y` with injective domain-separated encodings `(encHG, enc1)` or `(encHG, enc0)` rather than a concrete hash function such as Keccak-256 or SHA3-512. This PR formalizes VRF completeness, deterministic output consistency, adaptive multi-user pseudorandomness, target-set unpredictability, and two-sided SSLE leader bias; straight-line Unruh uniqueness/knowledge extraction is formalized complementarily in credited PR #4683 (`ParallelQromUnruhOnlineExtract.result`) and could not be imported as a dependency within Policy v7's 384 MB / 6M-node full-closure export cap. The `Eval` port caps adaptive evaluations at `qE` queries while allowing unbounded `GetPK` and `Chal` queries on inputs disjoint from evaluated pairs.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2014/587",
+        "title": "Non-Interactive Zero-Knowledge Proofs in the Quantum Random Oracle Model",
+        "authors": [
+          "Dominique Unruh"
+        ],
+        "relationship": "Introduces the Unruh transform for NIZK proofs in the QROM. This PR formalizes adaptive multi-query zero-knowledge simulation of salted Unruh VRF proofs and live 3-port multi-user VRF pseudorandomness and Ethereum SSLE leader bias bounds in the Parallel-QROM (`MAXDEPTH`).",
+        "priority_evidence": "Published EUROCRYPT 2015 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/904",
+        "title": "Quantum Security Proofs Using Semi-classical Oracles",
+        "authors": [
+          "Andris Ambainis",
+          "Mike Hamburg",
+          "Dominique Unruh"
+        ],
+        "relationship": "Introduces One-Way to Hiding (O2H) lemmas for QROM reductions. This PR formalizes a stateful Parallel-QROM (`MAXDEPTH`) phase-pure O2H hybrid engine for live adaptive classical-oracle distinguishers on pinned `VCVio@27feb655`.",
+        "priority_evidence": "Published CRYPTO 2019 paper preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Audited all merged and open pq-theory PRs (including credited PR #4683, PR #4760, PR #3103, and PR #3255) and confirmed no submission proves live 3-port adaptive multi-user post-quantum VRF pseudorandomness, target-set unpredictability, or two-sided Ethereum SSLE leader bias bounds in the Parallel-QROM (`MAXDEPTH`). Developed the complete standalone Policy v7 formalization in Lean 4.36.0 across five modules (`V0_Engine`, `V2a_VrfHybrids`, `V2b_VrfPRAndSsle`, `V3_Concrete`, `V4_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-vrf-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-vrf-tight.json` under Policy v7. Local verification passed: `lean --trust=0 -DwarningAsError=true -DmaxHeartbeats=2000000` (25.9s), `source` = 216,801 B (<= 250,000 B), `bundle` = 219,684 B (<= 262,144 B), `bundle_hash` = `f8b38e2d918c95281c0d258df19d105d157655552f730150f947b4f51f2e56f6`, `statement_hash` = `d450d18556f5b3f00ad1cf1fe989b8f26f3297bf9d7b987c063d9edda0b8624a`, `formal_statement` = 32,094 B (<= 32,768 B, 0 self-defs, baseline-only), `ndjson` = 251.31 MB / 4,629,457 interned nodes (limit 6,000,000, headroom 1,370,543), axioms = `[Classical.choice, Quot.sound, propext]`, `IntakeProbe` (77.6s: `Init`: 61, `Mathlib`: 49, `PolyFun`: 2, `QuantumFoundations`: 11, `VCVio`: 13, `truncated: false`, `fallen: 0`), and 6/6 independent Policy v7 kernels PASS (`leanchecker` 42.0s, `leanchecker-paranoid` 49.4s, `lean4lean` 50.3s, `nanoda_bin` 12.3s, `con-leche` 33.1s, `con-ron` 41.9s; total 229.1s)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the stateful Parallel-QROM MAXDEPTH O2H hybrid engine, adaptive qE-query salted Unruh VRF proof simulation, live 3-port validator-ID and unindexed multi-user VRF pseudorandomness theorems, fresh-output conditional independence decomposition for adaptive target unpredictability and two-sided Ethereum SSLE leader bias, concrete Ethereum L1 and NIST MAXDEPTH margins, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
