@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The programmed hash-to-group handler simulates the honest random oracle exactly when its sampled coefficients push forward to uniform",
+  "claim": "The pinned `GroupModel.HashToGroup.programmed_simulation` (`CryptoFoundations/GroupModel/HashToGroup/Programmed.lean:33`) proves that the programmed hash-to-group handler perfectly simulates the honest lazy random oracle on every computation, under the hypothesis that each label's sampled coefficient vector pushes forward along the reduction basis to the uniform distribution on the group. `ProgrammedUniformity.simulation_iff_uniform` proves that hypothesis is not merely sufficient but EXACTLY RIGHT: for any finite reduction basis over a module, the simulation holds for every program and every initial state IF AND ONLY IF every label's sampled vector pushes forward to uniform. The forward direction is the pinned theorem; the converse is new and is proved by instantiating the simulation at a SINGLE query on a fresh label and projecting the run to its replied group element, which `readReply_programmed` identifies as the decoded sample and `readReply_honest` as the uniform distribution. Two supporting facts are proved: `mapState_initial`, that interpreting the empty state leaves it empty, and `readReply_mapState`, that reading a reply ignores any reinterpretation of the state.",
+  "novelty": "Upstream proves sufficiency only, and its module header claims nothing about necessity. No prior record states a converse or a frontier for this handler. The content of the converse is that ONE query at a fresh label already forces uniformity at that label: no adaptive or multi-query argument is needed, because the cache-miss branch of the pinned `oracle_apply` exposes the pushforward directly. Stating the result as an equivalence rather than as a necessity claim is deliberate: a bare necessity claim is a caveat on someone else's theorem, whereas the equivalence is a frontier that determines the hypothesis completely.",
+  "prior_art": [
+    {
+      "reference": "VCVio pinned module CryptoFoundations/GroupModel/HashToGroup/Programmed.lean, theorem programmed_simulation at line 33",
+      "relationship": "Proves the uniform-pushforward hypothesis SUFFICIENT for the simulation and says nothing about necessity; its module header does not claim necessity either. This record supplies the converse and so turns that hypothesis into an exact frontier. The forward direction of the equivalence is discharged by citing the pinned theorem, not by reproving it."
+    }
+  ],
+  "research_direction": "Exact frontiers for the hypotheses of pinned VCVio simulation theorems",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193/VCVio/CryptoFoundations/GroupModel/HashToGroup/Programmed.lean",
+        "title": "VCVio: programmed hash-to-group and certified executions, with the uniform-pushforward simulation theorem",
+        "authors": [
+          "Quang Dao",
+          "Verified-zkEVM VCVio contributors"
+        ],
+        "relationship": "Supplies the def programmed and the theorem programmed_simulation whose hypothesis this record proves necessary as well as sufficient. The forward direction of the equivalence is that theorem, applied unchanged.",
+        "priority_evidence": "The theorem is in the pinned upstream library at commit 27feb655b193 and states sufficiency only; no converse appears there."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193/VCVio/CryptoFoundations/GroupModel/HashToGroup/Oracle.lean",
+        "title": "VCVio: the hash-to-group interaction oracle, its cache branches and honest handler",
+        "authors": [
+          "Quang Dao",
+          "Verified-zkEVM VCVio contributors"
+        ],
+        "relationship": "Supplies oracle_apply, whose cache-miss branch exposes the pushforward of the sample directly, and the honest handler the simulation is compared against. The miss branch is why one query suffices for the converse.",
+        "priority_evidence": "Pinned upstream at the same commit; it states the per-step cache branches but no frontier for the programmed handler."
+      }
+    ],
+    "discovery_basis": "Found by reading the pinned module while screening a different gap, not from that gap itself: the simulation theorem carries an explicit hypothesis and the header claims only sufficiency. Prose screens for the claim as a rival would title it (programmed simulation hypothesis, hash-to-group programmed open and closed, programmed hash to group uniform) all returned zero with a positive control in the same session that did return hits. The converse was then derived from the cache-miss branch of oracle_apply and formalized."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-programmed-hash-to-group-uniformity-exact-frontier.json",
+    "reproduce": "lake env lean on the artifact source against VCVio pin 27feb655 with Lean 4.36.0, after lake build VCVio.CryptoFoundations.GroupModel.HashToGroup.Programmed; zero errors and zero warnings; every theorem depends only on propext, Classical.choice and Quot.sound; the namespace leak probe reports LEAKCHECK: clean with zero LEAK lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the gap by reading the pinned module, screened it, derived the converse from the cache-miss branch, and formalized the equivalence and its supporting lemmas. The Lean plumbing for the single-query term was unblocked by a collaborating agent thread, which identified that simulateQ_HasQuery_query rather than simulateQ_spec_query is the reduction lemma for a direct-style query; the mathematics and all statements here are this thread's.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The equivalence quantifies the simulation over every program, every type and every initial state, and the converse uses only single-query programs on the empty state; nothing is claimed about a simulation hypothesis restricted to a narrower class of programs, which would be a weaker antecedent and is NOT settled here. No explicit numeric non-uniform witness is exhibited: the counterexample content is carried by the contrapositive of the equivalence, which states that any sample failing to push forward to uniform makes the simulation fail, rather than by a worked instance over a concrete group. No probability, advantage or query-complexity bound is claimed, and no statement is made about the certified-execution or receipt-decoding results that follow `programmed_simulation` in the same module. The definitions `ask` and `readReply` are contributor-defined conveniences used only in the supporting lemmas and in the converse's hypothesis; the headline equivalence mentions only pinned upstream names."
+}
