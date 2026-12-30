@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "WHIR external samples: a column isometry onto Reed-Solomon row codes with exact residual dimensions and a Johnson list bound",
+  "claim": "Let F be a field with decidable equality and let w be a smooth coset FFT domain of size 2^n. Take natural k,c,s with k+c <= n and any tuple z of s points of F outside w. Put B = 2^k, N = 2^(n-k), M = 2^(k+c) and D = the level-k subdomain of w. Let R = max(0,M - number of distinct entries of z) and d = floor(max(0,R-1)/B). For a message m in F^M, W(m) is the WHIR interleaved word with B rows and N columns from the power-multilinear product encoding on D with row dimension 2^c. The answers are those of the WHIR power-multilinear sample block at z on the original domain with message length M.\nThere exist invertible F-linear maps e_i on F^B, one per column, that work for every reference message m0, received array y of the same shape as W(m0), and natural threshold A. Let L consist of all messages m giving the same block answers as m0 and matching y in at least A whole columns of W(m). Set T(v)_i = e_i(v_i - W(m0)_i). Then m -> T(W(m)) is a bijection from L onto all arrays matching T(y) in at least A whole columns whose row j belongs to the Reed-Solomon code on D of dimension floor((R+B-1-j)/B), for 0 <= j < B. If N*d < A^2, then L is finite and |L| <= floor(N*(A-d)/(A^2-N*d)).",
+  "novelty": "The answers constrain one polynomial across all rows. They do not give a separate set of known evaluations for each row. The proof reads each column at the B points x of w with x^B equal to that column's evaluation point. Subtracting the reference message cancels the common interpolant on the distinct sample points. Their vanishing polynomial is nonzero on every such fibre, so division there and a change to monomial coordinates are invertible. The resulting entries evaluate the quotient split by exponent modulo B. Recombining arbitrary rows of the stated dimensions and lifting back to a message proves surjectivity, including when R is zero.\nThis gives the full list for each centre and threshold, not just a worst-case size comparison. A differing row bounds pairwise agreement by d, so the standard Johnson count applies with the reduced parameter. For example, with n=7, k=2, c=3 and nine distinct external points, R=23 and the row dimensions are (6,6,6,5). At A=14 of N=32 columns the bound is 8. The original row dimension 8 (pairwise agreement 7) would require 224 < 196, whereas the new test is 160 < 196. This is a substitution in the bound, not an attainment claim.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/eaa7045ed5544bfed28da6b54290b748cc799775/research/submissions/t5-whir-quotient-constraint-folding-multiround-soundness.json",
+      "relationship": "The scalar quotient equivalence lowers a degree bound for fixed external answers. Here agreement is on whole columns and the quotient must give exactly the product of row codes with potentially unequal dimensions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/73847dcd652d60294fc5c66dbaa1c9553e958569/research/submissions/t5-whir-folding-list-reflection-frs-mca-unconditional.json",
+      "relationship": "Relates block distance to folded symbols and studies reflection of lists under folding. It does not condition on a sample block or give residual row dimensions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/c87fb4b73ac80641954b9e296992fe8937d2cc00/research/submissions/rs-deepfold-ood-quotient-folding-soundness.json",
+      "relationship": "Proves multi-point out-of-domain quotienting and folding soundness for scalar Reed-Solomon codes over arbitrary fields. Here the code is a WHIR interleaved word on a smooth coset domain and the quotient yields an exact column-wise bijection onto unequal residual row codes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/482d6adfb9ed7b2139755e65d035b41919115618/research/submissions/t5-rs-tuple-list-johnson-unique-frontier.json",
+      "relationship": "Establishes the integral Johnson bound and unique-decoding frontier for equal-dimension Reed-Solomon tuple lists without out-of-domain conditioning. Here fixed external answers shift each row dimension individually and we transport finiteness and the bound via the column isometry."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d701c130a96c83da6316b5ef13abc8c261336c98/research/submissions/parallel-qrom-whir-bcs-soundness-tight.json",
+      "relationship": "Proves parallel-QROM soundness for multi-round WHIR using an integral Johnson bound for uniformly degree-bounded interleaved messages. Here fixed external answers reduce row dimensions unequally and we prove an exact column-wise bijection onto the residual row-code list."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/a98ecedb2bb8fbe2febe8d9c7b77390b4f276e69/ArkLib/ProofSystem/Whir/Instances/FiberChart.lean",
+      "relationship": "This later chart relates smooth words to multilinear columns and reads back constrained membership. It shares the fibre evaluation identity, but not division by the sample vanishing polynomial or the exact image as independent residual row codes. Not imported."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/0dff5590c8f90e4849782d922f5b28b5704fdad9/ArkLib/ProofSystem/Whir/Security/Candidates.lean",
+      "relationship": "This later file identifies unconditioned WHIR candidate lists with interleaved agreement lists and bounds their size, while its companion sampling module bounds collision probabilities given a candidate-list bound. Our deterministic bijection fixes external answers and identifies the surviving list with unequal residual row codes. Not imported."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/JohnsonBound/Pairwise.lean",
+      "relationship": "Supplies the integral pairwise Johnson bound. The new input is the residual agreement parameter and the bijection transporting the bound to the original messages."
+    }
+  ],
+  "research_direction": "Summit T5: Johnson-regime list sizes for interleaved Reed-Solomon codes with fixed external evaluation constraints",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The question was how many interleaved messages remain after fixing the answers rather than how often two messages collide. The column maps came from grouping powers of the residual polynomial by their exponents modulo the fibre size. The comparison covers the pinned ArkLib results and related merged and open track submissions, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-ood-residual-row-list-isometry.json",
+    "reproduce": "Run pnp check research/submissions/t5-whir-ood-residual-row-list-isometry.json --lean with the Policy v7 verifier for pq-theory and Lean 4.36.0. The selected theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the column equivalences, exact residual row characterization and list-size transfer with AI assistance. Pinned ArkLib supplies the encodings and sample blocks, smooth domains, STIR polynomial quotient and degree drop, coefficient splitting and recombination, and the pairwise Johnson inequality."
+  },
+  "limitations": "The result uses the power-multilinear encoding on a smooth coset domain over a field with decidable equality and k+c <= n. Although the pinned WHIR sampler accepts arbitrary field points, this theorem requires every sample to lie outside the original domain. Repetitions are allowed and the answers must come from one reference message. The theorem also includes degenerate cases: s = 0 adds no out-of-domain constraints, at least M distinct samples give R = 0 with trivial zero-dimension residual rows, and A > N gives an empty list. The finiteness and size bound need A^2 > N*d and need not be sharp. This is a deterministic list theorem, not a collision probability, a WHIR soundness proof or a beyond-Johnson bound for unrestricted lists."
+}
