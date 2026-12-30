@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: XMSS ADRS type-omission aliasing forgery exact frontier - hash inputs collide iff coordinates align (formal)",
+  "claim": "Exact ADRS type-omission aliasing frontier for XMSS tweakable hashing on the T1 leanXMSS ladder. Model an XMSS address by six words (layer, tree, type, and three type-specific words a, b, c), each a Fin B word, packed base B as enc = l + B*(t + B*(y + B*(a + B*(b + B*c)))) where y is the ADRS type word separating OTS chain, L-tree and hash-tree uses of the tweakable hash and PRF; the flawed encoding enc' omits the type word, enc' = l + B*(t + B*(a + B*(b + B*c))). (1) Full ADRS encoding is injective: enc values are equal if and only if all six words are equal, so distinct purposes never share a hash input. (2) Type-omission aliasing dichotomy: enc' values are equal if and only if layer, tree and the three type-specific words align, with the type word completely free; a hash or PRF output produced for one purpose is therefore a valid input for another purpose exactly when the retained coordinates align, which is the cross-purpose transplant forgery boundary. (3) Sharpness and consequences: for every layer, tree and type-specific words there are two distinct type words whose omitted encodings alias while their full encodings differ; every hash of the omitted encoding is independent of the type word, the full encoding separates distinct types at fixed retained coordinates, and changing the layer word alone breaks the omitted alias, so the aliasing forgery is attainable and is removed exactly by restoring the type word. Together these pin exactly when omitting the XMSS ADRS type word collapses domain separation between hash purposes.",
+  "novelty": "The exact retained-coordinate condition for XMSS ADRS type-omission aliasing, with full-encoding injectivity and sharp distinct-type witnesses aliasing only after omission, has no matching credited brick found in the three-way search recorded in provenance. Nearest XMSS results treat L-tree compression and cross-length root aliasing under address tweaks, adaptive Merkle path binding, and hypertree unforgeability; none isolates the ADRS type word itself or states the if-and-only-if coordinate alignment at which cross-purpose hash inputs collide when it is omitted. The new step is that domain-separation boundary classification for the address encoding.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#2000 T1 XMSS L-tree with address tweaks: exact cross-length root-aliasing frontier",
+      "relationship": "That aliases L-tree roots across lengths when address tweaks align. Here the tree shape is fixed and the omitted coordinate is the ADRS type word itself; aliasing of hash inputs is equivalent to alignment of layer, tree and type-specific words, for any pair of distinct types."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1615 Summit T1: XMSS L-tree compression exact frontier, l-1 hash calls, levels iff l<=2^k, promotion-free iff l is a power of two",
+      "relationship": "That compresses WOTS public-key elements through the L-tree. Here no compression is studied; the object is the address encoding fed to the tweakable hash and PRF, and what its type word separates."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#25 Summit T1: Adaptive two-opening Merkle authentication-path binding in the QROM (formal)",
+      "relationship": "That binds adaptive authentication-path openings in the quantum random oracle model. Here a single address encoding is classified: which coordinate alignments make two purposes share one hash input when the type word is dropped."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#72 Summit T1: Tight multi-user (d+1)-layer hypertree XMSS^MT QROM strong unforgeability",
+      "relationship": "That proves hypertree unforgeability with domain separation in place. Here the failure mode is isolated: removing the type word from the address encoding collapses separation exactly at aligned retained coordinates, with attainable witnesses."
+    },
+    {
+      "reference": "MuncleUscles/pq-evm-blueprints#136 No injective encoding from five 64-bit fields plus an 8-bit tag into the 32-byte EthLib ADRS type",
+      "relationship": "That is a blueprints-track EthLib layout impossibility for oversized ADRS fields. Here words fit the packing base, the full encoding is injective, and the classified failure is omitting the type word: aliasing exactly at aligned retained coordinates."
+    },
+    {
+      "reference": "RFC 8391, XMSS: eXtended Merkle Signature Scheme",
+      "relationship": "Defines the 32-byte ADRS with layer, tree and type words and the tweakable hash and PRF domain separation by type. The omission aliasing dichotomy, full injectivity and sharp distinct-type witnesses are the new formal content."
+    }
+  ],
+  "research_direction": "Summit T1 leanXMSS QROM: XMSS ADRS domain separation, type-omission aliasing, transplant forgery boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses baseline Fin words with no self-defined constants in the statement.",
+        "priority_evidence": "pq-theory Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene."
+      },
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391",
+        "title": "XMSS: eXtended Merkle Signature Scheme",
+        "authors": [
+          "A. Huelsing",
+          "D. Butin",
+          "S.-L. Gazdag",
+          "J. Rijneveld",
+          "A. Mohaisen"
+        ],
+        "relationship": "Defines the XMSS ADRS address format (layer, tree, type and type-specific words) and tweakable-hash domain separation by type; that encoding is the model classified here.",
+        "priority_evidence": "RFC 8391 (2018), ADRS address format and hash function calls with address input."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-28 via gate.py full-network three-way check (credited ledger verbatim, bricks index, open+merged PR titles/theorem names) plus GitHub title search for adrs, l-tree, treehash, authentication path index bit, wots checksum, fri fold, merkle authentication and sponge duplex; nearest items distinguished in prior_art. Avoided authentication-path index-bit flip (pq-sig bricks #944/#1086 already cover that family), FRI folding, WOTS checksum, L-tree compression, generic iterate/sponge, textbook agreement and readout/census families already decided or occupied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-xmss-adrs-type-omission-aliasing-forgery-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Data.Fin.Basic (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms AdrsAlias.result lists only propext and Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is the XMSS ADRS word tuple packed base B with each word below B, and the flawed variant omitting the type word; concrete 32-byte big-endian layout, WOTS chains, L-tree shape and the QROM adversary are not modelled, and no XMSS unforgeability bound is claimed. The classification is exact for the encoding: full ADRS values collide only at identical words, omitted-type values collide exactly at aligned retained coordinates with type free, and distinct-type aliasing witnesses exist at every retained coordinate tuple."
+}
