@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Collision instability is exactly (t-1)/|B| for a constant answer type when the domain has at least t inputs and |B| is at least t-1",
+  "claim": "Selected theorem CollisionExact.instability_cacheHasCollision_eq, at the pinned VCVio commit 27feb655. The library proves only the upper bound instability_cacheHasCollision_le : instability {D | CacheHasCollision D} t <= (t-1)/n under hn : for all x, n <= Fintype.card (spec.Range x), and the pin contains no exact instability value apart from the trivial instability_zero, instability_empty and instability_univ. This record closes that inequality in the regime where it is attained. For spec = (A ->o B) with A and B finite and the answer type constant, Fintype.card A >= t and Fintype.card B >= t - 1, the instability equals ((t-1 : Nat) : ENNReal) / Fintype.card B exactly. The upper half is the library lemma instantiated at n := Fintype.card B. The lower half is the content: an explicit witness cache wit, built from embeddings h : Fin (t-1) -> A and g : Fin (t-1) -> B, which stores the pairwise-distinct answers g i at the distinct inputs h i and leaves one input x unqueried. Four supporting theorems establish that the witness has no collision (because g is injective), that it stores at most t-1 entries, that an unqueried input exists, and that at x the answers creating a collision are exactly the t-1 stored ones, so its one-step update probability is exactly (t-1)/|B|. updateProb_le_flip then transfers that to the flip probability, and the max in the definition of instability is resolved by the other side, since the library already proves flip_cacheHasCollision_compl = 0: a fresh answer never removes a collision.",
+  "novelty": "Checked on 2026-12-30 against MuncleUscles/pq-theory. The identifier instability_cacheHasCollision returns zero matches across all pull requests, open, closed and merged. The surrounding module was screened as well: no record claims an exact value, an attainment witness or a sharpness statement for any instability quantity. The library states the bound as an inequality and never revisits it, and the only instability equalities in the pin are the three degenerate ones named in the claim. The flip operation that the bound is built from carries the explicit docstring remark that its supremum need not be attained, so attainment is not implied anywhere upstream and had to be established by exhibiting a witness.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2019/834",
+      "relationship": "Chiesa, Manohar and Spooner, Lemma 6.11, the classical collision-probability bound that the pinned library lemma is documented as sharpening. The present record closes the sharpened form by showing it is attained."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory",
+      "relationship": "The upper bound instability_cacheHasCollision_le and the auxiliary flip_cacheHasCollision_compl and updateProb_le_flip are taken from the pinned VCVio tree and used unchanged; only the matching lower bound is new."
+    }
+  ],
+  "research_direction": "Exact values and attainment witnesses for query-cache instability bounds in the compressed-oracle framework",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2019/834",
+        "title": "Succinct Arguments in the Quantum Random Oracle Model",
+        "authors": [
+          "Alessandro Chiesa",
+          "Peter Manohar",
+          "Nicholas Spooner"
+        ],
+        "relationship": "Lemma 6.11 is the classical collision bound that the pinned library lemma sharpens; the attainment proved here is for the library's sharpened statement, not for the paper's.",
+        "priority_evidence": "Published in TCC 2019, years before this repository."
+      }
+    ],
+    "discovery_basis": "Screened MuncleUscles/pq-theory on 2026-12-30: the identifier instability_cacheHasCollision returns zero matches across all pull requests, open, closed and merged. The defining module was read in full and contains no exact value, attainment witness or sharpness statement for any instability quantity; the only instability equalities in the pin are instability_zero, instability_empty and instability_univ, all degenerate. The flip operation the bound is built from carries an explicit docstring remark that its supremum need not be attained, so attainment is nowhere implied upstream. A consumer check found three files using the bound, the defining module plus two real consumers, so it is not orphaned code."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-collision-instability-exact-value.json",
+    "reproduce": "At the pinned VCVio commit 27feb655, place the artifact source in the package and elaborate it with `lake env lean`. The file elaborates with no errors and no sorries. `#print axioms CollisionExact.instability_cacheHasCollision_eq` reports exactly [propext, Classical.choice, Quot.sound]. The numeric over-determination behind the statement is reproducible with the two scripts described in the limitations field."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The account holder directed the work. Claude located the open inequality, established by exhaustive rational computation over sixty parameter settings which regime attains it and which does not, identified the two independent side conditions and the constant-answer-type requirement, then wrote the witness construction and the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "This record closes the library bound only in the regime Fintype.card A >= t and Fintype.card B >= t - 1. Both conditions are necessary and neither is cosmetic. Outside that regime the library bound is strictly loose and this theorem says nothing: exhaustive rational computation over sixty settings (domain size 2 to 5, answer-set size 2 to 4, query bound 1 to 5, zero mismatches) indicates the exact value is in general min (min (d-1) (t-1)) n / n, so for instance at d = 4, n = 4, t = 5 the true value is 3/4 against a library bound of 1, and at d = 5, n = 2, t = 4 it is 1 against a bound of 3/2. That fuller closed form is supported by computation only and is NOT formalized here; only the attained regime is proved. The second side condition is the less obvious one: d >= t is needed because the witness must store t-1 entries AND still leave one input unqueried, so d = 4 with t = 5 fails attainment even though t - 1 = n. Further, the statement is for a constant answer type, spec = (A ->o B), and this cannot be weakened to equal cardinalities: CacheHasCollision compares answers with HEq, so if the range types differ while sharing a cardinality no collision can arise at all and the instability is zero rather than (t-1)/|B|. Correspondingly the library hypothesis hn gives only a lower bound n <= card (Range x), which suffices for an upper bound on instability but not for an exact value; the record hypothesises the cardinality exactly. Nothing here is claimed about the quantum instability notions in the same tree."
+}
