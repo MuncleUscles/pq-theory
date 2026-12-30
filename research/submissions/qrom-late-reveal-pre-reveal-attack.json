@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1.3 late-reveal second preimage: a q-query pre-reveal attack wins with probability at least q(q-1)/(4|Y||P|), so the parameter-space term of #3705 is necessary",
+  "research_direction": "Summit T1.3: attack side of the late-reveal QROM second-preimage bound, for the public-parameter term.",
+  "claim": "In the quantum random-oracle model over `H : P x M -> Y` (VCVio@27feb655 `qromSpec`, `additiveOracleRuntime`, `qromEvalDistMap2`), for finite nonempty `P`, finite `M`, finite additive group `Y`, and every `q >= 2` with `q <= |M|` and `q(q-1) <= |Y|`, there EXISTS a classical oracle algorithm `A` with `IsTotalQueryBound A q`, lifted to a quantum program by `OracleComp.toQuantum`, returning a pair `(target, output) : M x M`, such that averaged over a uniformly revealed public parameter `p : P` and the random oracle,\n\n  q(q-1) / (4 |Y| |P|)  <=  |P|^{-1} * SUM_p Pr[ output != target  and  H (p, output) = H (p, target) ].\n\nThe adversary runs entirely BEFORE the parameter is revealed and makes no query afterwards, so this is the pre-reveal half of the two-stage late-reveal game of credited #3705, in the corner that isolates it: one committed target, zero post-reveal queries. THE POINT: the winning probability grows QUADRATICALLY in the pre-reveal query count, so #3705's second summand cannot be dropped and no bound free of the parameter space `P` can hold for this game. MECHANISM: the attack fixes one parameter `p0`, reads the oracle row above it at `q` distinct messages, and commits a colliding pair as its target and its output; it wins exactly when that row's restriction fails to be injective AND the revealed parameter is `p0`. The probability is computed, not estimated: `qromEvalDistMap2` of a `toQuantum` program is a share of oracle tables; the tables whose restriction along an embedding `Fin q -> P x M` collides are counted by splitting `P x M -> Y` into that restriction and its complement, `Fintype.card_embedding_eq` gives the injective tuples as a falling factorial, and the birthday share is bounded below by `q(q-1)/4` of `|Y|^{q-1}` through an integer Weierstrass induction. No Grover core, no amplitude analysis, no compressed oracle.",
+  "novelty": "Screened the pq-theory corpus 2026-12-30 across open and closed/merged PRs, every query with a live positive control. Searches for `late reveal tightness`, `matching attack public parameter`, `late-reveal reprogramming lower bound`, `public parameter reveal tightness`, `reprogramming tightness`, `adaptive reprogramming lower bound attack`, `salt space tightness attack` and `guessing the public parameter` return no record that attacks the parameter-space term of the late-reveal second-preimage game. Controls fire: `adaptive targets late reveal` returns #3705, `second preimage Grover tightness` returns #608 and #2367, `reprogramming tightness` returns #2305. Closest items, read in full: #3705 is the upper bound this addresses and its limitations say no matching attack is formalized; #608 and #2367 are second-preimage Grover tightness lower bounds in |Y| with NO public-parameter reveal, so they say nothing about the |P| term and are not installments of this; #2305 Part 3 is a tightness witness for a reprogramming term, but for a DISTINGUISHER against the pre-sampled-digest game in the parallel MAXDEPTH model, not for a second-preimage win event with a late-revealed parameter. The independent obstacle is that nothing available before the reveal identifies the real parameter, so a pre-reveal win must combine a collision in one guessed row with the reveal landing on that row; this record shows that product is already quadratic in q.",
+  "limitations": "THE RATE IS NOT MATCHED. #3705's second summand is `8 q1^2/|P|`; the rate attained here is `q(q-1)/(4 |Y| |P|)`, a factor of about |Y| smaller, and this record does NOT claim the `8 q1^2/|P|` form is attained or that it is loose - proving looseness would need a better upper bound, which is not attempted. What is established is the quadratic growth in the pre-reveal query count and the necessity of a parameter-space term. The corner is `t = 1` committed target and `q2 = 0` post-reveal queries; the multi-target `16 t (q2+1)^2/|Y|` summand is untouched here and is already matched by credited #2367 in the no-reveal setting. The adversary is classical, lifted into the QROM by `OracleComp.toQuantum`; no quantum speedup is claimed or used, and no claim is made that it is optimal among pre-reveal adversaries. The regime hypotheses are `q >= 2`, `q <= |M|` and `q(q-1) <= |Y|`; outside them the stated rate is not claimed. The constant 4 is not optimized. The hash is an idealized random function with finite additive-group codomain, not Keccak, and no signature-scheme statement is derived. The win event, as in #3705, requires the output to differ from the committed target.",
+  "prior_art": [
+    {
+      "reference": "Credited #3705 on this track: the late-reveal multi-target QROM second-preimage upper bound 16 t (q2+1)^2/|Y| + 8 q1^2/|P|",
+      "relationship": "The bound this record attacks. Its limitations state verbatim that no matching attack is formalized and that tightness of 8 q1^2/|P| is not claimed. This record supplies an attack for the pre-reveal half, and states plainly that the rate it attains is a factor |Y| below that term."
+    },
+    {
+      "reference": "Credited #2353 on this track: the single-target late-reveal second-preimage bound 16(q2+1)^2/|Y| + 8(q1+q2)q1/|P|",
+      "relationship": "Predecessor of #3705 and the origin of the parameter-space summand. No attack side there either."
+    },
+    {
+      "reference": "Credited #608 and #2367 on this track: single- and multi-target QROM second-preimage Grover tightness",
+      "relationship": "Lower bounds for the codomain term |Y| with no public-parameter reveal. They bound the same game's first summand and say nothing about the parameter space, so this record is not an installment on them; it also shares no machinery with them, using no Grover core."
+    },
+    {
+      "reference": "Credited #2305 Part 3 on this track: matching 1-round k-wide parallel tightness witness for a reprogramming term",
+      "relationship": "Nearest in genre - an explicit witness attaining a reprogramming rate - but it witnesses a DISTINGUISHER against the pre-sampled-digest game in the parallel MAXDEPTH model, not a second-preimage win event under a late-revealed parameter."
+    },
+    {
+      "reference": "VCVio@27feb655: Quantum.qromEvalDistMap2, Quantum.additiveOracleRuntime, OracleComp.toQuantum, OracleComp.evalWithAnswerFn_fin_mOfFn, OracleComp.isTotalQueryBound_fin_mOfFn",
+      "relationship": "Pinned model and the lift of a classical algorithm into it. The pin carries no Grover or amplitude-growth machinery - ParallelSearch, ParallelPreimage, ParallelFinding and ParallelReprogramming state upper bounds only - which is why the probability here is computed by counting oracle tables instead."
+    },
+    {
+      "reference": "Mathlib: Fintype.card_embedding_eq, Equiv.subtypeInjectiveEquivEmbedding, Equiv.sumCompl, Equiv.sumArrowEquivProdArrow",
+      "relationship": "The injective-tuple count as a falling factorial and the splitting of an oracle table along an embedding. The birthday lower bound itself is proved in the artifact by integer induction."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the limitations field of a merged rival record (#3705) for an adversary-shaped gap, screened the lane for rivals in prose across open and closed PRs with positive controls, measured that the credited term cannot be matched by evaluating it at one query and at the query count where it reaches order one, and then formalized the strongest rate a pre-reveal adversary does attain."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, measured the attainability of the credited parameter-space term, designed the pre-reveal attack, and wrote and checked the Lean proof.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-late-reveal-pre-reveal-attack.json",
+    "reproduce": "pnp check research/submissions/qrom-late-reveal-pre-reveal-attack.json --lean"
+  }
+}
