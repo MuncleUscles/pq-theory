@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly Reed-Solomon encode subset-projection surjective iff |s| <= k exact frontier, 0 hypotheses",
+  "claim": "Proves Contribution.encode_projection_surjective_iff over the pinned CompPoly ReedSolomon Domain/encode declarations (Wave 2 baseline, CompPoly@ab99722d): for any field F, evaluation domain D of n distinct points, message length k and every coordinate subset s, projecting codewords of the pinned encoder onto s is surjective iff |s| <= k, with 0 hypotheses. Above the threshold a delta word at one coordinate of s obstructs surjectivity (the message polynomial would vanish at |s|-1 >= k nodes with degree < k); at or below it Lagrange interpolation on the nodes of s gives a degree < |s| <= k polynomial whose coefficient vector encodes to any prescribed pattern on s. This is the exact interpolation/erasure-dual threshold of the pinned encoder in every regime, including k=0 and s empty.",
+  "novelty": "Checked 2026-12-22 against 738 credited pq-theory research slugs (no projection-surjective slug; nearest credited rs-erasure-decoding-frontier is the errors-and-erasures unique-decoding boundary, a different statement) and GitHub open+closed search (projection surjective Reed-Solomon coordinates: 0; punctured encode surjective: 0; encode_projection_surjective: 0; slug: 0). Closest PR #2201 (full-encode fiber frontier, injective iff k<=n, surjective iff n<=k, no subset projection) closed unmerged 2026-12-19 after isolated-verifier failure, before merit review. Closed unmerged #690 states punctured/shortened dimensions for an abstract rsCode, not pinned CompPoly encode subset-projection surjectivity; closed unmerged #536 states generic restriction fibre size/privacy/reconstruction for 1<=k<=n. All disclosed in prior_art.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #2201 (closed unmerged 2026-12-19, CompPoly Reed-Solomon encode exact fiber frontier)",
+      "relationship": "Full encoder injective iff k<=n and surjective iff n<=k via locator-multiple kernel; no coordinate-subset projection statement. Closed after isolated-verifier failure before merit review. This result is the all-subsets frontier |s|<=k."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #536 (closed, unmerged, exact RS erasure threshold, fibre size, perfect privacy)",
+      "relationship": "Generic restriction-map fibre size q^(k-|T|), privacy and reconstruction iff k<=|T| for 1<=k<=n over an abstract evaluation set; not anchored to pinned CompPoly encode and does not state subset-projection surjectivity iff |s|<=k for all s,k."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #690 (closed unmerged, puncturing and shortening Reed-Solomon codes exactly)",
+      "relationship": "Abstract evaluation-set rsCode punctured/shortened identifications and dimensions min(n-s,k)/min(n-s,k-s) in every regime; not anchored to pinned CompPoly encode and does not state coordinate-subset projection surjectivity iff |s|<=k for the pinned encoder."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited rs-erasure-decoding-frontier (research branch)",
+      "relationship": "Errors-and-erasures unique-decoding boundary classification at 2a+1=m+k; different frontier from subset-projection surjectivity."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/ReedSolomon.lean",
+      "relationship": "Pinned upstream Domain/messagePoly/encode declarations used in the root statement; the exact iff characterization is new."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact coordinate-subset thresholds of the pinned CompPoly encoder",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Univariate/ReedSolomon.lean",
+        "title": "CompPoly Univariate ReedSolomon (Domain, messagePoly, encode)",
+        "authors": [
+          "Verified-zkEVM/CompPoly contributors"
+        ],
+        "relationship": "Directly imported pinned definitions of Domain/messagePoly/encode; the theorem and proof are original to this submission.",
+        "priority_evidence": "Wave 2 pq-theory baseline pin CompPoly@ab99722d732540d50314d07589c202266ed0b845 per track AGENTS.md (read 2026-12-19)."
+      },
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e5/Mathlib/LinearAlgebra/Lagrange.lean",
+        "title": "Mathlib Lagrange interpolation (interpolate, degree_interpolate_lt, eval_interpolate_at_node)",
+        "authors": [
+          "leanprover-community/mathlib4 contributors"
+        ],
+        "relationship": "Pinned baseline interpolation API used inside the proof body only; no Mathlib result is restated as the root claim.",
+        "priority_evidence": "Wave 2 pq-theory baseline pin Mathlib@fc4f59e5 per track AGENTS.md (read 2026-12-19)."
+      }
+    ],
+    "discovery_basis": "Wave 2 baselineOnlyStatement/noSelfDefsInStatement restricts statements to ArkLib/VCVio/QuantumFoundations/PolyFun/CompPoly+Mathlib; three-gate search 2026-12-19, re-scanned 2026-12-22 (738 credited slugs, GitHub open+closed by theorem name, statement keywords and encode key function) found the subset-projection surjectivity frontier unclaimed, with nearest #2201/#690/#536 disclosed. The iff, delta-word obstruction and Lagrange construction were derived for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-comppoly-rs-encode-projection-surjective-frontier.json",
+    "reproduce": "Lean 4.36.0, imports [CompPoly.Univariate.ReedSolomon, Mathlib.LinearAlgebra.Lagrange, Mathlib.Data.Vector.Basic]. Local compile 2026-12-22: verifier assembly (import Init + imports + namespace B_test + artifact source + end) with lean --trust=0 -DwarningAsError=true exit 0; #print axioms = [propext, Classical.choice, Quot.sound]; no sorry/native_decide/bv_decide/decide; simp/aesop/grind/ring/simp[encode,messagePoly] all fail on the root statement. Local CompPoly checkout is afb9b13 while the Wave 2 pin is ab99722d, but ReedSolomon.lean, ToPoly/Impl.lean, ToPoly/Equiv.lean, ToPoly/Core.lean, Univariate/Basic.lean and Raw/Core.lean are byte-identical between the two commits and Mathlib is the pinned fc4f59e5; hosted preflight remains the final check before claim."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x70d121A8BD9edd50D7446Ac7465d81897e9E9329",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted theorem selection, three-gate novelty search, proof writing and format verification."
+  },
+  "limitations": "Encoder coordinate-subset threshold only: does not prove proximity gaps, correlated agreement, list-decoding or MCA bounds, and does not classify fibres or agreement spectra. Field, domain, subset and message length are arbitrary; the threshold |s|<=k is exact on both sides with no extra hypotheses."
+}
