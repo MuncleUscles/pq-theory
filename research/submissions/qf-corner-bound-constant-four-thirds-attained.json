@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "counterexample",
+  "title": "The two-by-two corner bound on the L2 operator norm attains its constant four thirds",
+  "claim": "There is a complex two-by-two matrix E vanishing on the corner selected by the first row and the first column, whose rows outside that row and whose columns outside that column each have squared entries summing to exactly 3, and whose squared L2 operator norm is exactly 4 / 3 * 3. The constant 4 / 3 of QuantumFoundations.Matrix.l2_opNorm_sq_le_of_corner_eq_zero is therefore attained, and cannot be replaced by any smaller constant.",
+  "novelty": "The pinned QuantumFoundations proves the corner bound only as the inequality l2_opNorm_sq_le_of_corner_eq_zero : norm E ^ 2 <= 4 / 3 * c (MatrixMap/OpNorm.lean:432-436) and nowhere asserts, or witnesses, that 4 / 3 is the least constant for which it holds: a grep of the whole package for sharp, optimal or attain against that lemma returns nothing. This record supplies the missing witness, with the value of the norm exact rather than bounded. It matters beyond the lemma because the VCVio proof of Lemma 5.9 of ePrint 2025/2166 obtains its constant 8 as the product (4 / 3) * 6, the 4 / 3 being exactly this corner step applied to the query block and the 6 being the phase-cell row identity. The upstream module header asserts that 8 is optimal and says explicitly that this optimality is not formalized. Showing the corner factor is attained settles that this step of the chain is not lossy, so any slack in 8 must lie in the row identity or in the two bounds not being simultaneously tight. The witness is also unusually economical: the upper bound is the library lemma itself at c = 3, and the lower bound comes from the exact eigenvector (1, sqrt 2) of eigenvalue 2, so no eigenvalue theory is invoked.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3438",
+      "relationship": "The only prior pull request touching CommutatorBound.lean, and a different claim: a phase-only step defect for full databases, not the corner factor of the operator-norm bound. It was closed, so it establishes no prior art for the constant 4 / 3."
+    },
+    {
+      "reference": "QuantumFoundations/MatrixMap/OpNorm.lean:432-436 at the pinned commit",
+      "relationship": "The lemma whose constant this record shows attained. It is proved there as an inequality, with no claim of sharpness and no witness, which is the gap closed here."
+    },
+    {
+      "reference": "VCVio/Quantum/Oracle/Compressed/CommutatorBound.lean:520-573 at the pinned commit",
+      "relationship": "The consumer that turns this corner bound into the constant 8 of Lemma 5.9, via the arithmetic 4 / 3 * (6 * I) = 8 * I. It is the reason the corner factor is worth settling, and its header states that the optimality of 8 is not formalized."
+    }
+  ],
+  "research_direction": "Optimality of the constants in the compressed-oracle commutator bounds: which factors of 8 = (4 / 3) * 6 are tight, and whether both can be tight at once.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Started from the upstream claim that the constant 8 of Lemma 5.9 is optimal but unformalized, read the proof to find where the 8 is assembled, and found it factors as (4 / 3) * 6 through a generic corner bound in QuantumFoundations and a phase-cell row identity. Solved the two-by-two extremal problem by hand, which gives squared entries in the ratio 2 to 1 off and on the diagonal, then scaled it to the integer witness with row and column sums 3 and norm exactly 2. Screened the identifiers l2_opNorm_sq_le_of_corner_eq_zero, corner_eq_zero and sum_norm_mulVec_sq_le against open-mathematics/pq-theory at every state, each returning no pull requests, and grepped the pinned QuantumFoundations for any existing sharpness assertion for 4 / 3, finding none. Limits of the search: it covers that repository's pull requests and the pinned library sources, not the wider literature, where a two-by-two extremal computation of this kind may well be folklore."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qf-corner-bound-constant-four-thirds-attained.json",
+    "reproduce": "pnp check research/submissions/qf-corner-bound-constant-four-thirds-attained.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, traced the constant 8 of the commutator bound to its two factors, solved the resulting two-by-two extremal problem by hand, scaled the maximiser to an integer witness, and proved in Lean that the corner constant 4 / 3 is attained exactly.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "This settles the corner factor only. It does not prove that the constant 8 of Lemma 5.9 is optimal: that needs the phase-cell row identity to be tight at the same configuration, and the row and corner bounds to be simultaneously tight, neither of which is claimed here. The witness is a bare matrix satisfying the lemma's hypotheses, not a truncated oracle, so it shows the generic bound cannot be improved, not that the oracle attains it. Separately, over finite databases the ratio that would witness optimality of 8 approaches 8 without reaching it, so no finite oracle configuration attains 8 and the present witness should not be read as suggesting otherwise."
+}
