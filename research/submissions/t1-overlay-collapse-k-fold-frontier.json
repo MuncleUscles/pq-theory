@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The k-fold overlay-collapse frontier: k calls collapse iff the codomain exponent divides the missing multiplicity, or divides it after one with zero partial sum",
+  "claim": "The pinned law `run2_overlayCall` (`Quantum/Oracle/Overlay.lean:196`) compiles one overlay call on `additiveOracleRuntime H` to the query of `fun x => (over x).getD (H (address x))`. So at an address, `k` sequential overlay calls contribute `S + m * h`, where `m` counts the overlays that are `none` there, `S` sums the values of those that are `some`, and `h` is the table's answer. `OverlayKFold.collapse_iff` proves, for any additive commutative group `Y`, that this is realized by a single overlay exactly when `m * h` vanishes identically -- collapsing overlay `some S` -- or `m * h` is the identity and `S = 0` -- collapsing overlay `none`. Equivalently the exponent of `Y` divides `m`, or divides `m - 1` with vanishing partial sum. Three consequences are proved: `collapse_of_exponent_two_even`, that in exponent two an even `m` collapses for every `S`, extending the exponent-two clause of the two-call frontier to every `k`; `no_collapse_of_exponent_two_odd`, that in exponent two an odd `m` with `S != 0` never collapses, which contains the known mixed missing / `some v` obstruction as `m = 1`; and `no_collapse_zmod_three_two`, an obstruction absent at two calls -- over `ZMod 3` a missing multiplicity of two never collapses, whatever the partial sum.",
+  "novelty": "Merged #4623 settles exactly two sequential overlay calls and states in its limitations that 'parallel overlay calls, adaptive address maps and k-fold iteration are not treated'; its predecessor #3738 settles two calls under a weaker hypothesis. This record gives the criterion for every k, and in doing so explains the exponent-two clause those records found: exponent two is not special to two calls, it is the case where the missing multiplicity is even. It also exhibits an obstruction with no two-call analogue, since at k = 2 the missing multiplicity cannot leave the set {0, 1} modulo an exponent of three or more, whereas at k = 3 it can. The criterion is a single equivalence covering the whole frontier rather than a list of faces.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory merged PR 4623 (chuanqili77): Summit T1 tight overlay-collapse security bundle, closing #3738's exponent-two gap",
+      "relationship": "4623 settles exactly two sequential overlay calls, in five faces, and its limitations state verbatim that parallel overlay calls, adaptive address maps and k-fold iteration are not treated. This record settles the k-fold case as a single equivalence and explains 4623's exponent-two clause as the even-multiplicity case. 4623's instrument-equality statements are neither reproved nor used here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory merged PR 3738 (limengzz): Summit T1 uniform overlay-collapse exact frontier for pinned VCVio overlayCall",
+      "relationship": "3738 is 4623's predecessor and settles two calls under the hypothesis that some y has y + y nonzero, excluding the exponent-two regime. The present criterion covers both regimes and every number of calls, and is proved independently of 3738."
+    }
+  ],
+  "research_direction": "Collapse criteria and obstructions for iterated overlay calls on the pinned additive oracle",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193/VCVio/Quantum/Oracle/Overlay.lean",
+        "title": "VCVio: Quantum.Oracle.Overlay -- overlayCall and its fixed-table instrument law",
+        "authors": [
+          "Verified-zkEVM VCVio contributors"
+        ],
+        "relationship": "Supplies overlayCall and run2_overlayCall, the law that compiles one overlay call to the query of fun x => (over x).getD (H (address x)). That law is what makes the k-fold contribution S + m * h, and so fixes the form of the criterion proved here.",
+        "priority_evidence": "The law is in the pinned upstream library at commit 27feb655b193, which states no criterion for iterated overlay calls."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4623",
+        "title": "Summit T1: tight overlay-collapse security bundle closes #3738 exponent-two gap: frontier, attaining overlay and obstructions for every table",
+        "authors": [
+          "chuanqili77"
+        ],
+        "relationship": "Its limitations name k-fold iteration as untreated, which is the gap this record fills. Its exponent-two clause is recovered here as the even-multiplicity case of the general criterion.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory before this record was written; its limitations section is the stated origin of the question."
+      }
+    ],
+    "discovery_basis": "Swept the limitations of recently merged rival records for declines that are not counts, prose-screened the candidate before building (searches for the claim as a rival would title it returned zero hits for k-fold and only 4623 and 3738 for parallel calls), then read the pinned instrument law to derive the k-fold contribution and tested the resulting criterion exhaustively over Z/n for n = 2..7 with m = 0..6 and every partial sum: 189 cases, zero mismatches, which also revealed the exponent-three obstruction that has no two-call analogue."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-overlay-collapse-k-fold-frontier.json",
+    "reproduce": "lake env lean on the artifact source against VCVio pin 27feb655 with Lean 4.36.0, after lake build VCVio.Quantum.Oracle.Overlay; zero errors and zero warnings; the four theorems depend only on propext, Classical.choice and Quot.sound; namespace leak probe reports LEAKCHECK: clean with zero LEAK lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the decline by sweeping merged rivals' limitations, derived the k-fold contribution from the pinned instrument law, confirmed the criterion by exhaustive search before proving anything, then formalized the equivalence, both exponent-two consequences and the exponent-three obstruction.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Stated at the level of the answer function that `run2_overlayCall` names, with the multiplicity `m` and partial sum `S` as given data: the record does NOT compose `k` overlay calls as instruments, and does not reprove #4623's or #3738's two-call instrument-equality statements, which are neither used nor restated. Lifting the criterion to k-fold instrument equality over `additiveOracleRuntime` is left open and is the natural next step. Nothing here addresses parallel overlay calls or adaptive address maps, the other two cases #4623 declines. The obstruction theorem is exhibited over `ZMod 3` as one concrete witness and is not a classification of all non-collapsing residues, although the criterion determines them: the non-collapsing multiplicities are exactly those whose residue modulo the exponent lies outside {0, 1}. The supporting search (189 cases over Z/n for n = 2..7, m = 0..6 and every S, zero mismatches) is evidence that fixed the statement and is not part of the formal claim, which is proved for an arbitrary additive commutative group. No probability, advantage or query-complexity bound is claimed."
+}
