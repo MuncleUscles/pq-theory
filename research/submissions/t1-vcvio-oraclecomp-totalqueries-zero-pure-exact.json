@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact zero law of pinned VCVio OracleComp.totalQueries - query count zero iff pure",
+  "claim": "Exact zero law of the pinned VCVio oracle-computation query count: for every oracle specification with finite answer types and every computation oa, OracleComp.totalQueries oa = 0 iff oa = pure x for some return value x. A computation is therefore query-free on every execution path exactly when it is pure, and every computation starting with a query has strictly positive total query count.",
+  "novelty": "Fresh dedupe 2026-12-30: GitHub PR search in MuncleUscles/pq-theory for totalQueries, OracleComp.totalQueries, isPure OracleComp and the slug returns 0 PRs in any state; the research slug tree (1208 slugs) has no totalqueries, total-queries, oraclecomp or ispure entry, both slug files 404, and the evidence index has 0 occurrences of totalQueries. Pinned VCVio@27feb655 defines totalQueries by OracleComp.construct (pure contributes 0, a query node contributes 1 plus the sum of continuation counts) as a termination measure, but states no lemma about it anywhere in the library. This result adds its exact zero characterization with no hypotheses beyond the finite answer types the definition requires.",
+  "prior_art": [
+    {
+      "reference": "VCVio@27feb655 VCVio.OracleComp.OracleComp: OracleComp.totalQueries, OracleComp.construct, construct_pure, construct_query_bind, OracleComp.casesOn, OracleComp.isPure, bind_eq_pure_iff",
+      "relationship": "Upstream defines the total query count summed over all execution paths and the pure/queryBind case analysis, and characterizes when a bind is pure, but states no equation or zero law for totalQueries itself. This result characterizes exactly the computations of total query count zero."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio.OracleComp.OracleSpec: OracleSpec, OracleSpec.Domain, OracleSpec.Range",
+      "relationship": "Upstream fixes the oracle specification and answer types over which the count sums; this result needs only the finiteness of those answer types that the definition already assumes."
+    }
+  ],
+  "research_direction": "Summit T1 VCVio oracle computations: exact OracleComp.totalQueries zero iff pure law",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct analysis of pinned VCVio@27feb655 OracleComp (totalQueries, construct, casesOn) after fresh dedupe 2026-12-30. By the upstream pure/queryBind case analysis a computation is either pure x, whose count reduces definitionally to 0, or queryBind t k, whose count reduces definitionally to 1 plus the sum of the continuation counts and is therefore positive; the two cases give both directions of the iff with no hypotheses on the specification or return type."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-vcvio-oraclecomp-totalqueries-zero-pure-exact.json",
+    "reproduce": "Lean 4.36.0 with pinned imports ['VCVio.OracleComp.OracleComp']: lean --trust=0 on the artifact source; exit 0 locally against a same-definition stub transcribed from VCVio@27feb655 (OracleSpec Domain/Range, the pure/queryBind cases of OracleComp, and totalQueries with pure case 0 and query case 1 plus the answer sum, since the local toolchain is core Lean only), axioms within propext/Classical.choice/Quot.sound; pnp check for static diagnostics and statement estimate."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xEa638907C9eC408546aE074B2E933b08268D7f27",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean 4.36.0 proof over pinned upstream VCVio@27feb655 definitions with an AI coding assistant; verified locally with lean --trust=0 against identical definitions, axioms within propext/Classical.choice/Quot.sound."
+  },
+  "limitations": "Zero characterization only: no exact count for compound computations, query bound, collision, preimage or unforgeability bound is claimed. It identifies exactly the query-free computations for the upstream termination measure; security bounds still rest on the upstream handler and answer-measure theorems."
+}

@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.OracleComp.OracleComp"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n/-! # Exact zero law of the oracle-computation query count (T1)\n\nIn pinned VCVio, `OracleComp.totalQueries` counts the queries of an\noracle computation summed over all execution paths: a `pure` return\ncontributes `0`, and a query node contributes `1` plus the counts of\nevery continuation.  Upstream defines this count as the termination\nmeasure alternative to `sizeOf`, but states no lemma about it.  This\ntheorem is its exact zero characterization, with no hypotheses beyond\nthe finite answer types the definition itself requires: the total\nquery count is `0` iff the computation is `pure x` for some return\nvalue `x`.  Hence a computation is query-free on every execution path\nexactly when it never queries, and every computation that starts with\na query has strictly positive total query count. -/\nnamespace Contribution\n\ntheorem result : ∀ {ι : Type} {spec : OracleSpec ι} {α : Type}\n    [∀ t, Fintype (spec.Range t)] (oa : OracleComp spec α),\n    OracleComp.totalQueries oa = 0 ↔ ∃ x : α, oa = pure x := by\n  intro ι spec α inst oa\n  constructor\n  · intro h\n    cases oa with\n    | pure x => exact ⟨x, rfl⟩\n    | queryBind t k =>\n      have hpos : 0 < OracleComp.totalQueries\n          (OracleComp.queryBind t k) := by\n        change 0 < 1 + ∑ u, OracleComp.totalQueries (k u)\n        omega\n      omega\n  · rintro ⟨x, rfl⟩\n    rfl\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
