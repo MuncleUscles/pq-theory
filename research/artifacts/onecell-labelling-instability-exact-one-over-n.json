@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.CommutatorSharp"
+  ],
+  "source": "open OracleSpec\nnamespace InstExact\n\nvariable {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y] [DecidableEq Y]\n  [Nonempty Y] [UniformAnswerMeasure (X →ₒ Y)]\n\n/-- **The instability of the one-cell labelling is exactly `1 / N`.** -/\ntheorem instability_decide_eq_some (x₀ : X) (y₀ : Y) {t : ℕ} (ht : 1 ≤ t) :\n    (Quantum.Database.instability\n        (fun D : Quantum.Database X Y => decide (D x₀ = some y₀)) t).toReal\n      = 1 / Fintype.card Y := by\n  classical\n  refine le_antisymm (Quantum.instability_decide_eq_some_le x₀ y₀ t) ?_\n  have hx : (Quantum.Database.empty : Quantum.Database X Y) x₀ = none := rfl\n  have hsz : (Quantum.Database.empty : Quantum.Database X Y).size < t := by\n    rw [Quantum.Database.size_empty]\n    omega\n  have h := Quantum.Database.card_div_le_instability\n    (fun D : Quantum.Database X Y => decide (D x₀ = some y₀)) hsz hx\n  have hfilter : (Finset.univ.filter fun u : Y =>\n      decide (Function.update (Quantum.Database.empty : Quantum.Database X Y) x₀ (some u) x₀\n          = some y₀)\n        ≠ decide ((Quantum.Database.empty : Quantum.Database X Y) x₀ = some y₀)) = {y₀} := by\n    refine Finset.ext fun u => ?_\n    simp [Function.update, eq_comm]\n  rw [hfilter] at h\n  simpa using h\n\nend InstExact\n",
+  "theorem": "InstExact.instability_decide_eq_some",
+  "dependencies": []
+}

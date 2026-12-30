@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "The instability of the one-cell database labelling is exactly one over the codomain size",
+  "claim": "Label a database by whether its cell x0 holds y0. For a finite nonempty codomain Y with uniform answers and any query bound t at least 1, the instability of that labelling is exactly 1 / Fintype.card Y, as a real number. The pinned library proves only the upper bound; this gives the value.",
+  "novelty": "The pinned VCVio proves only Quantum.instability_decide_eq_some_le, the inequality instability <= 1 / N (CommutatorSharp.lean:922). A grep of the whole tree finds no matching lower bound and no exact value for this labelling: the only exact instabilities anywhere are the degenerate instability_zero, instability_empty and instability_univ. The Optimality section of that module states the bound as an inequality when it needs it, so the value has been used in the one direction and left open in the other. This record closes it, and the lower bound is where all the content is: it has to exhibit an admissible database and an empty cell whose extensions change the label, which is what an upper bound never has to do. The constant is not improvable in either direction, so a consumer that currently carries an inequality can carry an equation instead.",
+  "prior_art": [
+    {
+      "reference": "VCVio/Quantum/Oracle/Compressed/CommutatorSharp.lean:922 at the pinned commit",
+      "relationship": "Proves the upper bound instability <= 1 / N for this exact labelling, and is reused here as one half of the antisymmetry. The matching lower bound, and hence the value, is not proved there or anywhere else in the pinned tree."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3441",
+      "relationship": "A merged record under the same wallet, on a different object: the exact operator norm of the commutator at one cell. Its scope section observes that the companion instability equality was not proved there. This record proves that instability directly from the definition and shares no lemma with it beyond the library upper bound, so it is a separate result rather than a continuation; a reader who wants the combined ratio 24 - 36 / N can now obtain it, but that ratio is not claimed here."
+    },
+    {
+      "reference": "VCVio/OracleComp/QueryTracking/Instability/Basic.lean and Quantum/Oracle/Compressed/Instability.lean at the pinned commit",
+      "relationship": "Supply the definition and the spelled-out supremum form, including card_div_le_instability, which is the tool the lower bound uses. They prove no exact instability for a non-degenerate labelling."
+    }
+  ],
+  "research_direction": "Exact instability values for concrete database labellings, where the compressed-oracle bounds currently carry inequalities.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Came from reading the Optimality section of CommutatorSharp to see which of its ingredients were formalized, and noticing that the instability entered only as an inequality while the operator side had an exact value. Grepped the pinned tree for any lower bound or exact value for this labelling and found none, the only exact instabilities being the degenerate ones. Screened the identifiers six_optimal_for_two_labels, le_l2_opNorm_pinch_truncatedOracle_sub_sq, l2_opNorm_pinch_truncatedOracle_sub_sq_le_six_mul and le_l2_opNorm_commutator_truncatedOracle_sq against MuncleUscles/pq-theory at every state, with a positive control query to confirm the corpus answers; the only hit was a merged record on the operator norm, not on the instability. Limits of the search: it covers that repository's pull requests and the pinned library sources, not the wider literature, where this value is standard folklore for the compressed oracle."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/onecell-labelling-instability-exact-one-over-n.json",
+    "reproduce": "pnp check research/submissions/onecell-labelling-instability-exact-one-over-n.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, found that the library used this instability only as an inequality, identified the witness that forces the matching lower bound, and proved the exact value in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "The value is proved for the two-valued labelling by a single cell holding a single answer, not for labellings in general, and it needs the query bound to be at least 1: at t = 0 no database is admissible and the instability is 0, so the hypothesis cannot be dropped. It says nothing about whether any constant in the commutator or pinching bounds is optimal; it supplies one exact input those arguments use, and the operator-norm side is not addressed here."
+}
