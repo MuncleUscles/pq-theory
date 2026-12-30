@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Keccak pi-theta diagonal-parity forgery exact frontier - lane relabeling passes iff parities constant (formal)",
+  "claim": "Exact pi-theta diagonal-parity frontier for Keccak-f on the T2 differential/sponge ladder. Model one 5x5 lane slice x : Fin 5 -> Fin 5 -> ZMod 2, theta f x i t = x i t + (sum over s of x (i-1) s) + (sum over s of x (i+1) s) the column-parity diffusion, and pi p x i t = x t (2i+3t) the Keccak lane relabeling. A lane-relabeling forgery reorders the two steps, presenting theta after pi where the verifier expects pi after theta. (1) Pi turns column parity into diagonal parity, and the reorder defect is exact: f (p x) i t + p (f x) i t equals the two neighbouring diagonal parities plus the two neighbouring column parities. (2) Forgery dichotomy: the reordered transcript passes at every lane if and only if every column parity of x is equal and every diagonal parity of x is equal, so constant-parity slices are exactly the undetectable relabelings. (3) Pi is a bijection on slices, injective and surjective, so the forgery loses no lane information and every slice is a relabeling of another. (4) Sharpness: a nonzero constant slice passes the reorder at every lane, while a single-lane slice is rejected at some lane. Together these pin exactly when swapping Keccak pi and theta is invisible to a verifier, in terms of column versus diagonal parity.",
+  "novelty": "The exact column-and-diagonal-parity condition for Keccak pi-theta reorder invisibility, with the defect formula and sharp constant versus single-lane witnesses, has no matching credited brick found in the three-way search recorded in provenance. Nearest Keccak results classify chi-row affine automorphisms, slice-rotation symmetry breaking by iota, the theta kernel and theta inverse, and chi invariant states; none composes pi lane relabeling with theta column-parity diffusion or states the diagonal-parity condition at which the reorder forgery passes. The new step is that parity-boundary classification for the pi-theta step order.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#381 Summit T2: exact Keccak theta-kernel classification: all column parities equal, 2^1281 states, 3200 weight-2 minimizers",
+      "relationship": "That classifies slices where theta alone acts trivially, which is constancy of column parities. Here pi is composed with theta in both orders; reorder invisibility needs constancy of diagonal parities as well, and the defect formula separates the two parity sequences."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#448 Summit T2: exact theta-inverse single-bit weight 851, period-15 parity dichotomy for Keccak-f[1600]",
+      "relationship": "That inverts theta and measures single-bit weight. Here theta is not inverted; pi lane relabeling is swapped past theta and the exact undetectable slices are classified by column and diagonal parity constancy."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#1231 Keccak chi row affine automorphism group is exactly C5: no translation, reflection or complement symmetry",
+      "relationship": "That classifies affine automorphisms of the chi row. Here pi lane relabeling is composed with theta, and reorder invisibility is equivalent to constancy of both column and diagonal parities; chi does not appear."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#394 exact Keccak round symmetry-breaking classification: iota alone breaks slice rotation",
+      "relationship": "That treats slice-rotation symmetry of the full round and iota as its breaker. Here the symmetry is the pi-theta step order on one slice, and the exact pass condition is constant column and diagonal parity, with a nonzero constant slice passing."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2055 EthLib Keccak chi derivative exact dichotomy: forced coordinates iff neighbour differences vanish",
+      "relationship": "That is a chi differential derivative condition. Here the defect is the pi-theta reorder defect, expressed through neighbouring column and diagonal parities, and the dichotomy is over whole slices."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2282 Keccak chi invariant states exact frontier, rho/pi/chi fixed iff zero or all-ones",
+      "relationship": "That classifies states fixed by rho/pi/chi. Here no state need be fixed by pi or theta separately; the classified property is equality of the two compositions f after p and p after f, which holds for every constant-parity slice."
+    },
+    {
+      "reference": "MuncleUscles/verified-ethereum#851 leanVM Keccak theta/rho/pi, chi, iota exact lane-wise: linear writes theta output rotated by rho at keccakPi i; round is chi, iota on lane 0 only (formal)",
+      "relationship": "That is a lane-wise readout of the pinned leanVM round implementation. Here the object is the pi-theta reorder forgery boundary on the T2 ladder: the exact parity condition under which swapping the two steps is undetectable."
+    },
+    {
+      "reference": "NIST FIPS 202, SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+      "relationship": "Defines the Keccak-f theta column-parity step and pi lane permutation modelled here on one 5x5 slice over ZMod 2. The diagonal-parity reorder dichotomy, defect formula and sharp witnesses are the new formal content."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential/sponge: pi-theta lane relabeling, diagonal parity, reorder forgery boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanprover-community/mathlib4/tree/fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+        "title": "Mathlib (pinned baseline commit fc4f59e5)",
+        "authors": [
+          "leanprover-community"
+        ],
+        "relationship": "Pinned pq-theory Wave 2 baseline library; the statement uses baseline Fin/ZMod/Finset constants with no self-defined constants in the statement.",
+        "priority_evidence": "pq-theory Wave 2 baseline list (Mathlib@fc4f59e5) and noSelfDefsInStatement/baselineOnlyStatement hygiene."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak-f theta column-parity step and pi lane permutation modelled here lane by lane over ZMod 2.",
+        "priority_evidence": "NIST FIPS 202 (2015), Keccak-f[1600] step mappings theta and pi."
+      }
+    ],
+    "discovery_basis": "Searched 2026-12-28 via gate.py full-network three-way check (credited ledger verbatim, bricks index, open+merged PR titles/theorem names) plus local bricks keyword search for pi-theta, diagonal parity, lane relabeling, message randomization, reflection, concatenation boundary and root transplant; nearest items distinguished in prior_art. Avoided RS challenge-censorship/agreement textbook shapes, theta column-fault diffusion, theta-chi complement, ADRS type omission, generic sponge/iterate, chi differential census and readout families already decided or occupied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-keccak-pi-theta-diagonal-parity-forgery-exact-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 importing Mathlib.Data.ZMod.Basic, Mathlib.Algebra.BigOperators.Group.Finset.Basic and Mathlib.Tactic.LinearCombination (lean --trust=0 -DwarningAsError=true); exit code 0 and #print axioms PiThetaParity.result lists only propext, Classical.choice and Quot.sound. Or run pnp check on the submission with --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8B2264129eEccd9D7458584457d77ab6e3659c08",
+    "contributions": "Produced by an AI coding agent (Muse) run by the PR author, who is the contributor of record and credit recipient. The agent selected the unoccupied theme after the three-way prior-art search, wrote the Lean proof and drafted this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The model is one Keccak lane slice with the theta column-parity step and pi lane relabeling over ZMod 2; rho rotations, chi, iota, the full 1600-bit state and sponge absorb/squeeze are not modelled, and no Keccak-f differential trail weight or hash security bound is claimed. The classification is exact for the pi-theta order: the reorder is invisible at every lane if and only if all column parities agree and all diagonal parities agree, with nonzero passing and single-lane rejected witnesses."
+}
