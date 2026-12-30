@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "QuantumFoundations.Oracle.Unitary",
+    "Mathlib.Tactic"
+  ],
+  "source": "open Quantum Matrix\n\nnamespace Contribution\n\ntheorem result {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] (H G : X → Y) :\n    oracleUnitary H * oracleUnitary G = 1 ↔ G = -H := by\n  constructor\n  · intro h\n    have h1 : oracleUnitary (H + G) = 1 := by\n      rw [oracleUnitary_add]\n      exact h\n    funext x\n    have he := congrFun (congrFun h1 (x, H x + G x)) (x, 0)\n    rw [oracleUnitary_apply] at he\n    have hsum : (H + G) x = H x + G x := rfl\n    rw [hsum] at he\n    have hne : (x, H x + G x) = (x, (0 : Y) + (H x + G x)) := by\n      rw [zero_add]\n    rw [if_pos hne] at he\n    by_cases hzero : H x + G x = 0\n    · have : G x = -H x := eq_neg_of_add_eq_zero_right hzero\n      exact this\n    · exfalso\n      have hpair : (x, H x + G x) ≠ (x, (0 : Y)) := by\n        intro hp\n        exact hzero (Prod.mk.injEq .. |>.mp hp).2\n      rw [Matrix.one_apply] at he\n      rw [if_neg hpair] at he\n      exact one_ne_zero he\n  · intro h\n    subst h\n    rw [← oracleUnitary_add, add_neg_cancel, oracleUnitary_zero]\n\n#print axioms result\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
