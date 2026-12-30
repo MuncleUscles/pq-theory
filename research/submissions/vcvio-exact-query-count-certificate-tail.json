@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio ExactQueryCount non-uniqueness is a tail - larger certificate iff every larger count certifies",
+  "claim": "Exact non-uniqueness characterization of the pinned VCVio exact query-count certificate (Verified-zkEVM/VCVio@de1c84d6, import VCVio.OracleComp.QueryTracking.QueryBound.Exact, OracleComp.QueryBound.ExactQueryCount), the branch-uniform exact hash-query count consumed downstream by the Summit T1 QROM security definition's query-budget accounting for the leanXMSS/WOTS+C adversary and, upstream, by ExactQueryCount.queryCostExactly's runtime unit-cost observation. Contribution.exact_query_count_certificate_tail proves, for every program certified at count n, the single-obstacle dichotomy: it carries a certificate at some strictly larger count if and only if it carries one at every count from n upward. Hence a certificate count can be read as the adversary's exact query count only under a uniqueness/progress side condition: whenever uniqueness fails at all -- the obstruction being a branch whose query has no possible response, along which the common count is unconstrained -- no finite budget can be read off a chosen certificate, since arbitrarily large counts certify the same program. The proof is by induction on the smaller certificate, inverting the larger one at each query node; it is not a specification bundle and uses no upstream theorem beyond the pinned inductive's constructors.",
+  "novelty": "First statement about OracleComp.QueryBound.ExactQueryCount on this ledger: dedup 2026-12-31 found zero hits for ExactQueryCount and for queryCostExactly in GitHub PR search (open+closed) and zero in the local novelty index. Upstream defines the certificate, proves bind/map count laws and remarks that empty response types can make counts nonunique, but states no characterization of the non-uniqueness; the exact tail dichotomy proved here -- one larger certificate forces certificates at every larger count -- is new, as is its consequence that exact-count budget accounting needs a uniqueness/progress side condition.",
+  "prior_art": [
+    {
+      "reference": "VCVio QueryBound.Exact (pinned upstream)",
+      "relationship": "Defines ExactQueryCount and proves bind/map laws; remarks counts can be nonunique for empty response types. This submission proves the exact form of that non-uniqueness: a tail, never an isolated second count."
+    },
+    {
+      "reference": "VCVio QueryBound.Exact.Cost queryCostExactly (pinned upstream)",
+      "relationship": "Downstream consumer: a certificate count is observed as exact runtime unit cost on support. Different statement: it assumes a chosen certificate; this submission shows when that choice is not canonical."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3603",
+      "relationship": "Closed unit-cost WorstCaseCostBound budget frontier: completed-path cost bounds. Different object: no ExactQueryCount certificate and no uniqueness question there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2763",
+      "relationship": "Credited ArkLib Code.distToCode frontier (Summit T5). Different track object: code distance, no oracle query-count certificate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3168",
+      "relationship": "Credited ArkLib Code.possibleDists frontier (Summit T5). Different track object: pairwise distance spectrum, no oracle query-count certificate."
+    }
+  ],
+  "research_direction": "Summit T1 QROM exact query-count accounting: certificate non-uniqueness tail dichotomy",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Exact.lean",
+        "title": "VCVio QueryBound.Exact: exact structural query counts",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines the pinned ExactQueryCount inductive whose non-uniqueness tail is characterized.",
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 of Verified-zkEVM/VCVio."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/QueryBound/Exact/Cost.lean",
+        "title": "VCVio QueryBound.Exact.Cost: structural counts imply unit costs on support",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Downstream consumer queryCostExactly: reads a certificate count as exact runtime unit cost, the reading this dichotomy constrains.",
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 of Verified-zkEVM/VCVio."
+      }
+    ],
+    "discovery_basis": "Pinned VCVio QueryBound modules screened 2026-12-31 against open/closed pq-theory PR dedup and local novelty index (ExactQueryCount total 0, queryCostExactly total 0); upstream non-uniqueness remark identified as the uncharacterized obstruction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-exact-query-count-certificate-tail.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against same-shape OracleSpec/OracleComp/ExactQueryCount definitions (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms propext/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact non-uniqueness-tail formulation for the pinned ExactQueryCount certificate, Lean 4.36 proof by induction on the certificate, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Characterizes non-uniqueness of the pinned ExactQueryCount certificate only; it proves no QROM collision/preimage/second-preimage bound and no leanXMSS/WOTS+C unforgeability, and it does not decide for a given program whether its certificate count is unique -- that still needs a progress/response-inhabitance check on the program. Stub-verified locally against same-shape definitions; real-import compile against the pinned VCVio build remains to be confirmed by preflight/hosted Lean."
+}
