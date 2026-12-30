@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: CompPoly linear-Y division exact quotient remainder",
+  "claim": "For the pinned CompPoly divByLinearY, dividing a bivariate polynomial Q by the linear factor Y - f(X) consumed by Roth-Ruckenstein root finding for Reed-Solomon list decoding, with no hypotheses: (1) the remainder is exactly the substitution Q.composeY f; (2) the remainder vanishes iff the pinned boolean isLinearYFactor test passes; (3) the quotient vanishes iff Q is constant in Y; (4) the quotient/remainder pair is the unique pair g, r with Q = g * (Y - C f) + C r; (5) that decomposition holds for the pinned pair itself; (6) the substitution evaluates at every point a to Q evaluated at (a, f(a)). No multiplicity, weighted degree, derivative, translation, specialisation, monomial classification or grid count appears.",
+  "novelty": "Fresh three-gate scan 2026-12-30 (1226 credited slugs, 4728 open+closed PRs, bricks index): t5-div-linear-y-exact, divbylineary, linear-y-division, islinearyfactor and composeY-remainder are clean at all three gates; neighbouring axes scanned and excluded in the same batch include erase and swap (closed PRs on the same pinned operations), gcd/Bezout (open PR 2636 polynomial gcd frontier), derivative (closed PRs 2341 and 3833 on derivative fibre and partial-derivative kernel) and weighted-grid (merit-rejected PR 4670). Pinned CompPoly states only a toPoly division identity and one direction of the factor test for divByLinearY; no remainder-as-substitution identity, factor-test dichotomy, quotient-vanishing classification, uniqueness of the pair or pointwise evaluation of the substitution is stated for the pinned function anywhere in the package. Those exact laws are proved here by transferring through the pinned toPoly identity, identifying the constant embedding and the Y - C f factor under toPoly, and invoking uniqueness of division by the monic linear factor. No Hasse derivative and no simp. Imports are exactly the pair already merged on this track in PR 2003 and credited in PR 2912, whose modules are present in the isolated verifier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory judging PR 4737 t5-inverse-series-coeff-exact and PR 4761 t5-div-by-monic-exact, merit-rejected PR 4670 t5-weighted-monomial-grid-count-exact",
+      "relationship": "Nearest judging and rejected work: truncated inverse series coefficients, univariate monic division, and the weighted monomial grid count. Different object: bivariate division by the linear factor Y - f(X), its remainder-as-substitution identity, factor-test dichotomy and quotient-vanishing classification; no series is inverted, no univariate divisor is used and no grid is counted."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited PR 2912 t5-multiplicity-weighted-degree-algebra-exact and PR 4506 t5-xy-coeff-convolution-exact, merit-rejected PR 4638 t5-monomial-perfect-power-exact",
+      "relationship": "Nearest credited and rejected work: multiplicity and weighted-degree quantity laws, XY coefficient convolution, and monomial perfect-power classification. Different object: exact linear-Y division of a bivariate polynomial, with no multiplicity, weighted-degree value, coefficient table or monomial classification."
+    },
+    {
+      "reference": "CompPoly.CBivariate.divByLinearY, divByLinearY_spec, divByLinearY_exact, isLinearYFactor_iff, composeY (pinned upstream definitions and toPoly identity)",
+      "relationship": "Upstream definitions and the toPoly division identity used as statement anchors and transfer step. Upstream states no remainder-as-substitution identity, no factor-test iff, no quotient-vanishing classification, no uniqueness for the pinned pair and no pointwise evaluation law; those exact laws are proved here."
+    }
+  ],
+  "research_direction": "Summit T5 CompPoly linear-Y division exact quotient remainder",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.799410",
+        "title": "Improved decoding of Reed-Solomon and algebraic-geometry codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Madhu Sudan"
+        ],
+        "relationship": "Background for the Guruswami-Sudan list decoder, whose Roth-Ruckenstein root finding consumes exact linear-Y division of the kind characterised here.",
+        "priority_evidence": "Classical Guruswami-Sudan decoding; the pinned CompPoly divByLinearY exact laws are formalized here."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-30 with candidate_scan.py on MuncleUscles/pq-theory: 1226 credited slugs, 4728 PRs, bricks index. Keywords t5-div-linear-y-exact, divbylineary, linear-y-division, islinearyfactor, composeY-remainder clean at all three gates; erase, swap, gcd, derivative and weighted-grid axes excluded on hits in the same batch. Import modules verified present in the isolated verifier by merged PR 2003 and credited PR 2912 artifact imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-div-linear-y-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-div-linear-y-exact.json --lean. Locally compile the proof with Lean 4.36.0 --trust=0 against CompPoly oleans with imports [CompPoly.Bivariate.GuruswamiSudan.Core, CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness] and check #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide, bv_decide, simp or Hasse derivative."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR collision scans and merged-import olean evidence check, theorem statement with baseline-only constants, complete Lean proof (constant embedding and Y - C f factor identified under the pinned toPoly map, exact decomposition from the pinned toPoly identity, remainder identified with the substitution composeY by evaluation at the linear factor, factor-test dichotomy through isLinearYFactor_iff, quotient-vanishing classification through divByLinearY_const, uniqueness of a quotient/remainder pair through division by the monic linear factor, and pointwise evaluation of the substitution by polynomial induction), and submission packaging were performed by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "The result characterises the pinned CompPoly divByLinearY exactly for every bivariate Q and univariate f; it does not bound list size or decoding radius, does not enumerate roots of interpolation polynomials, and does not claim any interpolation or root backend is complete. It is the exact linear-Y division specification that Roth-Ruckenstein root-finding arguments over the pinned core consume."
+}
