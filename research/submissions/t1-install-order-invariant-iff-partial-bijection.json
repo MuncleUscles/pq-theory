@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Installing a partial bijection ignores the order of its edges, so the edge set alone determines install off the programmed sources",
+  "claim": "Proves `InstallInvariance.install_eq_of_perm` over the pinned VCVio permutation-programming API (`OracleComp.PermutationConditioning.install`, `Conditioning.lean:484`, `@[expose]`, which post-composes a permutation `p` with `Equiv.swap (p_cur x) y` for each edge `(x, y)` of a program list, left to right). For any `p : Equiv.Perm a` and any program whose sources and targets are each duplicate-free -- `(prog.map Prod.fst).Nodup` and `(prog.map Prod.snd).Nodup`, i.e. the program is a partial bijection -- `install p prog = install p prog'` for every `prog'` with `prog.Perm prog'`. Hence the installed permutation is a function of `p` and the EDGE SET alone, so its values OFF the programmed sources are determined, which is the question merged #4667 records as not settled. Two further theorems show each half of the hypothesis is necessary and not merely convenient: with a repeated source, `install 1 [(0,0),(0,1)] 0` and `install 1 [(0,1),(0,0)] 0` differ over `Fin 3`; with a repeated target, `install 1 [(0,0),(1,0)] 0` and `install 1 [(1,0),(0,0)] 0` differ. The proof reduces, through the adjacent-transposition case of `List.Perm`, to a single two-edge commutation (`install_pair_comm`) together with `install_append`.",
+  "novelty": "Merged #4667 characterises WHICH programs sequential swaps realize (exactly the partial bijections) and states in its limitations that it 'does not determine install values off the programmed sources'. This record determines them, by showing the stronger fact that `install` does not see the ORDER of a partial bijection's edges at all, so the whole permutation is determined by `p` and the edge set. The same hypothesis that governs realizability in #4667 is shown here to govern order-invariance, and to be sharp for it in both directions. For the reprogramming arguments that consume this API, order-invariance is the statement that a simulator installing a fresh program cannot be distinguished by the order in which it installs the edges; the exhibited failures show that dropping injectivity on either side destroys that property immediately, at the shared coordinate itself.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory merged PR 4667 (mahimkhan646495-star): T1 permutation-programming install exact frontier -- sequential swaps realize a program iff it is a partial bijection, FreshProgram nodup not necessary",
+      "relationship": "4667 characterises WHICH programs sequential swaps realize, exactly the partial bijections, and its limitations state verbatim that it 'does not determine install values off the programmed sources'. This record settles that question positively, by the stronger route of order-invariance, and shows the very hypothesis governing realizability in 4667 also governs order-invariance and is sharp for it in both directions. 4667's frontier is not reproved here and is not used in this proof."
+    },
+    {
+      "reference": "VCVio OracleComp.Constructions.RandomPermutation.Conditioning (pin 27feb655): install at line 484, map_install_uniformPermutations at line 491",
+      "relationship": "Supplies the definition under study. The pinned uniform extension law is orthogonal and unused here: it concerns the distribution of install applied to uniform extensions of a trace under FreshProgram, whereas this record is a deterministic statement about install itself, for an arbitrary starting permutation and with no freshness hypothesis."
+    }
+  ],
+  "research_direction": "Determinacy and order-invariance of permutation programming in the compressed-oracle and random-permutation APIs",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193/VCVio/OracleComp/Constructions/RandomPermutation/Conditioning.lean",
+        "title": "VCVio: OracleComp.Constructions.RandomPermutation.Conditioning -- sequential programming of a fixed fresh program",
+        "authors": [
+          "Verified-zkEVM VCVio contributors"
+        ],
+        "relationship": "Defines install, the operation this record is about: it post-composes a permutation with Equiv.swap (p_cur x) y for each edge of a program list, left to right. The file's own uniform extension law, map_install_uniformPermutations, concerns the distribution of install on uniform extensions under FreshProgram and is orthogonal to this deterministic order-invariance statement; it is not used in the proof.",
+        "priority_evidence": "The definition is in the pinned upstream library at commit 27feb655b193, and the file states no order-invariance result for install."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4667",
+        "title": "T1 permutation-programming install exact frontier: sequential swaps realize a program iff it is a partial bijection, FreshProgram nodup not necessary",
+        "authors": [
+          "mahimkhan646495-star"
+        ],
+        "relationship": "This merged record characterises which programs sequential swaps realize, exactly the partial bijections, and its limitations state verbatim that it does not determine install values off the programmed sources. The present record answers that question positively, and shows the same partial-bijection hypothesis is sharp for order-invariance in both directions. 4667's frontier is neither reproved nor used here.",
+        "priority_evidence": "Merged in MuncleUscles/pq-theory before this record was written; its limitations section is the stated origin of the question answered here."
+      }
+    ],
+    "discovery_basis": "Read the limitations of recently merged records for declines whose missing piece is not a count, then tested the decline by exhaustive search before attempting a proof. The search overturned the expected answer: a counterexample was anticipated and order-invariance held in every one of 176202 exhaustive edge-sets (n = 2..5, every starting permutation) and 240000 random reorder trials at n = 6, 7, while failing in all 13260 repeated-source and all 13260 repeated-target cases, which fixed both the statement and the exact hypothesis."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-install-order-invariant-iff-partial-bijection.json",
+    "reproduce": "lake env lean on the artifact source against VCVio pin 27feb655 with Lean 4.36.0; zero errors and zero warnings; all five theorems depend only on propext, Classical.choice and Quot.sound; namespace leak probe reports LEAKCHECK: clean with zero LEAK lines."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Found the decline by sweeping merged rivals' limitations, established the answer and the exact hypothesis by exhaustive and randomized search before proving anything, then formalized the order-invariance theorem, the two-edge commutation it reduces to, the append lemma, and the two sharpness witnesses.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "limitations": "Deterministic statement about `install` alone. It does not reprove #4667's realizability frontier, does not touch the uniform extension law under `FreshProgram`, and says nothing about quantum (QROM or QRPM) programming or the duplex-sponge concentration bounds that consume permutation programming downstream. Order-invariance is proved for programs that are partial bijections; the two sharpness theorems witness failure off that hypothesis at a single concrete point over `Fin 3` and are not a classification of how badly order-dependence can fail in general. The exhaustive and random searches reported in the record's provenance (zero order-dependence in 176202 exhaustive edge-sets for n = 2..5 and 240000 random reorder trials at n = 6, 7; order-dependence in all 13260 repeated-source and all 13260 repeated-target cases) are evidence that guided the statement and are NOT part of the formal claim, which is proved for arbitrary `a` with `DecidableEq a`. No probability, advantage or query-complexity bound is claimed here."
+}
