@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact wedge-pinning agreement frontier for Reed-Solomon rows: for degree-<k representatives p, q over any field F and n distinct agreement points, if every 2x2 wedge minor p(a i) q(a j) = p(a j) q(a i) vanishes and k <= n, then p = 0 or q is a constant multiple of p, so the two rows are pinned to rank one; the proof first uses the root bound to find a point where p does not vanish, then the vanishing minors force pointwise proportionality, and a second root-bound step lifts it to a polynomial identity. This budget is exact: at k-1 distinct points (k >= 2) the polynomial q = 1 + prod_i (X - a i) has degree < k, agrees with the constant row 1 at every point so every wedge minor of the pair (1, q) vanishes there, yet q is not constant, by its leading coefficient. Hence k agreement points are necessary and sufficient for wedge pinning, in any characteristic.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsWedgePinning.wedge_pinning_agreement_frontier. Summit T5, correlated agreement rung, interleaved-row pinning frontier. Let p, q be degree-<k Reed-Solomon representatives of two received rows over a field F (finite-field instantiation included), and let a : Fin n -> F enumerate n distinct agreement points. If every 2x2 wedge minor vanishes at the points, p(a i) q(a j) = p(a j) q(a i) for all i, j, and k <= n, then the rows are pinned to rank one: p = 0 or q = C c * p for some constant c. The forcing is multi-step: the root bound first produces a point where p does not vanish, the minors then force q to be pointwise proportional to p at every agreement point, and a second root-bound step lifts that proportionality to the polynomial identity. Sharpness: for 2 <= k and any k-1 distinct points, q = 1 + prod_i (X - a i) has degree < k and agrees with the constant row 1 at every point, so all wedge minors of the pair (1, q) vanish there, yet q is not a constant polynomial, as its leading coefficient at degree k-1 is 1. Thus an interleaved-row pinning verifier must budget exactly k agreement points: k-1 points accept a rank-two representing pair with every wedge test passing, and k points pin the rows with zero slack, in any characteristic.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-wedge-pinning-agreement-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-wedge-pinning-agreement-frontier.json --lean under Policy v7. Select RsWedgePinning.wedge_pinning_agreement_frontier: wedge minors at k distinct agreement points pin two degree-<k Reed-Solomon representatives to rank one, and k-1 points are sharp via the locator-shifted constant row. Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "Stated for two rows and rank-one pinning at distinct agreement points, at the exact budget level k versus k-1; higher-rank pinning, folded-block and subspace-design pinning, multiplicity variants, and quantitative MCA error bounds are not stated here. The sharpness conjunct is stated as a degree-<k polynomial agreeing with the constant row at k-1 points and not constant, which is exactly the rank-two pair (1, q) passing every wedge minor there.",
+  "novelty": "Seed-MCA results classify which batching seeds force joint agreement, moving-set MCA classifies agreement-set overlap, and subspace-design or Wronskian pinning classify folded-block and derivative-determinant tests. Here the classified object is the wedge-minor pinning test itself and its exact agreement budget: vanishing 2x2 minors pin two degree-<k representatives to rank one exactly at k distinct agreement points. Below the budget the locator term prod_i (X - a i) is invisible at every tested point yet raises the representing pair to rank two, and at the budget two root-bound steps, not one identity, force proportionality. The consumer is any interleaved or folded Reed-Solomon row-pinning verifier: it must budget k agreement points for a rank-one decision, and k-1 points are provably unsound for that decision in any characteristic, including binary fields.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: moving-set MCA overlap frontier (pq-theory PR 4676, credited) and quadratic-curve MCA seed frontier (PR 2951, credited)",
+      "relationship": "Seed batching and agreement-set overlap thresholds for joint correlated agreement. Here no seed: wedge-minor pinning of two rows and its exact point budget k versus k-1 are classified."
+    },
+    {
+      "reference": "Summit T5: subspace-design pinning and FRS Wronskian pinning results (pq-theory PRs 3644, 1670)",
+      "relationship": "Folded-block subspace-design pinning and derivative Wronskian budgets. Here plain 2x2 wedge minors of two representatives at distinct agreement points, with the exact rank-one budget and locator sharpness."
+    },
+    {
+      "reference": "Summit T5: triangle-batching MCA frontier (pq-theory PR 4759)",
+      "relationship": "Pair-sum batching topology and characteristic. Here wedge minors and rank, no pair sums, and the frontier quantity is the agreement-point budget, valid in every characteristic."
+    },
+    {
+      "reference": "ArkLib pinned stack for pq-theory Policy v7 (background)",
+      "relationship": "Background on folded Reed-Solomon and subspace-design pinning in the pinned library; the wedge-pinning budget is proved here from first principles over Mathlib."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2026-12-31: wedge minors agreement 0, rank one pinning Reed Solomon 0, determinant minors interleaved rows 0, wedge determinant agreement in:title 0, rank one interleaved agreement in:title 0. Nearest: subspace-design pinning PR 3644, FRS Wronskian pinning PR 1670, moving-set MCA PR 4676 credited, seed-curve MCA PR 2951 credited, triangle batching PR 4759, all distinguished by test object and frontier quantity. Credited pq-theory slugs in local state: centre spectra, seed-curve MCA, extension-seed MCA, moving-set MCA. Slug absent on research branch (404). Bricks index grep for wedge: no hits.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Pinned background library for the pq-theory Policy v7 stack; no priority claimed for pinning.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+        "relationship": "Background on folded Reed-Solomon and subspace-design pinning; the exact wedge-pinning agreement budget is proved here from first principles.",
+        "title": "ArkLib (pinned commit 08dd9464)"
+      }
+    ]
+  },
+  "research_direction": "T5 wedge-pinning MCA: k agreement points pin two RS rows to rank one, k-1 sharp",
+  "schema_version": 3,
+  "title": "Summit T5: wedge-pinning frontier exact - k agreement points pin two RS rows to rank one, k-1 sharp (formal)"
+}
