@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: synchronized aggregate forgery survives one more signing query iff fresh period, not target",
+  "claim": "Over the pinned VCVio synchronized aggregate signature experiment in the certified-key model (VCVio@27feb655, Ahn-Green-Hohenberger CCS 2010 setting), the winning bit is destabilized by one additional signing request at exactly two boundaries and no others: appending any single signing-log entry to the complete log preserves the winning bit if and only if the appended request is not the target period-message pair and its period has not occurred before in the log. Formally, for every period, message and signature types, target, signing log, appended entry and aggregate-verification bit, winningEvent target (log ++ [entry]) verified equals winningEvent target log verified conjoined with entry not equal to target and entry period absent from the log periods. The two failure modes are independent: a repeated period kills the forgery through the one-per-period synchronization guard even when the repeated request is a different message, while querying the target itself kills it through freshness even in a previously unused period; every other appended request, including one in a fresh period for a different message, leaves the winning bit unchanged. Upstream defines winningEvent and OnePerPeriod and proves only that a non-one-per-period log loses; it states no append transition. Stated directly over the pinned winningEvent, OnePerPeriod and QueryLog declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio AggregateSignatureAlg.Synchronized module defines OnePerPeriod, winningEvent and the certified-key unforgeableExperiment, and proves winningEvent_eq_false_of_not_onePerPeriod, but states no characterization of how the winning bit changes when the signing log grows by one request: the exact destabilization frontier was open in the pinned stack. This submission proves the append transition is exactly target-freshness plus period-freshness, with both guards shown independent in one Bool equality. Live dedupe 2026-12-31: GitHub searches in pq-theory for winningEvent, OnePerPeriod, synchronized aggregate, AggregateSignatureAlg.Synchronized and aggregate append all zero hits; research-branch slugs (1318) contain no synchronized, aggregate or one-per-period slug; bricks index zero winningEvent, OnePerPeriod and Synchronized hits. Distinct from the aggregate chosen-key advantage partition (#4481, closed verification-failed before merit review), which split advantage mass rather than characterizing the winning-bit append transition; from the Merkle checkpoint destabilization frontier (merged credited), a Merkle checkpoint state transition rather than the synchronized aggregate one-per-period guard; and from the Merkle extraction, observer and recording families (#4701, #4591, #4518, merit rejected, not retried).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/AggregateSignatureAlg/Synchronized.lean",
+      "relationship": "Pinned upstream defines OnePerPeriod, winningEvent and the certified-key experiment and proves a repeated period loses. It states no append transition; this submission proves the exact two-guard destabilization frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4481",
+      "relationship": "Aggregate chosen-key advantage exact partition, closed after verification failure before merit review. Different family: advantage mass split, not the synchronized winning-bit append transition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t1-merkle-checkpoint-destabilization-exact-frontier.json",
+      "relationship": "Merkle checkpoint destabilization exact frontier, merged credited. Different scheme and guard: Merkle checkpoint state, not synchronized aggregate one-per-period signing log."
+    }
+  ],
+  "research_direction": "Summit T1 synchronized aggregate signatures: exact destabilization frontier of the certified-key winning bit",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/AggregateSignatureAlg/Synchronized.lean",
+        "title": "VCVio CryptoFoundations AggregateSignatureAlg Synchronized (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the synchronized aggregate winning bit and one-per-period guard; the append destabilization frontier is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its Synchronized module states only winningEvent_eq_false_of_not_onePerPeriod, no append transition."
+      }
+    ],
+    "discovery_basis": "Dedupe 2026-12-31 live: research-branch slugs 1318 with no synchronized, aggregate or one-per-period slug; bricks index zero winningEvent, OnePerPeriod and Synchronized hits; GitHub searches for winningEvent, OnePerPeriod, synchronized aggregate, AggregateSignatureAlg.Synchronized and aggregate append zero hits in pq-theory; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-synchronized-aggregate-append-destabilization-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.AggregateSignatureAlg.Synchronized at VCVio@27feb655) and audit Contribution.t1_synchronized_aggregate_append_destabilization_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact destabilization frontier of the synchronized aggregate certified-key winning bit: appending one signing request preserves the winning bit iff the request is not the target and its period is fresh in the log, proved as a single Bool equality over the pinned winningEvent and OnePerPeriod declarations, separating the freshness guard from the one-per-period synchronization guard.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equality characterizes the winning bit as a function of the complete signing log and verification bit; it does not bound the certified-key advantage, does not construct an adversary, and makes no concrete aggregate-signature unforgeability claim."
+}

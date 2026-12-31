@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.AggregateSignatureAlg.Synchronized"
+  ],
+  "source": "namespace Contribution\n\nopen OracleSpec AggregateSignatureAlg.Synchronized\n\ntheorem t1_synchronized_aggregate_append_destabilization_exact_frontier\n    {Period M S : Type} [DecidableEq Period] [DecidableEq M]\n    (target : Period × M) (log : QueryLog ((Period × M) →ₒ S))\n    (entry : (Period × M) × S) (verified : Bool) :\n    winningEvent target (log ++ [⟨entry.1, entry.2⟩]) verified =\n      (winningEvent target log verified && decide (entry.1 ≠ target) &&\n        decide (entry.1.1 ∉ (log.map Sigma.fst).map Prod.fst)) := by\n  rw [Bool.eq_iff_iff]\n  unfold winningEvent\n  simp only [Bool.and_eq_true, decide_eq_true_eq, Bool.not_eq_true,\n    QueryLog.wasQueried_append, QueryLog.wasQueried_eq_decide_mem_map_fst,\n    List.map_append, List.map_cons, List.map_nil, List.mem_append, List.mem_cons,\n    List.mem_singleton, decide_eq_false_iff_not, Bool.decide_eq_false]\n  unfold OnePerPeriod\n  simp only [List.map_append, List.map_cons, List.map_nil, List.nodup_append,\n    List.nodup_cons, List.not_mem_nil, not_false_eq_true, List.nodup_nil, and_true]\n  simp only [List.mem_singleton, forall_eq, or_false, true_and]\n  constructor\n  · rintro ⟨⟨h1, h2, h4⟩, h5⟩\n    have h1' : ¬ (target ∈ log.map (fun e => e.fst) ∨ target = entry.1) := by\n      simpa using h1\n    refine ⟨⟨⟨⟨?_, h2⟩, h5⟩, ?_⟩, ?_⟩\n    · simpa using fun h => h1' (Or.inl h)\n    · exact fun h => h1' (Or.inr h.symm)\n    · intro hmem\n      exact h4 entry.1.1 hmem rfl\n  · rintro ⟨⟨⟨⟨h1, h2⟩, h5⟩, h6⟩, h7⟩\n    have h1' : target ∉ log.map (fun e => e.fst) := by simpa using h1\n    refine ⟨⟨?_, h2, ?_⟩, h5⟩\n    · simp [h1', Ne.symm h6]\n    · intro a ha hab\n      exact h7 (hab ▸ ha)\n\nend Contribution\n",
+  "theorem": "Contribution.t1_synchronized_aggregate_append_destabilization_exact_frontier",
+  "dependencies": []
+}
