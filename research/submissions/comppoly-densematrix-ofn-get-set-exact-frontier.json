@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "CompPoly DenseMatrix ofFn/get/set exact frontier: well-formedness, entry update and index injectivity iffs (formal)",
+  "claim": "Contribution.result proves, over the pinned CompPoly dense row-major matrix CompPoly.DenseMatrix with DenseMatrix.ofFn, DenseMatrix.get, DenseMatrix.set, DenseMatrix.index and DenseMatrix.WellFormed (CompPoly/LinearAlgebra/Dense/Basic.lean) at CompPoly@ab99722d, for every type F with a zero, every M : DenseMatrix F, all rows cols row col row' col' : Nat, every entry function f : Nat -> Nat -> F, all v w : F with w != M.get row' col': DenseMatrix.ofFn rows cols f is WellFormed and (ofFn rows cols f).get r c = f r c for every r < rows and c < cols; (M.set row col v).WellFormed iff M.WellFormed; M.set row col v = M iff M.data.size <= M.index row col or v = M.get row col; (M.set row col u).get row' col' = M.get row' col' for every u iff M.index row' col' != M.index row col or M.data.size <= M.index row col; if col < M.cols and col' < M.cols then M.index row col = M.index row' col' iff row = row' and col = col'; and if M is WellFormed, row < M.rows and col < M.cols then M.index row col < M.data.size and (M.set row col v).get row col = v.",
+  "novelty": "New exact frontier for the pinned CompPoly DenseMatrix API at CompPoly@ab99722d: upstream CompPoly/LinearAlgebra/Dense/Basic.lean defines setD, the DenseMatrix structure, WellFormed, index, get, set, ofFn, dotRow, mulVec and the homogeneous-system predicates, and proves no theorems at all about any of them. In particular it never states that ofFn is well-formed or reads back its entry function, when set is the identity, when a set can affect another coordinate, that the row-major index is injective on in-bounds columns, or that well-formed in-bounds slots are stored. This package proves exactly that frontier, including the sharp identity and invisibility iffs that separate the stored-slot regime from the unstored-slot regime where set silently does nothing. Dedup 2027-01-01 body+title all history: DenseMatrix.set, DenseMatrix.ofFn, DenseMatrix.WellFormed, DenseMatrix.index, WellFormed, setIfInBounds and the slug all total 0; DenseMatrix and DenseMatrix.get total 1, merged #4324, a Guruswami-Sudan Hasse-matrix rank piece that merely calls DenseMatrix.get for entry verification, distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/LinearAlgebra/Dense/Basic.lean",
+      "relationship": "Upstream defines setD, DenseMatrix, WellFormed, index, get, set, ofFn, dotRow, mulVec and the homogeneous-system predicates and proves no theorems about any of them. This package proves the complementary exact frontier of ofFn/get/set/index/WellFormed: ofFn well-formedness and entry readback, set identity and invisibility iffs, index injectivity, and stored-slot readback."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4324",
+      "relationship": "Merged Guruswami-Sudan graph Hasse-matrix rank piece (the sole DenseMatrix / DenseMatrix.get body hit). It calls DenseMatrix.get to verify interpolation matrix entries inside a rank classification; it states no ofFn, set, index or WellFormed law. Different declaration family and statement; disclosed and distinguished."
+    }
+  ],
+  "research_direction": "Post-quantum linear algebra: pinned CompPoly DenseMatrix ofFn/get/set exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/LinearAlgebra/Dense/Basic.lean",
+        "title": "Pinned CompPoly DenseMatrix source at CompPoly@ab99722d",
+        "relationship": "Pinned declarations CompPoly.DenseMatrix.ofFn, DenseMatrix.get, DenseMatrix.set, DenseMatrix.index and DenseMatrix.WellFormed proved about in the root statement.",
+        "priority_evidence": "Upstream Dense/Basic.lean defines the DenseMatrix API and proves no theorems about it; no ofFn readback, set identity/invisibility, index injectivity or well-formedness statement appears in the file; see prior_art.",
+        "authors": [
+          "CompPoly contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2027-01-01 (title and body, no in:title restriction): DenseMatrix total 1 (merged #4324 Guruswami-Sudan rank, calls DenseMatrix.get only); DenseMatrix.get total 1 (same #4324); DenseMatrix.set total 0; DenseMatrix.ofFn total 0; DenseMatrix.WellFormed total 0; DenseMatrix.index total 0; WellFormed total 0; setIfInBounds total 0; phrase 'homogeneous system' total 0; slug comppoly-densematrix-ofn-get-set-exact-frontier total 0. Pinned source CompPoly@ab99722d732540d50314d07589c202266ed0b845, module CompPoly.LinearAlgebra.Dense.Basic publicly importing only Mathlib.Algebra.Field.Defs, defining the DenseMatrix API with no theorems. Policy pins per task: ArkLib@08dd9464/VCVio@27feb655/CompPoly@ab99722d, protocol 569772d0, policy sha256 35337bf53ade."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/comppoly-densematrix-ofn-get-set-exact-frontier.json",
+    "reproduce": "Fetch CompPoly/LinearAlgebra/Dense/Basic.lean at CompPoly@ab99722d, take setD, the DenseMatrix structure and WellFormed/index/get/set/ofFn verbatim as stub.lean (core Array, core Zero, Type* notation shim), concatenate the proof source inside namespace Contribution, and run Lean 4.36.0 lean --trust=0; it exits 0 with no warnings and axioms propext, Classical.choice and Quot.sound only. The submitted bundle instead imports the real CompPoly.LinearAlgebra.Dense.Basic module."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Six quantified exact clauses over the pinned CompPoly DenseMatrix ofFn/get/set/index/WellFormed with no self-made definitions in the root: ofFn is well-formed with exact in-bounds entries, set preserves well-formedness iff, set is the identity iff the slot is unstored or the value already agrees, a set is invisible at another coordinate for all values iff the row-major indices differ or the slot is unstored, row-major index injectivity on in-bounds columns, and well-formed in-bounds slots are stored and read back after set."
+  },
+  "limitations": "Scope is exactly CompPoly.DenseMatrix.ofFn, DenseMatrix.get, DenseMatrix.set, DenseMatrix.index and DenseMatrix.WellFormed at CompPoly@ab99722d for an arbitrary zero-carrying entry type: ofFn well-formedness and in-bounds entry readback, the well-formedness, identity and invisibility iffs for set, index injectivity for in-bounds columns, and stored-slot readback under well-formedness, as stated in the claim. No claim is made about dotRow, mulVec, VectorWidth, NonzeroVector, IsHomogeneousSolution, kernel bases or homogeneous-system solving, about out-of-bounds ofFn entries, or about any field structure on the entry type."
+}
