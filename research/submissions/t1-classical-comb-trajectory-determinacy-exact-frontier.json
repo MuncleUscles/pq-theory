@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio classical comb trajectories are exactly the unique recurrence solutions, with merging, step horizon and injectivity frontier (formal)",
+  "claim": "Proves T1ClassicalCombTrajectory.result over pinned VCVio@27feb655, importing only VCVio.Quantum.Oracle.Comb. For the pinned Quantum.QuantumComb.classicalTrajectory of a classical comb (register steps f interleaved with the query rewrite pi), this record proves the exact determinacy frontier: (1) uniqueness - any sequence starting at f 0 m0 and obeying t (i+1) = f (i+1) (pi (t i)) at every step equals the pinned trajectory, so the recurrence has exactly one solution; (2) merging is permanent - if two starts have the same register at step i, they have the same register at every later step j, so the trajectory is exactly Markov in the register; (3) step horizon - the register at step i depends only on the steps f j for j <= i, changing later steps cannot change it; (4) injectivity frontier - if every step and the query rewrite are injective, the register map from the start is injective at every step, so distinct starts never merge; (5) constancy iff - the trajectory is constantly c exactly when f 0 m0 = c and every later step fixes pi c. The statement names only the pinned baseline declaration; the one helper lemma is private.",
+  "novelty": "Declaration-name search over all pq-theory PRs returns zero hits for classicalTrajectory, and the bricks index contains it only inside the credited first-divergence record, which compares outcome measures of two query steps and extracts a first index where registers leave a set; it does not prove recurrence uniqueness, permanent merging, the step horizon, injectivity of the register map, or the constancy iff. Upstream proves only the two unfolding equations and that a classical comb sits in the basis state of its trajectory. This record is the reusable T1 determinacy semantics of that trajectory: exactly what data determines the register, when starts can merge, and when they provably cannot, which is the classical skeleton underneath every comb lower-bound argument that tracks basis-state registers.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum/Oracle/Comb.lean, QuantumComb.classicalTrajectory, classicalTrajectory_zero/succ and stateAfterStep_ofClassical at pinned commit 27feb655",
+      "relationship": "Upstream defines the trajectory by Fin.induction, proves its two unfolding equations, and shows a classical comb against a basis-permuting query step is in the basis state of the trajectory. It does not prove uniqueness of recurrence solutions, permanent merging, step horizon, register-map injectivity or the constancy characterisation; those are this record."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited comb-first-divergence-and-classical-hitting-law (bricks index)",
+      "relationship": "That record uses classicalTrajectory to extract a first divergence index from distinct outcome measures of two query steps. It compares two different query rewrites and outcome measures; this record fixes one rewrite and characterises determinacy, merging, horizon, injectivity and constancy of the trajectory itself, with no outcome-measure statement."
+    },
+    {
+      "reference": "VCVio Quantum/Oracle/Comb.lean, QuantumComb.outcomeMeasure_run_ofClassical at pinned commit 27feb655",
+      "relationship": "A classical comb reports g of the last trajectory entry with certainty. That is an outcome law for one comb; it says nothing about when two starts merge, which steps can influence a register, or when the register map is injective."
+    }
+  ],
+  "research_direction": "T1 reusable QROM comb library: exact determinacy, merging and injectivity semantics of pinned classical comb trajectories.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned Comb module for trajectory facts upstream assumes but never states, then searched credited slugs, the bricks index and all pq-theory PRs by declaration name: classicalTrajectory has zero PR hits and appears in bricks only in the first-divergence record, distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-classical-comb-trajectory-determinacy-exact-frontier.json",
+    "reproduce": "Formal Lean 4.36.0 over pinned VCVio@27feb655b193341c6405d05ec4b0028284b44779, importing only VCVio.Quantum.Oracle.Comb. The proof script was compiled locally in assembled form against a faithful stub of the pinned definition and its two unfolding lemmas (same Fin.induction recursion, same signatures) with the core Lean 4.36.0 toolchain: exit 0, and #print axioms T1ClassicalCombTrajectory.result gives [propext, Quot.sound]; no sorry, admit, native_decide or decide. Statement references only the pinned baseline declaration and the helper lemma is private."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact determinacy frontier of pinned VCVio classical comb trajectories (uniqueness, permanent merging, step horizon, injectivity, constancy iff), formalized for pangjia351; no theorem of another record is used."
+  },
+  "limitations": "This is the classical register semantics of the pinned trajectory only: it does not reprove upstream comb outcome laws, does not bound any adversary advantage, and the injectivity frontier is the sufficient direction for arbitrary steps; merging can still be absent for particular non-injective steps on unreachable registers."
+}
