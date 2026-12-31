@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.Quantum.Oracle.Compressed.Phase",
+    "Mathlib.Tactic"
+  ],
+  "source": "open Quantum Matrix\n\nnamespace Contribution\n\ntheorem result {X Y : Type} [Fintype X] [DecidableEq X] [Fintype Y]\n    [DecidableEq Y] [AddCommGroup Y] (x : X) (χ : AddChar Y ℂ)\n    (D : Database X Y) :\n    (∑ q : (X × Y) × Database X Y, queryFourier X Y ((x, χ), D) q) =\n      if χ = 0 then (Fintype.card Y : ℂ) * cellAmp Y else 0 := by\n  have hsum : (∑ q : (X × Y) × Database X Y, queryFourier X Y ((x, χ), D) q) =\n      ∑ y : Y, cellAmp Y * χ y := by\n    rw [Fintype.sum_prod_type]\n    have h1 : ∀ a : X × Y,\n        (∑ D' : Database X Y, queryFourier X Y ((x, χ), D) (a, D')) =\n          if x = a.1 then cellAmp Y * χ a.2 else 0 := by\n      intro a\n      rw [Finset.sum_eq_single D]\n      · rw [queryFourier_apply]\n        by_cases hx : x = a.1\n        · simp [hx]\n        · simp [hx]\n      · intro D' _ hD'\n        rw [queryFourier_apply]\n        simp [Ne.symm hD']\n      · simp\n    rw [Finset.sum_congr rfl fun a _ ↦ h1 a, Fintype.sum_prod_type]\n    rw [Finset.sum_eq_single x]\n    · exact Finset.sum_congr rfl fun y _ ↦ by simp\n    · intro x' _ hx'\n      exact Finset.sum_eq_zero fun y _ ↦ by simp [Ne.symm hx']\n    · simp\n  rw [hsum, ← Finset.mul_sum]\n  by_cases hχ : χ = 0\n  · subst hχ\n    simp [mul_comm]\n  · rw [ite_eq_right hχ, AddChar.sum_eq_zero_iff_ne_zero.mpr hχ, mul_zero]\n\n#print axioms result\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
