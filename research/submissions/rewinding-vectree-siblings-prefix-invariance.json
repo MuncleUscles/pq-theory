@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Rewinding VecTree sibling challenges exact prefix invariance - node challenges depend only on rounds before r",
+  "claim": "Exact prefix invariance of the sibling challenges of a pinned rewinding challenge tree Rewinding.VecTree C k (VCVio@27feb655, import VCVio.CryptoFoundations.Rewinding.ThresholdBounds): the sibling tuple t.siblings p r, the challenges at round r along every branch choice at that round, depends only on the branch choices in rounds strictly before r. Two branch paths p and p' agreeing on every round s < r give exactly the same sibling tuple at r, whatever they choose at r itself or in later rounds. Upstream defines VecTree.siblings and the structured-tree predicate VecTree.IsStructured nodeOk t, which quantifies nodeOk r (t.siblings p r) over every branch path p, but states no invariance of the sibling tuple. The downstream consumer is that structured-tree predicate inside the tree-finder contract Rewinding.IsTreeFinder, consumed by the Fiat-Shamir sigma reprogramming extraction security definition: this theorem shows the node condition at round r is a condition on the prefix before r alone, so one representative path per prefix determines every sibling tuple the consumer checks at that round. The obstacle is the causal field of the tree, which only identifies leaf challenges along paths agreeing up to and including r: the updated paths Function.update p r j and Function.update p' r j agree at r by construction and before r by hypothesis, and the two cases must be separated before causality applies.",
+  "novelty": "First statement about Rewinding.VecTree on this ledger: dedup 2027-01-01 found zero pq-theory PR hits (open+closed) for VecTree, VecTree.siblings, the slug and the theorem name, and zero in the local novelty index for vectree; the single IsStructured hit is the ArkLib TranscriptTree zero-arity record distinguished in prior_art. Upstream defines VecTree.siblings and VecTree.IsStructured but states no invariance of the sibling tuple under changes at or after the round.",
+  "prior_art": [
+    {
+      "reference": "VCVio Rewinding Finder VecTree / VecTree.siblings / VecTree.IsStructured (pinned upstream)",
+      "relationship": "Defines the pinned challenge tree with its causal field, the sibling tuple at a round, and the structured-tree predicate quantifying nodeOk over every branch path. Different statement: the definitions, not the exact prefix invariance of the sibling tuple."
+    },
+    {
+      "reference": "VCVio Rewinding Finder IsTreeFinder (pinned upstream)",
+      "relationship": "The downstream tree-finder contract whose structured-and-accepting output predicate consumes VecTree.IsStructured. Different statement: the finder contract, not which branch-path coordinates determine a sibling tuple."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4028",
+      "relationship": "Closed ArkLib TranscriptTree zero-arity structured/accepting frontier. Different object: ArkLib transcript trees and arity-zero vacuity, not the VCVio Rewinding.VecTree causal sibling tuple and its prefix invariance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4204",
+      "relationship": "Closed coordinate-wise challenge trees exist iff k <= |S| frontier. Different object: existence of coordinate-wise challenge trees, not sibling-tuple invariance of a given causal VecTree."
+    }
+  ],
+  "research_direction": "Summit T1 threshold rewinding: VecTree sibling prefix invariance",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/Rewinding/Finder.lean",
+        "title": "Black-box finders for accepting challenge trees",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines Rewinding.VecTree with its causal field, VecTree.siblings, VecTree.IsStructured and the IsTreeFinder contract whose node condition is shown here to depend only on the prefix before each round.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/Rewinding/ThresholdBounds.lean",
+        "title": "Finite averages and threshold error",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "The artifact import module; it publicly imports the Finder module defining VecTree and develops the threshold-error bounds for the same rewinding extraction consumer.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned VCVio modules screened 2027-01-01 under the 2026-12-30 selection rule (real upstream protocol object, named downstream consumer, non-trivial obstacle); Rewinding.VecTree had zero dedup hits and upstream states no sibling invariance, leaving the exact prefix invariance as the gap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rewinding-vectree-siblings-prefix-invariance.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against same-shape VecTree/siblings/Function.update/LinearOrder stand-ins (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact prefix invariance of the pinned Rewinding.VecTree sibling tuple, Lean 4.36 proof via the causal field with the at-round/before-round case split, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Proves sibling-tuple invariance for a given causal VecTree only; it proves no structured-tree existence, no finder success probability or cost bound, and no Fiat-Shamir extraction bound by itself. Stub-verified locally against same-shape definitions; the hosted verifier checks the real VCVio.CryptoFoundations.Rewinding.ThresholdBounds import."
+}
