@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: Reed-Solomon codewords vanishing on S are exactly scaled evaluations of a quotient of degree below k - |S|",
+  "claim": "Contribution.rs_vanishing_coordinates_scaled_quotient_iff is an exact characterisation over pinned ArkLib@08dd9464 ReedSolomon.code (import ArkLib.Data.CodingTheory.ReedSolomon), with no self-defined declaration in the root statement. For a field F, an injective evaluation domain, a degree bound k, a coordinate set S and a word u, u lies in ReedSolomon.code domain k and vanishes at every coordinate of S if and only if there is a polynomial Q of degree less than k - S.card such that at every coordinate i, u i = (prod over j in S of (domain i - domain j)) * Q.eval (domain i). The proof divides the message polynomial by the distinct linear factors at the vanishing coordinates by induction on S, using injectivity of the domain to pass each root to the quotient, and tracks the exact degree drop through the monic vanishing factor of natDegree S.card; the converse multiplies the quotient back. Upstream states code membership (ReedSolomon.mem_code_iff_eval) but not this vanishing-coordinate form, which is what a shortening or erasure consumer cites: surviving coordinates are a column-scaled evaluation of a message of degree below k - S.card, with explicit scaling factors.",
+  "novelty": "Search 2026-12-31 in MuncleUscles/pq-theory: zero PRs in any state mention rs_vanishing or mem_code_iff_eval, and zero open PRs mention vanishing-coordinates or scaled-quotient; the single closed scaled-quotient hit #3309 is a binary trace-line spectrum, a different statement. The nearest neighbours are disclosed: open #2835 counts shortened Reed-Solomon agreement moments, closed #2812 counts lists under shortening for a fixed syndrome, and closed #2241 characterises the CompPoly encode kernel; none states the ArkLib codeword vanishing-coordinate iff with the explicit scaling factors and the degree bound k - S.card. Live bricks generated 2026-12-30T20:30:28Z (7434 bricks) contain no vanishing-coordinates, scaled-quotient or rs_vanishing entry; the one mem_code_iff_eval brick is pq-theory #2207, an anchor use rather than this statement. No local credited slug mentions vanishing coordinates or scaled quotient.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.code and ReedSolomon.mem_code_iff_eval (ArkLib/Data/CodingTheory/ReedSolomon.lean)",
+      "relationship": "Pinned input: code domain k is the image of polynomials of degree below k under evaluation on domain, and membership is equivalent to the existence of such a message polynomial. This submission characterises the subfamily vanishing on a prescribed coordinate set S, which upstream does not state."
+    },
+    {
+      "reference": "pq-theory open PR #2835, shortened Reed-Solomon agreement moment exact frontier; closed PR #2812, count lists under shortening for each fixed syndrome",
+      "relationship": "Nearest shortening neighbours, disclosed: both count agreement or list quantities for shortened codes. Neither gives the exact scaled-quotient iff for an individual vanishing codeword, nor the explicit column scaling factors domain i - domain j."
+    },
+    {
+      "reference": "pq-theory closed PR #2241, CompPoly Reed-Solomon encode kernel exactly: zero word iff messagePoly is a vanishing-polynomial multiple",
+      "relationship": "Related vanishing-multiple idea in a different presentation: the CompPoly encoder kernel, where every coordinate vanishes. This submission works with ArkLib ReedSolomon.code, an arbitrary prescribed vanishing set S, and the quotient degree bound k - S.card together with the scaled evaluation form at all coordinates."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon vanishing coordinates, shortening and erasure interfaces with exact quotient degree",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-31: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs in any state for rs_vanishing and mem_code_iff_eval, 0 open PRs for vanishing-coordinates and scaled-quotient, and one closed scaled-quotient hit #3309 (binary trace-line spectrum, different statement); nearest neighbours open #2835, closed #2812 and closed #2241 are disclosed in novelty and prior_art. Live bricks ethpq.org/bricks.json generated 2026-12-30T20:30:28.613Z (7434 bricks) contain no vanishing-coordinates, scaled-quotient or rs_vanishing entry; the single mem_code_iff_eval brick is pq-theory #2207. Local credited slugs contain no vanishing-coordinates or scaled-quotient entry. Anchor signatures read from pinned ArkLib@08dd9464 source via the GitHub contents API and checked position by position: ReedSolomon.code takes domain and deg explicitly over a semiring; ReedSolomon.mem_code_iff_eval has implicit n, domain embedding and word. Local anchor-stub check with the real upstream code definition (image of Polynomial.degreeLT under evalOnPoints, not collapsed): lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only, pp.all statement rendering 5990 bytes in the stub."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-vanishing-coordinates-scaled-quotient.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-vanishing-coordinates-scaled-quotient.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and proved in Lean 4.36.0 the exact scaled-quotient characterisation of Reed-Solomon codewords vanishing on a prescribed coordinate set S: membership in ReedSolomon.code domain k plus vanishing on S is equivalent to being the column-scaled evaluation, with factors prod over j in S of (domain i - domain j), of a quotient polynomial of degree below k - S.card. The proof is by induction on S for both the divisibility by distinct linear factors and the exact natDegree of the monic vanishing factor, with the zero-polynomial and S.card above k cases handled inside the same iff."
+  },
+  "limitations": "The characterisation is exact for every coordinate set S and every k, including S.card above k, where the quotient is forced to be zero; it does not by itself bound list sizes, agreement moments or decoding radii for shortened codes, and the scaling factors are stated at all coordinates rather than only on the surviving coordinates. The interface fixed here is the quotient form itself: a shortening or erasure argument can replace a vanishing codeword by a message of degree below k - S.card together with the explicit factors, instead of re-deriving divisibility by the vanishing polynomial at each use site."
+}
