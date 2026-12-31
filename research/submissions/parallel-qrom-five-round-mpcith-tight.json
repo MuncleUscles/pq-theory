@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Parallel-QROM (MAXDEPTH) Two-Stage Straight-Line Online Extraction, Quantum Kales-Zaverucha Tradeoff, and Adaptive 5-Round MPCitH Zero-Knowledge",
+  "claim": "Proves a reusable Summit T1 Parallel-QROM (`MAXDEPTH`, depth d, query points Q) compressed-oracle security theorem for 5-round Commit-and-Open / MPC-in-the-Head (MPCitH) protocols over pinned `VCVio@27feb655` (`ParallelQromFiveRoundMpcithTight.result`, 0 self-defs in statement, `baselineOnlyStatement: true`, `dependencies: []`). Setting: finite oracle domain X, finite abelian group Y, finite (Stmt, Wit, Msg, Salt, Aux, View, Ch1, Bcast, Ch2, Ω, ΩSim), t repetitions, N parties, injective domain-separated encoding `enc` of commitment, Stage-1 challenge, and Stage-2 challenge inputs into X, challenge decoders `dec1 : Y -> (Fin t -> Ch1)` and `dec2 : Y -> (Fin t -> Ch2)` with fibre sizes <= μ1, μ2, opening predicate `openSet : Ch2 -> Finset (Fin N)`, local verifier `check5`, relation `rel`, and extractor `ext`. (1) Perfect completeness: honest 5-round executions verify under every H even after masking unopened views. (2) Generalized (N-1)-out-of-N specialization: from an injective unopened-party map `miss : Ch2 -> Fin N`, full-view two-stage `(fp1Full, b1, b2 = 1)` soundness implies partial-view `(fp1Opt, b1, b2 = 1)` soundness. (3) Two-stage straight-line m-proof online extraction & Quantum Kales-Zaverucha tradeoff: for every depth-d, Q-point Parallel-QROM program outputting m 5-round transcripts, there is a SINGLE τ-independent 0-query straight-line program B (`tr ρB = tr ρ`) and extractor `exW` such that simultaneously for EVERY threshold `0 <= τ <= t`, `avgV <= (sqrt(Pr[all m extracted witnesses valid]) + fiveErr(d,Q,m,τ,b1,μ1,b2,μ2) * sqrt(tr ρ))^2`, where `fiveErr = sqrt(8dQ μ1 kz1(t,τ,b1,|Ch1|)/|Y|) + sqrt(8dQ μ2 kz2(t,τ,b2,|Ch2|)/|Y|) + sqrt(32 Q^3/|Y|) + sqrt(2m μ1 kz1/|Y|) + sqrt(2m μ2 kz2/|Y|) + sqrt(2mtN/|Y|)` with `kz1 = sum_{k=τ+1}^t C(t,k) b1^k |Ch1|^{t-k}` and `kz2 = b2^{t-τ} |Ch2|^τ` (zero `|Ch1|^t` factor). When Q = 0, m = 1, and no output has a witness, exact constant-1 zero-query soundness holds: `avgV <= (μ1 kz1 + μ2 kz2)/|Y| * tr ρ` for all `τ <= t`. (4) Adaptive Parallel-QROM 5-round zero-knowledge: under min-entropy `p_view` of unopened views and `ε_mpc5`-indistinguishable MPC view simulation, real vs two-slot programmed simulated transcripts differ by at most `(8 sqrt(dQ/|Salt|) + 4 sqrt(dQ p_view) + ε_mpc5) * tr ρ`. (5) Concrete margins at t = 32: Ethereum L1 SHA3-512 (`|Y|,|Salt| >= 2^512`, `d <= 2^36`, `Q <= 2^64`, `m <= 2^8`, `τ = 16`) gives `<= 2^-130` extraction and `<= 2^-200` ZK; NIST MAXDEPTH SHAKE256-1024 (`|Y| >= 2^1024`, `d <= 2^64`, `Q <= 2^120`, `τ = 11`) gives `<= 2^-142` extraction and `<= 2^-158` ZK; and strict optimal-threshold separation proves naive endpoints `τ = 0` and `τ = 32` both exceed `1` while interior `τ = 16` stays below `2^-130`.",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) two-stage straight-line online extraction, Quantum Kales-Zaverucha threshold tradeoff, and adaptive two-slot programmed 5-round MPC-in-the-Head zero-knowledge theorem on pinned `VCVio@27feb655`, advancing the Summit T1 compressed-oracle ladder from 3-round single-stage protocols (credited PR #4760) to 5-round two-stage protocols (SDitH / FAEST / Picnic3-style). Credited PR #4760 handles only 3-round single-challenge Commit-and-Open protocols with a single hash query and single-slot ZK programming; naive application to 5-round protocols either loses a `|Ch1|^t` leaf factor or collapses at the endpoints `τ = 0` and `τ = t`. The new proof steps are: (i) a three-phase parallel-round cell factorization (`T_Com`, `T_Ch1`, `T_Ch2`) separating commitment collisions (`32 Q^3/|Y|`), Stage-1 false-positive tails (`kzTail1`), and Stage-2 opening bounds (`kzStage2`) with a single τ-independent compressed-oracle extractor valid for all `0 <= τ <= t` simultaneously; (ii) an adaptive two-stage leaf-level orthogonal slicing along `D(inCh1) = some y1` then `D(inCh2(dec1 y1)) = some y2` that eliminates the `|Ch1|^t` blowup even when Stage-2 addresses depend adaptively on Stage-1 outputs; (iii) a five-hop adaptive Parallel-QROM ZK reduction with two-slot oracle programming (`inCh1` and `inCh2`) pushed down to the salted query boundary; (iv) generalized `(N-1)`-out-of-`N` partial-view soundness reduction; and (v) concrete Ethereum L1 SHA3-512, NIST MAXDEPTH SHAKE256-1024 margins, and strict optimal-threshold separation (`τ = 16` vs `τ ∈ {0, 32}`).",
+  "prior_art": [
+    {
+      "reference": "pq-theory PR #4760 (`parallel-qrom-commit-open-mpcith-tight`: Parallel-QROM Tight Online Extraction, Binding, and Adaptive ZK for Commit-and-Open / MPC-in-the-Head)",
+      "relationship": "Closest prior result on the Summit T1 compressed-oracle ladder. #4760 proves Parallel-QROM online extraction and adaptive ZK for 3-round single-stage Commit-and-Open / MPCitH with one challenge hash and single-slot ZK programming. This PR extends the framework to 5-round two-stage MPCitH with simultaneous Quantum Kales-Zaverucha threshold optimization `∀ τ ≤ t`, adaptive two-stage leaf slicing with zero `|Ch1|^t` blowup, two-slot programmed adaptive 5-round ZK, `(N-1)`-out-of-`N` reduction, and strict endpoint separation."
+    },
+    {
+      "reference": "pq-theory PR #4683 (`parallel-qrom-unruh-online-extraction-tight`: Parallel-QROM Straight-Line Online Knowledge Extraction and Multi-Instance Soundness for the Generalized k-Special-Sound Unruh Transform)",
+      "relationship": "Credited Summit T1 compressed-oracle online-extraction result for single-stage Unruh transcripts; does not treat two-stage challenge soundness (`kzTail1`/`kzStage2`) or two-slot adaptive 5-round ZK."
+    },
+    {
+      "reference": "D. Kales and G. Zaverucha, An Efficient Signature Scheme from MPC-in-the-Head (Picnic3 / 5-round MPCitH soundness tradeoff), ACM CCS 2020 (https://eprint.iacr.org/2020/925)",
+      "relationship": "Introduces the classical two-stage `τ`-threshold soundness tradeoff balancing Stage-1 false positives against Stage-2 openings for 5-round MPCitH. This PR machine-checks the Parallel-QROM (`MAXDEPTH`) straight-line online-extraction analog with a single τ-independent extractor and proves strict separation of interior `τ*` from both endpoints."
+    },
+    {
+      "reference": "J. Don, S. Fehr, C. Majenz, and C. Schaffner, Online-Extractability in the Quantum Random-Oracle Model, EUROCRYPT 2022 (https://eprint.iacr.org/2021/1661)",
+      "relationship": "Develops compressed-oracle online extractability for Commit-and-Open protocols in the QROM. This PR proves a two-stage 5-round Parallel-QROM (`MAXDEPTH`) online-extraction and adaptive ZK theorem over pinned `VCVio@27feb655`."
+    }
+  ],
+  "research_direction": "Summit T1: Parallel-QROM (MAXDEPTH) two-stage online extraction and adaptive ZK for 5-round MPCitH",
+  "limitations": "Bounds hold in the Parallel-QROM (`MAXDEPTH`) over a uniform random function `H : X -> Y` with an injective domain-separated encoding, not for a concrete hash instantiation such as SHA3-512 or SHAKE256. Adaptive ZK treats one challenge-response transcript per salted instance (standard single-instance adaptive ZK). Credited bricks such as #4760 and #4683 could not be imported as dependencies within Policy v7's full-closure export cap, so the bundle is standalone. Concrete margins fix t = 32 and b1 = b2 = μ1 = 1.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/925",
+        "title": "An Efficient Signature Scheme from MPC-in-the-Head",
+        "authors": [
+          "Daniel Kales",
+          "Greg Zaverucha"
+        ],
+        "relationship": "Introduces the two-stage τ-threshold soundness tradeoff for 5-round MPCitH formalized here in the Parallel-QROM.",
+        "priority_evidence": "Published ACM CCS 2020 paper preceding this Lean 4 formalization."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2021/1661",
+        "title": "Online-Extractability in the Quantum Random-Oracle Model",
+        "authors": [
+          "Jelle Don",
+          "Serge Fehr",
+          "Christian Majenz",
+          "Christian Schaffner"
+        ],
+        "relationship": "Compressed-oracle online-extraction framework adapted here to two-stage 5-round MPCitH in the Parallel-QROM.",
+        "priority_evidence": "Published EUROCRYPT 2022 paper preceding this Lean 4 formalization."
+      }
+    ],
+    "discovery_basis": "Audited merged and open pq-theory PRs (including credited PRs #4683, #4760, and #4795) and confirmed no existing submission proves Parallel-QROM (`MAXDEPTH`) two-stage straight-line online extraction with simultaneous Quantum Kales-Zaverucha threshold optimization `∀ τ ≤ t` or adaptive two-slot programmed 5-round MPCitH zero-knowledge. Developed the standalone Policy v7 formalization in Lean 4.36.0 across six modules (`F0_Engine`, `F0b_CompEngine`, `F1a_CompHelpers`, `F1b_FiveRoundExtraction`, `F2_FiveRoundZK`, `F3_Main`)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-five-round-mpcith-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrom-five-round-mpcith-tight.json` under Policy v7. Local verification: `lean --trust=0 -DwarningAsError=true`, source = 249651 B, bundle = 253036 B, formal_statement = 32600 B, bundle_hash = `7dec1448db2010f5815a441d478fb753b0509bebdfee39e2bd1981ffc5f5b1f4`, statement_hash = `3149d9931920810e5195c4f5760fa8ec6ec74876b1cd7745454a0d95c136d6a4`, ndjson = 263.46 MB / 4868999 interned nodes, axioms = [propext, Classical.choice, Quot.sound], IntakeProbe fallen = 0, 6/6 kernels pass (leanchecker, leanchecker-paranoid, lean4lean, nanoda, con-leche, con-ron)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of the Parallel-QROM two-stage straight-line online extractor, Quantum Kales-Zaverucha threshold bound, adaptive two-slot programmed 5-round MPCitH zero-knowledge theorem, (N-1)-out-of-N specialization, concrete Ethereum L1 and NIST MAXDEPTH margins, artifact bundle, and submission record were developed by an AI coding agent for the signing wallet."
+  }
+}
