@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned HashSig sequenceFin split law - two-block chain-endpoint sequencing equals one ordered pass",
+  "claim": "Exact split law for the pinned HashSig.OverPermutation.sequenceFin (leanEthereum/leanVM@b813e679, import Statement.HashSignatures), the ordered sequencing of indexed computations shared by leanXMSS and leanSPHINCS: for every a b and every indexed computation comp in a lawful monad, sequencing all a+b computations in one pass equals sequencing the first a (indices via Fin.castAdd), then the remaining b (indices via Fin.natAdd), and reassembling the two result functions with Fin.addCases. The downstream consumer is one-time-signature leaf recovery in both schemes, LeanXmss.Verification.otsLeaf and Sphincs.Verification.otsLeaf, which sequence the recoverChain endpoint of every Winternitz chain and hash the endpoint function into the leaf; a Summit T1 QROM security proof that charges chain-recovery queries block by block needs exactly this regrouping, and the obstruction is that sequenceFin recurses head-first with an index shift at every step, so the two-block form is not definitional. Effect order is preserved exactly and no commutation of effects is assumed; the law is proved by a transport/unfold induction on the first block size.",
+  "novelty": "First statement about HashSig.OverPermutation.sequenceFin on this ledger: dedup 2026-12-31 found zero pq-theory PR hits (open+closed) for sequenceFin and zero in the local novelty index for sequence_fin_split, recoverChain and chainWalk. Upstream defines sequenceFin and uses it in both schemes' otsLeaf, key generation and signing, but proves no split, map or regrouping law for it; this submission proves the exact two-block split law with Fin.addCases reassembly.",
+  "prior_art": [
+    {
+      "reference": "HashSig.OverPermutation.sequenceFin (pinned upstream, Statement/HashSignatures.lean)",
+      "relationship": "Defines the ordered sequencing whose split law is proved; upstream states no regrouping lemma for it."
+    },
+    {
+      "reference": "LeanXmss.Verification.otsLeaf / recoverChain (pinned upstream, Statement/LeanXmss.lean)",
+      "relationship": "Downstream consumer: sequences every chain endpoint via sequenceFin before leafHash. Different statement: it defines recovery, it does not regroup it."
+    },
+    {
+      "reference": "Sphincs.Verification.otsLeaf / recoverChain (pinned upstream, Statement/LeanSphincs.lean)",
+      "relationship": "Second downstream consumer with the same endpoint sequencing. Different statement: scheme definition, no sequencing law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1535",
+      "relationship": "Closed leanXMSS chain-walk boundary frontier (walkChain/recoverChain). Different object: single-chain walk boundary, no sequenceFin sequencing of many chains."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1557",
+      "relationship": "Closed foldPath/buildTree bridge. Different object: Merkle path folding, no indexed sequencing split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4812",
+      "relationship": "VCVio ExactQueryCount certificate tail (proof-invalid). Different track object: oracle query-count certificate, no hash-signature endpoint sequencing."
+    }
+  ],
+  "research_direction": "Summit T1 hash-signature endpoint sequencing: exact sequenceFin split law for otsLeaf chain recovery",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+        "title": "Hash-based signatures: what leanXMSS and leanSPHINCS share",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines the pinned HashSig.OverPermutation.sequenceFin whose exact split law is proved.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 of leanEthereum/leanVM (pq-theory Policy v7)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanXMSS statement",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Downstream consumer LeanXmss.Verification.otsLeaf sequences recoverChain endpoints with sequenceFin.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 of leanEthereum/leanVM (pq-theory Policy v7)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanSPHINCS statement",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Downstream consumer Sphincs.Verification.otsLeaf sequences recoverChain endpoints with sequenceFin.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 of leanEthereum/leanVM (pq-theory Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned HashSignatures declarations screened 2026-12-31 against open/closed pq-theory PR dedup and the local novelty index (sequenceFin total 0); sequenceFin identified as the uncharacterized sequencing primitive shared by both schemes' otsLeaf consumers, distinct from the closed walkChain and foldPath families."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-hashsig-sequence-fin-split-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against a same-shape sequenceFin definition (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms propext/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact split-law formulation for the pinned sequenceFin, Lean 4.36 proof by transport/unfold induction, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Proves the sequencing split law only, in a lawful monad; it proves no leanXMSS/leanSPHINCS unforgeability bound by itself and does not regroup effects that would need commutation. Stub-verified locally against a same-shape sequenceFin; real-import compile against the pinned Statement.HashSignatures build remains to be confirmed by preflight/hosted Lean."
+}
