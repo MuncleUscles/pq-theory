@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib Hachi RingSwitch digit parameters optimal: least universal bound b/2 and least reconstructing width clog b q (formal)",
+  "claim": "For prime q, cyclotomic modulus Phi over ZMod q with 0<deg Phi.phi, 1<b<=q and 1<=n, the pinned Hachi RingSwitch digit encoding is simultaneously parameter-optimal: (A) (forall rho : Fin n -> CPolynomial (ZMod q), RhoDigitsShort Phi bound b rho) iff b/2<=bound, so floor(b/2) is the least universal digit bound for arbitrary quotients; and (B) for every width d, (forall c : ZMod q, sum over e : Fin d of b^e * balancedDigit b d c e = c) iff rhoDigitCount q b<=d, so rhoDigitCount q b = Nat.clog b q is the least width whose balanced digits reconstruct every residue. Necessity in (A) is witnessed by a quotient row with constant coefficient -balancedShift b (rhoDigitCount q b), whose zeroth balanced digit is exactly -(b/2) of centered absolute value b/2; necessity in (B) is pigeonhole on unsigned digit vectors (at most b^d<q values for d<clog b q).",
+  "novelty": "First optimality characterization of both Hachi RingSwitch wire-format parameters at once: the committed quotient digits use exactly width clog b q and radius floor(b/2) (DigitBaseOk.radius_le), and this proves neither can be lowered for arbitrary quotients. The pinned library proves only sufficiency (rhoDigitsShort_of_half_le, balancedDigit_reconstruct); the necessity halves, the attaining witness row, and the pigeonhole width lower bound are new. Distinct from merged #4406 balancedDigitCapacity (representable magnitude at a given width, not width/radius optimality) and closed #4133/#4134 (degenerate truncation/base-one guards).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #4406 (merged 2026-12-28, credited 325 pts) ArkLib balancedDigitCapacity exact frontier",
+      "relationship": "Same Hachi gadget family but a different quantity: representable-magnitude capacity at a given digit width (Gadget.Core), with zero/strict trichotomy in b,d. This submission characterizes the RingSwitch parameters themselves: least universal RhoDigitsShort bound and least reconstructing width over rhoDigits/balancedDigit/rhoDigitCount. No capacity statement is reproved or specialized."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PRs #4133/#4134 (closed unmerged) Hachi quotient-digit truncation above ring dimension and empty at base one",
+      "relationship": "Degenerate guards on rhoDigits (truncation, base one). This submission works in the non-degenerate regime 1<b<=q, n>=1, 0<deg Phi.phi and proves parameter optimality, not truncation behaviour."
+    },
+    {
+      "reference": "ArkLib@08dd9464 pinned lemmas rhoDigitsShort_of_half_le and balancedDigit_reconstruct (RingSwitch/Reduction.lean, RingSwitch/RhoDigits.lean)",
+      "relationship": "Pinned sufficiency directions only: digits are floor(b/2)-bounded and reconstruct at width clog b q. The iff characterizations and both necessity directions are the new content; pinned lemmas are used inside the proof, not restated as the result."
+    }
+  ],
+  "research_direction": "ArkLib Hachi lattice commitment RingSwitch quotient digit encoding parameter optimality",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Fresh duplicate sweep 2026-12-31 via gh api search/issues on MuncleUscles/pq-theory, no 403: control epsPg 13 hits incl. merged #3587; balancedDigit 0, RingSwitch 0, RhoDigitsShort 0, clog 0; rhoDigits 2 = closed #4133/#4134; balanced digit adds merged #4406 + closed duplicate #4321; Hachi 9 incl. open #4828 committed-scalar escape, closed #4665 decomposition collapse. No width/radius optimality neighbour."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-hachi-ringswitch-digit-parameters-optimal.json",
+    "reproduce": "Bundle imports ArkLib.Commitments.Functional.Hachi.RingSwitch.Reduction at ArkLib@08dd9464, Lean 4.36.0. Theorem Contribution.hachi_ringswitch_digit_parameters_optimal compiles clean against the pinned env; axioms exactly propext, Classical.choice, Quot.sound; no sorry/admit/native_decide/bv_decide. Canonical statement render approx 4084 bytes. Verify with pnp check on this submission JSON."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Bundled iff optimality of Hachi RingSwitch digit radius floor(b/2) (attaining witness row at -balancedShift) and digit width clog b q (pigeonhole on unsigned digit vectors), over pinned RhoDigitsShort/rhoDigits/balancedDigit/rhoDigitCount, with duplicate sweep vs merged/open/closed pq-theory work. Agent-authored formalisation."
+  },
+  "limitations": "Non-degenerate regime only: prime q, 1<b<=q (anti-wraparound for the attaining digit), n>=1 rows and 0<deg Phi.phi so the witness coefficient is visible. Optimality is for arbitrary quotients/residues; short-input-only encodings (bounded digit decompositions) can use narrower widths, as the pinned library itself notes, and are not claimed impossible here."
+}
