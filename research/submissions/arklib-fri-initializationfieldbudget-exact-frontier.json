@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib FRI initializationFieldBudget exact frontier: saturation, sharp maximum and schedule equality/strictness iffs (formal)",
+  "claim": "Contribution.result proves, over the pinned ArkLib Fri.Spec.Extractor.initializationFieldBudget (ArkLib/ProofSystem/Fri/Spec/Extraction/ClosedCost.lean) at ArkLib@08dd9464, for every n k : Nat and every pair of folding schedules s t : Fin (k+1) -> PNat: initializationFieldBudget n s = 1 iff n <= (s i).val for every i; initializationFieldBudget n s <= 1 + (k+1)*(n-1), with equality iff n <= 1 or (s i).val = 1 for every i; for every n' with n <= n', initializationFieldBudget n s <= initializationFieldBudget n' s, equality holds iff n = n' or n' <= (s i).val for every i, and strict inequality holds iff n < n' and (s i).val < n' for some i; if (s i).val <= (t i).val for all i then initializationFieldBudget n t <= initializationFieldBudget n s, equality holds iff (s i).val = (t i).val or n <= (s i).val for every i, and strict inequality holds iff (s i).val < (t i).val and (s i).val < n for some i; and for every M, if M <= (s i).val for all i then initializationFieldBudget n s <= 1 + (k+1)*(n-M), while if (s i).val <= M for all i then 1 + (k+1)*(n-M) <= initializationFieldBudget n s.",
+  "novelty": "New exact frontier for the pinned ArkLib FRI extractor initializationFieldBudget at ArkLib@08dd9464: upstream ClosedCost.lean defines initializationFieldBudget n s = 1 + sum over rounds of (n - (s i).val), the multiplication budget for initializing the domain ratio and all folding-block roots, and uses it only as a summand of fieldBudget inside one-sided extractor profile bounds. It never states when this budget saturates at its minimum 1, how large it can be for a given number of rounds, or how it responds to a larger domain parameter or to pointwise larger folding schedules, where truncated subtraction makes equality hold on a saturated region rather than only on the diagonal. This package proves exactly that frontier: saturation iff every step reaches n, sharp maximum 1+(k+1)*(n-1) attained iff n<=1 or every step equals 1, n-monotonicity with equality iff n=n' or every step reaches n' and strictness iff some step falls short of n', schedule antitonicity with equality iff every step agrees or is already saturated and strictness iff some unsaturated step grows, plus the capped-schedule sandwich. Dedup 2026-12-31 body+title all history: initializationFieldBudget, ClosedCost and the slug all total 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/ProofSystem/Fri/Spec/Extraction/ClosedCost.lean",
+      "relationship": "Upstream defines initializationFieldBudget and uses it only as a summand of fieldBudget in one-sided profile bounds (extractorProfileBound_mul_le and the profile_extractProgram_*_le family). This package proves the complementary exact frontier of the budget itself: saturation iff, sharp maximum with equality case, exact n-monotonicity and schedule antitonicity with equality/strictness iffs, and the capped sandwich."
+    }
+  ],
+  "research_direction": "FRI proximity and extraction: pinned ArkLib Fri.Spec.Extractor.initializationFieldBudget exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/ProofSystem/Fri/Spec/Extraction/ClosedCost.lean",
+        "title": "Pinned ArkLib FRI extractor ClosedCost source at ArkLib@08dd9464",
+        "relationship": "Pinned declaration Fri.Spec.Extractor.initializationFieldBudget proved about in the root statement.",
+        "priority_evidence": "Upstream ClosedCost.lean uses initializationFieldBudget only inside fieldBudget one-sided bounds; no saturation, maximum or monotonicity classification of the budget itself appears in the file; see prior_art.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2026-12-31 (title and body, no in:title restriction): initializationFieldBudget total 0; ClosedCost total 0; slug arklib-fri-initializationfieldbudget-exact-frontier total 0. Pinned source ArkLib/ProofSystem/Fri/Spec/Extraction/ClosedCost.lean at ArkLib@08dd9464 defines initializationFieldBudget n s = 1 + sum over rounds of (n - (s i).val) and uses it only as a summand of fieldBudget in one-sided profile bounds; it never states when the budget saturates, its sharp maximum, or how it responds to the domain parameter or to pointwise larger schedules. Policy rechecked 2026-12-31: open.json protocol 569772d0bd99, open-policy.json sha256 35337bf53ade61ccc7e6b1667cd6d2b66e974588c2bbdf0c4485955477daecad, libraries ArkLib@08dd9464/VCVio@27feb655/QuantumFoundations@5ecbeec2/PolyFun@ecbda703/CompPoly@ab99722d, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-fri-initializationfieldbudget-exact-frontier.json",
+    "reproduce": "Fetch ArkLib/ProofSystem/Fri/Spec/Extraction/ClosedCost.lean at ArkLib@08dd9464, take the initializationFieldBudget definition verbatim as stub.lean (core Finset shim replicating only Finset.sum_le_sum, Finset.sum_eq_sum_iff_of_le, Finset.sum_const_nat, Finset.card_fin and Finset.mem_univ, with PNat as the positive subtype), concatenate the proof source inside namespace Contribution, and run Lean 4.36.0 lean --trust=0; it exits 0 with no warnings and axioms propext, Classical.choice and Quot.sound only. The submitted bundle instead imports the real ArkLib.ProofSystem.Fri.Spec.Extraction.ClosedCost module."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Five quantified exact clauses over the pinned ArkLib FRI extractor initializationFieldBudget with no self-made definitions in the root: saturation at 1 iff every folding step reaches n, sharp maximum 1+(k+1)*(n-1) with equality iff n<=1 or every step is 1, exact monotonicity in the domain parameter n with equality and strictness iffs, pointwise schedule antitonicity with equality and strictness iffs for the truncated-subtraction budget, and the two-sided capped-schedule sandwich 1+(k+1)*(n-M)."
+  },
+  "limitations": "Scope is exactly the pinned Fri.Spec.Extractor.initializationFieldBudget at ArkLib@08dd9464 for arbitrary domain parameter n, round count k+1 and positive folding schedules s t : Fin (k+1) -> PNat: saturation at 1, the sharp maximum 1+(k+1)*(n-1) and its equality case, exact monotonicity in n with equality/strictness iffs, pointwise schedule antitonicity with equality/strictness iffs under pointwise <=, and the capped-schedule sandwich, as stated in the claim. No claim is made about fieldBudget, generationBudget, interpolation or evaluation budgets, the measured extractor program, round costs, query counts, soundness or extraction success, or about schedules with zero or non-positive steps, which the PNat type excludes."
+}
