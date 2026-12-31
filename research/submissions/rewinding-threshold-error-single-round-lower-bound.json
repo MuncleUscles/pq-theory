@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Rewinding thresholdError exact single-round lower bound - no round's (k-1)/|C| knowledge-error term can be dropped",
+  "claim": "Exact single-round lower bound for the pinned threshold knowledge error Rewinding.thresholdError C k = 1 - prod_r (1 - (k r - 1) / |C r|) (VCVio@27feb655, import VCVio.CryptoFoundations.Rewinding.ThresholdBounds): every round r whose threshold fits its challenge set, k r <= |C r| + 1, contributes an unavoidable (k r - 1) / |C r| to the error, i.e. ((k r - 1 : Nat) : ENNReal) / |C r| <= thresholdError C k. Upstream proves the union bound thresholdError_le_sum (error at most the sum of the per-round ratios) and the complement product one_sub_thresholdError, but no lower bound. The downstream consumer is the threshold finder contract Rewinding.IsFinder with error kappa = thresholdError C k (acceptRate f <= kappa + (1 - kappa) * p), consumed through the threshold finder by the Fiat-Shamir sigma reprogramming extraction security definition: this theorem shows no round's (k r - 1) / |C r| term can be dropped from that knowledge error, so the per-round ratios in the union bound are individually necessary. The obstacle is the truncated subtraction in each factor 1 - ratio over ENNReal: the full product is at most the single factor at r because every other factor is at most one, and 1 - (1 - ratio r) = ratio r needs ratio r <= 1, which is exactly the fitting hypothesis, including the empty-challenge-set case where the ratio is 0 / 0 = 0.",
+  "novelty": "First statement about Rewinding.thresholdError on this ledger: dedup 2027-01-01 found zero pq-theory PR hits (open+closed) for thresholdError, thresholdError_le_sum, one_sub_thresholdError and acceptRate, and zero in the local novelty index for thresholdError/acceptRate. Upstream proves the union-bound upper bound and the complement product, but no per-round lower bound. The nearest records are the sigma special-soundness knowledge-error frontier and the Fischlin extraction-error frontier, both distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "VCVio Rewinding Finder thresholdError / IsFinder (pinned upstream)",
+      "relationship": "Defines the pinned threshold knowledge error 1 - prod_r (1 - (k r - 1) / |C r|) and the finder contract acceptRate f <= kappa + (1 - kappa) * p with kappa = thresholdError C k. Different statement: the definition and contract, not a per-round lower bound on the error."
+    },
+    {
+      "reference": "VCVio Rewinding ThresholdBounds thresholdError_le_sum / one_sub_thresholdError (pinned upstream)",
+      "relationship": "Proves the union bound (error at most the sum of per-round ratios) and the complement product. Different direction: an upper bound, not the exact single-round lower bound showing each ratio is necessary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4772",
+      "relationship": "Closed sigma special-soundness exact 1/|Chal| knowledge-error frontier. Different object: a single sigma round challenge space, not the multi-round thresholdError product over rounds with per-round thresholds k r."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3040",
+      "relationship": "Closed Fischlin online-extraction error exact frontier. Different object: Fischlin proof-of-work extraction error, not the Attema-Cramer-Kohl threshold rewinding knowledge error."
+    }
+  ],
+  "research_direction": "Summit T1 threshold rewinding: thresholdError exact single-round lower bound",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/Rewinding/Finder.lean",
+        "title": "Black-box finders for accepting challenge trees",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Defines Rewinding.thresholdError and the IsFinder contract whose error kappa = thresholdError C k is bounded below here, round by round.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/Rewinding/ThresholdBounds.lean",
+        "title": "Finite averages and threshold error",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Proves thresholdError_le_sum and one_sub_thresholdError, the union-bound upper bound and complement product whose per-round terms are shown individually necessary here; this module is the artifact import.",
+        "priority_evidence": "Pinned commit 27feb655b193341c6405d05ec4b0028284b44779 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned VCVio modules screened 2027-01-01 under the 2026-12-30 selection rule (real upstream protocol object, named downstream consumer, non-trivial obstacle); Rewinding.thresholdError had zero dedup hits and upstream states only the union-bound upper bound, leaving the exact per-round lower bound as the gap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rewinding-threshold-error-single-round-lower-bound.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against a same-shape thresholdError over nonnegative rationals with list-backed Fintype/Finset (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms propext/Classical.choice/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact single-round lower bound for the pinned Rewinding.thresholdError, Lean 4.36 proof via the product-over-rounds factor bound with truncated-subtraction boundary cases, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Bounds the pinned Rewinding.thresholdError below by a single round's ratio only when that round's threshold fits its challenge set (k r <= |C r| + 1); it proves no union-bound upper bound (upstream thresholdError_le_sum), no finder success probability and no Fiat-Shamir extraction bound by itself. Stub-verified locally against a same-shape definition; the hosted verifier checks the real VCVio.CryptoFoundations.Rewinding.ThresholdBounds import."
+}
