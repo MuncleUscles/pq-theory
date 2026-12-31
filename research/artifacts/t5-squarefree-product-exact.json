@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "CompPoly.Bivariate.GuruswamiSudan.Core",
+    "CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n/-!\n# Exact squarefree product, power and radical laws\n\nFor a pinned CompPoly univariate polynomial `p = f.toPoly` over a\nfield, nonzero, and an arbitrary polynomial `q`: the product `p * q`\nis squarefree iff `p` and `q` are relatively prime and each is\nsquarefree; `p` is squarefree iff no irreducible square divides it;\nfor every exponent at least two, `p ^ n` is squarefree iff `p` is a\nunit; a squarefree `p` divides a power `q ^ n` (n nonzero) iff it\ndivides `q`; and `p` is squarefree iff it is radical. Squarefreeness\nis the exact no-repeated-factor condition behind Reed-Solomon\ngenerator and error-locator polynomials, whose roots must be\ndistinct. No roots multiset, reciprocal, remainder, monomial,\ntranslation or series inversion appears.\n-/\n\nopen Polynomial\ntheorem result{F}[Field F][BEq F][LawfulBEq F](f:CompPoly.CPolynomial F)(p q:Polynomial F)(hp:p=f.toPoly)(h0:p≠0):(Squarefree (p*q)↔IsRelPrime p q∧Squarefree p∧Squarefree q)∧(Squarefree p↔∀r,Irreducible r→¬r*r∣p)∧(∀n,2≤n→(Squarefree (p^n)↔IsUnit p))∧(Squarefree p→∀n q,n≠0→(p∣q^n↔p∣q))∧(Squarefree p↔IsRadical p) := by\n  subst hp\n  refine ⟨squarefree_mul_iff, squarefree_iff_no_irreducibles h0, ?_,\n    fun h n q hn => h.dvd_pow_iff_dvd hn,\n    ⟨fun h => h.isRadical, fun h => IsRadical.squarefree h0 h⟩⟩\n  intro n hn\n  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hn\n  constructor\n  · intro h\n    exact h _ ⟨_ ^ k, by rw [pow_add, pow_two, mul_assoc]⟩\n  · intro h\n    exact (h.pow (2 + k)).squarefree\n",
+  "theorem": "result",
+  "dependencies": []
+}
