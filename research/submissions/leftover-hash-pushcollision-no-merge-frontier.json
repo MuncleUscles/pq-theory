@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned leftover-hash pushCollision exact no-merge frontier - collision preserved iff no positive-mass merge",
+  "claim": "Exact no-merge frontier for the pinned QuantumFoundations push-forward collision probability Quantum.pushCollision f p (QuantumFoundations@5ecbeec2, import QuantumFoundations.LeftoverHash): for a nonnegative source vector p on a finite type, hashing by a fixed f preserves the source collision probability Quantum.collisionProb p exactly, pushCollision f p = collisionProb p, if and only if f merges no two distinct source outcomes that both carry mass, precisely p x * p x' = 0 for every merged pair x != x' with f x' = f x. The proof first decomposes pushCollision into collisionProb plus the off-diagonal merging sum over erased index sets, a sum of nonnegative terms that vanishes only term by term; a merged pair of positive-mass outcomes makes the inequality strict. The downstream consumer is the leftover hash lemma engine Quantum.expectedCollision_le and its statistical-distance form Quantum.leftover_hash_lemma, the privacy-amplification step for Summit T1 QROM extraction, which averages pushCollision over a two-universal family exactly because a single merging hash function strictly raises the collision probability; this theorem classifies when that per-index loss is absent.",
+  "novelty": "First statement about Quantum.pushCollision on this ledger: dedup 2026-12-31 found zero pq-theory PR hits (open+closed) for pushCollision, pushCollision_eq_collision_iff and the slug, and zero in the local novelty index for pushcollision. Upstream defines pushCollision and proves the double-sum expansion pushCollision_eq and the averaged bound expectedCollision_le, but states no per-index equality classification against collisionProb. TwoUniversalHashFamily also had zero PR hits; the nearest records are the averaged sharp bound and the collision-versus-guessing equality case, both distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "QuantumFoundations LeftoverHash pushCollision/pushCollision_eq (pinned upstream)",
+      "relationship": "Defines the pinned push-forward collision probability and proves its double-sum expansion. Different statement: no comparison with collisionProb and no equality case there."
+    },
+    {
+      "reference": "QuantumFoundations LeftoverHash expectedCollision_le / leftover_hash_lemma (pinned upstream)",
+      "relationship": "Downstream consumer: averages pushCollision over a two-universal family for the leftover hash lemma. Different statement: an averaged upper bound, not the per-index no-merge classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2599",
+      "relationship": "Closed sharp averaged leftover-hash collision bound with equality case over a two-universal family. Different object: expectation over the family, not a fixed hash function's pushCollision versus collisionProb."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2476",
+      "relationship": "Closed collision-versus-guessing equality frontier for collisionProb_le_guessProb. Different object: flatness of the source, no hash function or merging of outcomes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4879",
+      "relationship": "Own sequenceFin split attempt, proof-invalid because Statement.HashSignatures is not in the isolated verifier search path. Different object and the reason this replacement anchors in QuantumFoundations.LeftoverHash, which is in the search path."
+    }
+  ],
+  "research_direction": "Summit T1 leftover-hash extraction: pushCollision no-merge exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/LeftoverHash.lean",
+        "title": "The Classical Leftover Hash Lemma",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Defines the pinned Quantum.collisionProb and Quantum.pushCollision and proves pushCollision_eq, expectedCollision_le and leftover_hash_lemma, whose per-index equality case is classified here.",
+        "priority_evidence": "Pinned commit 5ecbeec205ce3e9e4a5b7cb900c181884856ba19 of lean-crypto-foundations/QuantumFoundations (pq-theory Policy v7)."
+      },
+      {
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/PrivacyAmplification.lean",
+        "title": "The leftover hash lemma in min-entropy form",
+        "authors": [
+          "QuantumFoundations contributors"
+        ],
+        "relationship": "Downstream consumer leftover_hash_guessProb_bound: seeded extraction / privacy amplification built on the leftover hash lemma over pushCollision.",
+        "priority_evidence": "Pinned commit 5ecbeec205ce3e9e4a5b7cb900c181884856ba19 of lean-crypto-foundations/QuantumFoundations (pq-theory Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned QuantumFoundations modules screened 2026-12-31 for imports present in the isolated verifier search path after the Statement.HashSignatures failure on #4879; pushCollision had zero dedup hits and its equality case against collisionProb is the unclassified per-index obstruction behind expectedCollision_le."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leftover-hash-pushcollision-no-merge-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against same-shape collisionProb/pushCollision definitions (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms propext/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact no-merge classification for the pinned Quantum.pushCollision, Lean 4.36 proof by off-diagonal decomposition, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Classifies equality of the pinned Quantum.pushCollision with Quantum.collisionProb for one fixed hash function and a nonnegative source vector only; it proves no averaged two-universal bound, no statistical-distance leftover hash bound and no QROM unforgeability by itself. Stub-verified locally against same-shape definitions; the hosted verifier checks the real QuantumFoundations.LeftoverHash import."
+}
