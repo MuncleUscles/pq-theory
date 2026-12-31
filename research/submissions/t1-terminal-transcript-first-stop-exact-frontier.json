@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1.4: pinned VCVio terminal transcripts are exactly first-stopping prefixes, with no proper terminal extension (formal)",
+  "claim": "Proves T14TerminalTranscript.result over pinned VCVio@27feb655, importing only VCVio.Quantum.Oracle.ClassicalRepeatability. The pinned Quantum.ProjectiveClassicalAnswers.TerminalTranscript is the hypothesis under which upstream replay orthogonality holds for adaptive transcripts of different lengths (terminal_adaptive_projector_mul), but the pinned library never characterises it. This record does: (1) TerminalTranscript stop ys holds if and only if stop ys = true and stop pre = false for every proper prefix pre of ys, so terminal means exactly first-stopping, with no earlier firing and no missing final firing; (2) prefix rigidity: two terminal transcripts for the same stopping policy, one a prefix of the other, are equal, so a terminal transcript admits no proper terminal extension and the different-length case in upstream replay is exactly the incomparable-prefix case; (3) adaptiveTranscript next ys records exactly its answers: its length is ys.length and mapping each recorded query-answer pair to its answer returns ys in order. The statement names only pinned baseline declarations; the one helper lemma is private.",
+  "novelty": "No credited or open pq-theory record names adaptiveTranscript or TerminalTranscript (declaration-name search over all PRs and the bricks index returns zero hits for both), and the pinned VCVio tree proves replay orthogonality from TerminalTranscript without ever saying what the predicate means in stopping-policy terms. The first-stop characterisation is the exact frontier of that hypothesis: both directions are sharp, since firing at a proper prefix and not firing at the end each destroy terminality. Prefix rigidity is the structural reason different-length terminal transcripts can be orthogonal at all, and answer recovery pins down what an adaptive transcript records. This is a reusable T1.4 compressed-oracle/classical-replay library fact, not a parameter variant of the projector-algebra frontier in #3409, which never mentions either declaration.",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum/Oracle/ClassicalRepeatability.lean, TerminalTranscript and terminal_adaptive_projector_mul at pinned commit 27feb655",
+      "relationship": "Upstream defines TerminalTranscript recursively and proves orthogonality of terminal adaptive transcripts of possibly different lengths from it. It does not characterise the predicate as first-stopping, prove prefix rigidity, or state answer recovery for adaptiveTranscript; those are this record."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#3409 (closed)",
+      "relationship": "Exact frontier for the classical transcript projector/branch algebra in the same pinned module: extension dichotomy, permutation invariance and orthogonal splitting. It does not name adaptiveTranscript or TerminalTranscript and says nothing about stopping policies, so it does not overlap this claim."
+    },
+    {
+      "reference": "VCVio Quantum/Oracle/ClassicalRepeatability.lean, adaptive_projector_mul at pinned commit 27feb655",
+      "relationship": "Same-length adaptive transcripts are orthogonal unless identical. The equal-length hypothesis there is exactly what terminality removes upstream; this record explains terminality itself and why no terminal transcript properly extends another."
+    }
+  ],
+  "research_direction": "T1.4 reusable QROM/classical-replay library: exact stopping-policy semantics of pinned terminal adaptive transcripts.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned ClassicalRepeatability module for hypotheses upstream replay theorems assume but never characterise, then searched credited slugs, the bricks index and all pq-theory PRs by declaration name: adaptiveTranscript and TerminalTranscript have zero hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-terminal-transcript-first-stop-exact-frontier.json",
+    "reproduce": "Formal Lean 4.36.0 over pinned VCVio@27feb655b193341c6405d05ec4b0028284b44779, importing only VCVio.Quantum.Oracle.ClassicalRepeatability. The proof script was compiled locally in assembled form against a faithful stub of the two pinned definitions (same recursion, same signatures) with the core Lean 4.36.0 toolchain: exit 0, and #print axioms T14TerminalTranscript.result gives exactly [propext, Classical.choice, Quot.sound]; no sorry, admit, native_decide or decide. Statement references only pinned baseline declarations and the helper lemma is private."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "First-stop characterisation and prefix rigidity of pinned VCVio terminal transcripts, with exact answer recovery for adaptive transcripts, formalized for pangjia351; no theorem of another record is used."
+  },
+  "limitations": "This characterises the pinned stopping predicate and transcript recording only: it does not reprove upstream projector orthogonality, does not bound any adversary advantage, and assumes the same fixed stopping policy and query policy in both transcripts, exactly as upstream replay does. Answer recovery is about the recorded list, not about the quantum branch mass."
+}
