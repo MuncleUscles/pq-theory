@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: sparse contraction exact frontier - degree scaling equality iff s divides natDegree, support preserved iff sparse",
+  "claim": "For the pinned ArkLib@08dd9464 sparse-contraction operator Polynomial.contract s (s != 0) over any commutative semiring, which extracts the coefficients of P at multiples of s, the degree scales exactly: s * (contract s P).natDegree <= P.natDegree, with equality iff s divides P.natDegree, so any non-divisible leading degree drops strictly under contraction. The support never grows, (contract s P).support.card <= P.support.card, with equality iff P is exactly recoverable from its contraction, expand R s (contract s P) = P, i.e. iff every support exponent is a multiple of s. Finally contract s P = 0 iff every coefficient of P at a multiple of s vanishes.",
+  "novelty": "Upstream ArkLib@08dd9464 ToMathlib/Polynomial/SparseContraction.lean proves expand_contract_eq_self_iff (recoverability iff coefficients vanish off multiples of s), that a degree bound P.degree < s*k descends to the contraction, and unique low-degree preimages; Mathlib gives coeff_contract. Neither computes the exact natDegree of the contraction, decides when degree scaling is tight, nor compares support cardinalities. This is the exact frontier of the sparse-coefficient recovery step behind Frobenius/Taylor contraction in the T5 folding and multiplicity MCA arguments: degree is preserved under contraction exactly in the divisible case, and no support is lost exactly in the sparse case. Nearest records are different surfaces: competitor Frobenius contraction terminal-exponent (#3548, closed unmerged, characteristic-p terminal form), even-odd folding degree halving (#2718, closed unmerged, s=2 recovery), ArkLib polyFold block coefficients (#3466), and our credited descents/rectangle/incidence/slot-surplus results, none of which classifies contraction degree or support. Dedup 2027-01-01: GitHub PR search in MuncleUscles/pq-theory (incl. closed, metadata only) for SparseContraction, expand_contract and sparse contraction returned zero hits; slug t5-sparse-contraction-degree-support-exact-frontier is 404 on research submissions and artifacts.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 ToMathlib/Polynomial/SparseContraction.lean: Polynomial.expand_contract_eq_self_iff, Polynomial.degree_contract_lt_of_degree_lt, Polynomial.existsUnique_expand_of_sparse",
+      "relationship": "Pinned recoverability criterion and degree-bound descent; exact natDegree scaling, tightness criterion and support-cardinality classification are proved here."
+    },
+    {
+      "reference": "research records #3548 (Frobenius contraction terminal exponent, closed unmerged), #2718 (even-odd folding, closed unmerged), #3466 (polyFold block coefficients)",
+      "relationship": "Nearest records: characteristic-p terminal form, s=2 folding recovery and FRI fold coefficients; none classifies general-s contraction degree or support."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: sparse coefficient contraction, Frobenius/Taylor pullbacks and degree control in folding.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib (pinned 08dd9464aa25b80202f3877103676d59f24aa013 in pq-theory Policy v7)",
+        "title": "ArkLib recovering a polynomial from sparse coefficients",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned baseline import (ToMathlib/Polynomial/SparseContraction.lean); definitions read at this commit.",
+        "priority_evidence": "pq-theory .open-math/open-policy.json Policy v7 pins ArkLib@08dd9464; protocol commit 569772d0bd99f3a3685e2e730782998efbca2e32."
+      }
+    ],
+    "discovery_basis": "Screened T5 families distinct from the blacklisted descents, rectangle, incidence, slot-surplus, double-counting deletion and cone-avoidance families; SparseContraction module had no prior submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-sparse-contraction-degree-support-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-sparse-contraction-degree-support-exact-frontier.json; locally the B_test-wrapped assembly (import Init + ArkLib.ToMathlib.Polynomial.SparseContraction + namespace + source) compiles exit 0 under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound] and pp.all type about 5.4KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact degree-scaling and support-cardinality frontier of sparse contraction, with tightness classified by divisibility of the leading degree and by exact recoverability."
+  },
+  "limitations": "The exact natDegree of the contraction when s does not divide P.natDegree depends on which multiples of s carry nonzero coefficients and is not given in closed form; only the strict drop is classified."
+}
