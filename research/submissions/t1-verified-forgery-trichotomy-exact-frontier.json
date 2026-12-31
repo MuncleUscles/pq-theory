@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: verified forgery mass is exactly EUF-CMA plus same-message plus exact replay",
+  "claim": "Over the pinned VCVio signature interface (VCVio@27feb655), for every ambient oracle specification, scheme, runtime and strong-unforgeability adversary, the mass of the freshness-free experiment unforgeableNoFreshExperiment, which counts every verified forgery output, decomposes exactly into three disjoint classes with no remainder: the EUF-CMA advantage of the same adversary program (verified forgery on a message never submitted to the signing oracle), plus the same-message strong-unforgeability advantage (verified new signature on a submitted message, the exact pair never returned), plus the exact-replay mass read off the unforgeability transcript (verified forgery whose exact message-signature pair was returned by the signing oracle). Upstream proves only the two-way SUF-CMA split into EUF-CMA plus same-message and the inequality EUF-CMA at most freshness-free; it states no decomposition of the full verified-forgery mass and no replay term. The three classes are exhaustive because a verified forgery either uses an unsubmitted message, or a submitted message with a new pair, or the exact returned pair, and they are pairwise disjoint. Stated directly over the pinned unforgeableNoFreshExperiment, unforgeableAdvantage, sameMessageStrongUnforgeableAdvantage, signingLogContains and unforgeableTranscriptExperiment declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio SignatureAlg module defines the EUF-CMA, SUF-CMA, same-message and freshness-free experiments and proves strongUnforgeableAdvantage_eq_euf_add_sameMessage and unforgeableAdvantage_le_unforgeableNoFreshExperiment, but never decomposes the freshness-free verified-forgery mass itself: the exact-replay class, a verified forgery that is the exact pair the signing oracle returned, is not isolated anywhere in the pinned stack, and the three-way exact frontier was open. This submission proves the freshness-free mass is exactly EUF-CMA plus same-message plus exact replay, classifying every verified forgery into exactly one of the three classes in a single equality. Live dedupe 2027-01-01: GitHub searches in pq-theory for strongWins, signingLogContains, unforgeableNoFreshExperiment, sameMessageStrongUnforgeableAdvantage and EUF-CMA SUF-CMA gap all zero hits; research-branch slugs (1334) contain no no-fresh slug; bricks index zero NoFresh and strongWins hits. Distinct from the synchronized-signature EUF/SUF advantage gap and the MAC UF/SUF gap cards, which are two-way gaps in different games with no replay class; from the aggregate chosen-key advantage partition (#4481, closed verification-failed), an aggregate game; and from the synchronized aggregate append family (#4932, merit rejected, not retried).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg.lean",
+      "relationship": "Pinned upstream defines the EUF-CMA, SUF-CMA, same-message and freshness-free experiments, proves the SUF split into EUF plus same-message and EUF at most freshness-free. It states no decomposition of the freshness-free mass and no exact-replay term; this submission proves the exact three-way trichotomy."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg/Transcript.lean",
+      "relationship": "Pinned upstream defines the unforgeability transcript, wins and strongWins. It does not read off the exact-replay mass or classify verified forgeries; the replay term here is the transcript event signingLogContains and verified."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4932",
+      "relationship": "Synchronized aggregate append destabilization, merit rejected as routine one-step append. Different scheme and family; not retried. This is the EUF/SUF/replay classification of verified forgeries in the pinned SignatureAlg game."
+    }
+  ],
+  "research_direction": "Summit T1 signature unforgeability: exact trichotomy of verified forgery mass into EUF, same-message and replay",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SignatureAlg.lean",
+        "title": "VCVio CryptoFoundations SignatureAlg (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines the EUF-CMA, SUF-CMA, same-message and freshness-free experiments and the two-way SUF split; the three-way verified-forgery trichotomy with exact-replay term is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its SignatureAlg module proves only the SUF two-way split and the EUF at most freshness-free inequality, no freshness-free decomposition."
+      }
+    ],
+    "discovery_basis": "Dedupe 2027-01-01 live: research-branch slugs 1334 with no no-fresh slug; bricks index zero NoFresh and strongWins hits; GitHub searches for strongWins, signingLogContains, unforgeableNoFreshExperiment, sameMessageStrongUnforgeableAdvantage and EUF-CMA SUF-CMA gap zero hits in pq-theory; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-verified-forgery-trichotomy-exact-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.SignatureAlg.Transcript at VCVio@27feb655) and audit Contribution.t1_verified_forgery_trichotomy_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact trichotomy of verified forgery mass in the pinned VCVio signature game: the freshness-free experiment mass equals EUF-CMA advantage plus same-message strong-unforgeability advantage plus exact-replay transcript mass, proved as a single equality over the pinned experiment and advantage declarations, classifying every verified forgery as fresh-message, same-message-new-pair, or exact replay with no remainder.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equality classifies verified forgery mass for a fixed adversary program and runtime; it does not bound any of the three terms, does not construct an adversary, and makes no concrete scheme unforgeability claim. The replay term is read off the transcript experiment of the same program."
+}
