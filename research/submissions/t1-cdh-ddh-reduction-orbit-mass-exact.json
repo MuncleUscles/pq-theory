@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1: without a bijective orbit the CDH-to-DDH reduction sees exactly the orbit mass: advantage = |success - m*|ker|/|F|| for every generator",
+  "research_direction": "Summit T1: exact CDH-to-DDH reduction advantage for every generator via orbit mass, closing #4866's non-bijective-orbit limitation.",
+  "claim": "SELECTED THEOREM `PqtOrbitMass.result`. #4866 (merged 2026-12-31, +150) proves the exact CDH-to-DDH reduction advantage under a bijective orbit map a |-> a • g and states verbatim in its limitations: \"No claim is made for non-bijective orbits, where the random-branch mass need not be 1/|F|\". This closes that limitation for every generator g, with no bijectivity, injectivity or surjectivity hypothesis. Setting: pinned VCVio DiffieHellman.cdhExperiment, ddhRandomExperiment, ddhAdvantage and cdhToDDHReduction over a finite field F and an F-module G. Let m be the orbit mass of the adversary: the probability, over uniform a and b, that its output h on (g, a • g, b • g) lands in the orbit Set.range (· • g). The theorem exhibits this m and proves three exact components. (1) Random branch: the reduction outputs true in the random DDH experiment with probability exactly m * |{c : c • g = 0}| / |F|. The mechanism is fiber counting: a uniform challenge scalar c hits a fixed output h with probability |ker|/|F| when h lies in the orbit (the fiber is a coset of the kernel) and probability 0 when h lies outside it, so output mass outside the orbit is invisible to the random branch. (2) Advantage: ddhAdvantage of the reduction equals ENNReal.absDiff of the CDH success probability and m * |ker| / |F|, exactly, for every adversary and every g. (3) Success is contained in orbit mass: CDH success is at most m, since a correct output (a*b) • g always lies in the orbit. Readings: for g ≠ 0 the kernel is {0}, so the random mass is m/|F| and a solver whose output usually leaves the orbit is seen by the reduction only through the fraction m; for g = 0 the kernel is all of F and m equals the success probability, so the advantage is exactly 0 even for a perfect solver, where the bijective formula would have predicted 1 - 1/|F|; for a bijective orbit m = 1 and |ker| = 1, recovering #4866. Differentiator: #4866 and the pinned upstream bound both assume the orbit map is a bijection and get the constant 1/|F| by composing upstream lemmas; neither contains the fiber count, the orbit-mass factor, or the degenerate-generator blindness.",
+  "novelty": "Checked live 2026-12-31 over all 4,912 pq-theory PRs (open and closed, title and body grep for cdh, ddh, diffie, cdhToDDHReduction, ddhAdvantage): the only record touching cdhToDDHReduction or ddhAdvantage is the merged parent #4866 (bijective orbit, exact advantage, limitations leaving non-bijective orbits unclaimed). The nearest open neighbour #4911 is a Type-2 co-CDH collapse under a linear isomorphism with bijective orbit, a different experiment and hypothesis. The slug t1-cdh-ddh-reduction-orbit-mass-exact is absent from research and no such branch exists in the fork. New here: the exact random-branch mass m * |ker| / |F| and advantage identity for every generator, proved by fiber counting over the orbit, with success contained in orbit mass.",
+  "limitations": "Exact tightness of the pinned reduction only: no hardness of CDH or DDH is asserted, and m is the adversary's own orbit mass, bounded here only by success ≤ m ≤ 1, not by any a priori constant. The kernel factor is the field dichotomy |ker| = 1 for g ≠ 0 and |ker| = |F| for g = 0; no other scalar ring is treated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4866",
+      "relationship": "Merged exact CDH-to-DDH advantage under a bijective orbit map; its limitations state no claim is made for non-bijective orbits, where the random-branch mass need not be 1/|F|. This theorem is that case, for every generator."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4911",
+      "relationship": "Open Type-2 co-CDH collapse under a linear isomorphism with bijective orbit; different experiment, and it keeps the bijectivity hypothesis removed here."
+    },
+    {
+      "reference": "VCVio@27feb655 VCVio/CryptoFoundations/HardnessAssumptions/DiffieHellman.lean",
+      "relationship": "Pinned source of cdhExperiment, ddhRandomExperiment, ddhAdvantage, cdhToDDHReduction and the bijective-orbit bound this extends."
+    }
+  ],
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/HardnessAssumptions/DiffieHellman.lean",
+        "title": "VCVio DiffieHellman.lean",
+        "authors": [
+          "Devon Tuma",
+          "Quang Dao"
+        ],
+        "relationship": "Defines the CDH/DDH experiments and cdhToDDHReduction.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7; merged #4866 states the non-bijective-orbit limitation verbatim."
+      }
+    ],
+    "discovery_basis": "Grepped all 4,912 pq-theory PR titles and bodies on 2026-12-31 for cdh, ddh, diffie, cdhToDDHReduction and ddhAdvantage: only merged #4866 touches the reduction, and open #4911 keeps a bijective orbit. Derived the random-branch mass by fiber counting: a uniform challenge scalar hits an in-orbit output through a kernel coset and an out-of-orbit output never."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    },
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact random-branch orbit-mass formula and CDH-to-DDH advantage identity for every generator by fiber counting, closing #4866's stated limitation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-cdh-ddh-reduction-orbit-mass-exact.json",
+    "reproduce": "Run pnp check research/submissions/t1-cdh-ddh-reduction-orbit-mass-exact.json for static diagnostics; hosted Lean verification of PqtOrbitMass.result. Local isolated bundle (single import VCVio.CryptoFoundations.HardnessAssumptions.DiffieHellman, as merged #4866) Lean 4.36.0 -DwarningAsError=true clean, zero sorry, axioms propext/Classical.choice/Quot.sound."
+  }
+}
