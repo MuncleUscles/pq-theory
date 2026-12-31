@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: IND-CCA advantage of an embedded one-time IND-CPA adversary is exactly its one-time IND-CPA advantage",
+  "claim": "Exact zero-loss embedding of one-time IND-CPA into IND-CCA for pinned asymmetric encryption. The pinned Wave 2 module VCVio.CryptoFoundations.AsymmEncAlg.INDCCA (VCVio@27feb655) defines the two-phase IND-CCA game with a decryption oracle that refuses the challenge ciphertext, and the pinned INDCPA.OneTime module defines the one-time IND-CPA game for adversaries in the scheme monad; no relation between the two pinned games is stated. Selected theorem Contribution.t1_indcca_onetime_indcpa_advantage_exact proves that for every one-time IND-CPA adversary, its embedding into the IND-CCA game (both phases forwarded through HasQuery.toQueryImpl, decryption oracle never queried) has IND-CCA advantage exactly equal to its one-time IND-CPA advantage, under the standard runtime coherence laws (evalDist of a bind is the measure bind, and lifted ProbComp sampling has its canonical distribution). The two pinned games sample the hidden bit at different points (IND-CPA before key generation, IND-CCA after message choice); the proof shows this ordering is immaterial by commuting the independent uniform bit past the key-generation and message-choice prefix at the measure level. Hence IND-CCA security at any concrete bound implies one-time IND-CPA security at the identical bound, with no loss and no extra hypothesis on the scheme.",
+  "novelty": "Searched fresh on 2026-12-31: GitHub search over pq-theory PR titles and bodies for IND_CCA, IND_CPA_OneTime, decryptionOracle, AsymmEncAlg, the theorem name and the slug all return zero hits, and the local ledger slugs, bricks index and open/closed PR lists likewise have zero hits for these pinned symbols. Neighbouring families screened and rejected this round include aggregate signatures (closed pq #4481 and pqs singleton-coherence neighbours), KEM IND-CPA-to-IND-CCA (already proved in the pinned KeyEncapMech module), DEM real-or-random versus left-or-right (already proved in the pinned module), and the banned Sigma, SM-DT tweakable, signing-view, DEM-leak, prf-zero, hard-relation, entropy-smoothing and co-CDH shapes. New here is the exact advantage identity between the pinned IND-CCA game and the pinned one-time IND-CPA game for every adversary, including the hidden-bit sampling-order commutation the two definitions require.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/AsymmEncAlg/INDCCA.lean",
+      "relationship": "Pinned AsymmEncAlg.IND_CCA_Adversary, IND_CCA_Game and IND_CCA_Advantage with the challenge-refusing decryption oracle. The module states no relation to IND-CPA; the exact advantage identity for the embedded adversary is proved here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/AsymmEncAlg/INDCPA/OneTime.lean",
+      "relationship": "Pinned AsymmEncAlg.IND_CPA_OneTime_Adversary, IND_CPA_OneTime_Game and IND_CPA_OneTime_Advantage, with the hidden bit sampled before key generation. No IND-CCA embedding is stated there; the embedding and equality are proved here."
+    }
+  ],
+  "research_direction": "Summit T1 IND-CCA versus one-time IND-CPA: exact advantage identity for the decryption-oracle-free embedding",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/AsymmEncAlg/INDCCA.lean",
+        "title": "VCVio asymmetric encryption IND-CCA pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned IND_CCA_Game and IND_CCA_Advantage; the root theorem imports this module and proves the embedded adversary's IND-CCA advantage equals its one-time IND-CPA advantage exactly.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-31."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/AsymmEncAlg/INDCPA/OneTime.lean",
+        "title": "VCVio asymmetric encryption one-time IND-CPA pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned IND_CPA_OneTime_Game and IND_CPA_OneTime_Advantage; the exact identity is stated against this advantage for the same adversary.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2026-12-31."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2026-12-31: GitHub search over pq-theory PR titles and bodies (IND_CCA, IND_CPA_OneTime, decryptionOracle, AsymmEncAlg, theorem name and slug all 0 hits), local ledger slugs, bricks index and open/closed PR lists (0 hits for these symbols; bricks gate on local snapshot, disclosed). The pinned INDCCA module defined the game but no relation to the pinned one-time IND-CPA game; screened neighbours aggregate signatures closed #4481, KEM CPA-to-CCA and DEM real-or-random already proved in pinned modules, were rejected as occupied or already proved."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-indcca-onetime-indcpa-advantage-exact.json",
+    "reproduce": "pnp check research/submissions/t1-indcca-onetime-indcpa-advantage-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 569772d0). Selected theorem Contribution.t1_indcca_onetime_indcpa_advantage_exact, imports [VCVio.CryptoFoundations.AsymmEncAlg.INDCCA, VCVio.CryptoFoundations.AsymmEncAlg.INDCPA.OneTime]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned INDCCA and OneTime modules and their pinned import closure (VCVio@27feb655 over Mathlib fc4f59e5 oleans, only meta lint imports stripped locally); axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact advantage identity for the decryption-oracle-free embedding of a one-time IND-CPA adversary into the pinned IND-CCA game, under the two stated runtime coherence laws. No claim is made that IND-CCA and IND-CPA security coincide for adversaries that query the decryption oracle (they do not in general), and no security of any concrete scheme is asserted; the identity is the zero-loss direction showing IND-CCA bounds transfer to one-time IND-CPA bounds unchanged."
+}
