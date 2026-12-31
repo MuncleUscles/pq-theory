@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "CompPoly.Bivariate.GuruswamiSudan.Core",
+    "CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n/-!\n# Exact monic-division remainder laws\n\nFor a pinned CompPoly univariate polynomial `f` over a field and a\nmonic divisor `q`, Euclidean division of `f.toPoly` by `q` -- the\nexact quotient-remainder step behind Reed-Solomon generator and\nsyndrome computations -- satisfies: the remainder plus `q` times\nthe quotient reconstructs `f.toPoly`; the remainder degree is\nstrictly below the divisor degree; the remainder vanishes iff `q`\ndivides `f.toPoly`; the quotient natDegree is exactly the natDegree\ndifference; and any competing quotient-remainder pair with\nremainder degree below the divisor degree coincides with this one.\nNo roots multiset, reciprocal, Frobenius power, monomial\nclassification, translation or series inversion appears.\n-/\n\nopen CompPoly CPolynomial\ntheorem result{F}[Field F][BEq F][LawfulBEq F](f:CompPoly.CPolynomial F)(q:Polynomial F)(hq:q.Monic):f.toPoly%ₘq+q*(f.toPoly/ₘq)=f.toPoly∧(f.toPoly%ₘq).degree<q.degree∧(f.toPoly%ₘq=0↔q∣f.toPoly)∧(f.toPoly/ₘq).natDegree=f.toPoly.natDegree-q.natDegree∧(∀a b,b.degree<q.degree→b+q*a=f.toPoly→f.toPoly/ₘq=a∧f.toPoly%ₘq=b) := by\n  refine ⟨Polynomial.modByMonic_add_div _ _, Polynomial.degree_modByMonic_lt _ hq,\n    Polynomial.modByMonic_eq_zero_iff_dvd hq, Polynomial.natDegree_divByMonic _ hq, ?_⟩\n  intro a b hb h\n  exact Polynomial.div_modByMonic_unique a b hq ⟨h, hb⟩\n",
+  "theorem": "result",
+  "dependencies": []
+}
