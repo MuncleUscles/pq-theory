@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact pinning frontier for Reed-Solomon proximity. For a rational domain S, pinned set Q inside S, agreement threshold a<=|S| and dimension k>=1, a word pinned to zero on Q whose maximum agreement with degree-<k polynomials is exactly a-1 exists iff k<a and |Q|<a. Necessity: at a<=k Lagrange interpolation on any a points gives a degree-<k polynomial agreeing there, so no word is a-far; at |Q|>=a the zero codeword agrees on all pinned points. Sufficiency: start from a codeword vanishing on Q on an (a-1)-set containing Q (locator of Q when |Q|<k, else zero) and assign remaining coordinates one at a time avoiding finitely many completing values - a completing value is forced by the unique degree-<k interpolant through any k assigned agreement points, uniqueness by the root bound, so bad values are a finite union of subsingletons. The starting codeword still attains agreement exactly a-1, so both thresholds are sharp.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsPinningProximity.rs_pinning_proximity_frontier. Summit T5, pinning rung of Reed-Solomon proximity gaps. Exact dichotomy over the rationals with no extra hypotheses: for a domain S, pinned set Q inside S, agreement threshold a<=|S| and dimension k>=1, there is a word u pinned to zero on Q whose maximum agreement with degree-<k polynomials is exactly a-1 (every degree-<k polynomial agrees on fewer than a points of S, and some one agrees on exactly a-1) if and only if k<a and |Q|<a. Necessity is Lagrange interpolation at a<=k (the a-far class is empty at or below the dimension) and the zero codeword at |Q|>=a. Sufficiency is a finite-avoidance adversary extension: from a codeword vanishing on Q on an (a-1)-set containing Q, assign each remaining coordinate a value avoiding the finitely many values that would complete an a-agreement, where a completing value is forced by the unique degree-<k interpolant through any k already assigned agreement points, uniqueness by the root bound, so the bad values form a finite union of subsingletons. Hence pinning fewer than a coordinates to a codeword never certifies a-agreement when a>k - deterministic proximity certification needs a answers and adaptivity buys nothing - while at a<=k there is no far word to certify against.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-pinning-proximity-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-pinning-proximity-frontier.json --lean under Policy v7. Select RsPinningProximity.rs_pinning_proximity_frontier: a word pinned to zero on Q with maximum agreement exactly a-1 exists iff k<a and |Q|<a, over the rationals, a<=|S|, k>=1. Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "Stated over the rationals, where a value outside a finite bad set always exists; over a finite field the same extension needs field size exceeding the number of completing values, which is not stated here. Pinning is to zero on Q; pinning to a general codeword reduces to this by translation but is not stated separately. The threshold a is at most the domain size and k>=1.",
+  "novelty": "Seed-MCA results classify which seeds force joint agreement, moving-set MCA classifies agreement-set overlap, and consistency-tester work counts accepting query subsets. Here the classified quantity is the pinning budget for proximity itself: how many coordinates can be pinned to a codeword while the word remains a-far with maximum agreement exactly a-1. The answer is an exact dichotomy in the two thresholds k<a and |Q|<a, proved by finite-avoidance adversary extension (bad values forced by unique k-point interpolants, a finite union of subsingletons by the root bound) against Lagrange-interpolation vacuity at a<=k. The consumer is the pinning step of proximity-gap and curve-MCA arguments and deterministic proximity certification, whose exact answer budget is a with no adaptive saving.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: moving-set MCA overlap frontier (pq-theory PR 4676, credited) and quadratic-curve / extension-seed MCA seed frontiers (PRs 2951, 3148, credited)",
+      "relationship": "Seed forcing and agreement-set overlap for batched words. Here no seeds are classified: pinned coordinates versus maximum agreement is the quantity, with finite-avoidance extension as the obstacle."
+    },
+    {
+      "reference": "Summit T5: (k+1)-point consistency tester frontier (pq-theory PR 3106)",
+      "relationship": "Random query-subset acceptance count (a-k)/(q-k) by double counting. Here no acceptance count: existence of a pinned a-far word with maximum agreement exactly a-1, iff k<a and |Q|<a, by adversary extension."
+    },
+    {
+      "reference": "Summit T5: exact agreement-set frontier, prescribed (k-1)-set (pq-theory PR 2045) and adaptive local correction query frontier (PR 985)",
+      "relationship": "Locator pencil for a prescribed exact agreement set, and recovering one value with k queries. Here prescribed pinned values with maximum agreement over all codewords, and certifying proximity rather than recovering a value."
+    },
+    {
+      "reference": "ArkLib pinned stack for pq-theory Policy v7 (background)",
+      "relationship": "Background on Reed-Solomon proximity gaps, correlated agreement and pinning in the pinned library; the exact pinning dichotomy is proved here from first principles over Mathlib."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2027-01-01: adaptive proximity certification 0, deterministic adaptive tester 0, adversary extension far word 0, query budget certify agreement 0, transcript indistinguishable 0, pinning coordinates proximity 0, theorem name 0 in title; nearest consistency tester PR 3106 (acceptance count), exact agreement-set PR 2045 (locator pencil), adaptive local correction PR 985 (value recovery), moving-set MCA PR 4676 credited, all distinguished by classified quantity and proof obstacle. Credited pq-theory slugs in local state: centre spectra, seed-curve MCA, extension-seed MCA, moving-set MCA. Bricks index grep for adaptive proximity/query budget/certification: no hits.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Pinned background library for the pq-theory Policy v7 stack; no priority claimed for proximity gaps or pinning.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+        "relationship": "Background on Reed-Solomon proximity gaps and correlated agreement; the exact pinning dichotomy is proved here from first principles.",
+        "title": "ArkLib (pinned commit 08dd9464)"
+      }
+    ]
+  },
+  "research_direction": "T5 pinning proximity frontier: pinned a-far word with max agreement a-1 iff k<a, |Q|<a",
+  "schema_version": 3,
+  "title": "Summit T5: pinning proximity frontier exact - pinned word stays a-far with max agreement a-1 iff k<a and |Q|<a (formal)"
+}
