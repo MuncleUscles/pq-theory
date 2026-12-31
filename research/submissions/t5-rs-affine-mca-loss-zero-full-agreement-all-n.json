@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5: ArkLib Reed-Solomon affine-combiner MCA error at loss zero and full agreement is exactly 1/q for every n >= d+2, every d, field and domain (formal)",
+  "claim": "AffineExactAll.result. For every finite field F (q = |F|), every injective domain iota -> F, every d, if d + 2 <= |iota| then ReedSolomon.affineMcaError domain d |iota| 0 = 1/q: with full agreement (A = n) and no lost agreement (s = 0), the worst-case fraction of affine challenges (alpha, beta) that admit a degree <= d candidate for f + (alpha + beta X) g on all n points but no witness pair (deg F0 <= d, deg G0 < d) is exactly 1/q, for every n >= d+2 with no upper bound on n. This closes limitation (1) of merged #4785 verbatim: \"(1) Loss s = 0 and full agreement A = n only, for n = d + 2 and n = d + 3; larger n at loss zero is not treated.\" Honest adaptation: the proof is #4785's own coefficient-equation argument, generalized, not a new proof idea. An exceptional challenge forces a_k + alpha b_k + beta c_k = 0 for EVERY k > d (a, b, c the interpolation coefficients of f, g, x*g; #4785 already proves this for all k > d). If some k > d equation is nontrivial, exceptional challenges lie on its affine line, at most q. If all k > d equations are trivial, deg Pf <= d and deg Pg <= d directly, and c_{d+1} = 0 with X*Pg = Pg1 (degree <= d+1 < n) forces Pg.coeff d = 0, so (Pf, Pg) is a loss-0 witness and no challenge is exceptional. The attaining pair f = X^{d+1}, g = X^d with exceptional set {(alpha, -1)} is #4785's and uses only d < n. So n = d+4, d+5, ..., q are all newly covered in one root; open #4887 (interleaved, t >= 1, n = d+2 and d+3) does not subsume this single-row larger-n range. Verified by brute force over all word pairs for small fields including n = d+4 exhaustive in coefficient space (max exceptional = q in every case).",
+  "novelty": "Removes the upper domain-size threshold of merged #4785 entirely: exact 1/q at loss zero and full agreement for every n >= d+2 (previously only n = d+2 and n = d+3, with larger n explicitly listed as not treated in its limitation (1)). The newly covered range n = d+4 .. q is proved in one root, not split by column. No new proof idea is claimed: this is an honest generalization of #4785's coefficient-equation argument from its two equations at d+1, d+2 to all equations k > d, credited below. Open #4887 treats the interleaved combiner at n = d+2, d+3 and does not cover larger n for the single row; #4576 is loss s = 1, a different quantity.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4785",
+      "relationship": "Credited (another wallet): affine-combiner MCA error exactly 1/q at loss s = 0, full agreement, for n = d+2 and n = d+3. Its limitation (1) states larger n at loss zero is not treated; this submission closes exactly that limitation for every n >= d+2, adapting its coefficient-equation proof (generalized to all k > d) and its attaining pair. No claim of a new proof idea."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3284",
+      "relationship": "Credited: affine-combiner error exactly 1/q for loss s >= 1 below the line condition; loss s = 0 excluded there."
+    },
+    {
+      "reference": "Open PR #4887: interleaved affine-combiner MCA error at loss zero, full agreement, exactly 1/q for n = d+2 and d+3, every t >= 1",
+      "relationship": "Adjacent open work, different quantity (interleaved, t rows) and same small n; does not cover single-row larger n."
+    },
+    {
+      "reference": "Open PR #4576: RS affine combiner error at loss 1",
+      "relationship": "Different loss s = 1; not subsuming loss zero."
+    }
+  ],
+  "research_direction": "Summit T5 exact mutual correlated agreement errors of ArkLib Reed-Solomon combiners",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Merged PR #4785 contributors"
+        ],
+        "title": "ArkLib Reed-Solomon affine-combiner MCA error at loss zero and full agreement is exactly 1/q for n = d+2 and n = d+3",
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/4785",
+        "priority_evidence": "Merged before 2027-01-01; limitation (1) quoted verbatim in claim.",
+        "relationship": "Anchored merged theorem whose explicit limitation this closes; proof adapted and generalized, credited."
+      }
+    ],
+    "discovery_basis": "Merged #4785 limitation (1) leaves larger n at loss zero untreated. Its coefficient equation already holds for every k > d, so the two-equation case split generalizes to all k > d: nontrivial equation gives an affine line (<= q exceptional), all-trivial gives deg Pf <= d, deg Pg < d via c_{d+1}=0 and X*Pg = Pg1, hence a loss-0 witness. Brute force over all word pairs (small fields, n up to d+10, exhaustive coefficient space at n=d+4) gives max exceptional = q throughout. Race re-checked by open-title search 2026-12-31: only interleaved #4887 (n=d+2,d+3) and loss-1 #4576 adjacent."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-affine-mca-loss-zero-full-agreement-all-n.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-affine-mca-loss-zero-full-agreement-all-n.json --lean. Selected theorem: AffineExactAll.result (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x058c609aB07AcA0D7088eda91d7B441c616a04da",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified limitation (1) of merged #4785, generalized its coefficient-equation argument to every n >= d+2, verified numerically by brute force, and formalized in Lean adapting the credited #4785 source. Work done by an AI agent operated by the account holder."
+  },
+  "limitations": "(1) Loss s = 0 and full agreement A = n only; other losses and agreements are not treated here. (2) One row; the interleaved affine combiner is not treated (see open #4887). (3) Proof is a generalization of merged #4785's argument, credited; no new proof idea is claimed. (4) No correlated-agreement or proximity-gap consequence and no enrolled milestone is claimed."
+}
