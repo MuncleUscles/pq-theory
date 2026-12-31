@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "CompPoly.Bivariate.GuruswamiSudan.Core",
+    "CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n/-!\n# Exact roots-multiset laws\n\nFor nonzero pinned CompPoly univariate polynomials `f, g` over a\nfield, the roots multiset of `f.toPoly` -- the exact root budget\nbehind Reed-Solomon agreement and list-decoding bounds -- satisfies:\nits card is at most `natDegree`; membership is exactly vanishing of\nthe pinned evaluation `f.eval`; roots add under multiplication;\nroots scale by `n` under the `n`-th power; and the card attains the\ndegree bound iff `f.toPoly` splits into linear factors.  No\nmultiplicity valuation, weighted degree, derivative, translation,\nspecialisation, monomial classification, reciprocal or series\ninversion appears.\n-/\n\nopen CompPoly CPolynomial\ntheorem result{F}[Field F][BEq F][LawfulBEq F](f g:CompPoly.CPolynomial F)(hf:f≠0)(hg:g≠0):f.toPoly.roots.card≤f.toPoly.natDegree∧(∀a,a∈f.toPoly.roots↔f.eval a=0)∧(f*g).toPoly.roots=f.toPoly.roots+g.toPoly.roots∧(∀n,(f^n).toPoly.roots=n•f.toPoly.roots)∧(f.toPoly.roots.card=f.toPoly.natDegree↔f.toPoly.Splits) := by\n  have hf0 : f.toPoly ≠ 0 := (toPoly_eq_zero_iff f).not.mpr hf\n  have hg0 : g.toPoly ≠ 0 := (toPoly_eq_zero_iff g).not.mpr hg\n  refine ⟨Polynomial.card_roots' _, ?_, ?_, ?_, ?_⟩\n  · intro a\n    rw [Polynomial.mem_roots hf0, eval_toPoly]\n    exact Iff.rfl\n  · rw [toPoly_mul]\n    exact Polynomial.roots_mul (mul_ne_zero hf0 hg0)\n  · intro n\n    rw [toPoly_pow]\n    exact Polynomial.roots_pow _ _\n  · exact Polynomial.splits_iff_card_roots.symm\n",
+  "theorem": "result",
+  "dependencies": []
+}
