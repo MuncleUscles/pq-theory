@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned NegHypergeom expectedDraws exact exhaustion frontier - fewer successes than requested draws the whole population",
+  "claim": "Exact exhaustion frontier for the pinned negative-hypergeometric expected-draws recursion NegHypergeom.expectedDraws M G r (VCVio@de1c84d6, import VCVio.OracleComp.Constructions.WithoutReplacement.Basic): when a population of M items holds G successes with G <= M but fewer successes than the r requested, G < r, sampling without replacement can never finish early and the expected number of draws is exactly the whole population, expectedDraws M G r = M. Upstream proves equality with the closed form r * (M + 1) / (G + 1) only in the finishing regime r <= G (expectedDraws_eq) and that closed form as an upper bound for all G <= M (expectedDraws_le), with no exact value in the exhaustion regime. The proof is by induction on M: both first-draw branches stay exhausted (a success leaves G - 1 < r successes still wanted, a failure leaves G < r + 1), the boundary cases G = 0 and G = M + 1 at the induction step have a zero branch coefficient, and the two branch coefficients sum to one. The downstream consumer is the coordinate-resampling cost bound NegHypergeom.expectedDraws_resample_le, consumed through ProbComp.lintegral_evalDist_length_drawUntil_le by the Summit T1 Fiat-Shamir forking / coordinate-wise rewinding extraction security definition: this theorem pins the exact expected cost when a challenge coordinate holds too few accepting values, where the resampling loop drains the coordinate instead of collecting the requested accepting values.",
+  "novelty": "First statement about NegHypergeom.expectedDraws on this ledger: dedup 2026-12-31 found zero pq-theory PR hits (open+closed) for NegHypergeom, expectedDraws, expectedDraws_eq_of_lt and the slug, and zero in the local novelty index for expectedDraws/neghypergeom. Upstream proves the closed form in the finishing regime r <= G and the closed-form upper bound for all G <= M, but states no exact value in the exhaustion regime G < r. The nearest records are the drawUntil support frontier and the coordinate-fork loss bounds, both distinguished in prior_art.",
+  "prior_art": [
+    {
+      "reference": "VCVio ToMathlib NegativeHypergeometric expectedDraws/expectedDraws_eq (pinned upstream)",
+      "relationship": "Defines the pinned recursion and proves the closed form r * (M + 1) / (G + 1) when r <= G <= M. Different regime: the finishing case, not exhaustion G < r."
+    },
+    {
+      "reference": "VCVio ToMathlib NegativeHypergeometric expectedDraws_le / expectedDraws_resample_le (pinned upstream)",
+      "relationship": "Downstream consumer: the closed form as an upper bound for all G <= M, in the coordinate-resampling shape. Different statement: an upper bound covering both regimes, not the exact exhaustion value M."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3050",
+      "relationship": "Closed drawUntil exact support frontier (terminal iff sub-permutation, exact count, last-accept or exhaustion). Different object: support of the sampling loop, not the expected-draws recursion value in the exhaustion regime."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3404",
+      "relationship": "Closed sharp two-coordinate fork loss bound. Different object: extractor loss over two coordinates, not the negative-hypergeometric expected cost of one coordinate with too few accepting values."
+    }
+  ],
+  "research_direction": "Summit T1 coordinate resampling: NegHypergeom expectedDraws exact exhaustion frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/ToMathlib/Probability/NegativeHypergeometric.lean",
+        "title": "Expected draws of a negative hypergeometric experiment",
+        "authors": [
+          "Devon Tuma"
+        ],
+        "relationship": "Defines the pinned NegHypergeom.expectedDraws recursion and proves expectedDraws_eq, expectedDraws_le and expectedDraws_resample_le, whose exhaustion regime G < r is evaluated exactly here.",
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Constructions/WithoutReplacement/Basic.lean",
+        "title": "Drawing without replacement until enough successes",
+        "authors": [
+          "Devon Tuma"
+        ],
+        "relationship": "Downstream consumer ProbComp.drawUntil with lintegral_evalDist_length_drawUntil_le: the expected length of the without-replacement loop is bounded through NegHypergeom.expectedDraws, including the exhaustion case evaluated here.",
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned VCVio/QuantumFoundations/CompPoly modules screened 2026-12-31 under the 2026-12-30 selection rule (real upstream protocol object, named downstream consumer, non-trivial obstacle); NegHypergeom.expectedDraws had zero dedup hits and its exhaustion regime is the exact-value gap between upstream expectedDraws_eq (r <= G) and expectedDraws_le (all G <= M)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/neghypergeom-expected-draws-exhaustion-exact.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against a same-shape expectedDraws recursion over a Rat wrapper (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms propext/Classical.choice/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact exhaustion evaluation for the pinned NegHypergeom.expectedDraws, Lean 4.36 proof by induction on the population with zero-coefficient boundary branches, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Evaluates the pinned NegHypergeom.expectedDraws recursion exactly only in the exhaustion regime G <= M and G < r; it proves no closed form in the finishing regime (upstream expectedDraws_eq), no drawUntil support characterization and no forking extraction bound by itself. Stub-verified locally against a same-shape recursion; the hosted verifier checks the real VCVio.OracleComp.Constructions.WithoutReplacement.Basic import."
+}
