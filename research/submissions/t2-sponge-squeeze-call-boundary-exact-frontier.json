@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: sponge squeezing permutation-call boundary exact frontier - k calls iff output in k-th rate block",
+  "claim": "For a sponge of rate r >= 1 squeezing l output units, where the first rate block is read from the post-absorb state and each further block costs one permutation call, Contribution.t2_sponge_squeeze_call_boundary_exact_frontier proves the exact call-count frontier: (1) squeezing costs exactly k permutation calls iff l = 0 and k = 0, or l lies in the k-th rate block ((k-1)*r, k*r]; (2) a full boundary length k*r still costs exactly k calls; (3) the first unit past a boundary, k*r + 1, costs exactly k + 1 calls, so it is the first output length forcing the (k+1)-st permutation call; (4) for positive output the last-block occupancy l - (calls-1)*r lies in [1, r]; and (5) call count is monotone in output length, and an increase by one occurs only by crossing a rate boundary k*r with l1 <= k*r < l2. Hence output lengths inside one rate block are indistinguishable by permutation-call count, and the exact query budget of a T2 sponge distinguisher squeezing l units at rate r (e.g. r = 1088 for SHAKE128, r = 1344 for SHAKE256, in bits) is the block index of l, with sharp thresholds at multiples of r.",
+  "novelty": "Track search 2026-12-31: new slug 0 PRs; 'sponge squeeze permutation calls rate boundary' 0; 'squeeze length permutation call count' 2, nearest #503 (closed) sharp support-test threshold for long squeezes and #704 (closed) QRPM state restoration for m-call chained squeeze, neither giving the rate-block call-count classification. Merged sponge cards cover absorb multiblock counts, pad10*1 block frontier, squeeze support thresholds and duplex advantages, but no card classifies squeezing permutation calls by output-length rate block with the boundary iff, first-unit-past-boundary jump, last-block occupancy range and boundary-crossing monotonicity in one statement. The root statement uses only naturals and one division definition, so its canonical size stays far below the checker limit that rejected the previous theta-chi Walsh package.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #503 (closed): sharp support-test threshold for long sponge squeezes",
+      "relationship": "Prices transcript support mass for long squeezes; it does not classify permutation-call count by output-length rate block or give the boundary thresholds proved here."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #704 (closed): bidirectional QRPM quantum state-restoration for m-call chained permutation squeeze",
+      "relationship": "Quantum state-restoration for a chained squeeze with a given call count m; the present result determines that call count exactly from output length and rate, with sharp block boundaries."
+    },
+    {
+      "reference": "research/submissions/sponge-absorb-multiblock-exact-frontier.json (credited)",
+      "relationship": "Absorbing-side multiblock frontier; the present result is the squeezing-side call frontier, including zero-output cost, last-block occupancy and boundary-crossing monotonicity."
+    },
+    {
+      "reference": "research/submissions/sponge-squeeze-support-threshold.json (credited)",
+      "relationship": "Support threshold for squeezed output; disjoint from the exact permutation-call budget classification by rate block proved here."
+    },
+    {
+      "reference": "FIPS 202 SHA-3 standard: sponge construction, rate and squeezing phase",
+      "relationship": "Defines the sponge rate and squeezing phase whose permutation-call count is classified exactly here; the standard states the construction but no call-count frontier."
+    }
+  ],
+  "research_direction": "T2 sponge distinguisher query budgets: exact squeezing permutation-call frontier by rate block",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Anti-duplicate search 2026-12-31 via GitHub search in MuncleUscles/pq-theory: new slug 0 PRs; 'sponge squeeze permutation calls rate boundary' 0; 'squeeze length permutation call count' 2 (#503 support-test threshold, #704 QRPM state restoration). Merged sponge submissions checked for absorb/pad/squeeze-support neighbours, distinguished in prior_art.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines the Keccak sponge rate and squeezing phase whose permutation-call frontier is proved here.",
+        "priority_evidence": "NIST FIPS 202, the sponge standard underlying the T2 ladder."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-sponge-squeeze-call-boundary-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t2-sponge-squeeze-call-boundary-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "contributions": "Original Lean proof of the exact sponge squeezing permutation-call frontier: k calls iff output length lies in the k-th rate block ((k-1)*r, k*r] (zero output costing none), boundary length k*r costing k, first unit past a boundary costing k+1, last-block occupancy in [1, r], and monotone call count increasing only across rate boundaries. Formalized for linlin116226-blip.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xB3e80F177f631a8776a5027E6Cf833612f9e445E"
+  },
+  "limitations": "The count is permutation calls during squeezing only, in units of the rate r (bits or bytes consistently); it does not count absorbing calls, does not model duplexing or capacity-side leakage, and by itself bounds no distinguisher advantage beyond the exact query budget it prices."
+}
