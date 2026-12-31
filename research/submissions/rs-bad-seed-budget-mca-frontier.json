@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact bad-seed budget for Reed-Solomon correlated agreement at agreement level k+1. Budget: over any field, seeds gamma whose batched word u + gamma v agrees with a degree-<k codeword on k+1 points, with no joint pair agreeing with u and v on any k+1 points, inject into the (k+1)-subsets of the n agreement points, because two distinct seeds hiding in the same agreement set extract a joint pair by subtracting their batched codewords and dividing by the seed difference; hence at most C(n,k+1) bad seeds. Sharpness: over the rationals at the superincreasing points 2^i, for u = x^(k+1) and v = x^k, the bad seeds are exactly the negatives of the (k+1)-subset sums: the batched polynomial x^(k+1) + gamma x^k drops to degree <k on a set S exactly when gamma cancels the next coefficient of the locator of S, subset sums of distinct powers of two are distinct by a superincreasing bound induction, and joint agreement is impossible since x^k is not within k+1 agreements of a degree-<k codeword. So C(n,k+1) bad seeds are attained and the budget is exact.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "RsBadSeedBudget.bad_seed_budget_mca_frontier. Summit T5, Johnson-regime correlated-agreement constants rung, bad-seed budget at agreement level k+1. Budget: over any field F, for words u, v on n agreement points, the set Gamma of bad seeds gamma - those whose batched word u + gamma v agrees with a degree-<k codeword on some k+1 points while no pair of degree-<k codewords agrees jointly with u and v on any k+1 points - satisfies |Gamma| <= C(n,k+1). The proof is an injection into (k+1)-subsets: two distinct bad seeds cannot hide in the same agreement set, since subtracting their batched codewords and dividing by the seed difference extracts a joint pair on that set. Sharpness: for 0<k and k+1<=n, over the rationals at points 2^i with u = x^(k+1) and v = x^k, the bad seeds are exactly the negatives of the (k+1)-subset sums -sum_{i in S} 2^i, a set of size exactly C(n,k+1): x^(k+1) + gamma x^k drops to degree <k on S iff gamma cancels the locator next coefficient, subset sums of distinct powers of two are distinct, and joint agreement is impossible. Hence a correlated-agreement verifier sampling seeds at agreement k+1 faces bad-seed error at most C(n,k+1)/|seed space|, and no smaller function of n and k bounds it; improving requires higher agreement or a larger seed space, not a sharper constant.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/rs-bad-seed-budget-mca-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/rs-bad-seed-budget-mca-frontier.json --lean under Policy v7. Select RsBadSeedBudget.bad_seed_budget_mca_frontier: at most C(n,k+1) bad seeds for correlated agreement at agreement level k+1 over any field, and C(n,k+1) is attained over the rationals by u = x^(k+1), v = x^k at points 2^i with bad seeds exactly the negative (k+1)-subset sums. Root uses only Mathlib declarations, no auxiliary definitions in the root statement."
+  },
+  "kind": "lemma",
+  "limitations": "Stated at agreement level exactly k+1, the first level above the dimension, for linear batching of two words; higher agreement levels, curve batching, and the Johnson-regime list-size bounds are not stated here. Sharpness is over the rationals, showing C(n,k+1) cannot be improved as a function of n and k alone; over a finite seed space the trivial cap by the seed-space size also applies. Joint agreement means a pair agreeing on a common (k+1)-set, matching the batched agreement level.",
+  "novelty": "Seed-MCA results classify which seeds or seed pairs force joint agreement on a common set, moving-set MCA classifies agreement-set overlap for two seeds, and Johnson list bounds count codewords near one word. Here the classified quantity is the total bad-seed budget over all seeds at agreement k+1: bad seeds inject into (k+1)-subsets because each bad seed hides in a distinct agreement set, giving |Gamma| <= C(n,k+1) over any field, and the bound is exact. The extremal instance u = x^(k+1), v = x^k at superincreasing points 2^i realizes every (k+1)-subset: its bad seeds are exactly the negative subset sums, distinct by superincreasingness, with the locator next coefficient as the cancellation mechanism. The consumer is any correlated-agreement or proximity-gap verifier sampling batching seeds: at agreement k+1 its seed error is at most C(n,k+1)/|seed space| and this constant is tight, so soundness must be bought with agreement level or seed-space size.",
+  "prior_art": [
+    {
+      "reference": "Summit T5: moving-set MCA overlap frontier (pq-theory PR 4676, credited) and quadratic-curve / extension-seed MCA seed frontiers (PRs 2951, 3148, credited)",
+      "relationship": "Seed-pair forcing and agreement-set overlap thresholds on a common or moving set. Here no seed pair is classified: the total number of bad seeds over all seeds is bounded by C(n,k+1) and shown exact."
+    },
+    {
+      "reference": "Summit T5: Johnson-regime list-size bounds (pq-theory PRs 1788, 1799, open)",
+      "relationship": "List size of codewords near a single received word in the Johnson regime. Here the counted objects are batching seeds for two words, not codewords, and the exact budget is binomial at agreement k+1."
+    },
+    {
+      "reference": "Summit T5: wedge-pinning agreement frontier (pq-theory PR 4833) and triangle-batching MCA frontier (PR 4759)",
+      "relationship": "Rank-one pinning by wedge minors and pair-sum batching topology. Here linear batching seeds are counted via agreement-set injection, with subset-sum sharpness; no minors or pair sums."
+    },
+    {
+      "reference": "ArkLib pinned stack for pq-theory Policy v7 (background)",
+      "relationship": "Background on Reed-Solomon proximity gaps and correlated agreement in the pinned library; the bad-seed budget is proved here from first principles over Mathlib."
+    }
+  ],
+  "problem": "pq-theory",
+  "provenance": {
+    "discovery_basis": "Searched pq-theory PRs via authenticated GitHub API 2026-12-31: bad seeds binomial 0, MCA error binomial 0, seed count correlated agreement 0, subset sum MCA 0, exceptional seeds choose 0 in title; nearest bad-seed budget PR 2498 (quadratic relation, budget 2(n-k+1)), curve MCA error PR 4227 (min(l(t+1),q)/q), Johnson list PRs 1788/1799, moving-set MCA PR 4676 credited, all distinguished by counted object and frontier quantity. Credited pq-theory slugs in local state: centre spectra, seed-curve MCA, extension-seed MCA, moving-set MCA. Bricks index grep for bad-seed/subset-sum: no hits.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Pinned background library for the pq-theory Policy v7 stack; no priority claimed for correlated agreement.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/tree/08dd9464aa25b80202f3877103676d59f24aa013",
+        "relationship": "Background on Reed-Solomon proximity gaps and correlated agreement; the exact bad-seed budget at agreement k+1 is proved here from first principles.",
+        "title": "ArkLib (pinned commit 08dd9464)"
+      }
+    ]
+  },
+  "research_direction": "T5 bad-seed budget MCA: at most C(n,k+1) bad seeds at agreement k+1, exact",
+  "schema_version": 3,
+  "title": "Summit T5: bad-seed budget exact - C(n,k+1) seeds batch without joint agreement at agreement k+1 (formal)"
+}
