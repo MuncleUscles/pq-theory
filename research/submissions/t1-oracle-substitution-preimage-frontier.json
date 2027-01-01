@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 oracle-substitution preimage frontier: exact epsilon mixture to 1/|Y|",
+  "claim": "Oracle-substitution preimage frontier on the T1 ladder (compressed-oracle QROM preimage rung T1.2), anchored to pinned Quantum.preimageSearchAdvantage and Quantum.parallelOracleRuntime (VCVio@27feb655). A parallel QROM program with round budget q and point budget Q searches for a preimage of target t under a uniform random function H:X->Y, but with probability epsilon its oracle is substituted by an arbitrary fixed function R independent of H, while success is still measured against H; a is the ordinary preimage advantage, j is the substituted-oracle success averaged over H, and s=(1-epsilon)a+epsilon j. (1) j equals the total execution mass under R divided by |Y| exactly, for every R, program and guess: a substituted oracle carries no information about H. (2) At epsilon=1 with lossless execution and unit input trace, s=1/|Y| exactly, independent of q, Q and R. (3) For 0<=epsilon<=1, s<=min 1 (((1-epsilon)(1+2 sqrt(qQ))^2+epsilon)/|Y|): substitution interpolates the Grover bound linearly toward guessing. (4) If 0<epsilon<=1 and a>1/|Y| then s<a strictly. (5) Width-k form s<=min 1 (((1-epsilon)(1+2q sqrt k)^2+epsilon)/|Y|). (6) At zero point budget s=1/|Y| for every epsilon: substitution is invisible without queries.",
+  "novelty": "Pinned VCVio proves preimage search only when the queried oracle is the same uniform function that verifies the guess. Credited and open neighbours are uniform-oracle preimage, second-preimage, multi-target and classical-batch variants. None states the substituted-oracle value: when the queried function R is independent of the verifying H, success averaged over H is exactly the execution mass divided by |Y| for every R, program, guess and budget, so epsilon-substitution interpolates the Grover bound linearly to the guessing value 1/|Y|, with strict decay whenever the ordinary advantage exceeds guessing and exact invisibility at zero queries. The obstacle is the leafwise independence identity: summing the success indicator over all H gives exactly |X->Y|/|Y| at every leaf, regardless of how the program used R.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.preimageSearchAdvantage, preimageSearchAdvantage_le_of_isPointBound, preimageSearchAdvantage_eq_of_isPointBound_zero_of_lossless (VCVio@27feb655)",
+      "relationship": "Anchors and proof infrastructure: uniform-oracle preimage advantage and its Grover bound. Upstream never states substituted-oracle success, its exact mass/|Y| value, or epsilon interpolation."
+    },
+    {
+      "reference": "pq-theory a2-qrom-preimage-bound and qrom-preimage-grover-tightness (credited)",
+      "relationship": "Uniform oracle queried and verified. This bundle substitutes an independent fixed oracle with probability epsilon; deleting the Grover formula leaves the exact independence identity and endpoints."
+    },
+    {
+      "reference": "pq-theory t1-qrom-relational-preimage-tightness and qrom-preimage-first-marginal-bound (credited)",
+      "relationship": "Relational/marginal uniform preimage games. No oracle substitution or independence-from-verifying-function term is stated there."
+    },
+    {
+      "reference": "pq-theory shared-table classical batches followed by parallel quantum queries (closed #3394)",
+      "relationship": "Classical batches share the same table as later quantum queries. Here the queried function is independent of the verifying function, the opposite correlation regime, with exact value mass/|Y|."
+    }
+  ],
+  "research_direction": "T1.2 QROM preimage: oracle-substitution epsilon frontier, exact 1/|Y| endpoint",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM"
+        ],
+        "priority_evidence": "Wave-2 Policy v7 pin VCVio@27feb655 predates this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.preimageSearchAdvantage and Quantum.parallelOracleRuntime are the anchors; the oracle-substitution frontier is new.",
+        "title": "VCVio Quantum Oracle ParallelPreimage at 27feb655"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-01: credited slugs (354+405) grep substitut/corrupt/poison/resampl: only RS resampling seed budget, no oracle-substitution hit; preimage neighbours are uniform-oracle bounds. Bricks pq-theory 71 titles (2026-12-11, stale disclosed): substitut/corrupt/poison/resampl 0, preimage 3 uniform rung titles. GitHub pq-theory PR search: oracle substitution 4 unrelated, substituted oracle 3 unrelated, poisoned oracle 0, corrupted oracle 2 RS, oracle corruption 3 unrelated, resampled oracle 1 XMSS, preimageSearchAdvantage 4 uniform (disclosed). Ladder T1.2 QROM preimage rung; claim has preimageSearchAdvantage/parallelOracleRuntime oracle term. pnp-tools-569772d check syntax-pass: est 1590B, evidence 15521/65536, source 11076B, bundle 11431B, reachableDefinitions []. Canonical 17064B (Lean meta replicating export.py semantics render, ownConsts 0), statementNodes 2048, proof distinct subterms union 8678, totalDeclNodesNoSharing 231299 (result value 106010 + indep_eq value 125289). 6 parts, triviality manual 0/6, automation expected 0/6. Assembled lean --trust=0 verified, axioms propext/Classical.choice/Quot.sound, source zero imports, no match/if-let/self-def in statement. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-oracle-substitution-preimage-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t1-oracle-substitution-preimage-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the oracle-substitution preimage frontier: exact substituted-oracle success mass/|Y| for arbitrary substituted function, exact epsilon=1 endpoint 1/|Y|, epsilon-interpolated Grover bound, strict decay, width form and zero-query invisibility, for pinned VCVio. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "Substitution is all-or-nothing per execution with probability epsilon and the substituted function R is fixed independently of H; per-query corruption and adaptive or H-dependent substitution are not covered. The epsilon-interpolated bound is an upper bound, exact at epsilon=1 and at zero point budget. Parallel (batch) QROM programs only."
+}
