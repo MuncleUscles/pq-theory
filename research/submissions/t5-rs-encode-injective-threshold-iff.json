@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon encode is injective iff deg <= m, with explicit locator kernel message above threshold",
+  "claim": "Contribution.rs_encode_injective_threshold_iff is an exact threshold characterisation over pinned ArkLib@08dd9464 ReedSolomon.encode (import ArkLib.Data.CodingTheory.ReedSolomon), with no self-defined declaration in the root statement. For a field F, a domain of m distinct evaluation points and coefficient messages of length deg, the encoder msg |-> ReedSolomon.encode msg domain is injective if and only if deg <= m; and above the threshold the failure is explicit: when m < deg, the coefficient vector of the domain locator polynomial prod i, (X - C (domain i)) is a nonzero message encoding to the zero word, so every message collides with its translate by that vector. The proof determines a message polynomial of degree below deg <= m from its values on the domain in one direction, and constructs the locator kernel message, monic of natDegree exactly m with leading coefficient at index m, in the other. Upstream states only that encoded words lie in ReedSolomon.code domain deg (ReedSolomon.encode_mem_ReedSolomon_code); the exact threshold with its explicit collision witness is what an encoder or message-recovery consumer cites to know precisely when distinct messages can share a codeword.",
+  "novelty": "Search 2026-12-31 in MuncleUscles/pq-theory: zero PRs in any state mention rs_encode, and the encode-injective-threshold hits are T1 Schnorr encoding frontiers and CompPoly encoder results, not the ArkLib ReedSolomon.encode threshold. Nearest neighbours disclosed: open #4796 is the CompPoly encode subset-projection surjectivity iff, and closed #1335 is the CompPoly encode agreement spectrum; neither states injectivity of ArkLib ReedSolomon.encode as deg <= m nor the explicit locator-coefficient kernel message. Live bricks generated 2026-12-31T06:59:54Z (7525 bricks) contain no rs_encode or encode-injective entry; polynomialOfCoeffs appears in 20 bricks and ReedSolomon.encode in one (a cubic-centre agreement statement at deg 2), none stating this threshold. No local credited slug mentions encode injectivity.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.encode and ReedSolomon.encode_mem_ReedSolomon_code (ArkLib/Data/CodingTheory/ReedSolomon.lean); polynomialOfCoeffs (ArkLib/Data/Polynomial/Interface.lean)",
+      "relationship": "Pinned input: encode evaluates the coefficient polynomial of a message on the domain, and encoded words lie in ReedSolomon.code domain deg. This submission determines exactly when that encoder is injective and exhibits the explicit kernel message above the threshold, which upstream does not state."
+    },
+    {
+      "reference": "pq-theory open PR #4796, CompPoly Reed-Solomon encode subset-projection surjective iff |s| <= k",
+      "relationship": "Nearest encoder neighbour, disclosed: a different encoder (CompPoly) and a surjectivity statement for subset projections. It does not state ArkLib ReedSolomon.encode injectivity as deg <= m nor the locator-coefficient collision witness."
+    },
+    {
+      "reference": "pq-theory closed PR #1335, CompPoly ReedSolomon encode agreement spectrum frontier",
+      "relationship": "Related encoder agreement counting in the CompPoly presentation. This submission is the exact injectivity threshold of the ArkLib encoder with an explicit nonzero kernel message, not an agreement spectrum."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon encoder injectivity threshold and explicit message collisions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-31: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs in any state for rs_encode; encode-injective-threshold hits are T1 Schnorr and CompPoly encoder results, with nearest neighbours open #4796 (CompPoly encode subset-projection) and closed #1335 (CompPoly encode agreement spectrum) disclosed in novelty and prior_art. Live bricks ethpq.org/bricks.json generated 2026-12-31T06:59:54.334Z (7525 bricks) contain no rs_encode or encode-injective entry; polynomialOfCoeffs appears in 20 bricks, ReedSolomon.encode in one cubic-centre brick, none stating this threshold. Local credited slugs contain no encode-injectivity entry. Anchor signatures read from pinned ArkLib@08dd9464 source via the GitHub contents API: ReedSolomon.encode takes msg and domain explicitly with deg/m implicit over a semiring with DecidableEq; polynomialOfCoeffs is root-namespace with coeff and degree lemmas as used. Local anchor-stub check with the real upstream polynomialOfCoeffs and encode definitions (not collapsed): lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only, pp.all rendering about 8.2KB."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-encode-injective-threshold-iff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-encode-injective-threshold-iff.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and proved in Lean 4.36.0 the exact injectivity threshold of ArkLib ReedSolomon.encode: injective iff deg <= m, with the explicit nonzero locator-coefficient kernel message when m < deg. The proof combines determination of a degree-below-deg message polynomial from its m domain values with the monic locator polynomial of natDegree exactly m whose coefficients form the collision witness."
+  },
+  "limitations": "The characterisation is exact for every deg and m over every field, including deg = 0 and m = 0; it does not by itself bound list sizes, agreement or decoding radii, and the kernel witness is the single locator-coefficient message rather than a basis of the whole kernel when deg exceeds m + 1. The interface fixed here is the threshold itself: message recovery from an encoded word is possible exactly in the deg <= m regime, and above it the displayed nonzero message is an explicit collision for every message."
+}
