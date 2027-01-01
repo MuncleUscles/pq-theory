@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: encrypt-then-MAC CCA advantage is exactly one when the MAC always verifies",
+  "claim": "Exact necessity of MAC unforgeability in the pinned encrypt-then-MAC construction. The pinned module VCVio.Schemes.EncryptThenMac (VCVio@27feb655) proves EncryptThenMac.IND_CCA_Advantage_le: the IND-CCA advantage against EncryptThenMac.scheme enc mac is at most the IND-CPA advantage of a reduction plus strong-unforgeability terms for the MAC, so a secure MAC is sufficient together with CPA security. Selected theorem Contribution.t1_etm_always_verify_cca_one_exact proves the complementary exact boundary: if mac.verify accepts every tag (mac.verify km c t = pure true for all km, c, t), the tag space has two distinct values t0 and t1, enc is perfectly correct in distribution (encrypt then decrypt is equal in distribution to pure (some m) for every key and message), and m0 and m1 are distinct messages with equal leakage, then the explicit one-challenge one-decryption-query adversary attains IND-CCA advantage exactly 1 against EncryptThenMac.scheme enc mac, for every leak function. The adversary asks the left-or-right challenge (m0, m1), receives (c, t), and queries decryption of the fresh pair (c, t') where t' is t1 if t = t0 and t0 otherwise, so (c, t') is never the logged challenge ciphertext; because verification always accepts, decryption returns the hidden-bit message, and the guess decide (m? = some m1) is correct in both worlds: the fixed-bit experiments output true with probabilities exactly 1 and 0. Hence no CCA security at all remains when the MAC verification predicate is vacuous, however good enc is: the strong-unforgeability terms in the pinned bound cannot be removed in general, and the advantage attains its maximum value 1, not merely a positive lower bound.",
+  "novelty": "Searched fresh on 2027-01-01: GitHub search over pq-theory PR titles and bodies for EncryptThenMac, encrypt-then-mac, IND_CCA_Advantage_le and ccaReduction all return zero hits, and the local ledger slugs, bricks snapshot and open/closed PR lists likewise have zero hits for these pinned symbols. Neighbouring families screened and rejected this round include the occupied universal-hash AU/AXU frontier (closed #4743 and #2470, including AU separation), the banned advantage-identity shapes (IND-CCA one-time IND-CPA and entropy-smoothing merit-rejected, EUF-NMA/EUF-CMA identity and hash-and-MAC bound tightness already in flight), Sigma, SM-DT tweakable, signing-view and DEM winning-frontier templates, prf-zero, cocdh transport and domain-structure shapes. New here is the exact maximum CCA advantage of the pinned encrypt-then-MAC scheme under a vacuous MAC verification predicate, with both fixed-bit experiment probabilities computed exactly as 1 and 0, showing the MAC term in the pinned CCA bound is necessary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Schemes/EncryptThenMac.lean",
+      "relationship": "Pinned EncryptThenMac.scheme and IND_CCA_Advantage_le, the CCA bound in terms of a CPA reduction and MAC strong-unforgeability forgers. The module proves only sufficiency (secure MAC plus CPA-secure enc gives CCA security); the exact necessity boundary proved here is that a vacuous verification predicate drives the advantage to its maximum 1 for the explicit fresh-tag decryption adversary, for every perfectly correct enc."
+    }
+  ],
+  "research_direction": "Summit T1 authenticated encryption: exact necessity of the MAC in encrypt-then-MAC CCA security",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Schemes/EncryptThenMac.lean",
+        "title": "VCVio encrypt-then-MAC pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned encrypt-then-MAC construction and its IND-CCA advantage bound; the root theorem imports this module and proves the advantage is exactly one when MAC verification always accepts.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2027-01-01: GitHub search over pq-theory PR titles and bodies (EncryptThenMac, encrypt-then-mac, IND_CCA_Advantage_le, ccaReduction, theorem name and slug all 0 hits), local ledger slugs, bricks snapshot and open/closed PR lists (0 hits for these symbols). The pinned EncryptThenMac module proved the CCA sufficiency bound but no necessity or exact-advantage boundary; screened neighbours in the occupied universal-hash, banned advantage-identity, Sigma, tweakable, winning-frontier, prf-zero and domain-structure families were rejected as occupied, banned or merit-rejected."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-encrypt-then-mac-always-verify-cca-advantage-one-exact.json",
+    "reproduce": "pnp check research/submissions/t1-encrypt-then-mac-always-verify-cca-advantage-one-exact.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 569772d0). Selected theorem Contribution.t1_etm_always_verify_cca_one_exact, imports [VCVio.Schemes.EncryptThenMac]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned EncryptThenMac module and its pinned import closure (VCVio@27feb655 over Mathlib fc4f59e5 oleans); axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact IND-CCA advantage one for the pinned encrypt-then-MAC scheme when MAC verification accepts every tag, the tag space has two distinct values, enc is perfectly correct in distribution, and the two challenge messages are distinct with equal leakage. No claim is made about intermediate MAC weakness, about CPA security of enc, or about any concrete scheme: the always-verify predicate is the extreme endpoint, which is exactly what makes the advantage attain its maximum and shows the MAC unforgeability term in the pinned bound is necessary in general."
+}
