@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Terminal-cache collision-freedom, accepted-attempt agreement, and equal-root uniqueness for EndgameInvariant",
+  "claim": "For any Merkle multi-extractability transcript satisfying EndgameInvariant with terminalCache and checkpoint cache map cacheAt: (1) proves global terminal-cache collision-freedom rules out HasCheckpointCacheCollision across all recorded checkpoints via cache monotonicity; (2) proves absence of both checkpoint cache collisions and fresh checkpoint targets rules out all three branches of AnyCheckpointExtractionDisagreement; (3) proves absence of terminal collisions and fresh targets rules out public OpeningOrEqualRootDisagreement AND guarantees every accepted recorded attempt satisfies a.2.checkpoint.extractedOpening model.view a.2.opening = a.2.opening.map some; (4) proves any two recorded checkpoints with equal roots extract identical trees; and (5) establishes ResponseInjectiveOn checkpoint.cumulativeLog for every recorded checkpoint under terminal-cache collision-freedom.",
+  "novelty": "VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Endgame requires per-checkpoint collision-freedom and states only positive failure-implies-bad implications. This lifts collision-freedom to the single terminal cache via monotonicity, proves universal accepted-attempt opening agreement by induction over attempt lists, derives equal-root tree uniqueness, and closes both strong and public contrapositive soundness.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Endgame.lean",
+      "relationship": "States failure_implies_checkpointCollision_or_freshTarget requiring per-checkpoint collision-freedom; this lifts it to the single terminal cache, proves accepted-attempt agreement, and derives equal-root tree uniqueness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting Endgame."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Multi-checkpoint Merkle extractability endgame reduction (Summit T1)."
+    }
+  ],
+  "research_direction": "Summit T1 deterministic terminal-cache soundness closure for multi-extractability (VCVio.Endgame).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Endgame.lean",
+        "title": "VCVio Endgame.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines EndgameInvariant, HasCheckpointCacheCollision, HasFreshCheckpointTarget, and failure_implies_checkpointCollision_or_freshTarget.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Propagates CacheHasCollision backward along invariant.cache_mono, proves universal accepted-attempt agreement by list induction in all_attempts_agree_of_no_bad, derives equal-root uniqueness from not_equalRootExtractionDisagreement, and chains with failure_implies_checkpointCollision_or_freshTarget."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/endgame-terminal-cache-soundness-and-no-bad-event-closure.json",
+    "reproduce": "open-agent check research/submissions/endgame-terminal-cache-soundness-and-no-bad-event-closure.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4a07Ab8c3aC2422b0C9d2b05ec9a73A66e206F72",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtEndgameNoBad.result with zero candidate-defined constants in its public statement and private lemmas no_failure_of_no_collision_and_no_fresh, no_collision_of_terminal_no_collision, failure_implies_fresh_of_terminal_no_collision, all_attempts_agree_of_no_bad, no_public_failure_of_no_bad, and equal_root_unique_tree."
+  },
+  "limitations": "Operates deterministically on a fixed transcript; combining with probabilistic bounds on CacheHasCollision and HasFreshCheckpointTarget yields the game's soundness error."
+}
