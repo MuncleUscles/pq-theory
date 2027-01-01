@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio SHA-512 state serialization exact fiber and image, family truncation and variant prefixes (formal)",
+  "claim": "Proves T1Sha512StateSerialization.result over pinned VCVio@27feb655, importing only VCVio.Algorithms.Sha2, the FIPS 205 SLH-DSA SHA2 engine. (1) Exact fiber: stateBytes64 st = stateBytes64 st' iff the first eight chaining words agree at every index below 8, so words past the eighth are ignored and missing words read as zero. (2) Exact image: every 64-byte string is stateBytes64 of an eight-word state. (3) Truncation: for outLen at most 64, sha512Family initial outLen msg is exactly the outLen-byte prefix (extract 0 outLen) of the 64-byte family output at the same initial state, with size exactly outLen. (4) Saturation: for outLen at least 64 the family output equals the 64-byte output, size exactly 64. (5) The SHA-384, SHA-512/224 and SHA-512/256 variants are exactly the 48/28/32-byte prefixes of the 64-byte family output at their own initial values iv384, iv512Trunc224 and iv512Trunc256. No self-defined constant occurs in the statement; helper lemmas are private.",
+  "novelty": "Declaration-name search over all pq-theory PRs (open and closed) returns zero hits for stateBytes64, sha512Family and u64be, the bricks index contains none of those names, and no credited slug mentions sha512, statebytes or serialization. Upstream proves only the output sizes of the variants and of stateBytes64; it never characterises when two chaining states serialize equally, which byte strings arise, or that truncated family outputs are prefixes of one 64-byte output. The fiber statement is sharp in both directions: agreement below index 8 is necessary (each word is recovered byte by byte from its eight serialized bytes) and sufficient (later words never reach the serialization).",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms/Sha2.lean, u64be, stateBytes64, stateBytes64_size, sha512Family, sha384, sha512Trunc224, sha512Trunc256 at pinned commit 27feb655",
+      "relationship": "Upstream defines the big-endian word serialization, the eight-word state serialization and the truncated family, and proves only size facts (stateBytes64_size and the variant digest sizes). It does not prove the fiber iff, the image characterisation, truncation-as-prefix, saturation past 64 bytes, or the variant prefix identities; those are this record."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2819, exact checked-domain dichotomy of pinned VCVio SHA-256/SHA-512 length guards (closed, never judged)",
+      "relationship": "That record concerned the checked input-length guards sha256Checked/sha512Checked. This record is about the state serialization and output truncation of sha512Family, disjoint declarations and statements."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2506, VCVio SHA-256 exact frontier: padding regions and family truncation (closed at preflight, never judged)",
+      "relationship": "That record targeted the SHA-256 padding and sha256Family. This record is the SHA-512 engine: stateBytes64 fiber/image and sha512Family truncation/saturation with its three truncated variants, none of which that record states."
+    }
+  ],
+  "research_direction": "T1 SLH-DSA SHA2 engine: exact serialization, truncation and variant-prefix semantics of pinned VCVio SHA-512.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned Sha2 module for serialization facts upstream assumes but never states, then searched credited slugs (1334, untruncated research tree), the bricks index and all pq-theory PRs by declaration name: stateBytes64, sha512Family and u64be have zero hits in every source."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sha512-state-serialization-exact-fiber-frontier.json",
+    "reproduce": "Formal Lean 4.36.0 over pinned VCVio@27feb655, importing only VCVio.Algorithms.Sha2. The proof was compiled locally in assembled form against a faithful stub of the pinned definitions (same u64be/stateBytes64/sha512Family bodies and signatures) with the core Lean 4.36.0 toolchain under --trust=0: exit 0, and #print axioms T1Sha512StateSerialization.result gives [propext, Classical.choice, Quot.sound]; no sorry, native_decide, bv_decide or omega. Revision after a checker resource stop on the first submission: the statement is unchanged, but the proof avoids large arithmetic decision procedures entirely - base-256 digit injectivity and byte extraction are proved by induction (digits_inj, pack_digit) with explicit Nat lemmas, reducing the total proof-term size from about 210M expression nodes to about 254k. Every root component was tested against rfl/decide/omega/simp and none closes (triviality 0/5)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact fiber/image of pinned VCVio SHA-512 state serialization, family truncation/saturation and variant prefixes, formalized for pangjia351; no theorem of another record is used."
+  },
+  "limitations": "This characterises serialization and output truncation of the pinned SHA-512 family only: it does not prove collision resistance, preimage bounds or any QROM advantage, and the variant prefixes are at each variant's own initial value, not prefixes of SHA-512 itself."
+}
