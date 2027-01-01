@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib multilinearIndex half-split exact frontier: value, endpoint and inverse quotient/remainder iffs (formal)",
+  "claim": "Contribution.result proves, over the pinned ArkLib CoreDefinitions.multilinearIndex (ArkLib/Data/CodingTheory/ProximityGenerator/MultilinearBasic.lean) at ArkLib@08dd9464, for every t : Nat and every p : Fin 2 x Fin (2^t): (multilinearIndex t p).val = p.2.val + 2^t * p.1.val; (multilinearIndex t p).val < 2^t iff p.1.val = 0; 2^t <= (multilinearIndex t p).val iff p.1.val = 1; (multilinearIndex t p).val = 0 iff p.1.val = 0 and p.2.val = 0; (multilinearIndex t p).val = 2^(t+1) - 1 iff p.1.val = 1 and p.2.val = 2^t - 1; and for every j : Fin (2^(t+1)), ((multilinearIndex t).symm j).1.val = j.val / 2^t and ((multilinearIndex t).symm j).2.val = j.val % 2^t.",
+  "novelty": "New exact frontier for the pinned ArkLib CoreDefinitions.multilinearIndex at ArkLib@08dd9464: upstream MultilinearBasic.lean defines multilinearIndex t as finProdFinEquiv.trans (finCongr (by omega)), flattening the outer binary coordinate and the remaining monomial coordinates so the constant half precedes the variable half, and uses only its symm to reindex multilinearGenerator. It never states the value of the flattened index, which half an index lands in, when the endpoints 0 and 2^(t+1)-1 are attained, or how the inverse splits an index into quotient and remainder modulo 2^t. This package proves exactly that frontier: value p.2.val + 2^t * p.1.val, below 2^t iff the outer coordinate is 0, at-or-above 2^t iff it is 1, endpoint iffs, and inverse components exactly j.val / 2^t and j.val % 2^t. Dedup 2027-01-01 body+title all history: multilinearIndex, MultilinearBasic and the slug all total 0 outside this PR.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/MultilinearBasic.lean",
+      "relationship": "Upstream defines multilinearIndex and uses only (multilinearIndex t).symm inside multilinearGenerator; no value, half-split, endpoint or inverse classification of the index itself. This package proves that complementary exact frontier."
+    },
+    {
+      "reference": "https://github.com/leanprover-community/mathlib4/blob/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Logic/Equiv/Fin/Basic.lean",
+      "relationship": "Mathlib finProdFinEquiv (toFun x := ⟨x.2 + n * x.1, _⟩) is the generic flattening equivalence multilinearIndex specializes at m = 2, n = 2^t composed with finCongr; the generic file states no binary half-split, endpoint or quotient/remainder classification at powers of two."
+    }
+  ],
+  "research_direction": "Proximity generators: pinned ArkLib CoreDefinitions.multilinearIndex constant/variable half-split exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464/ArkLib/Data/CodingTheory/ProximityGenerator/MultilinearBasic.lean",
+        "title": "Pinned ArkLib ProximityGenerator MultilinearBasic source at ArkLib@08dd9464",
+        "relationship": "Pinned declaration CoreDefinitions.multilinearIndex proved about in the root statement.",
+        "priority_evidence": "Upstream MultilinearBasic.lean uses multilinearIndex only through its symm inside multilinearGenerator; no value, half-split, endpoint or inverse classification of the index itself appears in the file; see prior_art.",
+        "authors": [
+          "ArkLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "All-history GitHub search MuncleUscles/pq-theory 2027-01-01 (title and body, no in:title restriction): multilinearIndex total 0; MultilinearBasic total 0; slug arklib-multilinearindex-half-split-exact-frontier total 0. Pinned source ArkLib/Data/CodingTheory/ProximityGenerator/MultilinearBasic.lean at ArkLib@08dd9464 defines multilinearIndex t := finProdFinEquiv.trans (finCongr (by omega)) and uses only its symm inside multilinearGenerator; no value formula, half-split, endpoint or inverse classification of the index itself appears in the file. Policy pins: protocol 569772d0, policy sha256 35337bf53ade, libraries ArkLib@08dd9464/VCVio@27feb655/CompPoly@ab99722d, Mathlib fc4f59e5."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-multilinearindex-half-split-exact-frontier.json",
+    "reproduce": "Fetch ArkLib/Data/CodingTheory/ProximityGenerator/MultilinearBasic.lean at ArkLib@08dd9464, take multilinearIndex with its value formula p.2.val + 2^t * p.1.val (finProdFinEquiv toFun at Mathlib fc4f59e5, finCongr value-preserving) as stub.lean over a core Equiv shim replicating only Equiv.apply_symm_apply and Equiv.symm_apply_apply, concatenate the proof source inside namespace Contribution, and run Lean 4.36.0 lean --trust=0; it exits 0 with no warnings and axioms propext, Classical.choice and Quot.sound only. The submitted bundle instead imports the real ArkLib.Data.CodingTheory.ProximityGenerator.MultilinearBasic module."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x464867f43958BD60A52A3B0CE5021A057bb08AA1",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Seven exact clauses over the pinned ArkLib CoreDefinitions.multilinearIndex with no self-made definitions in the root: the value formula p.2.val + 2^t * p.1.val, the constant-half/variable-half split iffs, the zero and maximum endpoint iffs, and the inverse components exactly j.val / 2^t and j.val % 2^t."
+  },
+  "limitations": "Scope is exactly the pinned CoreDefinitions.multilinearIndex at ArkLib@08dd9464 for arbitrary t : Nat: its value formula, constant-half/variable-half split iffs, zero and maximum endpoint iffs, and inverse component classification by division and remainder modulo 2^t, as stated in the claim. No claim is made about multilinearGenerator, multilinearBatchGenerator, tensor generators, monomial bases, MCA error, or any generator security property."
+}
