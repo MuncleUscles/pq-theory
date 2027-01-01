@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: Parallel-QROM (MAXDEPTH) Fujisaki-Okamoto (FO^perp) IND-CCA Security, Unconditional OTP Ceiling, and Parallel-Grover Tightness",
+  "claim": "Proves universal adaptive variable-width Parallel-QROM (`MAXDEPTH`) Fujisaki-Okamoto (`FO^perp`) implicit-rejection `IND-CCA` security with unbounded adaptive classical decapsulation queries, a tight `IND-CPA -> IND-CCA` query-weight decomposition, an unconditional keyed-OTP passive `FO^perp` Parallel-QROM ceiling, and a matching constructive `(2d+1)`-round `((2d+1)w)`-point quantum parallel-Grover lower bound in VCVio@27feb655 / QuantumFoundations@5ecbeec2 (theorem `ParallelQromFujisakiOkamotoTight.result`, `0` self-definitions in the statement, `baselineOnlyStatement: true`, `dependencies: []`): (1) Universal Parallel-QROM (`MAXDEPTH`) `FO^perp` Implicit-Rejection `IND-CCA` Security: for any finite `[Nonempty M]`, `[AddCommGroup R]`, `C`, `[AddCommGroup K]`, over the multi-oracle specification `foSpec` (adaptive variable-width parallel quantum `G : M -> R` and `H : M x C -> K` with budgets `(dG, QG, dH, QH)` plus unbounded adaptive classical decapsulation `Dec`), and any PKE `(Enc, Dec)` with per-message decryption-failure count `<= mBad < |R|` (`delta = mBad / |R|`): `|real - rand| <= delta + 8 * (sqrt ((dG + dH) * (QG + QH) * delta) + sqrt ((dG + dH) * simGood))` (with zero `q_Dec` depth penalty, specializing at `mBad = 0` to `8 * sqrt ((dG + dH) * simGood)`), together with the tight `IND-CPA -> IND-CCA` query-weight decomposition `simGood <= |simGood - simIndep| + (QG + QH) / |M|` (zero `Q`-loss on the `IND-CPA` term); (2) Unconditional Passive (`q_D = 0`) Keyed-OTP `FO^perp` Ceiling: for `C = M`, `[AddCommGroup M]`, `Enc_sk(m, r) = m + sk`, `Dec_sk(c) = some (c - sk)`, every passive Parallel-QROM adversary with budgets `(dG, QG, dH, QH)` satisfies `|avg_sk (real - rand)| <= 4 * sqrt ((dG + dH) * (QG + QH) / |M|)`; (3) Constructive Quantum Parallel-Grover `FO^perp` OTP Tightness: for every `w >= 1`, `d : ℕ` with `D2 = 2d + 1`, `W2 = D2^2 * w`, `4 * W2 <= |M|`, and `144 * |M| <= |K|`, there exists an explicit `(2d + 1)`-round, `((2d + 1) * w)`-point passive quantum `foSpec` program (covering both `d = 0` 1-round width-`w` classical and all `d >= 1` multi-round parallel-Grover regimes) achieving average keyed-OTP `FO^perp` advantage `>= (2d + 1)^2 * w / (16 * |M|)`, matching the `Theta(D * Q / |M|)` parallel-QROM frontier.",
+  "novelty": "First machine-checked Parallel-QROM (`MAXDEPTH`) Fujisaki-Okamoto (`FO^perp`) implicit-rejection `IND-CCA` security theorem with unbounded adaptive classical decapsulation queries, tight `IND-CPA -> IND-CCA` query-weight decomposition, unconditional keyed-OTP passive ceiling, and matching constructive `(2d+1)`-round `((2d+1)w)`-point parallel-Grover `FO^perp` lower bound in VCVio. Prior `pq-theory` PRs covered relational preimage search (`#2488`), single-round Sigma Fiat-Shamir (`#3103`), multi-input rewinding (`#3771`), and multi-round RBR Fiat-Shamir (`#3868`), with no prior formalization of Fujisaki-Okamoto `FO^perp` `IND-CCA` or multi-oracle quantum+classical hybrid runtimes. New proof steps: (i) a port-filtered quantum hybrid bound (`portQueryWeight`, `rpow_inv_two_port_outcomeLawWith_le`) charging only quantum `(G, H)` ports (`dG + dH`) while incurring zero depth cost on arbitrary classical decapsulation queries; (ii) a two-hop `MAXDEPTH` `FO^perp` reduction combining bad-randomness patching (`patchAvoid`), the exact JZCWM18 `(H, Hrej)` involution (`swapFO`), and secret-key-free punctured decapsulation simulation (`hSim`, `decSim`) to decouple `delta`-failure error from simulated query weight `simGood` with zero `Q`-loss on the `IND-CPA` term; (iii) a port-filtered decapsulation-independence proof yielding the unconditional `4 * sqrt ((dG+dH)(QG+QH)/|M|)` OTP ceiling, paired with an `H`-port embedding (`embedHMap`) lifting multi-slot compute-phase-uncompute parallel-Grover dynamics into `foSpec` to prove matching `Theta(D * Q / |M|)` tightness.",
+  "prior_art": [
+    {
+      "reference": "D. Hofheinz, K. Hovelmanns, E. Kiltz (TCC 2017, 'A Modular Analysis of the Fujisaki-Okamoto Transformation' / HHK17)",
+      "relationship": "Introduces the modular `FO^perp` implicit-rejection KEM framework and classical/QROM reductions. This PR formalizes the full `FO^perp` implicit-rejection `IND-CCA` reduction in adaptive variable-width Parallel-QROM (`MAXDEPTH`) with unbounded classical decapsulation queries and matching parallel-Grover tightness."
+    },
+    {
+      "reference": "H. Jiang, Z. Zhang, L. Chen, H. Wang, Z. Ma (CRYPTO 2018, 'IND-CCA-Secure Key Encapsulation Mechanism in the Quantum Random Oracle Model, Revisited' / JZCWM18); N. Bindel et al. (TCC 2019 / BHHHP19)",
+      "relationship": "Proves sequential-QROM `FO^perp` `IND-CCA` via the `(H, Hrej)` swap involution and O2H/punctured decapsulation simulation on paper. This PR lifts the JZCWM18 swap and punctured simulation to adaptive variable-width Parallel-QROM (`MAXDEPTH`) in VCVio with zero `q_Dec` depth penalty, tight `IND-CPA -> IND-CCA` query-weight decomposition, and constructive `FO^perp` parallel-Grover lower bounds."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#2488 (parallel-QROM search/preimage) and MuncleUscles/pq-theory#3868 (multi-round RBR Fiat-Shamir in MAXDEPTH)",
+      "relationship": "Complementary `pq-theory` results in VCVio: `#2488` and `#3868` treat single-oracle search/Fiat-Shamir, whereas this PR develops the multi-oracle port-filtered hybrid engine (`foSpec`, `foRT`) for quantum `(G, H)` plus unbounded classical `Dec` to establish `FO^perp` `IND-CCA` security and tightness."
+    }
+  ],
+  "research_direction": "Summit T2 Parallel-QROM (MAXDEPTH) Fujisaki-Okamoto (FO^perp) IND-CCA security, OTP ceiling, and parallel-Grover tightness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formalized directly in VCVio@27feb655 / QuantumFoundations@5ecbeec2 to establish tight Parallel-QROM (`MAXDEPTH`) Fujisaki-Okamoto (`FO^perp`) `IND-CCA` security upper and parallel-Grover lower bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-fujisaki-okamoto-tight.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-fujisaki-okamoto-tight.json --lean under pq-theory Wave 2 Policy v7 (VCVio@27feb655, QuantumFoundations@5ecbeec2, Lean 4.36.0). Theorem ParallelQromFujisakiOkamotoTight.result has statement_hash d8a7b8feb01d503638f46239381da48610152baf6f95396bc582dcffc3f20a09, axioms ['Classical.choice', 'Quot.sound', 'propext'], 0 self-defs in statement, and passes all 6 independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean 4 formalization of Parallel-QROM (MAXDEPTH) Fujisaki-Okamoto (FO^perp) implicit-rejection IND-CCA security, keyed-OTP passive ceiling, constructive quantum parallel-Grover tightness witness, artifact bundle, and submission record were prepared by an AI coding agent for the signing wallet."
+  },
+  "limitations": "The general `FO^perp` `IND-CCA` bound requires `mBad < |R|` so every message admits at least one correct encryption randomness (specializing to zero decryption failure at `mBad = 0`). The unconditional OTP upper bound applies to passive (`q_D = 0`) adversaries, and the constructive parallel-Grover witness assumes `4 * (2d + 1)^2 * w <= |M|` and `144 * |M| <= |K|` so the `w` disjoint search blocks fit inside `M` in the non-saturated regime."
+}
