@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-error list recovery for RS[k] on k+1 repeated points: kl+1 coordinates decide iff l <= 4 (k >= 2, char 0); exact number, unbounded excess",
+  "claim": "Selected theorem RepList.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting of credited #5031 (zero-error list recovery) with repeated evaluation points: coordinates x of any type, each with an evaluation point phi(x) in a set T of k + 1 field elements and a list L x of at most l values; S is consistent when some polynomial p of degree < k has p(phi(x)) in L x for every x in S. The code is RS[k] on T with each point repeated any number of times (the pulled-back Reed-Solomon codes of credited #5121 (5), with fibres of any sizes).\n(1) Every field. If S is inconsistent and S minus any one coordinate is consistent, then |S| <= l + 1 or |S| <= sum over tau in T of min(l - l_tau + 1, prod over sigma != tau of l_sigma) for some integers 1 <= l_tau <= l.\n(2) Every field, every k. If l <= 4, a configuration is consistent iff every subset of at most k l + 1 coordinates is.\n(3) Attainment. If (n : F) != 0 for 0 < n < (l + 1)^(k+1), then for every T of k + 1 points and every choice of the l_tau there are N = sum_tau min(l - l_tau + 1, prod_{sigma != tau} l_sigma) coordinates over T with lists of size at most l, every proper subset consistent and the whole set not.\n(4) Characteristic 0, k >= 2: k l + 1 coordinates decide every configuration iff l <= 4. For l >= 5 the sizes (2, 2, floor(l/2), 1, ..., 1) (by (3)) give k l + 2 coordinates that are all needed.\n(5) Characteristic 0, k >= 2, l = a^2 + a - 1: some k l + 1 + (a - 1)^2 coordinates are all needed, so the excess over k l + 1 is unbounded (l = 5: 5k + 2; l = 11: 11k + 5).\nProof. For a minimal inconsistent S let P_y fit S minus y (it misses L y), fib(tau) the coordinates over tau and I(tau) the values common to their lists. (a) The values P_y(tau), y in fib(tau), are distinct, outside I(tau) and inside every other list of the fibre: |fib(tau)| + |I(tau)| <= l + 1. (b) P_y takes values in I(sigma) at the k points sigma != tau and is determined by them: |fib(tau)| <= prod_{sigma != tau} |I(sigma)|. With l_tau = |I(tau)| this is (1); an empty I(sigma) forces S = fib(sigma), and a point of T with no coordinate makes S consistent by interpolation. For l <= 4 the sum is at most k l + 1 by a case split on how many l_tau are >= 2. For (3): v on T is the value vector of a polynomial of degree < k iff sum_tau v(tau) / prod_{sigma != tau}(tau - sigma) = 0 (Mathlib's Lagrange.coeff_eq_sum). Class sets scaled by base-(l + 1) digits make no choice sum to zero and the sums over any k classes injective; the coordinates over tau are forced values b at tau, with list A_tau together with B_tau minus b.",
+  "novelty": "New: the deciding number of zero-error list recovery for codes that are not Reed-Solomon on distinct points. #5031's limitations: \"Specific to Reed-Solomon codes (evaluations of polynomials of degree < k at distinct points).\" Its double count needs two fits to agree on at most k - 1 positions, which fails once points repeat (two fits that agree at a point of T agree on its whole fibre). The fibre bounds (a), (b) replace it and give the exact number for every pull-back from k + 1 points in characteristic 0 or large characteristic. The answer differs in kind from #5031: k l + 1 survives repetition exactly for l <= 4, fails for every l >= 5 and k >= 2, and the excess is unbounded. #5121 settles e-proximity for pulled-back RS codes with fibres of e + 1 points; its limitations: \"nothing about list sizes\". Here lists of size l and fibres of any sizes; at l = 1 the formula gives k + 1, #5121 at e = 0. These codes are linear of dimension k, so (4) and (5) also show that for linear codes of dimension k, k l + 1 coordinates do not decide zero-error list recovery once l >= 5. Our open #5075, #5151, #5159, #5165 are separate results on RS codes at distinct points (long domains; attainment of k l + 1 for given k, l and fields); this record neither uses nor extends them. Checked on 2027-01-01 against PR titles up to #5188 and the credited records (searches: list recovery, pulled back, repeated points, folded, fibre, multiset): no overlap.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain; kl+1 is needed over F_q, q = kl+1, and for k = 2",
+      "relationship": "The setting and the notions used here (a configuration decided by subsets of a given size; all coordinates needed). Its limitation to distinct evaluation points is settled here for pull-backs from k + 1 points: k l + 1 survives exactly for l <= 4. Not used: its double count fails when points repeat; no dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5121 (credited, instasamer): e-proximity to any linear code of dimension k is decided on (k+1)(e+1) coordinates; exact, extremals classified (iff); pulled-back RS codes attain it",
+      "relationship": "Source of the code class: RS[k] pulled back along a map to k + 1 points (its part (5), fibres of e + 1 points). Different question: e-proximity without lists. At l = 1, e = 0 both give k + 1. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5148 (open, instasamer): e-proximity to a folded RS code RS[k] composed with phi is decided on 2e+2+max(0,k-c) points on long domains, c = ceil((e+1)/s) for s-to-1 folds",
+      "relationship": "The same code shape (RS composed with a many-to-one map) on long domains, for e-proximity without lists. Different question. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3387 (merged, williamscarried0-netizen): exact Johnson frontier for 2-folded Reed-Solomon list recovery, pair symbols halve pairwise term",
+      "relationship": "Folded codes, whose symbols are tuples, with a bound on the number of codewords near the lists. Here every repeated coordinate carries its own list and the question is how many coordinates decide existence with zero errors. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5151 (open, filipmm, ours): zero-error RS list recovery with k = l = 3 needs all k l + 1 = 10 points over every field containing F_16",
+      "relationship": "A separate result on RS at distinct points (attainment of k l + 1 at one pair over given fields). Not used; this record does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5159 (open, filipmm, ours): zero-error RS list recovery with k = q+1, l = q-1 needs all kl+1 = q^2 points over every field strictly containing F_q",
+      "relationship": "A separate result on RS at distinct points (attainment of k l + 1 for a family of pairs). Not used; this record does not depend on it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5165 (open, filipmm, ours): zero-error RS list recovery, k = 3, l = 2: seven points are needed iff char F = 7 (every field)",
+      "relationship": "A separate result on RS at distinct points (a field criterion at one pair). With repeated points seven coordinates are always enough at (3, 2), by part (2) here. Not used; this record does not depend on it."
+    }
+  ],
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of coordinates deciding zero-error list recovery beyond distinct evaluation points",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose limitation to distinct evaluation points is settled here for codes pulled back from k + 1 points.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5121",
+        "title": "e-proximity to any linear code of dimension k is decided on (k+1)(e+1) coordinates",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record that introduces pulled-back RS codes for e-proximity; here the same codes are studied for list recovery.",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "A scout run on 2027-01-01 maximised the formula over class sizes for k = 2..5, l <= 9 (threshold at l = 5) and checked nine configurations over prime fields by brute force (the whole set inconsistent, every deletion consistent, size equal to the formula). Neither computation is used in the proof."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-repeated-points-list-recovery.json",
+    "reproduce": "pnp check research/submissions/rs-repeated-points-list-recovery.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0, no dependency). Selected theorem RepList.result; Mathlib only (Mathlib.LinearAlgebra.Lagrange, Mathlib.Data.Fintype.BigOperators, Mathlib.Tactic). Axioms: propext, Classical.choice, Quot.sound. No native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting and the question of how many coordinates decide zero-error list recovery, with the answer k l + 1 for RS at distinct points (#5031, instasamer); pulled-back RS codes and the value k + 1 at l = 1, e = 0 (#5121, instasamer); Lagrange interpolation and the coefficient formula Lagrange.coeff_eq_sum (Mathlib). Ours: the fibre bounds and the formula, the l <= 4 threshold, the base-(l + 1) construction attaining every value of the formula, the configurations for l >= 5 and the unbounded excess, and the Lean formalization (upper, decide4, attain, iff4, excess, result). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Exact only for codes pulled back from exactly k + 1 points (RS[k] on k + 1 points, each repeated any number of times); repeated points inside a larger set of distinct points, folded codes with tuple symbols and other codes are not treated. The bounds (1), (2) hold over every field; attainment (3) needs (n : F) != 0 for 0 < n < (l + 1)^(k+1) (characteristic 0 or at least (l + 1)^(k+1)), and (4), (5) are stated in characteristic 0; over smaller fields the number can be smaller and is not determined. For general linear codes of dimension k the deciding number stays open between the values here (a lower bound, since these codes are linear of dimension k) and the bound binomial(k + l, l) that #5031 names for minimal unsolvable systems of such equations. The new content is for lists of size l >= 2; at l = 1 the number k + 1 is interpolation. (4) and (5) assume k >= 2. Zero errors only: no agreement threshold below all coordinates. Existence only: no count of the codewords meeting the lists and no algorithm. No claim about any protocol."
+}
