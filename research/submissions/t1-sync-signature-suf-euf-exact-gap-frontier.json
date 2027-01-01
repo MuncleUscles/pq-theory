@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: synchronized-signature SUF-CMA exceeds EUF-CMA by an exact same-message gap",
+  "claim": "Over the pinned VCVio synchronized-signature interface (VCVio@27feb655), for every synchronized signature algorithm, runtime and adversary, the strong-unforgeability (SUF-CMA) advantage equals the unforgeability (EUF-CMA) advantage plus exactly the interaction mass of verifying forgeries whose epoch's first recorded request was for the same message but whose recorded answer is not the forged signature. That gap has two arms: a different signature for the already-signed message (same-message malleability), and a forgery after a failed first signing request at that epoch, which still burns the epoch in the synchronized model. Upstream proves only unforgeableAdvantage <= strongUnforgeableAdvantage; this identifies the exact slack, so SUF-CMA and EUF-CMA coincide for an adversary exactly when both arms have zero mass. Stated directly over the pinned strongUnforgeableAdvantage, unforgeableAdvantage, interaction and verify declarations with no candidate definitions.",
+  "novelty": "The pinned upstream SyncSignatureAlg.Unforgeability module (SY-UF-CMA of hash-based synchronized signatures, ePrint 2025/055 Def. 8) defines fresh versus strongFresh and proves only unforgeableAdvantage_le_strongUnforgeableAdvantage. It never computes the slack. This submission proves the exact equality: strong advantage equals EUF advantage plus precisely the mass of verifying same-message forgeries whose recorded first answer at the epoch is not the forged signature, covering both same-message malleability and the synchronized-specific post-failure arm where a failed first request burns the epoch. Live dedupe 2027-01-01: research slugs (1362) contain no sync-signature SUF/EUF gap slug, only t1-sync-signature-complete-error-exact-frontier; GitHub pq-theory search for unforgeableAdvantage_le_strongUnforgeableAdvantage and strongFresh zero hits, SyncSignatureAlg hits are completeness/correctness cards (#4459, #4625, #4630, #3930); bricks strongFresh hits are non-fresh-forgery cardinality counts, not advantage gaps. Distinct from synchronized-signature completeness/correctness frontiers, which concern signer failure probability rather than the EUF/SUF advantage gap; from hash-and-MAC SUF-CMA tightness (#4970), a different scheme; and from the hash-commitment binding gap (#5040, credited), a different game, not retried.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SyncSignatureAlg/Unforgeability.lean",
+      "relationship": "Pinned upstream defines fresh/strongFresh, EUF-CMA and SUF-CMA advantages for synchronized signatures and proves only unforgeableAdvantage_le_strongUnforgeableAdvantage. It states no exact gap; this submission proves strong advantage equals EUF advantage plus exactly the same-message non-recorded-answer forgery mass."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4459",
+      "relationship": "Synchronized-signature correctness exact feasible-error frontier. Signer completeness/error, not the EUF-CMA versus SUF-CMA advantage gap proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4970",
+      "relationship": "Hash-and-MAC SUF-CMA bound tightness. Different scheme and bound; this is the synchronized-signature EUF/SUF exact gap including the post-failure epoch arm."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5040",
+      "relationship": "Hash-commitment binding reduction exact two-arm gap, credited. Different scheme and game (commitment binding versus keyed collision resistance); not retried here."
+    }
+  ],
+  "research_direction": "Summit T1 synchronized hash-based signatures: exact EUF-CMA to SUF-CMA advantage gap",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SyncSignatureAlg/Unforgeability.lean",
+        "title": "VCVio CryptoFoundations SyncSignatureAlg Unforgeability (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines synchronized-signature EUF-CMA/SUF-CMA and proves only the one-sided advantage inequality; the exact same-message gap equality is new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its Unforgeability module proves only unforgeableAdvantage_le_strongUnforgeableAdvantage, no exact slack decomposition."
+      }
+    ],
+    "discovery_basis": "Dedupe 2027-01-01 live: research-branch slugs 1362 with no sync-signature SUF/EUF gap slug (only t1-sync-signature-complete-error-exact-frontier); GitHub searches for unforgeableAdvantage_le_strongUnforgeableAdvantage and strongFresh zero hits in pq-theory; bricks strongFresh hits are cardinality counts of non-fresh forgeries, a different statement; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sync-signature-suf-euf-exact-gap-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (import VCVio.CryptoFoundations.SyncSignatureAlg.Unforgeability at VCVio@27feb655) and audit Contribution.t1_sync_signature_suf_euf_exact_gap_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact gap decomposition of synchronized-signature strong unforgeability: SUF-CMA advantage equals EUF-CMA advantage plus exactly the interaction mass of verifying forgeries on the message first requested at their epoch whose recorded answer is not the forged signature, covering same-message malleability and post-failure epoch forgeries, proved as a single equality over the pinned declarations.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equality is for the pinned synchronized-signature interface with decidable epoch, message and signature equality and a discrete measurable space on experiment results; it does not bound either advantage absolutely, prove security of any concrete XMSS instantiation, or make a quantum-query claim."
+}
