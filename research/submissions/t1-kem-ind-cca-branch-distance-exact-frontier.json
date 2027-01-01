@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: KEM IND-CCA exact frontier - advantage equals fixed-branch distance with decapsulation oracle, zero iff branches coincide",
+  "claim": "One theorem, Contribution.kem_ind_cca_advantage_branch_exact_frontier, over the pinned VCVio KEM IND-CCA interface (Wave 2 VCVio@27feb655). For every KEMScheme in ProbComp and every IND_CCA_Adversary, two exact facts hold jointly. First, the IND-CCA advantage under the canonical ProbComp runtime equals, with no loss factor and no totality side hypothesis, the Boolean distinguishing distance between the two fixed-branch experiments pinned by the hbranch hypothesis in the statement: in each branch the adversary interacts with the pre-challenge decapsulation oracle (IND_CCA_preChallengeImpl), a challenge encapsulation is made, the adversary is shown either the real encapsulated key (true branch) or an independent uniform key (false branch), and it then guesses with access to the post-challenge decapsulation oracle (IND_CCA_postChallengeImpl) that refuses the challenge ciphertext. In the upstream game the hidden coin is sampled only after the pre-challenge oracle interaction, so the identity is proved by commuting the coin draw leftwards past that oracle interaction and key generation in distribution, then applying the fair-coin bias identity; the decapsulation oracles in both phases are untouched by the commutation. Second, the advantage is zero if and only if the two branch experiments have exactly the same output distribution, so perfect IND-CCA security against this adversary is classified exactly by branch indistinguishability, with no slack in either direction.",
+  "novelty": "GitHub search on pq-theory for IND_CCA_Advantage, kem_ind_cca and KEMScheme IND_CPA_Experiment each return zero PRs; the only IND-CCA KEM / decapsulation-oracle hit is a Fujisaki-Okamoto implicit-rejection result about transform acceptance behaviour, not an advantage identity. Upstream KeyEncapMech.lean defines IND_CCA_Adversary, the pre- and post-challenge decapsulation-oracle implementations, IND_CCA_Game and IND_CCA_Advantage, and proves only that the IND-CPA game equals the IND-CCA game of the oracle-ignoring embedding; unlike IND-CPA it defines no fixed-branch experiment and proves no branch-distance identity. The new step is the exact identity for the two-oracle-phase CCA game, where the coin is drawn after the adversary has already queried the decapsulation oracle and must be commuted past that interaction, together with the zero-advantage classification. This is distinct from KEM recipient-anonymity (ANO-CPA, no decapsulation oracle, both keys honest) and from deterministic-encapsulation IND-CPA collision results: here the object is real-or-random key indistinguishability under adaptive decapsulation access with challenge-ciphertext refusal.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/KeyEncapMech.lean",
+      "relationship": "Pinned Wave 2 VCVio KEM definitions: KEMScheme.IND_CCA_Adversary, IND_CCA_preChallengeImpl, IND_CCA_postChallengeImpl, IND_CCA_Game and IND_CCA_Advantage used directly in the root statement. It defines these notions and the CPA-to-CCA embedding equality but no fixed-branch experiment, branch-distance identity or zero-advantage classification; those are proved here."
+    }
+  ],
+  "research_direction": "Summit T1 building blocks: exact branch-distance frontier of KEM IND-CCA security.",
+  "provenance": {
+    "discovery_basis": "Read pq-theory Wave 2 policy (T1 ladder; noSelfDefsInStatement, baselineOnlyStatement; VCVio import prefix whitelisted, pin VCVio@27feb655, KeyEncapMech.lean verified present at the pin). Searched pq-theory PRs for IND_CCA_Advantage (0), kem_ind_cca (0), KEMScheme IND_CPA_Experiment (0), IND-CCA KEM (1, Fujisaki-Okamoto implicit-rejection only) and decapsulation oracle (same single hit), avoiding the already-submitted or merit-rejected DLog, XDH/TSDH, IDS-abort, FS-abort, uber, ARSDH, KEM deterministic-encaps, KEM ANO-CPA, commitment, DEM, noisy-learning, binary-merkle, ITSR, indexed-chain, first-success, opening-queries, timelock, vc-two-message, det-symm-enc, Merkle, PRG, MAC, AXU, aggregate-signature and explicit-coins families. Upstream KeyEncapMech.lean leaves the IND-CCA branch-distance identity open; the pinned signatures of IND_CCA_Game, IND_CCA_Advantage and both oracle implementations were verified against the pinned file.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; KEMScheme.IND_CCA_Advantage and KEMScheme.IND_CCA_postChallengeImpl are the pinned upstream declarations used in the root statement.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/KeyEncapMech.lean",
+        "relationship": "IND-CCA adversary, decapsulation-oracle implementations, game and advantage used directly; exact branch-distance identity and zero classification proved here.",
+        "title": "VCVio KeyEncapMech.lean: KEM IND-CCA game"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-kem-ind-cca-branch-distance-exact-frontier.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with import VCVio.CryptoFoundations.KeyEncapMech, lake env lean --trust=0 exits 0 and #print axioms Contribution.kem_ind_cca_advantage_branch_exact_frontier reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I checked the Wave 2 pq-theory policy and open/merged work, found the pinned VCVio KEM IND-CCA interface without a fixed-branch identity on this track, and proved its exact frontier: the IND-CCA advantage equals the fixed-branch boolDist with decapsulation oracles in both phases, and vanishes iff the branch distributions coincide."
+  },
+  "limitations": "This is the exact advantage identity for the real-or-random IND-CCA game in ProbComp under the canonical runtime; it bounds no concrete KEM's IND-CCA security, and says nothing about multi-challenge or anonymity notions beyond the single-challenge game as pinned."
+}
