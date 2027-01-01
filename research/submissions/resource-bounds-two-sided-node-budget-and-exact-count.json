@@ -1,0 +1,51 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Two-sided node-budget envelope and exact checkpoint count for SequentialCommitter.runCommitments",
+  "claim": "For any SequentialCommitter, configuration config whose every tag satisfies minPerCheckpoint ≤ config.nodeBudget tag ≤ maxPerCheckpoint, and any supported execution result of committer.runCommitments rounds firstRound state extractorState: (1) result.2.checkpoints.length = extractorState.checkpoints.length + rounds; (2) extractorState.totalNodeBudget + rounds * minPerCheckpoint ≤ result.2.totalNodeBudget; (3) result.2.totalNodeBudget ≤ extractorState.totalNodeBudget + rounds * maxPerCheckpoint; and (4) when minPerCheckpoint = maxPerCheckpoint, the total node budget satisfies the exact equality extractorState.totalNodeBudget + rounds * maxPerCheckpoint.",
+  "novelty": "VCVio.CryptoFoundations.MerkleTree.MultiExtractability.ResourceBounds proves only the upper bound runCommitments_totalNodeBudget_le_add and empty-start checkpoint count. This proves the matching lower bound, exact additive checkpoint-count invariant on arbitrary suffixes, and exact uniform-skeleton node-budget equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/ResourceBounds.lean",
+      "relationship": "Proves runCommitments_totalNodeBudget_le_add (upper bound only); this adds the matching lower bound, suffix checkpoint-count equality, and exact uniform-budget equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/tree/research",
+      "relationship": "Zero overlap with open PRs or credited PRs targeting ResourceBounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/2166",
+      "relationship": "Multi-checkpoint Merkle extractability resource accounting (Summit T1)."
+    }
+  ],
+  "research_direction": "Summit T1 exact resource invariants for multi-checkpoint Merkle extractability (VCVio.CryptoFoundations.MerkleTree.MultiExtractability.ResourceBounds).",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/ResourceBounds.lean",
+        "title": "VCVio ResourceBounds.lean",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines Configuration.nodeBudget and proves totalNodeBudget_record and runCommitments_totalNodeBudget_le_add used directly in PqtResourceBoundsExact.result.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 (incl. VCVio#1547) in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Proves runCommitments_checkpoint_count_add and runCommitments_totalNodeBudget_ge_add by generalizing induction on rounds over runCommitments, combines them with runCommitments_totalNodeBudget_le_add, and concludes exact equality via Nat.le_antisymm."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/resource-bounds-two-sided-node-budget-and-exact-count.json",
+    "reproduce": "open-agent check research/submissions/resource-bounds-two-sided-node-budget-and-exact-count.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdFe22784E10dD65Abd40F4f82C619D360bff5467",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtResourceBoundsExact.result with zero candidate-defined constants in its public statement and private lemmas nodeBudget_pos, runCommitments_checkpoint_count_add, and runCommitments_totalNodeBudget_ge_add."
+  },
+  "limitations": "Assumes uniform lower and upper per-tag node-budget envelopes; tag-dependent schedules require summing over the realized tag sequence."
+}
