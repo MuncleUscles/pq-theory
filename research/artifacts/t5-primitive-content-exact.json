@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "imports": [
+    "CompPoly.Bivariate.GuruswamiSudan.Core",
+    "CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\n/-!\n# Exact primitive content of a pinned integer polynomial\n\nFor a pinned CompPoly integer polynomial `p = f.toPoly`, the exact\nGauss content laws: content is multiplicative with no hypothesis;\na product is primitive iff both factors are primitive; divisibility\nby `p` splits exactly into content divisibility and primitive-part\ndivisibility; the primitive part is multiplicative; and the\ndecomposition of a nonzero `p` as a nonnegative constant times a\nprimitive polynomial is unique, the constant being the content and\nthe factor being the primitive part. No permutation-polynomial,\nrational-root, polynomial-function kernel, squarefree or\nquotient-field statement appears.\n-/\n\nopen Polynomial\ntheorem result(f:CompPoly.CPolynomial ℤ)(p q:ℤ[X])(_:p=↑f): content (p*q)=content p*content q∧(IsPrimitive (p*q)↔IsPrimitive p∧IsPrimitive q)∧(q≠0→(p∣q↔content p∣content q∧primPart p∣primPart q))∧(p*q≠0→primPart (p*q)=primPart p*primPart q)∧(∀(a:ℤ)(s:ℤ[X]),0≤a→IsPrimitive s→p≠0→p=C a*s→a=content p∧s=primPart p) := by\n  refine ⟨content_mul, ⟨fun h =>\n    ⟨isPrimitive_of_dvd h (dvd_mul_right p q),\n     isPrimitive_of_dvd h (dvd_mul_left q p)⟩,\n    fun h => h.1.mul h.2⟩,\n    fun hq => dvd_iff_content_dvd_content_and_primPart_dvd_primPart hq,\n    fun h => primPart_mul h, ?_⟩\n  intro a q ha hq hp hdecomp\n  have hcontent : a = p.content := by\n    have h := congrArg content hdecomp\n    rw [content_C_mul, Int.normalize_of_nonneg ha, hq.content_eq_one,\n      mul_one] at h\n    exact h.symm\n  have ha0 : a ≠ 0 := by\n    rintro rfl\n    rw [map_zero, zero_mul] at hdecomp\n    exact hp hdecomp\n  refine ⟨hcontent, ?_⟩\n  have h1 : C a * q = C a * p.primPart := by\n    rw [← hdecomp, hcontent]\n    exact eq_C_content_mul_primPart p\n  exact mul_left_cancel₀ (C_ne_zero.mpr ha0) h1\n",
+  "theorem": "result",
+  "dependencies": []
+}
