@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: ANO-CCA challenge-masking exact frontier - post-challenge decapsulation agrees with pre-challenge exactly off the challenge ciphertext",
+  "claim": "Exact challenge-masking frontier of the pinned recipient-anonymity decapsulation oracle KEMScheme.ANO_CCA_postChallengeImpl (VCVio@de1c84d6, import VCVio.CryptoFoundations.KeyEncapMech.ANO): on a decapsulation query bc = (key choice, ciphertext), the post-challenge handler agrees with the pre-challenge handler KEMScheme.ANO_CCA_preChallengeImpl for every key encapsulation mechanism and every pair of secret keys if and only if the queried ciphertext is not the challenge ciphertext. Upstream defines the two handlers and proves the CPA-to-CCA embedding ANO_CPA_Game_eq_ANO_CCA_Game_toANO_CCA, but states no characterization of exactly which queries the post-challenge mask changes. The downstream consumer is the KEMScheme.ANO_CCA_Game recipient-anonymity security definition and its CPA-to-CCA embedding consumer: this theorem shows the mask in that security definition is exact, refusing the challenge ciphertext under either secret key while leaving every other decapsulation query, under either key, answered exactly as before the challenge, so the game neither leaks a challenge decapsulation nor over-refuses a legitimate one. The obstacle is the necessity direction: agreement for one fixed mechanism could be accidental, for example when decapsulation already rejects the challenge ciphertext, so exactness must be forced by quantifying over all mechanisms and exhibiting an always-accepting decapsulation that separates the two handlers precisely at the challenge ciphertext.",
+  "novelty": "First statement about KEMScheme.ANO_CCA_postChallengeImpl masking exactness on this ledger: dedup 2027-01-01 found zero pq-theory PR hits (open+closed) for the slug, the theorem name anoCca_postChallengeImpl_eq_preChallengeImpl_iff, ANO_CCA_postChallengeImpl and ANO_CCA, and zero in the local novelty index for ANO_CCA. Upstream defines the pre/post-challenge handlers and the CPA-to-CCA embedding, but no exact characterization of which queries the mask changes.",
+  "prior_art": [
+    {
+      "reference": "VCVio KEMScheme.ANO_CCA_postChallengeImpl / ANO_CCA_preChallengeImpl (pinned upstream)",
+      "relationship": "Defines the post-challenge decapsulation handler that refuses the challenge ciphertext and the pre-challenge handler that decapsulates for real. Different statement: the definitions, not the exact frontier of queries on which they agree for all mechanisms."
+    },
+    {
+      "reference": "VCVio KEMScheme.ANO_CPA_Game_eq_ANO_CCA_Game_toANO_CCA (pinned upstream)",
+      "relationship": "The downstream CPA-to-CCA embedding consumer of the ANO-CCA game and its masked decapsulation oracle. Different statement: the embedding equality for oracle-ignoring adversaries, not exactness of the mask itself."
+    },
+    {
+      "reference": "VCVio KEMScheme.ANO_CCA_Game / ANO_CCA_Advantage (pinned upstream)",
+      "relationship": "The recipient-anonymity security definition whose post-challenge oracle is the masked handler. Different statement: the game and advantage definitions, not which decapsulation queries the mask changes."
+    }
+  ],
+  "research_direction": "Summit T1 recipient anonymity: exact ANO-CCA challenge-masking frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/KeyEncapMech/ANO.lean",
+        "title": "Recipient anonymity for key encapsulation mechanisms",
+        "authors": [
+          "Skas"
+        ],
+        "relationship": "Defines KEMScheme.ANO_CCA_preChallengeImpl, ANO_CCA_postChallengeImpl, the ANO-CCA game and the CPA-to-CCA embedding consumed by recipient-anonymity security arguments.",
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 of Verified-zkEVM/VCVio (pq-theory Policy v7)."
+      }
+    ],
+    "discovery_basis": "Pinned VCVio CryptoFoundations modules screened 2027-01-01 under the 2026-12-30 selection rule (real upstream protocol object, named downstream consumer, non-trivial obstacle); ANO_CCA had zero dedup and local novelty hits and upstream states no masking-exactness frontier, leaving the exact agreement characterization as the gap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ano-cca-challenge-masking-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on the submission JSON with --lean against the pinned Policy v7 stack; hosted static preflight via Open-Mathematics-Check. Locally stub-verified against same-shape KEMScheme/ANO_CCA handler/OracleComp support stand-ins (Lean 4.36.0 --trust=0 -DwarningAsError=true, rc0, axioms propext/Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization by the contributor's agent (Muse): prior-art screening, exact challenge-masking characterization of the pinned KEMScheme.ANO_CCA_postChallengeImpl, Lean 4.36 proof via an always-accepting decapsulation separator and handler unfolding off the challenge ciphertext, stub verification with --trust=0, and submission record preparation."
+  },
+  "limitations": "Characterizes exactly which decapsulation queries the ANO-CCA post-challenge mask changes only; it proves no recipient-anonymity bound, no ANO-CPA/ANO-CCA advantage bound and no KEM security by itself. Stub-verified locally against same-shape definitions; the hosted verifier checks the real VCVio.CryptoFoundations.KeyEncapMech.ANO import."
+}
