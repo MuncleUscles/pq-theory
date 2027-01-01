@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: symmetric perfect secrecy independence holds iff all ciphertext rows are equal",
+  "claim": "Over the pinned VCVio symmetric-encryption interface (VCVio@27feb655), for every nonempty message type and every ProbComp symmetric encryption scheme, the independence form of perfect secrecy, perfectSecrecyAt, which asks that for every lossless message sampler the joint message-ciphertext measure equal the product of its marginals, holds if and only if the channel form, ciphertextRowsEqualAt, holds: every message induces exactly the same ciphertext distribution under a fresh key. Upstream proves only that equal rows imply independence and Shannon's uniform-key bijective-encryption sufficient condition; it states no converse. The converse is proved with the two-point uniform message sampler on an arbitrary pair of distinct messages: independence at the rectangle {msg0} x t forces the two ciphertext rows to agree on every event t, since the joint mass is half the first row while the product mass is half the average of the two rows, and both rows are finite. Stated directly over the pinned perfectSecrecyAt and ciphertextRowsEqualAt declarations with no candidate definitions.",
+  "novelty": "The pinned upstream VCVio SymmEncAlg module defines both forms of perfect secrecy and proves perfectSecrecyAt_of_ciphertextRowsEqualAt, equal rows imply independence, plus Shannon's theorem that a uniform key and key-bijective deterministic encryption give equal uniform rows. It never proves the converse, so whether independence for every lossless sampler is exactly the equal-rows channel condition was open in the pinned stack. This submission proves the exact equivalence for every ProbComp symmetric scheme with nonempty message type, in a single iff. Live dedupe 2027-01-01: GitHub searches in pq-theory for perfectSecrecyAt, ciphertextRowsEqualAt and SymmEncAlg all zero hits; research-branch slugs (1343) contain no perfect-secrecy or symmenc slug; bricks index zero perfectSecrecy and ciphertextRows hits. Distinct from the Shannon cardinality lower bound (#938, key and ciphertext spaces at least the message space), a counting bound with no independence-versus-rows equivalence; from the commitment perfect-binding and trapdoor-extraction cards (#4035, #4807, #4624), commitment games; and from the verified-forgery trichotomy (#4975, merit rejected as routine partition, not retried), a signature-game mass decomposition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SymmEncAlg.lean",
+      "relationship": "Pinned upstream defines perfectSecrecyAt and ciphertextRowsEqualAt, proves equal rows imply independence and Shannon's uniform-key bijective sufficient condition. It states no converse; this submission proves independence holds iff all ciphertext rows are equal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/938",
+      "relationship": "Shannon perfect-secrecy cardinality lower bound: key and ciphertext spaces at least the message space. A counting bound, not the independence-versus-equal-rows equivalence proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4975",
+      "relationship": "Verified-forgery trichotomy, merit rejected as routine transcript partition. Different scheme and family; not retried. This is the perfect-secrecy independence/channel exact equivalence for symmetric encryption."
+    }
+  ],
+  "research_direction": "Summit T1 symmetric perfect secrecy: independence form iff equal ciphertext rows channel form",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/SymmEncAlg.lean",
+        "title": "VCVio CryptoFoundations SymmEncAlg (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "The pinned library defines both perfect-secrecy forms and proves equal rows imply independence; the converse and exact equivalence are new.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in the pq-theory Policy v7 library stack predates this submission; its SymmEncAlg module proves only the rows-to-independence direction and Shannon's sufficient condition, no converse."
+      }
+    ],
+    "discovery_basis": "Dedupe 2027-01-01 live: research-branch slugs 1343 with no perfect-secrecy or symmenc slug; bricks index zero perfectSecrecy and ciphertextRows hits; GitHub searches for perfectSecrecyAt, ciphertextRowsEqualAt and SymmEncAlg zero hits in pq-theory; own open pq-theory PRs zero. Imports are VCVio.-prefixed inside the Policy v7 stack (VCVio@27feb655); statement uses only upstream pinned declarations, zero candidate definitions, no match in statement or private lemma types."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-symmetric-perfect-secrecy-independence-equal-rows-frontier.json",
+    "reproduce": "Run the Policy v7 Lean 4.36.0 verifier on the artifact bundle (imports VCVio.CryptoFoundations.SymmEncAlg and VCVio.OracleComp.Constructions.UniformFinMeasure at VCVio@27feb655) and audit Contribution.t1_symmetric_perfect_secrecy_independence_iff_equal_rows_exact_frontier; local assembled lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x424f1e9f681E35E3CaC06595013C16edCe6CD360",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact equivalence of the two pinned perfect-secrecy forms for symmetric encryption: independence of message and ciphertext for every lossless message sampler holds if and only if every message induces the same ciphertext distribution under a fresh key, proved as a single iff over the pinned perfectSecrecyAt and ciphertextRowsEqualAt declarations via the two-point uniform sampler.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "The equivalence is for ProbComp schemes with nonempty message type and the discrete measurable structure used by the pinned definitions; it does not bound key or ciphertext space size, does not construct a perfectly secret scheme, and makes no computational-security claim."
+}
