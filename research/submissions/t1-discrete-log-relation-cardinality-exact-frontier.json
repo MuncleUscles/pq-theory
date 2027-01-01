@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: discrete-log relation cardinality exact frontier - 0 empty, 1 if zero generator or two coordinates, 1/|F| single (formal)",
+  "claim": "One theorem, Contribution.dlr_cardinality_frontier, over the pinned VCVio discrete-log relation experiment (Wave 2 VCVio@27feb655, DiscreteLogRelation.plainExperiment): the adversary receives independently uniform multiples x i • g of a generator g over a finite field F, indexed by a finite type ι, and wins by returning a nonzero coefficient vector a with ∑ i, a i • (x i • g) = 0. The exact unbounded-adversary value is classified by the cardinality of ι and degeneracy of g in three regimes. If ι is empty every adversary succeeds with probability exactly 0, since the only coefficient vector is zero. If ι is nonempty and either g = 0 or at least two coordinates are present, some adversary succeeds with probability exactly 1: for g = 0 a single unit coefficient vanishes, and for two coordinates i ≠ j the coefficients x j at i and -x i at j cancel (with a unit coefficient when both secrets vanish), so a choice adversary always outputs a nonzero vanishing combination. If |ι| = 1 and g ≠ 0, every adversary succeeds with probability at most 1/|F| and this is attained: winning forces the single secret to be zero, which happens with probability exactly 1/|F|, and the adversary that outputs the unit coefficient exactly when the challenge is zero achieves it. So the relation game has no intermediate regime beyond the single-coordinate guessing probability.",
+  "novelty": "GitHub search on pq-theory for plainExperiment, plainAdversary and discrete_log_relation_cardinality each return zero PRs, so the pinned VCVio discrete-log relation experiment itself is untouched on this track (the only DiscreteLogRelation hits concern embedCoeffs in the Algebra subfile, a different declaration). Upstream DiscreteLogRelation.lean defines the experiment and a reduction to discrete logarithm with additive loss 1/|F|, but proves no value for the relation game. The new step is the exact cardinality classification of its unbounded-adversary success probability: emptiness forces 0, a zero generator or a second coordinate makes a nonzero vanishing combination always exist (optimum 1, attained by choice), while a single coordinate with nonzero generator collapses to guessing the secret is zero (optimum exactly 1/|F|). Earlier results on this track concern DLog/XDH/TSDH search and distinguishing, IDS impersonation, time-lock delay, Fiat-Shamir-with-aborts, uber, ARSDH, KEM, commitment, Merkle, DEM and tweakable-hash games, not the discrete-log relation value.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/DiscreteLogRelation.lean",
+      "relationship": "Pinned Wave 2 VCVio discrete-log relation file: DiscreteLogRelation.Adversary and DiscreteLogRelation.plainExperiment used directly in the root statement. It proves a reduction to discrete logarithm but no exact success value for the relation experiment; the 0 / 1 / 1/|F| cardinality frontier is proved here."
+    }
+  ],
+  "research_direction": "Summit T1 building blocks: exact unbounded-adversary value of the pinned VCVio discrete-log relation experiment.",
+  "provenance": {
+    "discovery_basis": "Read pq-theory Wave 2 policy (T1 ladder; noSelfDefsInStatement, baselineOnlyStatement; VCVio import prefix whitelisted, pin VCVio@27feb655). Searched pq-theory PRs for plainExperiment (0), plainAdversary (0) and discrete_log_relation_cardinality (0); DiscreteLogRelation hits are embedCoeffs results on the Algebra subfile, a different declaration. Avoided the already-submitted or merit-rejected dlog, xdh, tsdh, ids-abort, fs-abort, uber, arsdh, kem, commitment, dem, noisy-learning, binary-merkle, itsr, indexed-chain, first-success, opening-queries, timelock, vc-two-message, det-symm-enc, ddh/sxdh/cocdh/sdh, merkle, prg, mac, axu, drawweight, weighted-cover, multifiber, aggregate-chosen-key, addressed-extractor, sync-signature, sm-dt, euf-nma/managed-ro, rom-collision and schwartz-zippel families. Upstream DiscreteLogRelation.lean leaves the relation game value open; the pinned definitions of Adversary and plainExperiment were verified against the local copy used for compilation.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "VCVio@27feb655 is the pq-theory Wave 2 Policy v7 pin; DiscreteLogRelation.Adversary and DiscreteLogRelation.plainExperiment are the pinned upstream declarations used in the root statement.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/HardnessAssumptions/DiscreteLogRelation.lean",
+        "relationship": "Relation adversary and plain experiment used directly; exact cardinality frontier proved here.",
+        "title": "VCVio DiscreteLogRelation.lean: the discrete-log relation problem"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-discrete-log-relation-cardinality-exact-frontier.json",
+    "reproduce": "Lean 4.36.0; compile the bundle source with imports VCVio.CryptoFoundations.HardnessAssumptions.DiscreteLogRelation and VCVio.OracleComp.Constructions.SampleableType.Measure, lake env lean --trust=0 exits 0 and #print axioms Contribution.dlr_cardinality_frontier reports only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I checked the Wave 2 pq-theory policy and open/merged work, found the pinned VCVio discrete-log relation experiment untouched on this track, and proved its exact value: success probability 0 for an empty index type, 1 attained when the generator is zero or at least two coordinates are present, and exactly 1/|F| for a single coordinate with nonzero generator."
+  },
+  "limitations": "This is the exact value against unbounded adversaries for a finite field and an F-module; it is not a hardness result and says nothing about efficient adversaries, where the relation problem's difficulty for large index types is precisely that no efficient adversary finds the always-existing vanishing combination."
+}
