@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio SHA-256 small-sigma schedule map ssig0 is exactly bijective, XOR-linear, trivial kernel (formal)",
+  "claim": "Proves Ssig0Frontier.result over pinned VCVio@27feb655, importing only VCVio.Algorithms.Sha2, the FIPS 205 SLH-DSA SHA2 engine. For the pinned SHA-256 message-schedule map ssig0 x = rotr x 7 xor rotr x 18 xor (x >>> 3), this record proves the exact frontier: (1) injectivity - ssig0 a = ssig0 b implies a = b, so distinct schedule words never collide under the small-sigma map; (2) surjectivity - every 32-bit word is ssig0 x for some x, with an explicit inverse; (3) XOR-linearity - ssig0 (a xor b) = ssig0 a xor ssig0 b for all a b; (4) trivial kernel - ssig0 x = 0 iff x = 0. The inverse is explicit: the cyclic part rotr 3 xor rotr 7 xor rotr 18 is inverted by a 17-term rotation XOR (its rotation polynomial 1 + t^4 + t^15 is coprime to t^32 + 1 over GF(2)), and the non-cyclic shift part is a rank-three correction depending only on the low three bits, resolved by an eight-entry table. The statement names only the pinned declaration ssig0; all helpers are local to the artifact.",
+  "novelty": "Declaration-name search over all pq-theory PRs (open and closed) returns zero hits for ssig0, ssig1 and ssig, the bricks index (7782 bricks, generated 2027-01-01T07:21Z) contains none of those names, and the untruncated research tree has no ssig or sigma path. Upstream defines ssig0 inside expandSchedule256 and proves nothing about it. The small-sigma maps are usually treated as opaque schedule mixing; that ssig0 is in fact a bijection with an explicit inverse is the sharp fact: the schedule step loses no information in the word it transforms, which is the exact frontier any schedule-collision or differential argument over the pinned engine needs. The proof is not a rotation-polynomial identity alone, because the logical shift breaks cyclicity; the rank-three correction is the content.",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms/Sha2.lean, ssig0, ssig1, bsig0, bsig1, expandSchedule256 at pinned commit 27feb655b193341c6405d05ec4b0028284b44779",
+      "relationship": "Upstream defines the SHA-256 sigma maps and uses ssig0/ssig1 in the message schedule expansion. It proves no injectivity, surjectivity, linearity or kernel fact about any of them; those for ssig0 are this record."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2508, exact frontier of one pinned VCVio SHA-256 round (round256 bijectivity, ch/maj iff)",
+      "relationship": "That record characterises one compression round round256 and its ch/maj components. It does not mention ssig0 or the message schedule; this record is about the schedule map ssig0, a different pinned declaration with a different proof (rotation-polynomial inverse plus rank-three correction)."
+    },
+    {
+      "reference": "FIPS 180-4 section 4.1.2, SHA-256 functions sigma_0 and sigma_1",
+      "relationship": "The standard defines sigma_0(x) = ROTR^7(x) xor ROTR^18(x) xor SHR^3(x) for the message schedule. It states no bijectivity, linearity or kernel property; the exact frontier over the pinned Lean definition is proved here."
+    }
+  ],
+  "research_direction": "T1 SLH-DSA SHA2 engine: exact bijectivity, linearity and kernel semantics of the pinned SHA-256 small-sigma schedule map.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Algorithms/Sha2.lean",
+        "title": "VCVio Algorithms/Sha2.lean at pinned commit 27feb655 (ssig0 definition)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned upstream definition of ssig0 that this record characterises; upstream proves no frontier fact about it.",
+        "priority_evidence": "Pinned commit precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Read the pinned Sha2 module for schedule-map facts upstream assumes but never states, then searched credited slugs (untruncated research tree, 2736 entries), the bricks index (7782 bricks) and all pq-theory PRs by declaration name: ssig0, ssig1 and ssig have zero hits everywhere; nearest neighbour #2508 (round256) is distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sha256-small-sigma0-exact-frontier.json",
+    "reproduce": "Formal Lean 4.36.0 over pinned VCVio@27feb655b193341c6405d05ec4b0028284b44779, importing only VCVio.Algorithms.Sha2. Compiled locally in assembled form (module, public import, public section) against the real pinned Sha2 module (self-built olean from the pinned source): exit 0 with --trust=0, axioms exactly propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide. Proof-term measure over all local declarations: about 7.5k expression nodes total, max depth 25, largest declaration under 500 nodes, zero private helpers."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact bijectivity, XOR-linearity and trivial-kernel frontier of the pinned VCVio SHA-256 small-sigma schedule map ssig0, with explicit inverse, formalized for pangjia351; no theorem of another record is used."
+  },
+  "limitations": "This characterises the pinned ssig0 map only: it does not prove anything about ssig1, the full message schedule expansion, compression collision resistance, or any QROM advantage. Bijectivity of one schedule map does not imply schedule-level injectivity once words are added."
+}
