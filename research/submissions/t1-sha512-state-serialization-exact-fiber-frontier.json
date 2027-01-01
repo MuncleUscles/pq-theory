@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: pinned VCVio SHA-512 state serialization exact fiber and image (formal)",
+  "claim": "Proves T1Sha512StateSerialization.result over pinned VCVio@27feb655, importing only VCVio.Algorithms.Sha2, the FIPS 205 SLH-DSA SHA2 engine. (1) Exact fiber: stateBytes64 st = stateBytes64 st' iff the first eight chaining words agree at every index below 8, so words past the eighth are ignored and missing words read as zero. (2) Exact image: every 64-byte string is stateBytes64 of an eight-word state. No self-defined constant occurs in the statement.",
+  "novelty": "Declaration-name search over all pq-theory PRs (open and closed) returns zero hits for stateBytes64 and u64be outside this record's own PRs and the closed SHA-256 record #2506, the bricks index contains none of those names, and no credited slug mentions sha512, statebytes or serialization. Upstream proves only the size of stateBytes64; it never characterises when two chaining states serialize equally or which byte strings arise. The fiber statement is sharp in both directions: agreement below index 8 is necessary (each word is recovered byte by byte from its eight serialized bytes) and sufficient (later words never reach the serialization).",
+  "prior_art": [
+    {
+      "reference": "VCVio Algorithms/Sha2.lean, u64be, stateBytes64, stateBytes64_size at pinned commit 27feb655",
+      "relationship": "Upstream defines the big-endian word serialization and the eight-word state serialization and proves only its size. It does not prove the fiber iff or the image characterisation; those are this record."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2819, exact checked-domain dichotomy of pinned VCVio SHA-256/SHA-512 length guards (closed, never judged)",
+      "relationship": "That record concerned the checked input-length guards sha256Checked/sha512Checked. This record is about the state serialization stateBytes64, disjoint declarations and statements."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #2506, VCVio SHA-256 exact frontier: padding regions and family truncation (closed at preflight, never judged)",
+      "relationship": "That record targeted the SHA-256 padding and sha256Family (u64be appears there only as a length-field helper). This record is the SHA-512 state serialization fiber and image, which that record does not state."
+    }
+  ],
+  "research_direction": "T1 SLH-DSA SHA2 engine: exact serialization semantics of pinned VCVio SHA-512 state bytes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned Sha2 module for serialization facts upstream assumes but never states, then searched credited slugs (untruncated research tree), the bricks index and all pq-theory PRs by declaration name: stateBytes64 and u64be have zero hits outside this record's own PRs and closed #2506."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-sha512-state-serialization-exact-fiber-frontier.json",
+    "reproduce": "Formal Lean 4.36.0 over pinned VCVio@27feb655, importing only VCVio.Algorithms.Sha2. Compiled locally in assembled form (module, public import, public section) against the pinned Sha2 definitions: exit 0, axioms exactly propext, Classical.choice, Quot.sound; no sorry/native_decide; source contains no import line."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact fiber/image of pinned VCVio SHA-512 state serialization, formalized for pangjia351; no theorem of another record is used."
+  },
+  "limitations": "This characterises the pinned SHA-512 state serialization only: it does not prove collision resistance, preimage bounds or any QROM advantage, and it makes no claim about truncated family outputs."
+}
