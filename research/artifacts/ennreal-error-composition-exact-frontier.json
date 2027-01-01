@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.ToMathlib.Data.ENNReal.Operations"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nnamespace Contribution\n\n/-- Exact error-composition frontier, anchored on pinned ArkLib\n`ENNReal.one_sub_add_le_mul`\n(ArkLib.ToMathlib.Data.ENNReal.Operations): two failure\nprobabilities compose by `1 - (a + b) ≤ (1 - a) * (1 - b)` in\n`ENNReal`, and this iterates to any finite list of steps: the\nsuccess probability `1 - l.sum` of the whole list is at most the\nproduct of the per-step success terms `1 - ε`, with no finiteness\nor smallness hypothesis on the errors. The bound is sharp at a\nzero-error step: for a nonzero `a`, adjoining a step with error\n`0` gives equality `1 - (a + 0) = (1 - a) * (1 - 0)`. -/\ntheorem ennreal_error_composition_exact_frontier :\n    (∀ a b : ENNReal, 1 - (a + b) ≤ (1 - a) * (1 - b)) ∧\n    (∀ l : List ENNReal,\n        1 - l.sum ≤ (l.map fun ε => 1 - ε).prod) ∧\n    (∃ a : ENNReal, a ≠ 0 ∧ 1 - (a + 0) = (1 - a) * (1 - 0)) := by\n  refine ⟨fun a b => ENNReal.one_sub_add_le_mul a b, ?_,\n    ⟨1, by simp, by simp⟩⟩\n  intro l\n  induction l with\n  | nil => simp\n  | cons a l ih =>\n    have hstep : 1 - (a + l.sum) ≤ (1 - a) * (1 - l.sum) :=\n      ENNReal.one_sub_add_le_mul a l.sum\n    have hmono : (1 - a) * (1 - l.sum) ≤\n        (1 - a) * (l.map fun ε => 1 - ε).prod :=\n      mul_le_mul_left' ih (1 - a)\n    calc 1 - (a :: l).sum = 1 - (a + l.sum) := by\n          simp [List.sum_cons]\n      _ ≤ (1 - a) * (1 - l.sum) := hstep\n      _ ≤ (1 - a) * (l.map fun ε => 1 - ε).prod := hmono\n      _ = ((a :: l).map fun ε => 1 - ε).prod := by\n          simp [List.map_cons, List.prod_cons]\n\nend Contribution\n",
+  "theorem": "Contribution.ennreal_error_composition_exact_frontier",
+  "dependencies": []
+}
