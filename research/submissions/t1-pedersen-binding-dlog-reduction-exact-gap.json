@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Pedersen binding-to-DLog reduction exact success gap",
+  "claim": "Exact accounting of the pinned Pedersen binding-to-discrete-log reduction. The pinned module VCVio.Schemes.Pedersen (VCVio@27feb655) proves pedersenCommit.binding_le_dlog: for a generator g with a bijective scalar map, the binding success probability of every binder against pedersenCommit g is at most the DLog success probability of pedersenCommit.dlogReduction binder, which extracts (d1 - d2) / (m2 - m1) from a double opening and outputs 0 otherwise. Selected theorem Contribution.t1_pedersen_binding_dlog_reduction_exact_gap computes the DLog success probability exactly: it equals the binding success probability plus (Fintype.card F)^-1 times the probability that the binder, run on the zero public parameter, fails to produce a double opening of the form m1 != m2 with d1 * g = c and d2 * g = c. The reason is a pointwise dichotomy on the shared experiment (uniform trapdoor x, binder output on x * g): the reduction wins if and only if the binder double-opens or x = 0, since a double opening extracts x exactly and the fallback output 0 is correct exactly at x = 0; the x = 0 slice has mass 1 / |F| and sees the zero parameter. Hence the pinned inequality is an equality up to this explicit zero-trapdoor term: the reduction loses nothing on nonzero trapdoors, and its entire advantage over the binder is the exactly computed zero-parameter failure mass scaled by 1 / |F|.",
+  "novelty": "Searched fresh on 2027-01-01: GitHub search over pq-theory PR titles and bodies for pedersenCommit, binding_le_dlog, dlogReduction, Pedersen binding, the theorem name and the slug all return zero hits (Pedersen alone returns one closed UOV card mentioning it in passing, perfectlyHiding returns the closed generic CommitmentScheme perfect-binding card #4035, neither states this reduction accounting), and the local ledger slugs, bricks snapshot and open/closed PR lists likewise have zero hits for these pinned symbols. Neighbouring families screened and rejected this round include the banned advantage-identity shapes, bound-tightness constant equalities, Sigma, tweakable-hash, winning-frontier, prf-zero, cocdh, entropy-smoothing, encrypt-then-MAC, universal-hash AU/AXU and domain-structure shapes, plus the occupied generic CommitmentScheme perfect-binding and trapdoor-extraction cards. New here is the exact success probability of the named Pedersen binding-to-DLog reduction, with the zero-trapdoor gap term computed exactly rather than bounded.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Schemes/Pedersen.lean",
+      "relationship": "Pinned pedersenCommit scheme, pedersenCommit.dlogReduction and pedersenCommit.binding_le_dlog, the inequality binding success at most DLog success of the reduction. The module proves only the inequality; the exact gap formula proved here identifies the difference as (1 / |F|) times the binder failure probability on the zero public parameter, via the pointwise win dichotomy binding-win or trapdoor zero."
+    }
+  ],
+  "research_direction": "Summit T1 Pedersen commitments: exact success accounting of the binding-to-DLog reduction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Schemes/Pedersen.lean",
+        "title": "VCVio Pedersen commitment pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned Pedersen commitment scheme and its binding-to-DLog reduction inequality; the root theorem imports this module and computes the reduction success probability exactly.",
+        "priority_evidence": "Pinned commit 27feb655 in the pq-theory Policy v7 Wave 2 stack, read on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "Fresh dedup on 2027-01-01: GitHub search over pq-theory PR titles and bodies (pedersenCommit, binding_le_dlog, dlogReduction, Pedersen binding, theorem name and slug all 0 hits; Pedersen 1 closed UOV mention, perfectlyHiding 1 closed generic commitment card), local ledger slugs, bricks snapshot and open/closed PR lists (0 hits for these symbols). The pinned Pedersen module proved only the binding-to-DLog inequality; screened neighbours in the banned advantage-identity, bound-tightness, Sigma, tweakable, winning-frontier, prf-zero, cocdh, entropy-smoothing, encrypt-then-MAC, universal-hash and domain-structure families were rejected as occupied, banned or merit-rejected."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-pedersen-binding-dlog-reduction-exact-gap.json",
+    "reproduce": "pnp check research/submissions/t1-pedersen-binding-dlog-reduction-exact-gap.json --lean with the track-pinned tools (Policy v7 Wave 2, pq protocol 569772d0). Selected theorem Contribution.t1_pedersen_binding_dlog_reduction_exact_gap, imports [VCVio.Schemes.Pedersen, VCVio.EvalDist.Monad.Branch]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned Pedersen module and its pinned import closure (VCVio@27feb655 over Mathlib fc4f59e5 oleans); axioms propext, Classical.choice and Quot.sound only; assembled form (imports + namespace + source, source import lines 0) also exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after fresh three-gate dedup, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact DLog success probability of the pinned pedersenCommit.dlogReduction for every binder, under a bijective scalar map for the generator, over a finite field. No claim is made about computational binding of Pedersen commitments beyond this reduction accounting, about hiding, or about any concrete group: the formula is an exact identity for the named reduction, whose gap over the binder is precisely the zero-trapdoor slice."
+}
