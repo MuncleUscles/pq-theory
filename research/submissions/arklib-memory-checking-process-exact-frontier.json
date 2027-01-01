@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "ArkLib memory-checking exact frontier: append composition, first-failure classification, read-only consistency (formal)",
+  "claim": "Proves MemoryFrontier.result over pinned ArkLib@08dd9464, importing only ArkLib.ProofSystem.ConstraintSystem.MemoryChecking. For every index type, value family, memory representation with a pinned MemoryChecking.Memory instance and decidable value equality, this record proves the exact frontier of the pinned ReadWrite.processMemoryOps trace processor: (1) append composition - processing ops1 ++ ops2 equals processing ops1 and then, on success, ops2 from the resulting memory, so traces compose exactly with failure absorbing; (2) first-failure classification - processing returns none iff the trace decomposes as a successful prefix, then a read whose value differs from the memory reached after that prefix, then an arbitrary suffix, so every failure has a first inconsistent read and every such decomposition fails; (3) read-only exactness - a trace of reads succeeds with the memory unchanged iff every read value equals the memory contents at its index. The statement names only pinned declarations (processMemoryOps, MemoryOp, MemoryRead, Memory.read); all helpers are local to the artifact and no candidate definition occurs in the statement.",
+  "novelty": "Declaration-name search over all pq-theory PRs (open and closed) returns zero hits for processMemoryOps and MemoryChecking, the bricks index (7824 bricks, generated 2027-01-01T10:13Z) contains neither name, and the untruncated research tree (2762 entries) has no memory-checking path. Upstream defines the memory-checking relations and the trace processor but proves nothing about them: no composition law, no failure classification and no read-only consistency criterion. The sharp content is the iff classification of failure by a first inconsistent read after a successful prefix, which is exactly the soundness/completeness semantics a lookup or memory argument over this pinned processor needs, together with append composition for splitting traces.",
+  "prior_art": [
+    {
+      "reference": "ArkLib ArkLib/ProofSystem/ConstraintSystem/MemoryChecking.lean at pinned commit 08dd9464aa25b80202f3877103676d59f24aa013",
+      "relationship": "Upstream defines MemoryOp, the Memory typeclass, ReadOnly.relation and ReadWrite.processMemoryOps/relation, with function and Vector instances. It proves no composition, failure-classification or read-only consistency theorem; those exact semantics are this record."
+    },
+    {
+      "reference": "ArkLib lookup/memory-checking design in ProofSystem/ConstraintSystem (pinned ArkLib@08dd9464)",
+      "relationship": "The pinned module is the generic framework other constraint-system arguments instantiate. This record does not reprove any lookup argument; it characterises the trace processor itself, for every Memory instance, which is the semantic layer such arguments assume."
+    }
+  ],
+  "research_direction": "ArkLib proof-system stack: exact trace semantics of the pinned memory-checking processor (composition, first failure, read-only consistency).",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/ConstraintSystem/MemoryChecking.lean",
+        "title": "ArkLib MemoryChecking.lean at pinned commit 08dd9464 (processMemoryOps definition)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "Pinned upstream definitions that this record characterises; upstream proves no frontier fact about them.",
+        "priority_evidence": "Pinned commit precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Read the pinned ArkLib Data/ProofSystem light modules for concrete definitions upstream assumes but never characterises, avoiding the Sha2/UInt closure and the MerkleLevels family already merit-rejected in pq-theory (#2306, #2821). Searched credited slugs (untruncated research tree, 2762 entries), the bricks index (7824 bricks) and all pq-theory PRs by declaration name: processMemoryOps and MemoryChecking have zero hits everywhere."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/arklib-memory-checking-process-exact-frontier.json",
+    "reproduce": "Formal Lean 4.36.0 over pinned ArkLib@08dd9464aa25b80202f3877103676d59f24aa013, importing only ArkLib.ProofSystem.ConstraintSystem.MemoryChecking. Compiled locally in assembled form (module, public import, public section, then artifact source) against the verbatim pinned module: exit 0 with --trust=0, axioms exactly [propext], no sorry/native_decide/bv_decide, no import lines in the artifact source, no private helpers, no unfold/simp-only of upstream definitions. Triviality probe: all three root components resist rfl/decide/omega/simp/grind (0/3 automation-closed)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfA5845B7027c1121bF26A36b130aFCF78A7eE540",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact append-composition, first-failure classification and read-only consistency frontier of the pinned ArkLib memory-checking trace processor, formalized for pq-theory."
+  },
+  "limitations": "This characterises the pinned processMemoryOps semantics for an abstract Memory instance only: it does not prove soundness or completeness of any concrete lookup argument, polynomial commitment or constraint system built on memory checking, and it assumes decidable equality of stored values as the pinned definition does."
+}
