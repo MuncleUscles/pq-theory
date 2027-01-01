@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1 Fischlin completeness error exact frontier: zero iff sum budget reaches rho*(2^b-1), trivial bound iff no challenges",
+  "claim": "T1FischlinCompletenessErrorFrontier.main, Lean 4.36, imports VCVio.CryptoFoundations.Fischlin.Completeness (VCVio@27feb655). For all rho b S t : Nat, the pinned Fischlin completeness error Fischlin.completenessError rho b S t = rho * ((2^b - (S/rho + 1)) / 2^b)^t (Fischlin 2005 Lemma 1, ENNReal) satisfies: (1) it is 0 iff rho = 0 or (0 < t and rho * (2^b - 1) <= S), so with at least one challenge the sharp sum-budget threshold for zero completeness error is exactly S >= rho * (2^b - 1); (2) it equals the trivial bound rho iff rho = 0 or t = 0, hence is strictly below rho whenever rho > 0 and t > 0; (3) it never exceeds rho; (4) it is antitone in the sum budget S; (5) it is antitone in the challenge count t; (6) it depends on S only through the plateau value S / rho, so it is constant on each block of S with fixed quotient.",
+  "novelty": "GitHub issue search on MuncleUscles/pq-theory (2027-01-01, all states) returns 0 PRs for completenessError and the local novelty index returns 0 for completenessError and Fischlin; the 6 Fischlin PRs concern small-sum tuple counts (#4637), online-extraction error (#3040/#2980) and restrictChallenges (#4033), none classifying the completeness error scalar. Pinned upstream defines Fischlin.completenessError and proves the completeness bound using it, but states no zero characterization, no sharp sum-budget threshold, no trivial-bound dichotomy, and no monotonicity or plateau law for the scalar itself. Present result is that exact parameter frontier of the Lemma 1 error term consumed by Fischlin-transform signature completeness on the T1 ladder.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/Fischlin/Completeness.lean",
+      "relationship": "Pinned upstream: defines Fischlin.completenessError rho b S t = rho * ((2^b - (S/rho + 1)) / 2^b)^t and proves Fischlin completeness with this error term. No zero characterization, sharp threshold, trivial-bound dichotomy, monotonicity, or plateau law for the scalar. Present result adds that exact frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4637",
+      "relationship": "Closed prior work: exact count of small-sum Fischlin hash tuples and the stars-and-bars frontier. Present result concerns the completeness error scalar completenessError and its zero/trivial-bound thresholds, not tuple counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3040",
+      "relationship": "Closed prior work: Fischlin online-extraction error exact frontier. Present result is about the completeness (honest signing) error term, a different scalar with a sharp sum-budget zero threshold."
+    }
+  ],
+  "research_direction": "Summit T1 signature transforms: exact parameter frontier of the pinned Fischlin completeness error term",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Swept 2027-01-01 before submission: GitHub all-state search completenessError 0, local novelty index 0; nearest Fischlin PRs distinguished in prior_art. Pinned source: https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/Fischlin/Completeness.lean"
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fischlin-completeness-error-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/t1-fischlin-completeness-error-exact-frontier.json for static diagnostics; assembled Lean 4.36.0 bundle (import Init plus artifact imports ['VCVio.CryptoFoundations.Fischlin.Completeness']) compiles with lean --trust=0 and #print axioms T1FischlinCompletenessErrorFrontier.main shows only propext, Classical.choice, Quot.sound (local proof_gate PASS, rerun before submission)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1927a8f1cc0AD2d2C8483914c82ED251a51e0BcC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the zero dichotomy for Fischlin.completenessError with sharp threshold S >= rho * (2^b - 1) when t > 0; proved it equals the trivial bound rho iff rho = 0 or t = 0 and is otherwise strictly below rho; proved the bound by rho, antitonicity in both the sum budget S and challenge count t, and constancy on S-plateaus with fixed S / rho; swept pq-theory PRs and the local novelty index for completenessError/Fischlin prior art."
+  },
+  "limitations": "Exact frontier of the pinned scalar error term only; it does not reprove Fischlin completeness, does not bound any concrete scheme's failure probability beyond the upstream bound that consumes this term, and the zero threshold is a property of the bound as pinned (truncated subtraction and Nat division), not a claim that signing never fails below it."
+}
