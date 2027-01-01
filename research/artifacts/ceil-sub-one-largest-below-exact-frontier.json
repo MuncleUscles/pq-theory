@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.ToMathlib.Algebra.Order.Floor.Semiring"
+  ],
+  "source": "-- SPDX-License-Identifier: CC0-1.0 OR MIT OR Apache-2.0\n\nnamespace Contribution\n\n/-- Exact largest-natural-strictly-below frontier, anchored on pinned\nArkLib `Nat.cast_ceil_sub_one_lt`\n(ArkLib.ToMathlib.Algebra.Order.Floor.Semiring): for `0 < z` in a\nfloor semiring with strict order, the natural number\n`⌈z⌉₊ - 1` casts to a value strictly below `z`, and it is the\nlargest such natural: every natural `m` with `(m : R) < z` satisfies\n`m ≤ ⌈z⌉₊ - 1`, with no positivity hypothesis needed for\nmaximality. The positivity hypothesis for strictness is sharp:\nat `z = 0` over the rationals, `⌈z⌉₊ - 1 = 0` does not cast\nstrictly below `z`. -/\ntheorem ceil_sub_one_largest_below_exact_frontier :\n    (∀ {R : Type*} [Semiring R] [LinearOrder R] [FloorSemiring R]\n        [IsStrictOrderedRing R] (z : R), 0 < z →\n        ((⌈z⌉₊ - 1 : ℕ) : R) < z) ∧\n    (∀ {R : Type*} [Semiring R] [LinearOrder R] [FloorSemiring R]\n        (z : R) (m : ℕ), (m : R) < z → m ≤ ⌈z⌉₊ - 1) ∧\n    (∃ z : ℚ, ⌈z⌉₊ - 1 = 0 ∧ ¬ (((⌈z⌉₊ - 1 : ℕ) : ℚ) < z)) := by\n  refine ⟨fun {R : Type*} [Semiring R] [LinearOrder R]\n        [FloorSemiring R] [IsStrictOrderedRing R] (z : R)\n        (hz : 0 < z) =>\n      Nat.cast_ceil_sub_one_lt (R := R) (z := z) hz,\n    fun {R : Type*} [Semiring R] [LinearOrder R] [FloorSemiring R]\n        (z : R) (m : ℕ) (hm : (m : R) < z) => ?_,\n    ⟨0, by simp, by simp⟩⟩\n  have hceil : m + 1 ≤ ⌈z⌉₊ := Nat.add_one_le_ceil_iff.mpr hm\n  omega\n\nend Contribution\n",
+  "theorem": "Contribution.ceil_sub_one_largest_below_exact_frontier",
+  "dependencies": []
+}
