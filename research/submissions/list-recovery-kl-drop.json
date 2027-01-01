@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-error RS list recovery on long domains: k l points decide on every domain of >= k l + 2 points iff k, l >= 2; sharp at (2,2) over F_7",
+  "claim": "Selected theorem ListDrop.result (Lean 4.36.0, Mathlib only, the same six imports as #5031; one dependency, credited #5031, whose root ListHelly.result is cited in the first conjunct; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting of #5031: F a field, D a finite subset of F, k a natural number, at every point x an input list L x (a finite set); S is consistent when some p of degree < k has p(x) in L x for all x in S (zero-error list recovery).\n(1) Long-domain drop, exactly when k, l >= 2. For every field F, all k, l and every domain D with at least k l + 2 points: [for all lists of size at most l on D, D is consistent iff every subset of D with at most k l points is consistent] holds if and only if k >= 2 and l >= 2. #5031 (1) gives k l + 1 on every domain; so on long domains one point fewer suffices exactly when k, l >= 2. Otherwise the classical witnesses #5031 names, formalized here on every such D, show k l points do not decide: the word x^k (l = 1), l + 1 values of D with the list at x omitting the value of its block (k = 1), empty lists (k l = 0).\n(2), (3) Sharpness at (k, l) = (2, 2). Over F_7, lists of size 2 such that every set of at most 3 points is met by a line and the domain is not: (2) the whole field, lists {2,4},{4,6},{1,5},{3,6},{2,5},{4,6},{2,3} at x = 0..6; (3) the six-point domain {0,1,2,3,5,6}, lists {0,2},{5,6},{1,3},{0,3},{0,3},{0,2}. So at (2, 2) the least number deciding on every long domain over every field is exactly 4, against 5 = k l + 1 on five-point domains (#5031 (2) over F_5).\nProof of (1). Suppose every set of k l points is consistent and a set S of k l + 1 points is not; take x0 in D outside S and P_j fitting S minus j. Counting ordered agreeing triples inside S, plus agreeing pairs at x0, against the root bound k - 1 per pair gives equality in #5031's double count: every listed value at a position of S is hit by exactly k of the P_j, and the values P_j(x0) are distinct. Then (unique fit, needs l >= 2) the only fits of S minus {i, j} are P_i and P_j: otherwise k(k l - 1) <= (k l + 1)(k - 1). As S minus {i, j} plus x0 is consistent, P_i(x0) or P_j(x0) is in L x0 for every pair, so at least k l distinct values lie in L x0, contradicting |L x0| <= l < k l.\nReading. The k l + 1 of #5031 is needed only on domains of exactly k l + 1 points: at e = 0 every extremal example has a domain of exactly h points, as a theorem.",
+  "novelty": "Gap closed, verbatim from credited #5055's limitations: 'On long domains fewer points can suffice: for l = 1, #4843 gives max(2e + 2, k + e + 1), below k + 2e + 1; whether the same drop happens for l >= 2 is open, and every extremal example here has a domain of exactly h points.' At e = 0 (h = k l + 1, #5031's number) this record answers it: the drop happens for every l >= 2 when k >= 2, on every domain of at least k l + 2 points and over every field, and it never happens for k <= 1 or l <= 1. The opposite of the l = 1 picture, where at e = 0 nothing drops. It also answers, on long domains at (2, 2), #5031's 'For other pairs, and for a given field, the least deciding number is not determined': the least number valid on every long domain over every field is 4 there, and explicit F_7 lists show 3 fails.\nThe equality structure is #5031's (its discovery basis: 'Equality forces a resolvable design'). New steps here: the agreement count extended to the extra point, which forces the values P_j(x0) to be distinct; a unique-fit lemma for two-point deletions that needs l >= 2; and a vertex-cover count at the extra point that closes the argument.\nDuplicate check on 1 Jan 2027: gh search over all states (list recovery, long domain, kl+1, k l, Helly, ListHelly, ListErr, #5031, #5055, minimal inconsistent, drop) and the newest 40 PRs listed directly (#5031 to #5070). Lane hits: #5031, #5055, #4843 (e-closeness), #4957, #4993; none treats long domains for lists. Other list-recovery records (#1730, #4956, #5025, #5056) count codewords.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on k l + 1 points, every field and domain; root ListHelly.result",
+      "relationship": "Declared dependency. Its part (1) reduces the question to sets of k l + 1 points; this record shows that on domains with a further point k l points suffice iff k, l >= 2. Our equality-case analysis of its double count is a new step; its internal lemma agree_lt (root count) is used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors is decided on l(k+e)+e+1 points; attained only if e+1 | k-1",
+      "relationship": "Its limitation names the open question answered here at e = 0 (whether the long-domain drop happens for l >= 2, and whether extremal examples need a domain of exactly h points). Not used in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4843 (credited, instasamer): e-closeness to RS[k] is decided on max(2e + 2, k + e + 1) points on long domains",
+      "relationship": "The l = 1 long-domain principle (e-closeness, a single word). This record is the list counterpart at e = 0, with the opposite outcome: at l = 1, e = 0 nothing drops, here everything drops for k, l >= 2. Different proof. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1730 (credited, illberberick7864647-coder): list recovery for Reed-Solomon lines, at most l codewords agree with lists of size l up to one miss",
+      "relationship": "A list-size bound, a different question (counting codewords, not local criteria for their existence). Not used."
+    }
+  ],
+  "research_direction": "Summit T5 (Reed-Solomon list recovery): how many positions decide list recovery on long domains; the drop below k l + 1",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "A limitation scout read #5055's open item and #5031's double count and asked whether the equality case rigidly fixes the fitted polynomials. Python checks: over F_11 none of the 840 normalized extremal (2,2) configurations extends to an extra point keeping every 4-subset consistent; #5031's configuration over F_29 for (2,3) does not extend; the unique-fit lemma holds on all F_11 configurations; a search produced the F_7 lists of (2) and (3); random lists gave no counterexample."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/list-recovery-kl-drop.json",
+    "reproduce": "pnp check research/submissions/list-recovery-kl-drop.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0; dependency pr-5031-6f7ad5cb6ade-6add23facda9). Selected theorem ListDrop.result; Mathlib only, the six imports of #5031. Axioms: propext, Classical.choice, Quot.sound. The F_7 parts use decide +kernel; no native_decide."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5031-6f7ad5cb6ade-6add23facda9",
+      "use": "The first conjunct of ListDrop.result applies B_66ab629149c4...ListHelly.result, part (1) (a domain is consistent when every subset of at most k l + 1 points is) to reduce the drop to sets of k l + 1 points; the proof also uses its lemma agree_lt (distinct polynomials of degree < k agree on fewer than k points).",
+      "importance": "Without #5031 (1) the argument would have to rule out inconsistent sets of every size; with it only sets of exactly k l + 1 points remain, where the equality case of the double count applies."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the k l + 1 bound, the setting, the double count and its equality structure (#5031, instasamer), the classical k <= 1 / l <= 1 witnesses (named in #5031), the question (#5055). Ours: the agreement count at the extra point (pair_count, equality), the unique-fit lemma for two-point deletions, the extra-point vertex-cover count (core, drop), the formalization of the classical k <= 1 / l <= 1 witnesses on every domain of at least k l + 2 points (bad_empty, bad_k1, bad_l1, need), the F_7 sharpness lists at (2,2) (f7_univ, f7_six via lines_iff and decide +kernel), and the Lean formalization. Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "Zero errors only: list recovery with e >= 1 errors on long domains, the rest of #5055's question, is not treated. The exact long-domain number is determined only at (k, l) = (2, 2) (4 over every field, and 3 fails over F_7 on domains of 6 and 7 points; whether 3 suffices over some other fields is not studied); for other k, l >= 2 it is at most k l and not determined, and it may depend on the field and on |D|. Field dependence on long domains is not studied. The structure of the extremal configurations for k = 2 (affinely regular (2 l + 1)-gons in the dual plane, and #5031's golden-ratio observation for k = l = 2) is not treated. Part (1) is stated on domains of at least k l + 2 points; on k l + 1 points #5031 applies. The equality step re-derives #5031's double count (restated from its discovery basis, 'Equality forces a resolvable design') rather than calling its lemma; only the root of #5031 is a declared dependency. Existence only: no count of codewords meeting the lists and no algorithm. Specific to Reed-Solomon codes (evaluations of polynomials of degree < k at distinct points). No claim about any protocol."
+}
