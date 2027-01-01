@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5 affine/scalar combiner loss cliff: redundancy n-d vs n-d-1 exact frontier",
+  "claim": "Agreement-loss budget cliff for the CWYZ26 affine and scalar combiners on the T5 ladder (Reed-Solomon proximity gaps and correlated agreement), anchored to pinned ReedSolomon.affineMcaError and ReedSolomon.scalarMcaError (ArkLib@08dd9464). For domain length n=|iota|, output degree bound d, agreement threshold A and allowed agreement loss s, with q=|F|: (1) If n<=d+s then affineMcaError=0: interpolating the second received word on min(d,|agreement|) agreement points and setting the first witness to P minus the affine multiplier times that interpolant loses at most n-d<=s agreements. (2) If A<=n and d+s<n then (q^2)^-1<=affineMcaError: the zero first word, second word x^d, candidate 0 and challenge (0,0) are exceptional, since every second witness of degree below d disagrees with x^d on more than s points. (3) If n<=d+s+1 then scalarMcaError=0 by the same interpolation with d+1 points, as the scalar second witness may have degree at most d. (4) If A<=n and d+s+1<n then q^-1<=scalarMcaError, witnessed by x^(d+1) at challenge 0. (5) In the separation window d+s+1=n with A<=n, scalarMcaError=0 while affineMcaError>=(q^2)^-1. (6) For A<=n, affineMcaError=0 iff n<=d+s and scalarMcaError=0 iff n<=d+s+1. The loss budget must therefore cover the redundancy n-d for the affine combiner but only n-d-1 for the scalar combiner; the strict degree bound on the affine second witness costs exactly one extra lost agreement.",
+  "novelty": "Credited neighbours give the vanishing-iff/no-exceptional-candidate and monotonicity frontier (#2164), exact affine/scalar error values in the high-agreement Johnson regime 2n+d+2<=3A (#3284, #3583) and the full-agreement value 1/q at n=d+2 or d+3, s=0 (#4785). None determines when these errors vanish as a function of the loss budget s. The new obstacle is interpolation-versus-monomial packing of agreement loss: a second-witness interpolant on d (affine) or d+1 (scalar) agreement points caps the loss at n-d resp. n-d-1, while the monomials x^d resp. x^(d+1) force every admissible second witness to lose more than s agreements below those budgets, so the zero/positive cliff and the one-point affine-scalar separation window d+s+1=n are exact. Deleting the credited high-agreement exact values leaves this loss-budget cliff untouched.",
+  "prior_art": [
+    {
+      "reference": "ArkLib upstream ReedSolomon.affineMcaError/scalarMcaError/IsAffineExceptional/IsScalarExceptional (pinned ArkLib@08dd9464)",
+      "relationship": "Anchors and proof infrastructure. Upstream defines both combiner errors and proves elementary bounds, but never determines the loss-budget vanishing cliff n<=d+s resp. n<=d+s+1 or the separation window."
+    },
+    {
+      "reference": "pq-theory affine/scalar MCA error exact frontier (credited #2164)",
+      "relationship": "Proves vanishing iff no exceptional candidate, quantization lower bounds and antitonicity in A and s. This bundle determines exactly for which loss budgets s vanishing holds at every A<=n, which #2164 does not imply."
+    },
+    {
+      "reference": "pq-theory affine/scalar combiner error exact in Johnson regime (credited #3284, #3583) and full-agreement 1/q (credited #4785)",
+      "relationship": "Exact error values under high agreement 2n+d+2<=3A or A=n, s=0. The present cliff is in the loss budget s at arbitrary A<=n, including the separation window d+s+1=n where scalar vanishes but affine does not."
+    },
+    {
+      "reference": "pq-theory affine-combiner agreement loss dichotomy (closed unmerged #2598)",
+      "relationship": "Classifies lost coordinates by multiplier vanishing and error cancellation. It does not bound the total loss, determine vanishing, or compare affine with scalar; disclosed as the closest agreementLoss neighbour."
+    }
+  ],
+  "research_direction": "T5 RS correlated agreement: affine vs scalar combiner agreement-loss cliff",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "priority_evidence": "Pinned ArkLib affineMcaError and scalarMcaError declarations predate this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/ArkLib",
+        "relationship": "Pinned declarations ReedSolomon.affineMcaError and ReedSolomon.scalarMcaError are the anchors; the loss-budget cliff is new.",
+        "title": "ArkLib Affine Combiners for Reed-Solomon Proximity Gaps"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-02: credited ledger tree 1402 submissions, loss-cliff/agreement-loss/loss-budget/separation-window slugs 0, affine-scalar only #2164 disclosed. Bricks 2027-01-01T20:18Z pq-theory 1391: agreementLoss/IsLossWitness/loss budget/separation window 0, affineMcaError 4 (#2164/#3284/#4785/ReedMuller disclosed), scalarMcaError 2 (#2164/#3583), interleavedAffineMcaError 2 different. GitHub PR search complete: slug 0, agreementLoss 1 closed unmerged #2598 disclosed, IsLossWitness 2 closed (#2598/#3919), affine-scalar separation 0, loss cliff 0. Ladder T5 RS correlated agreement (affine/scalar combiners, CWYZ26); claim carries affineMcaError/scalarMcaError throughout. pnp-tools-a01f3e7 check syntax-pass: est 115B (rawSpec 23B; full head 646B), evidence 14913/65536, source 11832B, bundle 12298B, reachableDefinitions []. Canonical semantics render 5794B<32768, statementNodes 805, ownConsts 0. Serialized type distinct 1764/total 8856, type+value distinct 19156/total 1591865 over 22 Contribution decls (credited laneY all distinct 33117). 6 parts, triviality probe 0/6, manual 0, automation expected 0/6. Assembled lean --trust=0 rc0, axioms propext/Classical.choice/Quot.sound, source zero imports, statement no match/if-let/self-def. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-scalar-loss-cliff-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-affine-scalar-loss-cliff-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact agreement-loss budget cliff for affine and scalar Reed-Solomon combiners: affine vanishes iff n<=d+s, scalar iff n<=d+s+1 (for A<=n), with monomial sharpness witnesses x^d and x^(d+1) and the separation window d+s+1=n. Anchored to pinned affineMcaError/scalarMcaError. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle."
+  },
+  "limitations": "The iff characterizations and positive lower bounds require A<=n; for A>n both errors vanish for the elementary reason that no candidate reaches the agreement threshold, which is not claimed here. Lower bounds (q^2)^-1 and q^-1 are quantization bounds from one exceptional challenge, not exact error values in the positive regime. The domain embedding, field and index type are arbitrary finite types as in the pinned definitions."
+}
