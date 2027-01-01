@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "VCVio.CryptoFoundations.SymmEncAlg.INDCPA"
+  ],
+  "source": "namespace Contribution\n\nopen OracleComp OracleSpec ENNReal\n\ntheorem symm_enc_indcpa_leak_injective_exact_frontier\n    {M Λ : Type} [DecidableEq Λ] (leak : M → Λ) :\n    (∀ (K C : Type) (encAlg : SymmEncAlg ProbComp M K C)\n        (A : encAlg.IND_CPA_Adversary),\n        encAlg.IND_CPA_Advantage ProbCompRuntime.probComp leak A = 0) ↔\n      Function.Injective leak := by\n  constructor\n  · intro hall m₀ m₁ hleak\n    by_contra hne\n    classical\n    let enc0 : SymmEncAlg ProbComp M Unit M :=\n      ⟨pure (), fun _ m => pure m, fun _ c => pure (some c)⟩\n    let adv : enc0.IND_CPA_Adversary := do\n      let c? ← (unifSpec + LeftOrRight.spec M M).query (Sum.inr (m₀, m₁))\n      return decide (c? = some m₁)\n    have hw := hall Unit M enc0 adv\n    rw [SymmEncAlg.IND_CPA_Advantage_eq_boolDist] at hw\n    have ht : enc0.IND_CPA_Experiment leak adv true = pure true := by\n      simp [enc0, adv, SymmEncAlg.IND_CPA_Experiment, hleak]\n    have hf : enc0.IND_CPA_Experiment leak adv false = pure false := by\n      simp [enc0, adv, SymmEncAlg.IND_CPA_Experiment, hleak, hne]\n    rw [ht, hf] at hw\n    simp [MeasureTheory.Measure.boolDist] at hw\n  · intro h K C encAlg A\n    rw [SymmEncAlg.IND_CPA_Advantage_eq_boolDist]\n    have hexp : encAlg.IND_CPA_Experiment leak A true =\n        encAlg.IND_CPA_Experiment leak A false := by\n      unfold SymmEncAlg.IND_CPA_Experiment\n      congr 1\n      funext k\n      congr 2\n      funext ⟨m₀, m₁⟩\n      by_cases hleak : leak m₀ = leak m₁\n      · have hmm : m₀ = m₁ := h hleak\n        simp [LeftOrRight.oracle_apply_of_leak_eq, hmm]\n      · simp [LeftOrRight.oracle_apply_of_leak_ne, hleak]\n    rw [hexp, MeasureTheory.Measure.boolDist_self]\n\nend Contribution\n",
+  "theorem": "Contribution.symm_enc_indcpa_leak_injective_exact_frontier",
+  "dependencies": []
+}
