@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "One coherent batch characterizes multiplicative domination of adaptive parallel QROM branches with quantum advice",
+  "claim": "Fix a nonempty finite address set X, a finite additive abelian group Y, decidable equality on both, a local interpretation I and an advice register A. Each table H from X to Y has two substates real(H) and ideal(H) on A, with table weights included in their traces. For any natural point budget Q, let b(H) be the zero-one vector indexed by ordered lists of Q address and answer pairs. It is one exactly when every answer agrees with H at its address. For any nonnegative real c, form the sum over H of (c times the ideal matrix minus the real matrix) tensored with the outer product of b(H) with itself. This sum is positive semidefinite if and only if the following holds for every additional register B with a common independent substate, every output family and every QuantumComp over qromBatchSpec X Y with IsPointBound Q. At each leaf, sum the jointPost matrices of parallelOracleRuntime H over H, starting with the corresponding advice and the extra substate. The ideal sum times c minus the real sum is positive semidefinite. The order includes the residual quantum register and the branch weight, even for programs that lose mass.",
+  "novelty": "The criterion compares two table laws and their quantum advice in aggregate, not table by table. For instance, uniform binary tables of even and odd parity have disjoint supports. With identical independent advice and more than 2Q addresses, each matrix entry fixes at most 2Q addresses, leaving a free bit that pairs the two parities. The test thus passes both ways at c = 1. The proof carries a signed matrix for the remaining point budget. A single congruence sums over possible answers to the next batch. On each side only the actual answer list survives, giving the inverse query permutation and consuming exactly the batch width. Local operations preserve the order by complete positivity, and summability justifies combining outcomes. Conversely, a program that queries a uniform superposition of all address lists with zero answers returns the test matrix scaled by 1/|X|^Q. No inversion of a reference state is needed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/97987e7cf524e131c87d20eefb3d02c71750f7f6/research/submissions/t1-vcvio-adaptive-hybrid-least-one-sided-charge.json#L5-L7",
+      "relationship": "Characterizes additive squared-distance bounds through local port tests rather than multiplicative order on correlated table-advice ensembles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/fba438a03c642fefa962c7519e51c68cddf4c508/research/submissions/qrom-bilateral-disagreement-o2h.json#L5-L7",
+      "relationship": "Compares two fixed-table executions with common input and bilateral additive charges rather than an aggregate multiplicative operator criterion."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelHybrid.lean#L148-L164",
+      "relationship": "The parallel hybrid compares fixed tables with common input by an additive square-root charge on reference queries. The present equivalence instead compares unnormalized output matrices from two ensembles multiplicatively."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/e0630b29ae2bc34acea147e6fcb564fe1a5e55ef/research/submissions/qrom-cq-o2h-sharp-adaptive-batch-profile.json#L5-L7",
+      "relationship": "Bounds additive branch distance from operator incidence estimates on correlated advice. It uses the same advice for both tables at each label and does not give a necessary matrix test for a factor."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/620523c75c4db0a522b71c94f9f877adbc3aaf6f/research/submissions/qrom-kwise-independence-indistinguishability.json#L5-L7",
+      "relationship": "Transfers scalar event probabilities under limited independence, including events with extra table reads. Here the advice may depend on the table and the test is necessary and sufficient for operator order without extra reads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/65283b991667fd82784ad0ab5f28990ce17afcd6/research/submissions/t14-compressed-qrom-minimal-branch-tests.json#L5-L7",
+      "relationship": "Characterizes tests that vanish on compressed branches using attainable basis columns. Vanishing on a support does not compare the weights or off-diagonal entries of two different ensembles."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/9b599def4f03d4100541fafdfd612bdf724b81c4/research/submissions/qrom-entangled-advice-multi-target.json#L5-L7",
+      "relationship": "Uses marginal domination for each table and advice coloring to bound multi-target success. The aggregate order here can hold when no finite factor works table by table."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/Quantum/Oracle/ParallelPreimage.lean#L54-L125",
+      "relationship": "A potential consumer is the uniform preimage bound. For each possible guess x, test both ensembles after setting their weights to zero unless H(x) equals the target. Take traces at leaves guessing x and sum. The uniform estimate separately requires a round bound and a table-independent input."
+    }
+  ],
+  "research_direction": "Summit T1.4 (pq-theory/README.md:74,76): a reusable change-of-law test for parallel QROM preimage bounds with correlated quantum advice.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/d44d8ccf159aa16749d42d618fc966902087c2fa/research/submissions/qrom-kwise-independence-threshold-sharp.json#L5-L7",
+        "title": "Sharp k-wise independence threshold parity family",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "Supplies the prior parity-family construction cited in the illustrative example distinguishing uniform binary parity tables.",
+        "priority_evidence": "Merged pq-theory record at d44d8ccf159aa16749d42d618fc966902087c2fa."
+      }
+    ],
+    "discovery_basis": "Derived the signed matrix invariant from the pinned parallel oracle permutation. The same answer selection handles early returns and adaptive calls. The converse uses the uniform function state to realize the full test in the runtime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrom-advice-multiplicative-domination.json",
+    "reproduce": "Run pnp check research/submissions/parallel-qrom-advice-multiplicative-domination.json --lean under Policy v7 with VCVio at 27feb655b193341c6405d05ec4b0028284b44779. The sole public theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "contributions": "Developed the signed matrix criterion, adaptive congruence proof, coherent batch converse and Lean formalization with AI assistance.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The test is finite but can be exponentially large. Table weights need not sum to one. The program, local interpretation and additional input are common to both runs. Each path pays the full batch width, including repeated addresses. Empty batches are allowed. At Q = 0 the test compares only the sums of the advice matrices. At c = 0 the criterion holds exactly when every real advice matrix vanishes. The conclusion is not an order on normalized conditional states or on arbitrary table-dependent scores. The parity example and the masked preimage application illustrate the criterion and are not additional formal conclusions."
+}
