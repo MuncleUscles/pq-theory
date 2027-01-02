@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: degree-l curve MCA error equals curve CA in the whole unique-decoding range for every linear code, with a min(l e,|F|)/|F| lower bound (formal)",
+  "claim": "Theorem `curve_mcaError_unique_decoding_exact` (Lean 4.36.0, pinned ArkLib@08dd9464; no dependencies; axioms propext, Classical.choice, Quot.sound). G_l = `CoreDefinitions.univariatePowersGenerator F l` (x -> (1,x,...,x^l)); every linear code C over a finite field F; n = |iota|, d = Code.dist C, e = floor(delta n). (1) delta n < d => min(l e, |F|)/|F| <= mcaError(G_l, C, delta). (2) 2 delta n < d => mcaError(G_l, C, delta) = caError(G_l, C, delta, delta) (curve ABF26 Lemma 4.6, including the odd boundary d = 2e+1). Counts behind the proof: a jointly close stack fires MCA at <= min(l e, |F|) challenges (one nonzero polynomial of degree <= l per error coordinate); a stack on e coordinates, each hosting l distinct roots of a monic degree-l polynomial, fires MCA at min(l e, |F|) challenges while no nonzero codeword vanishes off the e-set (e < d); a row-sparse (e+1)-stack (constant polynomial 1 at one coordinate, root 0 hosted) is not jointly close already when d >= 2e+1 and is close at min(l e, |F|) challenges, so non-jointly-close stacks fire MCA only at close challenges and every MCA probability is at most caError.",
+  "novelty": "Pinned ArkLib proves the information-set lower bound and ABF26 Lemma 4.6 (MCA = CA below unique decoding) only for `AffineLineGenerator`, and for the univariate powers generator only the BCGM25 Lemma 6.2 UPPER bound (floor(n gamma)+1) l/|s| (`isMCAGenerator_univariatePowersGeneratorOn`). (a) The exact unique-decoding value min(l(floor(n gamma)+1),|s|)/|s| of the restricted powers generator is the MDS instance of credited #2834 (`MaximumCover.exact_cover`, BCGM25 Lemma 6.2 seed budget, via ArkLib `isMDSGenerator_univariatePowersGeneratorOn`); this record does not re-claim it. New here: (b) part (2), curve MCA equals curve CA exactly in the whole unique-decoding range 2 delta n < d for every linear code (ArkLib: lines only; #2834 says nothing about caError), so any curve CA bound (e.g. BCIKS20 Thm 1.5) is a curve MCA bound there; (c) part (1), min(l floor(delta n), |F|)/|F| <= curve MCA up to the minimum distance, which is new beyond #2834's range, i.e. when (l+2)e >= d (#2834 needs a+(L+1)r <= n, here (l+2)e < d). The line proofs do not transfer: a jointly close stack fires at l challenges per error coordinate, and the boundary d = 2e+1 needs a stack whose every coefficient row has weight <= e. Our credited #2722 computes caError(G_l) with proximity loss e < t for every linear code; part (2) is its no-loss endpoint e = t, stated for mcaError, and is proved by a different (bad-set counting) argument. Merged #26, #35, #293, #452 are Reed-Solomon-only and about non-mutual CA in self-contained models; none treats general linear codes, the mutual error, or MCA = CA.",
+  "research_direction": "Summit T5 MCA ladder: exact curve MCA error in the unique-decoding range and its relation to curve CA, for the Wave-2 powers-generator milestones",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Scouted the pinned ArkLib@08dd9464 ProximityGap layer: the information-set lower bound and ABF26 Lemma 4.6 (MCA = CA below unique decoding) exist only for AffineLineGenerator, while the Wave-2 T5 milestones are stated for univariatePowersGenerator. Prior-art search 2026-12-21 20:3xZ (pq-theory PR titles and bodies to #3275: curve MCA, univariate powers, Lemma 4.6, MCA equals CA, information-set, caError, BCGM25, Lemma 6.2, unique decoding): credited #2834 (exact MDS seed budget; contains the former part (3), dropped here); our credited #2722 (curve caError at positive loss; complementary); open #3058 (MCA transfer under interleaving within unique decoding, different question); open #3003 (power-curve exceptional challenges as curve-discrepancy roots outside unique decoding); open #2680 (exceptional-set budget frontier, not the MCA = CA identity); credited #2229 and #2874 (curve MCA vanishing/codimension-one frontiers, no CA comparison); #2146 closed, its content merged as #2313 (GG25) and #2312 (LXYYZ26), both upper bounds at radius above unique decoding; #26 RS-only self-contained. None proves MCA = CA for curves or the degree-l information-set bound for every linear code.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+        "title": "ArkLib ProximityGap/Errors.lean and InformationSetLowerBound.lean (pinned 08dd9464)",
+        "authors": [
+          "ArkLib Contributors"
+        ],
+        "relationship": "Line versions of both parts (mcaError_eq_epsCa_of_two_mul_lt_dist, linear_mcaError_ge_information_set); read for API and statement shape. The curve root-hosting lower bound, the unique-decoding bad-set count and the row-sparse non-jointly-close witness were written for this record; no private declaration is copied.",
+        "priority_evidence": "Pinned baseline library of the pq-theory Wave 2 policy (ArkLib@08dd9464)."
+      }
+    ]
+  },
+  "prior_art": [
+    {
+      "reference": "G. Arnon, D. Boneh, G. Fenzi, Open Problems in List Decoding and Correlated Agreement (2026), Lemma 4.6 and Fact 4.5; formalized for affine lines in ArkLib@08dd9464 ProximityGap/Errors.lean",
+      "relationship": "Line version of part (2); this record extends it to degree-l powers curves with a new boundary witness."
+    },
+    {
+      "reference": "ArkLib@08dd9464 ProximityGap/InformationSetLowerBound.lean (`linear_mcaError_ge_information_set`)",
+      "relationship": "Line version (l = 1) of part (1)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #35 (merged): exact classification and realization of exceptional seed sets for RS curves; #293 and #452 (merged): RS curves one step past k+(d+2)t <= n (max(d(t+1), floor(n/t)), threshold cannot be weakened) and at radius one (exact count at every redundancy)",
+      "relationship": "Reed-Solomon-only correlated-agreement (non-mutual) counts for power-batched curves in self-contained models; #293 lists mutual agreement as not covered. This record proves the mutual error on ArkLib's definitions for every linear code and the MCA = CA identity in the whole unique-decoding range. Not dependencies."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory #26 (merged): Unique-decoding linear-n curve CA, strong MCA, and r-dimensional affine-space CA",
+      "relationship": "RS-specific unique-decoding curve statements in a self-contained model; the 'strong MCA' fact there is the RS instance of the decoding step used in part (2). Not a dependency."
+    },
+    {
+      "reference": "E. Ben-Sasson, D. Carmon, Y. Ishai, S. Kopparty, S. Saraf, Proximity Gaps for Reed-Solomon Codes, FOCS 2020, Thm 1.5 (curves)",
+      "relationship": "Curve CA bound that part (2) turns into a curve MCA bound in the unique-decoding range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2834 (merged 2026-12-21, credited): MaximumCover.exact_cover",
+      "relationship": "Exact MCA value min(|S|,(r+1)(L-1))/|S| for every MDS generator of a code determined by a agreements when a+2r+1 <= n and a+(L+1)r <= n; with ArkLib `isMDSGenerator_univariatePowersGeneratorOn` it contains the unique-decoding value of the restricted powers generator over any seed set, which this record therefore does not claim. Not used; parts (1)-(2) are outside its scope (caError, and (l+2)e >= d)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2722 (merged 2026-12-20, our record)",
+      "relationship": "Curve caError with proximity loss e < t for every linear code, floor(l(t+1)/(t+1-e))/|F|; part (2) here is the no-loss endpoint e = t, stated for mcaError, with the MCA = CA identity. Complementary, not a split: #2722 bounds caError at positive loss, this record identifies mcaError with caError at loss zero."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/curve-mca-equals-ca-unique-decoding.json",
+    "reproduce": "Run `pnp check research/submissions/curve-mca-equals-ca-unique-decoding.json --lean` (Policy v7, Lean 4.36.0, pinned ArkLib@08dd9464; no dependencies). Local check 2026-12-21: pnp tools ceda0fe1, pq-theory policy 35337bf5, image f6831fe2: pass, production_verified, 6 checkers, 175 s, verifier stderr 0 B, statement_hash 2ab29b6fc61b7c7b132214cab4e3fede270ab58773842243a0bcc9827401b9ef."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    },
+    "contributions": "Produced by an AI coding agent (Claude) run by the PR author, the contributor of record. The agent chose the topic, wrote the curve root-hosting lower bound, the unique-decoding bad-set count and the row-sparse non-jointly-close witness, and the Lean 4 proof."
+  },
+  "limitations": "Univariate powers generator only (not general polynomial or MDS generators; for degenerate generators the boundary witness of (2) need not exist). Part (1) is a lower bound, not the exact value: between delta_C/(l+2) and delta_C/2 only (2) and the lower bound (1) are proved, and the exact unique-decoding value inside #2834's range is #2834's, not restated here. Linear codes with field alphabet (A = F), not module codes. No new bound on caError itself is proved beyond the lower bound implied by (1)+(2)."
+}
