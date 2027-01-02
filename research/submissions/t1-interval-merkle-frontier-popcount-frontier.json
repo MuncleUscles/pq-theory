@@ -1,0 +1,42 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: exact interval-Merkle frontier count is gap popcounts, at most 2h-2 filler roots, unique extremal interval",
+  "claim": "T1IntervalFrontier.result: let [a,b] be a nonempty active epoch interval in a height-h Merkle tree with 2^h leaves (the interval signing tree of leanXMSS-style schemes). A frontier address is a dyadic block below the root, disjoint from [a,b], whose parent block is not disjoint: exactly the maximal inactive subtrees whose roots an interval tree must store as fillers. Then (1) the number of frontier addresses is exactly popcount(a) + popcount(2^h-1-b), the popcounts of the left and right gaps; (2) for h>=2 this is at most 2h-2, improving the per-height two-sided bound 2h; (3) for h>=3 equality holds iff a+1 = b = 2^(h-1), the two central epochs straddling the midpoint, so the extremal interval is unique; (4) the frontier count equals the number of inactive epochs 2^h-(b-a+1) iff both gaps have size at most one; (5) a uniform epoch sampled in VCVio ProbComp is inactive with probability exactly (a + (2^h-1-b))/2^h.",
+  "novelty": "The pinned VCVio interval-Merkle library proves only the two bounds frontier_card_le_inactive (at most 2^h-length frontier nodes) and frontier_card_le_two_mul (at most 2h), and notes neither is always smaller; no exact count, no sharpness or extremal classification is formalised there or in credited/open pq-theory work (collision searches 2026-12-19 over credited and open corpus plus anonymous GitHub search for frontier nodes, interval Merkle, inactive frontier, GXMSS, dyadic decomposition, popcount frontier found no interval-frontier count; slug absent from research, 404). This closes the exact frontier: left frontier blocks are in bijection with set bits of a and right frontier blocks with set bits of 2^h-1-b, giving the popcount formula, the improved 2h-2 cap with unique extremal interval for h>=3, and the exact equality case of the inactive bound. It is not a Merkle multiproof size formula (proof nodes for a leaf set) and not a mountain-range peak count (append-only peaks); here the object is the maximal inactive subtree frontier of an arbitrary active interval, both gaps counted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio",
+      "relationship": "Pinned VCVio@27feb655 HashSig interval-Merkle library defines Interval, IsInactiveFrontier and FrontierNode and proves frontier_card_le_inactive and frontier_card_le_two_mul (at most 2h). This result gives the exact popcount count, improves 2h to 2h-2 for h>=2, classifies the unique extremal interval for h>=3, and classifies equality in the inactive bound; the root statement writes frontier addresses out in baseline terms and anchors sampling in VCVio ProbComp."
+    }
+  ],
+  "research_direction": "Summit T1: leanXMSS interval signing trees; exact filler-root (maximal inactive subtree) frontier of an active epoch interval.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "title": "VCVio HashSig GXMSS interval Merkle frontier count bounds",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Library bounds frontier_card_le_inactive and frontier_card_le_two_mul for interval frontier nodes; this result formalises the exact popcount frontier and extremal classification those bounds leave open.",
+        "priority_evidence": "Pinned in Theory Wave 2 policy stack VCVio@27feb655; checked 2026-12-19."
+      }
+    ],
+    "discovery_basis": "A left frontier block of height z ends at or before a while its parent crosses a, forcing its index even and a/2^z odd, i.e. bit z of a set; conversely each set bit of a gives the block ending at the cleared prefix. Symmetrically right frontier blocks correspond to set bits of the right gap 2^h-1-b. Hence the count is the sum of gap popcounts; each popcount is at most h-1 unless a gap is the whole tree, giving 2h-2, and equality at h>=3 forces both gaps to miss only the top bit, the central interval."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-interval-merkle-frontier-popcount-frontier.json",
+    "reproduce": "pnp check research/submissions/t1-interval-merkle-frontier-popcount-frontier.json with the track-pinned tools. No dependencies. Imports: VCVio.OracleComp.Constructions.SampleableType.Measure, Mathlib.Tactic, Mathlib.Data.Nat.BitIndices. Selected theorem T1IntervalFrontier.result is the exact interval-Merkle frontier popcount frontier, stated baseline-only for Theory Wave 2: frontier addresses and popcounts are written out in the root statement (no candidate-defined Frontier/pc in the statement) and the uniform-epoch sampling instance is the [SampleableType (Fin (2^h))] binder. Local Lean 4.36.0 compile against VCVio@27feb655 (tools/VCVio-wave2) of the assembled artifact (imports prepended, source contains no import lines) with --trust=0: exit 0, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "contributions": "Chose the exact-count gap left by the pinned VCVio interval-frontier bounds, derived the set-bit bijection for both gaps and the extremal classification, wrote and compiled the Lean proof. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Counts frontier addresses (maximal inactive subtrees) of one active interval in a perfect height-h tree; no claim about filler sampling, authentication paths, or signature security, and the h=2 extremal intervals are not classified (the bound 2h-2 still holds). The probability clause is for a uniform epoch, not a uniform interval."
+}
