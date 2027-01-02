@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T2.5: fixed-input duplex, two calls: the best of all transcript tests is 'the two squeezed rates differ', advantage c(r-1)(N-1), positive even at r=2",
+  "claim": "Theorem duplex_fixed_input_two_call_optimal_test (Lean 4.36.0, Mathlib only, no dependencies). A sponge state is a pair (rate, capacity) written as the index rate * c + capacity, with a rate alphabet of size r >= 2, a capacity of size c >= 1 and N = r * c states. The duplex starts in the known state (x0, k0) and absorbs the same block before each of two calls, so the absorb applies one map s to the rate, injective on the alphabet; s x = x + m in any rate group. The first call reads (s x0, k0) and answers (x1, k1); the second reads (s x1, k1) and answers (x2, k2); only rates are observed, so the transcript is (x1, x2) beside the known x0. Pc and Fc are the exact weighted counts of a transcript when the primitive is a uniform permutation and when it is a uniform function, both on the common scale N^2 (N-1), and ADV D is their signed difference summed over the cells a Boolean test D accepts. The theorem proves eight things. (1) The exact cell law: Pc x1 x2 - Fc x1 x2 = (c-1 if s x1 = s x0, else c) * (c - N * [x2 = x1]). (2) Every test satisfies ADV D <= c (r-1) (N-1). (3) The test 'accept iff x2 is not x1' attains it; it never looks at the initial rate x0. (4) The pairwise-distinctness test of the credited record, accept iff x0, x1, x2 are pairwise distinct, scores exactly (r-1)(r-2) c^2. (5) The gap between them is exactly c (r-1) (2c-1), so the credited test is strictly short of the optimum for every r >= 2 and c >= 1. (6) At r = 2 the credited test scores exactly 0 while the optimum is still strictly positive. (7) For c >= 2 the optimal test is unique: every test attaining the optimum agrees with it on every cell. (8) At c = 1 the cells with x1 = x0 have gain 0, which is why uniqueness needs c >= 2. In probability form the optimum is (r-1) / (r^2 c), so the optimal advantage falls with the capacity even though the sign of the credited test's advantage does not depend on it.",
+  "novelty": "The credited #1206 counts one cell class, the transcript whose rates are pairwise distinct, for a general number of calls, and its limitations say it covers 'the specific pairwise-distinctness test; this is not an optimal-test claim over all transcript tests'. This record prices every cell at two calls and decides the optimum over all tests. New content: the cell law, which comes from the observation that the permutation world differs from the function world only by forbidding the second answer to repeat the first, so a cell's signed gain is (c-1 or c) times (c - N [x2 = x1]) and is positive exactly off the diagonal; the optimum c (r-1) (N-1) and its attaining test, which ignores the initial rate and is therefore not the credited test; the credited test's exact score and the exact gap c (r-1) (2c-1); and the r = 2 case, where the credited test is in its pigeonhole regime and provably scores nothing while a test of strictly positive advantage exists. That last point says the capacity-free sign dichotomy 2 <= q < r is a property of the pairwise-distinctness test, not of the mode. Searched open and closed pull requests for fixed-input duplex, duplex optimal test, rate repeat and three-call duplex; the near work is closed and unmerged: #2794, adaptive strategies in a truncated-output model, and #649, which reveals only a label of the first rate and then lets the adversary choose the second block, which is why its full-label optimum (r-1)/(r(N-1)) exceeds the (r-1)/(r^2 c) proved here for a fixed block. The author's companion record t2-feedback-duplex-resonance-count-frontier treats output feedback against uniform rates, so neither law implies the other. The newly credited duplex-orbit-exact-survival-frontier counts, for a random function, the orbit outcomes whose capacities all stay new, a survival law with no permutation-against-function difference in it, so it bears on neither the optimum over tests nor the advantage proved here.",
+  "limitations": "Exactly two calls: the optimum for a general number of calls is not claimed, and the general-q count of the credited record is not reproved. One fixed absorbed block, a known initial state, rate-only observation, classical queries, r >= 2 and c >= 1. The absorb map is assumed only to be injective on the rate alphabet, which holds for adding a fixed block in any group; non-injective absorb maps are not analysed, and nothing here depends on which block is absorbed. Uniqueness of the optimal test is claimed for c >= 2 and fails at c = 1, where the cells with x1 = x0 carry gain zero, as the theorem states. Advantages are integer cleared-denominator counts on the scale N^2 (N-1); division into probabilities is arithmetic outside Lean. This is a distinguisher frontier between an ideal permutation and an ideal function, not an indifferentiability bound and not a claim about concrete Keccak-f[1600].",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-duplex-fixed-input-rate-repeat-exact-advantage.json",
+      "relationship": "Credited fixed-input duplex rate-repeat record. It counts the pairwise-distinct transcript for general q and names the optimal-test question as outside its scope; this record answers that question at q = 2 with its own cell-by-cell counting, scores the credited test exactly, and does not reprove its general-q count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2794",
+      "relationship": "Closed, unmerged work on a truncated-output MonkeyDuplex repeat test that optimises over adaptive strategies. Different model, truncated observation, and no cell-by-cell law; listed because it is the nearest attempt at an optimality claim for a duplex repeat test."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/three-block-squeeze-optimal-advantage-dichotomy.json",
+      "relationship": "Credited exact optimum for a three-block sponge squeeze against uniform rate values. Same exact-counting style, but no absorbed block, and the comparison there is with uniform rates rather than with a random function, so its cell law does not apply here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/649",
+      "relationship": "Closed, unmerged two-call duplex that also separates a uniform permutation from a uniform function, but reveals only a label of the first rate and lets the adversary choose the second absorbed block from that label. The block here is fixed by the credited record's mode and the whole rate is revealed, so the cell law, the optimum and the optimal test differ; its full-label value (r-1)/(r(N-1)) is the larger one, as choosing the block after a partial view should be."
+    }
+  ],
+  "research_direction": "Summit T2.5 duplex distinguishers: pricing every transcript cell of the fixed-input duplex and deciding the optimal test.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/t2-duplex-fixed-input-rate-repeat-exact-advantage.json",
+        "title": "Summit T2.5: fixed-input duplex rate-repeat exact advantage, positive iff 2<=q<r, capacity-free sign (formal)",
+        "authors": [
+          "pq-theory contributors"
+        ],
+        "relationship": "The record whose stated open question this answers; its model is restated at two calls and every cell is priced, and its theorem is not imported.",
+        "priority_evidence": "Credited on research before this submission; read 2026-12-22."
+      }
+    ],
+    "discovery_basis": "The cell law was checked against full enumeration of every permutation and every function on the state set, for (r, c) = (2,2), (3,2) and (2,3), with the absorbed block set to a nonzero value and to zero; every cell matched the closed form, and so did the optimum c (r-1) (N-1) and the pairwise-distinctness score (r-1)(r-2) c^2, including the r = 2 cases where that score is zero. Proof written from scratch against the pinned Mathlib, verified locally with Lean 4.36.0: exit 0, no warnings, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t2-duplex-fixed-input-two-call-optimal-test.json",
+    "reproduce": "pnp check research/submissions/t2-duplex-fixed-input-two-call-optimal-test.json --lean with the track-pinned tools (Policy v7). No dependencies. Imports: Mathlib.Algebra.BigOperators.Group.Finset.Basic, Mathlib.Tactic.Ring, Mathlib.Tactic.Linarith. Selected theorem duplex_fixed_input_two_call_optimal_test; the development also proves FixDup.gn_eq, FixDup.optV_eq, FixDup.adv_diff_test, FixDup.adv_pd_test and FixDup.adv_forces. Local Lean 4.36.0 against the pinned Mathlib: exit 0, no warnings, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x25A928DBf631e3dE4487b6CaAdcE9c81702418Ba",
+    "contributions": "Read the open question in the credited record's limitations, priced every transcript cell of the fixed-input duplex in both worlds, derived the optimum and its unique attaining test, scored the credited test exactly and found the r = 2 case where it sees nothing, checked everything by full enumeration, and wrote the Lean development from scratch. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
