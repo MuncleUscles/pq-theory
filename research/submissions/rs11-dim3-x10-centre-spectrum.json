@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: centre x^10 vs RS(11,3) exact spectrum [0, 1, 2, 3, 10], gap 7, unique top plane (formal)",
+  "claim": "Exact agreement spectrum of the monomial centre x^10 against RS(11,3) planes over F_11, stated entirely with the pinned ReedSolomon.polynomialAgreementSet (ArkLib): for t in [0,1,2,3,10], the number of coefficient triples (a,b,c) in ZMod 11^3 whose quadratic a+b*x+c*x^2 agrees with x^10 at exactly t points of the full domain is [524, 336, 425, 45, 1] (theorem Rs11X10Centre.rs11_x10_centre_spectrum_spectrum). No plane has agreement in [4,9] (gap 7); the unique top plane is (1,0,0) with agreement 10; the counts sum to 1331. Verbatim statement:\n\ntheorem rs11_x10_centre_spectrum_spectrum :\n    [0, 1, 2, 3, 10].map (fun t =>\n      ((Finset.univ : Finset (ZMod 11 × ZMod 11 × ZMod 11)).filter\n        (fun abc => (ReedSolomon.polynomialAgreementSet\n            (Function.Embedding.refl (ZMod 11))\n            (fun x => x ^ 10)\n            (Polynomial.C abc.1 + Polynomial.C abc.2.1 * Polynomial.X\n              + Polynomial.C abc.2.2 * Polynomial.X ^ 2)).card = t)).card)\n    = [524, 336, 425, 45, 1]\n\nProof: bridge lemma identifying the pinned agreement-set count with a Nat census count (eval simp + ZMod/Nat mod-11 bridge), then kernel decide on the five restated counts.",
+  "novelty": "We determine the exact agreement spectrum of the monomial centre x^10 against RS(11,3), stated as a theorem about the pinned ReedSolomon.polynomialAgreementSet: the first RS(11,3) monomial-centre census, and the first census in this family stated without any candidate-defined declaration in the statement. No RS(11,3) monomial spectrum file exists on the pq-theory research branch; the credited monomial-centre spectra are at other parameters (RS(97,2) x^16, RS(17,3) x^8/x^9, RS(37,2) x^10) and do not determine this census. It is not implied by the general inverse-centre RS3 theorem (a different centre, spectrum {0,1,2,3,4}) or the Legendre-centre RS3 result. The proof is a new census computation on the three-dimensional (a,b,c) grid plus a bridge lemma to the pinned agreement-set API, not a parameter change of the RS(97,2) proof.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1279",
+      "relationship": "Credited RS(97,2) x^16 centre spectrum (census template). Our RS(11,3) x^10 census is on a different code and dimension; the three-dimensional layer census and top-plane uniqueness are not determined by the RS(97,2) count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/469",
+      "relationship": "Open RS(23,3) x^6 monomial-centre spectrum (signed claim). Different field and exponent; no overlap with the RS(11,3) x^10 census."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited inverse-centre RS3 spectrum",
+      "relationship": "General theorem for the inverse centre over all q>=11, spectrum {0,1,2,3,4}. A different centre; does not determine the x^10 census."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity: exact monomial-centre agreement spectra and gaps for RS(11,3)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search 2026-12-15 over pq-theory research submissions (429 files listed) and open PR titles: no RS(11,3) monomial-centre spectrum file or PR; parameters (11,3,x^10) chosen for the exact gap 7 and unique top plane; census computed in Python (exact integer arithmetic, calibrated by reproducing credited #1279's spectrum) then proved by kernel-checked finite counting. Restated 2026-12-18 against pinned ArkLib ReedSolomon.polynomialAgreementSet after Wave 2 no_self_defs_in_statement rejected the original census-statement (#1676 precedent); bridge lemma verified locally with real pinned imports."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs11-dim3-x10-centre-spectrum.json",
+    "reproduce": "Run the pinned verifier on Rs11X10Centre.rs11_x10_centre_spectrum_spectrum. Local Lean 4.36.0 compile with --trust=0 exits 0 against real pinned ArkLib imports; axioms are only propext, Classical.choice and Quot.sound. Independent exact integer census (Python) agrees: spectrum 0:524, 1:336, 2:425, 3:45, 10:1, unique top plane (1,0,0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x022a062c47ad154a548e981efd2ca5afa3a51619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected uncovered (11,3,x^10) instance from duplicate search, computed exact census, stated spectrum/total/top-plane theorems, wrote Lean proof and record; restated 2026-12-18 against pinned ArkLib declarations with a bridge lemma after the Wave 2 no_self_defs rule. AI-assisted (Muse Spark via Muse harness, directed by the wallet owner)."
+  },
+  "limitations": "Exact finite instance on the T5 ladder (q=11, dimension 3, centre x^10), not a general proximity-gap theorem; does not determine spectra for other fields, dimensions or centres."
+}
