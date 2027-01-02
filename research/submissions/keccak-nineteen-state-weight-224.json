@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: nineteen Keccak-f[1600] differential trail states weigh at least 224 (up from 199)",
+  "claim": "For any eighteen round indices and nineteen Keccak-f[1600] state differences a, b, c, d, e, f, g, h, i, j, k, l, m, n, o, p, q, r, s with a nonzero, assume each of the eighteen transitions is realized by its own witness, e.g. round r (X xor a) xor round r X = b. Let wt be the explicit chi-row restriction weight after lambda (row weights 0/2/3/3-or-4/4 by active-bit count and three-run pattern, as in credited PR #140/#493). Then the sum of wt over all nineteen states is at least 224: three disjoint credited six-state blocks of 74 (PR #493) plus the terminal state's minimum nonzero weight 2. This advances the Summit T2 nineteen-state differential-trail bound from the credited 199 (PR #351) to 224, twenty-five bits higher; the best open nineteen-state value is 194 (PR #190).",
+  "novelty": "The credited general T2 family is PR #351: 3m+7 consecutive states weigh at least 32m+71, so nineteen states (m = 4) sit at 199. Fresh ledger search on 2026-12-14 (402 records, 267 credited) found no credited or open nineteen-state trail bound above the #351 family value, and open-PR search found no nineteen-state claim; the open residue family PR #190 (3k+1 >= 32k+2) gives only 194 at nineteen states. The later credited six-state block of 74 (PR #493, per-state slope above the #351 family) composed three times plus the terminal minimum 2 gives 224 at nineteen states, the next length in the 1 mod 6 residue class after our credited seven-state 76 (PR #531) and submitted thirteen-state 150 (PR #657), and not covered by the 6m+4 family (PR #629, invalid on dependency-name fidelity).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory PR #351 (credited): 3m+7 consecutive states weigh at least 32m+71",
+      "relationship": "Previous nineteen-state frontier: 199 at m = 4; improved here to 224."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #493 (credited): six states weigh at least 74",
+      "relationship": "Sole dependency, applied to all three disjoint six-state blocks; its closure also supplies Four37.nz/two_of_nz (PR #140) for junction nonzeroness and the terminal charge."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #531 (credited, ours): seven states weigh at least 76",
+      "relationship": "Same block-plus-terminal composition pattern and dependency wiring; different length (seven vs nineteen states)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #657 (submitted, ours): thirteen states weigh at least 150",
+      "relationship": "Previous length in the same 1 mod 6 residue class; nineteen states is not implied by it (thirteen 150 plus six terminal charges gives only 162)."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #190 (open): 3k+1 states weigh at least 32k+2",
+      "relationship": "Best open nineteen-state value is 194 at k = 6, thirty below 224."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #629 (invalid, ours): 6m+4 states weigh at least 74m+40",
+      "relationship": "Covers lengths 4, 10, 16, ... only; nineteen states is not an instance. It died on unknown-identifier in the isolated verifier, so this candidate deliberately keeps the single pr-493 dependency whose names already resolved in credited PR #531."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory PR #615 (invalid, ours): ten states weigh at least 114",
+      "relationship": "Different length; died on hosted checker timeout, so this candidate uses a single lean dependency (3-bundle, 8.8 KB closure) instead of two."
+    }
+  ],
+  "research_direction": "Summit T2 Keccak differential trail bounds: nineteen-state rung 199 -> 224 via disjoint credited six-state blocks.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared credited T2 bounds in the pq-theory ledger (fresh pnp list, 402 records, 2026-12-14) and open research PRs: the nineteen-state frontier was 199 from PR #351's family, while the credited six-state block 74 (PR #493) has a per-state slope above that family, so three blocks plus the terminal minimum 2 give 224. Search limits: ledger claims and open-PR titles searched for nineteen-state trail bounds; no competing nineteen-state bound found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-nineteen-state-weight-224.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-nineteen-state-weight-224.json --lean, or hosted preflight on the PR."
+  },
+  "dependencies": [
+    {
+      "id": "pr-493-7821c862bc7b-8b0e4b393e76",
+      "use": "Apply KNBench.keccak_f1600_six_round_weight74 three times: to states a..f, g..l and m..r (junction nonzeroness of g and m propagated by Four37.nz through the pr-493 closure, same pattern as credited PR #531); terminal state s charged its minimum nonzero weight 2 via Four37.two_of_nz.",
+      "importance": "Sole dependency: supplies all three six-state 74 blocks (74+74+74) and, through its closure, the nz/two_of_nz lemmas for the terminal charge; total 224."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x115A0935BAEbf6B0F2A3B6A844A78Ce294C547D8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the nineteen-state gap between the credited #351 family value 199 and the composition 74+74+74+2 from the credited six-state block, formulated the theorem in the identical explicit wt formula and independent-witness shape as PR #493/#531, and wired the single pr-493 dependency with junction/terminal nonzeroness through its closure."
+  },
+  "limitations": "Individual differential trails only; does not bound a differential summed over trails (hull). Fixed length nineteen only: this does not by itself improve other lengths or the six-state 74 block bound, and the general 6m+1 family is not claimed. Tightness is not claimed: no trail attaining 224 is exhibited, and the true nineteen-state minimum may be higher. The proof is a composition of credited blocks, disclosed as such; the advancement is the frontier number 199 -> 224."
+}
