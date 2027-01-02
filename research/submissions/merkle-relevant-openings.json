@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Bound shared-ROM Merkle multi-extractability by distinct relevant openings and their excess probability",
+  "claim": "QuotientROM.result bounds the full native VCVio multi-checkpoint Merkle disagreement event F in the shared random-oracle game. Retain only claims whose checkpoint is recorded and whose opening differs from the commitment-time extraction. Group those by tag, root and complete opening. Let D be the sum of the structural verifier costs of the distinct keys. The transformed adversary has the identical adversarial prefix program, selects exactly these keys, and has honest charge D no greater than the original. For every predicate on a proposition and a natural number, its probability on (F,D) in the original experiment equals its probability on (F,ordinary verifier charge) in the transformed experiment.\nFor every cutoff B, Pr[F and D <= B] <= e(B) and Pr[F] <= e(B) + Pr[D > B], with e(B) the native multiCheckpointROMErrorNumerator(r*n,r,B,q) divided by Nat.card Y. Here r is the round count, n bounds nodes per checkpoint and q bounds adversarial prefix queries. The tail is taken in the original experiment. No support-wide honest verifier budget, finite query domain or scheduling certificate is required.",
+  "novelty": "The original uniform-shape theorem charges all submitted openings under a bound on every supported list even at unreachable states. We change the program used for the bound while keeping the original security event. Relevance depends on the checkpoint log. Acceptance depends only on the tagged root and opening under a fixed answer table, so filtering must precede merging. The equal-root and terminal branches survive even with no selected claim. We couple programs with different query sets by their joint finite support, relating the game cache overlay to lazy sampling and then to one table. A second transformation discards only the selected lists over budget, which discharges the uniform verifier premise for this auxiliary game. Pulling back the event at each cutoff isolates a tail in the original game. Repeating one relevant opening arbitrarily often adds no further charge to D.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/ResourceBounds.lean#L188-L213",
+      "relationship": "The pinned HasVerifierQueryBound premise ranges over all private and extractor states. We discharge it only for a clipped auxiliary game and bound the original by its own charge tail."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Stateful.lean#L317-L366",
+      "relationship": "Defines the three failure branches. We distinguish checkpoint-dependent relevance from key-dependent acceptance and preserve both branches independent of verification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5220",
+      "relationship": "Our earlier proof derives overhead from a supported schedule and charges each occurrence. Here we change the game in the proof, preserve the joint law, and use actual probabilities with no schedule premise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5096",
+      "relationship": "Bounds commitment and terminal adversarial query phases with honest overhead supplied separately. The present transformation keeps the adversarial prefix identical."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3269",
+      "relationship": "Computes the shared-ROM numerator for supplied budgets. We derive which verifier charge and excess probability suffice in the original experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4010",
+      "relationship": "Analyzes the cached numerator for specified initial cache sizes. We compare executions with different verifier lists, using the native empty-cache shared ROM."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Connects batch acceptance and cache evaluation. The projection here preserves the stateful three-event failure law across adaptive oracle programs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3140",
+      "relationship": "Relates structural charge to selected leaves. Our unit of accounting is one relevant verifier key across the whole terminal claim list."
+    }
+  ],
+  "research_direction": "T1 shared-ROM Merkle multi-extractability with a verifier term based on relevant distinct openings in the actual experiment.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/StrongBound.lean#L590-L611",
+        "title": "Multi-extractability bound with a per-checkpoint node cap",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Apply the pinned ROM bound to an auxiliary adversary that clips only its selected claims, and pull the thresholded event back to the original experiment.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/MultiExtractability/Game.lean#L40-L92",
+        "title": "Dependent opening claims and their complete honest verification",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Each tagged root and opening fixes a verifier computation. The game pairs its verdict with a particular checkpoint. This distinction determines what the projection retains.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/RandomOracle/FreshQuery.lean#L316-L482",
+        "title": "Finite restriction of arbitrary query domains",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Restrict the original and transformed programs together to the union of their possible query keys. Extend a common table to compare deterministic executions.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/RandomOracle/EagerTable.lean#L145-L166",
+        "title": "Lazy random oracle equals eager full-table sampling",
+        "authors": [
+          "Oleksandr Vovkotrub"
+        ],
+        "relationship": "Use the pinned finite-table theorem after relating the game cache overlay to internal lazy sampling.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Checked cached open and recorded theory titles for multi-extraction, verifier budgets, shared ROM, checkpoint claims, eager and lazy semantics, deduplication and relevance. Read the earlier schedule proof and the pinned Game, Stateful, ResourceBounds, StrongBound, EagerTable and FreshQuery modules. This bounded search cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-relevant-openings.json",
+    "reproduce": "Run pnp check research/submissions/merkle-relevant-openings.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check QuotientROM.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Proved comparison via a common answer table on joint finite support, projected native verifier attempts, proved the joint law and derived the clipped and tail-adjusted bounds. Reused the baseline finite restriction, eager-table theorem and uniform-shape security theorem. No research artifact is imported."
+  },
+  "limitations": "This is a classical shared-ROM security bound for the pinned Merkle component. It makes no quantum or full signature-security claim. The answer type is finite and nonempty. The pinned model, uniform answer semantics, prefix query bound and configuration node cap are retained. D is a proof charge. Filtering and equality tests use classical decidability. The theorem preserves the joint failure and charge law, without claiming identical attempt lists, query traces, runtime or final caches. Distinct keys can still share internal queries and are charged separately. The tail can be large. A useful numerical bound requires control of that tail or a suitable cutoff."
+}
