@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: exact Reed-Solomon list at the two-valued threshold 2(k-1): equal-shape nodal pairs, every field, every k",
+  "claim": "Over any field F (DecidableEq), let A and B be disjoint finite sets of points and let the received word take the value a on A and b != a on B, so its agreement with p : F[X] on A u B is #{x in A u B : p(x) = (if x in A then a else b)}. Fix k >= 2. Merged #876 shows that a nonconstant polynomial of degree < k agrees with such a word on at most 2(k-1) points and classifies the list above that threshold. Theorem TwoValuedThreshold.two_valued_threshold_list (Lean 4.36.0, Mathlib only, no dependencies) determines the list AT the threshold exactly: the set thresholdList A B a b k of p with 0 < natDegree p < k and agreement >= 2(k-1) equals the image of nodalPairs A B k under decode a b, decode is injective on nodalPairs, and so its cardinality (Set.ncard) equals the number of pairs (S,T) in nodalPairs A B k, i.e. S a (k-1)-subset of A and T a (k-1)-subset of B with nodal S - nodal T = C delta for some delta != 0, where nodal S = prod_{s in S}(X - s) (equivalently the two nodal polynomials have equal elementary symmetric functions e_1..e_{k-2}). Here decode a b (S,T) = a + ((b - a)/delta) * nodal S, and it is injective because S and T are the exact agreement sets of the decoded polynomial on A and B. Remarks not formalized: for k = 2 the count is |A||B|; for k = 3 it counts pairs {x1,x2} in A, {y1,y2} in B with x1+x2 = y1+y2. Example (not formalized): over GF(8), x^4 = Tr(x) - x - x^2 differs from the two-valued trace word by a codeword of RS(8,3), and with A = ker Tr, B its other coset and k = 3 there are 12 nodal pairs, which with the 2 constants gives the 14-codeword list around x^4 at agreement four.",
+  "novelty": "#876 bounds nonconstant agreement of an m-valued centre by m(k-1) and classifies the list strictly above it, and states in its limitations that it does not determine the list at or below the threshold. This result settles the threshold itself for two-valued centres on every finite domain, every field and every k >= 2, with an explicit bijection to equal-shape nodal pairs. #604 uses nodal polynomials with vanishing middle coefficients (trinomial t-sets) for a different problem, the radius-t list at minimum distance 2t-1 around the centre N_D/X^t. The open k = 2 results #1031 (subset indicators vs RS(q,2)) and #822 (sign words vs RS(n,2)) are the dimension-two case; this theorem is for all k.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/876",
+      "relationship": "Few-valued centre frontier: proves nonconstant agreement <= m(k-1) and classifies the list above it; this work determines the list at the threshold for m = 2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/604",
+      "relationship": "Uses equal middle nodal coefficients (trinomial t-sets) for radius-t lists at distance 2t-1; different centre family and problem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1031",
+      "relationship": "Open: subset-indicator centres vs RS(q,2); covers the k = 2 case of the count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/822",
+      "relationship": "Open: sign words vs RS(n,2); its agreement-2 census E*O is the k = 2 case."
+    }
+  ],
+  "research_direction": "Summit T5: exact Reed-Solomon list sizes for few-valued centres at the root-bound threshold, toward T5.2 beyond-Johnson list-size bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/876",
+        "title": "Summit T5: few-valued RS centre proximity frontier",
+        "authors": [
+          "younggalxe-dot"
+        ],
+        "relationship": "Few-valued centre frontier: proves nonconstant agreement <= m(k-1) and classifies the list above it; this work determines the list at the threshold for m = 2.",
+        "priority_evidence": "Merged on the research branch before this draft."
+      }
+    ],
+    "discovery_basis": "Found while auditing a GF(8) census (maximum 14 at agreement four for RS(8,3)); the threshold law was conjectured from that case and checked by brute force against the pair count for q in {5,7,8,9,11,13} and k in {2,3,4} with random two-valued centres (all matched) before formalization. No proof source copied."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-two-valued-centre-threshold-list.json",
+    "reproduce": "Run pnp check research/submissions/rs-two-valued-centre-threshold-list.json --lean. Selected Lean theorem TwoValuedThreshold.two_valued_threshold_list."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D86d996972d9948C657C8F1B34520d00Bf96ac5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "vigneshwar999 directed the research. Claude (claude-opus-5-5, Claude Code) assisted with the derivation, brute-force checks and Lean formalization."
+  },
+  "limitations": "Two-valued centres only (m = 2), and only the threshold agreement 2(k-1); m >= 3 fibres need an extra consistency condition on the constants that is not treated. The count is expressed through the nodal-pair condition, not in closed form for arbitrary A and B; closed forms for specific domains are not claimed. Lists strictly below the threshold are not determined. The proof is elementary (root counting on each fibre plus divisibility by the nodal polynomial). No proximity-gap or correlated-agreement statement, no enrolled milestone."
+}
