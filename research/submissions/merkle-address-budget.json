@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Bound native Merkle batch extraction failure by the expected number of relevant cache pairs and fresh keys",
+  "claim": "AddrROM.result proves a classical uniform shared-ROM bound for the pinned MerkleTreeBatchExtractability.extractabilityExperiment with injective internal addresses. F is the native BatchOpeningExtractionFailure, including disagreement in the pruned authentication frontier. Instrument the same run with a score D. Its first marginal is exactly the native oracle computation.\nAt commitment, count unordered pairs of distinct cached keys whose addresses coincide at an internal position and whose child inputs differ. Add one per distinct key first cached after the checkpoint, including honest verification, if the checkpoint tree has a label y at its internal address and the checkpoint children lookup at y differs from the key's child input (a missing lookup counts). The key need not have answered y to incur the charge.\nFor N = Nat.card Y and every cutoff B, N * Pr[F] <= E[D] and N * Pr[F and D <= B] <= E[min(D,B)]. The clipped moment averages over all runs, including those over budget. No query cap or finite query domain is required.",
+  "novelty": "This directly bounds the two-phase batch game by a random score computed from the two cache domains and the commitment log and root. No global birthday term, target-list factor or structural verifier bound appears. For example, one cached key per internal address costs zero at commitment. A fresh suffix key at a reached address can concern only its one checkpoint label. A matching input and all cached replays cost zero.\nThe proof tracks probability mass on the surviving invariant plus a score term on every branch, including branches that already lost the invariant. This yields an expected charge even when later query choices and termination depend on prior answers. Clipping both the score and the invariant gives the joint-event bound. A separate deterministic argument propagates checkpoint resolver agreement along any verified selected path, using the pinned witness theorem for either kind of opening disagreement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5224",
+      "relationship": "Our multi-checkpoint proof changes the verifier list and applies the existing global bound. Here a separate native batch game receives a direct expected-cost proof over individual cache keys."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3869",
+      "relationship": "Address-local determinism for logged paths is prior art. We use a related local consistency invariant and pay for establishing it under adaptive random sampling."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4639",
+      "relationship": "The listed single-step distinct-address flip probability anticipates the one-label observation. Our theorem composes both phases and full batch verification and charges actual fresh keys in expectation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4437",
+      "relationship": "Characterizes one appended entry resolving an unresolved checkpoint node. Our suffix also handles already resolved nodes with different proposed inputs and the native acceptance event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5127",
+      "relationship": "Bounds a flip for a finite list using extracted targets under no collision. We integrate adaptive oracle programs, charge commitment consistency and account for the selected batch frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5095",
+      "relationship": "First fresh relevant entries and log invariance concern extractor evolution. We fix the checkpoint extraction and integrate over the actual final verification cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4254",
+      "relationship": "Cache replay characterizes acceptance deterministically. We reuse the pinned forward implication and derive a probability bound for full disagreement."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/pull/586",
+      "relationship": "Defines the single-commitment batch game and structural query costs. The present proof derives an expected failure guarantee in that game."
+    }
+  ],
+  "research_direction": "T1 concrete Merkle batch extractability under adaptive shared-ROM queries with expected and clipped cache charges.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/BatchExtractability.lean#L451-L558",
+        "title": "Native single-commitment batch extraction experiment",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Use the public experiment and full opening disagreement event directly. Reuse the accepted cache execution and selected path witness in the same module.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/CryptoFoundations/MerkleTree/ExtractionKernel.lean#L74-L93",
+        "title": "Cached addressed authentication paths",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Induct on ChainInCache from this module by Quang Dao and Bolton Bailey, using resolver agreement restricted to reached nodes.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/QueryTracking/Collision.lean#L197-L245",
+        "title": "Log and cache coherence for oracle simulations",
+        "authors": [
+          "James Waters"
+        ],
+        "relationship": "At the checkpoint, derive both inclusion directions between logged responses and the actual cache, including runs with repeated queries.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655b193341c6405d05ec4b0028284b44779/VCVio/OracleComp/EvalDist/Sum.lean#L82-L142",
+        "title": "Discrete probability and expectation after a bind",
+        "authors": [
+          "Devon Tuma"
+        ],
+        "relationship": "Average the invariant and the remaining cost together over each adaptive fresh draw using the two bind identities.",
+        "priority_evidence": "VCVio commit 27feb655b193341c6405d05ec4b0028284b44779."
+      }
+    ],
+    "discovery_basis": "Checked the research branch submission records, open and indexed theory titles for addressed Merkle extraction, single steps, cumulative logs, adaptive charges, batch verification and shared ROM. Read the pinned batch game, extraction kernel, cache tracking and sum laws, and searched upstream Merkle extraction PRs. This bounded search cannot exclude concurrent work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-address-budget.json",
+    "reproduce": "Run pnp check research/submissions/merkle-address-budget.json --lean with the pinned pq-theory Policy v7 environment on Lean 4.36.0. Check AddrROM.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x64Fd8122a56C09a6219C515d9261817D31E97Dd6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Developed with Codex. Proved a fresh-key expectation argument with clipping, the pair and suffix charging rules, resolver agreement along authenticated paths, exact projection of the instrumented game and both native bounds. Reused the pinned batch acceptance, support, path and probability identities. No research artifact is imported."
+  },
+  "limitations": "This is a classical ROM result for one commitment and a dynamically selected batch opening. It does not cover quantum queries, multiple checkpoint consistency or the rest of signature security. It assumes the pinned uniform answer semantics, finite answers, decidable equality on the three spaces and injective internal addresses. The inequalities are stated multiplicatively. Dividing by N requires N > 0. A numerical estimate requires control of the charge distribution, which may give a loose or vacuous bound. D is an analysis cost. The proof makes no runtime or optimality claim."
+}
