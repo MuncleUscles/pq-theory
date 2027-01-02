@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 Merkle authentication-path fold exact frontier: parity-ordered path fold lands exactly on the root",
+  "claim": "For every digest type, every ordered pair hash, every height k, every level of 2^k digests in pinned ArkLib MerkleTree, and every node index i in that level: folding MerkleTree.pathOfLevel from the node's own digest, at each step hashing the running digest with the next path sibling in the order dictated by the running index parity (left child first) and halving the running index, terminates exactly at (MerkleTree.rootOfLevel of the level, 0). Zero hypotheses; the authentication path reconstructs the root with no gap at any height, including the degenerate height 0.",
+  "novelty": "Pinned ArkLib@08dd9464 ArkLib.Data.Hash.MerkleLevels defines parents/rootOfLevel/pathOfLevel and proves only entrywise facts: getElem_parents, nodeOfLevel_zero/succ/top, and pathOfLevel_eq (entry l of the path is the sibling node at height l). No upstream theorem states that folding the path itself reconstructs the root, which is the exact verification equation Merkle authentication-path checking and the T1 shared-oracle multi-extractable Merkle rung (SharedMerkle.shared_isMultiExtractableWith) quantify over: an extractor that folds a claimed path must land on the committed root, and this pins that frontier for every height and index with the parity ordering made explicit. It is not a restatement of pathOfLevel_eq: the fold equation is proved by induction on height through the parents level, with the even/odd sibling dichotomy at each step.",
+  "prior_art": [
+    {
+      "reference": "ArkLib@08dd9464 MerkleTree.pathOfLevel_eq",
+      "relationship": "Entrywise characterization of path entries as sibling nodes per height; does not fold the path or reconstruct the root."
+    },
+    {
+      "reference": "ArkLib@08dd9464 MerkleTree.nodeOfLevel_top / getElem_parents",
+      "relationship": "Top node equals rootOfLevel and parent entry formula; used as ingredients, neither states the path-fold equation."
+    },
+    {
+      "reference": "pq-theory PR #2821 Merkle level-root binding exact frontier (closed)",
+      "relationship": "Root injectivity iff pair-hash injectivity over rootOfLevel; binding direction, no authentication-path fold reconstruction."
+    },
+    {
+      "reference": "pq-theory PR #2306 Merkle ancestor block-dependence frontier (closed)",
+      "relationship": "Node dependence on its leaf block via nodeOfLevel; does not characterize folding pathOfLevel to the root."
+    },
+    {
+      "reference": "pq-theory PR #1557 pinned leanXMSS foldPath/buildTree exact bridge (closed)",
+      "relationship": "Fold bridge on the leanXMSS Statement tree of the sibling track; different pinned declarations, not ArkLib MerkleTree.pathOfLevel/rootOfLevel."
+    },
+    {
+      "reference": "credited t1-merkle-recovery-halfpreimage-exact-frontier / t1-perfect-merkle-extractor-exact-iff",
+      "relationship": "Recovery/extractor bounds in QROM; no exact path-fold reconstruction equation on the pinned ArkLib level functions."
+    }
+  ],
+  "research_direction": "T1 Merkle authentication paths: exact path-fold root reconstruction on pinned ArkLib MerkleTree levels.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-21: credited ledger, open+merged PR search; nearest distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-merkle-authpath-fold-root-exact-frontier.json",
+    "reproduce": "Bundle imports ArkLib MerkleLevels (pinned ArkLib@08dd9464); theorem Contribution.result, zero hypotheses. Locally verified Lean 4.36.0 lean --trust=0 exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8904c297421c32d38B3035061a5aC55d69a866ca",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the Merkle authentication-path fold reconstruction frontier on pinned ArkLib MerkleTree, proved the exact fold-to-root equation by height induction with the even/odd sibling dichotomy and zero hypotheses, and ran the three-way dedupe against credited slugs, bricks, and open/merged PR titles and theorem names."
+  },
+  "limitations": "Statement is over the abstract ordered pair hash and perfect 2^k levels of pinned ArkLib@08dd9464 MerkleLevels; it gives the exact reconstruction equation but no collision, extraction, or query bound, and does not cover unbalanced trees. Locally verified against a verbatim mirror of the MerkleLevels definitions (no ArkLib oleans on this VM) using only core Lean names; submission should recheck with pnp check."
+}
