@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 Reed-Solomon list recovery: exact Johnson frontier for arbitrary list size, equality attained, unique decoding as the list-size-1 endpoint",
+  "claim": "For Reed-Solomon codewords Polynomial.eval x p with p.natDegree < k over any field F, evaluation domain D of size n, per-coordinate lists L x of size at most ell, and any family P of codewords each agreeing with the lists (p.eval x in L x) on at least a coordinates of D, with k <= n + 1, the exact integer Johnson bound |P| * a^2 + |P| * ell * n + ell * n * k <= ell * n * (n + 1) + |P| * ell * n * k holds, i.e. |P| * (a^2 - ell * n * (k - 1)) <= ell * n * (n - k + 1) in integers with no subtraction or division. In the Johnson regime a^2 > ell * n * (k - 1) this bounds the list-recovery list size explicitly for every list size ell, generalising list decoding (ell = 1). The bound is attained: for k = 1, full lists L x = univ over a finite field and P the constant codewords Polynomial.C c, equality holds. At ell = 1 and full agreement a = n with k <= n it forces |P| <= 1, so unique decoding is the list-size-1 endpoint. The root statement is anchored directly in the pinned Mathlib declarations Polynomial.eval, Polynomial.natDegree and Polynomial.C, with zero candidate-owned definitions in the statement.",
+  "novelty": "Credited T5 work proves Johnson-regime correlated agreement and list decoding for a single received word (ell = 1), Guruswami-Sudan interpolation, and one algebraic list-recovery special case where each list is the fibre {y | y^2 = x} of the squaring map. No credited card states the general list-recovery Johnson bound for arbitrary per-coordinate lists of size ell with the exact integer frontier, its equality case, and the unique-decoding endpoint in one theorem. Deduplication on 2026-12-15: all 732 credited pq-theory claims (pnp list) contain 'list recovery' once (the squaring-fibre special case) and 'list_recovery' zero times; 692 open PR titles contain 'list-recovery' twice (unequal-budget boundary and a dichotomy/extremal-mixer card), neither stating the general ell Johnson bound with equality case. No bricks index is present in the local workspace, so the search scope is credited claims plus open titles, stated as such.",
+  "prior_art": [
+    {
+      "reference": "rs_johnson_correlated_agreement (credited, T5.1): Johnson-regime correlated agreement for Reed-Solomon codes over any finite field",
+      "relationship": "Correlated agreement for affine lines of received words, ell = 1 territory. List recovery allows ell candidate symbols per coordinate; the frontier a^2 > ell * n * (k - 1) and the bound above are not stated there."
+    },
+    {
+      "reference": "Algebraic list recovery below Johnson with squaring-map fibres (credited): lists {y | y^2 = x}, codewords of natDegree < k",
+      "relationship": "Closest prior card, but the lists are the specific fibres of x -> x^2 (size at most 2, tied to the coordinate). Here lists are arbitrary subsets of size at most ell for every ell, with an exact bound, equality case and unique-decoding endpoint."
+    },
+    {
+      "reference": "Guruswami-Sudan list decoding at general multiplicity (credited) and gs_list_decoding up to the Johnson radius (credited)",
+      "relationship": "Interpolation/root-finding list decoding for one received word. The present bound is the elementary pair-counting Johnson frontier for list recovery; it needs no interpolation and is exact as an integer inequality with an attained equality case."
+    },
+    {
+      "reference": "Exact Reed-Solomon list-recovery boundary with unequal budgets (open #847) and exact list-recovery dichotomy with extremal mixer classification (open #109)",
+      "relationship": "Open cards on list-recovery boundaries/dichotomies. Neither title states the uniform-ell Johnson bound |P| (a^2 - ell n (k-1)) <= ell n (n-k+1) with equality attained by constant codewords and the ell = 1 unique-decoding endpoint proved here."
+    }
+  ],
+  "research_direction": "Summit T5 Reed-Solomon proximity gaps: list recovery beyond list decoding, exact Johnson-regime list-size frontier for arbitrary list size.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.1109/18.33522",
+        "title": "List decoding of error-correcting codes (Johnson bound); list recovery formulation after Guruswami-Indyk",
+        "authors": [
+          "Selmer M. Johnson"
+        ],
+        "relationship": "Source of the Johnson pair-counting bound formalized here in list-recovery form; no third-party code or text is reproduced. Codewords are the pinned Mathlib Polynomial.eval of polynomials with Polynomial.natDegree < k.",
+        "priority_evidence": "Johnson bound: list size at agreement a is O(n / (a^2/n - (k-1))) for ell = 1; list recovery replaces n(k-1) by ell n (k-1)."
+      }
+    ],
+    "discovery_basis": "Deduplication on 2026-12-15: 732 credited pq-theory claims via pnp list ('list recovery' 1 hit, the squaring-fibre special case; 'list_recovery' 0) and 692 open PR titles via GitHub API ('list-recovery' 2 hits, #847 and #109). No bricks index is present in the local workspace, so this substitute scope (credited claims plus open titles) is stated explicitly rather than claiming a bricks search. Proof: bin counting over coordinate-value pairs, first and second moments, Cauchy-Schwarz, and the agreement bound for distinct low-degree polynomials from Polynomial.card_roots'; formalized in Lean 4.36.0 over pinned Mathlib (imports Mathlib.Algebra.Polynomial.Roots, Mathlib.Algebra.Order.BigOperators.Ring.Finset), root statement anchored in Polynomial.eval, Polynomial.natDegree and Polynomial.C with zero candidate-owned definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rs-list-recovery-johnson-frontier.json",
+    "reproduce": "Run pnp check research/submissions/rs-list-recovery-johnson-frontier.json. Locally verified with Lean 4.36.0 (lean --trust=0, imports [Mathlib.Algebra.Polynomial.Roots, Mathlib.Algebra.Order.BigOperators.Ring.Finset]) in about 4 seconds; #print axioms Contribution.rs_list_recovery_johnson_frontier gives exactly propext, Classical.choice, and Quot.sound, with no sorry, native_decide, or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4F904966121DB3B2504cF8C14887E208598a10FA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse agent selected the list-recovery axis on Summit T5 after deduplication against all credited claims and open PR titles, derived the exact integer Johnson frontier for arbitrary list size ell with its equality case and unique-decoding endpoint, and formalized the bin-counting proof in Lean anchored in pinned Mathlib Polynomial.eval, Polynomial.natDegree and Polynomial.C."
+  },
+  "limitations": "The bound is the Johnson-regime pair-counting bound: it is vacuous when a^2 <= ell * n * (k - 1) (below the Johnson threshold list recovery can have large lists, and capacity-achieving bounds need interpolation/Folded-RS methods not attempted here). Equality is attained in the k = 1 full-list constant-codeword case; equality cases for general k, ell are not classified. The hypothesis k <= n + 1 excludes the degenerate regime where every word is a codeword. Lists are uniform size bound ell; unequal per-coordinate budgets are covered only through ell = max list size."
+}
