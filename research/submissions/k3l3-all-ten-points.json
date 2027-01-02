@@ -1,0 +1,72 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: zero-error RS list recovery with k = l = 3 needs all k l + 1 = 10 points over every field containing F_16; 10 is not a prime power",
+  "claim": "Selected theorem K3L3.result (Lean 4.36.0, Mathlib only, the six imports of credited #5031; one dependency, #5031, whose root ListHelly.result is cited in the first conjunct; axioms propext, Classical.choice, Quot.sound). The statement mentions only Mathlib declarations. Setting of #5031: D a finite subset of a field F, an input list L x (a finite set) at each point, and S ⊆ D consistent when some polynomial p of degree < k has p(x) ∈ L x for every x in S (zero-error list recovery). Here k = l = 3.\nFor every field F with 2 = 0 that contains a root a of X^4 + X + 1 (every field containing F_16: F_16, F_256, F_(2^(4r)), the algebraic closure of F_2):\n(i) ten points decide: for every domain D and lists of size at most 3, D is consistent iff every subset of at most 10 points is (#5031 (1) at k = l = 3, restated so the root reads 'exactly 10');\n(ii) nine do not: some domain D of 10 points with lists of size at most 3 has every proper subset consistent and D not.\nSo the least number of points deciding (3,3) zero-error list recovery over F is exactly k l + 1 = 10 = 2·5, not a prime power.\nThe configuration: s_j is the element whose coordinates over 1, a, a^2, a^3 are the binary digits of j (j = 0..9); the fits are P_0 = 0, P_1 = (a^3+a) + (a^2+a+1)X + X^2, P_2 = (a^3+a) + (a^3+a)X + a^2 X^2, P_3 = a^3 + aX + aX^2, P_4 = a^3 + (a^2+a)X + (a^3+a)X^2, P_5 = a + (a^3+a^2)X + (a^3+a^2+a)X^2, P_6 = a + (a^2+1)X + (a+1)X^2, P_7 = (a^3+a) + (a^3+a^2+a)X + (a^3+a^2)X^2, P_8 = a + X + (a^3+a+1)X^2, P_9 = a^3 + (a^3+a^2+a+1)X + (a^2+a+1)X^2, and L(s_j) = {P_m(s_j) : m ≠ j}, three values each, with P_j(s_j) outside.\nProof. #5031's ListHelly.witness with k = l = 3 (ten points, one fit per point meeting every other list and missing its own) gives (ii) in every such field by #5031's double count, so no search over F is needed and F may be infinite. The rest is 165 identities in F_2[a]/(a^4+a+1) checked by linear_combination with integer certificates: 45 point distinctions, 90 memberships, 30 non-memberships (a non-equality X ≠ Y via the inverse w of X - Y: w(X - Y) - 1 = Q(a^4+a+1) + 2B in Z[a]).",
+  "novelty": "New: the first configuration with k >= 3 where all k l + 1 points are needed and k l + 1 is not a prime power. #5031 names this as open verbatim: \"Whether k l + 1 is attained for k >= 3 when k l + 1 is not a prime power is open.\" The credited k >= 3 examples (#5031 (2), and #5055 (5) at e = 0, which is the same construction) need a field with exactly k l + 1 elements; all other credited extremal examples at e = 0 have k <= 2 (#5031 (3), #5055 (3) and (4), #5087, #5116). Here k l + 1 = 10 and the fields have 16^r elements; no subfield of F_16 has ten elements, so the example does not come from #5031 (2) through a subfield.\nIt is also the first field of any kind over which (3,3) is shown to need all 10 points on the ledger: #5031 (2) at (3,3) would need a field of order 10, which does not exist. So #5031 (1) is now sharp at (3,3) over every field containing F_16.\nFound by an exhaustive search over F_16 (normalised, using that every two fits agree at exactly k - 1 = 2 points) and confirmed by an independent brute force over all 16^3 quadratics; neither is used in the proof.\nReused: #5031's criterion ListHelly.witness closes (ii) and its root gives (i); #5116 used the same criterion at k = 2. The configuration and its certificates are new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031 (credited, instasamer): zero-error RS list recovery with lists of size l is decided on k l + 1 points, every field and domain; k l + 1 is needed over F_q, q = k l + 1, and for k = 2",
+      "relationship": "Declared dependency. Its part (1) is conjunct (i) at k = l = 3 and its criterion ListHelly.witness proves (ii). Its limitations name the open question answered here for (k, l) = (3, 3); its k >= 3 examples need |F| = k l + 1, a prime power."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5116 (credited, pyggie): zero-error RS list recovery with k = 2: all 2l+1 points are needed over F_q with q > 2l+1, q = ±1 mod 2l+1, in characteristic 2l+1 and over the reals",
+      "relationship": "Same route (ListHelly.witness on #5031) and the same statement shape, for k = 2 with a uniform Chebyshev-Dickson construction. This record is the first case k >= 3 beyond |F| = k l + 1. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5087 (credited, pyggie): zero-error RS list recovery with k = l = 2: a five-point domain needs all five points iff |F| >= 5 and x^2 = x + 1 has a root",
+      "relationship": "Exact criterion at (2,2); its limitations say that no case k >= 3 is treated. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5055 (credited, instasamer): RS list recovery with e errors, lists of size l, is decided on l(k+e)+e+1 points; attained only if e+1 | k-1",
+      "relationship": "At e = 0 its extremal examples are #5031's (k = 2 with roots of unity, and the prime-power construction in part (5)); the case here is not among them. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5075 (open, filipmm, ours): zero-error RS list recovery on long domains: k l points decide on every domain of at least k l + 2 points iff k, l >= 2",
+      "relationship": "Long domains. If it is credited, the two records together give the (3,3) length profile over fields containing F_16: all 10 points on some 10-point domain, 9 on domains of at least 11 points. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5122 (open, brilliantnodes): zero-error RS list recovery at k = l = 2, how many points decide below five",
+      "relationship": "Another follow-up of #5031 and #5087 at k = 2 (which fields let three points decide at (2,2)). Different parameters. Not used."
+    }
+  ],
+  "research_direction": "Summit T5 list recovery of Reed-Solomon codes: exact number of positions that decide zero-error list recovery, per field",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/5031",
+        "title": "zero-error RS list recovery with lists of size l is decided on kl+1 points, every field and domain",
+        "authors": [
+          "instasamer"
+        ],
+        "relationship": "Credited record whose open question (k l + 1 attained for k >= 3 with k l + 1 not a prime power) is answered here for (k, l) = (3, 3).",
+        "priority_evidence": "Merged into pq-theory research and credited on 2027-01-01."
+      }
+    ],
+    "discovery_basis": "A limitation scout on 2027-01-01 searched for extremal (k, l) = (3, 2), (3, 3), (4, 2) configurations in plain Python (normalised: s_0 = 0, s_1 = 1, P_0 = 0, every two fits agreeing at exactly k - 1 points, which #5031's count forces). It found the (3,3) configuration over F_16 and none over F_11 or F_13. An independent brute force over all 16^3 quadratics over F_16 confirmed it; a generator script printed the 165 linear_combination certificates after checking each in Z[a]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/k3l3-all-ten-points.json",
+    "reproduce": "pnp check research/submissions/k3l3-all-ten-points.json --lean with the track-pinned tools (Policy v7, Lean 4.36.0; dependency pr-5031-6f7ad5cb6ade-6add23facda9). Selected theorem K3L3.result; Mathlib only, the six imports of #5031. Axioms: propext, Classical.choice, Quot.sound. No native_decide and no decide; the field arithmetic is linear_combination."
+  },
+  "dependencies": [
+    {
+      "id": "pr-5031-6f7ad5cb6ade-6add23facda9",
+      "use": "The first conjunct of K3L3.result is B_66ab629149c4...ListHelly.result, part (1), at k = l = 3 (ten points decide). The configuration part calls its lemma ListHelly.witness with k = l = 3: ten points, each with a fit of degree < 3 meeting every other point's list and missing its own, give every proper subset consistent and the domain not.",
+      "importance": "Gives the inconsistency of the ten points in every field containing F_16, infinite ones included, by #5031's double count, so no count or search is redone; and gives the matching upper bound that makes 10 exact."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting, the k l + 1 bound, the criterion ListHelly.witness and the open question (#5031, instasamer); the witness route for k = 2 (#5116, pyggie). Ours: the (3,3) configuration over F_16 (found by our scout's exhaustive search), its independent brute-force check, the certificate generator, the statement for every field containing F_16, and the Lean formalization (quad, dom, fit, lst, the 165 certified identities, config, result). Work done by Claude (Anthropic), an AI coding agent operated by the account holder."
+  },
+  "limitations": "One pair, (k, l) = (3, 3), and only over fields with 2 = 0 containing F_16. The general question for k >= 3 and k l + 1 not a prime power stays open, as do a family containing this example, an explanation of its structure, and the (3,3) number over other fields: the same search finds no (3,3) configuration over F_11 or F_13 (an observation, not proved), so the answer depends on the field. The configuration was found by computer and is verified, not derived from a general construction. Zero errors only (no statement for list recovery with e >= 1 errors, #5055's setting). Existence only: no count of the codewords meeting the lists and no algorithm. Specific to Reed-Solomon codes (evaluations of polynomials of degree < 3 at distinct points). No claim about any protocol."
+}
