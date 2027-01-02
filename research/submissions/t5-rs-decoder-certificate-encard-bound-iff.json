@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib Reed-Solomon decoder certificate exists iff accepting message encard is uniformly bounded",
+  "claim": "Contribution.rs_decoder_certificate_exists_iff_encard_le is an exact existence criterion over pinned ArkLib@08dd9464 ReedSolomon.ListDecoding.DecoderCertificate (import ArkLib.Data.CodingTheory.ReedSolomon.ListSpecification), with no self-defined declaration in the root statement. For a field F, an evaluation domain over a finite index type, message dimension k, agreement threshold t and list bound L, a DecoderCertificate domain k t L exists if and only if for every received word the set of MessagePolynomial F k messages whose evalOnPoints evaluation agrees with the received word in at least t coordinates (Code.agree) has Set.encard at most L. Forward, the accepting set is exactly the certificate decoder output finset; reverse, the uniform encard bound makes each accepting set finite and those finite sets assemble into a certificate. Upstream packages filtered ambient candidates into a certificate (CandidateCertificate.toDecoderCertificate) but states no such criterion; a list-decoding consumer cites it to convert a uniform list-size bound into an exact bounded decoder and to read a list-size bound off any certified decoder.",
+  "novelty": "Search 2026-12-31 in MuncleUscles/pq-theory: zero PRs in any state mention DecoderCertificate, CandidateCertificate or EnumerationCertificate, and the single filteredDecoder hit is closed #3080, the exact-decoder existence frontier (nonempty iff threshold within block length), which does not characterise certificate existence by a uniform encard bound on accepting messages. Live bricks generated 2026-12-31T13:03:24.525Z (7607 bricks) contain no DecoderCertificate, CandidateCertificate, EnumerationCertificate or filteredDecoder entry. No local credited slug mentions decoder certificates. The iff itself, with the accepting set stated via Code.agree of evalOnPoints evaluations of MessagePolynomial messages, is the new content.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, ReedSolomon.ListDecoding.DecoderCertificate, CandidateCertificate.toDecoderCertificate and Accepts (ArkLib/Data/CodingTheory/ReedSolomon/ListSpecification.lean); Finset.EnumerationCertificate (ArkLib/Data/Finset/Enumeration.lean); Code.agree (ArkLib/Data/CodingTheory/Basic/Distance.lean)",
+      "relationship": "Pinned input: certificates package an exact enumeration with a uniform cardinality bound, and filtered ambient candidates yield a certificate. This submission proves the exact existence criterion for a certificate in terms of the uniform encard bound on accepting messages, which upstream does not state."
+    },
+    {
+      "reference": "pq-theory closed PR #3080, exact existence frontier of ArkLib RS exact list decoder, nonempty iff threshold within block length",
+      "relationship": "Nearest neighbour, disclosed: it characterises when an exact decoder output is nonempty by threshold versus block length. It does not state certificate existence as a uniform encard bound on accepting MessagePolynomial messages for arbitrary list bound L."
+    }
+  ],
+  "research_direction": "T5: Reed-Solomon decoder certificate existence and uniform list-size bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-31: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs in any state for DecoderCertificate, CandidateCertificate and EnumerationCertificate; filteredDecoder returned one closed PR #3080 (exact-decoder existence frontier), disclosed in novelty and prior_art. Live bricks ethpq.org/bricks.json generated 2026-12-31T13:03:24.525Z (7607 bricks) contain no DecoderCertificate, CandidateCertificate, EnumerationCertificate or filteredDecoder entry. Local credited slugs contain no decoder-certificate entry. Anchor signatures read from pinned ArkLib@08dd9464 source via the GitHub contents API: DecoderCertificate is the EnumerationCertificate abbrev over the Accepts predicate, MessagePolynomial is Polynomial.degreeLT, Code.agree counts agreeing coordinates. Local anchor-stub check with the real upstream agree/evalOnPoints/EnumerationCertificate/DecoderCertificate definitions (not collapsed): lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-decoder-certificate-encard-bound-iff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-rs-decoder-certificate-encard-bound-iff.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and proved in Lean 4.36.0 the exact DecoderCertificate existence criterion: a certified exact Reed-Solomon list decoder with bound L exists iff every received word has accepting-message encard at most L, identifying the accepting set with the decoder output in one direction and assembling finite accepting sets into a certificate in the other."
+  },
+  "limitations": "The criterion is exact for every k, t and L over every field and finite index type, including thresholds above the block length where both sides hold trivially at L = 0; it characterises existence of a certificate for a given bound and does not by itself prove any particular list-size bound, agreement estimate or decoding radius for Reed-Solomon codes, nor any running-time assertion for a decoder. The interface fixed here is the conversion between uniform accepting-set cardinality bounds and exact bounded decoders."
+}
