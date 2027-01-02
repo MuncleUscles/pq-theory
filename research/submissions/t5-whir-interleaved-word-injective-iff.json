@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib WHIR interleaved word is injective iff the evaluable code encoding is injective",
+  "claim": "Contribution.whir_interleavedWord_injective_iff_enc_injective is an exact injectivity criterion over pinned ArkLib@08dd9464 Whir.EvaluableCode (import ArkLib.ProofSystem.Whir.EvaluableCode), with no self-defined declaration in the root statement. For a commutative ring F, an evaluable code C of message length 2^c over positions iota and a WHIR level with k folding variables, the committed interleaved word map C.interleavedWord k is injective if and only if the encoding map C.enc is injective. Forward, a message supported on row 0 lifts any encoding collision to an interleaved-word collision; backward, every index j decomposes as row j % 2^k and entry j / 2^k, so row-wise recovery from the interleaved word recovers the whole message. Upstream proves that folding a column of the interleaved word gives the encoding of the folded message (Whir.EvaluableCode.foldColumn_interleavedWord) but does not state this criterion; a WHIR or Ligerito consumer cites it to transfer binding of the committed interleaved word at one level exactly to binding of the underlying evaluable code, with no extra hypothesis on the level.",
+  "novelty": "Search 2027-01-01 in MuncleUscles/pq-theory: zero PRs in any state mention interleavedWord or Whir.rows, and the single EvaluableCode hit is closed #3397, scalar and monomial affine Reed-Solomon MCA certificates for folding rounds, which does not characterise injectivity of the interleaved word by injectivity of the encoding. Live bricks generated 2026-12-31T20:24:29.178Z (7681 bricks) contain no interleavedWord, EvaluableCode, Whir.rows or foldColumn entry. No local credited slug mentions evaluable codes or interleaved words. The iff itself, with the row-0 supported lift in one direction and the index decomposition j = (j % 2^k) + 2^k * (j / 2^k) in the other, is the new content.",
+  "prior_art": [
+    {
+      "reference": "Upstream ArkLib@08dd9464, Whir.EvaluableCode, Whir.EvaluableCode.enc, Whir.rows, Whir.EvaluableCode.interleavedWord and Whir.EvaluableCode.foldColumn_interleavedWord (ArkLib/ProofSystem/Whir/EvaluableCode.lean); Whir.EvaluableWeight.inner (ArkLib/ProofSystem/Whir/Weight.lean)",
+      "relationship": "Pinned input: an evaluable code encodes a message by column-weight inner products, a level message splits into 2^k rows with row bits lowest, the interleaved word lists the row encodings columnwise, and folding a column gives the folded message encoding. This submission proves the exact injectivity criterion for the interleaved word in terms of the encoding, which upstream does not state."
+    },
+    {
+      "reference": "pq-theory closed PR #3397, exact scalar and monomial affine Reed-Solomon MCA certificates for ArkLib folding rounds",
+      "relationship": "Nearest neighbour, disclosed: it works with the Whir folding-round modules including EvaluableCode and identifies least MCA certificates and linear-claim residuals. It does not state that interleavedWord is injective iff enc is injective."
+    }
+  ],
+  "research_direction": "T5: WHIR evaluable codes, interleaved word binding and encoding injectivity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2027-01-01: GitHub PR search in MuncleUscles/pq-theory returned 0 PRs in any state for interleavedWord and Whir.rows; EvaluableCode returned one closed PR #3397 (scalar/monomial affine MCA certificates), disclosed in novelty and prior_art. Live bricks ethpq.org/bricks.json generated 2026-12-31T20:24:29.178Z (7681 bricks) contain no interleavedWord, EvaluableCode, Whir.rows or foldColumn entry. Local credited slugs contain no evaluable-code or interleaved-word entry. Anchor signatures read from pinned ArkLib@08dd9464 source via the GitHub contents API: EvaluableCode, enc, rows and interleavedWord are all defined in the imported module ArkLib/ProofSystem/Whir/EvaluableCode.lean itself, so no anchor is taken from a module outside the import. Local anchor-stub check with the real upstream eqKernel/bitsOf/tableEval/EvaluableWeight/inner/EvaluableCode/enc/rows/interleavedWord definitions (not collapsed): lean 4.36.0 --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound only."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-whir-interleaved-word-injective-iff.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-whir-interleaved-word-injective-iff.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed and proved in Lean 4.36.0 the exact WHIR interleaved-word injectivity criterion: the committed interleaved word of one level is injective iff the evaluable code encoding is injective, lifting encoding collisions through row-0 supported messages in one direction and recovering every entry through the row/entry index decomposition in the other."
+  },
+  "limitations": "The criterion is exact for every c and k over every commutative ring and every position type, including the degenerate level k = 0 where the interleaved word is the encoding itself; it characterises when the committed interleaved word determines the message and does not by itself prove that any particular evaluable code is injective, nor any proximity, list-decoding or soundness bound for WHIR. The interface fixed here is the exact transfer of binding between one WHIR level's interleaved word and its underlying evaluable code."
+}
