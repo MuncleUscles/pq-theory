@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T1 parallel reprogramming diagonal frontier: exact factor 2, union not multiplicity",
+  "claim": "Exact diagonal frontier for parallel-oracle reprogramming on the T1 QROM ladder (reusable parallel-oracle library rung behind the T1.1 collision, T1.2 preimage and T1.3 target second-preimage bounds), anchored to pinned Quantum.parallelOracleUnitary, Quantum.parallelInputProjector and Quantum.re_trace_parallel_disagreement_le (VCVio@27feb655). For width k, tables H H' : X -> Y, disagreement support S, spectator E and a diagonal state rho, let w be the squared Kraus weight of one parallel round reprogrammed from H to H' and u the input weight on the union of slots querying S. (1) w is exactly twice the diagonal weight of tuples with at least one slot where H and H' differ: repeated slots and multiple differing slots are charged once, not per slot. (2) For positive semidefinite diagonal rho and H = H' outside S, w <= 2u, halving the upstream general factor 4. (3) w = 0 iff every weighted tuple agrees in every slot. (4) Saturation w = 2u iff every union tuple of positive weight has a differing slot. (5) w <= 2 tr rho, with equality iff every weighted tuple has a differing slot.",
+  "novelty": "Pinned VCVio proves only the one-sided bound re_trace_parallel_disagreement_le: parallel disagreement weight at most 4 times the slot-union input weight, for arbitrary states. Credited neighbours evaluate the one-query disagreement weight exactly (classical factor 2, #2981) and the parallel union projector singleton sum exactly (#2518), but none evaluates the parallel disagreement weight itself. The new obstacles are the parallel Gram identity (cross terms are parallel oracles of the difference tables, shifting every slot at once), the hit-tuple characterization (a diagonal tuple contributes exactly twice its weight iff at least one slot differs, with repeated and multiple differing slots charged once), and the saturation classification against the union weight. This halves the reprogramming charge for classical query states at every width and identifies exactly when the union bound is tight.",
+  "prior_art": [
+    {
+      "reference": "VCVio upstream Quantum.re_trace_parallel_disagreement_le, parallelOracleUnitary, parallelInputProjector (VCVio@27feb655, ParallelReprogramming)",
+      "relationship": "Anchor and closest bound: upstream bounds the parallel disagreement weight by 4 times the slot-union weight for arbitrary states and never evaluates it. This bundle evaluates it exactly for diagonal states, with factor 2 and saturation iff."
+    },
+    {
+      "reference": "pq-theory t1-oracle-disagreement-classical-factor-two-exact-frontier (credited #2981, this account)",
+      "relationship": "One-query classical factor 2 via the one-slot Gram identity. Deleting it leaves the parallel Gram identity (all slots shifted at once), hit-tuple union-versus-multiplicity charging and union saturation classification, none of which the one-query formula states."
+    },
+    {
+      "reference": "pq-theory parallel reprogramming distinct-input exact frontier (credited #2518, bricks)",
+      "relationship": "Exact singleton sum of the union projector: distinct-input count per tuple and collision-free saturation. Different quantity: projector weight summed over hidden inputs, not the disagreement Kraus weight of two tables; no factor 2 or hit-tuple formula is implied."
+    },
+    {
+      "reference": "pq-theory qrom-sharp-one-query-binary-reprogramming (credited slug) and balanced binary reprogramming (#575)",
+      "relationship": "One-query binary reprogramming sharpness. No width-k tuple, spectator, union weight or diagonal hit classification is shared."
+    },
+    {
+      "reference": "pq-theory parallel query-union singleton saturation (#3516 closed) and Bonferroni lower bound for parallelInputProjector (#4586 closed)",
+      "relationship": "Union projector weight bounds/saturation, disclosed from GitHub dedup. Neither evaluates the two-table parallel disagreement weight or its factor-2 diagonal formula."
+    }
+  ],
+  "research_direction": "T1 QROM parallel reprogramming: diagonal disagreement exact factor 2",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "priority_evidence": "Pinned VCVio parallelOracleUnitary, parallelInputProjector and re_trace_parallel_disagreement_le declarations predate this contribution.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio",
+        "relationship": "Pinned declarations Quantum.parallelOracleUnitary, Quantum.parallelInputProjector and Quantum.re_trace_parallel_disagreement_le are the anchors; the diagonal factor-2 frontier is new.",
+        "title": "VCVio Parallel Oracle Reprogramming"
+      }
+    ],
+    "discovery_basis": "Dedup 2027-01-02: credited slug lists 405+354 grep parallel-reprogramming/diagonal-factor/factor-two/parallel-disagreement 0 (nearest qrom-sharp-one-query-binary-reprogramming and own credited t1-oracle-disagreement-classical-factor-two #2981, both one-query, disclosed). Bricks ethpq.org/bricks.json generated 2027-01-01T20:18Z pq-theory 1391: parallel reprogramming 0, parallel disagreement 0, parallelOracleUnitary 0, re_trace_parallel 0, diagonal factor 0, factor-two 0, union weight 0, parallelInputWeight 0; parallelInputProjector 1 (#2518 distinct-input singleton sum, different, disclosed), reprogramming 2 (#2518, #575 one-query binary, disclosed), disagreement 7 incl #2981/#3501 one-query disclosed. GitHub MuncleUscles/pq-theory open+merged+all: parallelOracleUnitary disagreement 0, re_trace_parallel_disagreement 0, slug 0; parallel reprogramming diagonal 2 closed (#3516 union singleton saturation, #3389 multi-address bounds, disclosed), parallelInputProjector 3 closed (#3516/#4586/#3350, disclosed). Ladder T1 parallel-oracle reprogramming; claim carries parallelOracleUnitary/parallelInputProjector oracle terms. Build only, not claimed, no PR."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-parallel-reprogramming-diagonal-factor-two-exact-frontier.json",
+    "reproduce": "Assemble imports VCVio.Quantum.Oracle.ParallelReprogramming with the artifact source and run lean --trust=0 (Lean 4.36.0); Contribution.result checks with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x53B336b06d06E402040885db344C0f053399F734",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the exact diagonal parallel-reprogramming frontier: factor exactly 2 on the hit-tuple weight (union, not slot multiplicity), improvement of the upstream factor 4 to 2 for diagonal states, and zero, saturation and trace-cap equality iff classifications, anchored to pinned Quantum.parallelOracleUnitary/parallelInputProjector/re_trace_parallel_disagreement_le. Axioms propext/Classical.choice/Quot.sound only. Agent-authored formal bundle. Build only, not claimed, no PR."
+  },
+  "limitations": "Diagonal (classical) input states only, one parallel round, finite registers and a spectator register; the coherent regime keeps the upstream factor 4 and is not classified here. No multi-round hybrid or security bound is claimed; composing the exact diagonal weight into the hybrid is the separate upstream step."
+}
