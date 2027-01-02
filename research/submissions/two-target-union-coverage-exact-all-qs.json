@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: the two-target interleaved-target union coverage mass exactly, at every number of coverers, closing #4526's stated gap",
+  "claim": "Proves TwoTargetUnionCoverageAllQs.two_target_union_coverage_all_qs over the pinned VCVio@27feb655 (KeyedHash.Covering.Digest, TapeCoveredSplit, answerTape and evalDist as the pin defines them; the statement names no declaration this record introduces). Credited #4526 computes the interleaved-target split coverage mass exactly for ONE target and states as its limitation that with two or more targets the mass only lies between F m and qh * F qs, with the union over targets not exact and checked numerically rather than in Lean. This record makes the two-target union exact, in Lean, at EVERY number of coverers qs. For all h, a, k with 0 < k, every tape length q, two distinct targets and an injective coverer family disjoint from them, the mass of TapeCoveredSplit with qh = 2 is given by an explicit closed-form fraction, with the mass, the three sums and the shared per-term weights bound as variables pinned by hypotheses to the pin's own expressions: a numerator built from the single-target sum over m of C(qs,m) (2^h-1)^(qs-m) 2^(a k (qs-m)) (2^(a m) - (2^a-1)^m)^k, minus an intersection term carrying the per-leaf coincidence factor, plus a double sum over the two targets' coverer splits, all over 2^(h(qs+1)) 2^(a k (qs+2)). It also proves the separation the inclusion-exclusion implies but does not display: for qs >= 1 and h + a k >= 1 the union mass is STRICTLY between F(qs) and 2 F(qs), so the union-bound factor 2 is never attained and the single-target value is never reached.",
+  "novelty": "The pin stops at an upper bound for several targets and #4526, the credited record that made one target exact, names the two-target union as its own open end. Nothing in the credited corpus evaluates it: exactly two credited records mention TapeCoveredSplit, #4526 itself and a transport of targetCoverBound to a lazy random-oracle run, and neither computes a union mass. The exact value is not obtained by inclusion-exclusion alone: the intersection term needs the per-leaf coincidence count for two distinct targets sharing a coverer family, which is where the factor 2^a (2^a - 1) (2^(a m) + (2^a - 2)^m - 2 (2^a - 1)^m) comes from, and the whole has to be summed over how the qs coverers split between the two targets' leaves. Having the exact value settles the union bound: the familiar factor qh is strict here, since the mass is strictly below 2 F(qs) for every admissible parameter, and strictly above F(qs), so neither the single-target value nor the doubled one is attained.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory#4526 (merged, credited)",
+      "relationship": "Makes the interleaved-target split coverage mass exact for one target and states as its limitation that with two or more targets the union is not exact and was checked numerically, not in Lean. This record closes that for two targets at every qs. Its theorem is used as stated and is neither reproved nor modified."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory credited record t1-separated-covering-random-oracle-transport",
+      "relationship": "The only other credited submission mentioning TapeCoveredSplit. It transports the separated interleaved-target upper bound to a lazy random-oracle run and computes no mass, so it neither states nor implies the exact union value."
+    },
+    {
+      "reference": "MuncleUscles/pq-theory#4642 (open, ours)",
+      "relationship": "Our own open submission in the same module. It concerns the fixed-list Covered event and the attainment of evalDist_covered_le, and its limitations field expressly excludes the split formulation TapeCoveredSplit, which is the object here. The two share a module and no statement."
+    },
+    {
+      "reference": "Hulsing and Kudinov, Recovering the tight security proof of SPHINCS+, 2022, interleaved target subset resilience",
+      "relationship": "The source of the quantity F and of the interleaved-target model. The paper gives the single-target value and the union bound over targets; it does not display the exact two-target union, which is what this record computes."
+    },
+    {
+      "reference": "VCVio CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean",
+      "relationship": "Defines Digest, answerTape, TapeCoveredSplit and targetCoverBound. The pin contains no exact union mass for two or more targets, so the result is new against the library as well as against the corpus."
+    }
+  ],
+  "research_direction": "The exact union mass at a general number of targets, by inclusion-exclusion over target subsets.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the limitations field of credited #4526 against the pinned Covering module, then computed the two-target intersection term per leaf and summed over the coverer splits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-target-union-coverage-exact-all-qs.json",
+    "reproduce": "Formal Lean over VCVio at the pinned commit 27feb655b193341c6405d05ec4b0028284b44779. Build: lake env lean -M 12000 on the artifact source as its only file against a built VCVio at that commit, importing only VCVio.CryptoFoundations.HardnessAssumptions.KeyedHash.Covering; exit 0 with an empty log, warnings included, in about 5 seconds, both plainly and wrapped in a fresh namespace. #print axioms on the theorem gives exactly [propext, Classical.choice, Quot.sound]; no sorry, no admit, no native_decide. The statement contains no assignment before its final := by, and its repeated subterms are bound variables pinned by hypotheses, so the checker reports reachableDefinitions []. The submitted artifact is 77215 bytes, sha256 130926fcab7e2b6fed9d163689f6a7bdaac045857a4be580a2f20284954ab99a; its embedded Lean source is 75541 bytes, sha256 ffa20ebac810a108c540ca6f43a851b3c2638fee9b81c53faa2e85f46ff2d1cb."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The per-leaf coincidence count for two distinct targets, the sum over coverer splits, the exact closed-form union mass at every qs, and the strict two-sided separation from F(qs) and 2 F(qs)."
+  },
+  "limitations": "The number of targets is exactly two. #4526's limitation is stated for two or more, and this record closes the two-target case; the general qh is left to inclusion-exclusion over target subsets and is the stated research direction. The hypotheses are upstream's own: the two targets are distinct, the coverer family is injective and pointwise disjoint from the targets, and 0 < k. The strict separation needs qs >= 1 and h + a * k >= 1; at qs = 0 or h = a * k = 0 the inequalities are not claimed. The closed form is an explicit finite double sum over the coverer splits, not a simplified expression, and like #4526 it is stated in the model the pin uses, independent uniform digests on a tape with given disjoint position families: no random-oracle run, game or signature scheme appears here, and the identification of the families with signing and hash queries is left to an instantiation, as upstream says. No improvement of targetCoverBound itself is claimed."
+}
