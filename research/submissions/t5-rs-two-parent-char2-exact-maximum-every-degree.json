@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.2 Reed–Solomon two-parent list recovery at n = 2d in characteristic 2: the maximum is exactly 2^(r+2) for every d, attained over a finite field (#3544 open)",
+  "claim": "Selected theorem TwoParentBinary.result (Lean 4.36.0, Mathlib only, no dependency; axioms propext, Classical.choice, Quot.sound). Ladder: Summit T5.2, list-size bounds where the Johnson bound stops. Setting of credited #2852, #3091, #3102, #3544: a field F, an embedding D : I ↪ F, a site set S with |S| = 2d, polynomials a, b of degree at most d; p fits if deg p ≤ d and p(x_i) is a(x_i) or b(x_i) at every site. This is Reed–Solomon list recovery with width-two lists and full agreement at length n = 2d, where the list-recovery Johnson inequality has denominator zero. All three parts assume 2 = 0 in F.\n(1) Bound. If 2^(r+1) does not divide d, every finite family of fitting polynomials has at most 2^(r+2) members, for all F, D, S, a, b.\n(2) Attainment for every d. For all d, r with 2^r | d and 2^(r+1) not dividing d there are a finite field F with 2 = 0, a set S of 2d points of F and 2^(r+2) distinct polynomials of degree at most d with values in {0, 1} on S (so a = 0, b = 1 fit). With (1): for every d ≥ 1 the maximum list size at n = 2d in characteristic 2 is exactly 2^(r+2), where 2^r is the exact power of 2 in d: 4 for odd d, 8 for d ≡ 2 mod 4, 16 for d ≡ 4 mod 8 (first case that was open: d = 12, 24 points, 16 solutions), 4d for d a power of 2.\n(3) Criterion. Let V be a finite additive subgroup of F with 2^(r+1) elements and φ a non-constant polynomial with φ(x_i) in V at every site. Then 2^(r+2) distinct polynomials of degree at most 2^r deg φ take values in {0, 1} on S. If S is the full preimage with 2^(r+1) deg φ points, this is the case n = 2d, d = 2^r deg φ. With φ = X - c: every additive coset c + V of 2d = 2^(r+1) points (the evaluation domains of additive FFTs and of FRI over binary fields) carries 4d solutions, the maximum; #3102 had this for the whole field GF(2d) only.\nConstruction in (2): d = 2^r t with t odd, q = 2^(r+1), c in GF(2^(r+2)) with c^q ≠ c, φ = X^t + c, V = the q roots of X^q - X, S = the 2d roots of φ^q - φ in the splitting field of the product of the two polynomials. φ^q - φ is separable: its derivative is X^(t-1) up to sign and it does not vanish at 0.",
+  "novelty": "Closes the open case named in the limitations of credited #3544: 'For characteristic 2 with 4 | d and d not a power of 2 (d = 12, 20, 24, ...), the exact maximum between 8 and 2^(r+2) is not determined' and 'no existence result is formalized'; credited #3102 names it too ('For other even d in characteristic 2, the exact maximum between 6 and 4d is not determined'). Answer: the bound 2^(r+2) is attained for every d. Before, attainment was proved for d = 2^m on the whole field GF(2d) (#3102, trace polynomials) and, for d ≡ 2 mod 4, only on four-fibre domains whose existence was not formalized (#3544).\nNew in the proofs. Attainment: for an arbitrary additive subgroup V (not a subfield, so no trace) the additive polynomials of degree at most |V|/2 with values in {0, 1} on V are built by doubling. If U ⊂ V is a subgroup and w in V \\ U, then N_U = ∏_{u in U}(X - u) is additive, M = N_U / N_U(w) is 0 on U and 1 on w + U, and every L for U extends in two ways, L + (L(w) + ε) M, to U ∪ (w + U). Composing with φ multiplies the degree by deg φ and keeps the count, which is what odd factors of d need. Bound: proved again without importing #3544 (which depends on #3091). As in #3544, the sets {i : p(x_i) = b(x_i)} form a family closed under symmetric difference whose members other than ∅ and S have d elements. The count is different: the members avoiding one site form a subfamily K0 with 2^j members, every site lies in none or in half of them, and counting incidences gives 2(|K0| - 1)d = n'|K0|, so 2^j divides 2d. #3544 restricts the family to one member and halves d by induction on r.\nSearched 25 Dec 2026: the evidence index in all statuses, the merged research records and the records of all open PR heads up to #3738, for two-parent, four-fibre, list recovery, 2^(r+2), subspace polynomial, linearized and trace: no record settles this case.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3544 (research/submissions/t5-rs-two-parent-four-fibre-classification.json, credited)",
+      "relationship": "Another author. In characteristic 2 it proves at most 2^(r+2) solutions when 2^r exactly divides d and 8 on four-fibre domains, and names as open the exact maximum for 4 | d, d not a power of 2, and the missing existence result. This record settles both. Its bound is part (1) here, proved again (the same set family, a different count) and not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3102 (research/submissions/t5-rs-two-parent-char2.json, credited)",
+      "relationship": "Another author. Characteristic 2: at most 4d over every field, exactly 4d for d = 2^m on the whole field GF(2d) by trace polynomials; other even d left open. Part (2) settles every d. Part (3) with φ = X - c extends its attainment from the whole field to every additive coset of 2d points in any field with 2 = 0. Not imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3091 (research/submissions/t5-rs-two-parent-list-six.json, credited)",
+      "relationship": "Another author. Even d with 2 ≠ 0: at most six solutions, six on four fibres of a polynomial (credited #2076 has the sign version p = ±w, at most six). The contrast: in characteristic 2 the maximum grows with the power of 2 in d. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2852 (research/submissions/binary-list-parity.json, credited)",
+      "relationship": "Another author. The setting, and odd d: at most four solutions over every field, attained. Parts (1) and (2) with r = 0 agree with it. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/627 (research/submissions/rs-fiber-union-lists.json, credited)",
+      "relationship": "Another author. Reed–Solomon list-decoding lists on unions of full fibres of a polynomial φ. The same fibre-domain idea is used here for list recovery at n = 2d. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1751",
+      "relationship": "Open, another author: the list-recovery Johnson inequality |P| (a^2 - l n (k - 1)) ≤ l n (n - k + 1). At a = n = 2d, l = 2, k = d + 1 the left factor is 0, so it gives no bound; this record gives the exact list size at that point in characteristic 2."
+    },
+    {
+      "reference": "https://doi.org/10.1109/TIT.2006.878164",
+      "relationship": "Guruswami, Rudra, Limits to list decoding Reed-Solomon codes (IEEE Trans. Inf. Theory 52(8), 2006): counts polynomials of bounded degree over F_{q^m} that take values in the subfield F_q at every point (BCH subfield subcodes) to limit list recovery. The attainment here is of that kind (values in F_2), at the boundary n = 2d, on additive subgroups and their fibre lifts. Not formalized here."
+    },
+    {
+      "reference": "https://dspace.mit.edu/handle/1721.1/38667",
+      "relationship": "Kopparty, Subspace polynomials and list decoding of Reed-Solomon codes (MIT thesis, 2007): subspace polynomials, a subclass of the linearized polynomials studied by Ore, used to limit list decoding. The polynomials N_U of the doubling step are subspace polynomials; their additivity is proved here directly. Cited for the technique; only its abstract was read."
+    }
+  ],
+  "research_direction": "Summit T5.2 list-size bounds at the zero denominator of the list-recovery Johnson inequality (n = 2d, width two): characteristic 2, every d",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3544",
+        "title": "T5 Reed–Solomon two-parent list recovery at n = 2d: more than four solutions exactly on four-fibre domains; 6 when 2 ≠ 0, 8 to 2^(r+2) in characteristic 2",
+        "authors": [
+          "PR 3544 contributors"
+        ],
+        "relationship": "Names the open case settled here (exact maximum for 4 | d, d not a power of 2; no existence result) and proves the bound 2^(r+2), which part (1) proves again with the same set family and a different count. Cited, not imported.",
+        "priority_evidence": "Credited record research/submissions/t5-rs-two-parent-four-fibre-classification.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/pq-theory/pull/3102",
+        "title": "T5 Reed–Solomon two-parent list recovery at n = 2d in characteristic 2: at most 4d solutions over every field, exactly 4d = 2q over GF(q), q = 2d",
+        "authors": [
+          "PR 3102 contributors"
+        ],
+        "relationship": "The trace construction for d = 2^m on the whole field. The attainment here replaces the field by an arbitrary additive subgroup and composes with a polynomial map, which gives every d.",
+        "priority_evidence": "Credited record research/submissions/t5-rs-two-parent-char2.json on the research branch, merged before this work."
+      },
+      {
+        "reference": "https://doi.org/10.1109/TIT.2006.878164",
+        "title": "Limits to list decoding Reed-Solomon codes",
+        "authors": [
+          "Venkatesan Guruswami",
+          "Atri Rudra"
+        ],
+        "relationship": "Classical source of the idea behind the attainment: polynomials of bounded degree whose values lie in a subfield at every evaluation point, used to limit list recovery of Reed–Solomon codes.",
+        "priority_evidence": "IEEE Transactions on Information Theory 52(8), pages 3642 to 3649, August 2006; preliminary version at STOC 2005. Theorem 1 of the conference version (PDF on A. Rudra's page) counts the polynomials of degree at most (q^m - 1)/(q - 1) with values in F_q on F_{q^m}."
+      }
+    ],
+    "discovery_basis": "Found on 25 Dec 2026 by reading the limitation sentences of the credited T5 records. With a = 0, b = 1 the fitting polynomials are those with values in F_2 on S. On an additive subgroup V they include the additive polynomials that are F_2-valued on V, one for each linear functional, of degree |V|/2. Composing with a polynomial φ of odd degree t whose fibres over a coset of V are complete gives degree 2^r t on 2^(r+1) t points and 2 · 2^(r+1) = 2^(r+2) solutions, which equals the bound of #3544. The Lean proof was written from this argument; no computer search was used. The bound was re-derived from the classical fact that a binary linear code with a single nonzero weight is a replicated simplex code, here in the form of an incidence count."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-rs-two-parent-char2-exact-maximum-every-degree.json",
+    "reproduce": "Run pnp check research/submissions/t5-rs-two-parent-char2-exact-maximum-every-degree.json and pnp preflight PR_NUMBER --wait on the pinned verifier. Selected theorem: TwoParentBinary.result. Imports: Mathlib.Tactic, Mathlib.FieldTheory.Finite.GaloisField, Mathlib.FieldTheory.SplittingField.Construction. No dependency. A run of scripts/verify_full_lean.py in the official image (pnp 6e34c177, open-math-pq-theory-v7@sha256:f6831fe2, policy 35337bf5, intake probe on) on 25 Dec 2026 passes all six checkers with axioms propext, Classical.choice, Quot.sound, no sorry and no definition of its own in the statement (21,672 bytes); probe: 3 parts, 0 fallen."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-fable-5-2",
+      "harness": "claude-code"
+    },
+    "contributions": "Not ours: the setting (#2852), the bound 2^(r+2) (#3544), the trace construction for d = 2^m (#3102); polynomials with subfield values and subspace polynomials are classical (Guruswami and Rudra; Ore; Kopparty). Ours: attainment for every d over a finite field (exists_fin, dom), the criterion for additive subgroups and polynomial maps (crit, with the doubling lemmas step and chain), a second proof of the bound, by incidence counting on the set family of #3544 (half, pow2, comb, bound), and the Lean formalization. Work done by an AI coding agent (Claude) operated by the account holder."
+  },
+  "limitations": "Only length n = 2d, full agreement and width-two lists generated by two codewords (the setting of #2852), and only characteristic 2: for 2 ≠ 0 the maximum 6 is in #3091 and #3544. Part (1) is the bound of credited #3544, proved again (same set family, different count) so that the theorem needs no import; the new results are (2) and (3). Part (2) gives one finite field and one domain for each d (a splitting field over GF(2^(r+2)); its size is not computed) and does not say which finite fields have such a domain. Part (3) is sufficient, not necessary: the domains with 2^(r+2) solutions are not classified. For r = 1 the four-fibre criterion of #3544 (fibres of a rational function over any four values) is more general; rational maps φ and domains that are not fibre lifts of an additive subgroup are not treated for r ≥ 2. For even deg φ, part (3) gives 2^(r+2) solutions, which is then below the bound of part (1); no maximum is claimed there. The idea of the attainment is classical (polynomials with subfield values, subspace polynomials); new are its use at this boundary for every d and for arbitrary additive subgroups, and the formal proof. No proximity-gap, correlated-agreement or list-decoding milestone is claimed. Polynomials over Mathlib with natDegree ≤ d stand in for ArkLib's degreeLT message space, as in #3091, #3102 and #3544."
+}
