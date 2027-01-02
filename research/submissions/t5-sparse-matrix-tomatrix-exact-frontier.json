@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5 exact sparse-matrix densification frontier: cellwise duplicate sum, transpose, value-addition, zero-entry invariance (formal)",
+  "claim": "Summit T5 exact densification frontier over pinned ArkLib@08dd9464 SparseMatrix.toMatrix, which the library defines (noting duplicate (row,col) pairs and zero values are allowed) with no lemmas: the dense entry at (i,j) is exactly the sum of val k over entries k with row k=i and col k=j, so duplicates merge by addition; swapping row/col transposes the dense matrix; adding values pointwise adds dense matrices; and appending a zero-valued entry via Fin.snoc leaves the dense matrix unchanged. The sparse encoding is therefore lossless exactly up to cellwise addition of duplicates and inert zero entries.",
+  "novelty": "Pinned Sparse.lean defines SparseMatrix/toMatrix with zero theorems and explicitly notes non-uniqueness from duplicates and zero values. Live search 2027-01-01 pq-theory: SparseMatrix and toMatrix each 0 merged, 0 open. Formula delta: exact cell-fiber sum characterization plus transpose/value-addition/zero-entry invariance of the encoding, where the pinned tree proves none of these. Sign-time live rescan 2027-01-02: closed unmerged #4844 same SparseMatrix.toMatrix frontier stopped at proof/bundle check pre-merit (tracker 8251830471), disclosed here; no merged or open occupant.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Matrix/Sparse.lean",
+      "relationship": "Pinned SparseMatrix/toMatrix definitions and non-uniqueness note; this submission adds the exact densification characterization, not proved there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4844",
+      "relationship": "Closed unmerged same-frontier submission, proof/bundle check failed pre-merit; this submission is an independent exact densification characterization."
+    }
+  ],
+  "research_direction": "Summit T5 sparse matrix densification exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/Matrix/Sparse.lean",
+        "title": "ArkLib Data Matrix Sparse",
+        "authors": [
+          "Verified-zkEVM/ArkLib contributors"
+        ],
+        "relationship": "Pinned sparse matrix definitions; no in-tree densification lemmas.",
+        "priority_evidence": "Pinned ArkLib 08dd9464 source read 2027-01-01; live dedup pq-theory 2027-01-01 zero hits SparseMatrix/toMatrix merged/open."
+      }
+    ],
+    "discovery_basis": "Reserve attack 2027-01-01: Sparse.lean definitions only; exact cell-fiber sum, transpose, value-addition and zero-entry invariance formalized via Finset.sum_filter/sum_add_distrib and Fin.sum_univ_castSucc."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-sparse-matrix-tomatrix-exact-frontier.json",
+    "reproduce": "Bundle v2 imports [ArkLib.Data.Matrix.Sparse], theorem Contribution.result; local Lean 4.36.0 assembled-form --trust=0 -DwarningAsError=true passes, axioms subset of propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD026558CEE0e60137D5873868df8f0bdA1D3F2b4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "PR author formalized the exact sparse-matrix densification frontier over pinned ArkLib SparseMatrix.toMatrix."
+  },
+  "limitations": "Statement is over an arbitrary AddCommMonoid of values with decidable row/column equality; it characterizes densification only and does not bound sparsity or multiplication cost, and hosted import tier is weak root-reachable only (ArkLib.lean imports Sparse)."
+}
