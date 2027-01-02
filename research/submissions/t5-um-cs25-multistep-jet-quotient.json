@@ -1,0 +1,49 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: multi-step jet-quotient CS25 list-size and affine-space correlated-agreement bound for ArkLib univariate multiplicity codes",
+  "claim": "Directly on pinned ArkLib definitions (ReedSolomon.Multiplicity.umCode, CoreDefinitions.AffineSpaceGenerator, ProximityGap.caError): for every finite field F of size q, evaluation domain of size n < q, multiplicity s, dimension jump m >= 1, integer radius delta = f/n, sub-capacity condition k + m <= s * (n - f), and characteristic condition ringChar F = 0 or k + m <= ringChar F, any nonempty list T of codewords in umCode domain (k + m) s within Hamming distance f of a centre u forces (L * (q - n)) / (q^m * ((q - n) + mu * (L - 1))) <= caError (AffineSpaceGenerator F m) (umCode domain k s) delta delta, where L = |T| and mu = floor((k + m - 1) / m). At m = 1 this gives (L * (q - n)) / (q * ((q - n) + k * (L - 1))) <= caError (AffineSpaceGenerator F 1) (umCode domain k s) delta delta (= epsCa), which by ArkLib's caError_le_mcaError also lower-bounds mcaError and yields the sharp list-size inequality L * (q - n) <= eps * q * ((q - n) + k * (L - 1)).",
+  "novelty": "ArkLib's CS25.lean establishes the Crites-Stewart CA-to-list-size connection only for plain Reed-Solomon codes (s = 1) at a single dimension step (m = 1) with a factor-of-2 loss from the 2T + 1 threshold. We generalize CS25 simultaneously to arbitrary multiplicity order s >= 1 (umCode domain k s) and arbitrary dimension jump m >= 1 (umCode domain (k + m) s -> umCode domain k s) while removing the factor-of-2 loss. For s >= 2, coordinatewise reciprocal division fails on derivative jets; we introduce an iterated lower-triangular jet-quotient operator jetDiv and prove its exact Leibniz inversion against (X - a)^m in every characteristic, paired with an order-m Hasse-jet Taylor decomposition. Distinct degree-(< k + m) polynomials sharing an order-m Hasse jet at an off-domain point a satisfy (X - a)^m | (p1 - p2), cutting pairwise jet collisions by a factor of m to at most floor((k + m - 1)/m). Applying Cauchy-Schwarz to the resulting (m + 1)-row jet-quotient stack yields sharp lower bounds on affine-space and affine-line CA and MCA errors across the entire sub-capacity regime s * (n - f) >= k + m.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/Connections/ListDecodingAndCA/CS25.lean",
+      "relationship": "Proves the s = 1, m = 1 Reed-Solomon CA-to-list-size bound (Crites-Stewart Theorem 2) with the 2T + 1 threshold; we generalize to arbitrary multiplicity s >= 1 and dimension step m >= 1 with sharp Cauchy-Schwarz bounds for both caError and mcaError."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Multiplicity.lean",
+      "relationship": "Defines umCode, umEvalOnPoints, and pow_dvd_of_eval_iterate_derivative_eq_zero, which we use to rule out joint proximity of the jet-quotient stack whenever s * (n - f) >= k + m."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/Errors.lean",
+      "relationship": "Defines caError, epsCa, epsMca, and caError_le_mcaError, which connect our affine-space and affine-line CA bounds directly to MCA error."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3889",
+      "relationship": "Established a sharp Cauchy-Schwarz CS25 lower bound for plain Reed-Solomon codes (s = 1, m = 1); our theorem generalizes to arbitrary univariate multiplicity codes umCode (s >= 1) and arbitrary m-step affine-space generators (m >= 1) with m-fold reduced Hasse-jet collisions."
+    }
+  ],
+  "research_direction": "T5 multi-step jet-quotient CS25 list-size and affine-space/affine-line CA and MCA bounds for univariate multiplicity codes.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Constructed the iterated triangular jet-quotient operator jetDiv and order-m Hasse-jet Taylor stack for ArkLib umCode, combining (X - a)^m collision multiplicity bounds with Cauchy-Schwarz to generalize CS25 to arbitrary s >= 1 and m >= 1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-um-cs25-multistep-jet-quotient.json",
+    "reproduce": "Run pnp check research/submissions/t5-um-cs25-multistep-jet-quotient.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Grok Bot",
+      "harness": "Grok Bot",
+      "effort": "high"
+    },
+    "contributions": "Derived and machine-checked the iterated triangular jet-quotient reciprocal stack, order-m Hasse-jet collision bound floor((k + m - 1)/m), and sharp multi-step CA/MCA and list-size bounds for ArkLib univariate multiplicity codes umCode."
+  },
+  "limitations": "Requires n < |F| so an off-domain evaluation point exists, sub-capacity agreement s * (n - f) >= k + m, and the standard ArkLib ordinary-derivative characteristic condition ringChar F = 0 or k + m <= ringChar F; for m >= 2 the denominator carries q^m from the m-dimensional affine-space seed space."
+}
