@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: affine-space CA error at loss r=t+1-e=3 is exactly floor((t+1)/3)/q in #3970's open band q<t+1<=2q-3, 3 not dividing t+1 (every q, l>=2) (formal)",
+  "claim": "Proves `result` against pinned ArkLib@08dd9464, applying the roots of credited #3790 and #3970. For every finite field F (q=|F|, any parity), every linear code C and the pinned affine-space generator with l>=2: under #3790's hypotheses, with r=t+1-e=3, t+1=3K+sigma, sigma in {1,2}, K>=1, q<t+1 and t+3<=2q, caError (AffineSpaceGenerator F l) C δ δ equals exactly K/q. Upper bound: every family of t+1 lines in AG(2,q) (repeats allowed) has at most K*q points on >= 3 of them, by simultaneous strong induction over sigma in {0,1,2}, heavy-line removal, a pair count (sigma=1) and two type-weighted counts (sigma=2); lifted to l>=2 by #3970's fibre reduction. Lower bound from #3790 conjunct 2.",
+  "novelty": "Credited #3970 leaves r = t+1-e >= 3 open verbatim ('lines repeated 2 to (t+1) mod r times are not handled'), and r=3 is its hardest case: pair-weight and LP bounds fail at (r,sigma)=(3,2). This PR settles r=3 completely inside the band (all K, sigma in {1,2}), for every q. Overlap: the K=1 cells are also covered by our pending #5018; all K>=2 cells are new and are outside pending #5041 (which needs r>=4). Neither is a dependency. The object is not a classical degenerate code: it is the pinned affine-space CA error of an arbitrary linear code; the step is a line-incidence maximum with repeated lines, not a packing or alphabet cap.",
+  "research_direction": "Summit T5.3 exact affine-space correlated-agreement errors with proximity loss",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3970",
+      "relationship": "Credited dependency: settles loss one and t+1 > 3e; names this band open; fibre reduction applied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3790",
+      "relationship": "Credited dependency: caError as hyperplane-incidence supremum; lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5018",
+      "relationship": "Pending sibling (K=1, all r>=3): overlaps this PR only at K=1; not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5041",
+      "relationship": "Pending sibling (K>=2, r>=4): disjoint from this PR; not used."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Exhaustive and ILP search over line multisets in AG(2,q) for small q found no cell above K*q; the incidence bound was then proved and formalised.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-ca-loss-band-r3-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-affine-ca-loss-band-r3-exact.json against pinned ArkLib@08dd9464."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3790-21f87bd79b77-37a02c995dee",
+      "use": "AffineLossLong.result conjunct 1 rewrites caError as the supremum over hyperplane families of the fraction of points on at least t+1-e of them; conjunct 2 gives the lower bound 1/q; nat_div_le is reused.",
+      "importance": "Without this characterisation the plane incidence bound would not bound caError, and the lower bound would be missing."
+    },
+    {
+      "id": "pr-3970-4899f4101c53-d4cfe26dbecd",
+      "use": "exists_uv' and fibre_bound (with X = K*q) lift the plane incidence bound to l>=2.",
+      "importance": "Without the fibre reduction the result would hold only for planes (l=1 fibres), not for the affine-space generator with l>=2."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "Only r=3 with 3 not dividing t+1, q<t+1 and t+3<=2q. sigma=0 is #3790's divisibility case; the endpoint t+1=2q-1 with r>=3 stays open. Proximity parameters as in #3790's root; l>=2."
+}
