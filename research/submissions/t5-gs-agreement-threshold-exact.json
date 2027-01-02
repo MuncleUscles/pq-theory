@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: GS agreement threshold exact, multiplicity times agreements",
+  "claim": "For the pinned CompPoly Guruswami-Sudan core over a field F and an interpolation polynomial Q: (1) for every candidate message polynomial p, finset s of agreement x-coordinates, received points and parameters, if Q is a ValidInterpolationWitness for those points and parameters, p agrees with a received point at every a in s, and natDegree p <= yWeight params = messageDegree - 1, then params.multiplicity * #s <= params.weightedDegreeBound or composeY Q p = 0; so a candidate agreeing at more than weightedDegreeBound / multiplicity points is forced onto the root list Q(X, p(X)) = 0. (2) The threshold is sharp: for every D and weight k some Q' has multiplicity D at the origin, (1,k)-weighted degree exactly D, and composeY Q' 0 != 0, so equality multiplicity * agreements = weighted-degree bound does not in general force a root. Agreement count, multiplicity and weighted degree are the exact quantities balancing the Reed-Solomon list-decoding radius.",
+  "novelty": "Fresh three-gate scan 2027-01-02 (1413 credited slugs, 5217 open+closed PRs, bricks index): weighted-degree-agreement, gs-agreement and the slug t5-gs-agreement-threshold-exact are clean at all three gates. Pinned CompPoly defines ValidInterpolationWitness, hasMultiplicity, natWeightedDegree and composeY separately and states no agreement threshold: no dichotomy bounding multiplicity times agreement count by the weighted-degree bound unless the candidate is a root, and no sharpness example at equality. That exact threshold is proved here: distinct agreement points force pairwise coprime prime powers (X-a)^r dividing Q(X, p(X)), whose degree r * #s is at most the weighted-degree bound when the composition is nonzero. Imports are exactly the pair merged on this track in PR 2003 and credited in PR 2912, present in the isolated verifier.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/pq-theory credited PR 2912 t5-multiplicity-weighted-degree-algebra-exact and PR 4737 t5-inverse-series-coeff-exact (1200 points); merit-rejected PR 4984, PR 4990, PR 4922 and PR 4952",
+      "relationship": "Nearest credited work: multiplicity and weighted-degree algebra, inverse series coefficients. Different object: the proximity threshold itself, multiplicity times agreement count against the weighted-degree bound with root forcing and sharp equality case; no weighted-degree algebra law is restated and no series is inverted. The rejected generic polynomial exact-spec families carry no agreement quantity; this statement is exactly the GS list-decoding radius balance."
+    },
+    {
+      "reference": "CompPoly.GuruswamiSudan.ValidInterpolationWitness, yWeight, CBivariate.hasMultiplicity, natWeightedDegree and composeY (pinned upstream GS core) and Mathlib Finset.prod_dvd_of_coprime, natDegree_prod_of_monic and natDegree_le_of_dvd",
+      "relationship": "Upstream anchors and transfer steps. Upstream defines the witness, multiplicity, weighted degree and composition separately but states no pinned agreement-threshold dichotomy tying them together; the exact pinned form with sharpness is proved here."
+    }
+  ],
+  "research_direction": "Summit T5 GS agreement threshold exact dichotomy",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://en.wikipedia.org/wiki/Guruswami%E2%80%93Sudan_list_decoding_algorithm",
+        "title": "Guruswami-Sudan list decoding algorithm",
+        "authors": [
+          "Classical"
+        ],
+        "relationship": "Classical GS analysis: Q of (1,k-1)-weighted degree at most D vanishing with multiplicity r at each received point forces Q(X, p(X)) to vanish to order r at each agreement point of a degree < k candidate p; with t agreements, r*t > D exceeds the degree bound unless Q(X, p(X)) = 0, putting p on the root list. The pinned CompPoly exact dichotomy with sharp equality case is formalized here.",
+        "priority_evidence": "Classical theorem; pinned CompPoly defines ValidInterpolationWitness, hasMultiplicity, natWeightedDegree and composeY separately but states no agreement threshold, and no credited or judging claim on this track states the pinned dichotomy."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2027-01-02 with candidate_scan.py on MuncleUscles/pq-theory: 1413 credited slugs, 5217 PRs, bricks index. weighted-degree-agreement, gs-agreement, agreement-root and both t5-gs-agreement slugs clean at all three gates. Imports verified in isolated verifier by merged PR 2003 and credited PR 2912."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-gs-agreement-threshold-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-gs-agreement-threshold-exact.json --lean. Locally compile with Lean 4.36.0 --trust=0 against CompPoly oleans with imports [CompPoly.Bivariate.GuruswamiSudan.Core, CompPoly.Bivariate.GuruswamiSudan.Root.RothRuckenstein.Correctness] and check #print axioms gives propext, Classical.choice and Quot.sound only; no sorry, native_decide or bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x66471FaABEd41bB26F63511F709c7C2d817CdF92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after credited-ledger, bricks and open+merged PR scans and merged-import olean check, theorem statement, complete Lean proof (agreement multiplicity forces (X-a)^r dividing Q(X, p(X)) by shifting to the agreement point; product over the agreement finset by pairwise coprimality; degree of the product r * #s against the weighted-degree bound on the composition; sharpness by X^D at the origin), and packaging by the contributor agent for wallet 0x66471FaABEd41bB26F63511F709c7C2d817CdF92."
+  },
+  "limitations": "States the exact agreement threshold for a ValidInterpolationWitness and a candidate of degree at most yWeight params agreeing on a finset of received x-coordinates, with sharp equality case; it does not prove interpolation existence or bound the root list size. It is the proximity balance that determines how many agreements force a candidate onto the GS root list."
+}
