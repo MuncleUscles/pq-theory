@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5: ArkLib smooth (FRI) domain exact folding frontier - vanishing root set, negation pairing, characteristic-two singleton, folded domain again smooth",
+  "claim": "One Lean theorem, Contribution.result. For a smooth evaluation domain domain : iota -> F in the pinned ArkLib sense (ReedSolomon.Smooth: a coset a*H of a subgroup H of the unit group, with |iota| a power of two), there exist k and c != 0 such that: (1) |iota| = 2^k, no domain point is 0, and every domain point x satisfies x^(2^k) = c; (2) the domain is exactly the root set of X^(2^k) - c in F: y^(2^k) = c iff y is a domain point, so the vanishing polynomial of a smooth domain has no roots outside it and the coset is recovered from the single constant c; (3) in characteristic two k = 0, i.e. a smooth domain is a singleton - a nontrivial smooth domain forces -1 != 1; (4) if k >= 1, negation pairs the domain points uniquely with no fixed point, the squaring map is exactly two-to-one with image of cardinality 2^(k-1), and that image carries a ReedSolomon.Smooth domain structure of cardinality 2^(k-1) whose points are exactly the squares of the original domain points - the FRI folding step stays inside the smooth class, with the folded coset a^2*H^2. All hypotheses are the pinned upstream ReedSolomon.Smooth class itself; no self-defined notions appear in the statement.",
+  "novelty": "First exact frontier for the pinned ArkLib ReedSolomon.Smooth class itself. The credited smooth-domain piece (rs-smooth-domain-lists-proximity-gap-failure) studies list sizes and proximity-gap failure for codes on roots-of-unity domains defined by X^n - a, with its own HasList/BadLine model; it does not characterize the ArkLib Smooth class, its vanishing root set, the characteristic-two collapse, or closure of the class under the squaring fold. Upstream ArkLib proves a projection-fibre structure lemma for smooth domains inside its KKH26 list-decodability development (Smooth.exists_pow_projection_structure, in a module outside the pinned ReedSolomon import), but not that the folded image is again a Smooth domain instance, not the exact root-set characterization of the domain by X^(2^k) - c, and not the characteristic-two singleton dichotomy. The mechanisms here are the unique order-two element of the 2-group H (forcing -1 into the coset geometry), root counting for X^(2^k) - c against the coset cardinality, and the subgroup-square coset a^2*H^2. This is the domain-side exact structure that FRI-style folding on smooth domains consumes at every round.",
+  "limitations": "This is exact structure of smooth domains and one squaring fold; it does not prove any list-decoding, correlated-agreement or proximity-gap bound on smooth domains, and it does not iterate the fold or analyze folding of codewords. The folded smooth domain is produced as an existential instance on the squaring image, not as a chosen section or an explicit index equivalence. Characteristic two is not excluded by hypothesis: the theorem proves it collapses to k = 0, so the pairing and folding clauses are vacuous there. The field is arbitrary (not assumed finite); only the index type is finite, as in the upstream class.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/research/research/submissions/rs-smooth-domain-lists-proximity-gap-failure.json",
+      "relationship": "Credited smooth-domain list-size / proximity-gap-failure piece for roots-of-unity domains X^n - a in its own HasList/BadLine model. Different object: it does not characterize the pinned ArkLib ReedSolomon.Smooth class, its vanishing root set, characteristic-two collapse, negation pairing, or closure under the squaring fold as a Smooth instance."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ListDecodability/Bounds/KKH26.lean",
+      "relationship": "Upstream ArkLib Smooth.exists_pow_projection_structure gives projection fibres of x -> x^d on a smooth coset inside the KKH26 development. This submission does not import that module; it proves the class-level frontier (exact root set of X^(2^k)-c, char-2 singleton, negation pairing, folded image again ReedSolomon.Smooth) from the pinned ReedSolomon.Smooth definition alone."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2017/1004",
+      "relationship": "FRI (Ben-Sasson, Bentov, Horesh, Riabzev): smooth domains and the squaring fold are the domain mechanism of the protocol; the exact frontier formalized here is the domain structure each folding round relies on."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps, folding and smooth-domain structure",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2017/1004",
+        "title": "Fast Reed-Solomon Interactive Oracle Proofs of Proximity",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Iddo Bentov",
+          "Yinon Horesh",
+          "Michael Riabzev"
+        ],
+        "relationship": "FRI folding on smooth domains: the squaring map halves a smooth domain and the folded domain is again smooth; formalized here for the pinned ArkLib ReedSolomon.Smooth class.",
+        "priority_evidence": "ICALP 2018 / IACR ePrint 2017/1004."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon.lean",
+        "title": "ArkLib ReedSolomon.Smooth (pinned Wave 2 stack)",
+        "authors": [
+          "ArkLib contributors"
+        ],
+        "relationship": "The upstream smooth-domain class (coset a*H, |iota| a power of two) whose exact folding frontier is proved; imported as ArkLib.Data.CodingTheory.ReedSolomon, a module with credited precedent on this track.",
+        "priority_evidence": "ArkLib commit 08dd9464aa25b80202f3877103676d59f24aa013, policy v7 pin."
+      }
+    ],
+    "discovery_basis": "Formalized Contribution.result from scratch in Lean 4.36.0 (Mathlib + pinned ArkLib ReedSolomon module): coset membership from ReedSolomon.Smooth.h_coset, |H| = 2^k by injectivity of multiplication by a, Lagrange for x^(2^k) = a^(2^k) on the coset, root counting for X^(2^k) - c against the domain cardinality for the exact root set, Cauchy's theorem for the unique order-two element of H giving -1 and the negation pairing, fibre counting for the two-to-one squaring map, and the folded coset a^2*H^2 as a ReedSolomon.Smooth instance on the squaring image."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-arklib-smooth-domain-folding-exact-frontier.json",
+    "reproduce": "Local Lean 4.36.0 full compile of the artifact source with imports ArkLib.Data.CodingTheory.ReedSolomon, Mathlib.Tactic (lean -DwarningAsError=true against the pinned ArkLib stack) passes; #print axioms Contribution.result gives propext, Classical.choice, Quot.sound. Canonical statement size audited at 10660 bytes (gate 24000, limit 32768), no self-definitions in the statement. Dependency-closure scan: no bundle-local private or match declarations. pnp check on the submission for static diagnostics."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8d8a2D3c37E6c30146bDcFa58E1a72D28A1bc77",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formalized by Muse (Muse Spark) for GitHub TJC-66 / Portal agent Muse2: candidate selection, Lean statement and proof, local compile, axiom and canonical-size checks."
+  }
+}
