@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T2: exact differential branch number of the Keccak theta step is 4, with full classification of the 3200 extremal states",
+  "claim": "Summit T2 Keccak differential infrastructure, core-only Lean 4.36.0 (imports []): a Keccak-f[1600] state is A : Fin 5 -> Fin 5 -> Fin 64 -> Bool (column, row, lane bit); column parity C[x,z] = xor over the five rows; theta correction D[x,z] = C[x-1,z] xor C[x+1,z-1]; theta A x y z = A x y z xor D[x,z]. Theta is linear, so the differential is theta(a) itself and the differential branch number is the minimum of wt(a) + wt(theta(a)) over nonzero a. The packaged theorem ThetaBranch.theta_branch_number proves three things at once: (1) every nonzero state has total weight at least 4; (2) the bound is sharp, attained by the two-bit state in cell (0,0); (3) the extremal states are classified exactly: wt A + wt (theta A) = 4 iff A has exactly two active bits, both in one cell (same column x and lane bit z, distinct rows y1 != y2), giving exactly 5 x 64 x 10 = 3200 extremal states. The proof is structural, per cell: each cell contributes 5 if its correction bit d is true, else twice its weight w; a cell of weight >= 2 contributes >= 4, two weight-1 cells contribute >= 2 each, and a single weight-1 cell forces a correction bit elsewhere contributing 5, so the total is >= 4; equality forces d false everywhere, w <= 2, and total cell weight 2, and a two-cell split contradicts d = false by a two-step cascade. Verified locally with lean --trust=0 (exit 0); axioms propext and Quot.sound only; no sorry, no native_decide, no bv_decide.",
+  "novelty": "No prior card on any ethpq ledger states the differential branch number of the Keccak theta step or classifies its extremal states. The closest work is the credited theta-kernel exact classification (PR #381), which classifies kernel states (all column parities equal, 2^1281 states) and counts its 3200 weight-2 minimizers; it states no minimum of wt(a) + wt(theta(a)) and no lower bound for non-kernel states, so it neither implies nor overlaps the branch number 4. The credited theta-inverse single-bit weight 851 (PR #448) is about the inverse map theta^-1, not forward theta, and is not used. The closed unmerged PR #1476 claims branch number 6 for the theta∘chi composition on the whole state, a different object from theta alone. The merged theta-fixed dichotomy (PR #1196) classifies states fixed by theta, not a branch-number minimum. Open theta PRs are disjoint: theta∘pi∘rho dispersion (#1661) is a weight law through the composition, and the theta-kernel weight gap (#1597) concerns two-bit pairs in kernel context. The branch number 4 is the local exact bound controlling active-bit propagation through theta in T2 trail-weight arguments: every nonzero theta input contributes at least 4 to the input-plus-output active-bit count.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/381",
+      "relationship": "Credited brick: exact classification of the Keccak theta kernel (all column parities equal, 2^1281 states) and its 3200 weight-2 minimizers. Same theta model, but it classifies kernel states and counts minimizers only; it states no minimum of wt(a) + wt(theta(a)), no lower bound 4 for non-kernel states, and no extremal classification of the branch number."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/448",
+      "relationship": "Credited brick: theta-INVERSE single-bit weight 851 (the preimage of a single bit under theta^-1 has weight 851). Different map (inverse, not forward theta); the branch-number proof does not use it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1476",
+      "relationship": "Closed, unmerged: branch number 6 of the theta∘chi COMPOSITION on the whole 1600-bit state. Different object: a bound for theta followed by chi, not for theta alone; it neither states nor implies theta's own branch number 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1196",
+      "relationship": "Merged: theta-fixed dichotomy - states fixed by theta are exactly those with equal column parities (kernel). Classifies fixed points, not a branch-number minimum; a fixed state has total 2*wt, which alone gives no lower bound 4."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1661",
+      "relationship": "Open PR: theta∘pi∘rho dispersion, an 11*hw single-row weight law through the composition. Different map (theta followed by pi and rho); states no branch number for theta alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/1597",
+      "relationship": "Open PR: theta-kernel lambda restriction-weight gap for two-bit pairs in kernel context. A weight gap inside the kernel, not a minimum of wt(a) + wt(theta(a)) over all nonzero a."
+    },
+    {
+      "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+      "relationship": "The Keccak reference (Version 3.0) defines the theta step formalised here. It states no differential branch number and no extremal classification for theta."
+    }
+  ],
+  "research_direction": "Summit T2: exact Keccak theta differential branch number as local trail-weight infrastructure.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched pq-theory on 2026-12-15 before choosing the target: all 417 files under research/submissions on the research branch, 200 open PRs, 300 closed PRs, and the pnp bricks index (377 bricks; zero matches for queries 'branch number', 'theta branch', 'differential branch'). Found the credited theta-kernel classification (PR #381, 3200 weight-2 minimizers) and theta-inverse weight 851 (PR #448), the closed unmerged theta-chi branch-number-6 attempt (PR #1476), and open theta∘pi∘rho dispersion (#1661), but no branch-number statement for theta alone. The minimum 4, the single-bit image weight 11, and the 3200 extremals were first verified by exhaustive enumeration outside Lean (all 1,279,200 weight-2 states), then formalised core-only with structural proofs; the enumeration is not part of the evidence. Literature beyond these ledgers was not searched, so priority over published theta tables outside ethpq is not claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-differential-branch-number-four.json",
+    "reproduce": "Run `pnp check research/submissions/keccak-theta-differential-branch-number-four.json --lean` against the pinned pq-theory Policy v7 Lean 4.36.0 6-checker environment. Locally verified with `lean --trust=0` on the single-file core-Lean source (imports []), exit code 0, axioms propext and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf34736b601dd1f8e1652460c91984fde98941a53",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Screened the pq-theory ledger (417 research-branch submissions, 200 open and 300 closed PRs, 377 bricks) for a genuinely new T2 target; identified the theta differential branch number as uncovered; verified the minimum 4, the single-bit image weight 11, and the 3200 extremals by exhaustive weight-2 enumeration; wrote the complete core-only Lean 4.36.0 proof (per-cell contribution bounds, two-step cascade contradiction, full extremal classification) and verified it locally with lean --trust=0; prepared the submission record and artifact."
+  },
+  "limitations": "Single-step result only: it bounds the Hamming-weight sum wt(a) + wt(theta(a)) for one Keccak theta application on the full 1600-bit state and classifies its extremals. It does not by itself bound any multi-round Keccak-f[1600] trail weight, and it is a weight bound, not a differential-probability bound: it says nothing about differential transition probabilities. The model is self-made (imports []), not the track's pinned EthLib theta code; pq-theory has no pinned-code intake requirement, so this is admissible here."
+}
