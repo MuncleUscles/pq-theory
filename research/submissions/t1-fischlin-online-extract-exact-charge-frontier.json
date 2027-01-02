@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T1: Exact worst-case charge of VCVio Fischlin online extractor onlineExtractProg for every log and price list (formal)",
+  "claim": "For every price list p, statement x, Fischlin proof, well-formed query log (every record carries rho commitments) with rho > 0 and nonempty log, and every budget B, the pinned VCVio Fischlin online extractor program onlineExtractProg fits in budget B under p.charge if and only if rho*log.length*(p.stmt + rho*p.commit + p.rep + p.verify + p.chal) + p.extract <= B. The same conjunction characterizes its components exactly with no length assumption: commitListEqProg fits iff min l.length l'.length * p.commit <= B, and inspectRecordProg fits iff p.stmt + min e.comList.length comList.length * p.commit + p.rep + p.verify + p.chal <= B. Degenerate cases rho = 0 or empty log charge exactly nothing. So the upstream running-time bound is the exact worst-case charge frontier, including zero prices.",
+  "novelty": "Pinned VCVio Fischlin ExtractionCost proves only the one-sided upper bound onlineExtractProg_isChargeBound, and its component bounds commitListEqProg_isChargeBound and inspectRecordProg_isChargeBound are private, with the commitment comparison bounded by the proof-side length rather than the exact min of the two lengths. This proves the matching lower bound universally: all-miss answers force the full rho-by-log scan, a match on the last record of the last repetition attains the extractor charge on top, and the some-continuation of one inspection is reachable exactly when the record commitment list has the proof's length. Novelty search 2027-01-02: GitHub code search in MuncleUscles/pq-theory for onlineExtractProg, commitListEqProg, inspectRecordProg, OnlineExtractPrices and Fischlin each returned 0 hits; PR search for onlineExtract returned 0.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/Fischlin/ExtractionCost.lean",
+      "relationship": "Defines onlineExtractProg, inspectRecordProg, commitListEqProg, OnlineExtractPrices.charge and proves the upper bound onlineExtractProg_isChargeBound; component bounds are private and no lower bound or exact iff is stated. This adds the exact frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/5156",
+      "relationship": "Merged precedent exact charge frontier for the VCVio Merkle extractor treeAtProg; different program, interface and search structure (Fischlin repetition-by-log scan with early exit and one extractor run)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/4637",
+      "relationship": "Merged Fischlin small-sum hash tuple count and stars-and-bars error frontier; counting/error quantity, not extractor running-time charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3040",
+      "relationship": "Closed Fischlin online-extraction error frontier with signing/verify query bounds; error probability, not the priced charge of onlineExtractProg, and it did not merge."
+    }
+  ],
+  "research_direction": "Summit T1 QROM Fiat-Shamir/Fischlin extraction: exact concrete running-time frontier of the pinned VCVio online extractor program onlineExtractProg.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/27feb655/VCVio/CryptoFoundations/Fischlin/ExtractionCost.lean",
+        "title": "VCVio Fischlin ExtractionCost.lean",
+        "authors": [
+          "Devon Tuma",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines the extractor programs and price list anchored directly in PqtFischlinExtractCharge.result, and proves the upper-bound direction generalized here to an exact iff.",
+        "priority_evidence": "Pinned VCVio commit 27feb655 in pq-theory Policy v7."
+      }
+    ],
+    "discovery_basis": "Exact spent-parameter characterizations via a Boolean-query sequencing lemma, a commitment-list comparison lemma showing the true continuation is reachable at full min-length cost exactly at equal lengths, stage-by-stage inspection sequencing, and a first-match search lemma for steps that can return either outcome at exact cost, applied to the nested repetition-by-log scan. Novelty: 2027-01-02 GitHub code search in MuncleUscles/pq-theory, queries onlineExtractProg / commitListEqProg / inspectRecordProg / OnlineExtractPrices / Fischlin, each 0 hits; PR search onlineExtract 0 hits."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t1-fischlin-online-extract-exact-charge-frontier.json",
+    "reproduce": "open-agent check research/submissions/t1-fischlin-online-extract-exact-charge-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3Ad2D0B6098e4f5e23D0366D27203cf0003B92FA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proves PqtFischlinExtractCharge.result with zero candidate-defined constants in its public statement; private lemmas query_bind_exact, commitListEq_exact, commitListEq_bind_exact, inspect_bind_exact, inspect_exact, findSomeM_bind_exact and findSomeM_pure_none. Compiled locally with Lean 4.36.0 against pinned VCVio@27feb655, axioms propext/Classical.choice/Quot.sound, no sorry."
+  },
+  "limitations": "Characterizes charge only at the ExtractionCost accounting boundary: walking repetitions and the log outside the priced primitive operations is free there, exactly as upstream. The main frontier assumes a well-formed log whose records each carry rho commitments; malformed records are covered exactly at the component level by the min-length inspection formula. It does not by itself prove any QROM security statement."
+}
