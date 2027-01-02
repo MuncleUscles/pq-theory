@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Binary Basefold: Johnson list bijections preserve disagreement fibers at every fold prefix",
+  "claim": "Fix a Binary Basefold oracle at round i over a finite field L with binary base field, an independent direction family starting at 1, positive redundancy R and ell + R < r. Let d = i + s < ell, n = 2^(ell + R - d), D = 2^(ell - d) - 1 and eta > 0. Set A = ceil(n * (sqrt(D/n) + eta)) <= n and e = floor(johnsonExceptionCount(n,D,A,eta)). At round i + k, list the native codewords that agree with the first k folds of the oracle on at least A whole fibers over round d. For one uniform tuple in L^s, the probability that any of the following fails at any k from 0 to s is at most s*e/|L|: the first k folds map the source list bijectively onto the round i + k list, and every source candidate retains exactly its set of disagreeing destination fibers. At k = s these fibers are singletons, so the destination list uses ordinary Hamming distance.",
+  "novelty": "One final tensor decomposition suffices for all prefixes. A partial fold cannot create bad fibers: each remaining stack row reads a Boolean suffix. Finish any prefix candidate with the actual suffix and lift its final agreements. The lift has no errors outside the candidate mask. Agreement on the complementary fibers forces its partial fold to equal the candidate. Any preimage has a mask containing that of the lift, so the same determination argument at the source gives uniqueness and exact mask equality. No further union bound is needed.\n\nParameter check outside the formal proof: ell = 8, R = 2, i = 0, d = s = 4, r = 32, |L| = 2^32 and eta = 1/16 give n = 64, D = 15, A = 35 and e = floor(760853/20) = 38042. The failure bound is 152168/2^32. Radius 29 exceeds the unique decoding radius 24. Two stacks differing in one row by the evaluation of a polynomial with 15 distinct domain roots lift to words differing on 49 fibers. Taking one word on 24 of those fibers and the other on 25 puts both in the source list.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/73847dcd652d60294fc5c66dbaa1c9553e958569/research/submissions/t5-whir-folding-list-reflection-frs-mca-unconditional.json",
+      "relationship": "Smooth coset reflection gives image equality, not injectivity or error set equality. Compare WHIR reflection https://github.com/Verified-zkEVM/ArkLib/blob/22dbd4e836c15a21f68889afa69b7130da04abbb/ArkLib/Data/CodingTheory/ProximityGap/Folding/ListDecodability.lean and candidate lifting https://github.com/Verified-zkEVM/ArkLib/blob/0dff5590c8f90e4849782d922f5b28b5704fdad9/ArkLib/ProofSystem/Whir/Security/Fold.lean. The smooth fiber chart https://github.com/Verified-zkEVM/ArkLib/blob/a98ecedb2bb8fbe2febe8d9c7b77390b4f276e69/ArkLib/ProofSystem/Whir/Instances/FiberChart.lean and binary affine instance https://github.com/Verified-zkEVM/ArkLib/blob/4e92e74ccb1e374d962e36595b7c53e8cf6c24fb/ArkLib/ProofSystem/Whir/Instances/BinaryAffine.lean also concern WHIR."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/d7f84f14e38f2fc5ff7cf38a2bf752441cf9e8f4/research/submissions/rs-basefold-folding-sumcheck-soundness.json",
+      "relationship": "BaseFold stops at unique decoding. Johnson tensor agreement https://github.com/MuncleUscles/pq-theory/blob/130339cbb51067e8c4850fa124cf1c5a7982d6e9/research/submissions/rs-johnson-tensor-mutual-correlated-agreement.json treats coefficient projections. Polynomial map folding in https://github.com/MuncleUscles/pq-theory/blob/ea3e13000db25c6e6d9bbb0fcfa7a2a79d8c067d/research/submissions/rs-polynomial-map-folding-correlated-agreement.json gives a one-round lift."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/97fa0a5b153a2aa896bde48cea6aea9a279a6015/research/submissions/t5-tensorfold-exceptional-complement-bound.json",
+      "relationship": "A sharper tensor count, with attainment in https://github.com/MuncleUscles/pq-theory/blob/c9d0764c53ec94e12d37e04020b1c7742c1abd83/research/submissions/t5-tensorfold-exceptional-bound-sharpness.json. The transfer in https://github.com/MuncleUscles/pq-theory/blob/ffda734c69a085b65d4d95259cfd037913dba979/research/submissions/t5-arklib-exact-agreement-without-determination.json avoids determination for exact agreement. Here determination identifies preimages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/db0703ddf57e31541ec393dbc3078f1a05340bfc/research/submissions/t5-binary-basefold-fiberwise-udr-separation.json",
+      "relationship": "Fiber distance separation, query bounds https://github.com/MuncleUscles/pq-theory/blob/e09dec5cf8619810195dbe4cb8c64c5aa3e60659/research/submissions/t5-binary-basefold-query-repetition-exact-frontier.json and https://github.com/MuncleUscles/pq-theory/blob/01f69a94b600e395a37975f4535b22e954dbb281/research/submissions/t5-binary-basefold-query-repetition-multi-block-attainment.json and the compilation theorem https://github.com/MuncleUscles/pq-theory/blob/61866e8b5cbd81e83d43c4dee5f94a3c95ee4e3c/research/submissions/parallel-qrom-binary-basefold-bcs-tight.json do not transport lists."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/blob/39415a46a3e8cea9122c58fa0fd9e04d9d7f6874/reports/pr-3806-886218d8d9ef-7b8aba39a0e2.json",
+      "relationship": "Archived tensor side lemma, coset transfer https://github.com/MuncleUscles/pq-theory/blob/39415a46a3e8cea9122c58fa0fd9e04d9d7f6874/reports/pr-4503-997d7f5ae84c-80167fc18e1e.json and determination obstruction https://github.com/MuncleUscles/pq-theory/blob/39415a46a3e8cea9122c58fa0fd9e04d9d7f6874/reports/pr-3752-2c5256aaf19c-c0eddde4621b.json do not prove list transport."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Compliance.lean",
+      "relationship": "Line 130 uses final fibers at the unique decoding threshold. Compare the original https://github.com/Verified-zkEVM/ArkLib/blob/7ea218dff40b366eef1a8d4cce42f88c5e7bfe4f/ArkLib/ProofSystem/Binius/BinaryBasefold/Compliance.lean and later https://github.com/Verified-zkEVM/ArkLib/blob/96ac39947502aa4d3c3c74b4131725a811a761ad/ArkLib/ProofSystem/Binius/BinaryBasefold/Compliance.lean events."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/caa2afb3831e3c694beea56bd56af4642e302c73/ArkLib/Data/CodingTheory/ProximityGenerator/BinaryTensorFoldAgreement.lean",
+      "relationship": "Full decomposition and its probability bound https://github.com/Verified-zkEVM/ArkLib/blob/414bbc8f1fa8016b6c215f8bd278bcb0f82d2208/ArkLib/Data/CodingTheory/ProximityGenerator/BinaryTensorFoldProbability.lean control the final tensor fold. The Reed-Solomon case https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/Interleaved/TensorFoldAgreement.lean and test https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ReedSolomon/Interleaved.lean do not cover native prefixes."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/8f63fd4459b8a7f499d7d369424f7b9c0f97ffaf/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/AffineLines/JohnsonBridge.lean",
+      "relationship": "The line bound uses the parameters of Quang Dao and Nam Khanh Ngo in https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/HiddenDerivative/Parameters/Johnson/FiniteBounds.lean. Compare the test https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/HiddenDerivative/Parameters/Johnson.lean and interleaved determination in https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/InterleavedCode/ExactAgreement.lean. None identifies prefix lists."
+    }
+  ],
+  "research_direction": "Summit T5: Reed-Solomon proximity gaps and correlated agreement for Binary Basefold over additive evaluation domains.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Soundness/Lift.lean",
+        "title": "Binary Basefold: the tensor-combine word stack and its lift",
+        "authors": [
+          "Chung Thai Nguyen",
+          "Quang Dao"
+        ],
+        "relationship": "The stack turns a whole fiber into one symbol. Codes and masks: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Code.lean. See also the aggregate bound revision https://github.com/Verified-zkEVM/ArkLib/blob/d83ce8aa0ec5080fd14479856fae66ab995dacb6/ArkLib/ProofSystem/Binius/BinaryBasefold/Soundness/Lift.lean.",
+        "priority_evidence": "Lines 101, 119, 159, 268, 369 and 436 give the fold, row, membership, lift and disagreement identities. The binary point identity is in https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Prelude/Fibers.lean."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Soundness/FoldDistance.lean",
+        "title": "Binary Basefold fold distance",
+        "authors": [
+          "Chung Thai Nguyen",
+          "Quang Dao"
+        ],
+        "relationship": "Extend line 108 to partial folds by testing Boolean suffixes via https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Prelude/Folding.lean. Compare the fresh challenge analysis https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/ProofSystem/Binius/BinaryBasefold/Soundness/Incremental.lean.",
+        "priority_evidence": "Domain size by Chung Thai Nguyen and Quang Dao at line 543 of https://github.com/Verified-zkEVM/CompPoly/blob/ab99722d732540d50314d07589c202266ed0b845/CompPoly/Fields/Binary/AdditiveNTT/Domain.lean. The one-fold example by Alexander Hicks is in https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/ProofSystem/Binius/BinaryBasefold/Soundness/Incremental.lean."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGap/BCIKS20/AffineLines/JohnsonBridge.lean",
+        "title": "Johnson exact line agreement on finite evaluation domains",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Apply the line bound to the first child and the difference of the children. Floor the count after passing to projection badness via https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/MutualCorrelatedAgreement/LineToAffine.lean.",
+        "priority_evidence": "Line 65 covers degrees from 1 through n - 2. Determination at this threshold uses https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ReedSolomon/PowerAgreement.lean."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/BinaryTensorFoldProbability.lean",
+        "title": "Probability of exceptional shared-level tensor challenges",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Line 92 supplies the probability bound. Decomposition and weights: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLib/Data/CodingTheory/ProximityGenerator/BinaryTensorFoldAgreement.lean. Examples: https://github.com/Verified-zkEVM/ArkLib/blob/08dd9464aa25b80202f3877103676d59f24aa013/ArkLibTest/Data/CodingTheory/ProximityGenerator.lean.",
+        "priority_evidence": "The decomposition quantifies over all close final words for one tuple. Event monotonicity is due to Devon Tuma at line 212 of https://github.com/Verified-zkEVM/PolyFun/blob/ecbda703308f84f08f5c3532abe8d136f025a652/PolyFun/Control/Monad/Measure/Event.lean."
+      }
+    ],
+    "discovery_basis": "I compared the incremental unique decoding event with full tensor decomposition. Keeping the final quotient domain fixed suggested completing each partial candidate and applying determination twice. The new claim is the simultaneous native list bijection with identical disagreement sets, not a new line bound or tensor estimate."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-binary-basefold-johnson-fiber-list-bijection.json",
+    "reproduce": "pnp check research/submissions/t5-binary-basefold-johnson-fiber-list-bijection.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the simultaneous list bijection, Boolean suffix argument and two uses of fiber determination with AI assistance."
+  },
+  "limitations": "One fixed oracle and one uniform block ending before the terminal round. Errors count whole destination fibers. Lists can be empty. Zero folds give the identity. The inherited bound is informative when s*e < |L|. No decoding algorithm or adaptive soundness claim."
+}
