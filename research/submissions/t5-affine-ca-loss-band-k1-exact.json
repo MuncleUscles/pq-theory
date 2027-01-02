@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "T5.3: affine-space CA error at proximity loss e<r is exactly 1/q in #3970's open band q<t+1<=2q-3, r=t+1-e>=3, t+1<=3e (every q, l>=2) (formal)",
+  "claim": "Proves `result` against pinned ArkLib@08dd9464, applying the roots of credited #3790 and #3970. For every finite field F (q=|F|, any parity), every linear code C and the pinned affine-space generator with l>=2: under #3790's hypotheses ((l+2)e<d, 2t+2<=d, e<t) and 3<=r=t+1-e, 1<=e<r, q<t+1, t+3<=2q, t+1<=3e, the correlated-agreement error caError (AffineSpaceGenerator F l) C δ δ equals exactly 1/q. Upper bound: a multiplicity-aware incidence bound for families of r+s lines in AG(2,q) with repeated lines (at most q points of multiplicity >= r), lifted to l>=2 by #3970's fibre reduction; lower bound from #3790.",
+  "novelty": "Credited #3970 leaves this band open verbatim: 'For odd q and r = t+1-e >= 3 with q < t+1 <= 2q-2, r does not divide t+1 and 3r <= 2(t+1), eps is not determined: a pair count handles families of distinct lines there, but lines repeated 2 to (t+1) mod r times are not handled'. This PR settles eps = 1/q on the part of that band with floor((t+1)/r) = 1 (e < r), for every q (no parity assumption), by a new incidence bound that controls repeated lines (heavy-line induction plus a weighted pair count), which #3970's parity argument does not give. The object is not a classical degenerate code: it is the pinned affine-space CA error of an arbitrary linear code, and the step is a multiplicity-aware line-incidence maximum, not a packing or alphabet cap.",
+  "research_direction": "Summit T5.3 exact affine-space correlated-agreement errors with proximity loss",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3970",
+      "relationship": "Credited dependency: settles loss one and the case t+1 > 3e; names this band open; its fibre reduction is applied."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/3790",
+      "relationship": "Credited dependency: characterises caError as a hyperplane-incidence supremum and gives the lower bound 1/q used here."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "ILP and exhaustive search over line multisets in AG(2,q), q=5,7 (and heuristic q<=13), showed no cell above floor((t+1)/r)*q; the K=1 incidence bound was then proved and formalised.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-affine-ca-loss-band-k1-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/t5-affine-ca-loss-band-k1-exact.json against pinned ArkLib@08dd9464."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3790-21f87bd79b77-37a02c995dee",
+      "use": "AffineLossLong.result conjunct 1 rewrites caError as the supremum over hyperplane families of the fraction of points on at least t+1-e of them; conjunct 2 gives the lower bound 1/q; nat_div_le is reused.",
+      "importance": "Without this characterisation the plane incidence bound would not bound caError, and the lower bound would be missing."
+    },
+    {
+      "id": "pr-3970-4899f4101c53-d4cfe26dbecd",
+      "use": "fibre_bound, exists_uv' and the pr/mu interface lift the plane incidence bound to l>=2.",
+      "importance": "Without the fibre reduction the result would hold only for planes (l=1 fibres), not for the affine-space generator with l>=2."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xE4077390fc54DE126a64F57aEFDcCDC36646893d",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Argument and Lean formalisation by AI agents (Claude Code and teammate agents) operated by the account holder; one self-contained file."
+  },
+  "limitations": "Only the K=1 part (e<r, equivalently floor((t+1)/r)=1) of #3970's open band, with t+1<=3e and t+3<=2q. The case floor((t+1)/r)>=2 (in particular r=3) and the endpoint t+1=2q-1 with r>=3 stay open. Proximity parameters exactly as in #3790's root; l>=2."
+}
