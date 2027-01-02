@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "imports": [
+    "ArkLib.ProofSystem.Stir.Quotienting"
+  ],
+  "source": "namespace Contribution\n\ntheorem result : ∀ {F ι : Type} [Field F] [DecidableEq F] (domain : ι ↪ F)\n    (S : Finset F) (Ans Fill : S → F) (f f' : ι → F),\n    Quotienting.funcQuotient domain f S Ans Fill =\n        Quotienting.funcQuotient domain f' S Ans Fill ↔\n      ∀ x : ι, domain x ∉ S → f x = f' x := by\n  intro F ι _ _ domain S Ans Fill f f'\n  constructor\n  · intro h x hx\n    have h1 := Quotienting.eval_vanishingPoly_mul_funcQuotient_add_ansPoly\n      (domain := domain) (f := f) (S := S) (Ans := Ans) (Fill := Fill) hx\n    have h2 := Quotienting.eval_vanishingPoly_mul_funcQuotient_add_ansPoly\n      (domain := domain) (f := f') (S := S) (Ans := Ans) (Fill := Fill) hx\n    rw [← h1, ← h2, h]\n  · intro h\n    funext x\n    by_cases hx : domain x ∈ S\n    · rw [Quotienting.funcQuotient_of_mem hx, Quotienting.funcQuotient_of_mem hx]\n    · rw [Quotienting.funcQuotient_of_not_mem hx, Quotienting.funcQuotient_of_not_mem hx,\n        h x hx]\n\nend Contribution\n",
+  "theorem": "Contribution.result",
+  "dependencies": []
+}
